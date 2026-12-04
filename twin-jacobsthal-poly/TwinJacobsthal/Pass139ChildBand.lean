@@ -1,0 +1,255 @@
+import TwinJacobsthal.Pass139SweepBudget
+import TwinJacobsthal.Pass138Remainder
+
+namespace TwinJacobsthal.Pass139
+open Pass126 Pass127 Pass128 Pass133 Pass137 Pass138 Pass102.DPMesh
+noncomputable section
+attribute [local instance] Classical.propDecidable
+set_option maxHeartbeats 3800000
+
+def InSweepBand (z : ℝ) (i p : ℕ) : Prop :=
+  19616 ≤ meshIndex z i p ∧ meshIndex z i p < 21545
+
+def upperChildSweepBand (z : ℝ) (i : ℕ) (remaining : ℕ → Finset ℕ → ℚ) (p : ℕ) :
+    Finset ℕ → ℚ :=
+  if InSweepBand z i p then upperSweep p ((meshIndex z i p-1024)/32)
+  else upperChildRenewalBand z i remaining p
+
+def sweepChildRemainder (z : ℝ) (i : ℕ) (remaining : ℕ → Finset ℕ → ℚ) (p : ℕ) : ℝ :=
+  if InSweepBand z i p then
+    13*dividedLevel z i p*sieveV p/10^9
+  else renewalChildRemainder z i remaining p
+
+private theorem divided_sweep_height {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i k p : ℕ} (hi : 3073 ≤ i) (hk : 19616 ≤ k) (ht : k < 21545)
+    (hp : p ∈ primeBin (meshCut z i (k+1)) (meshCut z i k)) : 1340000 ≤ Real.log (p:ℝ) := by
+  have hp₁ : (1:ℝ) < p := by exact_mod_cast (mem_primeBin.mp hp).1.one_lt
+  have hk₁ : (k:ℝ)+1 ≤ 21545 := by exact_mod_cast (show k+1 ≤ 21545 by omega)
+  have hk₂ := mul_le_mul_of_nonneg_right hk₁ (Real.log_pos hp₁).le
+  have hi' : (3073:ℝ) ≤ i := by exact_mod_cast hi
+  have hL := mul_le_mul hi' hlog (by norm_num : (0:ℝ) ≤ 9600016) (Nat.cast_nonneg _)
+  have hl := (log_scale_above_mesh hz (show 0 < i by omega) (show 0 < k+1 by omega)
+    (mem_primeBin.mp hp).2.1).2
+  push_cast at hl
+  linarith only [hl,hk₂,hL]
+
+theorem divided_sweep_main_sign {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i k p : ℕ} (hi : 3073 ≤ i) (hk : 19616 ≤ k) (ht : k < 21545)
+    (hp : p ∈ primeBin (meshCut z i (k+1)) (meshCut z i k)) :
+    scaledMain D p (upperSweep p ((k-1024)/32)) ≤ upper (k-1024) ∧
+      SieveUpper (strictSievePrimes (p:ℝ)) (upperSweep p ((k-1024)/32)) := by
+  have hp₁ : (1:ℝ) < p := by exact_mod_cast (mem_primeBin.mp hp).1.one_lt
+  exact two_sweeps_grid hp₁ (divided_sweep_height hz hlog hi hk ht hp)
+    (j:=k-1024) (by omega) (by omega)
+
+theorem divided_sweep_budget {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i k p : ℕ} (hi : 3073 ≤ i) (hk : 19616 ≤ k) (ht : k < 21545)
+    (hp : p ∈ primeBin (meshCut z i (k+1)) (meshCut z i k)) :
+    fullNorm p (upperSweep p ((k-1024)/32)) ≤ 13*dividedLevel z i p*sieveV p/10^9 := by
+  have hp₁ : (1:ℝ) < p := by exact_mod_cast (mem_primeBin.mp hp).1.one_lt
+  have h := upper_sweep_full_budget hp₁ (divided_sweep_height hz hlog hi hk ht hp)
+    (i:=(k-1024)/32) (by omega) (by omega)
+  refine h.trans ?_
+  have hscale : (((k-1024)/32:ℕ):ℝ)/32 ≤ (((k-1024:ℕ):ℝ))/1024 := by
+    have hn := Nat.div_mul_le_self (k-1024) 32
+    have hr : (((k-1024)/32:ℕ):ℝ)*32 ≤ ((k-1024:ℕ):ℝ) := by exact_mod_cast hn
+    linarith only [hr]
+  have hlev := (Real.rpow_le_rpow_of_exponent_le hp₁.le hscale).trans
+    (divided_level_above_grid hz (show 0 < i by omega) (show 1024 ≤ k by omega) hp)
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hlev (by norm_num)) (sieveV_pos _).le)
+    (by norm_num)
+
+private theorem slab_mesh_index {z : ℝ} (hz : 1 < z) {i p : ℕ} (hi : 0 < i)
+    (hp : p.Prime) (hlo : meshCut z i 21545 ≤ (p:ℝ)) (hhi : (p:ℝ) < meshCut z i 19616) :
+    InSweepBand z i p := by
+  have hlp : 0 < Real.log (p:ℝ) := Real.log_pos (by exact_mod_cast hp.one_lt)
+  have hp₀ : (0:ℝ) < p := by exact_mod_cast hp.pos
+  have hlo' := (log_scale_above_mesh hz hi (by decide : 0 < 21545) hlo).2
+  have hhi' := Real.log_lt_log hp₀ hhi
+  rw [meshCut,Real.log_rpow (by linarith : 0 < z),div_mul_eq_mul_div] at hhi'
+  have hhi₂ := (lt_div_iff₀ (by norm_num : (0:ℝ)<19616)).mp hhi'
+  have h₁ : 19616 < ⌈(i:ℝ)*Real.log z/Real.log (p:ℝ)⌉₊ :=
+    Nat.lt_ceil.mpr ((lt_div_iff₀ hlp).mpr (by norm_num only [Nat.cast_ofNat]; nlinarith only [hhi₂]))
+  have h₂ : ⌈(i:ℝ)*Real.log z/Real.log (p:ℝ)⌉₊ ≤ 21545 :=
+    Nat.ceil_le.mpr ((div_le_iff₀ hlp).mpr hlo')
+  unfold InSweepBand meshIndex
+  omega
+
+private theorem sweep_index_slab {z : ℝ} (hz : 1 < z) {i p : ℕ} (hi : 0 < i)
+    (hp : p.Prime) (h : InSweepBand z i p) :
+    p ∈ primeBin (meshCut z i (meshIndex z i p+1)) (meshCut z i (meshIndex z i p)) := by
+  let k := meshIndex z i p
+  let r := (i:ℝ)*Real.log z/Real.log (p:ℝ)
+  have hlp : 0 < Real.log (p:ℝ) := Real.log_pos (by exact_mod_cast hp.one_lt)
+  have hp₀ : (0:ℝ) < p := by exact_mod_cast hp.pos
+  have hk : 0 < k := by have := h.1; omega
+  have he : k+1 = ⌈r⌉₊ := by
+    have hh : k=⌈r⌉₊-1 := rfl
+    omega
+  have hle : r ≤ ((k+1:ℕ):ℝ) := by rw [he]; exact Nat.le_ceil _
+  have hklt : (k:ℝ) < r := Nat.lt_ceil.mp (by omega)
+  have h₁ := (div_le_iff₀ hlp).mp hle
+  have h₂ := (lt_div_iff₀ hlp).mp hklt
+  have hz₀ : (0:ℝ) < z := by linarith
+  have hm : meshCut z i (k+1) ≤ (p:ℝ) := by
+    apply (Real.log_le_log_iff (meshCut_pos hz₀ _ _) hp₀).mp
+    rw [meshCut,Real.log_rpow hz₀,div_mul_eq_mul_div]
+    exact (div_le_iff₀ (by positivity)).mpr (by simpa only [mul_comm (Real.log (p:ℝ))] using h₁)
+  have hn : (p:ℝ) < meshCut z i k := by
+    apply (Real.log_lt_log_iff hp₀ (meshCut_pos hz₀ _ _)).mp
+    rw [meshCut,Real.log_rpow hz₀,div_mul_eq_mul_div]
+    exact (lt_div_iff₀ (by positivity)).mpr (by simpa only [mul_comm (Real.log (p:ℝ))] using h₂)
+  exact mem_primeBin.mpr ⟨hp,hm,hn⟩
+
+theorem sweep_child_grid {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i k p : ℕ} (hi : 3073 ≤ i) (hk : 3073 ≤ k) (hku : k+1 ≤ 32768)
+    (hp : p ∈ primeBin (meshCut z i (k+1)) (meshCut z i k))
+    (remaining : ℕ → Finset ℕ → ℚ)
+    (hr : 6514 ≤ k → k < 19616 → scaledMain D p (remaining p) ≤ upper (k-1024)) :
+    scaledMain D p (upperChildSweepBand z i remaining p) ≤ upper (k-1024) := by
+  have hidx := fine_index_eq hz (show 0 < i by omega) (show 0 < k by omega) hp
+  by_cases ht : 19616 ≤ k ∧ k < 21545
+  · have hs : InSweepBand z i p := by simpa only [InSweepBand,hidx] using ht
+    simpa only [upperChildSweepBand,if_pos hs,hidx] using
+      (divided_sweep_main_sign hz hlog hi ht.1 ht.2 hp).1
+  · have hs : ¬ InSweepBand z i p := by simpa only [InSweepBand,hidx] using ht
+    simp only [upperChildSweepBand,if_neg hs]
+    exact upper_child_renewal_grid hz hlog (show 2048 ≤ i by omega) hk hku hp remaining
+      (fun h₁ h₂ => hr h₁ (by omega))
+
+theorem sweep_child_sign {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i p : ℕ} (hi : 3073 ≤ i) (hp : p.Prime) (remaining : ℕ → Finset ℕ → ℚ)
+    (hr : meshCut z i 19616 ≤ (p:ℝ) → (p:ℝ) < meshCut z i 6514 →
+      SieveUpper (strictSievePrimes (p:ℝ)) (remaining p)) :
+    SieveUpper (strictSievePrimes (p:ℝ)) (upperChildSweepBand z i remaining p) := by
+  by_cases h : InSweepBand z i p
+  · simp only [upperChildSweepBand,if_pos h]
+    exact (divided_sweep_main_sign hz hlog hi h.1 h.2
+      (sweep_index_slab hz (show 0 < i by omega) hp h)).2
+  · simp only [upperChildSweepBand,if_neg h]
+    apply upper_child_renewal_sign hz.le hp remaining
+    intro h₁ h₂
+    apply hr _ h₂
+    by_contra! ht
+    exact h (slab_mesh_index hz (by omega) hp h₁ ht)
+
+theorem sweep_child_remainder {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i p : ℕ} (hi : 3073 ≤ i) (hp : p.Prime) (remaining : ℕ → Finset ℕ → ℚ) :
+    (sieveRemainder (strictSievePrimes (p:ℝ)) (upperChildSweepBand z i remaining p) (fun _ => 2):ℝ) ≤
+      sweepChildRemainder z i remaining p := by
+  by_cases h : InSweepBand z i p
+  · simp only [upperChildSweepBand,sweepChildRemainder,if_pos h]
+    exact divided_sweep_budget hz hlog hi h.1 h.2 (sweep_index_slab hz (by omega) hp h)
+  · simpa only [upperChildSweepBand,sweepChildRemainder,if_neg h] using
+      upper_child_renewal_remainder hz (show 2048 ≤ i by omega) remaining p
+
+theorem certified_lower_interval_sweep_band {z : ℝ} (hz : 1 < z)
+    (hlog : 9600016 ≤ Real.log z) {i : ℕ} (hi : 3073 ≤ i) (hit : i < 32256)
+    (htop : lowerCut i = 32256) (remaining : ℕ → Finset ℕ → ℚ)
+    (hchild : ∀ k < lowerCut i-i, 6514 ≤ i+k → i+k < 19616 →
+      ∀ p ∈ primeBin (meshCut z i (i+k+1)) (meshCut z i (i+k)),
+        scaledMain D p (remaining p) ≤ upper (i+k-1024))
+    (hchildsign : ∀ p ∈ primeBin (meshCut z i (lowerCut i)) z,
+      meshCut z i 19616 ≤ (p:ℝ) → (p:ℝ) < meshCut z i 6514 →
+        SieveUpper (strictSievePrimes (p:ℝ)) (remaining p))
+    (B : ℕ → Finset ℕ) (hc : ∀ p ∈ strictSievePrimes z, ∀ r ∈ B p, r < p)
+    (hcard : ∀ p ∈ strictSievePrimes z, (B p).card ≤ 2) (L : ℕ) :
+    (L:ℝ)*(sieveV z*((lower i:ℝ)/D)) -
+      (Pass112.remainderEnvelope (meshCut z i (lowerCut i)) 15 +
+        ∑ p ∈ primeBin (meshCut z i (lowerCut i)) z, 2*sweepChildRemainder z i remaining p) ≤
+        strictIntervalCount z B L := by
+  let C := upperChildSweepBand z i remaining
+  have hm : ∀ k < lowerCut i-i,
+      ∀ p ∈ primeBin (meshCut z i (i+k+1)) (meshCut z i (i+k)),
+        scaledMain D p (C p) ≤ upper (i+k-1024) := by
+    intro k hk p hp
+    exact sweep_child_grid hz hlog hi (show 3073 ≤ i+k by omega)
+      (show i+k+1 ≤ 32768 by omega) hp remaining (fun h₁ h₂ => hchild k hk h₁ h₂ p hp)
+  have hs : ∀ p ∈ primeBin (meshCut z i (lowerCut i)) z,
+      SieveUpper (strictSievePrimes (p:ℝ)) (C p) := by
+    intro p hp
+    exact sweep_child_sign hz hlog hi (mem_primeBin.mp hp).1 remaining (hchildsign p hp)
+  have h := certified_lower_interval_terminal hz hlog (show 2048 ≤ i by omega)
+    hit htop C hm hs B hc hcard L
+  have hr := Finset.sum_le_sum (s:=primeBin (meshCut z i (lowerCut i)) z) (fun p hp =>
+    mul_le_mul_of_nonneg_left (sweep_child_remainder hz hlog hi (mem_primeBin.mp hp).1 remaining) (by norm_num : (0:ℝ) ≤ 2))
+  exact (sub_le_sub_left (add_le_add_left hr _) _).trans h
+
+private theorem sweep_slab_mass {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i : ℕ} (hi : 3073 ≤ i) :
+    primeBinMass (meshCut z i 21545) (meshCut z i 19616) ≤ 1/5 := by
+  let a := meshCut z i 21545
+  let b := meshCut z i 19616
+  have hab : a ≤ b := meshCut_antitone hz.le i (by decide) (by decide)
+  have hi₂ : 2048 ≤ i := by omega
+  have ha := abs_le.mp (stored_allowance_after (meshCut_large hz (by linarith)
+    hi₂ (j:=21545) (by decide) (by decide)))
+  have hb := abs_le.mp (stored_allowance_after (meshCut_large hz (by linarith)
+    hi₂ (j:=19616) (by decide) (by decide)))
+  have hl : Real.log (Real.log b)-Real.log (Real.log a) ≤ 21545/19616-1 := by
+    have he := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 21545/19616)
+    rw [Real.log_div (by norm_num) (by norm_num)] at he
+    unfold b a
+    rw [meshCut_loglog hz (by omega : 0 < i) (by decide : 0 < 19616),
+      meshCut_loglog hz (by omega : 0 < i) (by decide : 0 < 21545)]
+    norm_num only [Nat.cast_ofNat]
+    linarith only [he]
+  rw [primeBinMass_eq_difference hab]
+  change 2*(primeReciprocalSum b-primeReciprocalSum a) ≤ 1/5
+  linarith only [ha.1,hb.2,hl]
+
+/-- The new divided weights have a single numerical cap for the whole added
+band. Every child is charged its full divisor norm with the factor of two. -/
+theorem sweep_band_remainder_sum {z : ℝ} (hz : 1 < z) (hlog : 9600016 ≤ Real.log z)
+    {i : ℕ} (hi : 3073 ≤ i) (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime)
+    (remaining : ℕ → Finset ℕ → ℚ) :
+    (∑ p ∈ P.filter (InSweepBand z i),2*sweepChildRemainder z i remaining p) ≤
+      130*z^((i:ℝ)/1024)*sieveV z/10^9 := by
+  let S := P.filter (InSweepBand z i)
+  let L := z^((i:ℝ)/1024)
+  have hsub : S ⊆ primeBin (meshCut z i 21545) (meshCut z i 19616) := by
+    intro p hp
+    obtain ⟨hpS,hs⟩ := Finset.mem_filter.mp hp
+    have hbin := sweep_index_slab hz (show 0 < i by omega) (hP p hpS) hs
+    obtain ⟨hprime,hlo,hhi⟩ := mem_primeBin.mp hbin
+    have h₁ := hs.1
+    have h₂ := hs.2
+    exact mem_primeBin.mpr ⟨hprime,
+      (meshCut_antitone hz.le i (show 0 < meshIndex z i p+1 by omega)
+        (show meshIndex z i p+1 ≤ 21545 by omega)).trans hlo,
+      hhi.trans_le (meshCut_antitone hz.le i (by decide : 0 < 19616) h₁)⟩
+  have hm : (∑ p ∈ S,2/(p:ℝ)) ≤ 1/5 :=
+    (Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)).trans
+      (sweep_slab_mass hz hlog hi)
+  have hpBound : ∀ p ∈ S,
+      2*sweepChildRemainder z i remaining p ≤ (650*L*sieveV z/10^9)*(2/(p:ℝ)) := by
+    intro p hp
+    have hmem := (mem_primeBin.mp (hsub hp))
+    have hcoef := density_mesh_coefficient hz hlog (show 2048 ≤ i by omega)
+      (by decide : 0 < 21545) (by decide : 21545 ≤ 32768) hmem.2.1
+    have hir : (3073:ℝ) ≤ i := by exact_mod_cast hi
+    have hs := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3073) hir 2
+    have hl : sieveV p/sieveV z ≤ 50 := by
+      apply le_of_mul_le_mul_left _ (by positivity : 0 < (i:ℝ)^2)
+      norm_num only [Nat.cast_ofNat] at hcoef
+      linarith only [hcoef,hs]
+    have hV := (div_le_iff₀ (sieveV_pos z)).mp hl
+    have hp₀ : (0:ℝ) < p := by exact_mod_cast hmem.1.pos
+    have hnon : 0 ≤ dividedLevel z i p := div_nonneg (Real.rpow_nonneg (by linarith) _) hp₀.le
+    rw [sweepChildRemainder,if_pos (Finset.mem_filter.mp hp).2]
+    calc
+      _ ≤ 2*(13*dividedLevel z i p*(50*sieveV z)/10^9) := by
+        exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hV (mul_nonneg (by norm_num) hnon)) (by norm_num)) (by norm_num)
+      _ = _ := by unfold dividedLevel L; ring
+  calc
+    _ ≤ ∑ p ∈ S,(650*L*sieveV z/10^9)*(2/(p:ℝ)) := Finset.sum_le_sum hpBound
+    _ = (650*L*sieveV z/10^9)*(∑ p ∈ S,2/(p:ℝ)) := by rw [Finset.mul_sum]
+    _ ≤ (650*L*sieveV z/10^9)*(1/5) := mul_le_mul_of_nonneg_left hm
+      (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) (Real.rpow_nonneg (by linarith) _))
+        (sieveV_pos z).le) (by norm_num))
+    _ = _ := by dsimp [L]; ring
+
+end
+end TwinJacobsthal.Pass139

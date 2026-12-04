@@ -1,0 +1,23 @@
+import TwinJacobsthal.Pass102J0Data
+namespace TwinJacobsthal.Pass102.J0Mesh
+set_option maxRecDepth 8000
+set_option maxHeartbeats 0
+
+theorem block144 : blockOK 144 = true := by decide +kernel
+theorem block145 : blockOK 145 = true := by decide +kernel
+theorem block146 : blockOK 146 = true := by decide +kernel
+theorem block147 : blockOK 147 = true := by decide +kernel
+theorem block148 : blockOK 148 = true := by decide +kernel
+theorem block149 : blockOK 149 = true := by decide +kernel
+theorem block150 : blockOK 150 = true := by decide +kernel
+theorem block151 : blockOK 151 = true := by decide +kernel
+theorem block152 : blockOK 152 = true := by decide +kernel
+theorem block153 : blockOK 153 = true := by decide +kernel
+theorem block154 : blockOK 154 = true := by decide +kernel
+theorem block155 : blockOK 155 = true := by decide +kernel
+theorem block156 : blockOK 156 = true := by decide +kernel
+theorem block157 : blockOK 157 = true := by decide +kernel
+theorem block158 : blockOK 158 = true := by decide +kernel
+theorem block159 : blockOK 159 = true := by decide +kernel
+
+end TwinJacobsthal.Pass102.J0Mesh

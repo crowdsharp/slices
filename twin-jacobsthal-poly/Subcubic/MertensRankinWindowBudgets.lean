@@ -1,0 +1,100 @@
+import Subcubic.RankinWindowBudgets
+import Subcubic.MertensRankinOddRemainder
+
+/-! Preserve the Rankin conclusions using only partial Mertens. -/
+namespace Subcubic
+open Oppermann
+open scoped BigOperators
+
+theorem mertens_rankin_remainder_ratio_of_endpoint_budgets (hmertens : PartialMertensInput 100000 (7/25000))
+    (m K : ℕ) {z s u₀ u₁ G B : ℝ} (hz : 100000 ≤ z) (hs : 0 < s)
+    (hu₀ : Real.log 100000 ≤ u₀) (hlo : u₀ ≤ Real.log z) (hhi : Real.log z ≤ u₁)
+    (hG₀ : rankinExplicitLogBound (65528347/10000000) s u₀ ≤ G)
+    (hG₁ : rankinExplicitLogBound (65528347/10000000) s u₁ ≤ G)
+    (hB : Real.exp G ≤ B) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^s),
+      |basicRemainder (oddBoard m K) d|)/(z^s) < B := by
+  have hm := rankinLogBound_le_max s (rankin_cutoff_log_gt_five.le.trans hu₀) hlo hhi
+  have hg : max (rankinLogBound s u₀) (rankinLogBound s u₁) ≤ G :=
+    max_le ((rankinLogBound_le_explicit rankinPrimePrefix_le_certified s u₀).trans hG₀)
+      ((rankinLogBound_le_explicit rankinPrimePrefix_le_certified s u₁).trans hG₁)
+  exact (mertens_oddBoard_rankin_remainder_ratio hmertens m K hz hs).trans_le
+    ((Real.exp_le_exp.mpr (hm.trans hg)).trans hB)
+
+theorem mertens_rankin_window_01_remainder_ratio (hmertens : PartialMertensInput 100000 (7/25000)) (m K : ℕ)
+    {z : ℝ} (hz : 100000 ≤ z)
+    (hlo : Real.log (95*10^37 : ℝ)/(15/2) ≤ Real.log z)
+    (hhi : Real.log z ≤ Real.log (10^41 : ℝ)/(15/2)) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^((77/20) : ℝ)),
+      |basicRemainder (oddBoard m K) d|)/(z^((77/20) : ℝ)) < ((609844003/5000000000) : ℝ) := by
+  have hb0 := rankin_log_endpoint_01_bounds
+  have hb1 := rankin_log_endpoint_02_bounds
+  have ha0 : Real.log 100000 ≤ Real.log (95*10^37 : ℝ)/(15/2) := by linarith [rankin_log_cutoff_bounds.2]
+  have ha1 : Real.log 100000 ≤ Real.log (10^41 : ℝ)/(15/2) := by linarith [rankin_log_cutoff_bounds.2]
+  apply mertens_rankin_remainder_ratio_of_endpoint_budgets hmertens m K hz (by norm_num) ha0 hlo hhi
+  · exact (rankin_endpoint_01_bound ha0 hb0.1 hb0.2).trans (by norm_num : ((-2220943/1000000) : ℝ) ≤ (-210399/100000))
+  · exact (rankin_endpoint_02_bound ha1 hb1.1 hb1.2).trans (by norm_num : ((-210399/100000) : ℝ) ≤ (-210399/100000))
+  · exact rankin_window_01_exp_budget
+
+theorem mertens_rankin_window_01_remainder_bound (hmertens : PartialMertensInput 100000 (7/25000)) (m K : ℕ)
+    {z : ℝ} (hz : 100000 ≤ z)
+    (hlo : Real.log (95*10^37 : ℝ)/(15/2) ≤ Real.log z)
+    (hhi : Real.log z ≤ Real.log (10^41 : ℝ)/(15/2)) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^((77/20) : ℝ)),
+      |basicRemainder (oddBoard m K) d|) < ((61/500) : ℝ)*z^((77/20) : ℝ) := by
+  have h := (mertens_rankin_window_01_remainder_ratio hmertens m K hz hlo hhi).trans
+    (by norm_num : ((609844003/5000000000) : ℝ) < (61/500))
+  exact (div_lt_iff₀ (Real.rpow_pos_of_pos (by linarith : 0 < z) (77/20))).mp h
+
+theorem mertens_rankin_window_02_remainder_ratio (hmertens : PartialMertensInput 100000 (7/25000)) (m K : ℕ)
+    {z : ℝ} (hz : 100000 ≤ z)
+    (hlo : Real.log (10^41 : ℝ)/(38/5) ≤ Real.log z)
+    (hhi : Real.log z ≤ Real.log (10^44 : ℝ)/(38/5)) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^((39/10) : ℝ)),
+      |basicRemainder (oddBoard m K) d|)/(z^((39/10) : ℝ)) < ((326813611/2500000000) : ℝ) := by
+  have hb0 := rankin_log_endpoint_03_bounds
+  have hb1 := rankin_log_endpoint_04_bounds
+  have ha0 : Real.log 100000 ≤ Real.log (10^41 : ℝ)/(38/5) := by linarith [rankin_log_cutoff_bounds.2]
+  have ha1 : Real.log 100000 ≤ Real.log (10^44 : ℝ)/(38/5) := by linarith [rankin_log_cutoff_bounds.2]
+  apply mertens_rankin_remainder_ratio_of_endpoint_budgets hmertens m K hz (by norm_num) ha0 hlo hhi
+  · exact (rankin_endpoint_03_bound ha0 hb0.1 hb0.2).trans (by norm_num : ((-113191/50000) : ℝ) ≤ (-63583/31250))
+  · exact (rankin_endpoint_04_bound ha1 hb1.1 hb1.2).trans (by norm_num : ((-63583/31250) : ℝ) ≤ (-63583/31250))
+  · exact rankin_window_02_exp_budget
+
+theorem mertens_rankin_window_02_remainder_bound (hmertens : PartialMertensInput 100000 (7/25000)) (m K : ℕ)
+    {z : ℝ} (hz : 100000 ≤ z)
+    (hlo : Real.log (10^41 : ℝ)/(38/5) ≤ Real.log z)
+    (hhi : Real.log z ≤ Real.log (10^44 : ℝ)/(38/5)) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^((39/10) : ℝ)),
+      |basicRemainder (oddBoard m K) d|) < ((131/1000) : ℝ)*z^((39/10) : ℝ) := by
+  have h := (mertens_rankin_window_02_remainder_ratio hmertens m K hz hlo hhi).trans
+    (by norm_num : ((326813611/2500000000) : ℝ) < (131/1000))
+  exact (div_lt_iff₀ (Real.rpow_pos_of_pos (by linarith : 0 < z) (39/10))).mp h
+
+theorem mertens_rankin_window_03_remainder_ratio (hmertens : PartialMertensInput 100000 (7/25000)) (m K : ℕ)
+    {z : ℝ} (hz : 100000 ≤ z)
+    (hlo : Real.log (10^44 : ℝ)/(38/5) ≤ Real.log z)
+    (hhi : Real.log z ≤ Real.log (10^49 : ℝ)/(38/5)) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^((39/10) : ℝ)),
+      |basicRemainder (oddBoard m K) d|)/(z^((39/10) : ℝ)) < ((1249132003/5000000000) : ℝ) := by
+  have hb0 := rankin_log_endpoint_05_bounds
+  have hb1 := rankin_log_endpoint_06_bounds
+  have ha0 : Real.log 100000 ≤ Real.log (10^44 : ℝ)/(38/5) := by linarith [rankin_log_cutoff_bounds.2]
+  have ha1 : Real.log 100000 ≤ Real.log (10^49 : ℝ)/(38/5) := by linarith [rankin_log_cutoff_bounds.2]
+  apply mertens_rankin_remainder_ratio_of_endpoint_budgets hmertens m K hz (by norm_num) ha0 hlo hhi
+  · exact (rankin_endpoint_05_bound ha0 hb0.1 hb0.2).trans (by norm_num : ((-63583/31250) : ℝ) ≤ (-1386989/1000000))
+  · exact (rankin_endpoint_06_bound ha1 hb1.1 hb1.2).trans (by norm_num : ((-1386989/1000000) : ℝ) ≤ (-1386989/1000000))
+  · exact rankin_window_03_exp_budget
+
+theorem mertens_rankin_window_03_remainder_bound (hmertens : PartialMertensInput 100000 (7/25000)) (m K : ℕ)
+    {z : ℝ} (hz : 100000 ≤ z)
+    (hlo : Real.log (10^44 : ℝ)/(38/5) ≤ Real.log z)
+    (hhi : Real.log z ≤ Real.log (10^49 : ℝ)/(38/5)) :
+    (∑ d ∈ primeSetRemainderDivisors oddPrimeUniverse z (z^((39/10) : ℝ)),
+      |basicRemainder (oddBoard m K) d|) < ((1/4) : ℝ)*z^((39/10) : ℝ) := by
+  have h := (mertens_rankin_window_03_remainder_ratio hmertens m K hz hlo hhi).trans
+    (by norm_num : ((1249132003/5000000000) : ℝ) < (1/4))
+  exact (div_lt_iff₀ (Real.rpow_pos_of_pos (by linarith : 0 < z) (39/10))).mp h
+
+
+end Subcubic

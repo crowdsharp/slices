@@ -1,0 +1,15 @@
+import Init
+import TwinJacobsthal.Stage1FixedVolterra45At128Data
+import TwinJacobsthal.Stage1FixedVolterraInputCheck
+import TwinJacobsthal.CheckedProofReplayO102
+
+/- The declarations below were recovered from a Lean 4.19.0 object. Lean rechecks each proof term. -/
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+/-
+_private.TwinJacobsthal.Stage1FixedVolterra45At128Density0048.0._proof_1
+TwinJacobsthal.Stage1.FixedVolterra45At128.density_0048
+-/
+run_cmd Lean.Elab.Command.liftCoreM (TwinJacobsthal.CheckedProofReplay.restore
+"[[[2,[\"TwinJacobsthal\",\"Stage1\",\"VolterraInputsPass\"],[]],[2,[\"Nat\"],[]],[2,[\"TwinJacobsthal\",\"Stage1\",\"VolterraDensityFits\"],[]],[2,[\"OfNat\",\"ofNat\"],[[0]]],[2,[\"Rat\"],[]],[3,3,4],[7,45],[3,5,6],[2,[\"Rat\",\"instOfNat\"],[]],[3,8,6],[3,7,9],[3,2,10],[2,[\"TwinJacobsthal\",\"Stage1\",\"FixedVolterra45At128\",\"mesh\"],[]],[3,11,12],[0,0],[3,13,14],[2,[\"TwinJacobsthal\",\"Stage1\",\"VolterraFixedTable\",\"atIndex\"],[]],[2,[\"TwinJacobsthal\",\"Stage1\",\"FixedVolterra45At128\",\"densities\"],[]],[3,16,17],[3,18,14],[3,15,19],[4,[\"i\"],1,20,0],[3,0,21],[2,[\"TwinJacobsthal\",\"Stage1\",\"instDecidableVolterraDensityFits\"],[]],[3,23,10],[3,24,12],[3,25,14],[3,26,19],[4,[\"a\"],1,27,0],[3,22,28],[3,3,1],[7,48],[3,30,31],[2,[\"instOfNatNat\"],[]],[3,33,31],[3,32,34],[3,29,35],[3,36,35],[2,[\"of_decide_eq_true\"],[]],[3,38,37],[2,[\"TwinJacobsthal\",\"Stage1\",\"instDecidableVolterraInputsPass\"],[]],[3,40,21],[3,41,28],[3,42,35],[3,43,35],[3,39,44],[2,[\"id\"],[[0]]],[2,[\"Eq\"],[[1,[0]]]],[2,[\"Bool\"],[]],[3,47,48],[2,[\"Decidable\",\"decide\"],[]],[3,50,37],[3,51,44],[3,49,52],[2,[\"Bool\",\"true\"],[]],[3,53,54],[3,46,55],[2,[\"Eq\",\"refl\"],[[1,[0]]]],[3,57,48],[3,58,54],[3,56,59],[3,45,60],[2,[\"_private\",\"TwinJacobsthal\",\"Stage1FixedVolterra45At128Density0048\",0,\"_proof_1\"],[]]],[[0,[\"_private\",\"TwinJacobsthal\",\"Stage1FixedVolterra45At128Density0048\",0,\"_proof_1\"],[],37,61,[[\"_private\",\"TwinJacobsthal\",\"Stage1FixedVolterra45At128Density0048\",0,\"_proof_1\"]]],[0,[\"TwinJacobsthal\",\"Stage1\",\"FixedVolterra45At128\",\"density_0048\"],[],37,62,[[\"TwinJacobsthal\",\"Stage1\",\"FixedVolterra45At128\",\"density_0048\"]]]]]")

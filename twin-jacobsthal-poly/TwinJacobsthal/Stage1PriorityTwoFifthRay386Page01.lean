@@ -1,0 +1,20 @@
+import Init
+import TwinJacobsthal.Stage1PriorityTwoFifthRay386Data
+import TwinJacobsthal.CheckedProofReplayO102
+
+/- The declarations below were recovered from a Lean 4.19.0 object. Lean rechecks each proof term. -/
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+/-
+_private.TwinJacobsthal.Stage1PriorityTwoFifthRay386Page01.0._proof_1
+_private.TwinJacobsthal.Stage1PriorityTwoFifthRay386Page01.0._proof_4
+_private.TwinJacobsthal.Stage1PriorityTwoFifthRay386Page01.0._proof_2
+_private.TwinJacobsthal.Stage1PriorityTwoFifthRay386Page01.0._proof_3
+TwinJacobsthal.Stage1.FifthRay386.fifth_ray_check_48
+TwinJacobsthal.Stage1.FifthRay386.fifth_ray_check_56
+TwinJacobsthal.Stage1.FifthRay386.fifth_ray_check_32
+TwinJacobsthal.Stage1.FifthRay386.fifth_ray_check_40
+-/
+run_cmd Lean.Elab.Command.liftCoreM (TwinJacobsthal.CheckedProofReplay.restore
+"[[[2,[\"Eq\"],[[1,[0]]]],[2,[\"Bool\"],[]],[3,0,1],[2,[\"List\",\"all\"],[[0]]],[2,[\"Nat\"],[]],[3,3,4],[2,[\"List\",\"range'\"],[]],[2,[\"OfNat\",\"ofNat\"],[[0]]],[3,7,4],[7,32],[3,8,9],[2,[\"instOfNatNat\"],[]],[3,11,9],[3,10,12],[3,6,13],[7,8],[3,8,15],[3,11,15],[3,16,17],[3,14,18],[7,1],[3,8,20],[3,11,20],[3,21,22],[3,19,23],[3,5,24],[2,[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifthRayCheck\"],[]],[3,25,26],[3,2,27],[2,[\"Bool\",\"true\"],[]],[3,28,29],[2,[\"of_decide_eq_true\"],[]],[3,31,30],[2,[\"instDecidableEqBool\"],[]],[3,33,27],[3,34,29],[3,32,35],[2,[\"id\"],[[0]]],[2,[\"Decidable\",\"decide\"],[]],[3,38,30],[3,39,35],[3,2,40],[3,41,29],[3,37,42],[2,[\"Eq\",\"refl\"],[[1,[0]]]],[3,44,1],[3,45,29],[3,43,46],[3,36,47],[7,56],[3,8,49],[3,11,49],[3,50,51],[3,6,52],[3,53,18],[3,54,23],[3,5,55],[3,56,26],[3,2,57],[3,58,29],[3,31,59],[3,33,57],[3,61,29],[3,60,62],[3,38,59],[3,64,62],[3,2,65],[3,66,29],[3,37,67],[3,68,46],[3,63,69],[7,40],[3,8,71],[3,11,71],[3,72,73],[3,6,74],[3,75,18],[3,76,23],[3,5,77],[3,78,26],[3,2,79],[3,80,29],[3,31,81],[3,33,79],[3,83,29],[3,82,84],[3,38,81],[3,86,84],[3,2,87],[3,88,29],[3,37,89],[3,90,46],[3,85,91],[7,48],[3,8,93],[3,11,93],[3,94,95],[3,6,96],[3,97,18],[3,98,23],[3,5,99],[3,100,26],[3,2,101],[3,102,29],[3,31,103],[3,33,101],[3,105,29],[3,104,106],[3,38,103],[3,108,106],[3,2,109],[3,110,29],[3,37,111],[3,112,46],[3,107,113],[2,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_3\"],[]],[2,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_4\"],[]],[2,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_1\"],[]],[2,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_2\"],[]]],[[0,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_1\"],[],30,48,[[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_1\"]]],[0,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_4\"],[],59,70,[[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_4\"]]],[0,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_2\"],[],81,92,[[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_2\"]]],[0,[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_3\"],[],103,114,[[\"_private\",\"TwinJacobsthal\",\"Stage1PriorityTwoFifthRay386Page01\",0,\"_proof_3\"]]],[0,[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_48\"],[],103,115,[[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_48\"]]],[0,[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_56\"],[],59,116,[[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_56\"]]],[0,[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_32\"],[],30,117,[[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_32\"]]],[0,[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_40\"],[],81,118,[[\"TwinJacobsthal\",\"Stage1\",\"FifthRay386\",\"fifth_ray_check_40\"]]]]]")
