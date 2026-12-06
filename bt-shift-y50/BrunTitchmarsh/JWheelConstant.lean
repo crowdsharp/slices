@@ -21,7 +21,7 @@ theorem jLogConstant_prime_relation {M p : ℕ} (hM : 0 < M) (hp : p.Prime) (hc 
   have hMp : 0 < M * p := Nat.mul_pos hM hp.pos
   have ht := tendsto_jSum_sub_log hMp
   have hscale : Tendsto (fun X : ℝ => X / (p : ℝ)) atTop atTop := by
-    simpa only [div_eq_mul_inv] using
+    simpa only [div_eq_mul_inv, id_eq] using
       (tendsto_id : Tendsto (fun X : ℝ => X) atTop atTop).atTop_mul_const (inv_pos.mpr hp0)
   have hlim := (ht.add ((ht.comp hscale).const_mul (1 / ((p : ℝ) - 1)))).sub_const
     ((1 / ((p : ℝ) - 1)) * density (M * p) * Real.log p)
@@ -44,7 +44,7 @@ theorem jLogShift_delete_prime {M p : ℕ} (hM : 0 < M) (hp : p.Prime) (hc : ¬p
   unfold jLogShift
   rw [density_delete_prime hM hp hc]
   field_simp at hrel ⊢
-  linear_combination - density M * hrel
+  linear_combination -hrel
 
 theorem jLogShift_210 :
     jLogShift 210 = jLogShift 1 + Real.log 2 / 2 + Real.log 3 / 3 +

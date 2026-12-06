@@ -37,7 +37,7 @@ theorem mertensWeightedLaplaceTerm_integral {ε : ℝ} (hε : 0 < ε) (p : ℕ) 
     have he : Ioi (0:ℝ) ∩ Ici (ε*Real.log p) = Ici (ε*Real.log p) :=
       inter_eq_right.mpr (fun _ hx => ha.trans_le hx)
     simp only [mertensWeightedLaplaceTerm, setIntegral_indicator measurableSet_Ici, he,
-      integral_mul_left, integral_Ici_eq_integral_Ioi, integral_exp_neg_Ioi,
+      MeasureTheory.integral_const_mul, integral_Ici_eq_integral_Ioi, integral_exp_neg_Ioi,
       primeLogWeight, mertensWeightedDirichletTerm, if_pos hp]
     have hpow : Real.exp (-(ε*Real.log p)) = (p:ℝ)^(-ε) := by
       rw [Real.rpow_def_of_pos hp0]
@@ -66,7 +66,7 @@ theorem mertensWeightedLaplaceTerm_tsum {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
         simpa only [Finset.mem_range, N, Nat.lt_succ_iff] using hp
       have ht : x ∉ Ici (ε*Real.log p) := by
         simpa only [mem_Ici, threshold_le_iff hε hprime x] using hn
-      exact Set.indicator_of_not_mem ht _
+      exact Set.indicator_of_notMem ht _
     · simp [mertensWeightedLaplaceTerm, primeLogWeight, hprime]
   have hrange : Finset.Icc 0 ⌊Real.exp (x/ε)⌋₊ = Finset.range N := by
     ext p

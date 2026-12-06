@@ -38,7 +38,7 @@ theorem primeInterval_card_le_sifted_add_small {W : ℕ} (hW : 7 ≤ W) {x y : �
     obtain ⟨hp, hgt⟩ := mem_filter.mp hp
     exact prime_above_level_mem_sifted hW hx hp (by omega)
   have hc := card_le_card hs
-  have he := filter_card_add_filter_neg_card_eq_card (s := primeInterval x y) (fun p => p ≤ W)
+  have he := card_filter_add_card_filter_not (s := primeInterval x y) (fun p => p ≤ W)
   omega
 
 /-- Explicit prime-counting bound with the small-prime contribution retained. -/
@@ -53,7 +53,7 @@ theorem primeInterval_selberg_bound {W : ℕ} (hW : 7 ≤ W) {x y : ℝ}
   have hc' : ((primeInterval x y).card : ℝ) ≤
       ((siftedSet (wheelInterval 210 x (x + y)) (sieveSupport 210 W)).card : ℝ) +
         (((primeInterval x y).filter (fun p => p ≤ W)).card : ℝ) := by exact_mod_cast hc
-  exact hc'.trans (add_le_add_right (optimized_wheel210_bound (by omega) hx hy) _)
+  exact hc'.trans (add_le_add_left (optimized_wheel210_bound (by omega) hx hy) _)
 
 theorem primeInterval_selberg_bound_of_level_le_origin {W : ℕ} (hW : 7 ≤ W) {x y : ℝ}
     (hx : (W : ℝ) ≤ x) (hy : 0 ≤ y) :
@@ -63,7 +63,7 @@ theorem primeInterval_selberg_bound_of_level_le_origin {W : ℕ} (hW : 7 ≤ W) 
           (sieveUpsilon (sieveSupport 210 W) / selbergJ (sieveSupport 210 W)) ^ 2 := by
   have hx0 : 0 ≤ x := (Nat.cast_nonneg W).trans hx
   have hempty : (primeInterval x y).filter (fun p => p ≤ W) = ∅ := by
-    apply eq_empty_iff_forall_not_mem.mpr
+    apply eq_empty_iff_forall_notMem.mpr
     intro p hp
     obtain ⟨hp, hpW⟩ := mem_filter.mp hp
     have hl := (mem_primeInterval.mp hp).2.1

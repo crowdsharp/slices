@@ -30,7 +30,7 @@ theorem oddLogSum_bounds_eighth {w : ℝ} (hw : 0 ≤ w) (hw8 : w ≤ 1/8) :
         (-w)^(i + 1) ≤ |(-w)^(i + 1)| := le_abs_self _
         _ = w^(i + 1) := by simp [abs_of_nonneg hw]
     exact sub_nonneg.mpr (div_le_div_of_nonneg_right hp (by positivity))
-  have hlo := sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i) hs.summable
+  have hlo := hs.summable.sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i)
   rw [hs.tsum_eq, Finset.sum_sub_distrib, log_polynomial_difference] at hlo
   refine ⟨hlo, ?_⟩
   have hp := Real.abs_log_sub_add_sum_range_le hw1 20
@@ -65,7 +65,7 @@ theorem encloses_logSmallRatio {a out : NIV} {y : ℝ} (ha : Encloses a y)
       have hh : 25 * (a.hi : ℝ) ≤ 32 * (ivScale : ℝ) := by exact_mod_cast hhi
       have hS := scale_pos
       constructor <;> nlinarith [ha.1, ha.2]
-    simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
     obtain ⟨num, hn, w, hw, ser, hs, ho⟩ := he
     cases Option.some.inj ho
     have hn' := encloses_sub ha (show Encloses (NIV.ofNat 1) (1 : ℝ) by simpa using encloses_ofNat 1) hn
@@ -90,14 +90,14 @@ noncomputable section
 
 theorem sharpLogFiveFourths_sound : Encloses sharpLogFiveFourths (Real.log (5 / 4 : ℝ)) := by
   have hc := sharpLogFiveFourths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨r, hr, hl⟩ := hc
   simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
 
 theorem sharpLogThirtyTwoTwentyFifths_sound :
     Encloses sharpLogThirtyTwoTwentyFifths (Real.log (32 / 25 : ℝ)) := by
   have hc := sharpLogThirtyTwoTwentyFifths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨r, hr, hl⟩ := hc
   simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
 
@@ -117,13 +117,13 @@ theorem sharpLogTwo_sound : Encloses sharpLogTwo (Real.log 2) := by
 
 theorem sharpLogTenNinths_sound : Encloses sharpLogTenNinths (Real.log (10 / 9 : ℝ)) := by
   have hc := sharpLogTenNinths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨r, hr, hl⟩ := hc
   simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
 
 theorem sharpLogSixFifths_sound : Encloses sharpLogSixFifths (Real.log (6 / 5 : ℝ)) := by
   have hc := sharpLogSixFifths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨r, hr, hl⟩ := hc
   simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
 
@@ -152,7 +152,7 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
     have hlog_p2 : Real.log (p2 : ℝ) = (e : ℝ) * Real.log 2 := by
       rw [hp2_cast, Real.log_pow]
     split at he
-    · simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+    · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
       obtain ⟨r, hr, lr, hlr, ho⟩ := he
       cases Option.some.inj ho
       have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
@@ -162,7 +162,7 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
           mul_div_cancel₀ _ hp2R_pos.ne']
       rwa [hid] at htot
     · split at he
-      · simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+      · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
         obtain ⟨r, hr, lr, hlr, ho⟩ := he
         cases Option.some.inj ho
         have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
@@ -174,11 +174,10 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
             ← Real.log_mul (mul_ne_zero hp2R_pos.ne' (by norm_num))
               (div_pos (by positivity) (by positivity)).ne']
           congr 1
-          field_simp [hp2R_pos.ne']
-          ring
+          field_simp [hp2R_pos.ne'] <;> ring
         rw [hp2_cast] at hid
         rwa [hid] at htot
-      · simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+      · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
         obtain ⟨r, hr, lr, hlr, ho⟩ := he
         cases Option.some.inj ho
         have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
@@ -190,8 +189,7 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
             ← Real.log_mul (mul_ne_zero hp2R_pos.ne' (by norm_num))
               (div_pos (by positivity) (by positivity)).ne']
           congr 1
-          field_simp [hp2R_pos.ne']
-          ring
+          field_simp [hp2R_pos.ne'] <;> ring
         rw [hp2_cast] at hid
         rwa [hid] at htot
 
@@ -205,7 +203,7 @@ theorem mertensWeightedTermEval_sound {p : ℕ} {v : NIV}
   unfold mertensWeightedTermEval at he
   by_cases hp : p.Prime
   · rw [if_pos hp] at he
-    simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
     obtain ⟨lp, hlp, hv⟩ := he
     have hd := encloses_div (encloses_sharpLogPosNat hlp) (encloses_ofNat (p * (p - 1))) hv
     have hcast : ((p * (p - 1) : ℕ) : ℝ) = (p : ℝ) * ((p : ℝ) - 1) := by
@@ -225,7 +223,7 @@ theorem mertensWeightedBlockEval_sound {start n : ℕ} {v : NIV}
     subst v
     simpa using encloses_ofNat 0
   | succ n ih =>
-    simp only [mertensWeightedBlockEval, Option.bind_eq_bind, Option.bind_eq_some'] at he
+    simp only [mertensWeightedBlockEval, Option.bind_eq_bind, Option.bind_eq_some_iff] at he
     obtain ⟨a, ha, b, hb, hv⟩ := he
     cases Option.some.inj hv
     simpa only [Finset.sum_range_succ] using

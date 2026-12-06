@@ -28,7 +28,7 @@ theorem intervalPrimeCount_le_shifted {x y W : ℝ} (hW : 0 ≤ W)
   have hr : intervalPrimeCount x y ≤ intervalPrimeCount W y + (⌊W⌋₊ : ℝ) := by
     unfold intervalPrimeCount
     exact_mod_cast hn
-  exact hr.trans (add_le_add_left (Nat.floor_le hW) _)
+  exact hr.trans (add_le_add_right (Nat.floor_le hW) _)
 
 theorem analyticLevel_le_sqrt {y : ℝ} (hy : 0 ≤ y) :
     analyticLevel y ≤ Real.sqrt y := by
@@ -44,6 +44,6 @@ theorem primeCounting_analytic_with_origin_error {x y : ℝ} (hy : 1620000000000
   by_cases hx : analyticLevel y ≤ x
   · exact (primeCounting_analytic_far_origin hy hx).trans (le_add_of_nonneg_right hW)
   · exact (intervalPrimeCount_le_shifted hW (le_of_not_ge hx) (by linarith)).trans
-      (add_le_add_right (primeCounting_analytic_far_origin hy le_rfl) _)
+      (add_le_add_left (primeCounting_analytic_far_origin hy le_rfl) _)
 
 end BrunTitchmarsh

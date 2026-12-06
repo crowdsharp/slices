@@ -45,7 +45,7 @@ theorem primeCounting_infinite_window_envelope {W x y : ℝ} (hW : 100000000 ≤
     (infinite_window_denominator_pos hW) (normalizedJ_infinite_window hW)
     (normalizedUpsilon_infinite_window hW)
   apply h.trans
-  apply add_le_add_left
+  apply add_le_add_right
   have hn : 0 ≤ W^2 / (Real.log W + 26427 / 10000)^2 := div_nonneg (sq_nonneg _) (sq_nonneg _)
   calc
     _ = ((106 / 35 : ℝ) * (103173 / 100000)^2) *

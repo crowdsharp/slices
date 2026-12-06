@@ -13,7 +13,7 @@ theorem inverseSquareEulerFactor_pos (M : ℕ) : 0 < inverseSquareEulerFactor M 
   positivity
 
 theorem inverseSquareEulerFactor_le_one (M : ℕ) : inverseSquareEulerFactor M ≤ 1 := by
-  apply prod_le_one
+  apply Finset.prod_le_one₀
   · intro p hp
     positivity
   · intro p hp
@@ -28,7 +28,7 @@ theorem inverseSquareEulerFactor_antitone_dvd {M N : ℕ} (hN : 0 < N) (hMN : M 
   calc
     _ ≤ 1 * (∏ p ∈ M.primeFactors, (1 + 1 / (p : ℝ)^2)⁻¹) := by
       apply mul_le_mul_of_nonneg_right
-      · apply prod_le_one
+      · apply Finset.prod_le_one₀
         · intro p hp
           positivity
         · intro p hp

@@ -57,8 +57,7 @@ theorem mertensZetaPoleReal_deriv_one : deriv mertensZetaPoleReal 1 = Real.euler
     filter_upwards [self_mem_nhdsWithin] with s hs
     have hs' : 1 < s := hs
     rw [slope_def_field, mertensZetaPoleReal_one, mertensZetaPoleReal_right hs']
-    field_simp [sub_ne_zero.mpr (ne_of_gt hs')]
-    ring
+    field_simp [sub_ne_zero.mpr (ne_of_gt hs')] <;> ring
   exact tendsto_nhds_unique (hl.congr' heq) mertensDirichletZeta_regularized_tendsto
 
 theorem mertensZetaPoleReal_log_right {s : ℝ} (hs : 1 < s) :
@@ -82,7 +81,7 @@ theorem mertensWeightedDirichlet_regularized_identity {s : ℝ} (hs : 1 < s) :
   have hh := hg.add (mertensDirichletCorrection_tsum_hasDeriv hs)
   have he : (fun t => Real.log (mertensZetaPoleReal t)) =ᶠ[𝓝 s]
       (fun t => Real.log (t-1)+mertensPrimeDirichletSum t+∑' p, mertensDirichletCorrection t p) := by
-    filter_upwards [isOpen_Ioi.mem_nhds hs] with t ht
+    filter_upwards [isOpen_Ioi.mem_nhds (show s ∈ Ioi (1:ℝ) from hs)] with t ht
     exact mertensZetaPoleReal_log_right ht
   have h := hf.unique (hh.congr_of_eventuallyEq he)
   dsimp only [id_eq] at h

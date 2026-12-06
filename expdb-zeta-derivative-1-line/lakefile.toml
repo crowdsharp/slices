@@ -1,0 +1,13 @@
+name = "crowdsharp_slice"
+defaultTargets = ["SharpBoundsTarget"]
+moreLeanArgs = ["--trust=0", "-s262144", "-DmaxRecDepth=200000"]
+weakLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SharpBoundsTarget"
+roots = ["SharpBoundsTarget", "JacobsthalFormal.MertensDirichletCorrectionV224", "JacobsthalFormal.MertensDirichletEulerV224", "JacobsthalFormal.MertensInfiniteCorrectionV224", "JacobsthalFormal.SupportAbelBoundsV215", "JacobsthalFormal.SupportAbelIdentityV215", "JacobsthalFormal.SupportPrimeHarmonicV215", "JacobsthalFormal.ZetaDirichletPhaseV224", "JacobsthalFormal.ZetaEulerCellV224", "JacobsthalFormal.ZetaEulerContinuationV224", "JacobsthalFormal.ZetaExplicitRightHalfPlaneV224", "JacobsthalFormal.ZetaLogDerivativePositivityV224"]

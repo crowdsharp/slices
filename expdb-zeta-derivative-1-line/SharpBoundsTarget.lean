@@ -1,14 +1,16 @@
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.NumberTheory.Harmonic.Bounds
 import JacobsthalFormal.ZetaEulerContinuationV224
 /- SharpBounds Locked Spec: expdb-zeta-derivative-1-line
    Explicit 1-Line Derivative Bound |zeta'(1 + it)| <= C * (log t)^2
    Formula: |zeta'(1 + it)| <= C * (log t)^2  (all t >= 3)
    Domain:  Trudgian / Patel explicit 1-line derivative bound -/
-import Mathlib
+import Mathlib.Tactic
 
 namespace SharpBounds
 
 /-- Canonical target predicate for `expdb-zeta-derivative-1-line` (audit & refine Mathlib signature before unlocking). -/
-def ExpdbZetaDerivative1LineBound (C actual : ℝ) : Prop :=
+def ExpdbZetaDerivative1LineBoundAt (C actual : ℝ) : Prop :=
   actual ≤ C
 
 end SharpBounds
@@ -103,7 +105,7 @@ theorem zeta_log_bound_near_one {t : ℝ} {s : ℂ} (ht : 3 ≤ t)
       have hnR : (n : ℝ) + 1 ≤ (N : ℝ) + 1 := by
         exact_mod_cast (show n + 1 ≤ N + 1 from Nat.succ_le_succ (Finset.mem_range.mp hn).le)
       have hnp : 0 < (n : ℝ) + 1 := by positivity
-      have hc := Complex.abs_cpow_eq_rpow_re_of_pos hnp (-s)
+      have hc := Complex.norm_cpow_eq_rpow_re_of_pos hnp (-s)
       simp only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one, Complex.neg_re] at hc
       rw [hc, show -s.re = (1 - s.re) + (-1) by ring,
         Real.rpow_add hnp, Real.rpow_neg_one]
@@ -115,7 +117,7 @@ theorem zeta_log_bound_near_one {t : ℝ} {s : ℂ} (ht : 3 ≤ t)
       simp [harmonic, one_div]
     rw [hh]
     exact mul_le_mul_of_nonneg_left ((harmonic_le_one_add_log N).trans
-      (add_le_add_left (log_bound hN0 (by linarith)) _)) (by norm_num)
+      (add_le_add le_rfl (log_bound hN0 (by linarith)))) (by norm_num)
   let K := ‖s - 1‖ * ‖s‖ / t
   have term_bound (k : ℕ) : ‖zetaEulerCell (k + N) s‖ ≤ K * (k + 1 : ℝ) ^ (-(5 / 4 : ℝ)) := by
     let a := (k : ℝ) + N + 1
@@ -156,12 +158,12 @@ theorem zeta_log_bound_near_one {t : ℝ} {s : ℂ} (ht : 3 ≤ t)
         rw [mul_div_assoc]
         nlinarith only [mul_le_mul_of_nonneg_left hq (norm_nonneg (s - 1))]
   have hpower : ‖(N + 1 : ℂ) ^ (1 - s)‖ ≤ 3 := by
-    have hc := Complex.abs_cpow_eq_rpow_re_of_pos (show 0 < (N : ℝ) + 1 by positivity) (1 - s)
+    have hc := Complex.norm_cpow_eq_rpow_re_of_pos (show 0 < (N : ℝ) + 1 by positivity) (1 - s)
     simp only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one, Complex.sub_re, Complex.one_re] at hc
     rw [hc]
     exact rpow_bound (by linarith only [hN0]) le_rfl
   have herr : ‖riemannZeta s - P‖ ≤ 13 := by
-    apply (mul_le_mul_left hd).mp
+    apply (mul_le_mul_iff_right₀ hd).mp
     rw [← norm_mul, show (s - 1) * (riemannZeta s - P) = _ from zeta_truncation_identity N hs hne]
     exact (norm_add_le _ _).trans (by linarith only [hpower, htail, hpole])
   have h := norm_add_le (riemannZeta s - P) P
@@ -229,11 +231,26 @@ structure ZetaDerivativeOneLineCertificate where
 
 def checkedZetaDerivative : ZetaDerivativeOneLineCertificate := ⟨100, @oneLine_zeta_derivative_bound⟩
 
-theorem target_bound : ExpdbZetaDerivative1LineBound 100 checkedZetaDerivative.coefficient := by
+theorem derivative_bound_at : ExpdbZetaDerivative1LineBoundAt 100 checkedZetaDerivative.coefficient := by
   exact le_rfl
 
 end SharpBounds
 
+#print axioms SharpBounds.derivative_bound_at
+
+
+
+namespace SharpBounds
+
+/-- Airtight Mathlib-bound spec: explicit 1-line derivative upper bound `|ζ'(1 + i t)| ≤ C * (log t)²`
+    for all `t ≥ 3`. -/
+def ExpdbZetaDerivative1LineBound (C : ℝ) : Prop :=
+  ∀ t : ℝ, 3 ≤ t → ‖deriv riemannZeta (1 + Complex.I * t)‖ ≤ C * (Real.log t) ^ 2
+
+end SharpBounds
+
+theorem SharpBounds.target_bound : SharpBounds.ExpdbZetaDerivative1LineBound 100 := by
+  intro t ht
+  simpa only [SharpBounds.zetaOnePoint] using SharpBounds.oneLine_zeta_derivative_bound ht
+
 #print axioms SharpBounds.target_bound
-
-

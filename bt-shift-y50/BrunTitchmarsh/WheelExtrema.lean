@@ -22,7 +22,7 @@ theorem scaledError_le_max {Q : ℕ} (hQ : 0 < Q) (N : ℕ) :
   apply Int.toNat_le.mp
   have h := Finset.le_sup (f := fun a => (scaledError Q a).toNat)
     (mem_range.mpr (Nat.mod_lt N hQ))
-  simpa only [scaledError_mod] using h
+  simpa only [scaledError_mod, maxScaledPrefix] using h
 
 theorem maxScaledPrefix_attained {Q : ℕ} (hQ : 0 < Q) :
     ∃ a < Q, scaledError Q a = (maxScaledPrefix Q : ℤ) := by
@@ -126,6 +126,6 @@ theorem maxScaledPrefix_of_certificate {Q : ℕ} {hi : ℤ} {a : ℕ}
     intro b hb
     exact Int.toNat_le_toNat (hc ⟨b, mem_range.mp hb⟩)
   · have h := Finset.le_sup (f := fun b => (scaledError Q b).toNat) (mem_range.mpr ha)
-    simpa only [he] using h
+    simpa only [he, maxScaledPrefix] using h
 
 end BrunTitchmarsh

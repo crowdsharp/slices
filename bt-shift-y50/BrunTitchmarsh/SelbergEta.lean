@@ -61,7 +61,7 @@ theorem jSum_210_small {X : ℝ} (hX : 1 ≤ X) (hX4 : X ≤ 4) : jSum 210 X = 1
     constructor
     · rintro ⟨hn, _, hc⟩
       have hn4 : n ≤ 4 := hn.trans hN4
-      interval_cases n <;> norm_num at hc ⊢
+      interval_cases n <;> norm_num at *
     · rintro rfl
       exact ⟨hN1, squarefree_one, Nat.coprime_one_left _⟩
   simp [jSum, hs, selbergJ]
@@ -91,7 +91,7 @@ theorem jSum_210_eta_error_le_four {X : ℝ} (hX : 1 ≤ X) (hX4 : X ≤ 4) :
     _ = |(1 - (8 / 35 : ℝ) * (Real.log 4 + selbergEta 210)) +
         (8 / 35 : ℝ) * (Real.log 4 - Real.log X)| := by congr 1; ring
     _ ≤ |1 - (8 / 35 : ℝ) * (Real.log 4 + selbergEta 210)| +
-        |(8 / 35 : ℝ) * (Real.log 4 - Real.log X)| := abs_add _ _
+        |(8 / 35 : ℝ) * (Real.log 4 - Real.log X)| := abs_add_le _ _
     _ ≤ (87 / 40 : ℝ) + (8 / 35 : ℝ) * (4 / X - 1) := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hlog0)]
       apply add_le_add

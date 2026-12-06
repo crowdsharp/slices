@@ -31,7 +31,7 @@ theorem encloses_harmonicAccEval {start count : ℕ} {v out : NIV}
     subst out
     simpa using hv
   | succ count ih =>
-    simp only [harmonicAccEval, Option.bind_eq_bind, Option.bind_eq_some'] at hev
+    simp only [harmonicAccEval, Option.bind_eq_bind, Option.bind_eq_some_iff] at hev
     rcases hev with ⟨f, hf, he⟩
     have hnext : Encloses (NIV.add v f) (harmonic (start + 1) : ℝ) := by
       have h := encloses_add hv (encloses_frac hf)
@@ -49,7 +49,11 @@ private theorem log_le_trap {x : ℝ} (hx : 1 ≤ x) : Real.log x ≤ (x - 1/x)/
     have hy0 : 0 < y := by linarith
     have hi := (hasDerivAt_const y (1:ℝ)).div (hasDerivAt_id y) hy0.ne'
     have h := (((hasDerivAt_id y).sub hi).div_const 2).sub ((hasDerivAt_id y).log hy0.ne')
-    convert h using 1 <;> dsimp [logTrapErr] <;> field_simp <;> ring
+    convert h using 1
+    · funext z
+      rfl
+    · simp only [id_eq, zero_mul, one_mul, zero_sub]
+      field_simp [hy0.ne'] <;> ring
   have hmono : MonotoneOn logTrapErr (Ici 1) := by
     apply monotoneOn_of_hasDerivWithinAt_nonneg
       (f' := fun y => (y - 1)^2 / (2 * y^2)) (convex_Ici 1)
@@ -85,7 +89,8 @@ theorem eulerMidSeq_le_euler (n : ℕ) : eulerMidSeq n ≤ Real.eulerMascheroniC
         tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
       simpa only [mul_zero, zero_mul, div_eq_mul_inv, mul_inv_rev, one_mul, mul_comm] using
         hi.const_mul (1/2:ℝ)
-    simpa only [eulerMidSeq, sub_zero] using Real.tendsto_harmonic_sub_log.sub ht
+    unfold eulerMidSeq
+    simpa only [sub_zero] using Real.tendsto_harmonic_sub_log.sub ht
   exact hmono.ge_of_tendsto htend n
 
 end
@@ -115,7 +120,7 @@ noncomputable section
 theorem encloses_eulerSeq1024Eval {out : NIV} (hev : eulerSeq1024Eval = some out) :
     Encloses out ((harmonic 1024 : ℝ) - Real.log 1024) := by
   unfold eulerSeq1024Eval at hev
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hev
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hev
   rcases hev with ⟨h, hh, hout⟩
   have hh' := encloses_harmonicAccEval
     (show Encloses (NIV.ofNat 0) (harmonic 0 : ℝ) by simpa using encloses_ofNat 0) hh
@@ -138,7 +143,7 @@ theorem eulerMascheroni_bounds_pure :
       have hv : 577215000000000000 < v.lo := by simpa [he] using hc
       have hr : (577215000000000000:ℝ) < (v.lo:ℝ) := by exact_mod_cast hv
       unfold eulerMid1024Eval at he
-      simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+      simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
       rcases he with ⟨s, hs, f, hf, hout⟩
       have hmid := encloses_sub (encloses_eulerSeq1024Eval hs) (encloses_frac hf) hout
       norm_num only [Nat.cast_one, Nat.cast_ofNat] at hmid
@@ -301,7 +306,7 @@ theorem mertensWeightedCorrection_tail47_upper :
 theorem mertensWeightedConstant_bounds :
     -(13665/10000:ℝ) < mertensWeightedConstant ∧
       mertensWeightedConstant < -(13138/10000:ℝ) := by
-  have hsplit := sum_add_tsum_nat_add 48 mertensWeightedCorrection_summable
+  have hsplit := mertensWeightedCorrection_summable.sum_add_tsum_nat_add 48
   have hpref : (∑ p ∈ Finset.range 48, mertensWeightedCorrection p) = primePowerCorrection 47 := by
     simpa using mertensWeightedCorrection_prefix 47
   rw [hpref] at hsplit

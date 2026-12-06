@@ -93,8 +93,8 @@ theorem zetaEulerRegularized_eq_right {s : ℂ} (hs : 1 < s.re) :
     convert h using 1
     ext N
     simpa only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
-      Complex.sub_re, Complex.one_re, neg_sub] using
-      Complex.abs_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (1-s)
+      Complex.sub_re, Complex.one_re, neg_sub, Function.comp_apply] using
+      Complex.norm_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (1-s)
   have hsum : Summable (fun n : ℕ => (n+1:ℂ)^(-s)) := by
     have h := (summable_nat_add_iff 1).mpr (Complex.summable_one_div_nat_cpow.mpr hs)
     simpa only [Nat.cast_add, Nat.cast_one, one_div, ← Complex.cpow_neg] using h
@@ -120,9 +120,11 @@ theorem zetaEulerRegularized_eq_poleRemoved {s : ℂ} (hs : 0 < s.re) :
   have hB : AnalyticOnNhd ℂ zetaPoleRemoved U := fun z _ => zetaPoleRemoved_differentiable.analyticAt z
   have hconn : IsPreconnected U := by
     exact ((convex_Ioi (0:ℝ)).linear_preimage Complex.reLm).isPreconnected
+  have hU₁ : IsOpen {z : ℂ | 1 < z.re} :=
+    isOpen_lt continuous_const Complex.continuous_re
   have he : zetaEulerRegularized =ᶠ[𝓝 (2:ℂ)] zetaPoleRemoved := by
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show (1:ℝ) < (2:ℂ).re by norm_num)] with z hz
+    filter_upwards [hU₁.mem_nhds
+      (show (2:ℂ) ∈ {z : ℂ | 1 < z.re} by norm_num)] with z hz
     exact zetaEulerRegularized_eq_right hz
   exact hA.eqOn_of_preconnected_of_eventuallyEq hB hconn (by norm_num [U] : (2:ℂ) ∈ U) he hs
 

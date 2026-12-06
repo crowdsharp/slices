@@ -48,7 +48,7 @@ theorem mertensDirichletWeightedCorrection_bounds {s : ℝ} (hs : 1 ≤ s) (p : 
         _ ≤ Real.log (p:ℝ)*(1/(p:ℝ))^2/(1-1/(p:ℝ)) :=
           div_le_div_of_nonneg_left (mul_nonneg hlog (sq_nonneg _)) hden
             (by linarith [h.2.1])
-        _ = _ := by field_simp; ring
+        _ = _ := by field_simp <;> ring
   · exact ⟨le_rfl,le_rfl⟩
 
 theorem mertensDirichletWeightedCorrection_summable {s : ℝ} (hs : 1 ≤ s) :
@@ -90,7 +90,7 @@ theorem mertensDirichletCorrection_hasDeriv {s : ℝ} (hs : 1 ≤ s) (p : ℕ) :
     have hx : HasDerivAt (fun x : ℝ => (p:ℝ)^(-x))
         (-((p:ℝ)^(-s)*Real.log (p:ℝ))) s := by
       convert (hasDerivAt_const s (p:ℝ)).rpow (hasDerivAt_id s).neg hp0 using 1 <;>
-        simp only [zero_mul, neg_mul, one_mul, zero_add, id_eq]
+        simp only [zero_mul, neg_mul, one_mul, zero_add, Pi.neg_apply, id_eq]
     simp only [mertensDirichletCorrection, mertensDirichletWeightedCorrection, if_pos hp]
     convert (((hx.const_sub 1).log hden).neg).sub hx using 1
     field_simp
@@ -120,7 +120,9 @@ theorem mertensDirichletCorrection_deriv_tendsto_one :
       (𝓝[>] 1) (𝓝 (-(∑' p : ℕ, mertensWeightedCorrection p))) := by
   have h := ((mertensDirichletWeightedCorrection_tsum_continuousOn.continuousWithinAt
     (show (1:ℝ) ∈ Ici 1 by simp)).mono Ioi_subset_Ici_self).neg
-  simp only [ContinuousWithinAt, mertensDirichletWeightedCorrection_one] at h
+  change Tendsto (fun s : ℝ => -(∑' p, mertensDirichletWeightedCorrection s p))
+    (𝓝[>] 1) (𝓝 (-(∑' p, mertensDirichletWeightedCorrection 1 p))) at h
+  simp only [mertensDirichletWeightedCorrection_one] at h
   apply h.congr'
   filter_upwards [self_mem_nhdsWithin] with s hs
   exact (mertensDirichletCorrection_tsum_hasDeriv hs).deriv.symm
@@ -158,8 +160,8 @@ theorem mertensDirichletCorrection_boundary_lipschitz {s : ℝ} (hs : 1 ≤ s) :
     intro x hx
     rw [norm_neg, Real.norm_eq_abs, abs_of_nonneg (tsum_nonneg
       (fun p => (mertensDirichletWeightedCorrection_bounds hx.1 p).1))]
-    exact (tsum_le_tsum (fun p => (mertensDirichletWeightedCorrection_bounds hx.1 p).2)
-      (mertensDirichletWeightedCorrection_summable hx.1)
+    exact ((mertensDirichletWeightedCorrection_summable hx.1).tsum_le_tsum
+      (fun p => (mertensDirichletWeightedCorrection_bounds hx.1 p).2)
       mertensWeightedCorrection_summable).trans mertensWeightedCorrection_tsum_upper
   have h := norm_image_sub_le_of_norm_deriv_le_segment' hf hb s ⟨hs,le_rfl⟩
   simpa only [Real.norm_eq_abs, mertensDirichletCorrection_one,

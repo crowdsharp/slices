@@ -31,14 +31,14 @@ theorem weighted_kernel_integrable_two_exp {a : ℝ} (ha : 2*Real.exp 1 ≤ a) :
   have hR : |mertensWeightedRemainder t| ≤ K := by
     calc
       _ = |(mertensWeightedRemainder t-mertensWeightedConstant)+mertensWeightedConstant| := by ring_nf
-      _ ≤ |mertensWeightedRemainder t-mertensWeightedConstant|+|mertensWeightedConstant| := abs_add _ _
+      _ ≤ |mertensWeightedRemainder t-mertensWeightedConstant|+|mertensWeightedConstant| := abs_add_le _ _
       _ ≤ 6*primeThetaLogDecayConstantSharp/(Real.log t)^2 + |mertensWeightedConstant| :=
-        add_le_add_right (mertensWeightedRemainder_series_error_bound_sharp (ha.trans ht.le)) _
-      _ ≤ K := add_le_add_right
+        add_le_add (mertensWeightedRemainder_series_error_bound_sharp (ha.trans ht.le)) le_rfl
+      _ ≤ K := add_le_add
         (div_le_div_of_nonneg_left (mul_nonneg (by norm_num) primeThetaLogDecayConstantSharp_pos.le)
-          (pow_pos (Real.log_pos ha1) 2) hlog2) _
+          (pow_pos (Real.log_pos ha1) 2) hlog2) le_rfl
   have hk := mertensLogTailKernel_nonneg ht1
-  simpa only [Real.norm_eq_abs,abs_mul,abs_of_nonneg hk] using
+  simpa only [Real.norm_eq_abs,Pi.mul_apply,abs_mul,abs_of_nonneg hk] using
     mul_le_mul_of_nonneg_right hR hk
 
 /-- The finite Abel identity and its proved limiting terms give the all-x tail. -/
@@ -72,9 +72,8 @@ theorem mertensPrimeError_shifted_tail_identity_two_exp {a : ℝ}
   have ha1 := start_gt_one ha
   have hi := integral_sub (weighted_kernel_integrable_two_exp ha)
     ((mertensLogTailKernel_integrable ha1).const_mul c)
-  simp only [Pi.sub_apply] at hi
   simp_rw [sub_mul]
-  rw [hi,integral_mul_left,mertensLogTailKernel_integral ha1]
+  rw [hi,MeasureTheory.integral_const_mul,mertensLogTailKernel_integral ha1]
   rw [mertensPrimeError_tail_identity_two_exp ha]
   ring
 
@@ -89,7 +88,7 @@ theorem harmonic_bound_of_weighted_rate_two_exp {a c K : ℝ}
       K/(2*(Real.log a)^2) := by
     have h := norm_integral_le_of_norm_le ((mertensLogCubicKernel_integrable ha1).const_mul K)
       (f := fun t => (mertensWeightedRemainder t-c)*mertensLogTailKernel t) ?_
-    · rw [integral_mul_left,mertensLogCubicKernel_integral ha1] at h
+    · rw [MeasureTheory.integral_const_mul,mertensLogCubicKernel_integral ha1] at h
       simpa only [Real.norm_eq_abs,mul_one_div] using h
     · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
       have hk := mertensLogTailKernel_nonneg (ha1.trans ht)

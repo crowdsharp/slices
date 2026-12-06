@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Fin
 import BrunTitchmarsh.LargePrimeData
 import Mathlib.Tactic.FinCases
 

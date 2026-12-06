@@ -5,6 +5,7 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 /-! The actual smoothed zeta integrand with its simple pole removed analytically.
 The coefficient of 1/(s-1) is computed as x/2. -/
 set_option autoImplicit false
+set_option maxHeartbeats 1000000
 namespace JacobsthalFormal
 open Set Filter
 open scoped Topology
@@ -21,8 +22,12 @@ theorem perronComplexMultiplier_differentiableAt (x : ℝ) {s : ℂ} (hs : 0 < s
     have := congrArg Complex.re h
     simp only [Complex.add_re, Complex.one_re, Complex.zero_re] at this
     linarith
-  exact (differentiableAt_id.mul_const (Real.log x : ℂ)).cexp.div
-    (differentiableAt_id.mul (differentiableAt_id.add_const 1)) (mul_ne_zero hn hn1)
+  unfold perronComplexMultiplier
+  have hnum : DifferentiableAt ℂ (fun z : ℂ => Complex.exp (z * (Real.log x : ℂ))) s :=
+    (differentiableAt_id.mul_const (Real.log x : ℂ)).cexp
+  have hden : DifferentiableAt ℂ (fun z : ℂ => z * (z + 1)) s :=
+    differentiableAt_id.mul (differentiableAt_id.add_const 1)
+  exact hnum.div hden (mul_ne_zero hn hn1)
 
 theorem perronComplexMultiplier_one {x : ℝ} (hx : 0 < x) :
     perronComplexMultiplier x 1 = (x : ℂ)/2 := by
@@ -88,8 +93,7 @@ theorem zetaPerronFunction_residue_one {x : ℝ} (hx : 0 < x) :
   filter_upwards [he.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with s hsn hs
   have hs' : s ≠ 1 := hs
   rw [zetaPerronFunction_pole_decomposition hx hs' hsn]
-  field_simp [sub_ne_zero.mpr hs']
-  ring
+  field_simp [sub_ne_zero.mpr hs'] <;> ring
 
 end
 end JacobsthalFormal

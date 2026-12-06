@@ -37,7 +37,9 @@ private theorem weighted_window {a b : ℝ} (hab : a ≤ b) :
 private theorem reciprocal_deriv {t : ℝ} (ht : t ≠ 0) :
     HasDerivAt (fun x : ℝ => 1/x) (-1/t^2) t := by
   convert (hasDerivAt_const t (1:ℝ)).div (hasDerivAt_id t) ht using 1
-  simp
+  · funext x
+    rfl
+  · simp
 
 /-- Exact finite Abel identity, retaining real endpoint errors. -/
 theorem mertensWeightedRemainder_theta_identity {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :

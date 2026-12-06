@@ -1,4 +1,4 @@
-import JacobsthalFormal.Mod6WheelEvaluatorV227
+import GammaHarmonicCertificate
 set_option autoImplicit false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 16000000

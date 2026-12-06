@@ -34,7 +34,7 @@ theorem mertensPrimeLaplaceTerm_integral {ε : ℝ} (hε : 0 < ε) (p : ℕ) :
     have he : Ioi (0:ℝ) ∩ Ioi (ε*Real.log p) = Ioi (ε*Real.log p) :=
       inter_eq_right.mpr (Ioi_subset_Ioi ha)
     simp only [mertensPrimeLaplaceTerm, setIntegral_indicator measurableSet_Ioi, he,
-      integral_mul_left, integral_exp_neg_Ioi, supportPrimeReciprocal,
+      MeasureTheory.integral_const_mul, integral_exp_neg_Ioi, supportPrimeReciprocal,
       mertensPrimeDirichletTerm, if_pos hp]
     have hpow : Real.exp (-(ε*Real.log p)) = (p:ℝ)^(-ε) := by
       rw [Real.rpow_def_of_pos hp0]
@@ -62,7 +62,7 @@ theorem mertensPrimeLaplaceTerm_tsum {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
         simpa only [Finset.mem_range, N, Nat.lt_ceil] using hp
       have ht : x ∉ Ioi (ε*Real.log p) := by
         simpa only [mem_Ioi, threshold_iff hε hprime x] using hn
-      exact Set.indicator_of_not_mem ht _
+      exact Set.indicator_of_notMem ht _
     · simp [mertensPrimeLaplaceTerm, supportPrimeReciprocal, hprime]
   rw [tsum_eq_sum hzero]
   unfold mertensPrimeHarmonicBelow mertensPrimeHarmonicPrefix

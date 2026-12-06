@@ -51,9 +51,8 @@ theorem mertensPrimeDirichletTerm_hasDeriv (s : ℝ) (p : ℕ) :
   unfold mertensPrimeDirichletTerm mertensWeightedDirichletTerm
   split_ifs with hp
   · have hp0 : (0:ℝ) < p := by exact_mod_cast hp.pos
-    convert (hasDerivAt_const s (p:ℝ)).rpow (hasDerivAt_id s).neg hp0 using 1
-    simp only [zero_mul, zero_add, neg_mul, one_mul, id_eq]
-    ring
+    convert (hasDerivAt_const s (p:ℝ)).rpow (hasDerivAt_id s).neg hp0 using 1 <;>
+      simp only [zero_mul, zero_add, neg_mul, one_mul, Pi.neg_apply, id_eq] <;> ring
   · simpa using hasDerivAt_const s (0:ℝ)
 
 /-- The derivative series has a summable uniform majorant on a neighborhood
@@ -70,7 +69,8 @@ theorem mertensPrimeDirichletSum_hasDeriv {s : ℝ} (hs : 1 < s) :
       rw [norm_neg, Real.norm_eq_abs, abs_of_nonneg (mertensWeightedDirichletTerm_nonneg y p)]
       exact mertensWeightedDirichletTerm_antitone p hy.le)
     (show s ∈ Ioi a from has) (mertensPrimeDirichletTerm_summable hs) has
-  simpa only [tsum_neg, mertensPrimeDirichletSum, mertensWeightedDirichletSum] using h
+  unfold mertensPrimeDirichletSum mertensWeightedDirichletSum
+  simpa only [tsum_neg] using h
 
 end
 end JacobsthalFormal

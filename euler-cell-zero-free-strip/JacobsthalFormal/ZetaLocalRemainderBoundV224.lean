@@ -64,7 +64,7 @@ theorem zetaLocalAnalyticRemainder_log_bound (t : ℝ) {z : ℂ}
     ‖zetaLocalAnalyticRemainder ((2:ℂ)+Complex.I*t) z‖ ≤
       (288+(5/4:ℝ)/Real.log (6/5))*Real.log (2*(1+3*(|t|+3)*(|t|+4))) := by
   have h := (zetaLocalAnalyticRemainder_norm_reduction t hz).trans
-    (add_le_add_right (zetaReflectedFunction_logDerivative_bound t hz) _)
+    (add_le_add (zetaReflectedFunction_logDerivative_bound t hz) le_rfl)
   convert h using 1 <;> ring
 
 /-- An explicit error estimate for the actual local zero expansion of -zeta'/zeta. -/
@@ -88,7 +88,7 @@ theorem zetaNegativeLogDerivative_local_real_error_bound (t : ℝ) {z : ℂ}
         (zetaZeroMultiplicity a:ℂ)/(z-a)).re| ≤
       (288+(5/4:ℝ)/Real.log (6/5))*Real.log (2*(1+3*(|t|+3)*(|t|+4))) := by
   have h := zetaNegativeLogDerivative_local_error_bound t hz hp hn
-  exact (Complex.abs_re_le_abs _).trans h
+  exact (Complex.abs_re_le_norm _).trans h
 
 end
 end JacobsthalFormal

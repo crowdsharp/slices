@@ -83,7 +83,7 @@ theorem squarefreeCount_error_of_wheel {M : ℕ} (hM : M ≠ 0) {B : ℝ} (hB : 
     ((Real.le_sqrt (by norm_num) hX0).mpr (by simpa using hX))
   have hS : S = ∑ b ∈ range (N + 1), wheelMoebius M b / (b : ℝ) ^ 2 := by
     dsimp [S]
-    rw [← Nat.Ico_succ_right, sum_Ico_eq_sub _ (by omega)]
+    rw [← Finset.Ico_add_one_right_eq_Icc, sum_Ico_eq_sub _ (by omega)]
     simp
   have hsplit : S + T = ∑' d : ℕ, wheelMoebius M d / (d : ℝ) ^ 2 := by
     rw [hS]

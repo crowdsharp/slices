@@ -43,7 +43,7 @@ theorem zetaLocalZero_separation {s a : ℂ}
     zetaZeroFreeWidth s.im/4 ≤ ‖s-a‖ := by
   have hmem := (mem_zetaDiskZeros _ a _).mp ha
   have him : |a.im-s.im| ≤ 2 := by
-    have h := (Complex.abs_im_le_abs (a-((2:ℂ)+Complex.I*s.im))).trans
+    have h := (Complex.abs_im_le_norm (a-((2:ℂ)+Complex.I*s.im))).trans
       (mem_closedBall_iff_norm.mp hmem.1)
     simp only [Complex.sub_im, Complex.add_im, Complex.im_ofNat, Complex.mul_im,
       Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
@@ -51,7 +51,7 @@ theorem zetaLocalZero_separation {s a : ℂ}
     linarith
   have hw := zetaZeroFreeWidth_nearby him
   have hz := zetaZero_re_lt_strip_boundary hmem.2.1 hmem.2.2
-  have hr := Complex.re_le_abs (s-a)
+  have hr := Complex.re_le_norm (s-a)
   simp only [Complex.sub_re] at hr
   change s.re-a.re ≤ ‖s-a‖ at hr
   linarith

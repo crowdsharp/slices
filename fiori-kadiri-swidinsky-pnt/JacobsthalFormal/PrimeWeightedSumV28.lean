@@ -65,7 +65,7 @@ theorem prime_weighted_sum_le_log_add (n : ℕ) (hn : 0 < n) :
     have hpow : (Nat.factorial n:ℝ) ≤ (n:ℝ)^n := by exact_mod_cast Nat.factorial_le_pow n
     exact (Real.log_le_log hp hpow).trans_eq (Real.log_pow (n:ℝ) n)
   have hn0 : (0:ℝ) < n := by exact_mod_cast hn
-  apply (mul_le_mul_left hn0).mp
+  apply (mul_le_mul_iff_right₀ hn0).mp
   nlinarith
 end
 end JacobsthalFormal

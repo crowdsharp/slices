@@ -13,7 +13,7 @@ def squarefreeProducts (W : ℕ) : List ℕ → List ℕ
 
 theorem squarefree_eq_one_of_no_primeFactors {n : ℕ} (hn : Squarefree n)
     (hp : ∀ p ∈ n.primeFactors, False) : n = 1 := by
-  have he : n.primeFactors = ∅ := Finset.eq_empty_iff_forall_not_mem.mpr hp
+  have he : n.primeFactors = ∅ := by ext p; simp only [Finset.notMem_empty, iff_false]; exact hp p
   have h := Nat.prod_primeFactors_of_squarefree hn
   simpa [he] using h.symm
 
@@ -98,8 +98,9 @@ theorem squarefreeProducts_nodup {ps : List ℕ} (hps : ∀ p ∈ ps, p.Prime)
     obtain ⟨hn, htail⟩ := List.nodup_cons.mp hnd
     rw [squarefreeProducts, List.nodup_append]
     refine ⟨ih ht htail W, (ih ht htail (W / p)).map (mul_right_injective₀ hp.ne_zero), ?_⟩
-    intro n hn1 hn2
-    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hn2
+    intro n hn1 j hj hnj
+    subst j
+    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hj
     obtain ⟨_, hsq, hf⟩ := (mem_squarefreeProducts ht htail W (p * m)).mp hn1
     exact hn (hf p (Nat.mem_primeFactors.mpr ⟨hp, dvd_mul_right p m, hsq.ne_zero⟩))
 

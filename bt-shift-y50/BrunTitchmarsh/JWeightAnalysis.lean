@@ -16,7 +16,7 @@ theorem jWeight_abs_le_convolutionWeight (M n : ℕ) :
   · rw [pmul_apply, pmul_apply, abs_mul, abs_mul]
     apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
     rw [prodPrimeFactors_apply hn, prodPrimeFactors_apply hn, abs_prod, abs_prod]
-    apply prod_le_prod (fun _ _ => abs_nonneg _)
+    apply Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _)
     intro p _
     rw [abs_div, abs_div]
     norm_num only [abs_neg, abs_one, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
@@ -72,8 +72,10 @@ theorem jWeight_hasSum_div_prime (M : ℕ) {p : ℕ} (hp : p.Prime) :
   · funext k
     simp [Nat.cast_pow, div_pow, div_eq_mul_inv]
   · split_ifs <;> try rfl
-    field_simp
-    ring
+    have hp2 : (p : ℝ) ^ 2 - 1 ≠ 0 := by nlinarith
+    have hp_sub : (p : ℝ) - 1 ≠ 0 := by linarith
+    have hp_add : 1 + 1 / (p : ℝ) ≠ 0 := by positivity
+    field_simp [hp0, hp2, hp_sub, hp_add] <;> ring
 
 
 /-- Signed Euler product with weighted convergence proved above. -/
@@ -105,7 +107,7 @@ theorem jWeight_local_factor_zeta {p : ℕ} (hp : p.Prime) :
   have hp0 : (p : ℝ) ≠ 0 := by positivity
   have hp2 : (p : ℝ) ^ 2 - 1 ≠ 0 := by nlinarith
   rw [reciprocal_power_factor_eq hp0]
-  field_simp
+  field_simp <;> ring
 
 theorem jWeight_sum_eq {M : ℕ} (hM : M ≠ 0) :
     (∑' d : ℕ, jWeight M d / d) = (Real.pi ^ 2 / 6) *
@@ -137,15 +139,13 @@ theorem squarefreeDensity_mul_jMean {M : ℕ} (hM : M ≠ 0) :
   calc
     _ = ∏ p ∈ M.primeFactors, ((1 + 1 / (p : ℝ))⁻¹ * (1 - 1 / (p : ℝ) ^ 2)) := by
       rw [prod_mul_distrib]
-      field_simp
-      ring
+      field_simp <;> ring
     _ = _ := by
       apply prod_congr rfl
       intro p hp
       have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).ne_zero
       have hplus : (p : ℝ) + 1 ≠ 0 := by positivity
       rw [reciprocal_one_add_inv_eq hp0]
-      field_simp
-      ring
+      field_simp <;> ring
 
 end BrunTitchmarsh

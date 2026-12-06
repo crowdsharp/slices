@@ -21,7 +21,7 @@ theorem wheelInterval_delete_prime {Q p : ℕ} (hp : p.Prime)
 theorem realCount_delete_prime {Q p : ℕ} (hp : p.Prime) (hcop : ¬p ∣ Q)
     {X : ℝ} (hX : 0 ≤ X) :
     realCount (Q * p) X = realCount Q X - realCount Q (X / p) := by
-  have hc := filter_card_add_filter_neg_card_eq_card
+  have hc := card_filter_add_card_filter_not
     (s := wheelInterval Q 0 X) (fun n => p ∣ n)
   rw [← wheelInterval_delete_prime hp (by norm_num) hX] at hc
   have hc' : (multipleCount (wheelInterval Q 0 X) p : ℝ) +

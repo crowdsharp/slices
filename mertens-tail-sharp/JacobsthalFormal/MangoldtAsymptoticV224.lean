@@ -24,8 +24,7 @@ theorem mangoldtSummatory_proportional_error {θ x : ℝ}
   apply hb.trans_eq
   unfold mangoldtUnsmoothingError mangoldtProportionalError
   rw [hm, hp]
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- For each fixed proportional window, its analytic error tends to zero. -/
 theorem mangoldtProportionalError_tendsto_zero {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) :
@@ -37,7 +36,8 @@ theorem mangoldtProportionalError_tendsto_zero {θ : ℝ} (hθ : 0 < θ) (hθ1 :
   have h := (((smoothedMangoldtDecayBound_tendsto_zero.comp hm).const_mul ((1-θ)^2)).add
     (smoothedMangoldtDecayBound_tendsto_zero.const_mul 2)).add
     ((smoothedMangoldtDecayBound_tendsto_zero.comp hp).const_mul ((1+θ)^2))
-  simpa only [mangoldtProportionalError, Function.comp_def, mul_zero, zero_add, zero_div]
+  unfold mangoldtProportionalError
+  simpa only [Function.comp_def, mul_zero, zero_add, zero_div]
     using h.div_const θ
 
 /-- The actual unsmoothed Mangoldt sum has main term x. -/

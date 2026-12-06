@@ -10,8 +10,7 @@ theorem optimized_denominator_bound {P y L D : ℝ} (hy : 0 ≤ y) (hD : 0 < D)
   apply hP.trans
   apply (le_div_iff₀ hD).mpr
   have hid : (y / L + y / (2 * L^2)) * D = y * ((2 * L + 1) * D) / (2 * L^2) := by
-    field_simp
-    ring
+    field_simp <;> ring
   rw [hid]
   apply (div_le_iff₀ (by positivity : 0 < 2 * L^2)).mpr
   have hprod : (2 * L + 1) * D ≤ 4 * L^2 := by

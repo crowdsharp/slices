@@ -78,7 +78,7 @@ theorem jNumerator_convolution (M : ℕ) :
         simp only [hc, and_self, if_true, pow_zero, one_mul, jWeight_one]
         have hp' : (p : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.ne_one)
         split_ifs <;> simp_all
-        field_simp
+        field_simp [hp'] <;> ring
       | succ k =>
         rw [jWeight_prime_pow M hp]
         simp only [hc, Nat.succ_ne_zero, false_and, if_false, if_true, one_mul, pow_succ]

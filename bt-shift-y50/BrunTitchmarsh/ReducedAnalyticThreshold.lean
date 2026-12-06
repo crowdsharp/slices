@@ -53,7 +53,7 @@ theorem primeCounting_reduced_window_envelope {W x y : ℝ} (hW : 3000000 ≤ W)
     (reduced_window_denominator_pos hW) (normalizedJ_reduced_window hW)
     (normalizedUpsilon_reduced_window hW)
   apply h.trans
-  apply add_le_add_left
+  apply add_le_add_right
   have hn : 0 ≤ W^2 / (Real.log W + 263377 / 100000)^2 := div_nonneg (sq_nonneg _) (sq_nonneg _)
   calc
     _ = ((106 / 35 : ℝ) * (10343 / 10000)^2) *
@@ -124,7 +124,7 @@ theorem primeCounting_reduced_analytic_with_origin_error {x y : ℝ}
   by_cases hx : analyticLevel y ≤ x
   · exact (primeCounting_reduced_analytic_far_origin hy hx).trans (le_add_of_nonneg_right hW)
   · exact (intervalPrimeCount_le_shifted hW (le_of_not_ge hx) (by linarith)).trans
-      (add_le_add_right (primeCounting_reduced_analytic_far_origin hy le_rfl) _)
+      (add_le_add_left (primeCounting_reduced_analytic_far_origin hy le_rfl) _)
 
 /-- The threshold is explicit and independent of the interval origin. -/
 theorem primeCounting_reduced_analytic_all_origins {x y : ℝ}

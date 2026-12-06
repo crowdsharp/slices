@@ -32,7 +32,7 @@ private theorem inverse_triangle_integrand {σ y : ℝ} (hσ : 1 ≤ σ) (hy : 0
 /-- The continuous endpoint y=1 is included in the exact inverse formula. -/
 theorem smoothedPerronKernel_eq_max {σ y : ℝ} (hσ : 1 ≤ σ) (hy : 0 < y) :
     smoothedPerronKernel σ y = (max (1-y⁻¹) 0 : ℝ) := by
-  have hi := mellin_inversion σ perronTriangle (inv_pos.mpr hy)
+  have hi := mellinInv_mellin_eq σ perronTriangle (inv_pos.mpr hy)
     (perronTriangle_mellinConvergent (by simpa using (show 0 < σ by linarith)))
     (perronTriangle_verticalIntegrable hσ) (perronTriangle_continuous.continuousAt)
   have he : mellinInv σ (mellin perronTriangle) y⁻¹ = smoothedPerronKernel σ y := by

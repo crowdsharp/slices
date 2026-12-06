@@ -1,4 +1,4 @@
-import Mathlib.NumberTheory.VonMangoldt
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import Mathlib.Data.Nat.Log
 import Mathlib.Data.Nat.Sqrt
 import Mathlib.Data.Nat.Prime.Int

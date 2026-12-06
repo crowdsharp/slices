@@ -89,7 +89,7 @@ theorem zeta_ne_zero_explicit_strip {s : ℂ} (hs : s ≠ 1)
     have h := zeta_ne_zero_explicit_strip_high ht hstrip (by simpa only [he] using hs)
     simpa only [he] using h
   · apply zeta_ne_zero_near_one _ hs
-    have h := Complex.abs_le_abs_re_add_abs_im (s-1)
+    have h := Complex.norm_le_abs_re_add_abs_im (s-1)
     simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im,
       sub_zero, abs_of_nonpos (sub_nonpos.mpr hre)] at h
     have hw := zetaZeroFreeWidth_le s.im

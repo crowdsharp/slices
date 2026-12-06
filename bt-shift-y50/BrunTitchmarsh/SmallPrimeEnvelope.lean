@@ -33,7 +33,7 @@ theorem pinned_primes_le_primeCounting {s : Finset ℕ} {p₁ : ℕ} {x y : ℝ}
     rw [mem_primesLE] at hp ⊢
     exact ⟨by omega, hp.2⟩
   have h := card_le_card hsub
-  rw [card_sdiff hsub', primesLE_card, primesLE_card] at h
+  rw [card_sdiff_of_subset hsub', primesLE_card, primesLE_card] at h
   exact h
 
 theorem primeInterval_card_le_globalEnvelope {Q r : ℕ} {x y : ℝ} (hQ : 0 < Q)

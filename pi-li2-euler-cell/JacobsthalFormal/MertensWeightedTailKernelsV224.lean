@@ -37,6 +37,7 @@ theorem mertensLogTailKernel_nonneg {t : ℝ} (ht : 1 < t) :
 
 private theorem neg_inv_log_deriv {t : ℝ} (ht : 1 < t) :
     HasDerivAt (fun x : ℝ => -(1/Real.log x)) (mertensLogTailKernel t) t := by
+  change HasDerivAt (-(fun x : ℝ => 1 / Real.log x)) (mertensLogTailKernel t) t
   simpa only [neg_neg, mertensLogTailKernel] using (mertens_inv_log_hasDeriv ht).neg
 
 theorem mertensLogTailKernel_integrable {a : ℝ} (ha : 1 < a) :
@@ -68,7 +69,7 @@ theorem mertensWeightedRemainder_kernel_integrable {a : ℝ} (ha : 36288 ≤ a) 
   have hRa : |mertensWeightedRemainder t| ≤ (1847/1000:ℝ) :=
     abs_le.mpr ⟨hR.1, by linarith [hR.2]⟩
   have hk := mertensLogTailKernel_nonneg (show 1 < t by linarith)
-  simpa only [Real.norm_eq_abs, abs_mul, abs_of_nonneg hk] using
+  simpa only [Real.norm_eq_abs, Pi.mul_apply, abs_mul, abs_of_nonneg hk] using
     mul_le_mul_of_nonneg_right hRa hk
 
 /-- The boundary term in finite Abel summation vanishes at infinity. -/

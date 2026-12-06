@@ -44,7 +44,7 @@ theorem sum_range_multiplicative_le_exp {f a g : ℕ → ℝ}
     _ = ∏ p ∈ N.primesBelow, (1 + a p) :=
       prod_congr rfl (fun p hp => (hloc p (Nat.mem_primesBelow.mp hp).2).tsum_eq)
     _ ≤ ∏ p ∈ N.primesBelow, Real.exp (g p) := by
-      apply prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         linarith [ha p (Nat.mem_primesBelow.mp hp).2]
       · intro p hp

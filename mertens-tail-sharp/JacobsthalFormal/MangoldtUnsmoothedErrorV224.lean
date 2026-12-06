@@ -12,8 +12,7 @@ theorem integratedMangoldtSum_error {x : ℝ} (hx : Real.exp 1 ≤ x) :
   have hx0 : 0 < x := (Real.exp_pos 1).trans_le hx
   have he : integratedMangoldtSum x-x^2/2 = x^2*(smoothedMangoldtSum x/x-1/2) := by
     rw [integratedMangoldtSum_eq_mul_smoothed hx0]
-    field_simp
-    ring
+    field_simp <;> ring
   rw [he, abs_mul, abs_of_nonneg (sq_nonneg x)]
   exact mul_le_mul_of_nonneg_left (smoothedMangoldtSum_decay_bound hx) (sq_nonneg x)
 
@@ -38,15 +37,13 @@ theorem mangoldtSummatory_unsmoothed_bounds {x h : ℝ}
         (x-h)^2*smoothedMangoldtDecayBound (x-h))/h =
         (h*x-h^2/2-(x^2*smoothedMangoldtDecayBound x+
           (x-h)^2*smoothedMangoldtDecayBound (x-h)))/h := by
-      field_simp
-      ring
+      field_simp <;> ring
     rw [he]
     apply (div_le_iff₀ hh).mpr
     nlinarith only [hsL, he0.1, heL.2]
   · have he : x+h/2+((x+h)^2*smoothedMangoldtDecayBound (x+h)+x^2*smoothedMangoldtDecayBound x)/h =
         (h*x+h^2/2+((x+h)^2*smoothedMangoldtDecayBound (x+h)+x^2*smoothedMangoldtDecayBound x))/h := by
-      field_simp
-      ring
+      field_simp <;> ring
     rw [he]
     apply (le_div_iff₀ hh).mpr
     nlinarith only [hsU, heU.2, he0.1]

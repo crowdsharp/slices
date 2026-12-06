@@ -11,9 +11,10 @@ theorem primeThirtyError_hasDeriv {x : ℝ} (hx : 0<x) :
     HasDerivAt primeThirtyError ((-2*(Real.log x)^2-33)/x^2) x := by
   have h := (((((Real.hasDerivAt_log hx.ne').add_const 1).pow 2).const_mul 2).add_const 35).div (hasDerivAt_id x) hx.ne'
   convert h using 1
-  dsimp only
-  field_simp
-  <;> ring
+  · funext y
+    rfl
+  · simp only [id_eq, Pi.pow_apply]
+    field_simp [hx.ne'] <;> ring
 
 theorem primeThirtyError_antitone {a b : ℝ} (ha : 0<a) (hab : a≤b) :
     primeThirtyError b≤primeThirtyError a := by

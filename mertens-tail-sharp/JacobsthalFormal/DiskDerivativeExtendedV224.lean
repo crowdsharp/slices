@@ -29,7 +29,8 @@ theorem disk_realPart_norm_bound_extended {P : ℂ → ℂ} {c z : ℂ} {A : ℝ
     rw [hqc, mem_ball_zero_iff]
     exact halfPlaneTransform_norm_lt hA (hRe w hw)
   have hzin : z ∈ ball c (5/4) := closedBall_subset_ball (by norm_num) hz
-  have hsch := Complex.dist_le_div_mul_dist_of_mapsTo_ball hq hmap hzin
+  have hsch := Complex.dist_le_div_mul_dist_of_mapsTo_ball hq
+    (fun _ hw => ball_subset_closedBall (hmap hw)) hzin
   rw [hqc, dist_zero_right, dist_eq_norm] at hsch
   have hq9 : ‖q z‖ ≤ 19/20 := by
     have hzr := mem_closedBall_iff_norm.mp hz

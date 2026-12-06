@@ -14,7 +14,7 @@ theorem squarefreeCount_eq_zero {M : ℕ} {X : ℝ} (hX : X < 1) :
   classical
   simp only [squarefreeCount, Nat.floor_eq_zero.mpr hX, Nat.cast_eq_zero, card_eq_zero]
   ext n
-  simp only [mem_sieveSupport, Nat.le_zero, not_mem_empty, iff_false]
+  simp only [mem_sieveSupport, Nat.le_zero, notMem_empty, iff_false]
   rintro ⟨rfl, hn, _⟩
   exact hn.ne_zero rfl
 
@@ -38,7 +38,7 @@ theorem squarefreeCount_error_all {M : ℕ} {A κ : ℝ} (hA : 0 ≤ A)
 theorem summable_div_of_summable_div_sqrt (v : ℕ → ℝ)
     (hv : Summable (fun d : ℕ => |v d| / Real.sqrt d)) :
     Summable (fun d : ℕ => v d / d) := by
-  apply Summable.of_norm_bounded _ hv
+  apply Summable.of_norm_bounded hv
   intro d
   rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (Nat.cast_nonneg d : (0 : ℝ) ≤ d)]
   by_cases hd : d = 0

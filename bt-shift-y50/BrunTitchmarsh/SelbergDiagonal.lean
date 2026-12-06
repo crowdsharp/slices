@@ -1,5 +1,5 @@
 import BrunTitchmarsh.SelbergMajorant
-import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 /-! Divisor-closed support, exact diagonalization, and the Möbius constraint. -/
 namespace BrunTitchmarsh
@@ -83,7 +83,6 @@ theorem selbergEnergy_diagonal {D : Finset ℕ} (hD : DivisorClosed D)
 theorem moebius_divisor_sum (n : ℕ) :
     (∑ d ∈ n.divisors, (ArithmeticFunction.moebius d : ℝ)) = if n = 1 then 1 else 0 := by
   have h := congrArg (fun f : ArithmeticFunction ℤ => f n) ArithmeticFunction.moebius_mul_coe_zeta
-  dsimp only at h
   rw [ArithmeticFunction.coe_mul_zeta_apply, ArithmeticFunction.one_apply] at h
   exact_mod_cast h
 

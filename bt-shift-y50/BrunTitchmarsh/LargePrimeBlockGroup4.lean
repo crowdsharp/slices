@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Fin
 import BrunTitchmarsh.LargePrimeBlockGroup3
 
 set_option Elab.async false

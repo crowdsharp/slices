@@ -34,8 +34,10 @@ private theorem log_half_deriv {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun x : ℝ => Real.log (x/2)) (1/t) t := by
   convert (Real.hasDerivAt_log (show t/2 ≠ 0 by positivity)).comp t
     ((hasDerivAt_id t).div_const 2) using 1
-  simp
-  ring
+  · funext y
+    rfl
+  · try simp only [id_eq]
+    field_simp [ht.ne'] <;> ring
 
 private theorem neg_inv_log_half_sq_deriv {t : ℝ} (ht : 2 < t) :
     HasDerivAt (fun x : ℝ => -1/(2*(Real.log (x/2))^2)) (primeThetaLogCubicKernel t) t := by
@@ -44,9 +46,8 @@ private theorem neg_inv_log_half_sq_deriv {t : ℝ} (ht : 2 < t) :
   convert (hasDerivAt_const t (-(1:ℝ))).div
     (((log_half_deriv ht0).pow 2).const_mul 2)
     (mul_ne_zero (by norm_num) (pow_ne_zero 2 hL)) using 1
-  unfold primeThetaLogCubicKernel
-  field_simp
-  ring
+  simp only [primeThetaLogCubicKernel, Pi.pow_apply]
+  field_simp [ht0.ne', hL] <;> ring
 
 private theorem neg_inv_log_half_sq_tendsto :
     Tendsto (fun x : ℝ => -1/(2*(Real.log (x/2))^2)) atTop (𝓝 0) := by
@@ -96,7 +97,7 @@ theorem primeThetaWeightedError_absolute_tail_bound {a : ℝ} (ha : 2*Real.exp 1
   have ha2 : 2 < a := by linarith
   have h := integral_mono_ae (primeThetaWeightedError_integrable ha).abs
     ((primeThetaLogCubicKernel_integrable ha2).const_mul primeThetaLogDecayConstant) ?_
-  · rw [integral_mul_left, primeThetaLogCubicKernel_integral ha2] at h
+  · rw [MeasureTheory.integral_const_mul, primeThetaLogCubicKernel_integral ha2] at h
     simpa only [mul_one_div] using h
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     exact primeThetaWeightedError_bound (ha.trans ht.le)

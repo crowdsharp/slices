@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Floor.Semifield
 import JacobsthalFormal.PrimePsiFactorialV215
 set_option autoImplicit false
 namespace JacobsthalFormal
@@ -48,7 +49,7 @@ theorem log_factorial_div_bounds {n k : ℕ} (hk : 1≤k) (hkn : k≤n) :
   have hk0 : (0:ℝ)<k := by exact_mod_cast (show 0<k by omega)
   have hx : (1:ℝ)≤(n:ℝ)/k := (le_div_iff₀ hk0).mpr (by simpa using (show (k:ℝ)≤n by exact_mod_cast hkn))
   have h := log_factorial_floor_bounds hx
-  simpa only [Nat.floor_div_eq_div,Nat.floor_natCast] using h
+  simpa only [Nat.floor_div_natCast,Nat.floor_natCast] using h
 
 end
 end JacobsthalFormal

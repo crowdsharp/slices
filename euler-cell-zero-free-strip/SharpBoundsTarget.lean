@@ -31,8 +31,8 @@ theorem target_bound : ZetaZeroFreeConstant 67000 := by
     calc
       zetaLocalErrorBudgetSharp s.im ≤
           1 + zetaLocalRemainderCoefficientSharp * (bAdaptive * Real.log |s.im|) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left hEnvelope
-          zetaLocalRemainderCoefficientSharp_pos.le) 1
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hEnvelope
+          zetaLocalRemainderCoefficientSharp_pos.le)
       _ ≤ cAdaptive * Real.log |s.im| := by
         change _ ≤ (1 + zetaLocalRemainderCoefficientSharp * bAdaptive) * _
         nlinarith only [hLog]

@@ -1,5 +1,5 @@
 import JacobsthalFormal.PrimeFactorialUpperV216
-import Mathlib.NumberTheory.VonMangoldt
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 set_option autoImplicit false
 namespace JacobsthalFormal
 open scoped BigOperators

@@ -45,8 +45,8 @@ theorem mertensWeightedCorrection_tsum_bounds {m : ℕ} (hm : 1 ≤ m) :
       primePowerCorrection m+primePowerTailPotential m := by
   constructor
   · rw [← mertensWeightedCorrection_prefix]
-    exact sum_le_tsum _ (fun p _ => mertensWeightedCorrection_nonneg p)
-      mertensWeightedCorrection_summable
+    exact mertensWeightedCorrection_summable.sum_le_tsum _
+      (fun p _ => mertensWeightedCorrection_nonneg p)
   · apply Real.tsum_le_of_sum_range_le mertensWeightedCorrection_nonneg
     intro n
     have h := primePowerCorrection_uniform hm n

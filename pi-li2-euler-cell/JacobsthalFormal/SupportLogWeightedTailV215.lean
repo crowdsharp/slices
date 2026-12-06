@@ -75,7 +75,12 @@ theorem support_div_log_deriv_continuous {a b : ℝ} {f : ℝ → ℝ} (ha : 1<a
     (fun t ht => pow_ne_zero 2 (Real.log_pos (ha.trans_le ht.1)).ne')
   apply hc.congr
   intro t ht
-  simpa only [one_div] using ((hf t ht).hasDerivAt.div (Real.hasDerivAt_log (by linarith [ht.1]))
+  change deriv (fun t => f t / Real.log t) t =
+    (deriv f t * Real.log t - f t * (1 / t)) / Real.log t ^ 2
+  have hd := ((hf t ht).hasDerivAt.div (Real.hasDerivAt_log (by linarith [ht.1]))
     (Real.log_pos (ha.trans_le ht.1)).ne').deriv
+  change deriv (fun z : ℝ => f z / Real.log z) t =
+    (deriv f t * Real.log t - f t * t⁻¹) / Real.log t ^ 2 at hd
+  simpa only [one_div] using hd
 end
 end JacobsthalFormal

@@ -15,8 +15,8 @@ theorem zetaPoleRemoved_sub_one_bound {s : ℂ} (hs : 0 < s.re) :
   have hpow : Summable (fun n : ℕ => (n+1:ℝ)^(-s.re-1)) := by
     simpa only [Nat.cast_add, Nat.cast_one] using
       (summable_nat_add_iff 1).mpr (Real.summable_nat_rpow.mpr (by linarith : -s.re-1 < -1))
-  have hsum := tsum_le_tsum (zetaEulerCell_norm_bound hs)
-    (zetaEulerCell_summable hs).norm (hpow.mul_left (‖s-1‖*‖s‖))
+  have hsum := (zetaEulerCell_summable hs).norm.tsum_le_tsum (zetaEulerCell_norm_bound hs)
+   (hpow.mul_left (‖s-1‖*‖s‖))
   rw [tsum_mul_left] at hsum
   have he : (∑' n : ℕ, (n+1:ℝ)^(-s.re-1)) = mertensDirichletZeta (s.re+1) := by
     rw [mertensDirichletZeta_shift (by linarith)]
@@ -36,10 +36,9 @@ theorem zeta_sub_pole_norm_bound {s : ℂ} (hs : 0 < s.re) (hne : s ≠ 1) :
   rw [zetaPoleRemoved, Function.update_of_ne hne] at h
   have hden : s-1 ≠ 0 := sub_ne_zero.mpr hne
   have he : (s-1)*(riemannZeta s-1/(s-1)) = (s-1)*riemannZeta s-1 := by
-    field_simp
-    ring
+    field_simp <;> ring
   rw [← he, norm_mul, mul_assoc] at h
-  exact (mul_le_mul_left (norm_pos_iff.mpr hden)).mp h
+  exact (mul_le_mul_iff_right₀ (norm_pos_iff.mpr hden)).mp h
 
 /-- Explicit growth bound for the actual zeta function throughout Re(s)>0, off its pole. -/
 theorem zeta_norm_upper_positive_re {s : ℂ} (hs : 0 < s.re) (hne : s ≠ 1) :

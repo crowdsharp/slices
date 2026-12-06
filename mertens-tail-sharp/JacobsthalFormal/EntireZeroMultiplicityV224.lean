@@ -40,13 +40,13 @@ theorem entire_finite_zeros_compact {f : ℂ → ℂ} (hf : Differentiable ℂ f
 
 /-- Natural-valued analytic order; finiteness is proved for nonzero entire functions. -/
 def entireMultiplicity (f : ℂ → ℂ) (hf : Differentiable ℂ f) (a : ℂ) : ℕ :=
-  (hf.analyticAt a).order.toNat
+  (analyticOrderAt f a).toNat
 
 /-- The natural order loses no information: the analytic order is finite. -/
 theorem entireMultiplicity_eq_order {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (hne : ∃ c, f c ≠ 0) (a : ℂ) :
-    (entireMultiplicity f hf a : ENat) = (hf.analyticAt a).order := by
-  exact ENat.coe_toNat ((hf.analyticAt a).order_eq_top_iff.not.mpr
+    (entireMultiplicity f hf a : ENat) = analyticOrderAt f a := by
+  exact ENat.coe_toNat ((analyticOrderAt_eq_top (f := f) (z₀ := a)).not.mpr
     (entire_not_locally_zero hf hne a))
 
 /-- The canonical order has the usual local analytic factorization. -/
@@ -55,7 +55,7 @@ theorem entireMultiplicity_local_factor {f : ℂ → ℂ} (hf : Differentiable �
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g a ∧ g a ≠ 0 ∧
       ∀ᶠ z in 𝓝 a, f z = (z-a)^entireMultiplicity f hf a * g z := by
   simpa only [smul_eq_mul] using
-    ((hf.analyticAt a).order_eq_nat_iff (n := entireMultiplicity f hf a)).mp
+    ((hf.analyticAt a).analyticOrderAt_eq_natCast (n := entireMultiplicity f hf a)).mp
       (entireMultiplicity_eq_order hf hne a).symm
 
 /-- Positive multiplicity is equivalent to being an actual zero. -/
@@ -93,9 +93,10 @@ theorem entireMultiplicity_global_factor {f : ℂ → ℂ} (hf : Differentiable 
   have hg : Differentiable ℂ g := entire_iterate_dslope hf a p.order
   have hga : g a ≠ 0 := hp.iterate_dslope_fslope_ne_zero hpne
   have he : ∀ᶠ z in 𝓝 a, f z = (z-a)^p.order * g z := by
-    simpa only [smul_eq_mul] using hp.eq_pow_order_mul_iterate_dslope
+    simpa only [g, smul_eq_mul] using
+      Eventually.of_forall hp.eq_pow_order_mul_iterate_dslope
   have ho : entireMultiplicity f hf a = p.order := by
-    have ho' := ((hf.analyticAt a).order_eq_nat_iff (n := p.order)).mpr
+    have ho' := ((hf.analyticAt a).analyticOrderAt_eq_natCast (n := p.order)).mpr
       ⟨g, hg.analyticAt a, hga, by simpa only [smul_eq_mul] using he⟩
     simpa [entireMultiplicity, ho']
   refine ⟨g, hg, hga, ?_⟩

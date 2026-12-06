@@ -1,5 +1,5 @@
 import JacobsthalFormal.ZetaExplicitRightHalfPlaneV224
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-! Entire Euler-summation cells and a summable bound on every right half-plane
@@ -43,7 +43,7 @@ theorem zetaEuler_power_difference {s : ℂ} (hs : 0 < s.re) (n : ℕ)
     (by
       intro y hy
       simp only [norm_mul, norm_neg]
-      rw [Complex.abs_cpow_eq_rpow_re_of_pos (lt_of_lt_of_le hn hy.1)]
+      rw [Complex.norm_cpow_eq_rpow_re_of_pos (lt_of_lt_of_le hn hy.1)]
       simp only [Complex.sub_re, Complex.neg_re, Complex.one_re]
       exact mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_nonpos hn hy.1 (by linarith)) (norm_nonneg s)) x hx

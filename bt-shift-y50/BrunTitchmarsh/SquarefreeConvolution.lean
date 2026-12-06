@@ -121,7 +121,7 @@ theorem squarefreeKernel_convolve_prime_pow (M : ℕ) (g : ArithmeticFunction �
     {p k : ℕ} (hp : p.Prime) :
     (squarefreeKernel M * g) (p ^ (k + 1)) =
       g (p ^ (k + 1)) + (if p.Coprime M then 1 else 0) * g (p ^ k) := by
-  rw [mul_apply, Nat.sum_divisorsAntidiagonal (fun a b => squarefreeKernel M a * g b),
+  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal (fun a b => squarefreeKernel M a * g b),
     Nat.sum_divisors_prime_pow hp]
   rw [sum_eq_add 0 1 (by decide)]
   · simp only [pow_zero, squarefreeKernel_one, Nat.div_one, one_mul, pow_one]

@@ -1,4 +1,5 @@
 import BrunTitchmarsh.LogFixedPoint
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
@@ -23,9 +24,11 @@ theorem gammaErrorUpper_deriv {t : ℝ} (ht : 0 ≤ t) :
   have hs := (((hi.div_const 2).add (hr.const_mul (1/2))).add
     ((hr.pow 2).const_mul (1/12))).sub ((hi.pow 2).div_const 12)
   convert (ha.log hn).sub hs using 1
-  norm_num
-  field_simp
-  <;> ring
+  · funext x
+    rfl
+  · simp only [id_eq, Pi.pow_apply, Pi.div_apply, Pi.sub_apply, Pi.add_apply]
+    norm_num
+    field_simp [hn] <;> ring
 
 theorem gammaErrorLower_deriv {t : ℝ} (ht : 0 ≤ t) :
     HasDerivAt gammaErrorLower (t^6*(t^2+5*t+5)/(30*(1+t)^5)) t := by
@@ -33,9 +36,11 @@ theorem gammaErrorLower_deriv {t : ℝ} (ht : 0 ≤ t) :
   have hi := hasDerivAt_id t
   have hr := hi.div (hi.const_add 1) hn
   convert (((hi.pow 4).sub (hr.pow 4)).div_const 120).sub (gammaErrorUpper_deriv ht) using 1
-  norm_num
-  field_simp
-  <;> ring
+  · funext x
+    rfl
+  · simp only [id_eq, Pi.pow_apply, Pi.div_apply, Pi.sub_apply, Pi.add_apply]
+    norm_num
+    field_simp [hn] <;> ring
 
 theorem gammaErrorUpper_pos {t : ℝ} (ht : 0 < t) : 0 < gammaErrorUpper t := by
   have hmono : StrictMonoOn gammaErrorUpper (Set.Ici 0) := by
@@ -105,12 +110,12 @@ theorem gammaUpper_tendsto : Tendsto gammaUpper atTop (𝓝 Real.eulerMascheroni
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
   have h := (Real.tendsto_harmonic_sub_log.sub (hi.const_mul (1/2))).add
     ((hi.pow 2).const_mul (1/12))
-  convert h using 1 <;> norm_num
+  convert h using 1 <;> first | rfl | (funext t; rfl) | norm_num
 
 theorem gammaLower_tendsto : Tendsto gammaLower atTop (𝓝 Real.eulerMascheroniConstant) := by
   have hi : Tendsto (fun n : ℕ => (n : ℝ)⁻¹) atTop (𝓝 (0 : ℝ)) :=
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
-  convert gammaUpper_tendsto.sub ((hi.pow 4).const_mul (1/120)) using 1 <;> norm_num
+  convert gammaUpper_tendsto.sub ((hi.pow 4).const_mul (1/120)) using 1 <;> first | rfl | (funext t; rfl) | norm_num
 
 theorem gamma_accelerated_squeeze (n : ℕ) :
     gammaLower (n+1) ≤ Real.eulerMascheroniConstant ∧ Real.eulerMascheroniConstant ≤ gammaUpper (n+1) := by

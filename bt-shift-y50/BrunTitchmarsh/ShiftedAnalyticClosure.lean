@@ -69,7 +69,7 @@ theorem primeCounting_shifted_window_envelope {W x y : ℝ} (hW : 125000 ≤ W)
     (shifted_window_denominator_pos hW) (normalizedJ_shifted_window hW)
     (normalizedUpsilon_shifted_window hW)
   apply h.trans
-  apply add_le_add_left
+  apply add_le_add_right
   have hn : 0 ≤ W^2 / (Real.log W + 64771 / 25000)^2 := div_nonneg (sq_nonneg _) (sq_nonneg _)
   calc
     _ = ((106 / 35 : ℝ) * (52301 / 50000)^2) *
@@ -143,7 +143,7 @@ theorem primeCounting_shifted_analytic_with_error {x y : ℝ} (hy : 103593750000
   by_cases hx : shiftedAnalyticLevel y ≤ x
   · exact (hf x hx).trans (le_add_of_nonneg_right hW0)
   · exact (intervalPrimeCount_le_shifted hW0 (le_of_not_ge hx) (by linarith)).trans
-      (add_le_add_right (hf _ le_rfl) _)
+      (add_le_add_left (hf _ le_rfl) _)
 
 theorem log_add_three_le_fourth_root_36 {y : ℝ} (hy : 68719476736 ≤ y) :
     Real.log y + 3 ≤ Real.sqrt (Real.sqrt y) / 18 := by

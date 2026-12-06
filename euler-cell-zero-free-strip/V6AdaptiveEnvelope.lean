@@ -1,7 +1,8 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import V6AdaptiveContinuation
-import Mathlib.Data.Real.Pi.Bounds
-import Mathlib.Data.Complex.ExponentialBounds
-import JacobsthalFormal.FastSharpLogV226
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 namespace JacobsthalFormal.V6Transfer
 noncomputable section
@@ -868,7 +869,8 @@ theorem adaptiveEnvelope_nearby {u t : ℝ} (h : |u-t|≤2) :
     adaptiveEnvelope u≤2*adaptiveEnvelope t := by
   apply adaptiveEnvelope_growth
   have ha : |u|≤|t|+2 := by
-    have hh := abs_add (u-t) t
+    have hh : |u - t + t| ≤ |u - t| + |t| := by
+      simpa only [Real.norm_eq_abs] using (norm_add_le (u - t) t)
     rw [sub_add_cancel] at hh
     linarith
   nlinarith [abs_nonneg t]
@@ -887,16 +889,11 @@ theorem bAdaptive_pos : 0<bAdaptive := by norm_num [bAdaptive]
 theorem bAdaptive_upper : bAdaptive≤(1413864/10^6:ℝ) := by norm_num [bAdaptive]
 
 private theorem log_six_le_nine_fifths : Real.log 6≤(9/5:ℝ) := by
-  have hc : (sharpLogPosNat 6).any
-      (fun v=>decide (v.hi≤1800000000000000000))=true := by decide +kernel
-  cases he : sharpLogPosNat 6 with
-  | none => simp [he] at hc
-  | some v =>
-    have hh : v.hi≤1800000000000000000 := by simpa [he] using hc
-    have hr : (v.hi:ℝ)≤1800000000000000000 := by exact_mod_cast hh
-    have hb := (encloses_sharpLogPosNat he).2
-    change Real.log 6*1000000000000000000≤(v.hi:ℝ) at hb
-    linarith
+  have h₂ := Real.sum_range_sub_log_div_le (x := (1 / 3 : ℝ)) (by norm_num) 5
+  have h₃ := Real.sum_range_sub_log_div_le (x := (1 / 2 : ℝ)) (by norm_num) 5
+  norm_num [Finset.sum_range_succ] at h₂ h₃
+  rw [show (6 : ℝ) = 2 * 3 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+  linarith only [(abs_le.mp h₂).2, (abs_le.mp h₃).2]
 
 theorem adaptiveEnvelope_exp_le {u : ℝ} (hu : 2≤u) :
     adaptiveEnvelope (Real.exp u)≤bAdaptive*u := by
@@ -935,8 +932,7 @@ theorem adaptiveOuterBound_le_center_mul_exp (t : ℝ) :
     positivity
   rw [he]
   convert adaptiveOuterBound_le_sqrt t using 1
-  field_simp [Real.pi_ne_zero]
-  ring
+  field_simp [Real.pi_ne_zero] <;> ring
 
 
 end

@@ -36,7 +36,7 @@ theorem moebius_LSeries_norm_le_29_div_18 {s : ℂ} (hs : s.re = 2) :
   let μ : ℕ → ℂ := fun n => (ArithmeticFunction.moebius n : ℂ)
   have hm (n : ℕ) : ‖μ n‖ ≤ 1 := by
     change ‖((ArithmeticFunction.moebius n : ℤ) : ℂ)‖ ≤ 1
-    rw [Complex.abs_intCast]
+    rw [Complex.norm_intCast]
     exact_mod_cast ArithmeticFunction.abs_moebius_le_one (n := n)
   have hsum : LSeriesSummable μ s :=
     LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (fun n _ => hm n) (by rw [hs]; norm_num)
@@ -62,8 +62,8 @@ theorem moebius_LSeries_norm_le_29_div_18 {s : ℂ} (hs : s.re = 2) :
     have hsq : Summable (fun n : ℕ => 1/((n:ℝ)+5)^2) := by
       have h := (summable_nat_add_iff 5).2 (Real.summable_one_div_nat_pow.mpr (by norm_num : 1 < (2:ℕ)))
       simpa only [Nat.cast_add,Nat.cast_ofNat] using h
-    exact (tsum_le_tsum (fun n => by simpa only [Nat.cast_add,Nat.cast_ofNat] using hterm (n+5))
-      ((summable_nat_add_iff 5).2 hsum.norm) hsq).trans reciprocal_square_tail_five
+    exact (((summable_nat_add_iff 5).2 hsum.norm).tsum_le_tsum
+      (fun n => by simpa only [Nat.cast_add,Nat.cast_ofNat] using hterm (n+5)) hsq).trans reciprocal_square_tail_five
   have he := hsum.norm.sum_add_tsum_nat_add 5
   have hn := norm_tsum_le_tsum_norm hsum.norm
   change ‖LSeries μ s‖ ≤ 29/18

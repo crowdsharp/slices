@@ -48,7 +48,7 @@ theorem entire_finite_zero_product_bound {f : ℂ → ℂ} (hf : Differentiable 
   obtain ⟨g, hg, _, he⟩ := entire_finite_factor S hf hne
   let H : ℂ → ℂ := fun z => g z *
     ∏ a ∈ S, (diskReflectedFactor c R a z)^entireMultiplicity f hf a
-  have hH : Differentiable ℂ H := hg.mul (Differentiable.finset_prod
+  have hH : Differentiable ℂ H := hg.mul (Differentiable.fun_finsetProd
     (fun a _ => (diskReflectedFactor_differentiable c a R).pow _))
   have hnorm : ∀ z ∈ sphere c R, ‖H z‖ = ‖f z‖ := by
     intro z hz
@@ -97,7 +97,7 @@ theorem entire_disk_zero_count_power {f : ℂ → ℂ} (hf : Differentiable ℂ 
   have hp : (∏ a ∈ S, ‖c-a‖^entireMultiplicity f hf a) ≤
       r^(∑ a ∈ S, entireMultiplicity f hf a) := by
     rw [← Finset.prod_pow_eq_pow_sum]
-    apply Finset.prod_le_prod (fun a _ => pow_nonneg (norm_nonneg _) _)
+    apply Finset.prod_le_prod₀ (fun a _ => pow_nonneg (norm_nonneg _) _)
     intro a ha
     apply pow_le_pow_left₀ (norm_nonneg _)
     rw [norm_sub_rev]

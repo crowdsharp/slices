@@ -43,7 +43,7 @@ theorem progressionPrimeInterval_card_eq_sub (k : ℕ) (a : ℤ) {x y : ℝ}
     (progressionPrimeInterval k a x y).card =
       progressionPrimeCounting k a ⌊x+y⌋₊ - progressionPrimeCounting k a ⌊x⌋₊ := by
   rw [progressionPrimeInterval_eq_sdiff k a hx hy,
-    card_sdiff (progressionPrimesLE_mono k a (Nat.floor_mono (by linarith : x ≤ x+y)))]
+    card_sdiff_of_subset (progressionPrimesLE_mono k a (Nat.floor_mono (by linarith : x ≤ x+y)))]
   rfl
 
 noncomputable def progressionPrimeCount (k : ℕ) (a : ℤ) (x y : ℝ) : ℝ :=
@@ -81,7 +81,7 @@ theorem progressionPrimeInterval_small_floor (k : ℕ) (a : ℤ) (x y : ℝ)
 theorem progressionPrimeInterval_small_empty (k : ℕ) (a : ℤ) (x y : ℝ)
     {W : ℝ} (hWx : W ≤ x) :
     (progressionPrimeInterval k a x y).filter (fun p : ℕ => (p : ℝ) ≤ W) = ∅ := by
-  apply eq_empty_iff_forall_not_mem.mpr
+  apply eq_empty_iff_forall_notMem.mpr
   intro p hp
   obtain ⟨hp,hpW⟩ := mem_filter.mp hp
   have hl := (mem_progressionPrimeInterval.mp hp).2.1

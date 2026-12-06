@@ -29,7 +29,7 @@ theorem mertensPrimeDirichlet_laplace_centered {ε : ℝ} (hε : 0 < ε) (hε1 :
       Real.log x*Real.exp (-x)) (Ioi 0) := herr.add mertens_log_exp_integrable
   rw [integral_add hsum hc,
     integral_add herr mertens_log_exp_integrable,
-    integral_mul_left, integral_exp_neg_Ioi_zero, mertens_log_exp_integral,
+    MeasureTheory.integral_const_mul, integral_exp_neg_Ioi_zero, mertens_log_exp_integral,
     ← mertensPrimeDirichlet_laplace_identity hε] at hi
   linarith
 
@@ -54,8 +54,9 @@ theorem mertensHarmonicLimit_eq_primeConstant :
 theorem mertensPrimeConstant_harmonic_tendsto :
     Tendsto (fun t : ℝ => supportPrimeHarmonic t-Real.log (Real.log t)) atTop
       (𝓝 mertensPrimeConstant) := by
-  simpa only [mertensCenteredHarmonic, mertensHarmonicLimit_eq_primeConstant] using
-    mertensCenteredHarmonic_tendsto
+  change Tendsto mertensCenteredHarmonic atTop (𝓝 mertensPrimeConstant)
+  rw [← mertensHarmonicLimit_eq_primeConstant]
+  exact mertensCenteredHarmonic_tendsto
 
 theorem mertensPrimeConstant_harmonic_error_tendsto :
     Tendsto (supportPrimeError mertensPrimeConstant) atTop (𝓝 0) :=

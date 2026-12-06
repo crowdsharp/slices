@@ -22,7 +22,7 @@ theorem primeCounting_linear_all_origins {y W a b : ℝ} (hy : 0 ≤ y)
   by_cases hx : W ≤ x
   · exact (hfar x hx).trans (le_add_of_nonneg_right (by positivity))
   · exact (intervalPrimeCount_le_shifted_exact (le_of_not_ge hx) hy).trans
-      (add_le_add_right (hfar W le_rfl) _)
+      (add_le_add_left (hfar W le_rfl) _)
 
 /-- The left endpoint controls b/y, while a certified log upper bound controls
 the denominator on the entire cell. -/

@@ -4,6 +4,7 @@ import JacobsthalFormal.ZetaReflectedFunctionV224
 The reflected correction has a logarithmic bound; a quantitative bound on
 H'/H remains a separate analytic obligation. -/
 set_option autoImplicit false
+set_option maxHeartbeats 2000000
 namespace JacobsthalFormal
 open Set Metric Filter
 open scoped BigOperators Topology ComplexConjugate
@@ -85,32 +86,6 @@ theorem zetaNegativeLogDerivative_local_expansion {c z : ℂ}
   unfold zetaLocalAnalyticRemainder
   ring
 
-/-- The finite reflected correction is analytic in a neighborhood of every
-point of the entire inner closed disk. -/
-theorem zetaReflectedCorrection_analyticOnNhd (c : ℂ) :
-    AnalyticOnNhd ℂ
-      (reflectedZeroCorrection (zetaDiskZeros c (5/4)) zetaZeroMultiplicity c)
-      (closedBall c (5/4)) := by
-  intro z hz
-  apply Finset.analyticAt_sum
-  intro a ha
-  have hzR : ‖z-c‖ ≤ 3/2 :=
-    (mem_closedBall_iff_norm.mp hz).trans (by norm_num)
-  have hd : reflectedZeroDenominator c a z ≠ 0 :=
-    norm_pos_iff.mp (lt_of_lt_of_le (by norm_num : (0:ℝ)<3/8)
-      (reflectedZeroDenominator_lower (local_zero_geometry c a ha) hzR))
-  exact analyticAt_const.mul (analyticAt_const.div
-    (analyticAt_const.sub (analyticAt_const.mul (analyticAt_id.sub analyticAt_const))) hd)
-
-/-- The remainder is analytic even at removed zeros and at the original pole. -/
-theorem zetaLocalAnalyticRemainder_analyticOnNhd (c : ℂ) :
-    AnalyticOnNhd ℂ (zetaLocalAnalyticRemainder c) (closedBall c (5/4)) := by
-  have hh : AnalyticOnNhd ℂ (zetaReflectedFunction c) univ :=
-    fun z _ => (zetaReflectedFunction_differentiable c).analyticAt z
-  intro z hz
-  exact ((hh.deriv z (mem_univ z)).neg.div (hh z (mem_univ z))
-    (zetaReflectedFunction_ne_zero hz)).sub (zetaReflectedCorrection_analyticOnNhd c z hz)
-
 /-- The finite reflected correction is O(log M(t)) with an explicit coefficient. -/
 theorem zetaReflectedCorrection_log_bound (t : ℝ) {z : ℂ}
     (hz : z ∈ closedBall ((2:ℂ)+Complex.I*t) 1) :
@@ -137,7 +112,7 @@ theorem zetaLocalAnalyticRemainder_norm_reduction (t : ℝ) {z : ℂ}
       zetaZeroMultiplicity ((2:ℂ)+Complex.I*t) z)
   simp only [neg_div, norm_neg] at h
   simpa only [zetaLocalAnalyticRemainder, neg_div] using
-    h.trans (add_le_add_left (zetaReflectedCorrection_log_bound t hz) _)
+    h.trans (add_le_add le_rfl (zetaReflectedCorrection_log_bound t hz))
 
 end
 end JacobsthalFormal

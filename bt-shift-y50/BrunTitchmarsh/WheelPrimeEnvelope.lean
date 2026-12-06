@@ -21,7 +21,7 @@ theorem primeInterval_card_le_wheel_add_small {Q r : ℕ} {x y : ℝ}
     exact mem_primesLE.mpr ⟨hpr, (mem_primeInterval.mp hp).1⟩
   have h₁ := card_le_card hgood
   have h₂ := card_le_card hsmall
-  have he := filter_card_add_filter_neg_card_eq_card (s := primeInterval x y) (fun p => p ≤ r)
+  have he := card_filter_add_card_filter_not (s := primeInterval x y) (fun p => p ≤ r)
   omega
 
 theorem primeCounting_le_wheel_add_small {Q r : ℕ} {x y : ℝ}

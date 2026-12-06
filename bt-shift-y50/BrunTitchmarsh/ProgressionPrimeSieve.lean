@@ -33,7 +33,7 @@ theorem progressionPrimeInterval_card_le_sifted_add_small {k Q W : ℕ}
     obtain ⟨hp,hgt⟩ := mem_filter.mp hp
     exact progression_prime_above_level_mem_sifted hQW hx hy hp (by omega)
   have hc := card_le_card hs
-  have he := filter_card_add_filter_neg_card_eq_card (s := progressionPrimeInterval k a x y)
+  have he := card_filter_add_card_filter_not (s := progressionPrimeInterval k a x y)
     (fun p => p ≤ W)
   omega
 
@@ -50,7 +50,7 @@ theorem progressionPrimeCount_selberg_bound {k Q W : ℕ} (hk : 0 < k) (hQ : 0 <
         (((progressionPrimeInterval k a x y).filter (fun p => p ≤ W)).card : ℝ) := by
     unfold progressionPrimeCount
     exact_mod_cast hc
-  exact hc'.trans (add_le_add_right (progression_sieveSupport_bound hk hQ hQk hW a hx hy) _)
+  exact hc'.trans (add_le_add_left (progression_sieveSupport_bound hk hQ hQk hW a hx hy) _)
 
 theorem progressionWheel_prime_factors_le (k q : ℕ) (hq : q.Prime)
     (hd : q ∣ progressionWheel k) : q ≤ 7 :=

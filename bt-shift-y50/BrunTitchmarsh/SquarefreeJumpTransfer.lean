@@ -63,6 +63,6 @@ theorem squared_error_coefficient_interpolation {c n A l u : ℝ}
       n * (n - 1) * (u - A) * (A - l) * (u - l) := by ring
   have : (u - l) * ((c - A * n) ^ 2 - (1 - A) ^ 2 * n) ≤ 0 := by linarith
   have hpos : 0 < u - l := sub_pos.mpr hlu
-  exact sub_nonpos.mp ((mul_le_mul_left hpos).mp (by simpa only [mul_zero] using this))
+  exact sub_nonpos.mp ((mul_le_mul_iff_right₀ hpos).mp (by simpa only [mul_zero] using this))
 
 end BrunTitchmarsh

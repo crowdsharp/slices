@@ -1,7 +1,7 @@
 {
   "version": "8.21.7",
-  "generated_at": "2026-12-06T07:51:02Z",
-  "manifest_sha256": "0ca8bbeea8202572a8f907061a6fc958152bb10eccc5987ef24d4c6567cbc8c2",
+  "generated_at": "2026-12-06T08:03:56Z",
+  "manifest_sha256": "bad4bce4b61db197682d46d37b25bc7000e36514b2f83e4515421b6795a49344",
   "slice_count": 50,
   "summit_slice_count": 0,
   "slices": {
@@ -867,18 +867,18 @@
     },
     "fiori-kadiri-swidinsky-pnt": {
       "rel_dir": "fiori-kadiri-swidinsky-pnt",
-      "sha256": "cadfd5fa2201b81d6f22cf7b681170fddbc0f1eb8045f1d1eb43464cf609eeee",
+      "sha256": "c29e3630afc8ec2a9da05e05b2a1de1f897383f0adefeaaa1ab57018a088733c",
       "value_exact": "10^21",
       "value_float": 1e+21,
       "value_display": "10^21",
       "versions": [
-        "v4.19.0"
+        "v4.36.0"
       ],
-      "toolchain": "v4.19.0",
+      "toolchain": "v4.36.0",
       "file_count": 147,
-      "lean_file_count": 146,
-      "line_count": 22288,
-      "source_kb": 1120.3,
+      "lean_file_count": 145,
+      "line_count": 22103,
+      "source_kb": 1113.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
@@ -947,18 +947,18 @@
     },
     "mertens-tail-sharp": {
       "rel_dir": "mertens-tail-sharp",
-      "sha256": "a20416749cc51e9a704c887ecc869db77ff31e946c72a8a6c40f13d8c082a62e",
-      "value_exact": "",
-      "value_float": null,
-      "value_display": "",
+      "sha256": "fc9f7fc2de1b8888e452b75b7fe6217002c249cb458e05c0a04ec039cd26efce",
+      "value_exact": "1.0616958e56",
+      "value_float": 1.0616958e+56,
+      "value_display": "1.0616958e56",
       "versions": [
-        "v4.19.0"
+        "v4.36.0"
       ],
-      "toolchain": "v4.19.0",
+      "toolchain": "v4.36.0",
       "file_count": 146,
-      "lean_file_count": 145,
-      "line_count": 21795,
-      "source_kb": 1096.1,
+      "lean_file_count": 144,
+      "line_count": 21621,
+      "source_kb": 1090.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
@@ -967,18 +967,18 @@
     },
     "pi-li2-euler-cell": {
       "rel_dir": "pi-li2-euler-cell",
-      "sha256": "38825980738c83cbfaa54125543915632cac6aaf783295133d9f903755256ff6",
-      "value_exact": "",
-      "value_float": null,
-      "value_display": "",
+      "sha256": "5a7399b8ad712f557e6522a08692bd350dc3454185b213f72dc558e46511ab6a",
+      "value_exact": "7.9037354e56",
+      "value_float": 7.9037354e+56,
+      "value_display": "7.9037354e56",
       "versions": [
-        "v4.19.0"
+        "v4.36.0"
       ],
-      "toolchain": "v4.19.0",
+      "toolchain": "v4.36.0",
       "file_count": 147,
-      "lean_file_count": 146,
-      "line_count": 22211,
-      "source_kb": 1116.3,
+      "lean_file_count": 145,
+      "line_count": 22032,
+      "source_kb": 1110.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",

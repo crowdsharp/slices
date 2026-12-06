@@ -49,6 +49,7 @@ theorem nonemptySieveTotals_split {S W phi psi : ℕ} {ps : List ℕ}
             simp
           rw [ih hs.tail,hf]
           simp [hz]
+          <;> ext <;> simp
         · have hpos : 0 < p := by omega
           have hdiv : 1 ≤ W/p := (Nat.le_div_iff_mul_le hpos).mpr (by omega)
           simp only [nonemptySieveTotals,primeTailTotals,compositeSieveTotals,hp,hpp,ite_false]

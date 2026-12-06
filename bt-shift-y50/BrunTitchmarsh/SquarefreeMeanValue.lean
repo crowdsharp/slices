@@ -36,12 +36,11 @@ theorem wheelMoebius_local_hasSum (M : ℕ) {p : ℕ} (hp : p.Prime) :
     HasSum (fun k : ℕ => wheelMoebius M (p ^ k) / ((p ^ k : ℕ) : ℝ) ^ 2)
       (if p.Coprime M then 1 - 1 / (p : ℝ) ^ 2 else 1) := by
   classical
-  have h := hasSum_sum_of_ne_finset_zero (s := ({0, 1} : Finset ℕ))
+  have h := hasSum_sum_of_ne_finset_zero (L := SummationFilter.unconditional _) (s := ({0, 1} : Finset ℕ))
     (f := fun k : ℕ => wheelMoebius M (p ^ k) / ((p ^ k : ℕ) : ℝ) ^ 2) (by
       intro k hk
       have hk0 : k ≠ 0 := fun h => hk (by simp [h])
       have hk1 : k ≠ 1 := fun h => hk (by simp [h])
-      dsimp only
       rw [wheelMoebius, coprimeRestriction_apply]
       have hμ : moebius (p ^ k) = 0 := by rw [moebius_apply_prime_pow hp hk0, if_neg hk1]
       split_ifs <;> simp [intCoe_apply, hμ])

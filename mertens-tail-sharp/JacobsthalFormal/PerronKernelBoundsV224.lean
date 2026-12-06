@@ -40,10 +40,10 @@ theorem perronVertical_denominator_ne_zero {σ : ℝ} (hσ : 0 < σ) (t : ℝ) :
 theorem perronVertical_denominator_norm_lower {σ : ℝ} (hσ : 1 ≤ σ) (t : ℝ) :
     1 + t^2 ≤ ‖perronVertical σ t * (perronVertical σ t + 1)‖ := by
   have hsq : ‖perronVertical σ t‖^2 = σ^2 + t^2 := by
-    rw [Complex.sq_abs, Complex.normSq_apply]
+    rw [Complex.sq_norm, Complex.normSq_apply]
     simp [pow_two]
   have hsq' : ‖perronVertical σ t + 1‖^2 = (σ+1)^2 + t^2 := by
-    rw [Complex.sq_abs, Complex.normSq_apply]
+    rw [Complex.sq_norm, Complex.normSq_apply]
     simp [pow_two]
   have hn : ‖perronVertical σ t‖ ≤ ‖perronVertical σ t + 1‖ := by
     nlinarith [norm_nonneg (perronVertical σ t), norm_nonneg (perronVertical σ t + 1)]
@@ -61,7 +61,7 @@ theorem smoothedPerronMultiplier_norm_bound {σ x : ℝ} (hσ : 1 ≤ σ) (hx : 
     (t : ℝ) :
     ‖smoothedPerronMultiplier σ x t‖ ≤ x^σ * (1+t^2)⁻¹ := by
   have he : ‖Complex.exp (perronVertical σ t * (Real.log x : ℂ))‖ = x^σ := by
-    rw [Complex.abs_exp, Real.rpow_def_of_pos hx]
+    rw [Complex.norm_exp, Real.rpow_def_of_pos hx]
     simp [Complex.mul_re, mul_comm]
   rw [smoothedPerronMultiplier, norm_div, he, ← div_eq_mul_inv]
   exact div_le_div_of_nonneg_left (Real.rpow_nonneg hx.le _) (by positivity)

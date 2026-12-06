@@ -31,7 +31,7 @@ def zetaReflectedFunction (c z : ℂ) : ℂ :=
 /-- The reflected product is entire. -/
 theorem zetaReflectedProduct_differentiable (c : ℂ) :
     Differentiable ℂ (zetaReflectedProduct c) :=
-  Differentiable.finset_prod (fun a _ =>
+  Differentiable.fun_finsetProd (fun a _ =>
     (diskReflectedFactor_differentiable c a (3/2)).pow (zetaZeroMultiplicity a))
 
 /-- None of the reflected factors vanishes in the outer disk. -/
@@ -75,7 +75,7 @@ theorem zetaReflectedFunction_center_ge (c : ℂ) :
     diskReflectedFactor_center (by norm_num : (0:ℝ)<3/2)]
   rw [mul_comm ‖zetaZeroQuotient c c‖]
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-  apply Finset.prod_le_prod (fun a _ => pow_nonneg (norm_nonneg _) _)
+  apply Finset.prod_le_prod₀ (fun a _ => pow_nonneg (norm_nonneg _) _)
   intro a ha
   apply pow_le_pow_left₀ (norm_nonneg _)
   rw [norm_sub_rev]

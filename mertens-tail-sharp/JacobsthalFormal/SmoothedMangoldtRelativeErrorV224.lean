@@ -73,7 +73,7 @@ theorem smoothedMangoldtContourError_chosen_abscissa {x T : ℝ}
       ((smoothedPerronAbscissa x-1)^2*Real.pi*T) =
       2*(smoothedPerronAbscissa x+1)*x^(smoothedPerronAbscissa x)*(Real.log x)^2/(Real.pi*T) := by
     unfold smoothedPerronAbscissa
-    field_simp
+    field_simp [hln] <;> ring
   have htrunc : (2*(smoothedPerronAbscissa x+1)*x^(smoothedPerronAbscissa x))/
       ((smoothedPerronAbscissa x-1)^2*Real.pi*T) ≤
       x*(6*Real.exp 1*(Real.log x)^2/(Real.pi*T)) := by

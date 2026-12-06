@@ -36,7 +36,7 @@ theorem integerWheelInterval_card_translate (Q : ℕ) (t : ℤ) (α β : ℝ) :
     obtain ⟨hl,hu,hc⟩ := mem_integerWheelInterval.mp hz
     apply mem_integerWheelInterval.mpr
     simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, int_gcd_add_period]
-    exact ⟨add_lt_add_right hl _, add_le_add_right hu _, hc⟩
+    exact ⟨add_lt_add_left hl _, add_le_add_left hu _, hc⟩
   · intro a ha b hb he
     exact add_right_cancel he
   · intro z hz
@@ -138,7 +138,7 @@ theorem shiftedWheelInterval_error_transfer {Q : ℕ} (hQ : 0 < Q) {B : ℝ}
     (s : ℤ) {α β : ℝ} (hab : α ≤ β) :
     |((shiftedWheelInterval Q s α β).card : ℝ) - density Q * (β-α)| < B := by
   rw [shiftedWheelInterval_card]
-  have h := integerWheelInterval_error_transfer hQ herror (add_le_add_right hab (s : ℝ))
+  have h := integerWheelInterval_error_transfer hQ herror (add_le_add_left hab (s : ℝ))
   convert h using 1
   congr 1
   ring

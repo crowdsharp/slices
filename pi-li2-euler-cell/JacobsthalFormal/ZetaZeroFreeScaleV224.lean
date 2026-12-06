@@ -27,8 +27,8 @@ theorem zetaLocalErrorBudget_zero_le (t : ℝ) :
     (show 2*(1+3*(|0|+3)*(|0|+4)) ≤ 2*(1+3*(|t|+3)*(|t|+4)) by
       norm_num
       nlinarith [abs_nonneg t, sq_nonneg |t|])
-  exact add_le_add_left (mul_le_mul_of_nonneg_left h
-    zetaLocalRemainderCoefficient_pos.le) 1
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left h
+    zetaLocalRemainderCoefficient_pos.le)
 
 /-- Doubling the height costs at most a factor two in this logarithmic budget. -/
 theorem zetaLocalErrorBudget_double_le (t : ℝ) :

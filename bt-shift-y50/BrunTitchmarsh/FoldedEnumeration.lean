@@ -31,7 +31,7 @@ theorem foldedSieveTotals_eq_fold (S W : ℕ) (ps : List ℕ) (phi psi : ℕ) :
     foldedSieveTotals S W ps phi psi = foldSieveRows W ps
       (fun r => (roundDown S 1 (phi * r.phi), roundUp S (psi * r.psi) (phi * r.phi))) := by
   induction ps generalizing W phi psi with
-  | nil => simp [foldedSieveTotals, foldSieveRows]
+  | nil => by_cases h : 1 ≤ W <;> simp [foldedSieveTotals, foldSieveRows, h] <;> rfl
   | cons p ps ih =>
     simp only [foldedSieveTotals, foldSieveRows]
     split_ifs <;> simp [ih, SieveRow.extend, Nat.mul_assoc]

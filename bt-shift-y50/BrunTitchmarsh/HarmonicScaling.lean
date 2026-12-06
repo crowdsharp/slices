@@ -37,8 +37,11 @@ theorem tendsto_harmonic_floor_sub_log :
     Tendsto (fun X : ℝ => (harmonic ⌊X⌋₊ : ℝ) - Real.log X)
       atTop (𝓝 Real.eulerMascheroniConstant) := by
   have hi : Tendsto (fun X : ℝ => 1 / (⌊X⌋₊ : ℝ)) atTop (𝓝 0) := by
-    simpa only [one_div] using tendsto_inv_atTop_zero.comp
-      (tendsto_natCast_atTop_atTop.comp (tendsto_nat_floor_atTop (α := ℝ)))
+    have hfloor : Tendsto (fun X : ℝ => (⌊X⌋₊ : ℝ)) atTop atTop :=
+      tendsto_natCast_atTop_atTop.comp (tendsto_nat_floor_atTop (α := ℝ))
+    rw [show (fun X : ℝ => 1 / (⌊X⌋₊ : ℝ)) =
+        (fun r : ℝ => r⁻¹) ∘ (fun X : ℝ => (⌊X⌋₊ : ℝ)) by ext X; simp [one_div]]
+    exact tendsto_inv_atTop_zero.comp hfloor
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   apply squeeze_zero' (Eventually.of_forall (fun _ => norm_nonneg _)) _ hi
   filter_upwards [eventually_ge_atTop (1 : ℝ)] with X hX
@@ -49,7 +52,7 @@ theorem tendsto_harmonic_scaled_difference {d : ℕ} (hd : 1 ≤ d) :
       atTop (𝓝 (-Real.log d)) := by
   have hd0 : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
   have hscale : Tendsto (fun X : ℝ => X / (d : ℝ)) atTop atTop := by
-    simpa only [div_eq_mul_inv] using
+    simpa only [div_eq_mul_inv, id_eq] using
       (tendsto_id : Tendsto (fun X : ℝ => X) atTop atTop).atTop_mul_const (inv_pos.mpr hd0)
   have h := ((tendsto_harmonic_floor_sub_log.comp hscale).sub
     tendsto_harmonic_floor_sub_log).sub_const (Real.log d)

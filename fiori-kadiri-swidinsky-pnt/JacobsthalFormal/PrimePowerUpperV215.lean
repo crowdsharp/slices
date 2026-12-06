@@ -38,6 +38,7 @@ theorem primePowerFloorCredit_nonneg {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime
   intro j hj
   exact mul_nonneg (by positivity) (Real.log_nonneg (by exact_mod_cast (hP p hp).one_lt.le))
 
+set_option maxHeartbeats 4000000 in
 /-- The exact floor credit is subtracted before applying Stirling. -/
 theorem prime_floor_log_sum_add_credit_le_factorial {P : Finset ℕ} {n : ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≤ n) (k : ℕ) :
@@ -59,7 +60,7 @@ theorem prime_floor_log_sum_add_credit_le_factorial {P : Finset ℕ} {n : ℕ}
   rw [Real.log_nat_eq_sum_factorization, Finsupp.sum, factorial_prime_support]
   calc
     _ ≤ (∑ p ∈ A, ((n/p:ℕ):ℝ)*Real.log (p:ℝ)) +
-        ∑ p ∈ A, ∑ j ∈ Finset.Ico 2 (k+2), ((n / p^j : ℕ):ℝ)*Real.log (p:ℝ) := add_le_add_left hsub _
+        ∑ p ∈ A, ∑ j ∈ Finset.Ico 2 (k+2), ((n / p^j : ℕ):ℝ)*Real.log (p:ℝ) := add_le_add le_rfl hsub
     _ = ∑ p ∈ A, (((n/p:ℕ):ℝ) + ∑ j ∈ Finset.Ico 2 (k+2), ((n / p^j : ℕ):ℝ))*Real.log (p:ℝ) := by
       simp only [add_mul, Finset.sum_add_distrib, Finset.sum_mul]
     _ ≤ _ := by
@@ -95,7 +96,7 @@ theorem prime_weighted_sum_upper_floor_credit {P : Finset ℕ} {n : ℕ} (hn : 1
   have hn0 : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have he : (n:ℝ)*((Real.log (n:ℝ)+1)/(n:ℝ))=Real.log (n:ℝ)+1 := by field_simp
   have hc : (n:ℝ)*(primePowerFloorCredit P k n/(n:ℝ))=primePowerFloorCredit P k n := by field_simp
-  apply (mul_le_mul_left hn0).mp
+  apply (mul_le_mul_iff_right₀ hn0).mp
   nlinarith
 
 /-- A finite geometric mass lower-bounds the floor credit, with explicit rounding cost. -/
@@ -133,7 +134,7 @@ theorem prime_weighted_sum_upper_selected {P : Finset ℕ} {n : ℕ} (hn : 1 ≤
       Real.log (n:ℝ)+1+primePowerSelectedCost P k := by field_simp
   have he'' : (n:ℝ)*(primePowerFloorCredit P k n/(n:ℝ))=primePowerFloorCredit P k n := by field_simp
   apply hu.trans
-  apply (mul_le_mul_left hn0).mp
+  apply (mul_le_mul_iff_right₀ hn0).mp
   nlinarith
 end
 end JacobsthalFormal

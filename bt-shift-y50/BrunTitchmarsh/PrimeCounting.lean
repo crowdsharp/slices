@@ -38,7 +38,7 @@ theorem primeInterval_card_eq_primeCounting_sub {x y : ℝ} (hx : 0 ≤ x) (hy :
     obtain ⟨hle, hprime⟩ := mem_primesLE.mp hp
     apply mem_primesLE.mpr
     exact ⟨hle.trans (Nat.floor_mono (by linarith)), hprime⟩
-  rw [primeInterval_eq_sdiff hx hy, card_sdiff hs, primesLE_card, primesLE_card]
+  rw [primeInterval_eq_sdiff hx hy, card_sdiff_of_subset hs, primesLE_card, primesLE_card]
 
 /-- The exact π(x+y)-π(x) form of Lemma 3.1(2), for the principal finite-audit wheel. -/
 theorem primeCounting_sub_le_30030 {x y : ℝ} (hx : 13 ≤ x) (hy : 0 ≤ y) :

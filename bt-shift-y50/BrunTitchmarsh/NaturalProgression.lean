@@ -56,7 +56,6 @@ theorem progression_multipleCount_eq {Q k L : ℕ} (hk : 0 < k) (a : ℤ) {x y :
     have hn0 := progression_value_nonneg hk hx hn
     have hm0 := progression_value_nonneg hk hx hm
     have h := congrArg (fun v : ℕ => (v : ℤ)) he
-    dsimp only at h
     rw [natProgressionValue_cast hn0, natProgressionValue_cast hm0] at h
     exact mul_left_cancel₀ (by positivity : (k : ℤ) ≠ 0) (add_right_cancel h)
   · intro p hp

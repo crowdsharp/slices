@@ -48,7 +48,7 @@ theorem wheelInterval_card {Q : ℕ} {α β : ℝ} (hab : α ≤ β) :
     obtain ⟨hn0, hle, hc⟩ := mem_coprimesLE.mp hn
     exact mem_coprimesLE.mpr ⟨hn0, hle.trans (Nat.floor_mono hab), hc⟩
   have hcard : ((wheelInterval Q α β).card : ℤ) = prefixCount Q ⌊β⌋₊ - prefixCount Q ⌊α⌋₊ := by
-    rw [wheelInterval, card_sdiff hs, Nat.cast_sub (card_le_card hs), coprimesLE_card, coprimesLE_card]
+    rw [wheelInterval, card_sdiff_of_subset hs, Nat.cast_sub (card_le_card hs), coprimesLE_card, coprimesLE_card]
   unfold realCount
   exact_mod_cast hcard
 

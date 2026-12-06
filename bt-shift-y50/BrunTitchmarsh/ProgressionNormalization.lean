@@ -39,9 +39,7 @@ theorem progression_normalized_main_term {k : ℕ} (hk : 0 < k) (W y : ℝ) :
   have hq := (density_pos (progressionWheel_pos k)).ne'
   unfold progressionNormalizedJ
   rw [progressionModulus_density hk, density_eq_totient k]
-  field_simp [hk0,ht,hq]
-  ring_nf
-  simp [mul_assoc,ht]
+  field_simp [hk0,ht,hq] <;> ring_nf <;> simp [mul_assoc,ht]
 
 theorem progressionPrimeCount_normalized_selberg {k : ℕ} (hk : 0 < k) {W : ℝ} (hW : 7 ≤ W)
     (a : ℤ) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
@@ -75,7 +73,7 @@ theorem progressionPrimeCount_analytic_transfer {k : ℕ} (hk : 0 < k) {W : ℝ}
   have hs : (progressionNormalizedUpsilon k W/progressionNormalizedJ k W)^2 ≤ (U/L)^2 := by
     nlinarith
   apply (progressionPrimeCount_normalized_selberg hk hW a hx hy).trans
-  apply add_le_add_right
+  apply add_le_add_left
   apply add_le_add
   · exact div_le_div_of_nonneg_left hy (mul_pos ht hL) (mul_le_mul_of_nonneg_left hJ ht.le)
   · exact mul_le_mul_of_nonneg_left hs (wheelRhoReal_pos (progressionWheel_pos k)).le

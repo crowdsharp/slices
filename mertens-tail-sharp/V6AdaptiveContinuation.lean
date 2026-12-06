@@ -88,7 +88,7 @@ theorem zetaEulerApprox2_norm_half {N : ℕ} (hN : 1≤N) {w : ℂ}
   rw [zetaEulerCell2_partial_sum]
   have htri := (norm_add_le ((w-1)*(∑ n ∈ Finset.range N,(n+1:ℂ)^(-w))+
       (N+1:ℂ)^(1-w)) (((w-1)/2)*(N+1:ℂ)^(-w))).trans
-    (add_le_add_right (norm_add_le _ _) _)
+    (add_le_add (norm_add_le _ _) le_rfl)
   norm_num [norm_mul,norm_div] at htri
   have hA := mul_le_mul_of_nonneg_left hsum (norm_nonneg (w-1))
   have hB := mul_le_mul_of_nonneg_left htail (show 0≤‖w-1‖/2 by positivity)

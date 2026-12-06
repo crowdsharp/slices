@@ -76,9 +76,8 @@ theorem mertensPrimeError_shifted_tail_identity {a : ℝ} (ha : 36288 ≤ a) (c 
       ∫ t in Ioi a, (mertensWeightedRemainder t-c)*mertensLogTailKernel t := by
   have hi := integral_sub (mertensWeightedRemainder_kernel_integrable ha)
     ((mertensLogTailKernel_integrable (show 1 < a by linarith)).const_mul c)
-  simp only [Pi.sub_apply] at hi
   simp_rw [sub_mul]
-  rw [hi, integral_mul_left, mertensLogTailKernel_integral (by linarith)]
+  rw [hi, MeasureTheory.integral_const_mul, mertensLogTailKernel_integral (by linarith)]
   rw [mertensPrimeError_tail_identity ha]
   ring
 
@@ -102,7 +101,7 @@ theorem mertensPrimeError_endpoint_bounds {a : ℝ} (ha : 36288 ≤ a) :
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     exact mul_le_mul_of_nonneg_right (mertensWeightedRemainder_bounds (ha.trans ht.le)).2
       (mertensLogTailKernel_nonneg (by linarith [ht.out]))
-  rw [integral_mul_left, mertensLogTailKernel_integral (by linarith)] at hL hU
+  rw [MeasureTheory.integral_const_mul, mertensLogTailKernel_integral (by linarith)] at hL hU
   rw [mertensPrimeError_tail_identity ha]
   ring_nf at hL hU
   constructor <;> (ring_nf; linarith)

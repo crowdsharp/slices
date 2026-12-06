@@ -48,10 +48,10 @@ theorem zetaContourLeft_ge_half (T : ℝ) : 1/2 ≤ zetaContourLeft T := by
 theorem perronVertical_denominator_norm_lower_half {a : ℝ} (ha : 1/2 ≤ a) (t : ℝ) :
     (1+t^2)/4 ≤ ‖perronVertical a t*(perronVertical a t+1)‖ := by
   have hsq : ‖perronVertical a t‖^2 = a^2+t^2 := by
-    rw [Complex.sq_abs, Complex.normSq_apply]
+    rw [Complex.sq_norm, Complex.normSq_apply]
     simp [pow_two]
   have hsq' : ‖perronVertical a t+1‖^2 = (a+1)^2+t^2 := by
-    rw [Complex.sq_abs, Complex.normSq_apply]
+    rw [Complex.sq_norm, Complex.normSq_apply]
     simp [pow_two]
   have hn : ‖perronVertical a t‖ ≤ ‖perronVertical a t+1‖ := by
     nlinarith [norm_nonneg (perronVertical a t), norm_nonneg (perronVertical a t+1)]
@@ -62,16 +62,16 @@ theorem perronVertical_denominator_norm_lower_half {a : ℝ} (ha : 1/2 ≤ a) (t
 theorem perronVertical_denominator_norm_lower_height (r t : ℝ) :
     t^2 ≤ ‖perronVertical r t*(perronVertical r t+1)‖ := by
   have h1 : |t| ≤ ‖perronVertical r t‖ := by
-    simpa using Complex.abs_im_le_abs (perronVertical r t)
+    simpa using Complex.abs_im_le_norm (perronVertical r t)
   have h2 : |t| ≤ ‖perronVertical r t+1‖ := by
-    simpa using Complex.abs_im_le_abs (perronVertical r t+1)
+    simpa using Complex.abs_im_le_norm (perronVertical r t+1)
   rw [norm_mul]
   simpa only [← pow_two, sq_abs] using mul_le_mul h1 h2 (abs_nonneg t) (norm_nonneg _)
 
 /-- The multiplier's numerator norm is exactly the real power. -/
 theorem perronComplexMultiplier_exp_norm {x : ℝ} (hx : 0 < x) (r t : ℝ) :
     ‖Complex.exp (perronVertical r t*(Real.log x : ℂ))‖ = x^r := by
-  rw [Complex.abs_exp, Real.rpow_def_of_pos hx]
+  rw [Complex.norm_exp, Real.rpow_def_of_pos hx]
   simp [Complex.mul_re, mul_comm]
 
 theorem perronComplexMultiplier_norm_bound_half {x a : ℝ}
@@ -81,7 +81,7 @@ theorem perronComplexMultiplier_norm_bound_half {x a : ℝ}
   calc
     _ ≤ x^a/((1+t^2)/4) := div_le_div_of_nonneg_left
       (Real.rpow_nonneg hx.le _) (by positivity) (perronVertical_denominator_norm_lower_half ha t)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 theorem perronComplexMultiplier_norm_bound_height {x σ r t : ℝ}
     (hx : 1 ≤ x) (hr : r ≤ σ) (ht : t ≠ 0) :
@@ -96,7 +96,7 @@ theorem perronComplexMultiplier_norm_bound_height {x σ r t : ℝ}
 /-- Distance from the pole along the shifted vertical side. -/
 theorem zetaContourLeft_pole_distance (T t : ℝ) :
     zetaZeroFreeWidth T/4 ≤ ‖perronVertical (zetaContourLeft T) t-1‖ := by
-  have h := Complex.abs_re_le_abs (perronVertical (zetaContourLeft T) t-1)
+  have h := Complex.abs_re_le_norm (perronVertical (zetaContourLeft T) t-1)
   simp only [Complex.sub_re, perronVertical_re, Complex.one_re] at h
   rw [abs_of_nonpos (by have := zetaContourLeft_lt_one T; linarith)] at h
   unfold zetaContourLeft at h ⊢
@@ -131,7 +131,7 @@ theorem zetaNegativeLogDerivative_horizontal_bound {σ T r t : ℝ}
     (ht : |t| = T) :
     ‖zetaNegativeLogDerivative (perronVertical r t)‖ ≤ 1/T+zetaContourBound T := by
   have hd : T ≤ ‖perronVertical r t-1‖ := by
-    have := Complex.abs_im_le_abs (perronVertical r t-1)
+    have := Complex.abs_im_le_norm (perronVertical r t-1)
     simpa [ht] using this
   have hne : perronVertical r t ≠ 1 := by
     intro h

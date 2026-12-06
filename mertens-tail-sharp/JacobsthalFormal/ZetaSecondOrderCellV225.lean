@@ -59,30 +59,30 @@ private theorem zetaEulerCell2ComplexPrimitive_hasDeriv {z : ℂ}
     HasDerivAt (zetaEulerCell2ComplexPrimitive n s)
       (((s-1)*s*(s+1)/2)*(z-((n:ℂ)+1))*(((n:ℂ)+2)-z)*z^(-s-2)) z := by
   have hp1 : HasDerivAt (fun w : ℂ => w^(1-s)) ((1-s)*z^(-s)) z := by
-    convert (hasDerivAt_id z).cpow_const (c := 1-s) hz using 1
-    simp only [id_eq]
+    convert (hasDerivAt_id z).cpow_const (c := 1-s) hz using 1 <;> simp only [id_eq]
     rw [show 1-s-1 = -s by ring]
     ring
   have hp2 : HasDerivAt (fun w : ℂ => w^(-s)) (-s*z^(-s-1)) z := by
     simpa using (hasDerivAt_id z).cpow_const (c := -s) hz
   have hp3 : HasDerivAt (fun w : ℂ => w^(-s-1)) ((-s-1)*z^(-s-2)) z := by
-    convert (hasDerivAt_id z).cpow_const (c := -s-1) hz using 1
-    simp only [id_eq]
+    convert (hasDerivAt_id z).cpow_const (c := -s-1) hz using 1 <;> simp only [id_eq]
     rw [show -s-1-1 = -s-2 by ring]
     ring
   have hlin : HasDerivAt (fun w : ℂ => 2*w-(2*(n:ℂ)+3)) 2 z := by
-    convert ((hasDerivAt_id z).const_mul 2).sub_const (2*(n:ℂ)+3) using 1
-    ring
+    convert ((hasDerivAt_id z).const_mul 2).sub_const (2*(n:ℂ)+3) using 1 <;> simp [id_eq] <;> ring
   have hquad : HasDerivAt (fun w : ℂ => (w-((n:ℂ)+1))*(((n:ℂ)+2)-w))
       ((((n:ℂ)+2)-z)-(z-((n:ℂ)+1))) z := by
     convert ((hasDerivAt_id z).sub_const ((n:ℂ)+1)).mul
       ((hasDerivAt_const z ((n:ℂ)+2)).sub (hasDerivAt_id z)) using 1
-    simp only [id_eq]
-    ring
+    · funext t
+      rfl
+    · simp only [id_eq, Pi.sub_apply, Pi.mul_apply]
+      ring
   unfold zetaEulerCell2ComplexPrimitive
   convert (hp1.add ((hlin.const_mul ((s-1)/2)).mul hp2)).sub
     ((hquad.const_mul ((s-1)*s/2)).mul hp3) using 1
-  · ext w
+  · funext w
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply]
     ring
   · ring
 
@@ -140,8 +140,10 @@ theorem bernoulliKernel_integral (n : ℕ) :
     (fun x _ => by
       convert ((((hasDerivAt_id x).sub_const (n+1:ℝ)).pow 2).div_const 2).sub
         ((((hasDerivAt_id x).sub_const (n+1:ℝ)).pow 3).div_const 3) using 1
-      simp only [id_eq]
-      ring)
+      · funext t
+        rfl
+      · simp only [id_eq]
+        ring)
     (hc.intervalIntegrable _ _)
   rw [h]
   ring
@@ -158,21 +160,22 @@ theorem zetaEulerCell2_norm_bound {s : ℂ} (hs : -1 < s.re) (n : ℕ) :
     (a := (n+1:ℝ)) (b := n+2)
     (f := fun x : ℝ => ((x:ℂ)-(n+1))*((n+2)-(x:ℂ))*(x:ℂ)^(-s-2))
     (g := fun x : ℝ => (n+1:ℝ)^(-s.re-2)*((x-(n+1))*((n+2)-x)))
+    (by linarith)
     (by
-      filter_upwards [ae_restrict_mem measurableSet_uIoc] with x hx
-      rw [uIoc_of_le (by linarith : (n+1:ℝ) ≤ n+2)] at hx
+      filter_upwards [] with x
+      intro hx
       have hx0 : 0 < x := lt_of_lt_of_le hn0 hx.1.le
       have hker_nonneg : 0 ≤ (x-(n+1))*((n+2)-x) :=
         mul_nonneg (by linarith [hx.1]) (by linarith [hx.2])
       have hcast : ((x:ℂ)-(n+1))*((n+2)-(x:ℂ)) = (((x-(n+1))*((n+2)-x):ℝ):ℂ) := by
         push_cast; ring
       rw [hcast, norm_mul, Complex.norm_real, Real.norm_of_nonneg hker_nonneg,
-        Complex.abs_cpow_eq_rpow_re_of_pos hx0]
+        Complex.norm_cpow_eq_rpow_re_of_pos hx0]
       simp only [Complex.sub_re, Complex.neg_re, Complex.re_ofNat]
       exact (mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_nonpos hn0 hx.1.le (by linarith)) hker_nonneg).trans_eq (by ring))
     (hc.intervalIntegrable _ _)
-  rw [intervalIntegral.integral_const_mul, bernoulliKernel_integral, abs_of_nonneg (by positivity)] at hint
+  rw [intervalIntegral.integral_const_mul, bernoulliKernel_integral] at hint
   have h2norm : ‖(2:ℂ)‖ = 2 := by norm_num
   have hpre : ‖(s-1)*s*(s+1)/(2:ℂ)‖ = (1/2:ℝ)*‖s-1‖*‖s‖*‖s+1‖ := by
     rw [norm_div, norm_mul, norm_mul, h2norm]

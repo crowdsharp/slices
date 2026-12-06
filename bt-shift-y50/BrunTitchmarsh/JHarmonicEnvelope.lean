@@ -25,7 +25,7 @@ theorem jResidual_series_summable {M : ℕ} {K : ℝ}
     Summable (fun k : ℕ => jResidual M (k + 1) / (((k + 1 : ℕ) : ℝ) * (k + 2 : ℕ))) := by
   have hs := (abelSqrtWeight_summable.comp_injective
     (i := fun k : ℕ => k + 1) (fun _ _ h => Nat.add_right_cancel h)).mul_left K
-  apply Summable.of_norm_bounded _ hs
+  apply hs.of_norm_bounded
   intro k
   simpa only [Real.norm_eq_abs, Function.comp_def] using
     jResidual_term_bound hE (by omega : 1 ≤ k + 1)

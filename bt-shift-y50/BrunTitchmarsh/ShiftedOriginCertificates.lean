@@ -33,7 +33,7 @@ theorem shifted3Envelope30_certificate : ∀ k : Fin 51, 2 ≤ k.val →
   intro k hk
   rw [shifted3SmallCounts_sound k]
   fin_cases k <;> norm_num [shifted3SmallCounts, smallLogUpper, certificateLogExponent,
-    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at hk ⊢
+    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at *
 
 def shifted2SmallCounts : List ℕ := [0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14]
 
@@ -50,7 +50,7 @@ theorem shifted2Envelope30_certificate : ∀ k : Fin 51, 2 ≤ k.val →
   intro k hk
   rw [shifted2SmallCounts_sound k]
   fin_cases k <;> norm_num [shifted2SmallCounts, smallLogUpper, certificateLogExponent,
-    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at hk ⊢
+    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at *
 
 theorem shifted3Envelope30_endpoint {k : ℕ} (hk : 2 ≤ k) (h50 : k ≤ 50) :
     0 < (natShiftedPrimeEnvelope 30 5 3 k : ℝ) ∧

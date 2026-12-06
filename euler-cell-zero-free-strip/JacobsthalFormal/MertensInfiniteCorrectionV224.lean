@@ -25,8 +25,8 @@ private theorem log_factor_quadratic {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
     apply ContinuousOn.add
     · exact continuousOn_id.add ((continuousOn_id.pow 2).div
         (continuousOn_const.mul (continuousOn_const.sub continuousOn_id))
-        (fun t ht => by nlinarith [ht.2]))
-    · exact (continuousOn_const.sub continuousOn_id).log (fun t ht => by dsimp; linarith [ht.2])
+        (fun t ht => by have htx := ht.2; change t ≤ x at htx; change 2 * (1 - t) ≠ 0; nlinarith))
+    · exact (continuousOn_const.sub continuousOn_id).log (fun t ht => by change 1 - t ≠ 0; have htx := ht.2; linarith)
   have hm : MonotoneOn f (Icc 0 x) := by
     apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 x) hc
       (f' := fun t => t^2/(2*(1-t)^2))
@@ -37,9 +37,10 @@ private theorem log_factor_quadratic {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
         (((hasDerivAt_id t).const_sub 1).const_mul 2) (mul_ne_zero (by norm_num) hn))).add
         (((hasDerivAt_id t).const_sub 1).log hn)
       convert hd.hasDerivWithinAt using 1
-      dsimp [f]
-      field_simp
-      ring
+      · funext z
+        rfl
+      · simp only [id_eq, Pi.pow_apply]
+        field_simp [hn] <;> ring
     · intro t _
       exact div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (sq_nonneg _))
   have h := hm (show (0:ℝ) ∈ Icc 0 x from ⟨le_rfl,hx0⟩)
@@ -155,7 +156,7 @@ theorem mertensPrimeEulerPrefix_log (N : ℕ) :
     Real.log (mertensPrimeEulerPrefix N) = mertensPrimeHarmonicPrefix N +
       ∑ p ∈ Finset.range N, mertensPrimeCorrection p := by
   unfold mertensPrimeEulerPrefix mertensPrimeHarmonicPrefix
-  rw [Real.log_prod _ _ (fun p _ => (euler_factor_pos p).ne'), ← Finset.sum_add_distrib]
+  rw [Real.log_prod (fun p _ => (euler_factor_pos p).ne'), ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro p _
   unfold supportPrimeReciprocal mertensPrimeCorrection
@@ -166,7 +167,7 @@ formula or a numerical approximation to the Mertens constant. -/
 theorem mertensPrimeEulerPrefix_log_exact (N : ℕ) :
     Real.log (mertensPrimeEulerPrefix N) = mertensPrimeHarmonicPrefix N +
       Real.eulerMascheroniConstant - mertensPrimeConstant - mertensPrimeCorrectionTail N := by
-  have h := sum_add_tsum_nat_add N mertensPrimeCorrection_summable
+  have h := mertensPrimeCorrection_summable.sum_add_tsum_nat_add N
   rw [mertensPrimeEulerPrefix_log]
   dsimp [mertensPrimeConstant, mertensPrimeCorrectionTail]
   linarith

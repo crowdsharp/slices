@@ -135,6 +135,6 @@ theorem finite_selberg_bound {A D : Finset ℕ} {w : ℕ → ℝ} {X ρ : ℝ}
     ring
   have hmain := selberg_majorant (A := A) h1 hw
   rw [he] at hmain
-  exact hmain.trans (add_le_add_left ((le_abs_self _).trans hR) _)
+  exact hmain.trans (add_le_add le_rfl ((le_abs_self _).trans hR))
 
 end BrunTitchmarsh

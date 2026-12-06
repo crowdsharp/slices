@@ -14,8 +14,8 @@ theorem entireMultiplicity_eq_of_unit {f g u : ℂ → ℂ}
     (he : ∀ᶠ z in 𝓝 a, f z = u z * g z) :
     entireMultiplicity f hf a = entireMultiplicity g hg a := by
   obtain ⟨v, hv, hva, hev⟩ := entireMultiplicity_local_factor hg hgne a
-  have ho : (hf.analyticAt a).order = (entireMultiplicity g hg a : ENat) := by
-    apply ((hf.analyticAt a).order_eq_nat_iff (n := _)).mpr
+  have ho : analyticOrderAt f a = (entireMultiplicity g hg a : ENat) := by
+    apply ((hf.analyticAt a).analyticOrderAt_eq_natCast (n := _)).mpr
     refine ⟨fun z => u z * v z, hu.mul hv, mul_ne_zero hua hva, ?_⟩
     filter_upwards [he, hev] with z hz hvz
     simp only [smul_eq_mul]
@@ -66,7 +66,7 @@ theorem entire_finite_factor (S : Finset ℂ) {f : ℂ → ℂ}
 /-- The finite zero product is entire. -/
 theorem entireZeroProduct_differentiable {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (S : Finset ℂ) : Differentiable ℂ (entireZeroProduct f hf S) := by
-  exact Differentiable.finset_prod (fun a _ =>
+  exact Differentiable.fun_finsetProd (fun a _ =>
     (differentiable_id.sub_const a).pow (entireMultiplicity f hf a))
 
 /-- A complete compact-set factorization has a quotient nonzero everywhere on that set. -/

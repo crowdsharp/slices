@@ -41,8 +41,7 @@ theorem primeCounting_selberg_real {W x y : ℝ} (hW : 7 ≤ W)
   have hj := (jSum_pos (M := 210) (by linarith : 1 ≤ W)).ne'
   convert h using 1
   unfold normalizedJ normalizedUpsilon
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- Any positive lower denominator and upper numerator can be substituted. -/
 theorem primeCounting_analytic_transfer {W x y L U : ℝ} (hW : 7 ≤ W)

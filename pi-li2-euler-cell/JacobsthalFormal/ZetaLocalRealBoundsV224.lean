@@ -53,7 +53,7 @@ theorem zetaNegativeLogDerivative_local_re_upper {σ : ℝ}
   have he := zetaNegativeLogDerivative_local_expansion
     (closedBall_subset_closedBall (by norm_num) hz) hp
     (riemannZeta_ne_zero_of_one_lt_re hs)
-  have hE := (Complex.re_le_abs (zetaLocalAnalyticRemainder c s)).trans
+  have hE := (Complex.re_le_norm (zetaLocalAnalyticRemainder c s)).trans
     (zetaLocalAnalyticRemainder_log_bound t hz)
   have hsum : 0 ≤ (∑ a ∈ zetaDiskZeros c (5/4),
       (zetaZeroMultiplicity a:ℂ)/(s-a)).re := by
@@ -112,7 +112,7 @@ theorem zetaNegativeLogDerivative_local_re_upper_of_zero {σ β t : ℝ}
   have he := zetaNegativeLogDerivative_local_expansion
     (closedBall_subset_closedBall (by norm_num) hmem) hp
     (riemannZeta_ne_zero_of_one_lt_re hs)
-  have hE := (Complex.re_le_abs _).trans (zetaLocalAnalyticRemainder_log_bound t hmem)
+  have hE := (Complex.re_le_norm _).trans (zetaLocalAnalyticRemainder_log_bound t hmem)
   have hsum := zetaLocalZeroSum_re_lower hσ hβ ha hz
   rw [he, Complex.add_re, Complex.sub_re]
   change _ ≤ zetaLocalRemainderCoefficient*_ at hE
@@ -123,9 +123,9 @@ theorem zetaPoleTerm_re_le_eight {s : ℂ} (ht : (1/8:ℝ) ≤ |s.im|) :
     (1/(s-1)).re ≤ 8 := by
   have hnorm : (1/8:ℝ) ≤ ‖s-1‖ :=
     ht.trans (by simpa only [Complex.sub_im, Complex.one_im, sub_zero] using
-      Complex.abs_im_le_abs (s-1))
+      Complex.abs_im_le_norm (s-1))
   calc
-    (1/(s-1)).re ≤ ‖1/(s-1)‖ := Complex.re_le_abs _
+    (1/(s-1)).re ≤ ‖1/(s-1)‖ := Complex.re_le_norm _
     _ = 1/‖s-1‖ := by rw [norm_div, norm_one]
     _ ≤ 8 := (div_le_iff₀ (by linarith)).mpr (by linarith)
 

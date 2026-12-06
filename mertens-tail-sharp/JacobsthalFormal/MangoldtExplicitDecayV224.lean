@@ -83,7 +83,7 @@ theorem mangoldtSummatory_explicit_decay {x : ℝ} (hx : 2*Real.exp 1 ≤ x) :
   have he := mangoldtProportionalError_le_envelope hx hθ hθh.le
   calc
     _ ≤ mangoldtDifferenceRatio x/2+(9/2)*mangoldtLocalEnvelope x/mangoldtDifferenceRatio x :=
-      hb.trans (add_le_add_left he _)
+      hb.trans (add_le_add le_rfl he)
     _ ≤ mangoldtExplicitError x := by
       rw [mul_div_assoc, mangoldtLocalEnvelope_div_ratio hx]
       unfold mangoldtExplicitError
@@ -93,7 +93,8 @@ theorem mangoldtSummatory_explicit_decay {x : ℝ} (hx : 2*Real.exp 1 ≤ x) :
 theorem mangoldtExplicitError_tendsto_zero : Tendsto mangoldtExplicitError atTop (𝓝 0) := by
   have h := (mangoldtLocalEnvelope_tendsto_zero.sqrt.const_mul 5).add
     (mangoldtLocalEnvelope_tendsto_zero.const_mul 9)
-  simpa [mangoldtExplicitError] using h
+  unfold mangoldtExplicitError
+  simpa using h
 
 end
 end JacobsthalFormal

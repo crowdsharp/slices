@@ -15,8 +15,7 @@ theorem jSum_partial_summation (M N : ℕ) :
     push_cast
     have hn1 : (N : ℝ) + 1 ≠ 0 := by positivity
     have hn2 : (N : ℝ) + 1 + 1 ≠ 0 := by positivity
-    field_simp
-    ring
+    field_simp <;> ring
 
 noncomputable def jResidual (M n : ℕ) : ℝ := jCount M (n : ℝ) - density M * n
 
@@ -41,8 +40,7 @@ theorem jSum_residual_identity (M N : ℕ) :
         density M * (1 / ((k + 2 : ℕ) : ℝ)) := by
     unfold jResidual
     have hk : ((k + 1 : ℕ) : ℝ) ≠ 0 := by positivity
-    field_simp
-    ring
+    field_simp <;> ring
   simp_rw [hterm]
   rw [sum_sub_distrib, ← mul_sum]
   unfold jResidual

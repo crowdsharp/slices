@@ -53,7 +53,7 @@ theorem primeCounting_asymptoticEnvelope210 {W x : ℝ} (hW : 7 ≤ W) :
   by_cases hx : W ≤ x
   · exact (primeCounting_selberg_real hW hx hy).trans (le_add_of_nonneg_right hw)
   · exact (intervalPrimeCount_le_shifted hw (le_of_not_ge hx) hy).trans
-      (add_le_add_right (primeCounting_selberg_real hW le_rfl hy) W)
+      (add_le_add_left (primeCounting_selberg_real hW le_rfl hy) W)
 
 theorem asymptoticEffectiveShift210_identity {W : ℝ} (hW : 1 ≤ W) :
     asymptoticEffectiveShift210 W =
@@ -91,8 +91,7 @@ theorem tendsto_asymptoticCorrection210 :
       intro hz
       apply ha
       simp [hz]
-    field_simp [had]
-    ring
+    field_simp [had] <;> ring
 
 theorem tendsto_asymptoticEffectiveShift210 :
     Tendsto asymptoticEffectiveShift210 atTop (𝓝 selbergAsymptoticShift210) := by

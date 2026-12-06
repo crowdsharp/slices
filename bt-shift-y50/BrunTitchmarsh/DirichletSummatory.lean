@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Floor.Semifield
+import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import BrunTitchmarsh.SquarefreeConvolution
 
 /-! Finite summatory Dirichlet convolution and the exact real-cutoff identity.
@@ -9,7 +11,7 @@ open Finset ArithmeticFunction
 theorem sum_dirichlet_convolution (f g : ArithmeticFunction ℝ) (W : ℕ) :
     (∑ n ∈ Icc 1 W, (f * g) n) =
       ∑ d ∈ Icc 1 W, f d * ∑ m ∈ Icc 1 (W / d), g m := by
-  simp only [mul_apply, mul_sum]
+  simp only [ArithmeticFunction.mul_apply, mul_sum]
   rw [sum_sigma', sum_sigma']
   apply sum_bij (fun a _ => ⟨a.2.1, a.2.2⟩)
   · rintro ⟨n, d, m⟩ ha
@@ -41,7 +43,7 @@ theorem sum_dirichlet_convolution (f g : ArithmeticFunction ℝ) (W : ℕ) :
 
 theorem sum_positive_eq_sum_range (f : ArithmeticFunction ℝ) (W : ℕ) :
     (∑ n ∈ Icc 1 W, f n) = ∑ n ∈ range (W + 1), f n := by
-  rw [← Nat.Ico_succ_right, sum_Ico_eq_sub _ (by omega)]
+  rw [← Finset.Ico_add_one_right_eq_Icc, sum_Ico_eq_sub _ (by omega)]
   simp
 
 theorem sum_squarefreeKernel (M W : ℕ) :

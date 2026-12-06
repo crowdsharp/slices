@@ -45,7 +45,7 @@ theorem prime_weighted_sum_upper_refined (n : ℕ) (hn : 1 ≤ n) :
   change (∑ p∈(Finset.range (n+1)).filter Nat.Prime,Real.log (p:ℝ)) ≤ (n:ℝ)*Real.log 4 at ht
   have hn0 : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have he : (n:ℝ)*((Real.log (n:ℝ)+1)/(n:ℝ))=Real.log (n:ℝ)+1 := by field_simp
-  apply (mul_le_mul_left hn0).mp
+  apply (mul_le_mul_iff_right₀ hn0).mp
   nlinarith
 
 /-- Elementary monotonicity of the factorial endpoint correction. -/

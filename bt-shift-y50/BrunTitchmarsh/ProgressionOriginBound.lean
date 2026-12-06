@@ -26,7 +26,7 @@ theorem progressionPrimeCount_selberg_with_origin_cost {k : ℕ} (hk : 0 < k) {W
       wheelRhoReal (progressionWheel k)*
         (progressionNormalizedUpsilon k W/progressionNormalizedJ k W)^2 + W :=
   (progressionPrimeCount_normalized_selberg hk hW a hx hy).trans
-    (add_le_add_left (progression_small_prime_count_le_level k a x y (by linarith)) _)
+    (add_le_add_right (progression_small_prime_count_le_level k a x y (by linarith)) _)
 
 theorem progression_scaled_main_term {k : ℕ} (hk : 0 < k) (Y J : ℝ) :
     density k * ((k : ℝ)*Y/((k.totient : ℝ)*J)) = Y/J := by
@@ -35,8 +35,7 @@ theorem progression_scaled_main_term {k : ℕ} (hk : 0 < k) (Y J : ℝ) :
   rw [density_eq_totient]
   by_cases hJ : J = 0
   · simp [hJ]
-  · field_simp [hk0,ht,hJ]
-    ring
+  · field_simp [hk0,ht,hJ] <;> ring
 
 theorem progressionPrimeCount_scaled_selberg {k : ℕ} (hk : 0 < k) {W : ℝ} (hW : 7 ≤ W)
     (a : ℤ) {x Y : ℝ} (hx : 0 ≤ x) (hY : 0 ≤ Y) :
@@ -49,7 +48,7 @@ theorem progressionPrimeCount_scaled_selberg {k : ℕ} (hk : 0 < k) {W : ℝ} (h
   rw [mul_add,mul_add,progression_scaled_main_term hk] at h
   apply h.trans
   apply add_le_add
-  · apply add_le_add_left
+  · apply add_le_add_right
     exact mul_le_of_le_one_left
       (mul_nonneg (wheelRhoReal_pos (progressionWheel_pos k)).le (sq_nonneg _)) (density_le_one k)
   · exact mul_le_of_le_one_left (by linarith : 0 ≤ W) (density_le_one k)

@@ -22,7 +22,7 @@ theorem convolutionWeight_remove_primes {M : ℕ} (hM : M ≠ 0) :
   let F : ℕ → ℝ := fun p => 1 + 2 / ((p : ℝ) ^ 2 - 1)
   have hfin : HasProd (fun p : Nat.Primes => if p ∈ s then F p else 1)
       (∏ p ∈ M.primeFactors, F p) := by
-    have h := hasProd_prod_of_ne_finset_one (s := s)
+    have h := hasProd_prod_of_ne_finset_one (L := SummationFilter.unconditional _) (s := s)
       (f := fun p : Nat.Primes => if p ∈ s then F p else 1)
       (fun p hp => if_neg hp)
     simp only [prod_ite_mem, inter_self] at h

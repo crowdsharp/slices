@@ -33,7 +33,7 @@ theorem zetaLocalAnalyticRemainder_log_bound_sharp (t : ℝ) {z : ℂ}
     ‖zetaLocalAnalyticRemainder ((2:ℂ)+Complex.I*t) z‖ ≤
       zetaLocalRemainderCoefficientSharp * Real.log (2*(1+3*(|t|+3)*(|t|+4))) := by
   have h := (zetaLocalAnalyticRemainder_norm_reduction t hz).trans
-    (add_le_add_right (zetaReflectedFunction_logDerivative_bound_sharp t hz) _)
+    (add_le_add (zetaReflectedFunction_logDerivative_bound_sharp t hz) le_rfl)
   unfold zetaLocalRemainderCoefficientSharp
   convert h using 1 <;> ring
 
@@ -59,8 +59,8 @@ theorem zetaLocalErrorBudgetSharp_zero_le (t : ℝ) :
     (show 2*(1+3*(|0|+3)*(|0|+4)) ≤ 2*(1+3*(|t|+3)*(|t|+4)) by
       norm_num
       nlinarith [abs_nonneg t, sq_nonneg |t|])
-  exact add_le_add_left (mul_le_mul_of_nonneg_left h
-    zetaLocalRemainderCoefficientSharp_pos.le) 1
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left h
+    zetaLocalRemainderCoefficientSharp_pos.le)
 
 theorem zetaLocalErrorBudgetSharp_double_le (t : ℝ) :
     zetaLocalErrorBudgetSharp (2*t) ≤ 2 * zetaLocalErrorBudgetSharp t := by
@@ -101,8 +101,8 @@ theorem zetaLocalErrorBudgetSharp_mono_abs {u t : ℝ} (hut : |u| ≤ |t|) :
     mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
   have hl := Real.log_le_log (by positivity : (0:ℝ) < 2*(1+3*(|u|+3)*(|u|+4)))
     (show 2*(1+3*(|u|+3)*(|u|+4)) ≤ 2*(1+3*(|t|+3)*(|t|+4)) by nlinarith)
-  exact add_le_add_left (mul_le_mul_of_nonneg_left hl
-    zetaLocalRemainderCoefficientSharp_pos.le) 1
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hl
+    zetaLocalRemainderCoefficientSharp_pos.le)
 
 theorem zetaNegativeLogDerivative_re_budget_sharp {σ : ℝ}
     (hσ : 1 < σ) (hσ2 : σ ≤ 2) (t : ℝ) :
@@ -116,7 +116,7 @@ theorem zetaNegativeLogDerivative_re_budget_sharp {σ : ℝ}
   have he := zetaNegativeLogDerivative_local_expansion
     (closedBall_subset_closedBall (by norm_num) hz) hp
     (riemannZeta_ne_zero_of_one_lt_re hs)
-  have hE := (Complex.re_le_abs (zetaLocalAnalyticRemainder c s)).trans
+  have hE := (Complex.re_le_norm (zetaLocalAnalyticRemainder c s)).trans
     (zetaLocalAnalyticRemainder_log_bound_sharp t hz)
   have hsum : 0 ≤ (∑ a ∈ zetaDiskZeros c (5/4), (zetaZeroMultiplicity a:ℂ)/(s-a)).re := by
     rw [Complex.re_sum]
@@ -137,7 +137,7 @@ theorem zetaNegativeLogDerivative_re_budget_of_zero_sharp {σ β t : ℝ}
   have he := zetaNegativeLogDerivative_local_expansion
     (closedBall_subset_closedBall (by norm_num) hmem) hp
     (riemannZeta_ne_zero_of_one_lt_re hs)
-  have hE := (Complex.re_le_abs _).trans (zetaLocalAnalyticRemainder_log_bound_sharp t hmem)
+  have hE := (Complex.re_le_norm _).trans (zetaLocalAnalyticRemainder_log_bound_sharp t hmem)
   have hsum := zetaLocalZeroSum_re_lower hσ hβ ha hz
   rw [he, Complex.add_re, Complex.sub_re]
   unfold zetaLocalErrorBudgetSharp
@@ -248,7 +248,7 @@ theorem zeta_ne_zero_explicit_strip_sharp {s : ℂ} (hs : s ≠ 1)
       (by simpa only [he] using hs)
     simpa only [he] using h
   · apply zeta_ne_zero_near_one _ hs
-    have h := Complex.abs_le_abs_re_add_abs_im (s-1)
+    have h := Complex.norm_le_abs_re_add_abs_im (s-1)
     simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im,
       sub_zero, abs_of_nonpos (sub_nonpos.mpr hre)] at h
     have hw := zetaZeroFreeWidthSharp_le s.im
@@ -294,7 +294,7 @@ theorem zetaPoleRemoved_logDerivative_contour_bound_sharp {s : ℂ}
       intro a ha
       have hma := (mem_zetaDiskZeros c a (5/4)).mp ha
       have him : |a.im - s.im| ≤ 2 := by
-        have h := (Complex.abs_im_le_abs (a - c)).trans (mem_closedBall_iff_norm.mp hma.1)
+        have h := (Complex.abs_im_le_norm (a - c)).trans (mem_closedBall_iff_norm.mp hma.1)
         simp only [c, Complex.sub_im, Complex.add_im, Complex.im_ofNat, Complex.mul_im,
           Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
           zero_mul, one_mul, zero_add] at h
@@ -311,7 +311,7 @@ theorem zetaPoleRemoved_logDerivative_contour_bound_sharp {s : ℂ}
         exact one_div_le_one_div_of_le (by positivity) (by linarith)
       have hza := zetaZero_re_lt_strip_boundary_sharp hma.2.1 hma.2.2
       have hre_le : s.re - a.re ≤ ‖s - a‖ := by
-        simpa only [Complex.sub_re] using Complex.re_le_abs (s - a)
+        simpa only [Complex.sub_re] using Complex.re_le_norm (s - a)
       have hsep : zetaZeroFreeWidthSharp s.im / 4 ≤ ‖s - a‖ := by linarith
       rw [norm_div, norm_one]
       refine (one_div_le_one_div_of_le (by positivity) hsep).trans_eq ?_
@@ -341,7 +341,7 @@ theorem zetaPoleRemoved_logDerivative_contour_bound_sharp {s : ℂ}
     ((∑ a ∈ zetaDiskZeros c (5/4), (zetaZeroMultiplicity a:ℂ)/(s-a)) +
       deriv (zetaReflectedFunction c) s / zetaReflectedFunction c s)
     (reflectedZeroCorrection (zetaDiskZeros c (5/4)) zetaZeroMultiplicity c s)).trans
-    (add_le_add_right (norm_add_le _ _) _)
+    (add_le_add (norm_add_le _ _) le_rfl)
   have hcount' := mul_le_mul_of_nonneg_left hcount
     (show 0 ≤ 4000 * zetaLocalErrorBudgetSharp s.im + 4 by positivity)
   change _ ≤ (4000*zetaLocalErrorBudgetSharp s.im+4)*(L/Real.log (6/5))+160*L
@@ -361,7 +361,7 @@ theorem zetaNegativeLogDerivative_contour_bound_sharp {s : ℂ} (hne : s ≠ 1)
     ring
   rw [he]
   have h := (norm_sub_le (1/(s-1)) (deriv zetaPoleRemoved s / zetaPoleRemoved s)).trans
-    (add_le_add_left (zetaPoleRemoved_logDerivative_contour_bound_sharp hs hs2) _)
+    (add_le_add le_rfl (zetaPoleRemoved_logDerivative_contour_bound_sharp hs hs2))
   simpa only [norm_div, norm_one] using h
 
 /-- Variable center 1 + eta + i*t for Theorem 1.4(2) subconvex growth transfer. -/
@@ -401,7 +401,7 @@ theorem zetaPoleRemoved_subconvex_center_lower_high {η : ℝ} (hη : 0 < η)
   rw [hre, show 1 + η - 1 = η by ring] at hz
   have hc : (1:ℝ) ≤ ‖c - 1‖ := by
     have him : |t| ≤ ‖c - 1‖ := by
-      simpa [c, zetaSubconvexCenter] using Complex.abs_im_le_abs (c - 1)
+      simpa [c, zetaSubconvexCenter] using Complex.abs_im_le_norm (c - 1)
     linarith
   change η / (1 + η) ≤ ‖zetaPoleRemoved c‖
   rw [zetaPoleRemoved, Function.update_of_ne hne, norm_mul]
@@ -420,9 +420,9 @@ theorem zetaSubconvexDiskZeroCount_le {η t R lam Mstar : ℝ}
     (r := lam * R) (R := R) (L := η^2 / (1 + η)) (M := Mstar)
     (mul_pos hlam0 hR) hR hL (zetaPoleRemoved_subconvex_center_lower hη t)
     (fun a ha => ((mem_zetaDiskZeros _ a _).mp ha).1) hM
-  have hrat : R / (lam * R) = 1 / lam := by field_simp [hR.ne', hlam0.ne']; ring
+  have hrat : R / (lam * R) = 1 / lam := by field_simp [hR.ne', hlam0.ne'] <;> ring
   have hMrat : Mstar / (η^2 / (1 + η)) = ((1 + η) / η^2) * Mstar := by
-    field_simp [hη.ne', (show 1 + η ≠ 0 by linarith)]; ring
+    field_simp [hη.ne', (show 1 + η ≠ 0 by linarith)] <;> ring
   rw [hrat, hMrat] at hlog
   have h1lam : 1 < 1 / lam := (one_lt_div hlam0).mpr hlam1
   exact (le_div_iff₀ (Real.log_pos h1lam)).mpr hlog
@@ -438,9 +438,9 @@ theorem zetaSubconvexDiskZeroCount_high_le {η t R lam Mstar : ℝ}
     (r := lam * R) (R := R) (L := η / (1 + η)) (M := Mstar)
     (mul_pos hlam0 hR) hR hL (zetaPoleRemoved_subconvex_center_lower_high hη ht)
     (fun a ha => ((mem_zetaDiskZeros _ a _).mp ha).1) hM
-  have hrat : R / (lam * R) = 1 / lam := by field_simp [hR.ne', hlam0.ne']; ring
+  have hrat : R / (lam * R) = 1 / lam := by field_simp [hR.ne', hlam0.ne'] <;> ring
   have hMrat : Mstar / (η / (1 + η)) = ((1 + η) / η) * Mstar := by
-    field_simp [hη.ne', (show 1 + η ≠ 0 by linarith)]; ring
+    field_simp [hη.ne', (show 1 + η ≠ 0 by linarith)] <;> ring
   rw [hrat, hMrat] at hlog
   have h1lam : 1 < 1 / lam := (one_lt_div hlam0).mpr hlam1
   exact (le_div_iff₀ (Real.log_pos h1lam)).mpr hlog

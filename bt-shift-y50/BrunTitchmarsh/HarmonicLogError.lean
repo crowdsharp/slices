@@ -19,7 +19,7 @@ theorem harmonic_sub_log_gamma_bounds {N : ℕ} (hN : 1 ≤ N) :
   have hlog : Real.log ((N : ℝ) + 1) - Real.log N ≤ 1 / (N : ℝ) := by
     rw [← Real.log_div (by positivity) (ne_of_gt hn0)]
     have h := Real.log_le_sub_one_of_pos (show 0 < ((N : ℝ) + 1) / N by positivity)
-    have hid : ((N : ℝ) + 1) / N - 1 = 1 / (N : ℝ) := by field_simp
+    have hid : ((N : ℝ) + 1) / N - 1 = 1 / (N : ℝ) := by field_simp <;> ring
     rwa [hid] at h
   constructor <;> linarith
 

@@ -20,12 +20,16 @@ theorem inv_mul_sqrt_step {x : ℝ} (hx : 0 < x) :
   have hr2 : r ^ 2 = x + 1 := Real.sq_sqrt (by linarith)
   have hsr : s ≤ r := Real.sqrt_le_sqrt (by linarith)
   have hid : 2 * (1 / s - 1 / r) = 2 / (s * r * (r + s)) := by
-    apply (eq_div_iff (by positivity)).mpr
-    field_simp
     have hrs : (r - s) * (r + s) = 1 := by nlinarith
+    have hsr₀ : s * r ≠ 0 := mul_ne_zero hs.ne' hr.ne'
+    have hsum : r + s ≠ 0 := (add_pos hr hs).ne'
     calc
-      _ = 2 * (s * r) * ((r - s) * (r + s)) := by ring
-      _ = _ := by rw [hrs]; ring
+      _ = (2 * (r - s)) / (s * r) := by field_simp [hs.ne', hr.ne'] <;> ring
+      _ = _ := by
+        apply (div_eq_div_iff hsr₀ (mul_ne_zero hsr₀ hsum)).mpr
+        calc
+          _ = (2 * (s * r)) * ((r - s) * (r + s)) := by ring
+          _ = _ := by rw [hrs, mul_one]
   change 1 / ((x + 1) * r) ≤ 2 * (1 / s - 1 / r)
   rw [hid]
   apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr

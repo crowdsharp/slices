@@ -42,7 +42,7 @@ theorem squarefreeCount_error_sharp {M : ℕ} (hM : M ≠ 0) {B : ℝ} (hB : 0 �
   let T := ∑' k : ℕ, wheelMoebius M (k + (N + 1)) / ((k + (N + 1) : ℕ) : ℝ) ^ 2
   have hS : S = ∑ b ∈ range (N + 1), wheelMoebius M b / (b : ℝ) ^ 2 := by
     dsimp [S]
-    rw [← Nat.Ico_succ_right, sum_Ico_eq_sub _ (by omega)]
+    rw [← Finset.Ico_add_one_right_eq_Icc, sum_Ico_eq_sub _ (by omega)]
     simp
   have hsplit : S + T = ∑' d : ℕ, wheelMoebius M d / (d : ℝ) ^ 2 := by
     rw [hS]
@@ -72,7 +72,7 @@ theorem squarefreeCount_error_sharp {M : ℕ} (hM : M ≠ 0) {B : ℝ} (hB : 0 �
       exact mul_le_mul_of_nonneg_left htail (mul_nonneg hρ hX.le)
     _ ≤ B * (density M * Real.sqrt X + B) + density M * X *
         (density M / Real.sqrt X + 2 * B / (Real.sqrt X) ^ 2) :=
-      add_le_add_right (mul_le_mul_of_nonneg_left hc hB) _
+      add_le_add_left (mul_le_mul_of_nonneg_left hc hB) _
     _ = _ := by
       have hid (s : ℝ) (hs : s ≠ 0) :
           B * (density M * s + B) + density M * s ^ 2 *

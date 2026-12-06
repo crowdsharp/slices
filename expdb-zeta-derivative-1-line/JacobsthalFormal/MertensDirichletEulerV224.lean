@@ -19,7 +19,7 @@ def mertensDirichletEulerPrefix (s : ℝ) (N : ℕ) : ℝ :=
   ∏ p ∈ Finset.range N, if p.Prime then (1-(p:ℝ)^(-s))⁻¹ else 1
 
 theorem mertensDirichletZeta_pos {s : ℝ} (hs : 1 < s) : 0 < mertensDirichletZeta s := by
-  apply tsum_pos (Real.summable_nat_rpow.mpr (show -s < -1 by linarith))
+  apply (Real.summable_nat_rpow.mpr (show -s < -1 by linarith)).tsum_pos
     (fun n => Real.rpow_nonneg (Nat.cast_nonneg _) _) (i := 1)
   simp
 
@@ -27,7 +27,9 @@ theorem mertensDirichletZeta_pos {s : ℝ} (hs : 1 < s) : 0 < mertensDirichletZe
 theorem mertensDirichletZeta_shift {s : ℝ} (hs : 1 < s) :
     mertensDirichletZeta s = ∑' n : ℕ, 1/(n+1:ℝ)^s := by
   unfold mertensDirichletZeta
-  rw [tsum_eq_zero_add (Real.summable_nat_rpow.mpr (show -s < -1 by linarith))]
+  have hsum := (Real.summable_nat_rpow.mpr (show -s < -1 by linarith)).sum_add_tsum_nat_add 1
+  rw [Finset.sum_range_one] at hsum
+  rw [← hsum]
   simp only [Nat.cast_zero, Real.zero_rpow (show -s ≠ 0 by linarith), zero_add]
   apply tsum_congr
   intro n
@@ -49,7 +51,7 @@ theorem mertensDirichletEulerPrefix_log {s : ℝ} (hs : 1 ≤ s) (N : ℕ) :
       (∑ p ∈ Finset.range N, mertensPrimeDirichletTerm s p) +
       ∑ p ∈ Finset.range N, mertensDirichletCorrection s p := by
   unfold mertensDirichletEulerPrefix
-  rw [Real.log_prod _ _ (fun p _ => (factor_pos hs p).ne'), ← Finset.sum_add_distrib]
+  rw [Real.log_prod (fun p _ => (factor_pos hs p).ne'), ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro p _
   unfold mertensPrimeDirichletTerm mertensDirichletCorrection

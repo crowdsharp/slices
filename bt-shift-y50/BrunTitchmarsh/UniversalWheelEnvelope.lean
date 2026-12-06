@@ -41,9 +41,9 @@ theorem realError_abs_le_totient {M : ℕ} (hM : 0 < M) {X : ℝ} (hX : 0 ≤ X)
   rw [abs_le]
   constructor
   · apply le_of_lt
-    apply (mul_lt_mul_right hMr).mp
+    apply (mul_lt_mul_iff_left₀ hMr).mp
     nlinarith
-  · apply (mul_le_mul_right hMr).mp
+  · apply (mul_le_mul_iff_left₀ hMr).mp
     nlinarith
 
 /-- Unconditional squarefree envelope for every positive modulus. -/

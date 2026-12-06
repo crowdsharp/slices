@@ -31,7 +31,7 @@ theorem progressionWheel_squarefree (k : ℕ) : Squarefree (progressionWheel k) 
   squarefree_210.squarefree_of_dvd (progressionWheel_dvd k)
 
 theorem progressionWheel_coprime {k : ℕ} (hk : 0 < k) : (progressionWheel k).Coprime k :=
-  Nat.coprime_div_gcd_of_squarefree squarefree_210 hk.ne'
+  Nat.coprime_div_gcd_of_squarefree squarefree_210
 
 theorem progressionModulus_pos {k : ℕ} (hk : 0 < k) : 0 < progressionModulus k :=
   Nat.lcm_pos hk (by norm_num)

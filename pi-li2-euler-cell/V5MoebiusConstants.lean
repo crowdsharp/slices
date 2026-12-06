@@ -54,7 +54,7 @@ theorem bMoeb_upper_precise : bMoeb ≤ (4232676464424/10^12:ℝ) := by
     have hn : v.hi ≤ 4232676464424*10^6 := by simpa [hv] using hc
     have hd := hv
     unfold evalBMoebUpper at hd
-    simp only [Option.bind_eq_bind,Option.bind_eq_some'] at hd
+    simp only [Option.bind_eq_bind,Option.bind_eq_some_iff] at hd
     obtain ⟨r,hr,l,hl,hv'⟩ := hd
     have hs := encloses_add (encloses_add (encloses_add (encloses_ofNat 1)
       (encloses_mul (encloses_ofNat 4) sharpLogTwo_sound)) sharpLogFiveFourths_sound)
@@ -77,7 +77,7 @@ theorem bMoeb_upper_precise : bMoeb ≤ (4232676464424/10^12:ℝ) := by
     change (Real.log q+1)*1000000000000000000 ≤ (v.hi:ℝ) at hh
     have hn' : (v.hi:ℝ) ≤ (4232676464424*10^6:ℝ) := by exact_mod_cast hn
     calc
-      bMoeb ≤ Real.log q+1 := add_le_add_right hlog 1
+      bMoeb ≤ Real.log q+1 := add_le_add hlog le_rfl
       _ ≤ (4232676464424*10^6:ℝ)/1000000000000000000 :=
         (le_div_iff₀ (by norm_num : (0:ℝ)<1000000000000000000)).mpr (hh.trans hn')
       _ = (4232676464424/10^12:ℝ) := by norm_num

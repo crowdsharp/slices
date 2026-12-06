@@ -1,0 +1,13 @@
+name = "crowdsharp_slice"
+defaultTargets = ["SharpBoundsTarget"]
+moreLeanArgs = ["--trust=0", "-s262144", "-DmaxRecDepth=200000"]
+weakLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SharpBoundsTarget"
+roots = ["SharpBoundsTarget", "JacobsthalFormal.DiskAnalyticLogV224", "JacobsthalFormal.DiskCaratheodoryV224", "JacobsthalFormal.DiskPrimitiveV224", "JacobsthalFormal.DiskSchwarzPickV225", "JacobsthalFormal.EntireDiskZeroCountV224", "JacobsthalFormal.EntireFiniteFactorV224", "JacobsthalFormal.EntireZeroMultiplicityV224", "JacobsthalFormal.FiniteLogDerivativeV224", "JacobsthalFormal.MertensDirichletCorrectionV224", "JacobsthalFormal.MertensDirichletEulerV224", "JacobsthalFormal.MertensInfiniteCorrectionV224", "JacobsthalFormal.ReflectedLogDerivativeV224", "JacobsthalFormal.SupportAbelBoundsV215", "JacobsthalFormal.SupportAbelIdentityV215", "JacobsthalFormal.SupportPrimeHarmonicV215", "JacobsthalFormal.ZetaContinuationBoundsV224", "JacobsthalFormal.ZetaDirichletPhaseV224", "JacobsthalFormal.ZetaEulerCellV224", "JacobsthalFormal.ZetaEulerContinuationV224", "JacobsthalFormal.ZetaExplicitRightHalfPlaneV224", "JacobsthalFormal.ZetaLocalLogDerivativeV224", "JacobsthalFormal.ZetaLocalRealBoundsV224", "JacobsthalFormal.ZetaLocalRemainderBoundV224", "JacobsthalFormal.ZetaLocalZeroCountV224", "JacobsthalFormal.ZetaLogDerivativePositivityV224", "JacobsthalFormal.ZetaReflectedFunctionV224", "JacobsthalFormal.ZetaSecondOrderCellV225", "JacobsthalFormal.ZetaSecondOrderContinuationV225", "JacobsthalFormal.ZetaSharpenedStripContourV225", "V6AdaptiveContinuation", "V6AdaptiveEnvelope", "V6AdaptivePerron", "V6SquarefreeCenter"]

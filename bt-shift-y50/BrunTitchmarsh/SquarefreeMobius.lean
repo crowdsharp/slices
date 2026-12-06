@@ -62,7 +62,7 @@ theorem coprimeRestriction_convolution (M : ℕ) (f g : ArithmeticFunction ℝ) 
     coprimeRestriction M (f * g) = coprimeRestriction M f * coprimeRestriction M g := by
   classical
   ext n
-  rw [coprimeRestriction_apply, mul_apply, mul_apply]
+  rw [coprimeRestriction_apply, ArithmeticFunction.mul_apply, ArithmeticFunction.mul_apply]
   by_cases hn : n.Coprime M
   · rw [if_pos hn]
     apply sum_congr rfl

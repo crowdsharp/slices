@@ -16,15 +16,9 @@ theorem perronFiniteIntegral_norm_of_quadratic_bound {f : ℝ → ℂ} {C T : �
   have hTT : -T ≤ T := by linarith
   have h := intervalIntegral.norm_integral_le_of_norm_le
     (f := f) (a := -T) (b := T) (g := fun t : ℝ => C*(1+t^2)⁻¹)
-    (by
-      filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
-      rw [uIoc_of_le hTT] at ht
-      exact hb t ⟨ht.1.le, ht.2⟩)
+    hTT (Filter.Eventually.of_forall (fun t ht => hb t ⟨ht.1.le, ht.2⟩))
     ((integrable_inv_one_add_sq.const_mul C).intervalIntegrable)
   rw [intervalIntegral.integral_const_mul, integral_inv_one_add_sq, Real.arctan_neg] at h
-  have ha : 0 ≤ Real.arctan T := by
-    simpa using Real.arctan_strictMono.monotone hT
-  rw [abs_of_nonneg (mul_nonneg hC (by linarith))] at h
   exact h.trans (mul_le_mul_of_nonneg_left (by linarith [Real.arctan_lt_pi_div_two T]) hC)
 
 /-- An explicit bound on the actual normalized shifted vertical integral. -/
@@ -50,7 +44,7 @@ theorem zetaSmoothedPerronTruncated_left_bound {x T : ℝ}
     _ ≤ (2*Real.pi)⁻¹*((4*x^(zetaContourLeft T)*
         (4000*zetaLocalErrorBudget T+zetaContourBound T))*Real.pi) :=
       mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 /-- The length of a horizontal side times its explicit uniform majorant. -/
 theorem zetaPerronFunction_horizontal_integral_bound {x σ T t : ℝ}
@@ -88,7 +82,7 @@ theorem zetaPerronHorizontalCorrection_norm_bound {x σ T : ℝ}
   calc
     _ ≤ (2*Real.pi)⁻¹*(2*((σ-zetaContourLeft T)*x^σ*(1/T+zetaContourBound T)/T^2)) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 /-- A fully explicit error budget with free finite-height contour parameters. -/
 def smoothedMangoldtContourError (σ x T : ℝ) : ℝ :=
@@ -102,8 +96,8 @@ theorem smoothedMangoldtSum_explicit_contour_error {x σ T : ℝ}
     ‖(smoothedMangoldtSum x : ℂ)-(x : ℂ)/2‖ ≤ smoothedMangoldtContourError σ x T := by
   have hx0 : 0 < x := by linarith
   exact (smoothedMangoldtSum_contour_error_bound hx0 hσ hT).trans
-    (add_le_add_right (add_le_add (zetaSmoothedPerronTruncated_left_bound hx0 hT.le)
-      (zetaPerronHorizontalCorrection_norm_bound hx hσ hσ2 hT)) _)
+    (add_le_add (add_le_add (zetaSmoothedPerronTruncated_left_bound hx0 hT.le)
+      (zetaPerronHorizontalCorrection_norm_bound hx hσ hσ2 hT)) le_rfl)
 
 /-- Real-valued arithmetic form of the complete numerical contour estimate. -/
 theorem smoothedMangoldtSum_abs_error {x σ T : ℝ}

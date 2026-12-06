@@ -321,7 +321,7 @@ theorem smoothedMangoldtSum_decay_bound_sharp {x : ℝ} (hx : Real.exp 1 ≤ x) 
     have hta : |t| ≤ |T| := (abs_le.mpr ht).trans (le_abs_self T)
     have hdist : zetaZeroFreeWidthSharp T / 4 ≤
         ‖perronVertical (zetaContourLeftSharp T) t - 1‖ := by
-      have h := Complex.abs_re_le_abs (perronVertical (zetaContourLeftSharp T) t - 1)
+      have h := Complex.abs_re_le_norm (perronVertical (zetaContourLeftSharp T) t - 1)
       simp only [Complex.sub_re, perronVertical_re, Complex.one_re] at h
       rw [abs_of_nonpos (by linarith [ha.2])] at h
       unfold zetaContourLeftSharp at h ⊢
@@ -380,7 +380,7 @@ theorem smoothedMangoldtSum_decay_bound_sharp {x : ℝ} (hx : Real.exp 1 ≤ x) 
         have ht0 : t ≠ 0 := by intro h0; simp [h0] at ht; linarith
         have ht2 : t^2 = T^2 := by nlinarith [sq_abs t]
         have hd : T ≤ ‖perronVertical r t - 1‖ := by
-          have := Complex.abs_im_le_abs (perronVertical r t - 1)
+          have := Complex.abs_im_le_norm (perronVertical r t - 1)
           simpa [ht] using this
         have hne : perronVertical r t ≠ 1 := by
           intro h0; rw [h0, sub_self, norm_zero] at hd; linarith
@@ -473,7 +473,7 @@ theorem smoothedMangoldtSum_decay_bound_sharp {x : ℝ} (hx : Real.exp 1 ≤ x) 
       have hln : Real.log x ≠ 0 := by linarith
       have heq : (2*(σ+1)*x^σ)/((σ-1)^2*Real.pi*T) =
           2*(σ+1)*x^σ*(Real.log x)^2/(Real.pi*T) := by
-        dsimp [σ, smoothedPerronAbscissa]; field_simp
+        dsimp [σ, smoothedPerronAbscissa]; field_simp [hln] <;> ring
       rw [heq]
       have hnum : 2*(σ+1) ≤ 6 := by linarith [hs.2]
       have h := div_le_div_of_nonneg_right
@@ -776,7 +776,7 @@ theorem mertensWeightedRemainder_series_error_bound_sharp {a : ℝ} (ha : 2 * Re
           abs_div, abs_of_pos ht0]
         exact (div_le_div_of_nonneg_right (primeThetaSummatory_log_cube_decay_sharp ht_ge) ht0.le).trans_eq
           (by unfold primeThetaLogCubicKernel<;> ring))
-    rw [integral_mul_left, primeThetaLogCubicKernel_integral ha2] at hmono
+    rw [MeasureTheory.integral_const_mul, primeThetaLogCubicKernel_integral ha2] at hmono
     exact hnorm.trans (by simpa only [mul_one_div] using hmono)
   have hsum_err : |mertensWeightedRemainder a - mertensWeightedConstant| ≤
       primeThetaLogDecayConstantSharp / (Real.log (a/2))^3 +
@@ -800,7 +800,7 @@ theorem mertensWeightedRemainder_series_error_bound_sharp {a : ℝ} (ha : 2 * Re
     _ ≤ primeThetaLogDecayConstantSharp / (Real.log (a/2))^3 +
         primeThetaLogDecayConstantSharp / (2 * (Real.log (a/2))^2) := hsum_err
     _ ≤ 3 * primeThetaLogDecayConstantSharp / (2 * (Real.log (a/2))^2) :=
-      (add_le_add_right hb _).trans_eq (by ring)
+      (add_le_add hb le_rfl).trans_eq (by ring)
     _ ≤ 6 * primeThetaLogDecayConstantSharp / (Real.log a)^2 := by
       apply (div_le_div_iff₀ (by positivity) (pow_pos hlp 2)).mpr
       have hm := mul_le_mul_of_nonneg_left hs

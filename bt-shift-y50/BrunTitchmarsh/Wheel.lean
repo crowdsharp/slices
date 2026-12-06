@@ -132,7 +132,6 @@ def upperEnvelope (Q n : ℕ) : ℕ := (range Q).sup (fun a => (block Q a n).toN
 theorem block_le_upperEnvelope {Q : ℕ} (hQ : 0 < Q) (a n : ℕ) :
     block Q a n ≤ (upperEnvelope Q n : ℤ) := by
   have h := le_sup (f := fun a => (block Q a n).toNat) (mem_range.mpr (Nat.mod_lt a hQ))
-  dsimp only at h
   rw [block_mod] at h
   have h' : ((block Q a n).toNat : ℤ) ≤ (upperEnvelope Q n : ℤ) := by exact_mod_cast h
   simpa only [Int.toNat_of_nonneg (block_nonneg Q a n)] using h'

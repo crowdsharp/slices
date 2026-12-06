@@ -32,8 +32,7 @@ theorem hasDerivAt_pow_logCoeff {f : ℂ → ℂ} {z d : ℂ}
   | zero => simp
   | succ n =>
     simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, pow_succ]
-    field_simp
-    ring
+    field_simp <;> ring
 
 /-- Exact logarithmic derivative of a finite product of powered analytic factors. -/
 theorem finiteProduct_pow_logDerivative {ι : Type*} (S : Finset ι)
@@ -65,9 +64,9 @@ theorem logDerivative_mul {f g : ℂ → ℂ} {z : ℂ}
     (hfn : f z ≠ 0) (hgn : g z ≠ 0) :
     deriv (fun w => f w*g w) z/(f z*g z) =
       deriv f z/f z + deriv g z/g z := by
+  change deriv (f * g) z / (f z * g z) = _
   rw [deriv_mul hf hg]
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- A complete finite zero factorization gives an exact partial-fraction identity. -/
 theorem logDerivative_of_finite_factor {f g : ℂ → ℂ} (S : Finset ℂ) (m : ℂ → ℕ)
@@ -75,7 +74,7 @@ theorem logDerivative_of_finite_factor {f g : ℂ → ℂ} (S : Finset ℂ) (m :
     {z : ℂ} (hz : ∀ a ∈ S, z ≠ a) (hgz : g z ≠ 0) :
     deriv f z/f z = (∑ a ∈ S, (m a:ℂ)/(z-a))+deriv g z/g z := by
   have hp : Differentiable ℂ (fun w => ∏ a ∈ S, (w-a)^m a) :=
-    Differentiable.finset_prod (fun a _ => (differentiable_id.sub_const a).pow (m a))
+    Differentiable.fun_finsetProd (fun a _ => (differentiable_id.sub_const a).pow (m a))
   have hpn : (∏ a ∈ S, (z-a)^m a) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr (fun a ha => pow_ne_zero _ (sub_ne_zero.mpr (hz a ha)))
   rw [show f = (fun w => (∏ a ∈ S, (w-a)^m a)*g w) from funext he]

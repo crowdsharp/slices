@@ -84,7 +84,8 @@ theorem primePowerCorrection_tendsto_zero :
     _ = _ := by rw [hr]; ring
 
 theorem primeThetaExplicitError_tendsto_zero : Tendsto primeThetaExplicitError atTop (𝓝 0) := by
-  simpa [primeThetaExplicitError] using mangoldtExplicitError_tendsto_zero.add primePowerCorrection_tendsto_zero
+  unfold primeThetaExplicitError
+  simpa using mangoldtExplicitError_tendsto_zero.add primePowerCorrection_tendsto_zero
 
 /-- The actual sum of log p over primes up to x has main term x. -/
 theorem primeThetaSummatory_div_tendsto_one :

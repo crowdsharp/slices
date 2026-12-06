@@ -5,7 +5,7 @@ def certifiedLogTwoData : LogSeriesCertificate := ⟨⟨2000000000000000000,2000
 def certifiedLogTwo : NIV := ⟨693147180549811708,693147181549811730⟩
 theorem certifiedLogTwo_checked : certifiedLogOneTwo certifiedLogTwoData=some certifiedLogTwo := by decide +kernel
 theorem certifiedLogTwo_sound : Encloses certifiedLogTwo (Real.log 2) :=
-  certifiedLogOneTwo_sound (by simpa [certifiedLogTwoData] using encloses_ofNat 2) certifiedLogTwo_checked
+  certifiedLogOneTwo_sound (by simpa [certifiedLogTwoData, NIV.ofNat, ivScale] using encloses_ofNat 2) certifiedLogTwo_checked
 def certifiedFastLogNat (p : ℕ) (c : LogSeriesCertificate) : Option NIV := do
   if optionNivEqual (NIV.frac p (2^c.shift)) c.arg=false then none else do
   let l ← certifiedLogOneTwo c
@@ -21,7 +21,7 @@ theorem certifiedFastLogNat_sound {p : ℕ} {c : LogSeriesCertificate} {out : NI
     have ha : NIV.frac p (2^c.shift)=some c.arg := by
       apply optionNivEqual_sound
       cases hh : optionNivEqual (NIV.frac p (2^c.shift)) c.arg <;> simp_all
-    simp only [Option.bind_eq_bind,Option.bind_eq_some'] at he
+    simp only [Option.bind_eq_bind,Option.bind_eq_some_iff] at he
     obtain ⟨l,hl,ho⟩ := he
     split at ho
     next hv =>

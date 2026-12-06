@@ -8,7 +8,7 @@ import Mathlib
 namespace SharpBounds
 
 /-- Canonical target predicate for `fiori-kadiri-swidinsky-pnt` (audit & refine Mathlib signature before unlocking). -/
-def FioriKadiriSwidinskyPntBound (C actual : ℝ) : Prop :=
+def FioriKadiriSwidinskyPntBoundAt (C actual : ℝ) : Prop :=
   actual ≤ C
 
 end SharpBounds
@@ -94,7 +94,7 @@ noncomputable def checkedPsiThreshold : PsiErrorThreshold :=
 
 noncomputable def checkedPsiLog10 : ℝ := Real.logb 10 checkedPsiThreshold.threshold
 
-theorem target_bound : FioriKadiriSwidinskyPntBound ((10 : ℝ) ^ 21) checkedPsiLog10 := by
+theorem threshold_value : FioriKadiriSwidinskyPntBoundAt ((10 : ℝ) ^ 21) checkedPsiLog10 := by
   change Real.logb 10 (Real.exp ((10 : ℝ) ^ 21)) ≤ (10 : ℝ) ^ 21
   rw [Real.logb, Real.log_exp]
   have he : Real.exp 1 ≤ 10 := Real.exp_one_lt_d9.le.trans (by norm_num)
@@ -104,5 +104,48 @@ theorem target_bound : FioriKadiriSwidinskyPntBound ((10 : ℝ) ^ 21) checkedPsi
 
 end SharpBounds
 
-#print axioms SharpBounds.target_bound
+#print axioms SharpBounds.threshold_value
 
+namespace SharpBounds
+
+/-- Airtight Mathlib-bound spec: Fiori-Kadiri-Swidinsky (2023) explicit `10^(-6)` PNT threshold `T`.
+    For all `x ≥ 10^T`, `|ψ(x) - x| ≤ 10^(-6) * x`, where `ψ(x) = ∑_{n ≤ x} Λ(n)`
+    (FKS 2023 unconditional: `T = 25`; RH predicts `T ≈ 12`). -/
+def FioriKadiriSwidinskyPntBound (T : ℝ) : Prop :=
+  ∀ x : ℝ, (10 : ℝ) ^ T ≤ x →
+    |(∑ n ∈ Finset.Icc 1 (Nat.floor x), ArithmeticFunction.vonMangoldt n) - x| ≤
+      (10 : ℝ) ^ (-(6 : ℤ)) * x
+
+end SharpBounds
+
+open JacobsthalFormal
+
+private theorem mangoldtSummatory_eq_locked (x : ℝ) :
+    mangoldtSummatory x = ∑ n ∈ Finset.Icc 1 (Nat.floor x), ArithmeticFunction.vonMangoldt n := by
+  unfold mangoldtSummatory
+  symm
+  apply Finset.sum_subset
+  · intro i hi
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_Icc.mp hi).2)
+  · intro i hi hnot
+    have hle := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+    have hz : i = 0 := by
+      by_contra hi0
+      exact hnot (Finset.mem_Icc.mpr ⟨by omega, hle⟩)
+    simp [hz]
+
+theorem SharpBounds.target_bound : SharpBounds.FioriKadiriSwidinskyPntBound ((10 : ℝ) ^ 21) := by
+  intro x hx
+  have hlog : 1 ≤ Real.log 10 := by
+    have he : Real.exp 1 ≤ 10 := Real.exp_one_lt_d9.le.trans (by norm_num)
+    simpa only [Real.log_exp] using Real.log_le_log (Real.exp_pos 1) he
+  have ht : Real.exp ((10 : ℝ) ^ 21) ≤ (10 : ℝ) ^ ((10 : ℝ) ^ (21 : ℕ)) := by
+    rw [Real.rpow_def_of_pos (by norm_num)]
+    apply Real.exp_le_exp.mpr
+    exact le_mul_of_one_le_left (by positivity) hlog
+  have h := SharpBounds.verifiedPsiOneMillionth (ht.trans hx)
+  rw [mangoldtSummatory_eq_locked] at h
+  norm_num at h ⊢
+  linarith only [h]
+
+#print axioms SharpBounds.target_bound

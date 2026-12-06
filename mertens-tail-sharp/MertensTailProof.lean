@@ -241,7 +241,7 @@ theorem weighted_CSharp_of_large_theta (hBig : ∀ x : ℝ, Real.exp 4 ≤ x →
           abs_div, abs_of_pos ht0]
         exact (div_le_div_of_nonneg_right (hTheta ht_ge) ht0.le).trans_eq
           (by unfold primeThetaLogCubicKernel<;> ring))
-    rw [integral_mul_left, primeThetaLogCubicKernel_integral ha2] at hmono
+    rw [MeasureTheory.integral_const_mul, primeThetaLogCubicKernel_integral ha2] at hmono
     exact hnorm.trans (by simpa only [mul_one_div] using hmono)
   have hsum_err : |mertensWeightedRemainder a - mertensWeightedConstant| ≤
       CSharp / (Real.log (a/2))^3 +
@@ -265,7 +265,7 @@ theorem weighted_CSharp_of_large_theta (hBig : ∀ x : ℝ, Real.exp 4 ≤ x →
     _ ≤ CSharp / (Real.log (a/2))^3 +
         CSharp / (2 * (Real.log (a/2))^2) := hsum_err
     _ ≤ 3 * CSharp / (2 * (Real.log (a/2))^2) :=
-      (add_le_add_right hb _).trans_eq (by ring)
+      (add_le_add hb le_rfl).trans_eq (by ring)
     _ ≤ 6 * CSharp / (Real.log a)^2 := by
       apply (div_le_div_iff₀ (by positivity) (pow_pos hlp 2)).mpr
       have hm := mul_le_mul_of_nonneg_left hs

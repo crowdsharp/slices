@@ -53,7 +53,7 @@ theorem wheel210_finite_tail_product (s : Finset ℕ)
     (∏ n ∈ s, halfEulerFactor n) ≤ (175 / 171 : ℝ) := by
   calc
     _ ≤ ∏ n ∈ s, Real.exp (2 / (((n : ℝ) - 1) * (Real.sqrt n - 1))) := by
-      apply prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro n hn
         exact le_trans zero_le_one (halfEulerFactor_ge_one (by have := (hs n hn).1; omega))
       · intro n _

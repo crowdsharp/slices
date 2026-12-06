@@ -78,7 +78,9 @@ theorem rectanglePole_integrable {a b T : ℝ} (ha : a < 1) (hb : 1 < b) (hT : 0
     PerronRectangleIntegrable (fun s => 1/(s-1)) a b T := by
   apply rectangleIntegrable_of_continuousAt ha hb hT
   intro s _ hs
-  exact continuousAt_const.div (continuousAt_id.sub continuousAt_const) (sub_ne_zero.mpr hs)
+  have hnum : ContinuousAt (fun _ : ℂ => (1 : ℂ)) s := continuousAt_const
+  have hden : ContinuousAt (fun z : ℂ => z - 1) s := continuousAt_id.sub continuousAt_const
+  exact hnum.div hden (sub_ne_zero.mpr hs)
 
 theorem zetaPerronFunction_continuousAt {x : ℝ} (hx : 0 < x) {s : ℂ}
     (hs : 0 < s.re) (hne : s ≠ 1) (hG : zetaPoleRemoved s ≠ 0) :

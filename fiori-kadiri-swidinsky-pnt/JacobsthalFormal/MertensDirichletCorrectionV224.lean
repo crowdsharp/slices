@@ -1,5 +1,5 @@
 import JacobsthalFormal.MertensInfiniteCorrectionV224
-import Mathlib.Analysis.NormedSpace.FunctionSeries
+import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.PSeries
 
 /-! The prime correction series with a real Dirichlet parameter. The same
@@ -17,7 +17,7 @@ theorem mertens_log_correction_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (
   let f : ℝ → ℝ := fun t => -Real.log (1-t)-t
   have hc : ContinuousOn f (Icc 0 y) := by
     exact ((continuousOn_const.sub continuousOn_id).log
-      (fun t ht => by dsimp; linarith [ht.2])).neg.sub continuousOn_id
+      (fun t ht => by change 1 - t ≠ 0; linarith [ht.2])).neg.sub continuousOn_id
   have hm : MonotoneOn f (Icc 0 y) := by
     apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 y) hc
       (f' := fun t => t/(1-t))
@@ -25,7 +25,9 @@ theorem mertens_log_correction_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (
       have ht' : t ∈ Icc 0 y := interior_subset ht
       have hn : 1-t ≠ 0 := by linarith [ht'.2]
       have hd := (((hasDerivAt_id t).const_sub 1).log hn).neg.sub (hasDerivAt_id t)
-      convert hd.hasDerivWithinAt using 1 <;> dsimp [f] <;> field_simp <;> ring
+      convert hd.hasDerivWithinAt using 1
+      · funext z; rfl
+      · simp only [id_eq]; field_simp [hn] <;> ring
     · intro t ht
       have ht' : t ∈ Icc 0 y := interior_subset ht
       exact div_nonneg ht'.1 (by linarith [ht'.2])
@@ -75,10 +77,12 @@ theorem mertensDirichletCorrection_continuousOn (p : ℕ) :
   · have hp0 : (0:ℝ) < p := by exact_mod_cast hp.pos
     have hc : Continuous (fun s : ℝ => (p:ℝ)^(-s)) :=
       continuous_const.rpow continuous_id.neg (fun _ => Or.inl hp0.ne')
-    simpa only [mertensDirichletCorrection, if_pos hp] using
-      (((continuousOn_const.sub hc.continuousOn).log
+    have he := (((continuousOn_const.sub (hc.continuousOn (s := Ici (1 : ℝ)))).log
         (fun s hs => ne_of_gt (show 0 < 1-(p:ℝ)^(-s) by
           have h := mertens_prime_rpow_bounds hs hp; linarith))).neg.sub hc.continuousOn)
+    apply he.congr
+    intro s _
+    simp only [mertensDirichletCorrection, if_pos hp, Pi.sub_apply, Pi.neg_apply]
   · simpa only [mertensDirichletCorrection, if_neg hp] using
       (continuousOn_const : ContinuousOn (fun _ : ℝ => (0:ℝ)) (Ici 1))
 

@@ -25,7 +25,7 @@ private theorem triangle_mellin_integrand {s : ℂ} {u : ℝ} (hu : 0 < u) :
         _ = _ := by rw [sub_add_cancel]
     simp only [perronTriangle, max_eq_left (sub_nonneg.mpr h1), Complex.ofReal_sub,
       Complex.ofReal_one, smul_eq_mul, mul_sub, mul_one, hp]
-  · rw [indicator_of_not_mem (show u ∉ Ioc (0 : ℝ) 1 from fun h => h1 h.2)]
+  · rw [indicator_of_notMem (show u ∉ Ioc (0 : ℝ) 1 from fun h => h1 h.2)]
     simp [perronTriangle, max_eq_right (by linarith : 1-u ≤ 0)]
 
 private theorem triangle_power_difference_integrable {s : ℂ} (hs : 0 < s.re) :
@@ -59,7 +59,7 @@ theorem perronTriangle_mellin {s : ℂ} (hs : 0 < s.re) :
     integral_cpow (Or.inl h1), integral_cpow (Or.inl h2)]
   simp only [Complex.ofReal_one, Complex.ofReal_zero, sub_add_cancel, Complex.one_cpow,
     Complex.zero_cpow hn, Complex.zero_cpow hn1, sub_zero]
-  field_simp
+  field_simp [hn, hn1] <;> ring
 
 end
 end JacobsthalFormal

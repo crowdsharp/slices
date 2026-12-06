@@ -74,7 +74,7 @@ theorem zetaReflectedFunction_logDerivative_bound_sharp_moebius (t : ℝ) {z : �
         (29/18:ℝ)*moebiusOuter t/Real.sqrt (1+t^2) := by
       unfold moebiusOuter
       field_simp <;> ring_nf <;> simp only [sq_abs]
-    simpa only [heq] using h
+    simpa only [B, moebiusLogScale, heq] using h
   have hb := disk_realPart_deriv_bound_sharp hB (by norm_num) (by norm_num : (1:ℝ) < 5/4)
     hP hPc hRe hz
   have hzin : z ∈ ball c (5/4) := closedBall_subset_ball (by norm_num) hz
@@ -101,7 +101,7 @@ theorem zetaReflectedFunction_logDerivative_bound_extended_sharp_moebius (t : �
         (29/18:ℝ)*moebiusOuter t/Real.sqrt (1+t^2) := by
       unfold moebiusOuter
       field_simp <;> ring_nf <;> simp only [sq_abs]
-    simpa only [heq] using h
+    simpa only [B, moebiusLogScale, heq] using h
   have hb := disk_realPart_deriv_bound_sharp hB (by norm_num) (by norm_num : (9/8:ℝ) < 5/4)
     hP hPc hRe hz
   have hzin : z ∈ ball c (5/4) := closedBall_subset_ball (by norm_num) hz
@@ -239,7 +239,7 @@ theorem weighted_CMoeb_of_large_theta (hBig : ∀ x : ℝ, Real.exp 4 ≤ x →
           abs_div, abs_of_pos ht0]
         exact (div_le_div_of_nonneg_right (hTheta ht_ge) ht0.le).trans_eq
           (by unfold primeThetaLogCubicKernel<;> ring))
-    rw [integral_mul_left, primeThetaLogCubicKernel_integral ha2] at hmono
+    rw [MeasureTheory.integral_const_mul, primeThetaLogCubicKernel_integral ha2] at hmono
     exact hnorm.trans (by simpa only [mul_one_div] using hmono)
   have hsum_err : |mertensWeightedRemainder a - mertensWeightedConstant| ≤
       CMoeb / (Real.log (a/2))^3 +
@@ -263,7 +263,7 @@ theorem weighted_CMoeb_of_large_theta (hBig : ∀ x : ℝ, Real.exp 4 ≤ x →
     _ ≤ CMoeb / (Real.log (a/2))^3 +
         CMoeb / (2 * (Real.log (a/2))^2) := hsum_err
     _ ≤ 3 * CMoeb / (2 * (Real.log (a/2))^2) :=
-      (add_le_add_right hb _).trans_eq (by ring)
+      (add_le_add hb le_rfl).trans_eq (by ring)
     _ ≤ 6 * CMoeb / (Real.log a)^2 := by
       apply (div_le_div_iff₀ (by positivity) (pow_pos hlp 2)).mpr
       have hm := mul_le_mul_of_nonneg_left hs

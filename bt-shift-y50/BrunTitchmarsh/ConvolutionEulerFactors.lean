@@ -71,8 +71,10 @@ theorem convolutionWeight_hasSum_div_prime (M : ℕ) {p : ℕ} (hp : p.Prime) :
   · funext k
     simp [Nat.cast_pow, div_pow, div_eq_mul_inv]
   · split_ifs <;> try rfl
-    field_simp
-    ring
+    have hsq : (p : ℝ)^2 - 1 ≠ 0 := by nlinarith
+    have hsub : (p : ℝ) - 1 ≠ 0 := by linarith
+    have hplus : 1 + 1 / (p : ℝ) ≠ 0 := by positivity
+    field_simp [hp0, hsq, hsub, hplus] <;> ring
 
 theorem sqrt_natCast_pow (p k : ℕ) :
     Real.sqrt (p ^ k : ℕ) = (Real.sqrt p) ^ k := by

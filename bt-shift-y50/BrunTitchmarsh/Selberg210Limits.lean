@@ -41,7 +41,7 @@ theorem tendsto_ratio_of_sqrt_error {f : ℝ → ℝ} {A K : ℝ}
   calc
     |f W / W - A| = |f W - A * W| / W := by
       calc
-        _ = |(f W - A * W) / W| := by congr 1; field_simp; ring
+        _ = |(f W - A * W) / W| := by congr 1 <;> field_simp <;> ring
         _ = _ := by rw [abs_div, abs_of_pos hw]
     _ ≤ (K * Real.sqrt W) / W := div_le_div_of_nonneg_right (he W hW) hw.le
     _ = K / Real.sqrt W := by

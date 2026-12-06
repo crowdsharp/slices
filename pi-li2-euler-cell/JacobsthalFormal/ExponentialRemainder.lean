@@ -21,7 +21,7 @@ theorem expPolynomial16_bounds {u : ℝ} (hu : 0 ≤ u) (hu20 : u ≤ 1 / 20) :
           (1 / 20 : ℝ) ^ 17 * (17 + 1) / ((Nat.factorial 17 : ℝ) * 17) := by
         gcongr
       _ ≤ 1 / (ivScale : ℝ) := by norm_num [ivScale, Nat.factorial]
-  exact he.trans (add_le_add_left hr _)
+  exact he.trans (add_le_add le_rfl hr)
 
 /-- The actual two-unit upper padding is sufficient once the Taylor-loop
     enclosure is established. No floating-point estimate is used. -/

@@ -29,9 +29,11 @@ theorem exists_normalized_disk_log {f : ℂ → ℂ} {c : ℂ} {R : ℝ≥0}
     have hd := ((hf z (ball_subset_closedBall hz)).differentiableAt.hasDerivAt).mul
       ((Complex.hasDerivAt_exp (-P z)).comp z (hPd z hz).neg)
     convert hd using 1
-    dsimp [k]
-    field_simp
-    ring
+    · funext w
+      rfl
+    · change 0 = deriv f z * Complex.exp (-P z) +
+        f z * (Complex.exp (-P z) * -(deriv f z / f z))
+      field_simp [hnz] <;> ring
   intro z hz
   have hc : c ∈ ball c (R:ℝ) := mem_ball_self (by exact_mod_cast hR)
   have hconst : u z = u c := by
@@ -52,7 +54,7 @@ theorem normalized_disk_log_re {f P : ℂ → ℂ} {c z : ℂ}
     (he : Complex.exp (P z) = f z/f c) :
     (P z).re = Real.log (‖f z‖/‖f c‖) := by
   have h := congrArg norm he
-  rw [show ‖Complex.exp (P z)‖ = Real.exp (P z).re from Complex.abs_exp _, norm_div] at h
+  rw [show ‖Complex.exp (P z)‖ = Real.exp (P z).re from Complex.norm_exp _, norm_div] at h
   have hlog := congrArg Real.log h
   simpa only [Real.log_exp] using hlog
 

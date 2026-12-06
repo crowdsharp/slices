@@ -65,7 +65,7 @@ theorem primeCounting_sharp_with_origin_error {x y : ℝ} (hy : 800000000 ≤ y)
   by_cases hx : sharpAnalyticLevel y ≤ x
   · exact (hfar x hx).trans (le_add_of_nonneg_right hW)
   · exact (intervalPrimeCount_le_shifted hW (le_of_not_ge hx) (by linarith)).trans
-      (add_le_add_right (hfar _ le_rfl) _)
+      (add_le_add_left (hfar _ le_rfl) _)
 
 theorem log_add_two_le_fourth_root {y : ℝ} (hy : 268435456 ≤ y) :
     Real.log y + 2 ≤ Real.sqrt (Real.sqrt y) / 4 := by

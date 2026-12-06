@@ -95,7 +95,6 @@ theorem primeCounting_from_enumeration {W S J U : ℕ} {ps : List ℕ} {x y : �
   convert h using 1
   have hs : (S : ℝ) ≠ 0 := by positivity
   have hj0 : (J : ℝ) ≠ 0 := by positivity
-  field_simp
-  ring
+  field_simp <;> ring
 
 end BrunTitchmarsh

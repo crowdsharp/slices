@@ -4,6 +4,7 @@ import Mathlib.Analysis.Complex.RealDeriv
 /-! Explicit evaluation of the simple-pole integral around a rectangle, using
 real arctangent and logarithm primitives and checking all four side signs. -/
 set_option autoImplicit false
+set_option maxHeartbeats 2000000
 namespace JacobsthalFormal
 open MeasureTheory
 noncomputable section
@@ -15,8 +16,9 @@ private theorem vertical_ne_zero {r : ℝ} (hr : r ≠ 0) (t : ℝ) :
   exact hr (by simpa using this)
 
 theorem rectanglePole_vertical_continuous {r : ℝ} (hr : r ≠ 0) :
-    Continuous (fun t => 1/perronVertical r t) :=
-  continuous_const.div (perronVertical_continuous r) (vertical_ne_zero hr)
+    Continuous (fun t : ℝ => 1/perronVertical r t) := by
+  have hc : Continuous (fun _ : ℝ => (1 : ℂ)) := continuous_const
+  exact hc.div (perronVertical_continuous r) (vertical_ne_zero hr)
 
 theorem rectanglePole_horizontal_continuous {t : ℝ} (ht : t ≠ 0) :
     Continuous (fun r => 1/(perronVertical r t-1)) := by
@@ -36,16 +38,17 @@ private theorem verticalPolePrimitive_deriv {r : ℝ} (hr : r ≠ 0) (t : ℝ) :
   have hl := (((hasDerivAt_const t (r^2)).add ((hasDerivAt_id t).pow 2)).log hq.ne').ofReal_comp
   have h := ha.sub (hl.const_mul (Complex.I/2))
   convert h using 1
-  dsimp [perronVertical]
-  push_cast
-  have hrC : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr
-  have hqC : (r : ℂ)^2+(t : ℂ)^2 ≠ 0 := by exact_mod_cast hq.ne'
-  have hd := vertical_ne_zero hr t
-  dsimp [perronVertical] at hd
-  field_simp
-  ring_nf
-  simp [Complex.I_sq]
-  ring
+  · funext y
+    rfl
+  · simp only [id_eq, Pi.add_apply, Pi.pow_apply, Nat.reduceSub, pow_one, zero_add, mul_one]
+    unfold perronVertical
+    push_cast
+    have hrC : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr
+    have hqC : (r : ℂ)^2+(t : ℂ)^2 ≠ 0 := by exact_mod_cast hq.ne'
+    have hd := vertical_ne_zero hr t
+    dsimp [perronVertical] at hd
+    field_simp [hrC, hqC, hd]
+    <;> ring_nf <;> simp [Complex.I_sq] <;> ring
 
 /-- The imaginary logarithm terms cancel at the symmetric endpoints. -/
 theorem rectanglePole_vertical_integral {r : ℝ} (hr : r ≠ 0) (T : ℝ) :
@@ -63,8 +66,10 @@ private theorem horizontalPoleDifference_deriv {T : ℝ} (hT : T ≠ 0) (r : ℝ
   have ha : HasDerivAt (fun u : ℝ => Real.arctan ((u-1)/T))
       (T/((r-1)^2+T^2)) r := by
     convert (((hasDerivAt_id r).sub_const 1).div_const T).arctan using 1
-    field_simp
-    ring
+    · funext u
+      rfl
+    · simp only [id_eq]
+      field_simp [hT, hq.ne'] <;> ring
   have h := ha.ofReal_comp.const_mul (2*Complex.I)
   convert h using 1
   dsimp [perronVertical]

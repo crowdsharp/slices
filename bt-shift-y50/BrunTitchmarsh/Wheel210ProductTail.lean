@@ -30,6 +30,9 @@ theorem wheel210_weighted_block (k : ℕ) :
     have hr := congrArg (fun z : ℤ => (z : ℝ)) h
     push_cast at hr
     convert hr using 1
+    apply sum_congr rfl
+    intro r _
+    rw [show 210 * k + r + 2101 = 210 * k + 2100 + r + 1 by omega]
   calc
     _ ≤ ∑ r ∈ range 210, (unitIndicator 210 (210 * k + r + 2101) : ℝ) *
         (1 / (((210 * (k + 10) : ℕ) : ℝ) * Real.sqrt (210 * (k + 10) : ℕ))) := by
@@ -43,8 +46,7 @@ theorem wheel210_weighted_block (k : ℕ) :
       rw [← sum_mul, hcount]
       push_cast
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 210)]
-      field_simp
-      ring
+      field_simp <;> ring
 
 /-- A coprime reciprocal-three-halves tail, using 48 residues per block. -/
 theorem wheel210_three_halves_tail :

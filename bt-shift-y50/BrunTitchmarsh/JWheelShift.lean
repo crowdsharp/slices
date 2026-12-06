@@ -78,7 +78,7 @@ theorem jConstant_eq_prime_sum {M : ℕ} (hM : 0 < M) :
 theorem jLogShift_mono_dvd {M N : ℕ} (hM : 0 < M) (hN : 0 < N) (hMN : M ∣ N) :
     jLogShift M ≤ jLogShift N := by
   rw [jLogShift_eq_prime_sum hM, jLogShift_eq_prime_sum hN]
-  apply add_le_add_left
+  apply add_le_add_right
   apply sum_le_sum_of_subset_of_nonneg (Nat.primeFactors_mono hMN hN.ne')
   intro p hp _
   exact div_nonneg (Real.log_nonneg (by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).one_le))

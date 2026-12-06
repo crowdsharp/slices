@@ -20,7 +20,7 @@ theorem upperEnvelope_decompose {Q : ℕ} (hQ : 0 < Q) (q s : ℕ) :
   apply le_antisymm
   · obtain ⟨a, _, ha⟩ := upperEnvelope_attained hQ (q * Q + s)
     rw [← ha, block_decompose, hmass]
-    exact add_le_add_left (block_le_upperEnvelope hQ a s) _
+    exact add_le_add_right (block_le_upperEnvelope hQ a s) _
   · obtain ⟨a, _, ha⟩ := upperEnvelope_attained hQ s
     have h := block_le_upperEnvelope hQ a (q * Q + s)
     rwa [block_decompose, hmass, ha] at h

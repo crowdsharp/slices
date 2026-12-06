@@ -20,7 +20,7 @@ theorem oddLogSum_bounds_third {w : ℝ} (hw : 0 ≤ w) (hw3 : w ≤ 1/3) :
         (-w)^(i+1) ≤ |(-w)^(i+1)| := le_abs_self _
         _ = w^(i+1) := by simp [abs_of_nonneg hw]
     exact sub_nonneg.mpr (div_le_div_of_nonneg_right hp (by positivity))
-  have hlo := sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i) hs.summable
+  have hlo := hs.summable.sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i)
   rw [hs.tsum_eq, Finset.sum_sub_distrib, log_polynomial_difference] at hlo
   refine ⟨hlo, ?_⟩
   have hp := Real.abs_log_sub_add_sum_range_le hw1 20
@@ -61,7 +61,7 @@ theorem encloses_logOneTwo {a out : NIV} {y : ℝ} (ha : Encloses a y)
       have hh : (a.hi:ℝ)≤2*ivScale := by exact_mod_cast hhi
       have hS := scale_pos
       constructor <;> nlinarith [ha.1,ha.2]
-    simp only [Option.bind_eq_bind,Option.bind_eq_some'] at he
+    simp only [Option.bind_eq_bind,Option.bind_eq_some_iff] at he
     obtain ⟨num,hn,w,hw,ser,hs,ho⟩ := he
     cases Option.some.inj ho
     have hn' := encloses_sub ha (show Encloses (NIV.ofNat 1) (1:ℝ) by simpa using encloses_ofNat 1) hn

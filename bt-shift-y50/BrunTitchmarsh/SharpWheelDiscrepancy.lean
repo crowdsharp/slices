@@ -15,8 +15,7 @@ theorem latticeBlockError_scaled {Q : ℕ} (hQ : 0 < Q) (a n : ℕ) :
     latticeBlockError Q a n = (scaledBlockError Q a n : ℝ) / Q := by
   unfold latticeBlockError scaledBlockError density
   push_cast
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem wheelRhoOne_eq {Q : ℕ} (hQ : 2 ≤ Q) :
     wheelRhoOne Q = (2 * (maxScaledPrefix Q : ℝ) - (mass Q : ℝ)) / Q := by

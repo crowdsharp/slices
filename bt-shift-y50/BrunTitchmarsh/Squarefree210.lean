@@ -1,5 +1,6 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import BrunTitchmarsh.SquarefreeJumpTransfer
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! The optimal squarefree error coefficient at wheel 210. A small, exact
 integer certificate handles 1≤X<64; the analytic envelope handles X≥64. -/

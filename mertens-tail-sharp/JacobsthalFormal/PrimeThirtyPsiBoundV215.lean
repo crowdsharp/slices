@@ -56,7 +56,7 @@ theorem primePsiNat_thirty_upper_small {n : ℕ} (hn : n<30) :
 theorem primePsiNat_thirty_upper (n : ℕ) :
     primePsiNat n≤(6/5)*primeThirtyConstant*n+2*(Real.log (n:ℝ)+1)^2+35 := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn : n<30
     · exact primePsiNat_thirty_upper_small hn
     have hn30 : 30≤n := by omega

@@ -29,3 +29,8 @@ theorem target_bound : HasAllIntervalBTShift (24225 / 10000) := by
 end SharpBounds.BTShiftY50
 
 #print axioms SharpBounds.BTShiftY50.target_bound
+
+theorem SharpBounds.target_bound : SharpBounds.BTShiftY50.HasAllIntervalBTShift (24225 / 10000) :=
+  SharpBounds.BTShiftY50.target_bound
+
+#print axioms SharpBounds.target_bound

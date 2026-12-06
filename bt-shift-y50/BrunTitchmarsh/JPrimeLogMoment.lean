@@ -26,15 +26,18 @@ theorem jBaseJet_mul {m n : ℕ} (hc : m.Coprime n) :
   have hm0 : (m : ℝ) ≠ 0 := by exact_mod_cast hm
   have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast hn
   apply TrivSqZeroExt.ext
-  · simp only [jBaseJet, TrivSqZeroExt.fst_mk, TrivSqZeroExt.fst_mul,
+  · rw [TrivSqZeroExt.fst_mul]
+    simp only [jBaseJet, TrivSqZeroExt.fst_mk,
       jBaseWeight_multiplicative.map_mul_of_coprime hc, Nat.cast_mul, mul_div_mul_comm]
-  · simp only [jBaseJet, TrivSqZeroExt.snd_mk, TrivSqZeroExt.fst_mk, TrivSqZeroExt.snd_mul,
+  · rw [TrivSqZeroExt.snd_mul]
+    simp only [jBaseJet, TrivSqZeroExt.snd_mk, TrivSqZeroExt.fst_mk,
       jBaseWeight_multiplicative.map_mul_of_coprime hc, Nat.cast_mul,
       Real.log_mul hm0 hn0, op_smul_eq_smul, smul_eq_mul]
     ring
 
 theorem jBaseJet_norm_summable : Summable (fun n : ℕ => ‖jBaseJet n‖) := by
-  simpa only [jBaseJet, TrivSqZeroExt.norm_def, TrivSqZeroExt.fst_mk, TrivSqZeroExt.snd_mk] using
+  simp_rw [TrivSqZeroExt.norm_def]
+  simpa only [jBaseJet, TrivSqZeroExt.fst_mk, TrivSqZeroExt.snd_mk] using
     jBaseWeight_div_summable.norm.add jBaseWeight_log_summable.norm
 
 theorem jBaseWeight_log_hasSum_prime {p : ℕ} (hp : p.Prime) :
@@ -42,7 +45,7 @@ theorem jBaseWeight_log_hasSum_prime {p : ℕ} (hp : p.Prime) :
       (-Real.log p / ((p : ℝ) * ((p : ℝ) - 1))) := by
   have h := hasSum_of_three_terms
     (f := fun k => jBaseWeight (p ^ k) / (p ^ k : ℕ) * Real.log (p ^ k : ℕ))
-    (fun k => by dsimp only; rw [jBaseWeight_prime_high p k hp, zero_div, zero_mul])
+    (fun k => by rw [jBaseWeight_prime_high p k hp, zero_div, zero_mul])
   have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
   have hp1 : (p : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.ne_one)
   convert h using 1
@@ -76,10 +79,14 @@ theorem prod_one_jet {ι : Type*} (s : Finset ι) (b : ι → ℝ) :
     (∏ i ∈ s, oneJet (b i)) = oneJet (∑ i ∈ s, b i) := by
   classical
   induction s using Finset.induction with
-  | empty => apply TrivSqZeroExt.ext <;> simp [oneJet]
+  | empty => rw [Finset.prod_empty, Finset.sum_empty]; rfl
   | @insert a s ha ih =>
     rw [prod_insert ha, ih, sum_insert ha]
-    apply TrivSqZeroExt.ext <;> simp [TrivSqZeroExt.snd_mul, op_smul_eq_smul, oneJet, add_comm]
+    apply TrivSqZeroExt.ext
+    · rw [TrivSqZeroExt.fst_mul]
+      simp [oneJet]
+    · rw [TrivSqZeroExt.snd_mul]
+      simp [op_smul_eq_smul, oneJet, add_comm]
 
 theorem jBaseJet_tsum_snd :
     (∑' n : ℕ, jBaseJet n).snd = ∑' n : ℕ, jBaseWeight n / (n : ℝ) * Real.log n := by
@@ -95,6 +102,9 @@ theorem prime_log_hasSum_neg_moment :
     (∏ p ∈ s, oneJet (-Real.log (p : ℕ) / ((p : ℝ) * ((p : ℝ) - 1)))).snd)
     atTop (𝓝 ((∑' n : ℕ, jBaseJet n).snd)) at h
   simp_rw [prod_one_jet] at h
+  change Tendsto (fun s : Finset Nat.Primes =>
+    ∑ p ∈ s, -Real.log (p : ℕ) / ((p : ℝ) * ((p : ℝ) - 1))) atTop
+      (𝓝 (∑' n : ℕ, jBaseWeight n / (n : ℝ) * Real.log n))
   simpa only [oneJet, TrivSqZeroExt.snd_mk, jBaseJet_tsum_snd] using h
 
 /-- The remaining universal base constant is the manuscript's prime-log sum. -/

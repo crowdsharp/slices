@@ -52,7 +52,7 @@ theorem primeCounting_finite_window_envelope {W x y : ℝ} (hW : 5000000 ≤ W)
     (finite_window_denominator_pos hW) (normalizedJ_finite_window hW)
     (normalizedUpsilon_finite_window hW)
   apply h.trans
-  apply add_le_add_left
+  apply add_le_add_right
   have hn : 0 ≤ W^2 / (Real.log W + 26361 / 10000)^2 := div_nonneg (sq_nonneg _) (sq_nonneg _)
   calc
     _ = ((106 / 35 : ℝ) * (51677 / 50000)^2) *

@@ -1,5 +1,4 @@
 import JacobsthalFormal.EulerGammaCertificatesV233
-import JacobsthalFormal.FastSharpLogV226
 import BrunTitchmarsh.AcceleratedGamma
 
 namespace BrunTitchmarsh
@@ -22,7 +21,7 @@ theorem gammaH8192_sound47 : Encloses gammaH8192Iv (harmonic 8192 : ℝ) := by
 theorem gammaMid8192_encloses47 : Encloses gammaMid8192Iv (eulerMidSeq 8192) := by
   have hc := gammaMid8192_checked
   unfold gammaMid8192Eval at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨l, hl, s, hs, f, hf, ho⟩ := hc
   have hmid := encloses_sub (encloses_sub gammaH8192_sound47 (encloses_sharpLogPosNat hl) hs)
     (encloses_frac hf) ho

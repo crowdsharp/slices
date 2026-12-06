@@ -154,19 +154,33 @@ def sqrtIterN (cur : NIV) (steps : Nat) : Option NIV :=
     | none => none
     | some nxt => sqrtIterN nxt steps'
 
-def artanhLoop (w2 : NIV) (k fuel : Nat) (pwr ser : NIV) : Option NIV :=
-  match fuel with
-  | 0 => some ser
-  | fuel' + 1 =>
+-- Keep the interval operations abstract while proving the recursion equations.
+private def artanhLoopWith (mul : NIV → NIV → NIV) (divide : NIV → NIV → Option NIV)
+    (natIv : Nat → NIV) (add : NIV → NIV → NIV) (w2 : NIV) :
+    Nat → Nat → NIV → NIV → Option NIV
+  | 0, _, _, ser => some ser
+  | fuel + 1, k, pwr, ser =>
     let nextPwr := mul pwr w2
-    match divChecked nextPwr (ofNat (2 * k + 1)) with
-    | none => none
-    | some term => artanhLoop w2 (k + 1) fuel' nextPwr (add ser term)
+    (divide nextPwr (natIv (2 * k + 1))).bind fun term =>
+      artanhLoopWith mul divide natIv add w2 fuel (k + 1) nextPwr (add ser term)
 
-/-- Outward-rounded `ln(y)` for `y = yScaled / ivScale >= 1`.
-    Applies 11 square-root halvings (`y^(1/2048)`), evaluates `w = (cur - 1)/(cur + 1)`
-    with runtime check `w < 1/50`, and sums 10 odd powers (`w` through `w^19 / 19`)
-    with remainder `< 2 * (1/50)^21 / 21 * (2500/2499) < 3e-37 << 10^-18`. -/
+def artanhLoop (w2 : NIV) (k fuel : Nat) (pwr ser : NIV) : Option NIV :=
+  artanhLoopWith mul divChecked ofNat add w2 fuel k pwr ser
+
+private theorem artanhLoopWith_succ (mul : NIV → NIV → NIV) (divide : NIV → NIV → Option NIV)
+    (natIv : Nat → NIV) (add : NIV → NIV → NIV) (w2 : NIV) (k fuel : Nat) (pwr ser : NIV) :
+    artanhLoopWith mul divide natIv add w2 (fuel + 1) k pwr ser =
+      (divide (mul pwr w2) (natIv (2 * k + 1))).bind (fun term =>
+        artanhLoopWith mul divide natIv add w2 fuel (k + 1) (mul pwr w2) (add ser term)) := rfl
+
+theorem artanhLoop_zero (w2 pwr ser : NIV) (k : Nat) : artanhLoop w2 k 0 pwr ser = some ser := rfl
+
+theorem artanhLoop_succ (w2 pwr ser : NIV) (k fuel : Nat) :
+    artanhLoop w2 k (fuel + 1) pwr ser =
+      (divChecked (mul pwr w2) (ofNat (2 * k + 1))).bind (fun term =>
+        artanhLoop w2 (k + 1) fuel (mul pwr w2) (add ser term)) :=
+  artanhLoopWith_succ mul divChecked ofNat add w2 k fuel pwr ser
+
 def lnGe1Scalar (yScaled : Nat) : Option NIV :=
   if yScaled < ivScale then none
   else if yScaled == ivScale then some ⟨0, 0⟩

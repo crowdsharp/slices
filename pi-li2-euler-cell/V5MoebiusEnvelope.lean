@@ -74,7 +74,7 @@ theorem moebiusEnvelope_exp_le {u : ℝ} (hu : 2≤u) :
     calc
       _ ≤ 58/(Real.exp 1)^2 := div_le_div_of_nonneg_left (by norm_num) (by positivity) he
       _ = 21/(Real.exp 1)^2+37/(Real.exp 1)^2 := by ring
-      _ ≤ _ := add_le_add_right (div_le_div_of_nonneg_left (by norm_num) (Real.exp_pos 1) hepow) _
+      _ ≤ _ := add_le_add (div_le_div_of_nonneg_left (by norm_num) (Real.exp_pos 1) hepow) le_rfl
   have hp : (29/18:ℝ)*(3*Real.exp u+58) ≤ Real.exp u*q := by
     rw [mul_comm (Real.exp u) q]
     apply (div_le_iff₀ (Real.exp_pos u)).mp

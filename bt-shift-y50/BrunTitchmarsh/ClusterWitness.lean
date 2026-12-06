@@ -25,10 +25,12 @@ theorem tendsto_clusterEpsilon : Tendsto clusterEpsilon atTop (𝓝 0) :=
   tendsto_one_div_add_atTop_nhds_zero_nat
 
 theorem tendsto_clusterOrigin (a : ℕ) : Tendsto (clusterOrigin a) atTop (𝓝 (a : ℝ)) := by
+  unfold clusterOrigin
   simpa only [sub_zero] using (tendsto_const_nhds (x := (a : ℝ))).sub tendsto_clusterEpsilon
 
 theorem tendsto_clusterLength (a b : ℕ) :
     Tendsto (clusterLength a b) atTop (𝓝 ((b : ℝ) - a)) := by
+  unfold clusterLength
   simpa only [add_zero] using
     (tendsto_const_nhds (x := (b : ℝ) - a)).add tendsto_clusterEpsilon
 

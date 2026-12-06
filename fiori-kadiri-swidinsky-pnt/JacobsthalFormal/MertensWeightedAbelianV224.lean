@@ -52,7 +52,7 @@ theorem mertensWeightedRemainder_global_bound {t : ℝ} (ht : 1 ≤ t) :
     have hlu := Real.log_le_log (by linarith : 0 < t) (le_of_not_ge hb)
     have h := (abs_sub (supportCumulative primeLogWeight t-Real.log t)
       mertensWeightedAnalyticConstant).trans
-      (add_le_add_right (abs_sub (supportCumulative primeLogWeight t) (Real.log t)) _)
+      (add_le_add (abs_sub (supportCumulative primeLogWeight t) (Real.log t)) le_rfl)
     rw [abs_of_nonneg hst, abs_of_nonneg hlt] at h
     unfold mertensWeightedRemainder mertensWeightedAbelianMajorant
     linarith [le_abs_self (Real.log (2*Real.exp 1))]
@@ -134,7 +134,7 @@ theorem mertensWeightedDirichlet_regularized_laplace {ε : ℝ} (hε : 0 < ε) :
   have hsplit2 := integral_add hi hc
   simp only [Pi.add_apply] at hsplit hsplit2
   rw [mertensWeightedDirichlet_laplace_identity hε, he, hsplit, hsplit2,
-    integral_mul_left, integral_div, first_moment_integral, integral_exp_neg_Ioi]
+    MeasureTheory.integral_const_mul, integral_div, first_moment_integral, integral_exp_neg_Ioi]
   simp only [neg_zero, Real.exp_zero, mul_one]
   ring
 

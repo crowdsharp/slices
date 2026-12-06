@@ -22,9 +22,11 @@ theorem hasDerivAt_logCellShift {a b t : ℝ} (ha : 0 < a) (hb : 0 ≤ b) :
   have he := Real.hasDerivAt_exp t
   have h := ((he.const_mul 2).div ((he.const_mul a).add_const b) hn).sub (hasDerivAt_id t)
   convert h using 1
-  unfold logCellDeriv
-  field_simp
-  ring
+  · funext x
+    rfl
+  · unfold logCellDeriv
+    try simp only [Pi.add_apply, Pi.pow_apply, Pi.div_apply, Pi.sub_apply, id_eq]
+    field_simp [hn] <;> ring
 
 theorem hasDerivAt_logCellDeriv {a b t : ℝ} (ha : 0 < a) (hb : 0 ≤ b) :
     HasDerivAt (logCellDeriv a b) (logCellSecondDeriv a b t) t := by
@@ -33,9 +35,11 @@ theorem hasDerivAt_logCellDeriv {a b t : ℝ} (ha : 0 < a) (hb : 0 ≤ b) :
   have h := ((he.const_mul (2 * b)).div (((he.const_mul a).add_const b).pow 2)
     (pow_ne_zero _ hn)).sub_const 1
   convert h using 1
-  unfold logCellSecondDeriv
-  field_simp
-  ring
+  · funext x
+    rfl
+  · unfold logCellSecondDeriv
+    try simp only [Pi.add_apply, Pi.pow_apply, Pi.div_apply, Pi.sub_apply, id_eq]
+    field_simp [hn] <;> ring
 
 theorem logCellSecondDeriv_nonpos {a b t : ℝ} (ha : 0 < a) (hb : 0 ≤ b)
     (hreg : b ≤ a * Real.exp t) : logCellSecondDeriv a b t ≤ 0 := by

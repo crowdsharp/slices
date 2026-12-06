@@ -11,20 +11,7 @@ def intBlock (Q : ℕ) (a : ℤ) (n : ℕ) : ℤ :=
   ∑ i ∈ range n, intUnitIndicator Q (a + i + 1)
 
 theorem int_gcd_emod (z : ℤ) (Q : ℕ) : Int.gcd (z % Q) Q = Int.gcd z Q := by
-  apply Nat.dvd_antisymm
-  · apply Int.natCast_dvd_natCast.mp
-    apply Int.dvd_coe_gcd
-    · have h : (Int.gcd (z % Q) Q : ℤ) ∣ z % Q + (Q : ℤ) * (z / Q) :=
-        dvd_add Int.gcd_dvd_left (dvd_mul_of_dvd_left Int.gcd_dvd_right _)
-      simpa only [Int.emod_add_ediv] using h
-    · exact Int.gcd_dvd_right
-  · apply Int.natCast_dvd_natCast.mp
-    apply Int.dvd_coe_gcd
-    · have he : z % Q = z - (Q : ℤ) * (z / Q) := by
-        linarith [Int.emod_add_ediv z Q]
-      rw [he]
-      exact dvd_sub Int.gcd_dvd_left (dvd_mul_of_dvd_left Int.gcd_dvd_right _)
-    · exact Int.gcd_dvd_right
+  exact Int.gcd_emod z Q
 
 theorem intUnitIndicator_nat (Q n : ℕ) : intUnitIndicator Q n = unitIndicator Q n := by
   rfl

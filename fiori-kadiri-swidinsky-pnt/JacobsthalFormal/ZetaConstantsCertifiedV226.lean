@@ -1,8 +1,9 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import JacobsthalFormal.ZetaSharpenedPerronMertensV225
 import JacobsthalFormal.FastSharpLogV226
 import JacobsthalFormal.ExponentialSoundness
 import JacobsthalFormal.ZetaConstantCertificateDataV226
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! Kernel-certified two-sided rational enclosures for all 7 rows of Table 3
 (`K`, `b`, `c`, `d`, `E`, `A_0`, `C` in both Pass 129 and Theorem 1.4(1)
@@ -28,7 +29,7 @@ theorem log122CertIv_sound : Encloses log122CertIv (Real.log 122) := by
 theorem kOrigIv_sound : Encloses kOrigIv zetaLocalRemainderCoefficient := by
   have hc := evalKOrig_checked
   unfold evalKOrig at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨f, hf, q, hq, ho⟩ := hc
   have hs : Encloses (NIV.add (NIV.ofNat 288) q) zetaLocalRemainderCoefficient := by
     unfold zetaLocalRemainderCoefficient
@@ -39,7 +40,7 @@ theorem kOrigIv_sound : Encloses kOrigIv zetaLocalRemainderCoefficient := by
 theorem kSharpIv_sound : Encloses kSharpIv zetaLocalRemainderCoefficientSharp := by
   have hc := evalKSharp_checked
   unfold evalKSharp at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨f, hf, q, hq, ho⟩ := hc
   have hs : Encloses (NIV.add (NIV.ofNat 40) q) zetaLocalRemainderCoefficientSharp := by
     unfold zetaLocalRemainderCoefficientSharp
@@ -68,7 +69,7 @@ theorem cSharpIv_sound : Encloses cSharpIv zetaContourLinearConstantSharp := by
 theorem dOrigIv_sound : Encloses dOrigIv zetaContourQuadraticConstant := by
   have hc := evalDOrig_checked
   unfold evalDOrig at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨q, hq, ho⟩ := hc
   have hnum := encloses_mul (encloses_add (encloses_mul (encloses_ofNat 4000) cOrigIv_sound) (encloses_ofNat 4)) bCertIv_sound
   have hs : Encloses (NIV.add q (NIV.mul (NIV.ofNat 1216) bCertIv)) zetaContourQuadraticConstant := by
@@ -80,7 +81,7 @@ theorem dOrigIv_sound : Encloses dOrigIv zetaContourQuadraticConstant := by
 theorem dSharpIv_sound : Encloses dSharpIv zetaContourQuadraticConstantSharp := by
   have hc := evalDSharp_checked
   unfold evalDSharp at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨q, hq, ho⟩ := hc
   have hnum := encloses_mul (encloses_add (encloses_mul (encloses_ofNat 4000) cSharpIv_sound) (encloses_ofNat 4)) bCertIv_sound
   have hs : Encloses (NIV.add q (NIV.mul (NIV.ofNat 160) bCertIv)) zetaContourQuadraticConstantSharp := by
@@ -92,7 +93,7 @@ theorem dSharpIv_sound : Encloses dSharpIv zetaContourQuadraticConstantSharp := 
 theorem eOrigIv_sound : Encloses eOrigIv smoothedMangoldtDecayCoefficient := by
   have hc := evalEOrig_checked
   unfold evalEOrig at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨t2, ht2, t3, ht3, ho⟩ := hc
   have hp1 := encloses_mul (encloses_ofNat 2) (encloses_add (encloses_mul (encloses_ofNat 4000) cOrigIv_sound) dOrigIv_sound)
   have hp2 := encloses_div (encloses_mul (encloses_mul (encloses_ofNat 2) exp1CertIv_sound) (encloses_add (encloses_ofNat 1) dOrigIv_sound)) piCertIv_sound ht2
@@ -106,7 +107,7 @@ theorem eOrigIv_sound : Encloses eOrigIv smoothedMangoldtDecayCoefficient := by
 theorem eSharpIv_sound : Encloses eSharpIv smoothedMangoldtDecayCoefficientSharp := by
   have hc := evalESharp_checked
   unfold evalESharp at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨t2, ht2, t3, ht3, ho⟩ := hc
   have hp1 := encloses_mul (encloses_ofNat 2) (encloses_add (encloses_mul (encloses_ofNat 4000) cSharpIv_sound) dSharpIv_sound)
   have hp2 := encloses_div (encloses_mul (encloses_mul (encloses_ofNat 2) exp1CertIv_sound) (encloses_add (encloses_ofNat 1) dSharpIv_sound)) piCertIv_sound ht2
@@ -121,7 +122,7 @@ theorem a0Orig133Iv_sound : Encloses a0Orig133Iv (mangoldtLogDecayConstant / (10
   have hc := evalA0Orig133_checked
   unfold evalA0Orig133 at hc
   dsimp only at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨eSc, heSc, f16, hf16, cSc, hcSc, ho⟩ := hc
   have hln4 : (1 : ℝ) + 2 * Real.log 2 = 1 + Real.log 4 := by
     have h4 : (4 : ℝ) = (2 : ℝ) ^ (2 : ℕ) := by norm_num
@@ -150,7 +151,7 @@ theorem a0Sharp120Iv_sound : Encloses a0Sharp120Iv (mangoldtLogDecayConstantShar
   have hc := evalA0Sharp120_checked
   unfold evalA0Sharp120 at hc
   dsimp only at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨eSc, heSc, f16, hf16, cSc, hcSc, ho⟩ := hc
   have hln4 : (1 : ℝ) + 2 * Real.log 2 = 1 + Real.log 4 := by
     have h4 : (4 : ℝ) = (2 : ℝ) ^ (2 : ℕ) := by norm_num

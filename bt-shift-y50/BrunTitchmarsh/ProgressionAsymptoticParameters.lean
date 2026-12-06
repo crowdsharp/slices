@@ -25,8 +25,7 @@ theorem normalizedUpsilonDensity_eq {M : ℕ} (hM : 0 < M) :
     normalizedUpsilonDensity M = (15 / Real.pi^2)*inverseSquareEulerFactor M := by
   have hd := (density_pos hM).ne'
   unfold normalizedUpsilonDensity upsilonDensity inverseSquareEulerFactor
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem normalizedUpsilonDensity_pos {M : ℕ} (hM : 0 < M) :
     0 < normalizedUpsilonDensity M := by

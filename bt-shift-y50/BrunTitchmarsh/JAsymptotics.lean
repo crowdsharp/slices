@@ -42,8 +42,11 @@ theorem tendsto_jSum_sub_log_of_count_error {M : ℕ} {K : ℝ} (hK : 0 ≤ K)
     Tendsto (fun X : ℝ => jSum M X - density M * Real.log X)
       atTop (𝓝 (jLogConstant M)) := by
   have hi : Tendsto (fun X : ℝ => 1 / (⌊X⌋₊ : ℝ)) atTop (𝓝 0) := by
-    simpa only [one_div] using tendsto_inv_atTop_zero.comp
-      (tendsto_natCast_atTop_atTop.comp (tendsto_nat_floor_atTop (α := ℝ)))
+    have hfloor : Tendsto (fun X : ℝ => (⌊X⌋₊ : ℝ)) atTop atTop :=
+      tendsto_natCast_atTop_atTop.comp (tendsto_nat_floor_atTop (α := ℝ))
+    rw [show (fun X : ℝ => 1 / (⌊X⌋₊ : ℝ)) =
+        (fun r : ℝ => r⁻¹) ∘ (fun X : ℝ => (⌊X⌋₊ : ℝ)) by ext X; simp [one_div]]
+    exact tendsto_inv_atTop_zero.comp hfloor
   have hs : Tendsto (fun X : ℝ => 1 / Real.sqrt ⌊X⌋₊) atTop (𝓝 0) := by
     simpa only [one_div, Real.sqrt_inv, Real.sqrt_zero] using hi.sqrt
   have hb : Tendsto (fun X : ℝ => 3 * K / Real.sqrt ⌊X⌋₊ + density M / (⌊X⌋₊ : ℝ))

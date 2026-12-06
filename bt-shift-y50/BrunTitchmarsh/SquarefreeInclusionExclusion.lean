@@ -37,6 +37,11 @@ theorem sum_squareLift (f : ArithmeticFunction ℝ) (g : ℕ → ℝ) (N : ℕ) 
   · intro b _
     rw [squareLift_sq]
 
+private theorem Ico_add_one (a b : ℕ) : Ico a (b + 1) = Icc a b := by
+  ext d
+  simp only [mem_Ico, mem_Icc]
+  omega
+
 /-- The pointwise Möbius identity underlying squarefree inclusion-exclusion. -/
 theorem moebius_sq_sum_square_divisors (n : ℕ) :
     (moebius n : ℝ) ^ 2 =
@@ -45,7 +50,7 @@ theorem moebius_sq_sum_square_divisors (n : ℕ) :
   have h := congrArg (fun f : ArithmeticFunction ℝ => f n) squareLift_moebius_convolution
   simp only [coe_mul_zeta_apply, pmul_apply, intCoe_apply] at h
   rw [← pow_two] at h
-  rw [← h, Nat.divisors, sum_filter, Nat.Ico_succ_right]
+  rw [← h, Nat.divisors, sum_filter, Ico_add_one]
   calc
     _ = ∑ d ∈ Icc 1 n, squareLift (moebius : ArithmeticFunction ℝ) d *
         (if d ∣ n then 1 else 0) := by
@@ -65,7 +70,7 @@ theorem wheelKernel_apply_pos (M : ℕ) {n : ℕ} (hn : n ≠ 0) :
 
 theorem sum_wheelKernel (M N : ℕ) :
     (∑ n ∈ Icc 1 N, wheelKernel M n) = (prefixCount M N : ℝ) := by
-  rw [← Nat.Ico_succ_right, sum_Ico_eq_sum_range]
+  rw [← Ico_add_one, sum_Ico_eq_sum_range]
   simp only [Nat.add_sub_cancel, prefixCount, Int.cast_sum]
   apply sum_congr rfl
   intro i _

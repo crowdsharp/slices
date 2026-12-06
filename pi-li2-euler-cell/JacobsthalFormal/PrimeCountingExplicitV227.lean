@@ -188,8 +188,10 @@ theorem offsetLogIntegral_eq_ibp {x : ℝ} (hx : 2 ≤ x) :
     have ht0 : t ≠ 0 := by linarith [ht.1]
     have hlog_ne : Real.log t ≠ 0 := (Real.log_pos ht1).ne'
     convert (hasDerivAt_id t).div (Real.hasDerivAt_log ht0) hlog_ne using 1
-    field_simp [ht0, hlog_ne]
-    ring
+    · funext u
+      simp [Pi.div_apply, id_eq, div_eq_mul_inv]
+    · simp only [id_eq]
+      field_simp [ht0, hlog_ne] <;> ring
   have hc1 : ContinuousOn (fun t : ℝ => 1 / Real.log t) (uIcc (2 : ℝ) x) := by
     rw [uIcc_of_le hx]
     exact continuousOn_const.div
@@ -367,7 +369,6 @@ theorem primeCountingReal_sub_offsetLogIntegral_bound {x : ℝ}
       _ = _ := by ring
   let A : ℝ := 3 * primeThetaLogDecayConstantSharp * Real.sqrt x
   let B : ℝ := 256 * primeThetaLogDecayConstantSharp / (Real.log x) ^ 5
-  have hA_nn : 0 ≤ A := by dsimp [A]; positivity
   have hB_nn : 0 ≤ B := by dsimp [B]; positivity
   have hg_cont : ContinuousOn (fun t : ℝ => A * (1 / t) + B) (uIcc (2 : ℝ) x) := by
     rw [uIcc_of_le hx2]
@@ -377,9 +378,9 @@ theorem primeCountingReal_sub_offsetLogIntegral_bound {x : ℝ}
     (a := (2 : ℝ)) (b := x)
     (f := fun t : ℝ => (primeThetaSummatory t - t) / (t * (Real.log t) ^ 2))
     (g := fun t : ℝ => A * (1 / t) + B)
-    (by
-      filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
-      rw [uIoc_of_le hx2] at ht
+    hx2 (by
+      refine Filter.Eventually.of_forall ?_
+      intro t ht
       have ht2 : 2 ≤ t := ht.1.le
       have ht0 : 0 < t := by linarith
       have hlogt_pos : 0 < Real.log t := Real.log_pos (by linarith)
@@ -462,8 +463,7 @@ theorem primeCountingReal_sub_offsetLogIntegral_bound {x : ℝ}
       rw [Set.uIcc_of_le hx2] at ht; show t ≠ 0; linarith [ht.1]))).intervalIntegrable
   rw [Real.norm_eq_abs, intervalIntegral.integral_add hcA intervalIntegrable_const,
     intervalIntegral.integral_const_mul, hinv_int, intervalIntegral.integral_const,
-    smul_eq_mul, abs_of_nonneg (add_nonneg (mul_nonneg hA_nn (by linarith))
-      (mul_nonneg (by linarith) hB_nn))] at hint_maj
+    smul_eq_mul] at hint_maj
   have hA_part : A * (Real.log x - Real.log 2) ≤
       11520 * primeThetaLogDecayConstantSharp * x / (Real.log x) ^ 4 := by
     dsimp [A]
@@ -533,9 +533,9 @@ theorem offsetLogIntegral_sub_x_div_log_bound {x : ℝ} (hx : (Real.exp 1) ^ 4 �
   have hint2 := intervalIntegral.norm_integral_le_of_norm_le (μ := volume)
     (a := (2 : ℝ)) (b := x) (f := fun t : ℝ => 1 / (Real.log t) ^ 2)
     (g := fun t : ℝ => 3 * Real.sqrt x * (1 / t) + 4 / (Real.log x) ^ 2)
-    (by
-      filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
-      rw [uIoc_of_le hx2] at ht
+    hx2 (by
+      refine Filter.Eventually.of_forall ?_
+      intro t ht
       have ht2 : 2 ≤ t := ht.1.le
       have ht0 : 0 < t := by linarith
       have hlogt_pos : 0 < Real.log t := Real.log_pos (by linarith)
@@ -577,14 +577,9 @@ theorem offsetLogIntegral_sub_x_div_log_bound {x : ℝ} (hx : (Real.exp 1) ^ 4 �
   have hcA2 : IntervalIntegrable (fun t : ℝ => 3 * Real.sqrt x * (1 / t)) volume 2 x :=
     (continuousOn_const.mul (continuousOn_const.div continuousOn_id (fun t ht => by
       rw [Set.uIcc_of_le hx2] at ht; show t ≠ 0; linarith [ht.1]))).intervalIntegrable
-  have hmajorant_nonneg : 0 ≤
-      3 * Real.sqrt x * (Real.log x - Real.log 2) + (x - 2) * (4 / (Real.log x) ^ 2) :=
-    add_nonneg
-      (mul_nonneg (by positivity) (sub_nonneg.mpr (Real.log_le_log (by norm_num) hx2)))
-      (mul_nonneg (sub_nonneg.mpr hx2) (by positivity))
   rw [Real.norm_eq_abs, intervalIntegral.integral_add hcA2 intervalIntegrable_const,
     intervalIntegral.integral_const_mul, hinv_int, intervalIntegral.integral_const,
-    smul_eq_mul, abs_of_nonneg hmajorant_nonneg] at hint2
+    smul_eq_mul] at hint2
   have hconst_part : 2 / Real.log 2 ≤ 12 * x / (Real.log x) ^ 2 := by
     have h2l : 2 / Real.log 2 ≤ 3 := (div_le_iff₀ (by linarith)).mpr (by linarith)
     have hl_half : Real.log (Real.sqrt x) ≤ Real.sqrt x := by
@@ -619,7 +614,7 @@ theorem offsetLogIntegral_sub_x_div_log_bound {x : ℝ} (hx : (Real.exp 1) ^ 4 �
   rw [hibp, show x / Real.log x - 2 / Real.log 2 + (∫ t in (2 : ℝ)..x, 1 / (Real.log t) ^ 2) -
       x / Real.log x = -(2 / Real.log 2) + ∫ t in (2 : ℝ)..x, 1 / (Real.log t) ^ 2 by ring]
   have htri := (abs_add_le (-(2 / Real.log 2)) (∫ t in (2 : ℝ)..x, 1 / (Real.log t) ^ 2)).trans
-    (add_le_add_left hint2 _)
+    (add_le_add le_rfl hint2)
   rw [abs_neg, abs_of_pos (by positivity : 0 < 2 / Real.log 2)] at htri
   have hsum : 12 * x / (Real.log x) ^ 2 + (144 * x / (Real.log x) ^ 2 + 4 * x / (Real.log x) ^ 2) =
       160 * x / (Real.log x) ^ 2 := by ring
@@ -693,7 +688,7 @@ theorem primeCountingReal_asymptotic :
     |primeCountingReal x * Real.log x / x - 1|
       ≤ 160 / Real.log x + 11590 * primeThetaLogDecayConstantSharp / (Real.log x) ^ 3 := hpnt
     _ ≤ 160 / Real.log x + 11590 * primeThetaLogDecayConstantSharp / Real.log x :=
-        add_le_add_left hterm2 _
+        add_le_add le_rfl hterm2
     _ = (160 + 11590 * primeThetaLogDecayConstantSharp) / Real.log x := by ring
     _ < ε := hlt_eps
 

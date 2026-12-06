@@ -24,9 +24,10 @@ private theorem integrated_monomial_hasDeriv (p : FormalMultilinearSeries ℂ �
   have hn : (n+1:ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
   convert ((((hasDerivAt_id z).sub_const c).pow (n+1)).const_mul (p.coeff n)).div_const
     (n+1:ℂ) using 1
-  simp only [Nat.add_sub_cancel, mul_one, Nat.cast_add, Nat.cast_one]
-  field_simp
-  ring
+  · funext w
+    rfl
+  · simp only [id_eq, Nat.add_sub_cancel, mul_one, Nat.cast_add, Nat.cast_one]
+    field_simp [hn] <;> ring
 
 /-- Integration of the series is justified on every smaller disk by uniform
 summable bounds on the derivatives and convergence at the center. -/
@@ -50,13 +51,14 @@ theorem diskSeriesPrimitive_hasDeriv {f : ℂ → ℂ}
     (mem_ball_self hr) (by simpa using (summable_zero : Summable (fun _ : ℕ => (0:ℂ))))
     (mem_ball_iff_norm.mpr hzr)
   have he : (∑' n : ℕ, p.coeff n*(z-c)^n) = f z := by
-    have hball : z-c ∈ EMetric.ball (0:ℂ) R := by
-      rw [Metric.emetric_ball_nnreal]
+    have hball : z-c ∈ Metric.eball (0:ℂ) R := by
+      rw [Metric.eball_coe]
       simpa only [mem_ball_iff_norm, sub_zero] using hz
     have hs := hp.hasSum hball
     simpa only [add_sub_cancel, FormalMultilinearSeries.apply_eq_pow_smul_coeff,
       smul_eq_mul, mul_comm] using hs.tsum_eq
-  simpa only [he, diskSeriesPrimitive] using hd
+  unfold diskSeriesPrimitive
+  simpa only [he] using hd
 
 /-- Every analytic function on a closed disk of positive radius has a normalized
 primitive on its interior. -/

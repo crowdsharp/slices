@@ -50,12 +50,22 @@ theorem EulerRow.factor_bound {S : ℕ} (hS : 0 < S) {r : EulerRow} (hr : r.Vali
       ((r.factorUpper : ℝ) - S) * (r.prime - 1) * (S * (Real.sqrt r.prime - 1)) := by
     apply mul_le_mul_of_nonneg_left (by nlinarith)
     exact mul_nonneg (sub_nonneg.mpr hfac') (by linarith)
-  unfold halfEulerFactor
+  let D : ℝ := ((r.prime : ℝ) - 1) * (Real.sqrt r.prime - 1)
+  have hD : 0 < D := mul_pos (by linarith) (by linarith)
+  have hscaled : 2 * (S : ℝ) ≤ ((r.factorUpper : ℝ) - S) * D := by
+    apply (mul_le_mul_iff_left₀ hs).mp
+    calc
+      _ = 2 * (S : ℝ) ^ 2 := by ring
+      _ ≤ ((r.factorUpper : ℝ) - S) * (r.prime - 1) * (r.rootLower - S) := hmul'
+      _ ≤ ((r.factorUpper : ℝ) - S) * (r.prime - 1) * (S * (Real.sqrt r.prime - 1)) := hm
+      _ = _ := by dsimp [D]; ring
+  have hquot : 2 / D * S ≤ (r.factorUpper : ℝ) - S := by
+    rw [div_mul_eq_mul_div]
+    exact (div_le_iff₀ hD).mpr hscaled
+  change 1 + 2 / D ≤ (r.factorUpper : ℝ) / S
   apply (le_div_iff₀ hs).mpr
-  have hd : 0 < ((r.prime : ℝ) - 1) * (Real.sqrt r.prime - 1) := mul_pos (by linarith) (by linarith)
-  apply (mul_le_mul_right hd).mp
-  field_simp
-  nlinarith
+  rw [add_mul, one_mul]
+  linarith only [hquot]
 
 /-- Round a nonnegative product upward at each row, at fixed integer scale S. -/
 def roundedEulerProduct (S : ℕ) : List EulerRow → ℕ
@@ -73,7 +83,7 @@ theorem rounded_mul_le {S a b : ℕ} (hS : 0 < S) :
     _ = ((a : ℝ) * b) / (S * S) := by ring
     _ ≤ ((((a * b + (S - 1)) / S : ℕ) : ℝ) * S) / (S * S) :=
       div_le_div_of_nonneg_right hr (by positivity)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 theorem roundedEulerProduct_sound {S : ℕ} (hS : 0 < S) (rows : List EulerRow)
     (hv : ∀ r ∈ rows, r.Valid S) :

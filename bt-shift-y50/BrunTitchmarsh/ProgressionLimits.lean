@@ -40,9 +40,10 @@ theorem tendsto_progressionNormalizedUpsilon_div {k : ℕ} (hk : 0 < k) :
   have h := (tendsto_upsilonSum_div_unconditional (progressionModulus_pos hk)).div_const
     (density (progressionModulus k))
   convert h using 1
-  funext W
-  unfold progressionNormalizedUpsilon
-  ring
+  · funext W
+    unfold progressionNormalizedUpsilon
+    ring
+  · rfl
 
 theorem tendsto_progressionNormalizedJ_sq_div {k : ℕ} (hk : 0 < k) :
     Tendsto (fun W : ℝ => (progressionNormalizedJ k W)^2/W) atTop (𝓝 0) := by

@@ -134,7 +134,8 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
     intro w hw
     rw [hqc, mem_ball_zero_iff]
     exact hq_norm w hw
-  have hsch := Complex.dist_le_div_mul_dist_of_mapsTo_ball hq hmap hzr
+  have hsch := Complex.dist_le_div_mul_dist_of_mapsTo_ball hq
+    (fun _ hw => ball_subset_closedBall (hmap hw)) hzr
   rw [hqc, dist_zero_right, dist_eq_norm, one_div] at hsch
   have hqz_le : ‖q z‖ ≤ ‖z - c‖ / r' := by
     have h1 : ‖q z‖ ≤ ‖z - c‖ / r := by
@@ -164,9 +165,10 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
     rw [hP_ev.deriv_eq]
     have hd := ((hqd_at.hasDerivAt.const_mul (((2*A:ℝ):ℂ))).div
       ((hasDerivAt_const z (1:ℂ)).add hqd_at.hasDerivAt) (h1p_ne z hzr))
-    rw [hd.deriv]
-    field_simp [h1p_ne z hzr]
-    ring
+    have he : deriv (fun w => ((2*A:ℝ):ℂ) * q w / (1 + q w)) z = _ := hd.deriv
+    rw [he]
+    simp only [Pi.add_apply, zero_add]
+    field_simp [h1p_ne z hzr] <;> ring
   have h1_sub : 1 - ‖q z‖ ≤ ‖1 + q z‖ := by
     have ht := norm_add_le (1 + q z) (-q z)
     have hcan : (1 + q z) + (-q z) = 1 := by ring
@@ -194,8 +196,7 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
           (sq_nonneg _)
       _ = 2 * A * (r' / (r'^2 - ‖z - c‖^2)) * ((1 + ‖q z‖) / (1 - ‖q z‖)) := by
         generalize r' / (r'^2 - ‖z - c‖^2) = D
-        field_simp only [h1_pos.ne']
-        ring
+        field_simp [h1_pos.ne'] <;> ring
   have hr2_pos : 0 < r'^2 - ‖z - c‖^2 := by nlinarith [norm_nonneg (z - c)]
   have hstep2 : 2 * A * (r' / (r'^2 - ‖z - c‖^2)) * ((1 + ‖q z‖) / (1 - ‖q z‖)) ≤
       (2 * r' / (r' - ‖z - c‖)^2) * A := by
@@ -207,8 +208,7 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
         have hdiff_ne : r' - ‖z - c‖ ≠ 0 := by linarith
         have hfac : r'^2 - ‖z - c‖^2 = (r' - ‖z - c‖) * (r' + ‖z - c‖) := by ring
         rw [hfac]
-        field_simp only [hsum_ne, hdiff_ne]
-        ring
+        field_simp [hsum_ne, hdiff_ne] <;> ring
   have hstep3 : (2 * r' / (r' - ‖z - c‖)^2) * A ≤ (2 * r' / (r' - r₀)^2) * A := by
     apply mul_le_mul_of_nonneg_right _ hA.le
     apply div_le_div_of_nonneg_left (by positivity) (pow_pos (by linarith) 2)
@@ -240,8 +240,7 @@ theorem disk_realPart_deriv_bound_sharp {P : ℂ → ℂ} {c z : ℂ} {r₀ r B 
     change ‖deriv P z‖ ≤ C * (B + ε) at hb
     have hCε : C * ε = (‖deriv P z‖ - C * B) / 2 := by
       dsimp only [ε]
-      field_simp only [hC_pos.ne']
-      ring
+      field_simp [hC_pos.ne'] <;> ring
     linarith
   have hne : (r - r₀)^2 ≠ 0 := pow_ne_zero 2 (sub_pos.mpr hr₀).ne'
   have hc : ContinuousAt (fun x : ℝ => (2 * x / (x - r₀)^2) * B) r :=

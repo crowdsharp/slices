@@ -60,8 +60,8 @@ theorem zetaNegativeLogDerivative_three_four_one_identity {σ : ℝ} (hσ : 1 < 
   simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.add_re, Complex.add_im,
     Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.re_ofNat, Complex.im_ofNat,
     zero_mul, one_mul, mul_zero, sub_zero, add_zero, zero_add]
-  rw [← tsum_mul_left, ← tsum_mul_left, ← tsum_add (hs0.mul_left 3) (hs1.mul_left 4),
-    ← tsum_add ((hs0.mul_left 3).add (hs1.mul_left 4)) hs2]
+  rw [← tsum_mul_left, ← tsum_mul_left, ← (hs0.mul_left 3).tsum_add (hs1.mul_left 4),
+    ← ((hs0.mul_left 3).add (hs1.mul_left 4)).tsum_add hs2]
   apply tsum_congr
   intro n
   rw [show 2*t*Real.log n = 2*(t*Real.log n) by ring, Real.cos_two_mul]

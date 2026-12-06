@@ -15,11 +15,11 @@ theorem zeta_real_series_upper {σ : ℝ} (hσ : 1 < σ) :
     mertensDirichletZeta σ ≤ σ/(σ-1) := by
   have h := ZetaAsymptotics.zeta_limit_aux1 hσ
   rw [← mertensDirichletZeta_shift hσ] at h
-  have hp : 0 ≤ ZetaAsymptotics.term_tsum σ :=
+  have hp : 0 ≤ ZetaAsymptotics.termTSum σ :=
     tsum_nonneg (fun n => ZetaAsymptotics.term_nonneg (n+1) σ)
-  have he : σ/(σ-1) = 1+1/(σ-1) := by field_simp [ne_of_gt (sub_pos.mpr hσ)]
+  have he : σ/(σ-1) = 1+1/(σ-1) := by field_simp [ne_of_gt (sub_pos.mpr hσ)] <;> ring
   rw [he]
-  nlinarith
+  nlinarith only [h, mul_nonneg (show 0 ≤ σ by linarith) hp]
 
 /-- A uniform coefficient bound controls the full complex series. -/
 theorem zeta_bounded_coefficient_norm {f : ℕ → ℂ} {s : ℂ}
@@ -30,7 +30,7 @@ theorem zeta_bounded_coefficient_norm {f : ℕ → ℂ} {s : ℂ}
   have hmaj : Summable (fun n : ℕ => (n : ℝ)^(-s.re)) :=
     Real.summable_nat_rpow.mpr (by linarith)
   refine (norm_tsum_le_tsum_norm hsum.norm).trans ?_
-  apply tsum_le_tsum _ hsum.norm hmaj
+  apply hsum.norm.tsum_le_tsum _ hmaj
   intro n
   rw [LSeries.norm_term_eq]
   by_cases hn : n = 0
@@ -54,7 +54,7 @@ theorem zeta_norm_lower {s : ℂ} (hs : 1 < s.re) :
   have hm : ∀ n, ‖μ n‖ ≤ 1 := by
     intro n
     change ‖((ArithmeticFunction.moebius n : ℤ) : ℂ)‖ ≤ 1
-    rw [Complex.abs_intCast]
+    rw [Complex.norm_intCast]
     exact_mod_cast ArithmeticFunction.abs_moebius_le_one (n := n)
   have hmul : riemannZeta s * LSeries μ s = 1 := by
     rw [← LSeries_one_eq_riemannZeta hs]
@@ -89,8 +89,7 @@ theorem zetaMangoldtWeight_le_power {σ : ℝ} (hσ : 1 < σ) (n : ℕ) :
     _ = (2/(σ-1))*(n : ℝ)^(-((σ+1)/2)) := by
       rw [div_right_comm, ← Real.rpow_sub hnR]
       rw [show (σ-1)/2-σ = -((σ+1)/2) by ring]
-      field_simp
-      ring
+      field_simp <;> ring
 
 /-- A fully explicit logarithmic-derivative bound, uniform over every height. -/
 theorem zetaNegativeLogDerivative_norm_upper {s : ℂ} (hs : 1 < s.re) :
@@ -99,15 +98,20 @@ theorem zetaNegativeLogDerivative_norm_upper {s : ℂ} (hs : 1 < s.re) :
   have hc : 0 ≤ 2/(s.re-1) := div_nonneg (by norm_num) (sub_pos.mpr hs).le
   have hsum := (Real.summable_nat_rpow.mpr (show -((s.re+1)/2) < -1 by linarith)).mul_left
     (2/(s.re-1))
-  have h := tsum_le_tsum (zetaMangoldtWeight_le_power hs)
-    (zetaMangoldtWeight_summable hs) hsum
+  have h := (zetaMangoldtWeight_summable hs).tsum_le_tsum (zetaMangoldtWeight_le_power hs) hsum
   rw [tsum_mul_left] at h
   have h' := mul_le_mul_of_nonneg_left (zeta_real_series_upper hmid) hc
   have hbound := (zetaNegativeLogDerivative_norm_le_real hs).trans
     ((zetaNegativeLogDerivative_real_series hs).le.trans (h.trans h'))
+  have hden : s.re - 1 ≠ 0 := sub_ne_zero.mpr hs.ne'
+  have hratio : (s.re + 1) / 2 / ((s.re + 1) / 2 - 1) =
+      (s.re + 1) / (s.re - 1) := by
+    rw [show (s.re + 1) / 2 - 1 = (s.re - 1) / 2 by ring,
+      div_div_div_cancel_right₀ (by norm_num : (2 : ℝ) ≠ 0)]
+  rw [hratio] at hbound
   convert hbound using 1
-  field_simp
-  ring
+  rw [pow_two]
+  field_simp [hden] <;> ring
 
 end
 end JacobsthalFormal

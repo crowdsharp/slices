@@ -8,7 +8,6 @@ open Finset ArithmeticFunction
 theorem prod_prime_ratio_eq_div_totient {n : ℕ} (hn : n ≠ 0) :
     (∏ p ∈ n.primeFactors, (p : ℝ) / (p - 1)) = (n : ℝ) / n.totient := by
   have h := congrArg (fun x : ℝ => x⁻¹) (density_eq_prime_product hn)
-  dsimp only at h
   rw [density_eq_totient, inv_div, ← prod_inv_distrib] at h
   rw [h]
   apply prod_congr rfl
@@ -32,8 +31,7 @@ theorem jNumeratorKernel_div (M n : ℕ) :
   split_ifs with h
   · have hn : (n : ℝ) ≠ 0 := by exact_mod_cast h.1.ne_zero
     have ht : (n.totient : ℝ) ≠ 0 := by exact_mod_cast (Nat.totient_pos.mpr (Nat.pos_of_ne_zero h.1.ne_zero)).ne'
-    field_simp [hn, ht]
-    ring
+    field_simp [hn, ht] <;> ring
   · simp
 
 theorem selbergJ_eq_jNumerator_sum (M N : ℕ) :
@@ -41,7 +39,7 @@ theorem selbergJ_eq_jNumerator_sum (M N : ℕ) :
   classical
   have hs : (∑ n ∈ Icc 1 N, jNumeratorKernel M n / (n : ℝ)) =
       ∑ n ∈ range (N + 1), jNumeratorKernel M n / (n : ℝ) := by
-    rw [← Nat.Ico_succ_right, sum_Ico_eq_sub _ (by omega)]
+    rw [← Finset.Ico_add_one_right_eq_Icc, sum_Ico_eq_sub _ (by omega)]
     simp
   rw [hs, selbergJ, sieveSupport, sum_filter]
   apply sum_congr rfl

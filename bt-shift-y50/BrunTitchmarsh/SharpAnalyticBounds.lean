@@ -43,7 +43,7 @@ theorem primeCounting_sharp_window_envelope {W x y : ℝ} (hW : 10000 ≤ W)
     (sharp_window_denominator_pos hW) (normalizedJ_sharp_window hW)
     (normalizedUpsilon_sharp_window hW)
   apply h.trans
-  apply add_le_add_left
+  apply add_le_add_right
   have hn : 0 ≤ W^2 / (Real.log W + 49 / 20)^2 := div_nonneg (sq_nonneg _) (sq_nonneg _)
   calc
     _ = ((106 / 35 : ℝ) * (109 / 100)^2) *

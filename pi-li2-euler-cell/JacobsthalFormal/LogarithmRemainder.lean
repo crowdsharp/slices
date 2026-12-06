@@ -34,7 +34,7 @@ theorem oddLogSum_bounds {w : ℝ} (hw : 0 ≤ w) (hw50 : w ≤ 1/50) :
         (-w)^(i+1) ≤ |(-w)^(i+1)| := le_abs_self _
         _ = w^(i+1) := by simp [abs_of_nonneg hw]
     exact sub_nonneg.mpr (div_le_div_of_nonneg_right hp (by positivity))
-  have hlo := sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i) hs.summable
+  have hlo := hs.summable.sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i)
   rw [hs.tsum_eq, Finset.sum_sub_distrib, log_polynomial_difference] at hlo
   refine ⟨hlo, ?_⟩
   have hp := Real.abs_log_sub_add_sum_range_le hw1 20
@@ -56,13 +56,14 @@ theorem log_from_ratio {y : ℝ} (hy : 1 ≤ y) :
   have hy0 : 0 < y := by linarith
   have hd : y+1 ≠ 0 := by linarith
   have hm : 1-(y-1)/(y+1) ≠ 0 := by
-    field_simp <;> linarith
+    rw [show 1-(y-1)/(y+1) = 2/(y+1) by field_simp [hd] <;> ring]
+    exact div_ne_zero (by norm_num) hd
   have hp : 1+(y-1)/(y+1) ≠ 0 := by
-    field_simp <;> linarith
+    rw [show 1+(y-1)/(y+1) = (2*y)/(y+1) by field_simp [hd] <;> ring]
+    exact div_ne_zero (mul_ne_zero (by norm_num) hy0.ne') hd
   rw [← Real.log_div hp hm]
   congr 1
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- The two-unit upper padding used by the logarithm implementation is adequate. -/
 theorem encloses_log_padding {w : ℝ} {ser : NIV} (hw : 0 ≤ w) (hw50 : w ≤ 1/50)

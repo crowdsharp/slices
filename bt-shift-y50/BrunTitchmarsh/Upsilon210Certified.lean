@@ -27,7 +27,7 @@ theorem euler210_small_product (s : Finset ℕ)
     calc
       _ = ∏ n ∈ L, if n ∈ s then halfEulerFactor n else 1 := by rw [← prod_filter, hfilter]
       _ ≤ ∏ n ∈ L, halfEulerFactor n := by
-        apply prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro n hn
           split_ifs
           · exact le_trans zero_le_one (hge n hn)

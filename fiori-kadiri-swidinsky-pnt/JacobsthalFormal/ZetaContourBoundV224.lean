@@ -89,7 +89,7 @@ theorem zetaPoleRemoved_logDerivative_contour_bound {s : ℂ}
     ((∑ a ∈ zetaDiskZeros c (5/4), (zetaZeroMultiplicity a:ℂ)/(s-a))+
       deriv (zetaReflectedFunction c) s/zetaReflectedFunction c s)
     (reflectedZeroCorrection (zetaDiskZeros c (5/4)) zetaZeroMultiplicity c s)).trans
-    (add_le_add_right (norm_add_le _ _) _)
+    (add_le_add (norm_add_le _ _) le_rfl)
   have hcount' := mul_le_mul_of_nonneg_left hcount
     (show 0 ≤ 4000*zetaLocalErrorBudget s.im+4 by positivity)
   change _ ≤ (4000*zetaLocalErrorBudget s.im+4)*(L/Real.log (6/5))+1216*L
@@ -111,7 +111,7 @@ theorem zetaNegativeLogDerivative_contour_bound {s : ℂ} (hne : s ≠ 1)
     ring
   rw [he]
   have h := (norm_sub_le (1/(s-1)) (deriv zetaPoleRemoved s/zetaPoleRemoved s)).trans
-    (add_le_add_left (zetaPoleRemoved_logDerivative_contour_bound hs hs2) _)
+    (add_le_add le_rfl (zetaPoleRemoved_logDerivative_contour_bound hs hs2))
   simpa only [norm_div, norm_one] using h
 
 end

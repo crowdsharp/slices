@@ -105,18 +105,18 @@ theorem zetaEulerRegularized2_eq_right {s : ℂ} (hs : 1 < s.re) :
     have h := (tendsto_rpow_neg_atTop (sub_pos.mpr hs)).comp ht
     convert h using 1
     ext N
-    simpa only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
+    simpa only [Function.comp_apply, Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
       Complex.sub_re, Complex.one_re, neg_sub] using
-      Complex.abs_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (1-s)
+      Complex.norm_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (1-s)
   have hpow0 : Tendsto (fun N : ℕ => ((s-1)/2)*(N+1:ℂ)^(-s)) atTop (𝓝 0) := by
     have hp : Tendsto (fun N : ℕ => (N+1:ℂ)^(-s)) atTop (𝓝 0) := by
       apply tendsto_zero_iff_norm_tendsto_zero.mpr
       have h := (tendsto_rpow_neg_atTop (show 0 < s.re by linarith)).comp ht
       convert h using 1
       ext N
-      simpa only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
+      simpa only [Function.comp_apply, Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
         Complex.neg_re] using
-        Complex.abs_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (-s)
+        Complex.norm_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (-s)
     simpa only [mul_zero] using hp.const_mul ((s-1)/2)
   have hsum : Summable (fun n : ℕ => (n+1:ℂ)^(-s)) := by
     have h := (summable_nat_add_iff 1).mpr (Complex.summable_one_div_nat_cpow.mpr hs)
@@ -145,8 +145,8 @@ theorem zetaEulerRegularized2_eq_poleRemoved {s : ℂ} (hs : -1 < s.re) :
   have hconn : IsPreconnected U :=
     ((convex_Ioi (-1:ℝ)).linear_preimage Complex.reLm).isPreconnected
   have he : zetaEulerRegularized2 =ᶠ[𝓝 (2:ℂ)] zetaPoleRemoved := by
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show (1:ℝ) < (2:ℂ).re by norm_num)] with z hz
+    filter_upwards [(isOpen_lt (f := fun _ : ℂ => (1 : ℝ)) continuous_const Complex.continuous_re).mem_nhds
+      (show (2:ℂ) ∈ {b : ℂ | 1 < b.re} by norm_num)] with z hz
     exact zetaEulerRegularized2_eq_right hz
   exact hA.eqOn_of_preconnected_of_eventuallyEq hB hconn (by norm_num [U] : (2:ℂ) ∈ U) he hs
 
@@ -169,10 +169,11 @@ private theorem rpow_unit_step_le {m p : ℝ} (hm : 1 ≤ m) (hp : 1 < p) :
       rw [uIcc_of_le (by linarith)] at hx
       have hx0 : 0 < x := lt_of_lt_of_le hm0 hx.1
       convert (((hasDerivAt_id x).rpow_const (p := 1-p) (.inl hx0.ne')).neg).div_const (p-1) using 1
-      dsimp only [id_eq]
-      rw [show 1-p-1 = -p by ring]
-      field_simp [ne_of_gt (sub_pos.mpr hp)]
-      ring)
+      · funext t
+        rfl
+      · dsimp only [id_eq]
+        rw [show 1-p-1 = -p by ring]
+        field_simp [ne_of_gt (sub_pos.mpr hp)] <;> ring)
     hcont.intervalIntegrable
   rw [intervalIntegral.integral_const, show m+1-m = 1 by ring, one_smul, hint] at hmono
   exact hmono.trans_eq (by ring)
@@ -216,7 +217,7 @@ theorem zetaPoleRemoved_approx2_error {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : -
       ‖s-1‖*‖s‖*‖s+1‖ / (12*(s.re+1)*(N:ℝ)^(s.re+1)) := by
   rw [← zetaEulerRegularized2_eq_poleRemoved hs]
   have hsum := zetaEulerCell2_summable hs
-  have hsplit := sum_add_tsum_nat_add N hsum
+  have hsplit := hsum.sum_add_tsum_nat_add N
   have hrem : zetaEulerRegularized2 s - zetaEulerApprox2 N s =
       ∑' k : ℕ, zetaEulerCell2 (k+N) s := by
     unfold zetaEulerRegularized2 zetaEulerApprox2
@@ -235,7 +236,7 @@ theorem zetaPoleRemoved_approx2_error {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : -
     intro k
     simpa only [Nat.cast_add, add_assoc] using zetaEulerCell2_norm_bound hs (k+N)
   have h1 := (norm_tsum_le_tsum_norm htail_sum.norm).trans
-    (tsum_le_tsum hterm htail_sum.norm (hpow_sum.mul_left _))
+    (htail_sum.norm.tsum_le_tsum hterm (hpow_sum.mul_left _))
   rw [tsum_mul_left] at h1
   have h2 := rpow_tail_tsum_le hN (p := s.re+2) (by linarith)
   simp only [show -(s.re+2) = -s.re-2 by ring, show s.re+2-1 = s.re+1 by ring] at h2
@@ -243,8 +244,6 @@ theorem zetaPoleRemoved_approx2_error {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : -
     simp only [div_eq_mul_inv, mul_inv_rev]
     ring))
 
-/-- Sound off-line nonvanishing certificate criterion: whenever the N-term
-partial sum exceeds the truncation radius on Re(s) > -1, zeta(s) != 0. -/
 theorem zeta_ne_zero_of_approx2_margin {N : ℕ} (hN : 1 ≤ N) {s : ℂ}
     (hs : -1 < s.re) (hne : s ≠ 1)
     (hmargin : ‖s-1‖*‖s‖*‖s+1‖ / (12*(s.re+1)*(N:ℝ)^(s.re+1)) < ‖zetaEulerApprox2 N s‖) :
@@ -293,7 +292,6 @@ private theorem approx2_error_on_half_disk {N : ℕ} (hN : 1 ≤ N) {w : ℂ}
       exact div_le_div₀ (by norm_num) hnum (by positivity) hden
     _ = 5/(48*(N:ℝ)^(3/2:ℝ)) := by ring
 
-/-- First-derivative truncation bound at s = 1 (governing G'(1) = gamma_0). -/
 theorem zetaPoleRemoved_deriv_one_approx2_error {N : ℕ} (hN : 1 ≤ N) :
     ‖deriv zetaPoleRemoved 1 - deriv (zetaEulerApprox2 N) 1‖ ≤
       5/(24*(N:ℝ)^(3/2:ℝ)) := by

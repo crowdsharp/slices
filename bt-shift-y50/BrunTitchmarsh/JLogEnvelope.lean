@@ -26,7 +26,7 @@ theorem jSum_log_error_floor {M : ℕ} {K : ℝ} (hK : 0 ≤ K)
       unfold jLogConstant
       ring
     _ ≤ |jSum M X - density M * (harmonic ⌊X⌋₊ : ℝ) - jConstant M| +
-        |density M * ((harmonic ⌊X⌋₊ : ℝ) - Real.log X - Real.eulerMascheroniConstant)| := abs_add _ _
+        |density M * ((harmonic ⌊X⌋₊ : ℝ) - Real.log X - Real.eulerMascheroniConstant)| := abs_add_le _ _
     _ ≤ 3 * K / Real.sqrt ⌊X⌋₊ + density M * (1 / (⌊X⌋₊ : ℝ)) := by
       apply add_le_add h
       rw [abs_mul, abs_of_nonneg (density_nonneg M)]

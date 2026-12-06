@@ -115,9 +115,10 @@ theorem zetaSmoothedPerron_hasSum_kernel {σ x : ℝ} (hσ : 1 < σ) (hx : 0 < x
   have h := (zetaSmoothedPerron_hasSum_integral hσ hx).mul_left ((2*Real.pi : ℝ)⁻¹ : ℂ)
   convert h using 1
   · funext n
-    simp only [zetaSmoothedPerron_term_factor hx, integral_mul_left,
+    simp only [zetaSmoothedPerron_term_factor hx, integral_const_mul,
       smoothedPerronKernel]
     ring
+  · rfl
 
 theorem zetaSmoothedPerron_eq_kernel_series {σ x : ℝ} (hσ : 1 < σ) (hx : 0 < x) :
     zetaSmoothedPerronIntegral σ x =

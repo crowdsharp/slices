@@ -20,7 +20,7 @@ theorem jBaseWeight_convolution :
 theorem moebius_convolve_prime_pow (g : ArithmeticFunction ℝ) {p k : ℕ} (hp : p.Prime) :
     ((moebius : ArithmeticFunction ℝ) * g) (p ^ (k + 1)) =
       g (p ^ (k + 1)) - g (p ^ k) := by
-  rw [mul_apply, Nat.sum_divisorsAntidiagonal (fun a b => (moebius : ArithmeticFunction ℝ) a * g b),
+  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal (fun a b => (moebius : ArithmeticFunction ℝ) a * g b),
     Nat.sum_divisors_prime_pow hp]
   rw [sum_eq_add 0 1 (by decide)]
   · simp only [intCoe_apply, pow_zero, moebius_apply_one, Int.cast_one, Nat.div_one, one_mul, pow_one,
@@ -42,10 +42,10 @@ theorem jBaseWeight_prime (p : ℕ) (hp : p.Prime) :
   simp only [Nat.zero_add, pow_one, pow_zero] at h
   rw [jBaseWeight, h, (jNumeratorKernel_multiplicative 1).map_one]
   have hnum := jNumeratorKernel_prime_pow 1 (k := 0) hp
-  simp only [Nat.zero_add, pow_one, Nat.coprime_one_right, and_self, if_true] at hnum
-  rw [hnum]
+  simp only [Nat.zero_add, pow_one, Nat.coprime_one_right, true_and, if_true] at hnum
+  rw [hnum, if_pos (Nat.coprime_one_right p)]
   have hp1 : (p : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.ne_one)
-  field_simp
+  field_simp <;> ring
 
 theorem jBaseWeight_prime_sq (p : ℕ) (hp : p.Prime) :
     jBaseWeight (p ^ 2) = -(p : ℝ) / ((p : ℝ) - 1) := by
@@ -69,7 +69,7 @@ noncomputable def jBaseDivWeight : ArithmeticFunction ℝ :=
 theorem jBaseDivWeight_convolution (n : ℕ) :
     (jBaseDivWeight * reciprocalKernel) n = jNumeratorKernel 1 n / (n : ℝ) := by
   rw [← jBaseWeight_convolution, mul_comm (zeta : ArithmeticFunction ℝ),
-    mul_apply, mul_apply, sum_div]
+    ArithmeticFunction.mul_apply, ArithmeticFunction.mul_apply, sum_div]
   apply sum_congr rfl
   rintro ⟨d,m⟩ hdm
   have hprod := (Nat.mem_divisorsAntidiagonal.mp hdm).1

@@ -35,7 +35,7 @@ theorem globalEnvelope30_small_certificate : ∀ k : Fin 51, 2 ≤ k.val →
   intro k hk
   rw [smallGlobalCounts_sound k]
   fin_cases k <;> norm_num [smallGlobalCounts, smallLogUpper, certificateLogExponent,
-    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at hk ⊢
+    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at *
 
 theorem upperEnvelope30_small_certificate : ∀ k : Fin 51, 2 ≤ k.val →
     0 < upperEnvelope 30 k.val ∧ upperEnvelope 30 k.val ≤ 2 * (k.val - 1) ∧
@@ -44,7 +44,7 @@ theorem upperEnvelope30_small_certificate : ∀ k : Fin 51, 2 ≤ k.val →
   intro k hk
   rw [smallShiftedCounts_sound k]
   fin_cases k <;> norm_num [smallShiftedCounts, smallLogUpper, certificateLogExponent,
-    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at hk ⊢
+    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at *
 
 theorem upperEnvelope30_moderate_certificate : ∀ k : Fin 51, 13 ≤ k.val →
     (463 / 200 : ℚ) ≤
@@ -52,7 +52,7 @@ theorem upperEnvelope30_moderate_certificate : ∀ k : Fin 51, 13 ≤ k.val →
   intro k hk
   rw [smallShiftedCounts_sound k]
   fin_cases k <;> norm_num [smallShiftedCounts, smallLogUpper, certificateLogExponent,
-    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at hk ⊢
+    logNatUpper, logSeries, logSeriesError, Finset.sum_range_succ] at *
 
 theorem globalEnvelope30_six : globalPrimeEnvelope 30 5 6 = 4 := by decide
 

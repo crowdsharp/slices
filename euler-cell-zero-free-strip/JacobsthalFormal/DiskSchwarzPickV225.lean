@@ -1,5 +1,4 @@
 import JacobsthalFormal.ZetaLocalRemainderBoundV224
-import JacobsthalFormal.ZetaExtendedDerivativeV224
 import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-! Theorem 1.4(1): Contour-free reflected Schwarz--Pick inequality using dslope
@@ -134,7 +133,8 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
     intro w hw
     rw [hqc, mem_ball_zero_iff]
     exact hq_norm w hw
-  have hsch := Complex.dist_le_div_mul_dist_of_mapsTo_ball hq hmap hzr
+  have hsch := Complex.dist_le_div_mul_dist_of_mapsTo_ball hq
+    (fun _ hw => ball_subset_closedBall (hmap hw)) hzr
   rw [hqc, dist_zero_right, dist_eq_norm, one_div] at hsch
   have hqz_le : ‖q z‖ ≤ ‖z - c‖ / r' := by
     have h1 : ‖q z‖ ≤ ‖z - c‖ / r := by
@@ -164,9 +164,10 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
     rw [hP_ev.deriv_eq]
     have hd := ((hqd_at.hasDerivAt.const_mul (((2*A:ℝ):ℂ))).div
       ((hasDerivAt_const z (1:ℂ)).add hqd_at.hasDerivAt) (h1p_ne z hzr))
-    rw [hd.deriv]
-    field_simp [h1p_ne z hzr]
-    ring
+    have he : deriv (fun w => ((2*A:ℝ):ℂ) * q w / (1 + q w)) z = _ := hd.deriv
+    rw [he]
+    simp only [Pi.add_apply, zero_add]
+    field_simp [h1p_ne z hzr] <;> ring
   have h1_sub : 1 - ‖q z‖ ≤ ‖1 + q z‖ := by
     have ht := norm_add_le (1 + q z) (-q z)
     have hcan : (1 + q z) + (-q z) = 1 := by ring
@@ -194,8 +195,7 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
           (sq_nonneg _)
       _ = 2 * A * (r' / (r'^2 - ‖z - c‖^2)) * ((1 + ‖q z‖) / (1 - ‖q z‖)) := by
         generalize r' / (r'^2 - ‖z - c‖^2) = D
-        field_simp only [h1_pos.ne']
-        ring
+        field_simp [h1_pos.ne'] <;> ring
   have hr2_pos : 0 < r'^2 - ‖z - c‖^2 := by nlinarith [norm_nonneg (z - c)]
   have hstep2 : 2 * A * (r' / (r'^2 - ‖z - c‖^2)) * ((1 + ‖q z‖) / (1 - ‖q z‖)) ≤
       (2 * r' / (r' - ‖z - c‖)^2) * A := by
@@ -207,8 +207,7 @@ private theorem disk_realPart_deriv_strict_subradius {P : ℂ → ℂ} {c z : �
         have hdiff_ne : r' - ‖z - c‖ ≠ 0 := by linarith
         have hfac : r'^2 - ‖z - c‖^2 = (r' - ‖z - c‖) * (r' + ‖z - c‖) := by ring
         rw [hfac]
-        field_simp only [hsum_ne, hdiff_ne]
-        ring
+        field_simp [hsum_ne, hdiff_ne] <;> ring
   have hstep3 : (2 * r' / (r' - ‖z - c‖)^2) * A ≤ (2 * r' / (r' - r₀)^2) * A := by
     apply mul_le_mul_of_nonneg_right _ hA.le
     apply div_le_div_of_nonneg_left (by positivity) (pow_pos (by linarith) 2)
@@ -240,8 +239,7 @@ theorem disk_realPart_deriv_bound_sharp {P : ℂ → ℂ} {c z : ℂ} {r₀ r B 
     change ‖deriv P z‖ ≤ C * (B + ε) at hb
     have hCε : C * ε = (‖deriv P z‖ - C * B) / 2 := by
       dsimp only [ε]
-      field_simp only [hC_pos.ne']
-      ring
+      field_simp [hC_pos.ne'] <;> ring
     linarith
   have hne : (r - r₀)^2 ≠ 0 := pow_ne_zero 2 (sub_pos.mpr hr₀).ne'
   have hc : ContinuousAt (fun x : ℝ => (2 * x / (x - r₀)^2) * B) r :=
@@ -249,71 +247,6 @@ theorem disk_realPart_deriv_bound_sharp {P : ℂ → ℂ} {c z : ℂ} {r₀ r B 
       ((continuousAt_id.sub continuousAt_const).pow 2) hne).mul continuousAt_const)
   exact ge_of_tendsto (hc.tendsto.mono_left nhdsWithin_le_nhds)
     (by filter_upwards [Ioo_mem_nhdsLT hr₀] with r' hr' using hsub r' hr')
-
-/-- Direct corollary in the exact form of Theorem 1.4(1) for nonvanishing analytic functions. -/
-theorem analytic_logDerivative_bound_sharp {f : ℂ → ℂ} {c z : ℂ} {r₀ B₀ : ℝ} {R : ℝ≥0}
-    (hR : 0 < R) (hB₀ : 0 < B₀) (hr₀_nonneg : 0 ≤ r₀) (hr₀ : r₀ < (R:ℝ))
-    (hf : AnalyticOnNhd ℂ f (closedBall c R))
-    (hn : ∀ w ∈ closedBall c R, f w ≠ 0)
-    (hlog : ∀ w ∈ ball c (R:ℝ), Real.log (‖f w‖ / ‖f c‖) ≤ B₀)
-    (hz : z ∈ closedBall c r₀) :
-    ‖deriv f z / f z‖ ≤ (2 * (R:ℝ) / ((R:ℝ) - r₀)^2) * B₀ := by
-  obtain ⟨P, hPc, hP, hPd, he⟩ := exists_normalized_disk_log hR hf hn
-  have hRe : ∀ w ∈ ball c (R:ℝ), (P w).re ≤ B₀ := by
-    intro w hw
-    rw [normalized_disk_log_re (he w hw)]
-    exact hlog w hw
-  have hb := disk_realPart_deriv_bound_sharp hB₀ hr₀_nonneg hr₀ hP hPc hRe hz
-  have hzin : z ∈ ball c (R:ℝ) := closedBall_subset_ball hr₀ hz
-  rwa [(hPd z hzin).deriv] at hb
-
-/-- Sharpened unit-disk bound on H'/H: replaces Pass 117's coefficient 288 by 40. -/
-theorem zetaReflectedFunction_logDerivative_bound_sharp (t : ℝ) {z : ℂ}
-    (hz : z ∈ closedBall ((2:ℂ)+Complex.I*t) 1) :
-    ‖deriv (zetaReflectedFunction ((2:ℂ)+Complex.I*t)) z /
-      zetaReflectedFunction ((2:ℂ)+Complex.I*t) z‖ ≤
-      40 * Real.log (2*(1+3*(|t|+3)*(|t|+4))) := by
-  let c : ℂ := (2:ℂ)+Complex.I*t
-  let B : ℝ := Real.log (2*(1+3*(|t|+3)*(|t|+4)))
-  have hB : 0 < B := zetaLocalLogScale_pos t
-  obtain ⟨P, hPc, hP, hPd, he⟩ := zetaReflectedFunction_exists_log c
-  have hRe : ∀ w ∈ ball c (5/4), (P w).re ≤ B := by
-    intro w hw
-    have hwc : w ∈ closedBall c (5/4) := ball_subset_closedBall hw
-    have hwR : w ∈ closedBall c (3/2) := closedBall_subset_closedBall (by norm_num) hwc
-    have h := normalized_disk_log_re_le (by norm_num : (0:ℝ) < 1/2)
-      (zetaReflectedFunction_center_lower t) (zetaReflectedFunction_disk_upper t hwR)
-      (zetaReflectedFunction_ne_zero hwc) (he w hw)
-    simpa only [show (1+3*(|t|+3)*(|t|+4))/(1/2:ℝ) = 2*(1+3*(|t|+3)*(|t|+4)) by ring] using h
-  have hb := disk_realPart_deriv_bound_sharp hB (by norm_num) (by norm_num : (1:ℝ) < 5/4)
-    hP hPc hRe hz
-  have hzin : z ∈ ball c (5/4) := closedBall_subset_ball (by norm_num) hz
-  rw [(hPd z hzin).deriv] at hb
-  exact hb.trans_eq (by ring)
-
-/-- Sharpened radius-9/8 bound on H'/H: replaces Pass 119's coefficient 1216 by 160. -/
-theorem zetaReflectedFunction_logDerivative_bound_extended_sharp (t : ℝ) {z : ℂ}
-    (hz : z ∈ closedBall ((2:ℂ)+Complex.I*t) (9/8)) :
-    ‖deriv (zetaReflectedFunction ((2:ℂ)+Complex.I*t)) z /
-      zetaReflectedFunction ((2:ℂ)+Complex.I*t) z‖ ≤
-      160 * Real.log (2*(1+3*(|t|+3)*(|t|+4))) := by
-  let c : ℂ := (2:ℂ)+Complex.I*t
-  let B : ℝ := Real.log (2*(1+3*(|t|+3)*(|t|+4)))
-  have hB : 0 < B := zetaLocalLogScale_pos t
-  obtain ⟨P, hPc, hP, hPd, he⟩ := zetaReflectedFunction_exists_log c
-  have hRe : ∀ w ∈ ball c (5/4), (P w).re ≤ B := by
-    intro w hw
-    have hwc : w ∈ closedBall c (5/4) := ball_subset_closedBall hw
-    have hwR : w ∈ closedBall c (3/2) := closedBall_subset_closedBall (by norm_num) hwc
-    have h := normalized_disk_log_re_le (by norm_num : (0:ℝ) < 1/2)
-      (zetaReflectedFunction_center_lower t) (zetaReflectedFunction_disk_upper t hwR)
-      (zetaReflectedFunction_ne_zero hwc) (he w hw)
-    simpa only [show (1+3*(|t|+3)*(|t|+4))/(1/2:ℝ) = 2*(1+3*(|t|+3)*(|t|+4)) by ring] using h
-  have hb := disk_realPart_deriv_bound_sharp hB (by norm_num) (by norm_num : (9/8:ℝ) < 5/4)
-    hP hPc hRe hz
-  have hzin : z ∈ ball c (5/4) := closedBall_subset_ball (by norm_num) hz
-  rw [(hPd z hzin).deriv] at hb
-  exact hb.trans_eq (by ring)
 
 end
 end JacobsthalFormal

@@ -25,7 +25,7 @@ theorem prime_weighted_sum_lower (n : ℕ) (hn : 1 ≤ n) :
   have hu := log_factorial_le_prime_geometric_sum n
   rw [prime_geometric_sum_split] at hu
   have hn0 : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
-  apply (mul_le_mul_left hn0).mp
+  apply (mul_le_mul_iff_right₀ hn0).mp
   have he : (n:ℝ)*(1/(n:ℝ))=1 := by field_simp
   nlinarith
 

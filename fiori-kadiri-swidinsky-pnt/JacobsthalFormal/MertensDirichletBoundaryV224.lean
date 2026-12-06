@@ -20,9 +20,9 @@ theorem mertensDirichletZeta_regularized_tendsto :
   have hid : Tendsto (fun s : ℝ => s) (𝓝[>] 1) (𝓝 1) :=
     tendsto_id.mono_left nhdsWithin_le_nhds
   have h := (tendsto_const_nhds (x := (1:ℝ))).sub (hid.mul ht)
-  have he : 1-1*ZetaAsymptotics.term_tsum 1 = Real.eulerMascheroniConstant := by
+  have he : 1-1*ZetaAsymptotics.termTSum 1 = Real.eulerMascheroniConstant := by
     have hsum := ZetaAsymptotics.term_tsum_one.tsum_eq
-    change ZetaAsymptotics.term_tsum 1 = 1-Real.eulerMascheroniConstant at hsum
+    change ZetaAsymptotics.termTSum 1 = 1-Real.eulerMascheroniConstant at hsum
     rw [hsum]; ring
   rw [he] at h
   apply h.congr'

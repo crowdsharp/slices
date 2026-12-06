@@ -17,7 +17,7 @@ private theorem neg_inv_log_sq_deriv {t : ℝ} (ht : 1 < t) :
   convert (hasDerivAt_const t (-(1:ℝ))).div
     (((Real.hasDerivAt_log ht0).pow 2).const_mul 2)
     (mul_ne_zero (by norm_num) (pow_ne_zero 2 hL)) using 1 <;>
-    field_simp <;> ring
+    (try simp only [Pi.pow_apply]) <;> field_simp <;> ring
 
 private theorem neg_inv_log_sq_tendsto :
     Tendsto (fun x : ℝ => -1/(2*(Real.log x)^2)) atTop (𝓝 0) := by
@@ -62,7 +62,7 @@ theorem mertensPrimeError_bound_of_weighted_rate {a c K : ℝ}
       K/(2*(Real.log a)^2) := by
     have h := norm_integral_le_of_norm_le ((mertensLogCubicKernel_integrable ha1).const_mul K)
       (f := fun t => (mertensWeightedRemainder t-c)*mertensLogTailKernel t) ?_
-    · rw [integral_mul_left, mertensLogCubicKernel_integral ha1] at h
+    · rw [MeasureTheory.integral_const_mul, mertensLogCubicKernel_integral ha1] at h
       simpa only [Real.norm_eq_abs, mul_one_div] using h
     · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
       have ht1 : 1 < t := ha1.trans ht

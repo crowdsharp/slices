@@ -12,7 +12,7 @@ theorem wheel_prime_product_restore {M : ℕ} (hM : M ≠ 0) {F : ℕ → ℝ} {
   let s : Finset Nat.Primes := M.primeFactors.subtype Nat.Prime
   have hfin : HasProd (fun p : Nat.Primes => if p ∈ s then F p else 1)
       (∏ p ∈ M.primeFactors, F p) := by
-    have h := hasProd_prod_of_ne_finset_one (s := s)
+    have h := hasProd_prod_of_ne_finset_one (L := SummationFilter.unconditional _) (s := s)
       (f := fun p : Nat.Primes => if p ∈ s then F p else 1)
       (fun p hp => if_neg hp)
     simp only [prod_ite_mem, inter_self] at h

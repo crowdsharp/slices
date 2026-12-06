@@ -1,8 +1,0 @@
-import BinsData109
-
-namespace TwinBrunSieve.Certificate109
-open scoped BigOperators
-set_option maxRecDepth 65536
-set_option maxHeartbeats 32000000
-theorem block336 : (∑ i ∈ Finset.range 16, code109 (336+i+2)) = 14372404 := by decide +kernel
-end TwinBrunSieve.Certificate109

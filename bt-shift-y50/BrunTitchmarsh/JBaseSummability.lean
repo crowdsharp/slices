@@ -16,15 +16,14 @@ theorem jBaseWeight_abs_hasSum_threeQuarter {p : ℕ} (hp : p.Prime) :
       (1 + 1 / (((p : ℝ) - 1) * threeQuarterDenom p) +
         1 / (((p : ℝ) - 1) * Real.sqrt p)) := by
   have h := hasSum_of_three_terms (f := fun k => |jBaseWeight (p ^ k)| / threeQuarterDenom (p ^ k))
-    (fun k => by dsimp only; rw [jBaseWeight_prime_high p k hp, abs_zero, zero_div])
+    (fun k => by rw [jBaseWeight_prime_high p k hp, abs_zero, zero_div])
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
   have hp1 : (0 : ℝ) < (p : ℝ) - 1 := sub_pos.mpr (by exact_mod_cast hp.one_lt)
   convert h using 1
   simp only [pow_zero, pow_one, jBaseWeight_one, abs_one, threeQuarterDenom_one,
     div_one, jBaseWeight_prime p hp, jBaseWeight_prime_sq p hp, threeQuarterDenom_sq,
     abs_div, abs_neg, abs_of_pos hp0, abs_of_pos hp1]
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem jBaseWeight_local_threeQuarter_le {p : ℕ} (hp : p.Prime) :
     1 / (((p : ℝ) - 1) * threeQuarterDenom p) +
@@ -38,7 +37,7 @@ theorem jBaseWeight_local_threeQuarter_le {p : ℕ} (hp : p.Prime) :
   have hinv := one_div_le_one_div_of_le (mul_pos hp1 hs)
     (mul_le_mul_of_nonneg_left hD hp1.le)
   calc
-    _ ≤ 1 / (((p : ℝ) - 1) * Real.sqrt p) + 1 / (((p : ℝ) - 1) * Real.sqrt p) := add_le_add_right hinv _
+    _ ≤ 1 / (((p : ℝ) - 1) * Real.sqrt p) + 1 / (((p : ℝ) - 1) * Real.sqrt p) := add_le_add_left hinv _
     _ = 2 / (((p : ℝ) - 1) * Real.sqrt p) := by ring
     _ ≤ _ := by
       apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
@@ -72,7 +71,7 @@ theorem jBaseWeight_threeQuarter_summable :
 
 theorem jBaseWeight_log_majorant_summable :
     Summable (fun n : ℕ => |jBaseWeight n| / (n : ℝ) * (1 + Real.log n)) := by
-  apply Summable.of_norm_bounded _ (jBaseWeight_threeQuarter_summable.mul_left 5)
+  apply (jBaseWeight_threeQuarter_summable.mul_left 5).of_norm_bounded
   intro n
   by_cases hn : n = 0
   · simp [hn]
@@ -96,7 +95,7 @@ theorem jBaseWeight_div_summable : Summable (fun n : ℕ => jBaseWeight n / (n :
 
 theorem jBaseWeight_log_summable :
     Summable (fun n : ℕ => jBaseWeight n / (n : ℝ) * Real.log n) := by
-  apply Summable.of_norm_bounded _ jBaseWeight_log_majorant_summable
+  apply jBaseWeight_log_majorant_summable.of_norm_bounded
   intro n
   by_cases hn : n = 0
   · simp [hn]
@@ -107,14 +106,13 @@ theorem jBaseWeight_log_summable :
 theorem jBaseWeight_hasSum_div_prime {p : ℕ} (hp : p.Prime) :
     HasSum (fun k : ℕ => jBaseWeight (p ^ k) / (p ^ k : ℕ)) 1 := by
   have h := hasSum_of_three_terms (f := fun k => jBaseWeight (p ^ k) / (p ^ k : ℕ))
-    (fun k => by dsimp only; rw [jBaseWeight_prime_high p k hp, zero_div])
+    (fun k => by rw [jBaseWeight_prime_high p k hp, zero_div])
   have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
   have hp1 : (p : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.ne_one)
   convert h using 1
   simp only [pow_zero, pow_one, jBaseWeight_one, Nat.cast_one, div_one,
     jBaseWeight_prime p hp, jBaseWeight_prime_sq p hp, Nat.cast_pow]
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem jBaseWeight_sum_div : (∑' n : ℕ, jBaseWeight n / (n : ℝ)) = 1 := by
   have hn : Summable (fun n : ℕ => ‖jBaseWeight n / (n : ℝ)‖) := by

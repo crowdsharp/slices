@@ -41,7 +41,10 @@ theorem mertens_log_exp_integrable :
 theorem mertens_laplace_majorant_integrable (K : ℝ) :
     IntegrableOn (fun x : ℝ => (K+|Real.log x|)*Real.exp (-x)) (Ioi 0) := by
   have h := ((mertens_exp_neg_integrable 0).const_mul K).add mertens_log_exp_integrable.norm
-  simpa only [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _), add_mul] using h
+  unfold IntegrableOn
+  convert h using 1
+  funext x
+  simp only [Pi.add_apply, Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _), add_mul]
 
 end
 end JacobsthalFormal

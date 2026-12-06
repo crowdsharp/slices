@@ -59,7 +59,7 @@ theorem primeCounting_analytic_window_inputs {W x y a u K C bonus : ℝ}
       _ = y/(Real.log W+a)+((106/35 : ℝ)*u^2)*(W^2/(Real.log W+a)^2) := by
         rw [div_pow]; ring
       _ ≤ y/(Real.log W+a)+(K/2)*(W^2/(Real.log W+a)^2) :=
-        add_le_add_left (mul_le_mul_of_nonneg_right herror hn) _
+        add_le_add_right (mul_le_mul_of_nonneg_right herror hn) _
       _ = _ := by rw [hy]; rw [div_mul_eq_div_div]; ring
   apply optimized_denominator_with_bonus hy0 hL hD _ hp'
   linarith
@@ -90,7 +90,7 @@ theorem primeCounting_window_origin_transfer {K x y C : ℝ} (hK : 4 ≤ K) (hy 
   by_cases hx : analyticWindowLevel K y ≤ x
   · exact (hf x hx).trans (le_add_of_nonneg_right hW)
   · exact (intervalPrimeCount_le_shifted hW (le_of_not_ge hx) hy).trans
-      (add_le_add_right (hf _ le_rfl) _)
+      (add_le_add_left (hf _ le_rfl) _)
 
 theorem log_add_three_le_fourth_root_44 {y : ℝ} (hy : 17592186044416 ≤ y) :
     Real.log y+3 ≤ Real.sqrt (Real.sqrt y)/60 := by

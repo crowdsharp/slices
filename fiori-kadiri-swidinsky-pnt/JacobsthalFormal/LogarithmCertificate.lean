@@ -29,17 +29,17 @@ theorem artanhTrace_sound (w2 : NIV) (k : ℕ) (pwr ser : NIV) (ts : List (NIV �
     (h : artanhTrace w2 k pwr ser ts=true) :
     NIV.artanhLoop w2 k ts.length pwr ser=some ((ts.map Prod.snd).getLastD ser) := by
   induction ts generalizing k pwr ser with
-  | nil => exact LogarithmRecurrence419.zero_eq w2 pwr ser k
+  | nil => exact NIV.artanhLoop_zero w2 pwr ser k
   | cons v ts ih =>
     rcases v with ⟨p,s⟩
     simp only [artanhTrace,Bool.and_eq_true,decide_eq_true_eq] at h
     obtain ⟨⟨hp,hs⟩,ht⟩ := h
     have hp := nivEqual_sound hp
     have hs := optionNivEqual_sound hs
-    simp only [Option.bind_eq_bind,Option.bind_eq_some'] at hs
+    simp only [Option.bind_eq_bind,Option.bind_eq_some_iff] at hs
     obtain ⟨t,hrt,hs⟩ := hs
     cases Option.some.inj hs
-    simp only [List.length_cons,LogarithmRecurrence419.succ_eq,← hp,hrt,List.map_cons,List.getLastD_cons]
+    simp only [List.length_cons,NIV.artanhLoop_succ,← hp,hrt,Option.bind_some,List.map_cons,List.getLastD_cons]
     exact ih (k+1) p (NIV.add ser t) ht
 
 
@@ -151,7 +151,7 @@ theorem abstract_eq (opMul : NIV → NIV → NIV)
   split at he
   next h => contradiction
   next hg =>
-    simp only [Option.bind_eq_bind,Option.bind_eq_some'] at he
+    simp only [Option.bind_eq_bind,Option.bind_eq_some_iff] at he
     obtain ⟨num,hn,w,hw,he⟩ := he
     split at he
     next h => contradiction
@@ -165,7 +165,7 @@ theorem abstract_eq (opMul : NIV → NIV → NIV)
         have hs := htrace (opMul c.w c.w) 1 c.w c.w c.trace ht
         rw [hlen] at hs
         delta abstractLog
-        simp only [if_neg hg,hn,hw,Option.bind_eq_bind,Option.some_bind,hww,hs]
+        simp only [if_neg hg,hn,hw,Option.bind_eq_bind,Option.bind,hww,hs]
         exact he
       next h => contradiction
 

@@ -164,6 +164,6 @@ theorem discrepancyTable_30030 :
 theorem discrepancyTable_one :
     density 1 = 1 ∧ wheelRhoOne 1 = 0 ∧ wheelRhoReal 1 = 1 := by
   norm_num [density, mass, prefixCount, unitIndicator, wheelRhoReal, wheelRhoOne,
-    maxScaledBlockError, scaledBlockError, block, Finset.range_succ]
+    maxScaledBlockError, scaledBlockError, block, Finset.range_add_one]
 
 end BrunTitchmarsh

@@ -37,8 +37,7 @@ theorem progression_quotient_unscale {k : ℕ} (hk : 0 < k) (Y D : ℝ) :
   rw [density_eq_totient]
   by_cases hD : D = 0
   · simp [hD]
-  · field_simp [hk0,ht,hD]
-    ring
+  · field_simp [hk0,ht,hD] <;> ring
 
 theorem progressionPrimeCount_lt_of_effectiveShift {k : ℕ} (hk : 0 < k) {C W : ℝ}
     (hW : 7 ≤ W) (hD : 0 < Real.log (progressionAsymptoticLength k W)+C)

@@ -77,8 +77,7 @@ theorem encloses_exp_reduction (n : ℕ) :
       ((n : ℝ) / ivScale / 2048) := by
   have hb := floor_ceil_scaled n 2048 (by decide)
   have he : (n : ℝ) / ivScale / 2048 * ivScale = (n : ℝ) / 2048 := by
-    field_simp [scale_pos.ne']
-    ring
+    field_simp [scale_pos.ne'] <;> ring
   constructor
   · change ((n / 2048 : ℕ) : ℝ) ≤ (n : ℝ) / ivScale / 2048 * ivScale
     rw [he]

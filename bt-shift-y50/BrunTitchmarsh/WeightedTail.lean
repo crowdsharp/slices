@@ -88,7 +88,7 @@ theorem weighted_reciprocal_square_tail {a : ℕ → ℝ} {N : ℕ} {ρ D t : �
     calc
       _ ≤ ρ * (1 / ((N + 1 : ℕ) : ℝ)) + (ρ * ((N + 1 : ℕ) - t) + D) /
           ((N + 1 : ℕ) : ℝ) ^ 2 := by
-        simpa [b] using add_le_add_right (mul_le_mul_of_nonneg_left htail hρ)
+        simpa [b] using add_le_add_left (mul_le_mul_of_nonneg_left htail hρ)
           ((ρ * ((N + 1 : ℕ) - t) + D) / ((N + 1 : ℕ) : ℝ) ^ 2)
       _ = ρ * (1 / ((N + 1 : ℕ) : ℝ) + (((N + 1 : ℕ) : ℝ) - t) /
           ((N + 1 : ℕ) : ℝ) ^ 2) + D * (1 / ((N + 1 : ℕ) : ℝ) ^ 2) := by ring

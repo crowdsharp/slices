@@ -40,7 +40,7 @@ theorem mertensWeightedRemainder_analytic_log_sq_bound {a : ℝ} (ha : 2*Real.ex
         primeThetaLogDecayConstant/(2*(Real.log (a/2))^2) :=
       mertensWeightedRemainder_analytic_error_bound ha
     _ ≤ primeThetaLogDecayConstant/(Real.log (a/2))^2+
-        primeThetaLogDecayConstant/(2*(Real.log (a/2))^2) := add_le_add_right hb _
+        primeThetaLogDecayConstant/(2*(Real.log (a/2))^2) := add_le_add hb le_rfl
     _ = 3*primeThetaLogDecayConstant/(2*(Real.log (a/2))^2) := by ring
     _ ≤ 6*primeThetaLogDecayConstant/(Real.log a)^2 := by
       apply (div_le_div_iff₀ (by positivity : 0 < 2*(Real.log (a/2))^2) (pow_pos hlp 2)).mpr

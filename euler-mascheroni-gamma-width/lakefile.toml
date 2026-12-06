@@ -1,0 +1,13 @@
+name = "crowdsharp_slice"
+defaultTargets = ["SharpBoundsTarget"]
+moreLeanArgs = ["--trust=0", "-s262144", "-DmaxRecDepth=200000"]
+weakLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SharpBoundsTarget"
+roots = ["SharpBoundsTarget", "ChebyshevLogCertificate", "GammaHarmonicCertificate", "JacobsthalFormal.EulerGammaCertificatesV233", "BrunTitchmarsh.AcceleratedGamma", "BrunTitchmarsh.EulerGamma47"]

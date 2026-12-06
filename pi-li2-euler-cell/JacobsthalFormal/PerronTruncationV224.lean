@@ -21,7 +21,7 @@ theorem perronIntegral_norm_of_quadratic_bound {f : ℝ → ℂ} {C : ℝ}
     (hb : ∀ t, ‖f t‖ ≤ C*(1+t^2)⁻¹) :
     ‖∫ t : ℝ, f t‖ ≤ C * Real.pi := by
   have h := norm_integral_le_of_norm_le (integrable_inv_one_add_sq.const_mul C) (ae_of_all _ hb)
-  simpa only [integral_mul_left, integral_univ_inv_one_add_sq] using h
+  simpa only [MeasureTheory.integral_const_mul, integral_univ_inv_one_add_sq] using h
 
 /-- Both discarded tails are retained; the cutoff may be any real height. -/
 theorem perronIntegral_truncation_arctan_bound {f : ℝ → ℂ} {C : ℝ}
@@ -30,12 +30,12 @@ theorem perronIntegral_truncation_arctan_bound {f : ℝ → ℂ} {C : ℝ}
   have hleft : ‖∫ t in Iic (-T), f t‖ ≤ C*(Real.pi/2-Real.arctan T) := by
     have h := norm_integral_le_of_norm_le
       ((integrable_inv_one_add_sq.const_mul C).integrableOn (s := Iic (-T))) (ae_of_all _ hb)
-    simpa only [integral_mul_left, integral_Iic_inv_one_add_sq, Real.arctan_neg,
+    simpa only [MeasureTheory.integral_const_mul, integral_Iic_inv_one_add_sq, Real.arctan_neg,
       neg_add_eq_sub] using h
   have hright : ‖∫ t in Ioi T, f t‖ ≤ C*(Real.pi/2-Real.arctan T) := by
     have h := norm_integral_le_of_norm_le
       ((integrable_inv_one_add_sq.const_mul C).integrableOn (s := Ioi T)) (ae_of_all _ hb)
-    simpa only [integral_mul_left, integral_Ioi_inv_one_add_sq] using h
+    simpa only [MeasureTheory.integral_const_mul, integral_Ioi_inv_one_add_sq] using h
   have he : (∫ t : ℝ, f t) - ∫ t in -T..T, f t =
       (∫ t in Iic (-T), f t) + ∫ t in Ioi T, f t := by
     rw [← intervalIntegral.integral_Iic_add_Ioi
@@ -68,7 +68,7 @@ theorem smoothedPerronKernel_norm_bound {σ x : ℝ} (hσ : 1 ≤ σ) (hx : 0 < 
   calc
     (2*Real.pi)⁻¹ * ‖∫ t : ℝ, smoothedPerronMultiplier σ x t‖ ≤
       (2*Real.pi)⁻¹ * (x^σ*Real.pi) := mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = x^σ/2 := by field_simp; ring
+    _ = x^σ/2 := by field_simp <;> ring
 
 def zetaSmoothedPerronTruncated (σ x T : ℝ) : ℂ :=
   ((2*Real.pi : ℝ)⁻¹ : ℂ) * ∫ t in -T..T, zetaSmoothedPerronIntegrand σ x t
@@ -86,7 +86,7 @@ theorem zetaSmoothedPerron_truncation_bound {σ x T : ℝ}
   calc
     _ ≤ (2*Real.pi)⁻¹ * (2*((∑' n, zetaMangoldtWeight σ n)*x^σ)/T) :=
       mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 /-- The weighted kernel series is absolutely convergent, not only conditionally summable. -/
 theorem zetaSmoothedPerron_kernel_series_summable_norm {σ x : ℝ}
@@ -99,14 +99,14 @@ theorem zetaSmoothedPerron_kernel_series_summable_norm {σ x : ℝ}
       ((2*Real.pi : ℝ)⁻¹ : ℂ) * ∫ t : ℝ,
         LSeries.term zetaMangoldtCoefficient (perronVertical σ t) n *
           smoothedPerronMultiplier σ x t := by
-    simp only [zetaSmoothedPerron_term_factor hx, integral_mul_left, smoothedPerronKernel]
+    simp only [zetaSmoothedPerron_term_factor hx, MeasureTheory.integral_const_mul, smoothedPerronKernel]
     ring
   rw [he, norm_mul, perron_normalization_norm]
   have hb := perronIntegral_norm_of_quadratic_bound (zetaSmoothedPerron_term_norm_bound hσ hx n)
   calc
     _ ≤ (2*Real.pi)⁻¹ * ((zetaMangoldtWeight σ n*x^σ)*Real.pi) :=
       mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 /-- The truncation bound with an entirely explicit coefficient. -/
 theorem zetaSmoothedPerron_truncation_explicit {σ x T : ℝ}
@@ -115,7 +115,7 @@ theorem zetaSmoothedPerron_truncation_explicit {σ x T : ℝ}
       (2*(σ+1)*x^σ)/((σ-1)^2*Real.pi*T) := by
   have hb : (∑' n, zetaMangoldtWeight σ n) ≤ 2*(σ+1)/(σ-1)^2 := by
     rw [← zetaNegativeLogDerivative_real_series hσ]
-    exact (Complex.re_le_abs _).trans (zetaNegativeLogDerivative_norm_upper hσ)
+    exact (Complex.re_le_norm _).trans (zetaNegativeLogDerivative_norm_upper hσ)
   calc
     _ ≤ ((∑' n, zetaMangoldtWeight σ n)*x^σ)/(Real.pi*T) :=
       zetaSmoothedPerron_truncation_bound hσ hx hT

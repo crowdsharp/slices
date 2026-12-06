@@ -18,7 +18,7 @@ theorem abs_wheelMoebius_le_indicator (M n : ℕ) :
 
 theorem sum_indicator_Icc (M N : ℕ) :
     (∑ n ∈ Icc 1 N, (unitIndicator M n : ℝ)) = (prefixCount M N : ℝ) := by
-  rw [← Nat.Ico_succ_right, sum_Ico_eq_sum_range]
+  rw [← Finset.Ico_add_one_right_eq_Icc, sum_Ico_eq_sum_range]
   simp only [Nat.add_sub_cancel_right, prefixCount, Int.cast_sum]
   apply sum_congr rfl
   intro n _

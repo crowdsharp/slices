@@ -1,4 +1,5 @@
-import V5MoebiusCenter
+import JacobsthalFormal.ZetaEulerContinuationV224
+import Mathlib.Tactic
 import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
@@ -75,7 +76,7 @@ theorem zeta_norm_lower_two_squarefree {s : ℂ} (hs : s.re=2) :
     intro n
     simp only [norm_prod]
     rw [←Finset.prod_mul_distrib]
-    apply Finset.prod_le_prod (fun _ _=>norm_nonneg _)
+    apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
     intro p hp
     exact euler_factor_comparison (Nat.mem_primesBelow.mp hp).2 hs
   rw [riemannZeta_four,riemannZeta_two] at hlim

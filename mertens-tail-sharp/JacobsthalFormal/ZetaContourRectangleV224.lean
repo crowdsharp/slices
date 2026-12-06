@@ -14,8 +14,8 @@ theorem zetaLocalErrorBudget_mono_abs {u t : ℝ} (hut : |u| ≤ |t|) :
   have hl := Real.log_le_log (by positivity :
       (0:ℝ) < 2*(1+3*(|u|+3)*(|u|+4)))
     (show 2*(1+3*(|u|+3)*(|u|+4)) ≤ 2*(1+3*(|t|+3)*(|t|+4)) by nlinarith)
-  exact add_le_add_left (mul_le_mul_of_nonneg_left hl
-    zetaLocalRemainderCoefficient_pos.le) 1
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hl
+    zetaLocalRemainderCoefficient_pos.le)
 
 theorem zetaZeroFreeWidth_antitone_abs {u t : ℝ} (hut : |u| ≤ |t|) :
     zetaZeroFreeWidth t ≤ zetaZeroFreeWidth u := by
