@@ -1,14 +1,15 @@
-name = "EulerCell_Lean419_SourceRepo"
+name = "crowdsharp_slice"
 defaultTargets = ["SharpBoundsTarget"]
-moreLeanArgs = ["-s262144", "-DmaxRecDepth=200000"]
+moreLeanArgs = ["--trust=0", "-s262144", "-DmaxRecDepth=200000"]
 weakLeanArgs = ["-j1", "-DElab.async=false"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+scope = "leanprover-community"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "SharpBoundsTarget"
-roots = ["SharpBoundsTarget"]
-
+roots = [
+  "SharpBoundsTarget",
+]

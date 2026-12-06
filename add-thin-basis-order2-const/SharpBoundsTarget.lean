@@ -2,12 +2,17 @@
    Thin Additive Basis of Order 2 Density Constant c (|A cap [1,N]| <= c sqrt(N))
    Formula: Order-2 additive basis A of N with limsup |A cap [1,N]| / sqrt(N) <= c
    Domain:  Additive bases of order 2 -/
-import Mathlib
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Finset.Card
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace SharpBounds
 
 /-- Canonical target predicate for `add-thin-basis-order2-const` (audit & refine Mathlib signature before unlocking). -/
-def AddThinBasisOrder2ConstBound (C actual : ℝ) : Prop :=
+def AddThinBasisOrder2ConstBoundAt (C actual : ℝ) : Prop :=
   actual ≤ C
 
 end SharpBounds
@@ -165,10 +170,38 @@ structure ThinBasisCertificate where
 
 noncomputable def checkedThinBasis : ThinBasisCertificate := ⟨digitBasisSet, 3, digitBasis_represents, digitBasis_count⟩
 
-theorem target_bound : AddThinBasisOrder2ConstBound 3 checkedThinBasis.coefficient := by
+theorem digit_basis_coefficient : AddThinBasisOrder2ConstBoundAt 3 checkedThinBasis.coefficient := by
   exact le_rfl
 
 end SharpBounds
 
-#print axioms SharpBounds.target_bound
+#print axioms SharpBounds.digit_basis_coefficient
 
+
+namespace SharpBounds
+
+attribute [local instance] Classical.propDecidable
+
+/-- Airtight Mathlib-bound spec: Cassels / Hofmeister / Blomer thin order-2 additive basis
+    density constant `c`: there exists `A ⊆ ℕ` with `A + A` covering all sufficiently large `n`
+    such that `limsup_{N → ∞} |A ∩ {0..N}| / √N ≤ c` (known `c ≤ 1.871`; trivial lower `√2 ≈ 1.4142`). -/
+def AddThinBasisOrder2ConstBound (c : ℝ) : Prop :=
+  ∃ A : Set ℕ, (∃ N0 : ℕ, ∀ n ≥ N0, ∃ a ∈ A, ∃ b ∈ A, a + b = n) ∧
+    ∀ ε : ℝ, 0 < ε → ∃ N1 : ℕ, ∀ N : ℕ, N1 ≤ N →
+      (((Finset.Icc 0 N).filter (fun a => by classical exact a ∈ A)).card : ℝ) / Real.sqrt (N : ℝ) ≤ c + ε
+
+end SharpBounds
+
+theorem SharpBounds.target_bound : SharpBounds.AddThinBasisOrder2ConstBound 3 := by
+  classical
+  refine ⟨SharpBounds.digitBasisSet, ⟨0, fun n _ => SharpBounds.digitBasis_represents n⟩, ?_⟩
+  intro ε hε
+  refine ⟨1, ?_⟩
+  intro N hN
+  have h := SharpBounds.digitBasis_count N hN
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hb := (div_le_iff₀ (Real.sqrt_pos.2 hN0)).mpr h
+  have hb' := hb.trans (show (3 : ℝ) ≤ 3 + ε by linarith)
+  simpa only [SharpBounds.thinBasisPrefix, Nat.range_succ_eq_Icc_zero] using hb'
+
+#print axioms SharpBounds.target_bound

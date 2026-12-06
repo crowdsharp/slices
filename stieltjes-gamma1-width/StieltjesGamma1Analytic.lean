@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Tactic.GCongr
@@ -71,30 +71,30 @@ private theorem zetaEulerCell2ComplexPrimitive_hasDeriv {z : ℂ}
     HasDerivAt (zetaEulerCell2ComplexPrimitive n s)
       (((s-1)*s*(s+1)/2)*(z-((n:ℂ)+1))*(((n:ℂ)+2)-z)*z^(-s-2)) z := by
   have hp1 : HasDerivAt (fun w : ℂ => w^(1-s)) ((1-s)*z^(-s)) z := by
-    convert (hasDerivAt_id z).cpow_const (c := 1-s) hz using 1
-    simp only [id_eq]
+    convert (hasDerivAt_id z).cpow_const (c := 1-s) hz using 1 <;> simp only [id_eq]
     rw [show 1-s-1 = -s by ring]
     ring
   have hp2 : HasDerivAt (fun w : ℂ => w^(-s)) (-s*z^(-s-1)) z := by
     simpa using (hasDerivAt_id z).cpow_const (c := -s) hz
   have hp3 : HasDerivAt (fun w : ℂ => w^(-s-1)) ((-s-1)*z^(-s-2)) z := by
-    convert (hasDerivAt_id z).cpow_const (c := -s-1) hz using 1
-    simp only [id_eq]
+    convert (hasDerivAt_id z).cpow_const (c := -s-1) hz using 1 <;> simp only [id_eq]
     rw [show -s-1-1 = -s-2 by ring]
     ring
   have hlin : HasDerivAt (fun w : ℂ => 2*w-(2*(n:ℂ)+3)) 2 z := by
-    convert ((hasDerivAt_id z).const_mul 2).sub_const (2*(n:ℂ)+3) using 1
-    ring
+    convert ((hasDerivAt_id z).const_mul 2).sub_const (2*(n:ℂ)+3) using 1 <;> simp [id_eq] <;> ring
   have hquad : HasDerivAt (fun w : ℂ => (w-((n:ℂ)+1))*(((n:ℂ)+2)-w))
       ((((n:ℂ)+2)-z)-(z-((n:ℂ)+1))) z := by
     convert ((hasDerivAt_id z).sub_const ((n:ℂ)+1)).mul
       ((hasDerivAt_const z ((n:ℂ)+2)).sub (hasDerivAt_id z)) using 1
-    simp only [id_eq]
-    ring
+    · funext t
+      rfl
+    · simp only [id_eq, Pi.sub_apply, Pi.mul_apply]
+      ring
   unfold zetaEulerCell2ComplexPrimitive
   convert (hp1.add ((hlin.const_mul ((s-1)/2)).mul hp2)).sub
     ((hquad.const_mul ((s-1)*s/2)).mul hp3) using 1
-  · ext w
+  · funext w
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply]
     ring
   · ring
 
@@ -152,8 +152,10 @@ theorem bernoulliKernel_integral (n : ℕ) :
     (fun x _ => by
       convert ((((hasDerivAt_id x).sub_const (n+1:ℝ)).pow 2).div_const 2).sub
         ((((hasDerivAt_id x).sub_const (n+1:ℝ)).pow 3).div_const 3) using 1
-      simp only [id_eq]
-      ring)
+      · funext t
+        rfl
+      · simp only [id_eq]
+        ring)
     (hc.intervalIntegrable _ _)
   rw [h]
   ring
@@ -170,21 +172,22 @@ theorem zetaEulerCell2_norm_bound {s : ℂ} (hs : -1 < s.re) (n : ℕ) :
     (a := (n+1:ℝ)) (b := n+2)
     (f := fun x : ℝ => ((x:ℂ)-(n+1))*((n+2)-(x:ℂ))*(x:ℂ)^(-s-2))
     (g := fun x : ℝ => (n+1:ℝ)^(-s.re-2)*((x-(n+1))*((n+2)-x)))
+    (by linarith)
     (by
-      filter_upwards [ae_restrict_mem measurableSet_uIoc] with x hx
-      rw [uIoc_of_le (by linarith : (n+1:ℝ) ≤ n+2)] at hx
+      filter_upwards [] with x
+      intro hx
       have hx0 : 0 < x := lt_of_lt_of_le hn0 hx.1.le
       have hker_nonneg : 0 ≤ (x-(n+1))*((n+2)-x) :=
         mul_nonneg (by linarith [hx.1]) (by linarith [hx.2])
       have hcast : ((x:ℂ)-(n+1))*((n+2)-(x:ℂ)) = (((x-(n+1))*((n+2)-x):ℝ):ℂ) := by
         push_cast; ring
       rw [hcast, norm_mul, Complex.norm_real, Real.norm_of_nonneg hker_nonneg,
-        Complex.abs_cpow_eq_rpow_re_of_pos hx0]
+        Complex.norm_cpow_eq_rpow_re_of_pos hx0]
       simp only [Complex.sub_re, Complex.neg_re, Complex.re_ofNat]
       exact (mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_nonpos hn0 hx.1.le (by linarith)) hker_nonneg).trans_eq (by ring))
     (hc.intervalIntegrable _ _)
-  rw [intervalIntegral.integral_const_mul, bernoulliKernel_integral, abs_of_nonneg (by positivity)] at hint
+  rw [intervalIntegral.integral_const_mul, bernoulliKernel_integral] at hint
   have h2norm : ‖(2:ℂ)‖ = 2 := by norm_num
   have hpre : ‖(s-1)*s*(s+1)/(2:ℂ)‖ = (1/2:ℝ)*‖s-1‖*‖s‖*‖s+1‖ := by
     rw [norm_div, norm_mul, norm_mul, h2norm]
@@ -293,18 +296,18 @@ theorem zetaEulerRegularized2_eq_right {s : ℂ} (hs : 1 < s.re) :
     have h := (tendsto_rpow_neg_atTop (sub_pos.mpr hs)).comp ht
     convert h using 1
     ext N
-    simpa only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
+    simpa only [Function.comp_apply, Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
       Complex.sub_re, Complex.one_re, neg_sub] using
-      Complex.abs_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (1-s)
+      Complex.norm_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (1-s)
   have hpow0 : Tendsto (fun N : ℕ => ((s-1)/2)*(N+1:ℂ)^(-s)) atTop (𝓝 0) := by
     have hp : Tendsto (fun N : ℕ => (N+1:ℂ)^(-s)) atTop (𝓝 0) := by
       apply tendsto_zero_iff_norm_tendsto_zero.mpr
       have h := (tendsto_rpow_neg_atTop (show 0 < s.re by linarith)).comp ht
       convert h using 1
       ext N
-      simpa only [Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
+      simpa only [Function.comp_apply, Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one,
         Complex.neg_re] using
-        Complex.abs_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (-s)
+        Complex.norm_cpow_eq_rpow_re_of_pos (show (0:ℝ) < N+1 by positivity) (-s)
     simpa only [mul_zero] using hp.const_mul ((s-1)/2)
   have hsum : Summable (fun n : ℕ => (n+1:ℂ)^(-s)) := by
     have h := (summable_nat_add_iff 1).mpr (Complex.summable_one_div_nat_cpow.mpr hs)
@@ -333,8 +336,8 @@ theorem zetaEulerRegularized2_eq_poleRemoved {s : ℂ} (hs : -1 < s.re) :
   have hconn : IsPreconnected U :=
     ((convex_Ioi (-1:ℝ)).linear_preimage Complex.reLm).isPreconnected
   have he : zetaEulerRegularized2 =ᶠ[𝓝 (2:ℂ)] zetaPoleRemoved := by
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show (1:ℝ) < (2:ℂ).re by norm_num)] with z hz
+    filter_upwards [(isOpen_lt (f := fun _ : ℂ => (1 : ℝ)) continuous_const Complex.continuous_re).mem_nhds
+      (show (2:ℂ) ∈ {b : ℂ | 1 < b.re} by norm_num)] with z hz
     exact zetaEulerRegularized2_eq_right hz
   exact hA.eqOn_of_preconnected_of_eventuallyEq hB hconn (by norm_num [U] : (2:ℂ) ∈ U) he hs
 
@@ -357,10 +360,11 @@ private theorem rpow_unit_step_le {m p : ℝ} (hm : 1 ≤ m) (hp : 1 < p) :
       rw [uIcc_of_le (by linarith)] at hx
       have hx0 : 0 < x := lt_of_lt_of_le hm0 hx.1
       convert (((hasDerivAt_id x).rpow_const (p := 1-p) (.inl hx0.ne')).neg).div_const (p-1) using 1
-      dsimp only [id_eq]
-      rw [show 1-p-1 = -p by ring]
-      field_simp [ne_of_gt (sub_pos.mpr hp)]
-      ring)
+      · funext t
+        rfl
+      · dsimp only [id_eq]
+        rw [show 1-p-1 = -p by ring]
+        field_simp [ne_of_gt (sub_pos.mpr hp)] <;> ring)
     hcont.intervalIntegrable
   rw [intervalIntegral.integral_const, show m+1-m = 1 by ring, one_smul, hint] at hmono
   exact hmono.trans_eq (by ring)
@@ -404,7 +408,7 @@ theorem zetaPoleRemoved_approx2_error {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : -
       ‖s-1‖*‖s‖*‖s+1‖ / (12*(s.re+1)*(N:ℝ)^(s.re+1)) := by
   rw [← zetaEulerRegularized2_eq_poleRemoved hs]
   have hsum := zetaEulerCell2_summable hs
-  have hsplit := sum_add_tsum_nat_add N hsum
+  have hsplit := hsum.sum_add_tsum_nat_add N
   have hrem : zetaEulerRegularized2 s - zetaEulerApprox2 N s =
       ∑' k : ℕ, zetaEulerCell2 (k+N) s := by
     unfold zetaEulerRegularized2 zetaEulerApprox2
@@ -423,7 +427,7 @@ theorem zetaPoleRemoved_approx2_error {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : -
     intro k
     simpa only [Nat.cast_add, add_assoc] using zetaEulerCell2_norm_bound hs (k+N)
   have h1 := (norm_tsum_le_tsum_norm htail_sum.norm).trans
-    (tsum_le_tsum hterm htail_sum.norm (hpow_sum.mul_left _))
+    (htail_sum.norm.tsum_le_tsum hterm (hpow_sum.mul_left _))
   rw [tsum_mul_left] at h1
   have h2 := rpow_tail_tsum_le hN (p := s.re+2) (by linarith)
   simp only [show -(s.re+2) = -s.re-2 by ring, show s.re+2-1 = s.re+1 by ring] at h2
@@ -526,8 +530,9 @@ theorem hasDerivAt_nat_cpow_neg {k : ℕ} (hk : 1 ≤ k) (s : ℂ) :
   have hd := (Complex.hasDerivAt_exp (((Real.log (k : ℝ) : ℝ) : ℂ) * (-s))).comp s
     (((hasDerivAt_id s).neg).const_mul ((Real.log (k : ℝ) : ℝ) : ℂ))
   convert hd using 1
-  rw [Complex.cpow_def_of_ne_zero hkC, hlog]
-  ring
+  · rfl
+  · rw [Complex.cpow_def_of_ne_zero hkC, hlog]
+    ring
 
 theorem hasDerivAt_nat_cpow_one_sub {k : ℕ} (hk : 1 ≤ k) (s : ℂ) :
     HasDerivAt (fun z : ℂ => ((k : ℕ) : ℂ) ^ ((1 : ℂ) - z))
@@ -637,7 +642,6 @@ theorem zetaEulerApprox2_second_deriv_one (N : ℕ) :
     deriv (deriv (zetaEulerApprox2 N)) 1 = ((-2 * stieltjesGamma1Mid (N + 1) : ℝ) : ℂ) := by
   rw [show deriv (zetaEulerApprox2 N) = zetaEulerApprox2DerivFormula N from
     funext (zetaEulerApprox2_deriv_eq N)]
-  unfold zetaEulerApprox2DerivFormula
   have hd1 := hasDerivAt_dirichlet_sum N 1
   have hd2 := ((hasDerivAt_id (1 : ℂ)).sub_const 1).mul (hasDerivAt_weighted_dirichlet_sum N 1)
   have hd3 := (hasDerivAt_nat_cpow_one_sub (by omega : 1 ≤ N + 1) 1).const_mul
@@ -647,7 +651,11 @@ theorem zetaEulerApprox2_second_deriv_one (N : ℕ) :
     ((hasDerivAt_nat_cpow_neg (by omega : 1 ≤ N + 1) 1).const_mul ((Real.log (N + 1 : ℝ) : ℝ) : ℂ))
   have hd := (((hd1.sub hd2).sub hd3).add hd4).sub hd5
   simp only [id_eq] at hd
-  rw [hd.deriv]
+  have hderiv (f : ℂ → ℂ) (d : ℂ) (h : HasDerivAt f d 1)
+      (hf : f = zetaEulerApprox2DerivFormula N) : deriv (zetaEulerApprox2DerivFormula N) 1 = d := by
+    rw [← hf]
+    exact h.deriv
+  rw [hderiv _ _ hd (by funext z; rfl)]
   simp only [sub_self, zero_mul, add_zero, sub_zero, one_mul, Complex.cpow_zero]
   have hsum_cast : (∑ n ∈ Finset.range N,
       ((Real.log (n + 1 : ℝ) : ℝ) : ℂ) * ((n + 1 : ℕ) : ℂ) ^ (-(1 : ℂ))) =
@@ -674,7 +682,7 @@ theorem zetaPoleRemoved_second_deriv_one :
     filter_upwards [eventually_ge_atTop 2] with M hM
     have hM1 : 1 ≤ M - 1 := by omega
     have herr := zetaPoleRemoved_second_deriv_one_approx2_error hM1
-    have him_le := Complex.abs_im_le_abs
+    have him_le := Complex.abs_im_le_norm
       (deriv (deriv zetaPoleRemoved) 1 - deriv (deriv (zetaEulerApprox2 (M - 1))) 1)
     rw [zetaEulerApprox2_second_deriv_one] at herr
     rw [Complex.sub_im, zetaEulerApprox2_second_deriv_one, Complex.ofReal_im, sub_zero] at him_le

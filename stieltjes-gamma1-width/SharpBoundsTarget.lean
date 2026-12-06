@@ -1,9 +1,9 @@
 import StieltjesGamma1Analytic
 import StieltjesGamma1Numerics
-import Mathlib.Data.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 namespace SharpBounds
-def StieltjesGamma1Width (gamma1 : ℝ) (W : ℝ) : Prop :=
+def StieltjesGamma1WidthAt (gamma1 : ℝ) (W : ℝ) : Prop :=
   ∃ a b : ℝ, a ≤ gamma1 ∧ gamma1 ≤ b ∧ b - a ≤ W
 end SharpBounds
 
@@ -23,17 +23,18 @@ private theorem logTerm_hasDerivAt {x : ℝ} (hx : 0 < x) :
     HasDerivAt logTerm (logTermSlope x) x := by
   unfold logTerm logTermSlope
   convert (Real.hasDerivAt_log hx.ne').div (hasDerivAt_id x) hx.ne' using 1
-  simp only [id_eq]
-  field_simp [hx.ne']
+  · rfl
+  · simp only [id_eq]
+    field_simp [hx.ne']
 
 private theorem logTermSlope_hasDerivAt {x : ℝ} (hx : 0 < x) :
     HasDerivAt logTermSlope (logTermCurvature x) x := by
   unfold logTermSlope logTermCurvature
   convert ((hasDerivAt_const x (1 : ℝ)).sub (Real.hasDerivAt_log hx.ne')).div
     ((hasDerivAt_id x).pow 2) (pow_ne_zero _ hx.ne') using 1
-  simp only [id_eq]
-  field_simp [hx.ne']
-  ring
+  · rfl
+  · simp only [id_eq, Pi.pow_apply, Pi.sub_apply]
+    field_simp [hx.ne'] <;> ring
 
 private theorem logTermCurvature_nonneg {x : ℝ} (hx : 0 < x)
     (hl : (3 / 2 : ℝ) ≤ Real.log x) : 0 ≤ logTermCurvature x := by
@@ -56,8 +57,10 @@ private theorem trapezoid_error {a : ℝ} (ha : 0 < a)
   have hq (x : ℝ) : HasDerivAt q (p x) x := by
     convert ((((hasDerivAt_id x).sub_const a).mul
       ((hasDerivAt_id x).sub_const (a + 1))).div_const 2) using 1
-    simp only [id_eq, p]
-    ring
+    · funext t
+      rfl
+    · simp only [id_eq, p]
+      ring
   have hp_cont : Continuous p := (continuous_id.sub continuous_const).sub continuous_const
   have hq_cont : Continuous q :=
     ((continuous_id.sub continuous_const).mul (continuous_id.sub continuous_const)).div_const 2
@@ -68,8 +71,9 @@ private theorem trapezoid_error {a : ℝ} (ha : 0 < a)
     have hx0 := (hpos x hx).ne'
     have hc : ContinuousAt logTermCurvature x := by
       unfold logTermCurvature
+      have hd : ContinuousAt (fun t : ℝ => t ^ (3 : ℕ)) x := continuousAt_id.pow 3
       exact ContinuousAt.div (((Real.continuousAt_log hx0).const_mul 2).sub continuousAt_const)
-        (continuousAt_id.pow 3) (pow_ne_zero _ hx0)
+        hd (pow_ne_zero 3 hx0)
     exact hc.continuousWithinAt
   have hparts₁ := integral_mul_deriv_eq_deriv_mul (a := a) (b := a + 1)
     (fun x _ => hp x) (fun x hx => logTerm_hasDerivAt (hpos x hx))
@@ -191,7 +195,7 @@ theorem stieltjes_gamma1_enclosure :
     intro k _; push_cast <;> ring
   have hs := stieltjesSub1025_checked
   unfold stieltjesSub1025Eval at hs
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hs
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hs
   obtain ⟨l, hl, sq, hsq, tr, htr, ho⟩ := hs
   have ho_eq : NIV.add sq tr = stieltjesSub1025Iv := Option.some.inj ho
   have hl' := encloses_sharpLogPosNat hl
@@ -226,10 +230,48 @@ theorem stieltjes_gamma1_enclosure :
   · linarith only [hp_hi, hs_lo, htail.2]
 
 /-- The first Stieltjes constant lies in an interval of width one millionth. -/
-theorem SharpBounds.target_bound :
-    SharpBounds.StieltjesGamma1Width JacobsthalFormal.stieltjesGamma1 (1 / 1000000 : ℝ) := by
+theorem SharpBounds.gamma1_width_at :
+    SharpBounds.StieltjesGamma1WidthAt JacobsthalFormal.stieltjesGamma1 (1 / 1000000 : ℝ) := by
   obtain ⟨lower, upper⟩ := stieltjes_gamma1_enclosure
   refine ⟨-(7281632 / 100000000 : ℝ), -(7281532 / 100000000 : ℝ), lower.le, upper.le, ?_⟩
   norm_num
+
+#print axioms SharpBounds.gamma1_width_at
+
+namespace SharpBounds
+
+/-- Certified rational enclosure width W for the first Stieltjes constant γ₁, pinned via its exact limit. -/
+def StieltjesGamma1Width (W : ℝ) : Prop :=
+  0 < W ∧ ∃ (gamma1 : ℝ) (lo hi : ℚ),
+    Filter.Tendsto (fun N : ℕ =>
+      (∑ k ∈ Finset.Icc 1 N, Real.log (k : ℝ) / (k : ℝ)) - (Real.log (N : ℝ)) ^ 2 / 2)
+      Filter.atTop (nhds gamma1) ∧
+    (lo : ℝ) ≤ gamma1 ∧ gamma1 ≤ (hi : ℝ) ∧ (hi : ℝ) - (lo : ℝ) ≤ W
+
+end SharpBounds
+
+theorem SharpBounds.target_bound : SharpBounds.StieltjesGamma1Width (1 / 1000000 : ℝ) := by
+  obtain ⟨hlo, hhi⟩ := stieltjes_gamma1_enclosure
+  refine ⟨by norm_num, JacobsthalFormal.stieltjesGamma1,
+    -(7281632 / 100000000 : ℚ), -(7281532 / 100000000 : ℚ), ?_, ?_, ?_, ?_⟩
+  · apply JacobsthalFormal.tendsto_stieltjesGamma1Seq.congr'
+    filter_upwards [] with n
+    unfold JacobsthalFormal.stieltjesGamma1Seq
+    congr 1
+    apply Finset.sum_bij (fun k _ => k + 1)
+    · intro k hk
+      exact Finset.mem_Icc.mpr ⟨by omega, by have := Finset.mem_range.mp hk; omega⟩
+    · intro a ha b hb h
+      omega
+    · intro k hk
+      obtain ⟨h1, hn⟩ := Finset.mem_Icc.mp hk
+      exact ⟨k - 1, Finset.mem_range.mpr (by omega), by omega⟩
+    · intro k hk
+      simp
+  · push_cast
+    exact hlo.le
+  · push_cast
+    exact hhi.le
+  · norm_num
 
 #print axioms SharpBounds.target_bound

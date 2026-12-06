@@ -4,7 +4,7 @@
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b22-collatz-stopping-time-mod4/ (exclude .lake/) -/
 
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
@@ -28,17 +28,29 @@ theorem SharpBounds.target_bound : SharpBounds.B22CollatzStoppingTimeMod4Bound (
     norm_num
   · intro r hr n hn hm
     simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+    let f (k : ℕ) : ℕ := if k % 2 = 0 then k / 2 else 3 * k + 1
     rcases hr with rfl | rfl | rfl
-    · refine ⟨1, by decide, ?_⟩
-      simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, Fin.val_zero] at hm ⊢
-      split_ifs <;> omega
-    · refine ⟨3, by decide, ?_⟩
-      simp only [Function.iterate_succ_apply', Function.iterate_zero_apply] at *
-      change n % 4 = 1 at hm
-      split_ifs <;> omega
-    · refine ⟨1, by decide, ?_⟩
-      simp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
-      change n % 4 = 2 at hm
-      split_ifs <;> omega
+    · change n % 4 = 0 at hm
+      refine ⟨1, by decide, ?_⟩
+      change f n < n
+      dsimp [f]
+      rw [if_pos (by omega)]
+      omega
+    · change n % 4 = 1 at hm
+      refine ⟨3, by decide, ?_⟩
+      change f (f (f n)) < n
+      have hstep1 : f n = 3 * n + 1 := by dsimp [f]; rw [if_neg (by omega)]
+      have hstep2 : f (3 * n + 1) = (3 * n + 1) / 2 := by dsimp [f]; rw [if_pos (by omega)]
+      have hstep3 : f ((3 * n + 1) / 2) = ((3 * n + 1) / 2) / 2 := by
+        dsimp [f]
+        rw [if_pos (by omega)]
+      rw [hstep1, hstep2, hstep3]
+      omega
+    · change n % 4 = 2 at hm
+      refine ⟨1, by decide, ?_⟩
+      change f n < n
+      dsimp [f]
+      rw [if_pos (by omega)]
+      omega
 
 #print axioms SharpBounds.target_bound

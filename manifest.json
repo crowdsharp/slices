@@ -1,0 +1,1270 @@
+{
+  "version": "8.21.0",
+  "generated_at": "2026-12-06T06:12:23Z",
+  "manifest_sha256": "5d99a176ed46b15f0e39cd21badedaffca723d99c6dfeb34eedd9b6299105670",
+  "slice_count": 63,
+  "summit_slice_count": 0,
+  "slices": {
+    "add-thin-basis-order2-const": {
+      "rel_dir": "add-thin-basis-order2-const",
+      "sha256": "3a92be40f597c5fec20debbc7d9adeb72f7dd13b10046bdff6912dc924726076",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 3,
+      "lean_file_count": 1,
+      "line_count": 207,
+      "source_kb": 12.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "b15-odlyzko-totally-real-uncond": {
+      "rel_dir": "b15-odlyzko-totally-real-uncond",
+      "sha256": "f8740b2a5a6dffe71fe511f57a685c3d4c03347eeb15da9c9d3aaed8b02de332",
+      "value_exact": "738905609/100000000",
+      "value_float": 7.38905609,
+      "value_display": "7.38906 (738905609/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 3,
+      "lean_file_count": 1,
+      "line_count": 178,
+      "source_kb": 12.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "b21-oppermann-rh-gap-criterion": {
+      "rel_dir": "slices/b21-oppermann-rh-gap-criterion",
+      "sha256": "817038eac0ec422acd102c90aa3bc85da0cf931ca5f7cb2ab0229cb0d7fde975",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 78,
+      "source_kb": 7.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-05",
+      "git_commit": "bf9ed61",
+      "notes": "Formal gap-to-Oppermann reduction using the index of the next prime."
+    },
+    "b21-prime-gap-bertrand-elem": {
+      "rel_dir": "slices/b21-prime-gap-bertrand-elem",
+      "sha256": "5fe6ad97c94383a820ba62e059d55c3620a4b0e85c51bd51a71254cb2b21c0e5",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 34,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-carmichael-chernick-universal": {
+      "rel_dir": "slices/b22-carmichael-chernick-universal",
+      "sha256": "af0a36fa7a4343bf28f9089b75253732520b3a08aed4be4c3ad6c9ce9f667ee0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 67,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-carmichael-totient-divisibility-4": {
+      "rel_dir": "slices/b22-carmichael-totient-divisibility-4",
+      "sha256": "4e83762e91e1ae110f844dde7dc8c1bba1feeebabd481a7c42b3e8590e85dcf9",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-collatz-stopping-time-mod4": {
+      "rel_dir": "slices/b22-collatz-stopping-time-mod4",
+      "sha256": "4c574da6ff987cff77cd93a1e039ffdc3708cc1983c6423f418e59ffe23805e9",
+      "value_exact": "3/4",
+      "value_float": 0.75,
+      "value_display": "0.75 (3/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 56,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-giuga-weak-3-prime-30": {
+      "rel_dir": "slices/b22-giuga-weak-3-prime-30",
+      "sha256": "d390f21c38b08ccecd940b025383a8502574acc8ed405e7998116e2718ed231a",
+      "value_exact": "30",
+      "value_float": 30.0,
+      "value_display": "30",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 34,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-euler-powers-elkies-k4": {
+      "rel_dir": "slices/b23-euler-powers-elkies-k4",
+      "sha256": "625ca6b6a45beb80010aecb1f6bae311ccc8c5c67ccb6bbe3b83bd5858de9462",
+      "value_exact": "422481",
+      "value_float": 422481.0,
+      "value_display": "422481",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 24,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-euler-powers-k4-2-vs-2": {
+      "rel_dir": "slices/b23-euler-powers-k4-2-vs-2",
+      "sha256": "82002ff0d77cc2a5e66300ce188e264309dc689e76c1ae09f6dda5ef03246273",
+      "value_exact": "635318657",
+      "value_float": 635318657.0,
+      "value_display": "635318657",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 24,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-euler-powers-k6-mod7": {
+      "rel_dir": "slices/b23-euler-powers-k6-mod7",
+      "sha256": "24abba1a5b484d68a0d0fae16545020595b244c63555de93798fa6e5b46fb225",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 30,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-euler-powers-k7-8-terms": {
+      "rel_dir": "slices/b23-euler-powers-k7-8-terms",
+      "sha256": "028e54d06ca0eefbc664e4587c0c667cd94e1690d48c3775898b5fb573598af8",
+      "value_exact": "568",
+      "value_float": 568.0,
+      "value_display": "568",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 27,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-euler-powers-k8-8-terms": {
+      "rel_dir": "slices/b23-euler-powers-k8-8-terms",
+      "sha256": "44d1f4dd715e3096999086d626b462264e918690ca15931238bee77b008810e7",
+      "value_exact": "1409",
+      "value_float": 1409.0,
+      "value_display": "1409",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 27,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-euler-powers-lps-k5": {
+      "rel_dir": "slices/b23-euler-powers-lps-k5",
+      "sha256": "33ab0ec993ed89b02efeb14b5dcfbe7072b0f8123edbb9af0ab7172148b9afb4",
+      "value_exact": "144",
+      "value_float": 144.0,
+      "value_display": "144",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 24,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-green-tao-consec-primes-ap-10": {
+      "rel_dir": "slices/b23-green-tao-consec-primes-ap-10",
+      "sha256": "e694c421158dd1aa24b59f38e113e4004102afa8431d3c7062c53cb8a702d403",
+      "value_exact": "199",
+      "value_float": 199.0,
+      "value_display": "199",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 25,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-mantel-turan-additive-sumfree": {
+      "rel_dir": "slices/b23-mantel-turan-additive-sumfree",
+      "sha256": "4193fe9bbe7f268e6aede0941672f25aa909e2fa5b8458595e87a2966ee0dfce",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 59,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-singmaster-3003-multiplicity-8": {
+      "rel_dir": "slices/b23-singmaster-3003-multiplicity-8",
+      "sha256": "c55b92ccdaef952b69c57bd3b79d57eaf120fca4361b25dce9c471b6ad4d206b",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 31,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-sophie-germain-cunningham-len": {
+      "rel_dir": "slices/b23-sophie-germain-cunningham-len",
+      "sha256": "0c676d4f438136716dbb35d7d8b9fba0e5008832bc388ac825bcf7434a46f633",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 40,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-sums-three-cubes-42-witness": {
+      "rel_dir": "slices/b23-sums-three-cubes-42-witness",
+      "sha256": "0a90766986c18dec4bf9a024948a5bfc2fbd31bea4f20efe3d4224703350c789",
+      "value_exact": "42",
+      "value_float": 42.0,
+      "value_display": "42",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 23,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-sums-three-cubes-mod9": {
+      "rel_dir": "slices/b23-sums-three-cubes-mod9",
+      "sha256": "a98d841efbcf04fc4f9c670348932b22474648ccdaf31bd58b09a234951e929e",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 36,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-waring-lagrange-g2-4": {
+      "rel_dir": "slices/b23-waring-lagrange-g2-4",
+      "sha256": "1b3349612f1f398546a54fbe97a50d2b2210a5e086e0396bd0b6b8c52316816b",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 28,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-brocard-brown-3-solutions": {
+      "rel_dir": "slices/b24-brocard-brown-3-solutions",
+      "sha256": "eb2bf222a5e51e28f4c3187db7274defab27e5cb2eb7ad0181f29ada85e84299",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 32,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-brocard-erdos-prime-factor-log": {
+      "rel_dir": "slices/b24-brocard-erdos-prime-factor-log",
+      "sha256": "1bb025f63028d50dde10866be6282446b243be96371810f26f970fc3b58ce2db",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 29,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-congruent-number-5-6-7-witness": {
+      "rel_dir": "slices/b24-congruent-number-5-6-7-witness",
+      "sha256": "e02d5c837d524a415c68aab9d577d2df84cc41399931338b0f5bccf0d9bab089",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 33,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-cullen-small-primes-c1-c141": {
+      "rel_dir": "slices/b24-cullen-small-primes-c1-c141",
+      "sha256": "123bb7ddcc974d1d57659f88d1ca6719b543627ac33602afc919eae0658319d6",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 70,
+      "source_kb": 6.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-erdos-moser-trivial-1-2-3": {
+      "rel_dir": "slices/b24-erdos-moser-trivial-1-2-3",
+      "sha256": "075bdf4b955f7a70944a9d30c76aae520c308a97bfdbf69e2885a4d546d564a2",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 40,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-fermat-euler-f5-641": {
+      "rel_dir": "slices/b24-fermat-euler-f5-641",
+      "sha256": "d5d8bacb65c22f610aed4ed9efed227528fb7445755e51ceb2040bd77287c1e2",
+      "value_exact": "641",
+      "value_float": 641.0,
+      "value_display": "641",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 23,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-fermat-goldbach-coprime": {
+      "rel_dir": "slices/b24-fermat-goldbach-coprime",
+      "sha256": "7f87eaf910df4b1cfd504a788015fe502f03e6c8ba2d5577e4be505038aa6ddb",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 26,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-gauss-class-pell-d61-unit": {
+      "rel_dir": "slices/b24-gauss-class-pell-d61-unit",
+      "sha256": "488b0196c595d1bdba782d46ee593e11430011f9a5329d214ac735a0f33e5fcb",
+      "value_exact": "1766319049",
+      "value_float": 1766319049.0,
+      "value_display": "1766319049",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 23,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-hilbert10-lagrange-nonneg-4sq": {
+      "rel_dir": "slices/b24-hilbert10-lagrange-nonneg-4sq",
+      "sha256": "15a574a20f9e61bb0299dce9ac908531ca5af930f50a4c5e5ef9e34529a59028",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 34,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-manin-fermat-cubic-1729": {
+      "rel_dir": "slices/b24-manin-fermat-cubic-1729",
+      "sha256": "8a86e1bb515500bbdfe02b6ec1829f2ab4ec156a35df8dc894447f3129aa56c3",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 24,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-short-p2-elem-semiprime-2x": {
+      "rel_dir": "slices/b24-short-p2-elem-semiprime-2x",
+      "sha256": "13c8d52ed00ec4a5582a0f0ae7ddd70d8500e71a0d4c5eb888520b1b4b53c302",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 27,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-sqfree-poly-local-obstruction": {
+      "rel_dir": "slices/b24-sqfree-poly-local-obstruction",
+      "sha256": "790169613d95f8f07b547859b0920cdf70f2e6ad8313d30c753752b4a5de2a95",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 28,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-thabit-small-primes-witness": {
+      "rel_dir": "slices/b24-thabit-small-primes-witness",
+      "sha256": "2707870e7334c97713db72476b60ae88b13f9e6c28983b16de569db2b537d1bd",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 181,
+      "source_kb": 10.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-wagstaff-small-primes-witness": {
+      "rel_dir": "slices/b24-wagstaff-small-primes-witness",
+      "sha256": "e8cece667c891140b773f467d144c4c65304b998d545519f5134e47610f48a7a",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 234,
+      "source_kb": 13.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-wieferich-1093-3511-witness": {
+      "rel_dir": "slices/b24-wieferich-1093-3511-witness",
+      "sha256": "e3eb3861b00ac773e6553f46cb9c0cdb593a325833288a878e7b313ac5de9a95",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 31,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b24-wilson-5-13-563-witness": {
+      "rel_dir": "slices/b24-wilson-5-13-563-witness",
+      "sha256": "f2635c0f2c37c619c549aa2361c3c03c75f03052854a579be8036c261aba6065",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 1,
+      "line_count": 31,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "1f73946",
+      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "bruns-constant-b2": {
+      "rel_dir": "bruns-constant-b2",
+      "sha256": "afcf955b9ebb4224e76b6aa3c541824516a63a0b8498f73c4e189867b5680877",
+      "value_exact": "",
+      "value_float": null,
+      "value_display": "",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 2282,
+      "lean_file_count": 2281,
+      "line_count": 272968,
+      "source_kb": 70844.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "d7a24ac",
+      "notes": ""
+    },
+    "bt-shift-all-y": {
+      "rel_dir": "bt-shift-all-y",
+      "sha256": "938cec8de6eb7858b52bf8c923cfd46fb0a45abb3ea1640f9dc43094ba91531b",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 106,
+      "lean_file_count": 105,
+      "line_count": 8871,
+      "source_kb": 404.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "d7a24ac",
+      "notes": ""
+    },
+    "bt-shift-y50": {
+      "rel_dir": "bt-shift-y50",
+      "sha256": "ddfbd1d6cf52f5e0e6a5b036a0f9a30b9c19aa9d7b7c7f98373bcf52ea5f7438",
+      "value_exact": "24225/10000",
+      "value_float": 2.4225,
+      "value_display": "2.4225 (24225/10000)",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 313,
+      "lean_file_count": 312,
+      "line_count": 31127,
+      "source_kb": 3455.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    },
+    "chebyshev-psi-theta": {
+      "rel_dir": "chebyshev-psi-theta",
+      "sha256": "7ea835c9f94a60b451f0d15f650e4fb22fdd31d4bd416e761a126836b186a9b8",
+      "value_exact": "77/50",
+      "value_float": 1.54,
+      "value_display": "1.54 (77/50)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 11,
+      "lean_file_count": 9,
+      "line_count": 4559,
+      "source_kb": 237.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-05",
+      "git_commit": "bf9ed61",
+      "notes": ""
+    },
+    "dioph-markov-uniqueness-log10": {
+      "rel_dir": "dioph-markov-uniqueness-log10",
+      "sha256": "3ad215abc283bbcdce68cc6c42db77931c291444f83d79b552fed407c3fae96e",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 2,
+      "lean_file_count": 1,
+      "line_count": 88,
+      "source_kb": 7.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "dioph-odlyzko-disc-uncond": {
+      "rel_dir": "dioph-odlyzko-disc-uncond",
+      "sha256": "83d4c44b63ffcb62b9d67550f33ff6378a3a947832183e9afa8c54f593e91e17",
+      "value_exact": "738905609/100000000",
+      "value_float": 7.38905609,
+      "value_display": "7.38906 (738905609/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 3,
+      "lean_file_count": 1,
+      "line_count": 177,
+      "source_kb": 12.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "erdos-straus-verified-n": {
+      "rel_dir": "erdos-straus-verified-n",
+      "sha256": "4f2b88a55b2d29b57898be6335ba5951dcf887f33ed0045f94c87ddf0b71ebaa",
+      "value_exact": "1/1000000000000",
+      "value_float": 1e-12,
+      "value_display": "0 (1/1000000000000)",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 2,
+      "lean_file_count": 1,
+      "line_count": 2373,
+      "source_kb": 365.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "euler-cell-unit-zero-cap": {
+      "rel_dir": "euler-cell-unit-zero-cap",
+      "sha256": "1e473cf63bd852e5f0fbbba8a25cc85fb361153ec22a24cf18782fb4c6f341ac",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 26,
+      "lean_file_count": 25,
+      "line_count": 3402,
+      "source_kb": 166.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    },
+    "euler-cell-zero-free-strip": {
+      "rel_dir": "euler-cell-zero-free-strip",
+      "sha256": "e737b55f8a20ae99f561d8144ea827bae2d8716913e22b5b41e438c42cd221e4",
+      "value_exact": "67000",
+      "value_float": 67000.0,
+      "value_display": "67000",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 145,
+      "lean_file_count": 144,
+      "line_count": 21517,
+      "source_kb": 1081.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    },
+    "euler-mascheroni-gamma-width": {
+      "rel_dir": "euler-mascheroni-gamma-width",
+      "sha256": "afceb871f387e1ee4e16be8cbf8582f9ca1eeba5dfe9725aa64a2153bd92f693",
+      "value_exact": "15/10^15",
+      "value_float": 1.5e-14,
+      "value_display": "0 (15/10^15)",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 128,
+      "lean_file_count": 127,
+      "line_count": 14115,
+      "source_kb": 678.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9e66441",
+      "notes": ""
+    },
+    "expdb-zeta-derivative-1-line": {
+      "rel_dir": "expdb-zeta-derivative-1-line",
+      "sha256": "a9bd4f7fe928c3a615731d0345ab74cfe77164010928b5f8ac50d2ab2638277e",
+      "value_exact": "100",
+      "value_float": 100.0,
+      "value_display": "100",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 147,
+      "lean_file_count": 146,
+      "line_count": 22419,
+      "source_kb": 1127.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "fiori-kadiri-swidinsky-pnt": {
+      "rel_dir": "fiori-kadiri-swidinsky-pnt",
+      "sha256": "cadfd5fa2201b81d6f22cf7b681170fddbc0f1eb8045f1d1eb43464cf609eeee",
+      "value_exact": "10^21",
+      "value_float": 1e+21,
+      "value_display": "10^21",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 147,
+      "lean_file_count": 146,
+      "line_count": 22288,
+      "source_kb": 1120.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "goldbach-v61-eprof": {
+      "rel_dir": "goldbach-v61-eprof",
+      "sha256": "21d5e2c2c2ad7290411ef9236d202466c95910577cec221b35d5a9c2a9fc1805",
+      "value_exact": "165/10^8",
+      "value_float": 1.65e-06,
+      "value_display": "0.00000165 (165/10^8)",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 989,
+      "lean_file_count": 988,
+      "line_count": 64865,
+      "source_kb": 3244.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    },
+    "goldbach-v61-midpoint-15e13": {
+      "rel_dir": "goldbach-v61-midpoint-15e13",
+      "sha256": "ae883c680acf6d5587e7f4dd20ed33d41dcf9cfb8fb309c1db9fe19db8129c8e",
+      "value_exact": "15",
+      "value_float": 15.0,
+      "value_display": "15",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 1771,
+      "lean_file_count": 1770,
+      "line_count": 371337,
+      "source_kb": 196279.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9e66441",
+      "notes": ""
+    },
+    "goldbach-v61-net-margin": {
+      "rel_dir": "goldbach-v61-net-margin",
+      "sha256": "5668c503c85ef7dec692a067a5e7d81fe080e6a2e33715078f98a7e0ac88533e",
+      "value_exact": "0.0005811",
+      "value_float": 0.0005811,
+      "value_display": "0.0005811",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 989,
+      "lean_file_count": 988,
+      "line_count": 64846,
+      "source_kb": 3243.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    },
+    "jacobsthal-h188-cap": {
+      "rel_dir": "jacobsthal-h188-cap",
+      "sha256": "597eaba440fbc548e45c984ad2ec3af2c3c88bdd9e32549b691273db3c9de24a",
+      "value_exact": "24984",
+      "value_float": 24984.0,
+      "value_display": "24984",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 35,
+      "lean_file_count": 34,
+      "line_count": 7276,
+      "source_kb": 253.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9e66441",
+      "notes": ""
+    },
+    "jacobsthal-h335-cap": {
+      "rel_dir": "jacobsthal-h335-cap",
+      "sha256": "bf9facd4a16a94adac95d22b0ad7c80d45e352742f200bd586e7dc6185534b21",
+      "value_exact": "91662",
+      "value_float": 91662.0,
+      "value_display": "91662",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 51,
+      "lean_file_count": 50,
+      "line_count": 18645,
+      "source_kb": 637.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9e66441",
+      "notes": ""
+    },
+    "jacobsthal-h434-cap": {
+      "rel_dir": "jacobsthal-h434-cap",
+      "sha256": "94fae6467ce3fb67b00c7499a668feecc272fd29ce407f427df0783cc4f7e3bd",
+      "value_exact": "173106",
+      "value_float": 173106.0,
+      "value_display": "173106",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 51,
+      "lean_file_count": 50,
+      "line_count": 31632,
+      "source_kb": 1094.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9e66441",
+      "notes": ""
+    },
+    "jacobsthal-h612-cap": {
+      "rel_dir": "jacobsthal-h612-cap",
+      "sha256": "f7a607b1590f544a61994d840ab42c0e2891f4e29dab464c9fc4f9cb2e835aa3",
+      "value_exact": "447164",
+      "value_float": 447164.0,
+      "value_display": "447164",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 37,
+      "lean_file_count": 36,
+      "line_count": 62391,
+      "source_kb": 2486.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9e66441",
+      "notes": ""
+    },
+    "lpf-telescoping-stage1": {
+      "rel_dir": "lpf-telescoping-stage1",
+      "sha256": "63d4a9372e6a30d39fdf955220193bc851196e712449c8cfe7654d3deacbaf47",
+      "value_exact": "-2/3",
+      "value_float": -0.6666666666666666,
+      "value_display": "-0.666667 (-2/3)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 3,
+      "lean_file_count": 1,
+      "line_count": 121,
+      "source_kb": 8.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "d7a24ac",
+      "notes": ""
+    },
+    "lpf-telescoping-stage2": {
+      "rel_dir": "lpf-telescoping-stage2",
+      "sha256": "ced1f0746c3f6de9a54842e60f89110085d2b1d006ae44f4f42934068b4983cc",
+      "value_exact": "-8/15",
+      "value_float": -0.5333333333333333,
+      "value_display": "-0.533333 (-8/15)",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 2,
+      "lean_file_count": 1,
+      "line_count": 22,
+      "source_kb": 4.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "d7a24ac",
+      "notes": ""
+    },
+    "lpf-telescoping-stage3": {
+      "rel_dir": "lpf-telescoping-stage3",
+      "sha256": "505acef7448e500ae47f29e1e3af7c4ec22b60669c9fc0266ad711c5ed5b832c",
+      "value_exact": "-16/35",
+      "value_float": -0.45714285714285713,
+      "value_display": "-0.457143 (-16/35)",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 2,
+      "lean_file_count": 1,
+      "line_count": 26,
+      "source_kb": 4.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "d7a24ac",
+      "notes": ""
+    },
+    "mertens-tail-sharp": {
+      "rel_dir": "mertens-tail-sharp",
+      "sha256": "a20416749cc51e9a704c887ecc869db77ff31e946c72a8a6c40f13d8c082a62e",
+      "value_exact": "",
+      "value_float": null,
+      "value_display": "",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 146,
+      "lean_file_count": 145,
+      "line_count": 21795,
+      "source_kb": 1096.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "d7a24ac",
+      "notes": ""
+    },
+    "pi-li2-euler-cell": {
+      "rel_dir": "pi-li2-euler-cell",
+      "sha256": "38825980738c83cbfaa54125543915632cac6aaf783295133d9f903755256ff6",
+      "value_exact": "",
+      "value_float": null,
+      "value_display": "",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 147,
+      "lean_file_count": 146,
+      "line_count": 22211,
+      "source_kb": 1116.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    },
+    "stieltjes-gamma1-width": {
+      "rel_dir": "stieltjes-gamma1-width",
+      "sha256": "bf97ea652260ebd8158b50d7579450e2812667f9445994daa92b766d734af3ca",
+      "value_exact": "1/1000000",
+      "value_float": 1e-06,
+      "value_display": "0.000001 (1/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 3,
+      "line_count": 1577,
+      "source_kb": 76.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "9ba5e27",
+      "notes": ""
+    },
+    "twin-jacobsthal-poly": {
+      "rel_dir": "twin-jacobsthal-poly",
+      "sha256": "7aecd9f75de07c701464145187d15af9e81065ff404e17ceae173f626c112c6f",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.19.0"
+      ],
+      "toolchain": "v4.19.0",
+      "file_count": 4586,
+      "lean_file_count": 4585,
+      "line_count": 537457,
+      "source_kb": 183447.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-04",
+      "git_commit": "bbd8c57",
+      "notes": ""
+    }
+  },
+  "summit_slices": {}
+}

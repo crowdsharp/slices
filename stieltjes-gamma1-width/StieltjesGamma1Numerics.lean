@@ -294,9 +294,11 @@ theorem log_from_ratio {y : ℝ} (hy : 1 ≤ y) :
   have hy0 : 0 < y := by linarith
   have hd : y+1 ≠ 0 := by linarith
   have hm : 1-(y-1)/(y+1) ≠ 0 := by
-    field_simp <;> linarith
+    rw [show 1-(y-1)/(y+1) = 2/(y+1) by field_simp [hd] <;> ring]
+    exact div_ne_zero (by norm_num) hd
   have hp : 1+(y-1)/(y+1) ≠ 0 := by
-    field_simp <;> linarith
+    rw [show 1+(y-1)/(y+1) = (2*y)/(y+1) by field_simp [hd] <;> ring]
+    exact div_ne_zero (mul_ne_zero (by norm_num) hy0.ne') hd
   rw [← Real.log_div hp hm]
   congr 1
   field_simp
@@ -327,14 +329,14 @@ theorem encloses_artanhLoop {w2 pwr ser c : NIV} {w : ℝ} {k : ℕ}
       rw [← he]
       exact encloses_mul hp hw2
     cases ht : NIV.divChecked (NIV.mul pwr w2) (NIV.ofNat (2*(k+1)+1)) with
-    | none => simp only [ht, Option.none_bind, reduceCtorEq] at hstep
+    | none => simp only [ht, Option.bind_none, reduceCtorEq] at hstep
     | some term =>
       have hterm := encloses_div hpnext (encloses_ofNat (2*(k+1)+1)) ht
       have hsum : Encloses (NIV.add ser term) (oddLogSum w (k+1+1)) := by
         rw [oddLogSum_succ]
         simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat] using encloses_add hs hterm
       have hcnext : NIV.artanhLoop w2 (k+1+1) fuel (NIV.mul pwr w2) (NIV.add ser term) = some c := by
-        simpa only [ht, Option.some_bind] using hstep
+        simpa only [ht, Option.bind_some] using hstep
       have h := ih hpnext hsum hcnext
       simpa only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
 
@@ -354,7 +356,7 @@ theorem oddLogSum_bounds_eighth {w : ℝ} (hw : 0 ≤ w) (hw8 : w ≤ 1/8) :
         (-w)^(i + 1) ≤ |(-w)^(i + 1)| := le_abs_self _
         _ = w^(i + 1) := by simp [abs_of_nonneg hw]
     exact sub_nonneg.mpr (div_le_div_of_nonneg_right hp (by positivity))
-  have hlo := sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i) hs.summable
+  have hlo := hs.summable.sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i)
   rw [hs.tsum_eq, Finset.sum_sub_distrib, log_polynomial_difference] at hlo
   refine ⟨hlo, ?_⟩
   have hp := Real.abs_log_sub_add_sum_range_le hw1 20
@@ -384,7 +386,7 @@ theorem encloses_logSmallRatio {a out : NIV} {y : ℝ} (ha : Encloses a y)
       have hh : 25 * (a.hi : ℝ) ≤ 32 * (ivScale : ℝ) := by exact_mod_cast hhi
       have hS := scale_pos
       constructor <;> nlinarith [ha.1, ha.2]
-    simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
     obtain ⟨num, hn, w, hw, ser, hs, ho⟩ := he
     cases Option.some.inj ho
     have hn' := encloses_sub ha (show Encloses (NIV.ofNat 1) (1 : ℝ) by simpa using encloses_ofNat 1) hn
@@ -404,14 +406,14 @@ theorem encloses_logSmallRatio {a out : NIV} {y : ℝ} (ha : Encloses a y)
 
 theorem sharpLogFiveFourths_sound : Encloses sharpLogFiveFourths (Real.log (5 / 4 : ℝ)) := by
   have hc := sharpLogFiveFourths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨r, hr, hl⟩ := hc
   simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
 
 theorem sharpLogThirtyTwoTwentyFifths_sound :
     Encloses sharpLogThirtyTwoTwentyFifths (Real.log (32 / 25 : ℝ)) := by
   have hc := sharpLogThirtyTwoTwentyFifths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some'] at hc
+  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
   obtain ⟨r, hr, hl⟩ := hc
   simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
 
@@ -449,7 +451,7 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
     have hlog_p2 : Real.log (p2 : ℝ) = (e : ℝ) * Real.log 2 := by
       rw [hp2_cast, Real.log_pow]
     split at he
-    · simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+    · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
       obtain ⟨r, hr, lr, hlr, ho⟩ := he
       cases Option.some.inj ho
       have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
@@ -459,7 +461,7 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
           mul_div_cancel₀ _ hp2R_pos.ne']
       rwa [hid] at htot
     · split at he
-      · simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+      · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
         obtain ⟨r, hr, lr, hlr, ho⟩ := he
         cases Option.some.inj ho
         have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
@@ -471,11 +473,10 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
             ← Real.log_mul (mul_ne_zero hp2R_pos.ne' (by norm_num))
               (div_pos (by positivity) (by positivity)).ne']
           congr 1
-          field_simp [hp2R_pos.ne']
-          ring
+          field_simp [hp2R_pos.ne'] <;> ring
         rw [hp2_cast] at hid
         rwa [hid] at htot
-      · simp only [Option.bind_eq_bind, Option.bind_eq_some'] at he
+      · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
         obtain ⟨r, hr, lr, hlr, ho⟩ := he
         cases Option.some.inj ho
         have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
@@ -487,8 +488,7 @@ theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
             ← Real.log_mul (mul_ne_zero hp2R_pos.ne' (by norm_num))
               (div_pos (by positivity) (by positivity)).ne']
           congr 1
-          field_simp [hp2R_pos.ne']
-          ring
+          field_simp [hp2R_pos.ne'] <;> ring
         rw [hp2_cast] at hid
         rwa [hid] at htot
 
@@ -537,7 +537,7 @@ theorem stieltjesBlockEval_sound {start n : ℕ} {v : NIV}
     subst v
     simpa using encloses_ofNat 0
   | succ n ih =>
-    simp only [stieltjesBlockEval, Option.bind_eq_bind, Option.bind_eq_some'] at he
+    simp only [stieltjesBlockEval, Option.bind_eq_bind, Option.bind_eq_some_iff] at he
     obtain ⟨a, ha, l, hl, term, ht, hv⟩ := he
     cases Option.some.inj hv
     have ht' := encloses_div (encloses_sharpLogPosNat hl) (encloses_ofNat (start + n + 1)) ht

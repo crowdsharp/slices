@@ -365,8 +365,7 @@ private theorem largeGap {x : ℝ} (hx : (4096 : ℝ) ^ 2 < x) :
   have ht : t = (2 / Real.log 2) * (w - w₁) := by
     dsimp [t, w₁]
     rw [hxe]
-    field_simp [hl2.ne']
-    ring
+    field_simp [hl2.ne'] <;> ring
   have hshift : w₁ ≤ w₀ := by dsimp [w₁, w₀]; linarith only [hl2]
   have ht0 : 0 ≤ t := by
     rw [ht]
@@ -458,3 +457,47 @@ theorem chebyshev_psi_theta_bound {x : ℝ} (hx : 0 < x) :
     exact lt_of_not_ge h
 
 #print axioms chebyshev_psi_theta_bound
+
+namespace SharpBounds.ChebyshevPsiTheta
+
+noncomputable def chebyshevPsi (x : ℝ) : ℝ :=
+  ∑ n ∈ Finset.Icc 1 (Nat.floor x), ArithmeticFunction.vonMangoldt n
+
+noncomputable def chebyshevTheta (x : ℝ) : ℝ :=
+  ∑ p ∈ (Finset.Icc 1 (Nat.floor x)).filter Nat.Prime, Real.log (p : ℝ)
+
+def HasChebyshevGapCoeff (C : ℚ) : Prop :=
+  0 < C ∧
+  ∀ x : ℝ, 0 < x →
+    0 ≤ chebyshevPsi x - chebyshevTheta x ∧
+    chebyshevPsi x - chebyshevTheta x < (C : ℝ) * Real.sqrt x
+
+end SharpBounds.ChebyshevPsiTheta
+
+private theorem sumRange_eq_sumIcc (n : ℕ) (f : ℕ → ℝ) (hf : f 0 = 0) :
+    (∑ i ∈ Finset.range (n + 1), f i) = ∑ i ∈ Finset.Icc 1 n, f i := by
+  symm
+  apply Finset.sum_subset
+  · intro i hi
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_Icc.mp hi).2)
+  · intro i hi hnot
+    have hle := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+    have hi0 : i = 0 := by
+      by_contra h0
+      exact hnot (Finset.mem_Icc.mpr ⟨by omega, hle⟩)
+    simpa [hi0] using hf
+
+
+theorem SharpBounds.target_bound : SharpBounds.ChebyshevPsiTheta.HasChebyshevGapCoeff (77 / 50 : ℚ) := by
+  refine ⟨by norm_num, ?_⟩
+  intro x hx
+  have h := chebyshev_psi_theta_bound hx
+  unfold Chebyshev.psi Chebyshev.theta JacobsthalFormal.mangoldtSummatory
+    JacobsthalFormal.primeThetaSummatory at h
+  unfold SharpBounds.ChebyshevPsiTheta.chebyshevPsi SharpBounds.ChebyshevPsiTheta.chebyshevTheta
+  simp only [Finset.sum_filter] at h ⊢
+  rw [sumRange_eq_sumIcc ⌊x⌋₊ _ (by simp), sumRange_eq_sumIcc ⌊x⌋₊ _ (by simp)] at h
+  norm_num at h ⊢
+  exact h
+
+#print axioms SharpBounds.target_bound

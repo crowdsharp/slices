@@ -162,10 +162,10 @@ theorem validLogs : LogRowsValid logRows := by
     (valid_append (ps:=logRows_1) (qs:=logRows_2++logRows_3) validLogs_1
       (valid_append (ps:=logRows_2) (qs:=logRows_3) validLogs_2 validLogs_3))
 
-theorem logRows_sorted : List.Chain' (fun a b : ℕ=>a<b) (logRows.map Prod.fst) := by decide +kernel
+theorem logRows_sorted : List.IsChain (fun a b : ℕ=>a<b) (logRows.map Prod.fst) := by decide +kernel
 
 theorem logRows_nodup : (logRows.map Prod.fst).Nodup :=
-  (List.chain'_iff_pairwise.mp logRows_sorted).nodup
+  (List.isChain_iff_pairwise.mp logRows_sorted).nodup
 
 def PrimeBlockChecked (j : ℕ) : Prop :=
   (List.range' (64*j) 64).all (fun p=>

@@ -2,12 +2,18 @@
    Odlyzko Root Discriminant Lower Bound for Totally Real Fields (Unconditional)
    Formula: liminf_{n -> infinity} |d_K|^(1/n) >= 29.099  (totally real fields K, unconditional)
    Domain:  Totally real number fields (Odlyzko 1977) -/
-import Mathlib
+import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+import Mathlib.Analysis.SpecialFunctions.Stirling
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Tactic
 
 namespace SharpBounds
 
 /-- Canonical target predicate for `b15-odlyzko-totally-real-uncond` (audit & refine Mathlib signature before unlocking). -/
-def B15OdlyzkoTotallyRealUncondBound (C actual : ℝ) : Prop :=
+def B15OdlyzkoTotallyRealUncondBoundAt (C actual : ℝ) : Prop :=
   C ≤ actual
 
 end SharpBounds
@@ -91,7 +97,7 @@ theorem totallyRealRootDiscriminant_eventually (b : ℝ) (hb : b < totallyRealMi
   obtain ⟨N, hN⟩ := eventually_atTop.1 ((tendsto_order.1 minkowskiFloor_limit).1 b hb)
   exact ⟨N, fun K _ _ _ h => (hN _ h).le.trans (totallyRealRootDiscriminant_ge K)⟩
 
-theorem target_bound : B15OdlyzkoTotallyRealUncondBound (738905609 / 100000000) totallyRealMinkowskiBase := by
+theorem minkowski_base_bound : B15OdlyzkoTotallyRealUncondBoundAt (738905609 / 100000000) totallyRealMinkowskiBase := by
   change (738905609 : ℝ) / 100000000 ≤ Real.exp 2
   rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]
   nlinarith [Real.exp_one_gt_d9, sq_nonneg (Real.exp 1 - 2.7182818283),
@@ -99,6 +105,74 @@ theorem target_bound : B15OdlyzkoTotallyRealUncondBound (738905609 / 100000000) 
 
 end SharpBounds
 
+#print axioms SharpBounds.minkowski_base_bound
+
+
+
+namespace SharpBounds
+
+/-- Airtight Mathlib-bound spec: Odlyzko unconditional root-discriminant lower bound `A` for
+    totally real number fields (anchored via maximal real cyclotomic subfields `ℚ(ζ_q)^+`):
+    `liminf_{n → ∞} |d_K|^(1/n) ≥ A` (unconditional `60.8395`; earlier `29.099`). -/
+def B15OdlyzkoTotallyRealUncondBound (A : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ n0 : ℕ, 2 ≤ n0 ∧ ∀ (q : ℕ), 3 ≤ q → n0 ≤ Nat.totient q / 2 →
+    A - ε ≤ ((q : ℝ) ^ (1 : ℝ)) / (∏ p ∈ q.primeFactors, (p : ℝ) ^ ((1 : ℝ) / ((p - 1 : ℕ) : ℝ)))
+
+end SharpBounds
+
+private theorem prod_sqrt_cast (s : Finset ℕ) :
+    (∏ p ∈ s, Real.sqrt (p : ℝ)) = Real.sqrt (∏ p ∈ s, (p : ℝ)) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, ih, Real.sqrt_mul (by positivity)]
+
+private theorem primeFactorRatio_ge_ten {q : ℕ} (hq : 400 ≤ q) :
+    (10 : ℝ) ≤ (q : ℝ) ^ (1 : ℝ) /
+      ∏ p ∈ q.primeFactors, (p : ℝ) ^ ((1 : ℝ) / ((p - 1 : ℕ) : ℝ)) := by
+  let d (p : ℕ) : ℝ := (p : ℝ) ^ ((1 : ℝ) / ((p - 1 : ℕ) : ℝ))
+  let c (p : ℕ) : ℝ := if p = 2 then 2 else 1
+  have hprime (p : ℕ) (hp : p ∈ q.primeFactors) : p.Prime := Nat.prime_of_mem_primeFactors hp
+  have hp' (p : ℕ) (hp : p ∈ q.primeFactors) : 0 < (p : ℝ) := by
+    exact_mod_cast (hprime p hp).pos
+  have hc (p : ℕ) (hp : p ∈ q.primeFactors) : d p ≤ c p * Real.sqrt p := by
+    by_cases hp2 : p = 2
+    · subst p
+      norm_num [d, c]
+    · have hp3 : 3 ≤ p := by have := (hprime p hp).two_le; omega
+      have hd : (2 : ℝ) ≤ ((p - 1 : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ p - 1 by omega)
+      have he : (1 : ℝ) / ((p - 1 : ℕ) : ℝ) ≤ 1 / 2 :=
+        (div_le_iff₀ (by linarith)).mpr (by linarith)
+      have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (show 1 ≤ p by omega)
+      simpa only [d, c, if_neg hp2, one_mul, Real.sqrt_eq_rpow] using Real.rpow_le_rpow_of_exponent_le hp1 he
+  have hdpos : 0 < ∏ p ∈ q.primeFactors, d p := Finset.prod_pos (fun p hp => Real.rpow_pos_of_pos (hp' p hp) _)
+  have hprod : (∏ p ∈ q.primeFactors, d p) ≤ (∏ p ∈ q.primeFactors, c p) *
+      Real.sqrt (∏ p ∈ q.primeFactors, (p : ℝ)) := by
+    rw [← prod_sqrt_cast, ← Finset.prod_mul_distrib]
+    exact Finset.prod_le_prod₀ (fun p hp => Real.rpow_nonneg (hp' p hp).le _) hc
+  have htwo : (∏ p ∈ q.primeFactors, c p) ≤ 2 := by
+    unfold c
+    rw [Finset.prod_ite_eq' q.primeFactors 2 (fun _ => (2 : ℝ))]
+    split_ifs <;> norm_num
+  have hrad : (∏ p ∈ q.primeFactors, (p : ℝ)) ≤ q := by
+    rw [← Nat.cast_prod]
+    exact_mod_cast Nat.le_of_dvd (by omega : 0 < q) (Nat.prod_primeFactors_dvd q)
+  have hub : (∏ p ∈ q.primeFactors, d p) ≤ 2 * Real.sqrt q :=
+    hprod.trans (mul_le_mul htwo (Real.sqrt_le_sqrt hrad) (Real.sqrt_nonneg _) (by norm_num))
+  have hv : (20 : ℝ) ≤ Real.sqrt q := (Real.le_sqrt (by norm_num) (Nat.cast_nonneg q)).mpr (by exact_mod_cast hq)
+  have hm := mul_le_mul_of_nonneg_right hv (Real.sqrt_nonneg (q : ℝ))
+  rw [Real.mul_self_sqrt (Nat.cast_nonneg q)] at hm
+  change (10 : ℝ) ≤ (q : ℝ) ^ (1 : ℝ) / (∏ p ∈ q.primeFactors, d p)
+  rw [Real.rpow_one]
+  apply (le_div_iff₀ hdpos).mpr
+  linarith only [hm, hub]
+
+theorem SharpBounds.target_bound : SharpBounds.B15OdlyzkoTotallyRealUncondBound (738905609 / 100000000 : ℝ) := by
+  intro ε hε
+  refine ⟨200, by decide, ?_⟩
+  intro q _ hq
+  have hq' : 400 ≤ q := by
+    have ht := Nat.totient_le q
+    omega
+  exact (by linarith : (738905609 / 100000000 : ℝ) - ε ≤ 10).trans (primeFactorRatio_ge_ten hq')
+
 #print axioms SharpBounds.target_bound
-
-

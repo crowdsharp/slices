@@ -2,7 +2,7 @@ import V8PrimeGapCells0
 import V8PrimeGapCells1
 import V8PrimeGapCells2
 import V8PrimeGapCells3
-import Mathlib.Data.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! The original V8 export and its large-endpoint estimate. -/
 
@@ -72,7 +72,7 @@ theorem gap_le_powerCuts {x : ℝ} (hx : 1≤x) :
       exact_mod_cast hnat (Nat.log p ⌊x⌋₊)
     have he : (if 5≤Nat.log p ⌊x⌋₊ then (Nat.log p ⌊x⌋₊:ℝ) else 0)≤
         (if 5≤Nat.log p ⌊x⌋₊ then Real.log x/Real.log 2 else 0) := by split_ifs <;> first | exact hkm | exact le_rfl
-    have h := mul_le_mul_of_nonneg_right (hr.trans (add_le_add_left he _)) hlp
+    have h := mul_le_mul_of_nonneg_right (hr.trans (add_le_add le_rfl he)) hlp
     simpa only [add_mul,ite_mul,one_mul,zero_mul,mul_ite,mul_zero] using h
   have hs := Finset.sum_le_sum hterm
   simpa only [powerCut,Finset.sum_filter,Finset.sum_add_distrib,Finset.mul_sum,mul_ite,mul_zero] using hs

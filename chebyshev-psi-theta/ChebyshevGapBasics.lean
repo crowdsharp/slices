@@ -1,4 +1,4 @@
-import Mathlib.NumberTheory.VonMangoldt
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import Mathlib.NumberTheory.Primorial
 import Mathlib.Data.Nat.Log
 import Mathlib.Data.Nat.Prime.Int
@@ -179,7 +179,7 @@ _root_.primorial inequality and valid at every natural endpoint. -/
 theorem primeThetaNat_le (n : ℕ) : primeThetaNat n ≤ (n:ℝ)*Real.log 4 := by
   rw [primeThetaNat_eq_log_primorial]
   have hp : (0:ℝ) < _root_.primorial n := by exact_mod_cast _root_.primorial_pos n
-  have hb : (_root_.primorial n:ℝ) ≤ (4:ℝ)^n := by exact_mod_cast _root_.primorial_le_4_pow n
+  have hb : (_root_.primorial n:ℝ) ≤ (4:ℝ)^n := by exact_mod_cast _root_.primorial_le_four_pow n
   exact (Real.log_le_log hp hb).trans_eq (Real.log_pow 4 n)
 
 end
