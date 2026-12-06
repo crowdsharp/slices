@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-06T22:36:52Z",
-  "manifest_sha256": "1877b55868198241802e74f50862ab628f6b0138523421eefe2d83da50f9a3e3",
-  "slice_count": 53,
+  "generated_at": "2026-12-06T23:28:49Z",
+  "manifest_sha256": "bebb9b3dc7fda923a5f8d26ae09520416f9dcea319455fe4224853f261b0bf22",
+  "slice_count": 54,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -44,6 +44,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": ""
+    },
+    "b20-chebyshev-1850-bounds": {
+      "rel_dir": "ch/b20-chebyshev-1850-bounds",
+      "sha256": "e9cdff74b9f9f50226ee6cb8daa05574e586f849918a9b68fd07bb0a38464271",
+      "value_exact": "1000001/1000000",
+      "value_float": 1.000001,
+      "value_display": "1.000001 (1000001/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-06",
+      "git_commit": "",
+      "notes": "Verified 1.000001 bound via Mathlib PNT on Lean v4.36.0 (0 sorry, standard axioms)"
     },
     "b21-oppermann-rh-gap-criterion": {
       "rel_dir": "slices/b21-oppermann-rh-gap-criterion",
@@ -782,7 +802,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-06",
-      "git_commit": "",
+      "git_commit": "9ada6e4",
       "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
     },
     "bt-shift-y50": {
