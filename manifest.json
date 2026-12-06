@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-06T17:20:49Z",
-  "manifest_sha256": "097e9723c8b8a8f5a98f3f411c0d5cc59779d229e859c3995fb0d4c66f2a8528",
-  "slice_count": 52,
+  "generated_at": "2026-12-06T22:36:52Z",
+  "manifest_sha256": "1877b55868198241802e74f50862ab628f6b0138523421eefe2d83da50f9a3e3",
+  "slice_count": 53,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -765,6 +765,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b37-romanoff-odd-coverage-fraction-le-499-lower": {
+      "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
+      "sha256": "cbb451ae0ecd98838d55d0b749e7256e84bfa8049e43b601c055124a702d857a",
+      "value_exact": "242/249",
+      "value_float": 0.9718875502008032,
+      "value_display": "242/249 (exact 0.971888)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 6.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-06",
+      "git_commit": "",
+      "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
+    },
     "bt-shift-y50": {
       "rel_dir": "bt-shift-y50",
       "sha256": "da4a4ef50773b0cab66273dfdd18b990b9dea82da66ab7314d67ee6b2388e4c0",
@@ -802,7 +822,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-06",
-      "git_commit": "",
+      "git_commit": "d6826e7",
       "notes": "Certifies the rational interval [0.915965594177217, 0.915965594177222] for the locked alternating series. Uses 48 Euler transformation steps, positive Gamma moments, and a kernel-checked rational difference table. Locally verified on Lean v4.36.0 with --trust=0 and only standard axioms."
     },
     "chebyshev-psi-theta": {
