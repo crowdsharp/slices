@@ -1,8 +1,8 @@
 {
-  "version": "8.21.7",
-  "generated_at": "2026-12-06T08:03:56Z",
-  "manifest_sha256": "bad4bce4b61db197682d46d37b25bc7000e36514b2f83e4515421b6795a49344",
-  "slice_count": 50,
+  "version": "8.21.10",
+  "generated_at": "2026-12-06T16:57:54Z",
+  "manifest_sha256": "d7e42981e67ce4105967051c4f8211048f37784d11f72813a496ddc1a7906f82",
+  "slice_count": 51,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -144,6 +144,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-divisor-elementary-sqrt": {
+      "rel_dir": "slices/b22-divisor-elementary-sqrt",
+      "sha256": "994242d54ac547b2b6034a815831ddbb74fefda9ec9d829ab5c1de85b41a387d",
+      "value_exact": "173205081/100000000",
+      "value_float": 1.73205081,
+      "value_display": "1.73205081",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 114,
+      "source_kb": 8.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-06",
+      "git_commit": "",
+      "notes": "Sharpens the baseline of 2 by 13.4%. Uses Mathlib prime factorization and separate bounds for the factors at 2 and 3. The file also proves the real optimum sqrt(3), attained at n = 12. Locally verified on Lean v4.36.0 with --trust=0 and only standard axioms."
     },
     "b22-giuga-weak-3-prime-30": {
       "rel_dir": "slices/b22-giuga-weak-3-prime-30",
@@ -762,7 +782,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "bbd8c57",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "chebyshev-psi-theta": {
@@ -822,7 +842,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "bbd8c57",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "euler-mascheroni-gamma-width": {
@@ -842,7 +862,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "9e66441",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "expdb-zeta-derivative-1-line": {
@@ -862,7 +882,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "9ba5e27",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "fiori-kadiri-swidinsky-pnt": {
@@ -882,7 +902,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "9ba5e27",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "lpf-telescoping-stage1": {
@@ -922,7 +942,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "d7a24ac",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "lpf-telescoping-stage3": {
@@ -942,7 +962,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "d7a24ac",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "mertens-tail-sharp": {
@@ -962,7 +982,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "d7a24ac",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "pi-li2-euler-cell": {
@@ -982,7 +1002,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-04",
-      "git_commit": "bbd8c57",
+      "git_commit": "4b755b8",
       "notes": ""
     },
     "stieltjes-gamma1-width": {
