@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T08:03:28Z",
-  "manifest_sha256": "8e6d4d6541563a9d996ef5ec86748958db873dc67ab572acfc45aa1602bc712a",
-  "slice_count": 119,
+  "generated_at": "2026-12-07T08:05:09Z",
+  "manifest_sha256": "faa9dc8b7c7692f7ebbbda51a765054e143c7de82cba7449f6f025929f9cdcc4",
+  "slice_count": 120,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -65,6 +65,26 @@
       "git_commit": "f15e625",
       "notes": ""
     },
+    "b15-van-der-waerden-w2-7-lower": {
+      "rel_dir": "va/b15-van-der-waerden-w2-7-lower",
+      "sha256": "dd320f7a0cbe301a17e4f3ae708d6dc167835fee8e79ec2d531b24fe81b55d3a",
+      "value_exact": "3704",
+      "value_float": 3704.0,
+      "value_display": "3704/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 83,
+      "source_kb": 9.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Explicit 2-color power-residue coloring on 3703 positions (mod 617). Every feasible common difference is certified by Lean-kernel bitwise intersections for each color class. No monochromatic progression of length 7."
+    },
     "b15-van-der-waerden-w3-4-lower": {
       "rel_dir": "va/b15-van-der-waerden-w3-4-lower",
       "sha256": "ae6312759cfc42a9e0f439f573d89b72398b6f6687ebf482213d734ec9908b0a",
@@ -82,7 +102,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "03d4bb1",
       "notes": "Explicit 3-color power-residue coloring on 292 positions (mod 97). Every feasible common difference is certified by Lean-kernel bitwise intersections for each color class. No monochromatic progression of length 4."
     },
     "b17-stewart-yu-abc-const": {

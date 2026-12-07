@@ -1,0 +1,17 @@
+{
+  "slug": "b15-van-der-waerden-w2-7-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3704",
+  "value_display": "3704/1",
+  "notes": "Explicit 2-color power-residue coloring on 3703 positions (mod 617). Every feasible common difference is certified by Lean-kernel bitwise intersections for each color class. No monochromatic progression of length 7.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "092bbaad8f880db8744d3b30b62ee7b9bfcf34a04497fda4eef9c96919a3bd88",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3704.0
+}
