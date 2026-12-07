@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T07:53:24Z",
-  "manifest_sha256": "78faea00ffb24ccc45950a6c77167b43739a448675709ed2bc976795dd4b32f5",
-  "slice_count": 115,
+  "generated_at": "2026-12-07T08:00:11Z",
+  "manifest_sha256": "829680e62b4855b0b7f351ffc8d6bcafbf41c25ccf8520105cf3c4e8f41094c0",
+  "slice_count": 116,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245,6 +245,26 @@
       "git_commit": "bf9ed61",
       "notes": "Formal gap-to-Oppermann reduction using the index of the next prime."
     },
+    "b21-platt-trudgian-psi-log3": {
+      "rel_dir": "pl/b21-platt-trudgian-psi-log3",
+      "sha256": "d805f8456317883b19f06e1b84843ac29cdc1f426466d5816c43024f0bf6af78",
+      "value_exact": "1/1000000",
+      "value_float": 1e-06,
+      "value_display": "1/1000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 6357,
+      "source_kb": 288.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Unconditional Euler-Cell Mangoldt bound, with a concrete sufficient threshold defined from the donor coefficient. This is the eventual bound in the locked predicate. No claim at the literature's fixed starting height."
+    },
     "b21-prime-gap-bertrand-elem": {
       "rel_dir": "slices/b21-prime-gap-bertrand-elem",
       "sha256": "5fe6ad97c94383a820ba62e059d55c3620a4b0e85c51bd51a71254cb2b21c0e5",
@@ -342,7 +362,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "7fc795c",
       "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
     },
     "b21-stieltjes-gamma6-width": {
