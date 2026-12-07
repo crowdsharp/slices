@@ -1,0 +1,17 @@
+{
+  "slug": "factoring-fips-speedup",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1002001/3072",
+  "value_display": "1002001/3072 (Locked wheel multiplier)",
+  "notes": "For W=30030, phi(W)=5760 exactly. The locked algebraic expression 12*(W/phi(W))^2 equals 1002001/3072. No timing or end-to-end algorithmic speedup is claimed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a33f4890616f274fb9d919b5fe304b3a84be9e39e6eaa97dda85f1e7571086b",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 326.1722005208333
+}

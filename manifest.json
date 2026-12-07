@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:20:15Z",
-  "manifest_sha256": "83cde9e99c89e37731176a6479b959d7d89a690ae006d7572e5f0d84a56556e2",
-  "slice_count": 72,
+  "generated_at": "2026-12-07T03:20:45Z",
+  "manifest_sha256": "54ea277e5e9f9c70aa8991ae22ae48050fd5cbed81379438f7b9716e4a6eebcf",
+  "slice_count": 73,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1242,8 +1242,28 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "785b982",
       "notes": "At W=30030, phi=5760. A rational fourth-power comparison proves the lower bound on the fixed 3/4-power wheel expression at every admissible k."
+    },
+    "factoring-fips-speedup": {
+      "rel_dir": "fa/factoring-fips-speedup",
+      "sha256": "e796a284b602790ec116d25f5cdee00b209af4ab531a436b657eae36d1c7bea5",
+      "value_exact": "1002001/3072",
+      "value_float": 326.1722005208333,
+      "value_display": "1002001/3072 (Locked wheel multiplier)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "For W=30030, phi(W)=5760 exactly. The locked algebraic expression 12*(W/phi(W))^2 equals 1002001/3072. No timing or end-to-end algorithmic speedup is claimed."
     },
     "fiori-kadiri-swidinsky-pnt": {
       "rel_dir": "fiori-kadiri-swidinsky-pnt",
