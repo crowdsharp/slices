@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:09:29Z",
-  "manifest_sha256": "513c873428f37e0e0617e3372c8e33ddc71cbfa2e04e88feb26bbf16d91b556d",
-  "slice_count": 101,
+  "generated_at": "2026-12-07T06:09:54Z",
+  "manifest_sha256": "1976d0bb3049396333392d87b705768af272cb25c6d9fb5451e3d593378aaa90",
+  "slice_count": 102,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1442,7 +1442,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "5f272b2",
       "notes": "The Wilson witness 13 is prime and 169 divides 12!+1."
     },
     "b42-colossally-abundant-2520-abundancy-26-7": {
@@ -1544,6 +1544,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "62a18f6",
       "notes": "Exact open-square prime-count floor 4 on 10 ≤ n ≤ 50. Reuses the Stage 2 upper-half prime plus three disjoint witnesses on 35 rows, and four direct witnesses on six rows. At n=11 the only primes are 127,131,137,139. Replaces #2280. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
+    },
+    "b44-overholt-factorial-primorial-log-excess-n10-to-20": {
+      "rel_dir": "ov/b44-overholt-factorial-primorial-log-excess-n10-to-20",
+      "sha256": "4a740992b3c8eb5f4c7961c00202195328eebfabe4424f376ae9aa603d371cdf",
+      "value_exact": "966129/1000000",
+      "value_float": 0.966129,
+      "value_display": "966129/1000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "For every n from 10 to 20 the factorial-primorial log margin is at least 0.966129. A finite rational ratio bound and an explicit exponential-series inequality certify the logarithms."
     },
     "b44-wheel-2310-coprime-density-exact": {
       "rel_dir": "wh/b44-wheel-2310-coprime-density-exact",
