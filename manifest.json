@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:59:01Z",
-  "manifest_sha256": "9578627f3e5c1cff2218129ca944299d55cbb172dd6bd5e22ee295eed7870f89",
-  "slice_count": 78,
+  "generated_at": "2026-12-07T03:59:32Z",
+  "manifest_sha256": "75e2a670a6222ea738a29ac7524b35fd4f193ccec751465442cafa220dd2da4e",
+  "slice_count": 79,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -142,7 +142,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "ceeef4a",
       "notes": "Strong induction proves 6 times the number of excluded integers through N is at most N. Split the exclusions into multiples of four coming from N/4 and the residue class 7 mod 8. This implies the locked density lower bound."
     },
     "b21-oppermann-rh-gap-criterion": {
@@ -624,6 +624,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-waring-lower-bound-formula": {
+      "rel_dir": "wa/b23-waring-lower-bound-formula",
+      "sha256": "82ace72645587714a920b391e084d9e67322c11c398c54173f8cd2e302ec01c8",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "Exact Euler–Waring lower bound for every k ≥ 1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 81,
+      "source_kb": 6.9,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The witness lies below 3^k. Counting the ones and twos in any representation gives the locked universal lower bound. Lean 4.36.0, lake build with --trust=0 and the three standard axioms."
     },
     "b24-brocard-brown-3-solutions": {
       "rel_dir": "slices/b24-brocard-brown-3-solutions",

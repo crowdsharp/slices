@@ -1,0 +1,17 @@
+{
+  "slug": "b23-waring-lower-bound-formula",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "Exact Euler–Waring lower bound for every k ≥ 1",
+  "notes": "The witness lies below 3^k. Counting the ones and twos in any representation gives the locked universal lower bound. Lean 4.36.0, lake build with --trust=0 and the three standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82ace72645587714a920b391e084d9e67322c11c398c54173f8cd2e302ec01c8",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
