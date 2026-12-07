@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:09:16Z",
-  "manifest_sha256": "aee99116c4631db29cfc527ef34f21aa8531ae3903e4c1c8af12b91d74d38414",
-  "slice_count": 100,
+  "generated_at": "2026-12-07T06:09:29Z",
+  "manifest_sha256": "513c873428f37e0e0617e3372c8e33ddc71cbfa2e04e88feb26bbf16d91b556d",
+  "slice_count": 101,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1202,7 +1202,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "715b0a2",
       "notes": "Factor m squared minus one. Since four cannot divide both neighbors m-1 and m+1, at least one of the two valuations is at most one."
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
@@ -1424,6 +1424,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "4ee398b",
       "notes": "Every strict upper half for 2 ≤ n ≤ 50 contains an explicitly certified prime. The paired theorem incorporates the Stage 1 lower-half count. At n=2 the upper half contains just 5. Replaces #2279. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
+    },
+    "b40-wilson-second-prime-13-upper": {
+      "rel_dir": "wi/b40-wilson-second-prime-13-upper",
+      "sha256": "28fea25fa92980ba14533db886c71ec7122d84b69a4dd6c196d5ea9580bc5eb3",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The Wilson witness 13 is prime and 169 divides 12!+1."
     },
     "b42-colossally-abundant-2520-abundancy-26-7": {
       "rel_dir": "co/b42-colossally-abundant-2520-abundancy-26-7",
