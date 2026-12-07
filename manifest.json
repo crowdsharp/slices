@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T07:53:05Z",
-  "manifest_sha256": "ee7f69afac47083a70d2b021f047fb75eeb8561bd69fbe3dcb188a8f78343bac",
-  "slice_count": 114,
+  "generated_at": "2026-12-07T07:53:24Z",
+  "manifest_sha256": "78faea00ffb24ccc45950a6c77167b43739a448675709ed2bc976795dd4b32f5",
+  "slice_count": 115,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -325,6 +325,26 @@
       "git_commit": "7bda518",
       "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
     },
+    "b21-stieltjes-gamma5-width": {
+      "rel_dir": "st/b21-stieltjes-gamma5-width",
+      "sha256": "44453a231fd453d806eb1eb678c918cfaafb3bd851ebb63506f02e1f32848b0e",
+      "value_exact": "1/500000000000",
+      "value_float": 2e-12,
+      "value_display": "1/500000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 113,
+      "source_kb": 9.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+    },
     "b21-stieltjes-gamma6-width": {
       "rel_dir": "st/b21-stieltjes-gamma6-width",
       "sha256": "7dc115e893cde8d5966e946d07b84c4cf989dd034f3b371df5d4e56db62e6aff",
@@ -342,7 +362,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "a78f649",
       "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
     },
     "b21-twin-prime-c2-width": {
