@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-06T23:28:49Z",
-  "manifest_sha256": "bebb9b3dc7fda923a5f8d26ae09520416f9dcea319455fe4224853f261b0bf22",
-  "slice_count": 54,
+  "generated_at": "2026-12-07T00:03:15Z",
+  "manifest_sha256": "a93cdf048c6eb7d98ab1f9e6a23fd5527bff5b9188758b3d275cb2acb5643931",
+  "slice_count": 55,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -62,7 +62,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-06",
-      "git_commit": "",
+      "git_commit": "8abdd7f",
       "notes": "Verified 1.000001 bound via Mathlib PNT on Lean v4.36.0 (0 sorry, standard axioms)"
     },
     "b21-oppermann-rh-gap-criterion": {
@@ -204,6 +204,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-erdos-straus-prime-reduction": {
+      "rel_dir": "er/b23-erdos-straus-prime-reduction",
+      "sha256": "dc2e7b3a1d614e48ab629d646d4380ee2da72557e1041d260bf020b49f20fe15",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "All n ≥ 2 reduced to primes (exact)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "For n ≥ 2, choose a prime divisor p and write n = p·k with k > 0. Dividing the assumed identity for p by k gives the positive denominators x·k, y·k, z·k for n. This certifies the exact threshold 2. Verified locally with Lean v4.36.0 and --trust=0."
     },
     "b23-euler-powers-elkies-k4": {
       "rel_dir": "slices/b23-euler-powers-elkies-k4",

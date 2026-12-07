@@ -1,0 +1,17 @@
+{
+  "slug": "b23-erdos-straus-prime-reduction",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "All n ≥ 2 reduced to primes (exact)",
+  "notes": "For n ≥ 2, choose a prime divisor p and write n = p·k with k > 0. Dividing the assumed identity for p by k gives the positive denominators x·k, y·k, z·k for n. This certifies the exact threshold 2. Verified locally with Lean v4.36.0 and --trust=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dc2e7b3a1d614e48ab629d646d4380ee2da72557e1041d260bf020b49f20fe15",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}
