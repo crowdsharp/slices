@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T02:34:31Z",
-  "manifest_sha256": "ea348b624c58fd2574a5467fe7cfb7956a9baa6936a97592d3e91b27a4f400f1",
-  "slice_count": 58,
+  "generated_at": "2026-12-07T02:53:29Z",
+  "manifest_sha256": "e106b89e7f4479e1bbb99a48ce6731261d6ef073c6fda9fe71b9665d2272165b",
+  "slice_count": 59,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -122,7 +122,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "981220c",
       "notes": "Standalone Lean v4.36.0 proof of convergence and rational enclosure using directed integer rounding through 800 and a telescoping tail. The target_bound export uses only standard axioms."
     },
     "b22-carmichael-chernick-universal": {
@@ -224,6 +224,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-lagarias-harmonic-elem-n60": {
+      "rel_dir": "la/b22-lagarias-harmonic-elem-n60",
+      "sha256": "2292d5cc9017a99ea106eddd5eb5d1a11145054729b8643a14a9629b61453c4a",
+      "value_exact": "256",
+      "value_float": 256.0,
+      "value_display": "256 (all n from 1 through 256)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 202,
+      "source_kb": 14.6,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Monotonicity of harmonic numbers and rational bounds for exp and log certify consecutive blocks. The kernel checks divisor sums for every n in [1,256]. The rational log lemma is credited in source to Jonas Whidden. Lean 4.36.0, standard axioms only."
     },
     "b22-robin-colossally-abundant-reduction": {
       "rel_dir": "ro/b22-robin-colossally-abundant-reduction",
