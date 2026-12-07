@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:10:24Z",
-  "manifest_sha256": "1f3c6f91366b43bba5509001444cd6190aa374bc0ce8957879aff019d7ca89e9",
-  "slice_count": 104,
+  "generated_at": "2026-12-07T06:10:39Z",
+  "manifest_sha256": "100a1e0f6dc762d68d5bde82ba4050cc7dbb4f89e0824903574fe17b68df0b50",
+  "slice_count": 105,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1185,6 +1185,26 @@
       "git_commit": "be2dbff",
       "notes": "Kernel-checked recursive prime cut certificate and explicit distinct prime factor assignments for every qualifying interval through 4096."
     },
+    "b34-brocard-brown-pairs-count-le-20": {
+      "rel_dir": "br/b34-brocard-brown-pairs-count-le-20",
+      "sha256": "ebaca7fa3b6e54e94e44d9e1e5ab0002144a804ba6e9c91be8eccf4fa1e9990c",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Counted exactly three Brown bases through n=20 by checking the integer square root of n!+1."
+    },
     "b34-brocard-legendre-2adic-diff-factors": {
       "rel_dir": "br/b34-brocard-legendre-2adic-diff-factors",
       "sha256": "2435ee262d9a3ea890a1c9441616324d13449d7958e9aaefd55735692ec5a2b6",
@@ -1302,7 +1322,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "2c2128d",
       "notes": "Explicit Brown pair n=7, m=71."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {

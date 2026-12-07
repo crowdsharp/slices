@@ -1,0 +1,17 @@
+{
+  "slug": "b34-brocard-brown-pairs-count-le-20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Counted exactly three Brown bases through n=20 by checking the integer square root of n!+1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb66ed36af7198cadb5f1bfdbfe019d2474241d9fde606a9f50d33e86657d915",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}
