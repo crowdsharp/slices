@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T16:49:52Z",
-  "manifest_sha256": "f00833f45e05fe6d6ec24f57b1a6a622e32e730897a28d9968063cee84d3bfed",
-  "slice_count": 136,
+  "generated_at": "2026-12-07T16:59:58Z",
+  "manifest_sha256": "11a5c6180f0f437552cb6d7ac5752b46130ad0d17db6391733561f3f7d4476a2",
+  "slice_count": 137,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1562,7 +1562,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "a3c01be",
       "notes": "Formalizes the Erdos-Rado induction. A maximum disjoint subfamily gives a hitting set; a sufficiently large fiber comes from counting incidences, and erasing its common point preserves distinctness. Lean 4.36.0, standard axioms only."
     },
     "b33-grimm-prime-power-exclusion-span": {
@@ -1864,6 +1864,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "de9aa11",
       "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor."
+    },
+    "b39-sunflower-4petal-2uniform-graph-pack-lower": {
+      "rel_dir": "su/b39-sunflower-4petal-2uniform-graph-pack-lower",
+      "sha256": "1eeecc6a608eb17d073b406451c1ddd5c3b81c606dc96773c0a378a96be5ae2c",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Extend the Stage 1 six-edge witness by the three edges from 7 to 1, 2, 4 and by edge 3–5. Lean checks all four-edge subfamilies."
     },
     "b39-sylvester-schur-gpf-ratio-n50-lower": {
       "rel_dir": "sy/b39-sylvester-schur-gpf-ratio-n50-lower",
