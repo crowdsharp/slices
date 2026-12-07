@@ -1,0 +1,17 @@
+{
+  "slug": "b26-lagarias-elementary-threshold",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "131072",
+  "value_display": "131072 (every integer from 1 through 131072)",
+  "notes": "Extends the verified Stage 2 prefix through 512. Above 512, eight rational log bounds for harmonic numbers combine with kernel-checked abundancy bands. Reuses the smooth-number sieve from the CrowdSharp colossally abundant reduction donor, record 2254.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b1da4c302aa846d44e06c90bb2f37c6ee1c9753143eaf6ac012c8fad0ba9f0bc",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 131072.0
+}
