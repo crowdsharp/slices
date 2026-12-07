@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:16:05Z",
-  "manifest_sha256": "c12f1cffa654c69938a0a228fd476025bb0963e6769b01c1255251c55d6a2921",
-  "slice_count": 130,
+  "generated_at": "2026-12-07T15:16:44Z",
+  "manifest_sha256": "758b27c14dac3068ab59d2a5476b506944f827c14434243850968083cce7f304",
+  "slice_count": 131,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1542,7 +1542,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "05b13a2",
       "notes": "First hit of 1 at step 111 from 27, with every earlier iterate checked."
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
@@ -1684,6 +1684,26 @@
       "recorded_date": "2026-12-06",
       "git_commit": "9ada6e4",
       "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
+    },
+    "b39-collatz-27-peak-altitude-9232-lower": {
+      "rel_dir": "co/b39-collatz-27-peak-altitude-9232-lower",
+      "sha256": "3caf7164b17fbd8244670080868703988f5d235686016177cff525e77891c60e",
+      "value_exact": "9232",
+      "value_float": 9232.0,
+      "value_display": "9232/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The peak 9232 occurs at step 77; every earlier and later iterate through step 111 is at most 9232."
     },
     "b39-grimm-injective-matching-span-114-to-126": {
       "rel_dir": "gr/b39-grimm-injective-matching-span-114-to-126",
