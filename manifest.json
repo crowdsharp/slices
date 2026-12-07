@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:02:51Z",
-  "manifest_sha256": "5e038ebd513aa772ae8500d199538f4f2a5ec402c4a7836a7dc8f07e6eb08690",
-  "slice_count": 138,
+  "generated_at": "2026-12-07T17:11:55Z",
+  "manifest_sha256": "b39220f9780571708042435caf418db6a48e2a7abb5c83943633b7a942f15051",
+  "slice_count": 139,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1702,7 +1702,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "3ea0690",
       "notes": "Uniform analytic bound for every positive width. The tangent inequality for log gives a global maximum at e*sqrt(2)*log(2), bounded by 1.750577 using rational estimates."
     },
     "b36-grimm-114-to-126-distinct-primes-lower": {
@@ -1744,6 +1744,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "1362c14",
       "notes": "Distinct prime assignments on maximal composite runs give a cardinality lower bound on their prime supply, reusing the verified 114..126 assignment."
+    },
+    "b36-sunflower-free-3uniform-3petal-pack-lower": {
+      "rel_dir": "su/b36-sunflower-free-3uniform-3petal-pack-lower",
+      "sha256": "245919db641f21fb17a864c6491fdce6cc730a3267d3760184d0ccc2e4922c2a",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Two disjoint copies of the intersecting 10-triple family used in the six-point challenge. The full 20-member construction is checked by the Lean kernel."
     },
     "b37-brocard-factorial-square-distance-n8-to-25": {
       "rel_dir": "br/b37-brocard-factorial-square-distance-n8-to-25",
