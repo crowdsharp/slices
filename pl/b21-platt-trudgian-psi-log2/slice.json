@@ -1,0 +1,17 @@
+{
+  "slug": "b21-platt-trudgian-psi-log2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/1000000",
+  "value_display": "1/1000000",
+  "notes": "Unconditional Euler-Cell Mangoldt bound, with a concrete sufficient threshold defined from the donor coefficient. This is the eventual bound in the locked predicate. No claim at the literature's fixed starting height.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6155f677d497a128d7e12e11d2b30a16153f5f760ff729126a583766cef677fc",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-06
+}

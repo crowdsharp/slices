@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T08:00:11Z",
-  "manifest_sha256": "829680e62b4855b0b7f351ffc8d6bcafbf41c25ccf8520105cf3c4e8f41094c0",
-  "slice_count": 116,
+  "generated_at": "2026-12-07T08:01:26Z",
+  "manifest_sha256": "5bff470ea56447275bdeb5dbbf2a4dd6a29a17542c3d27d772e667f0e935c33d",
+  "slice_count": 117,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245,6 +245,26 @@
       "git_commit": "bf9ed61",
       "notes": "Formal gap-to-Oppermann reduction using the index of the next prime."
     },
+    "b21-platt-trudgian-psi-log2": {
+      "rel_dir": "pl/b21-platt-trudgian-psi-log2",
+      "sha256": "f43bac94648750d5d8c6b217104f11440255682b65d5d10c8f37f616bb10fa88",
+      "value_exact": "1/1000000",
+      "value_float": 1e-06,
+      "value_display": "1/1000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 6270,
+      "source_kb": 284.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Unconditional Euler-Cell Mangoldt bound, with a concrete sufficient threshold defined from the donor coefficient. This is the eventual bound in the locked predicate. No claim at the literature's fixed starting height."
+    },
     "b21-platt-trudgian-psi-log3": {
       "rel_dir": "pl/b21-platt-trudgian-psi-log3",
       "sha256": "d805f8456317883b19f06e1b84843ac29cdc1f426466d5816c43024f0bf6af78",
@@ -262,7 +282,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "3d449f2",
       "notes": "Unconditional Euler-Cell Mangoldt bound, with a concrete sufficient threshold defined from the donor coefficient. This is the eventual bound in the locked predicate. No claim at the literature's fixed starting height."
     },
     "b21-prime-gap-bertrand-elem": {
