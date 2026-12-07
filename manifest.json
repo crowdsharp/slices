@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:10:25Z",
-  "manifest_sha256": "89868d885c15df71c1efbecea3d6e74985ede30d03980346f9abc24921f7681a",
-  "slice_count": 124,
+  "generated_at": "2026-12-07T15:10:44Z",
+  "manifest_sha256": "f664f79ba5f5f2e9116172a22f3067301dd4a731e7fb5173a863fd46b1dc289c",
+  "slice_count": 125,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1742,7 +1742,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "f0fe557",
       "notes": "Four accelerated steps at each of the sixteen starts 1600+r, with the resulting comparison count checked by the Lean kernel."
     },
     "b40-brocard-min-sq-gap-n8-to-15": {
@@ -1844,6 +1844,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "330a1ca",
       "notes": "Exact kernel evaluation gives σ(2520) = 9360, hence abundancy 26/7. Reuses the divisor-set identity from the Stage 2 Robin window."
+    },
+    "b42-terras-mod16-6step-glide-classes-13": {
+      "rel_dir": "te/b42-terras-mod16-6step-glide-classes-13",
+      "sha256": "fa91029e23703110a1796a3ecfc8a2bd97219dc4e843670312bc76d7b095dbf8",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 192,
+      "source_kb": 9.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Thirteen explicit residue classes. Symbolic affine trajectories valid for every m≥1, using the Stage 1 iterate recurrence."
     },
     "b43-grimm-matching-114-to-126-min-max-prime": {
       "rel_dir": "gr/b43-grimm-matching-114-to-126-min-max-prime",
