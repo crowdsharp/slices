@@ -1,0 +1,17 @@
+{
+  "slug": "b23-sunflower-abbott-hanson-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Use one element from each of w disjoint pairs. Two different binary choices disagree on a coordinate, where the third choice agrees with exactly one; the three pairwise intersections cannot coincide. Verified under Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50570eb797928a19a7f11a4ff7caf90bbe53f24394a2853c4613b3a8faa7ba9e",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

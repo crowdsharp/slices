@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:48:59Z",
-  "manifest_sha256": "f331dbfdb41cb024d97ca575c422405776f33af19d6d0ca79e9764b5ce422dfb",
-  "slice_count": 146,
+  "generated_at": "2026-12-07T17:50:20Z",
+  "manifest_sha256": "600e4ac10d326f3c223187691df09b672bfb2ca20681fa716272b3fcc02b6b44",
+  "slice_count": 147,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -945,6 +945,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b23-sunflower-abbott-hanson-lower": {
+      "rel_dir": "su/b23-sunflower-abbott-hanson-lower",
+      "sha256": "50570eb797928a19a7f11a4ff7caf90bbe53f24394a2853c4613b3a8faa7ba9e",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 91,
+      "source_kb": 7.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Use one element from each of w disjoint pairs. Two different binary choices disagree on a coordinate, where the third choice agrees with exactly one; the three pairwise intersections cannot coincide. Verified under Lean 4.36.0."
+    },
     "b23-sunflower-erdos-rado-k-fact": {
       "rel_dir": "su/b23-sunflower-erdos-rado-k-fact",
       "sha256": "9079d289035052d74940a02d76767ef178479ad159075f5703f21d3d7f912953",
@@ -962,7 +982,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "b219e1e",
       "notes": "Uses the verified Stage 2 classical factorial induction, with a real-cast and conclusion adapter to the locked benchmark."
     },
     "b23-waring-lagrange-g2-4": {
