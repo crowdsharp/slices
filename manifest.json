@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T23:57:30Z",
-  "manifest_sha256": "bc14542e6364535e9c2fae46373d279e2411661135d75d8f336b87e07a9e6420",
-  "slice_count": 148,
+  "generated_at": "2026-12-07T23:57:52Z",
+  "manifest_sha256": "b7d7c6be3ce00fe4ede5f5f94bb66446745b75b10016a2eb4428b608b3be0fc0",
+  "slice_count": 149,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -262,7 +262,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "c01bfe4",
       "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
     },
     "b21-grimm-elementary-small-k": {
@@ -464,6 +464,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "a78f649",
       "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+    },
+    "b21-strongly-carefree-k2-width": {
+      "rel_dir": "st/b21-strongly-carefree-k2-width",
+      "sha256": "c0edf702083d529cdcb6d3500f8ac175647b82503b21f42825409daf896973bf",
+      "value_exact": "1/10000000000",
+      "value_float": 1e-10,
+      "value_display": "0.0000000001",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 110,
+      "source_kb": 8.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
     },
     "b21-twin-prime-c2-width": {
       "rel_dir": "tw/b21-twin-prime-c2-width",
