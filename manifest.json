@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:31:32Z",
-  "manifest_sha256": "5ba57154d76309d07ef6434c53bc99cb043402bf2ecb4ca16482738af0ba33bb",
-  "slice_count": 82,
+  "generated_at": "2026-12-07T04:31:45Z",
+  "manifest_sha256": "971c060a16c093a2564d29510694627a4c61165c61dd6f9a97e2d141f4fd6648",
+  "slice_count": 83,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1082,7 +1082,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "7c4aef6",
       "notes": "All 13 positions admit distinct prime divisors. The assignment starts at 114 and ends at 126; 13 attains the explicit span cap."
     },
     "b39-lagarias-rh-slack-per-n-2-to-200": {
@@ -1164,6 +1164,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "330a1ca",
       "notes": "Exact kernel evaluation gives σ(2520) = 9360, hence abundancy 26/7. Reuses the divisor-set identity from the Stage 2 Robin window."
+    },
+    "b43-grimm-matching-114-to-126-min-max-prime": {
+      "rel_dir": "gr/b43-grimm-matching-114-to-126-min-max-prime",
+      "sha256": "a96ed09d85cf68fc1f282790acb841e354241f46875e2ed8b30ebcad8127f3a0",
+      "value_exact": "59",
+      "value_float": 59.0,
+      "value_display": "59",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Explicit injective assignment on [114,126], using primes at most 59."
     },
     "b44-brocard-primes-between-odd-prime-squares-p31": {
       "rel_dir": "br/b44-brocard-primes-between-odd-prime-squares-p31",
