@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T07:51:47Z",
-  "manifest_sha256": "73cfc0c2570421375ed25c979ac7d6fc08cbde27eff8a39c2fc0c55aa552e72f",
-  "slice_count": 111,
+  "generated_at": "2026-12-07T07:52:06Z",
+  "manifest_sha256": "d4a13132625ab77b6ff70320475465e3bd85f266450c998b94f9d1c5ed3c267f",
+  "slice_count": 112,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -265,6 +265,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b21-stieltjes-gamma3-width": {
+      "rel_dir": "st/b21-stieltjes-gamma3-width",
+      "sha256": "3f4424df9fef28786dbb63b9ffe8275c27d6004ece97e7410dfbd798da90ceed",
+      "value_exact": "1/500000000000",
+      "value_float": 2e-12,
+      "value_display": "1/500000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 113,
+      "source_kb": 9.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+    },
     "b21-stieltjes-gamma4-width": {
       "rel_dir": "st/b21-stieltjes-gamma4-width",
       "sha256": "f0441786d4fcde2d95ec7ae99ceba80616bd1017f459f69b07da484bb4d78c8b",
@@ -282,7 +302,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "7bda518",
       "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
     },
     "b21-twin-prime-c2-width": {
