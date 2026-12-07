@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:47:31Z",
-  "manifest_sha256": "a970d6b9069295fe7d540904b14ef1d587714b985105df00b2935299e2da5804",
-  "slice_count": 145,
+  "generated_at": "2026-12-07T17:48:59Z",
+  "manifest_sha256": "f331dbfdb41cb024d97ca575c422405776f33af19d6d0ca79e9764b5ce422dfb",
+  "slice_count": 146,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -945,6 +945,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b23-sunflower-erdos-rado-k-fact": {
+      "rel_dir": "su/b23-sunflower-erdos-rado-k-fact",
+      "sha256": "9079d289035052d74940a02d76767ef178479ad159075f5703f21d3d7f912953",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 158,
+      "source_kb": 10.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Uses the verified Stage 2 classical factorial induction, with a real-cast and conclusion adapter to the locked benchmark."
+    },
     "b23-waring-lagrange-g2-4": {
       "rel_dir": "slices/b23-waring-lagrange-g2-4",
       "sha256": "1b3349612f1f398546a54fbe97a50d2b2210a5e086e0396bd0b6b8c52316816b",
@@ -1482,7 +1502,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "a174d90",
       "notes": "A vertex of degree at least r gives a star; otherwise Vizing gives at most r color classes, one of which has a matching of size r once the edge count exceeds r^2. The edge-coloring formalization is by Juan Pablo Traverso Gianini, bundled from LeanPool (Apache-2.0)."
     },
     "b30-capset-f3-dim4-exact-20": {
