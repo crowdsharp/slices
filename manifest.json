@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T14:16:18Z",
-  "manifest_sha256": "957a3ce61c956e70b22d267537244240bf439851f082fa3160bd5d74d71f04d6",
-  "slice_count": 123,
+  "generated_at": "2026-12-07T15:10:25Z",
+  "manifest_sha256": "89868d885c15df71c1efbecea3d6e74985ede30d03980346f9abc24921f7681a",
+  "slice_count": 124,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1362,7 +1362,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "ec92df3",
       "notes": "The exact Dirichlet hyperbola identity follows by counting two transposed strips with their square overlap. Floor inequalities, harmonic enclosures and the logarithm tangent bound give the all-integer constant 4."
     },
     "b30-erdos-straus-mod24-covered-classes": {
@@ -1724,6 +1724,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "be7648c",
       "notes": "Finite prime and offset certificates give 5p ≥ 7k for every admissible k,n. Equality is attained at k=n=5."
+    },
+    "b39-terras-mod16-4step-contracting-classes": {
+      "rel_dir": "te/b39-terras-mod16-4step-contracting-classes",
+      "sha256": "3dbafae5cc1d10753da2915037cfe3cf98b89a86a5319e8b202fe3e4c7787338",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Four accelerated steps at each of the sixteen starts 1600+r, with the resulting comparison count checked by the Lean kernel."
     },
     "b40-brocard-min-sq-gap-n8-to-15": {
       "rel_dir": "br/b40-brocard-min-sq-gap-n8-to-15",
