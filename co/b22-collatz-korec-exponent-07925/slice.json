@@ -1,0 +1,17 @@
+{
+  "slug": "b22-collatz-korec-exponent-07925",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "792481251/1000000000",
+  "value_display": "792481251/1000000000",
+  "notes": "Natural-density-one descent with theta just above log(3)/log(4). Uses M. Sharpe's MIT parity and growth lemmas (github.com/msharpe248/collatz), tilted binomial counting and dyadic summation. This is a power bound for orbit values, not the exponent of an exceptional counting function.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8743609508820b029fd7e7de6ef926d1af473fa155012948070555ac41f861e2",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.792481251
+}

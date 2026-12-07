@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:36:38Z",
-  "manifest_sha256": "e83a9790a129a5f7ea39add3f60faf34470a870229690ab7baeb35575c4a6f5b",
-  "slice_count": 132,
+  "generated_at": "2026-12-07T15:40:15Z",
+  "manifest_sha256": "64c4bade1de06347803de52770b389158934cce402f4e40ad13ac39ccb5f4660",
+  "slice_count": 133,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -505,6 +505,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b22-collatz-korec-exponent-07925": {
+      "rel_dir": "co/b22-collatz-korec-exponent-07925",
+      "sha256": "b94db5375228b460d38743cf923ae7a1451126f4e6889c74c8fb2a31589147c7",
+      "value_exact": "792481251/1000000000",
+      "value_float": 0.792481251,
+      "value_display": "792481251/1000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1501,
+      "source_kb": 62.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Natural-density-one descent with theta just above log(3)/log(4). Uses M. Sharpe's MIT parity and growth lemmas (github.com/msharpe248/collatz), tilted binomial counting and dyadic summation. This is a power bound for orbit values, not the exponent of an exceptional counting function."
+    },
     "b22-collatz-stopping-time-mod4": {
       "rel_dir": "slices/b22-collatz-stopping-time-mod4",
       "sha256": "4c574da6ff987cff77cd93a1e039ffdc3708cc1983c6423f418e59ffe23805e9",
@@ -542,7 +562,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "ec0c9c2",
       "notes": "Terras density 1 for the ordinary map. M. Sharpe's MIT-licensed Collatz.Terras finite binomial window estimate (github.com/msharpe248/collatz) is combined with a dyadic density argument and an accelerated-to-ordinary orbit bridge."
     },
     "b22-divisor-elementary-sqrt": {
