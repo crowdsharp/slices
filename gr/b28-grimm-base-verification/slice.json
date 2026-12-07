@@ -1,0 +1,17 @@
+{
+  "slug": "b28-grimm-base-verification",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4096",
+  "value_display": "4096",
+  "notes": "Standalone verified Grimm assignments for every composite block with endpoints in [2,4096]. Reuses a balanced interval certificate and an explicit distinct prime factor assignment per maximal composite run.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a37d63cc805140feacd3dc96c5858df63193bd322267695b41b27070388b9e08",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4096.0
+}
