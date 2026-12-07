@@ -1,0 +1,17 @@
+{
+  "slug": "tme-chebyshev-psi-diff-short",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "99999/100000",
+  "value_display": "99999/100000",
+  "notes": "Standalone from Weeks's local Euler-Cell PNT donor. On sufficiently large x, the relative error in each Mangoldt prefix sum is at most 10^-6 / log(x)^2. Subtracting prefix sums gives the short-interval coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ae652c91f554f71d57b4e4712ee3cd42fc98170dad6ad290ef5ab7259b58ed3f",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.99999
+}

@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T08:01:26Z",
-  "manifest_sha256": "5bff470ea56447275bdeb5dbbf2a4dd6a29a17542c3d27d772e667f0e935c33d",
-  "slice_count": 117,
+  "generated_at": "2026-12-07T08:02:40Z",
+  "manifest_sha256": "cc961b3cf0fe1f5afa04df41ef223f300e296c3f67c0521936ef5e6f174c7957",
+  "slice_count": 118,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -262,7 +262,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "a77da3a",
       "notes": "Unconditional Euler-Cell Mangoldt bound, with a concrete sufficient threshold defined from the donor coefficient. This is the eventual bound in the locked predicate. No claim at the literature's fixed starting height."
     },
     "b21-platt-trudgian-psi-log3": {
@@ -2344,6 +2344,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": ""
+    },
+    "tme-chebyshev-psi-diff-short": {
+      "rel_dir": "tm/tme-chebyshev-psi-diff-short",
+      "sha256": "f0c268b7eab685065abd38caf0f63c8eb3efb363927fd9f2ff3773ae27d02c0f",
+      "value_exact": "99999/100000",
+      "value_float": 0.99999,
+      "value_display": "99999/100000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 6328,
+      "source_kb": 287.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Standalone from Weeks's local Euler-Cell PNT donor. On sufficiently large x, the relative error in each Mangoldt prefix sum is at most 10^-6 / log(x)^2. Subtracting prefix sums gives the short-interval coefficient."
     }
   },
   "summit_slices": {}
