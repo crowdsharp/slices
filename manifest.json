@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T14:06:16Z",
-  "manifest_sha256": "628a419e892243b4767f76f4981645270af9754f3dc94c8b5877e28c1f12a66e",
-  "slice_count": 121,
+  "generated_at": "2026-12-07T14:14:33Z",
+  "manifest_sha256": "ce68b6225a0a0d3ad34cf77b820c1b183d67b98d8c8544c08e8b32a86bbf161c",
+  "slice_count": 122,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1425,6 +1425,26 @@
       "git_commit": "7540478",
       "notes": "Finite Grimm prefix through 4096 via a recursive cover with explicit injective prime assignments."
     },
+    "b32-divisor-sum-d2-exact-100": {
+      "rel_dir": "di/b32-divisor-sum-d2-exact-100",
+      "sha256": "464fd63f8764336fca1a069d7d3b0c5b1f28359978fedcf2c76b3a5bdb2778ed",
+      "value_exact": "482",
+      "value_float": 482.0,
+      "value_display": "482 (exact divisor sum at 100)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 checks the natural divisor sum equals 482, then casts the equality to the locked real lower bound."
+    },
     "b33-grimm-prime-power-exclusion-span": {
       "rel_dir": "gr/b33-grimm-prime-power-exclusion-span",
       "sha256": "24305f16c901db0e4401828cc70b2a67b169f46c2e961953fcaf281a067b1655",
@@ -1982,7 +2002,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "cb63999",
       "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N."
     },
     "bt-shift-y50": {

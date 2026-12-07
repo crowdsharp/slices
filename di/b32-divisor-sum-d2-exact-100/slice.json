@@ -1,0 +1,17 @@
+{
+  "slug": "b32-divisor-sum-d2-exact-100",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "482",
+  "value_display": "482 (exact divisor sum at 100)",
+  "notes": "Lean 4.36.0 checks the natural divisor sum equals 482, then casts the equality to the locked real lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "464fd63f8764336fca1a069d7d3b0c5b1f28359978fedcf2c76b3a5bdb2778ed",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 482.0
+}
