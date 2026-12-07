@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:08:42Z",
-  "manifest_sha256": "d30834f0803631256d8ae8210adb564a691930568d9f5ffaa8819cf953c40c9d",
-  "slice_count": 98,
+  "generated_at": "2026-12-07T06:08:57Z",
+  "manifest_sha256": "772cf1bb359728361b8409429648b6fab9190d8bf974c9ddd57912fb8708abf7",
+  "slice_count": 99,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -722,7 +722,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "2e9f6f9",
       "notes": "Since 6! divides n! for every n >= 6, any Brown square is 1 modulo 720."
     },
     "b24-congruent-number-5-6-7-witness": {
@@ -1244,6 +1244,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "1362c14",
       "notes": "Distinct prime assignments on maximal composite runs give a cardinality lower bound on their prime supply, reusing the verified 114..126 assignment."
+    },
+    "b37-brocard-factorial-square-distance-n8-to-25": {
+      "rel_dir": "br/b37-brocard-factorial-square-distance-n8-to-25",
+      "sha256": "b1409159bceff6fc73c7c9de3bd31356392ffcd382dcae0372cac4e25aff0759",
+      "value_exact": "80",
+      "value_float": 80.0,
+      "value_display": "80",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 6.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Reuse the Stage 1 square-gap bound through 15 and kernel-check the consecutive-square brackets through 25."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",

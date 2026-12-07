@@ -1,0 +1,17 @@
+{
+  "slug": "b37-brocard-factorial-square-distance-n8-to-25",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "80",
+  "value_display": "80",
+  "notes": "Reuse the Stage 1 square-gap bound through 15 and kernel-check the consecutive-square brackets through 25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b87ef19cd32fe17669afb9253c1590d9ce7eae447b64d365f8e25e23838d17f0",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 80.0
+}
