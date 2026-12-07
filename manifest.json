@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:10:39Z",
-  "manifest_sha256": "100a1e0f6dc762d68d5bde82ba4050cc7dbb4f89e0824903574fe17b68df0b50",
-  "slice_count": 105,
+  "generated_at": "2026-12-07T06:44:22Z",
+  "manifest_sha256": "67305721e5a6db38d1c4c90bcd9cd7a54e79178b11d4185f5a0d035bf64005a7",
+  "slice_count": 106,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1065,6 +1065,26 @@
       "git_commit": "9da2e42",
       "notes": "All Brown bases with n >= 5 are 1 or 9 modulo 10, so the collection of violations is empty."
     },
+    "b28-brocard-no-other-n-le-100": {
+      "rel_dir": "br/b28-brocard-no-other-n-le-100",
+      "sha256": "9bfb9dd39d5ee744c62e323e9773cf6615dbde5f5560ff8b58d26b4c1c9af801",
+      "value_exact": "8192",
+      "value_float": 8192.0,
+      "value_display": "8192",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 304,
+      "source_kb": 170.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Server-sized retry after the worker timeout on #2962. Through n=8192 every n!+1 is excluded by the previous square gap or a verified modular non-square witness."
+    },
     "b28-grimm-base-verification": {
       "rel_dir": "gr/b28-grimm-base-verification",
       "sha256": "2859920c483eff7798ae4ef9dde4794470364056f4723fa1cdd48bfd924a6ba4",
@@ -1202,7 +1222,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0547066",
       "notes": "Counted exactly three Brown bases through n=20 by checking the integer square root of n!+1."
     },
     "b34-brocard-legendre-2adic-diff-factors": {
