@@ -1,0 +1,17 @@
+{
+  "slug": "b29-divisor-sum-hyperbola-exact",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4 √x for all positive integers",
+  "notes": "The exact Dirichlet hyperbola identity follows by counting two transposed strips with their square overlap. Floor inequalities, harmonic enclosures and the logarithm tangent bound give the all-integer constant 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ad0836d662d07d99e48402648649ae4586d09ad3407c640ff94fbddaff0ffe9d",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}
