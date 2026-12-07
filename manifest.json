@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T00:15:13Z",
-  "manifest_sha256": "661a3fea74b5d2ea9caa9e31733b4e47b78036703e3ac65ad4bda32ff8567e64",
-  "slice_count": 56,
+  "generated_at": "2026-12-07T01:06:01Z",
+  "manifest_sha256": "e3812d8962426bf6465709c896eb24b5c23e3d810ddaa803a387e48ec4e4c926",
+  "slice_count": 57,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -204,6 +204,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-robin-colossally-abundant-reduction": {
+      "rel_dir": "ro/b22-robin-colossally-abundant-reduction",
+      "sha256": "3704ad5e31f639fbc6adec34957f2860422220e2fe9f07adc2f6ba7bd5223d18",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "Exact reduction to colossally abundant numbers (1 = proved)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 479,
+      "source_kb": 25.2,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The harmonic bound gives a maximizer for the tangent objective. Tangent transfer carries a Robin failure to that maximizer. Finite comparisons with 55440 exclude maximizers at or below 5040. In the startup range, a prime factor at least 53 gives a uniform divisor-sum bound by multiplicativity; the remaining cases use direct kernel arithmetic. This shortens verification of record 2253. Clean local Lean 4.36.0 build with --trust=0."
     },
     "b23-erdos-straus-prime-reduction": {
       "rel_dir": "er/b23-erdos-straus-prime-reduction",
@@ -822,7 +842,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0b959d5",
       "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {

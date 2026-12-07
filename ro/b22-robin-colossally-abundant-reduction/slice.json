@@ -1,0 +1,17 @@
+{
+  "slug": "b22-robin-colossally-abundant-reduction",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "Exact reduction to colossally abundant numbers (1 = proved)",
+  "notes": "The harmonic bound gives a maximizer for the tangent objective. Tangent transfer carries a Robin failure to that maximizer. Finite comparisons with 55440 exclude maximizers at or below 5040. In the startup range, a prime factor at least 53 gives a uniform divisor-sum bound by multiplicativity; the remaining cases use direct kernel arithmetic. This shortens verification of record 2253. Clean local Lean 4.36.0 build with --trust=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3704ad5e31f639fbc6adec34957f2860422220e2fe9f07adc2f6ba7bd5223d18",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
