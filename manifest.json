@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T01:06:01Z",
-  "manifest_sha256": "e3812d8962426bf6465709c896eb24b5c23e3d810ddaa803a387e48ec4e4c926",
-  "slice_count": 57,
+  "generated_at": "2026-12-07T02:34:31Z",
+  "manifest_sha256": "ea348b624c58fd2574a5467fe7cfb7956a9baa6936a97592d3e91b27a4f400f1",
+  "slice_count": 58,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -104,6 +104,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b21-twin-prime-c2-width": {
+      "rel_dir": "tw/b21-twin-prime-c2-width",
+      "sha256": "dea547aca524ede963b174217933f778eda287868ac3102fb95bb7d9bd7f9d7e",
+      "value_exact": "20661/25000000",
+      "value_float": 0.00082644,
+      "value_display": "0.00082644",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 458,
+      "source_kb": 23.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Standalone Lean v4.36.0 proof of convergence and rational enclosure using directed integer rounding through 800 and a telescoping tail. The target_bound export uses only standard axioms."
     },
     "b22-carmichael-chernick-universal": {
       "rel_dir": "slices/b22-carmichael-chernick-universal",
@@ -222,7 +242,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "2e6d0f0",
       "notes": "The harmonic bound gives a maximizer for the tangent objective. Tangent transfer carries a Robin failure to that maximizer. Finite comparisons with 55440 exclude maximizers at or below 5040. In the startup range, a prime factor at least 53 gives a uniform divisor-sum bound by multiplicativity; the remaining cases use direct kernel arithmetic. This shortens verification of record 2253. Clean local Lean 4.36.0 build with --trust=0."
     },
     "b23-erdos-straus-prime-reduction": {

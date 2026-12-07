@@ -1,0 +1,17 @@
+{
+  "slug": "b21-twin-prime-c2-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20661/25000000",
+  "value_display": "0.00082644",
+  "notes": "Standalone Lean v4.36.0 proof of convergence and rational enclosure using directed integer rounding through 800 and a telescoping tail. The target_bound export uses only standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dea547aca524ede963b174217933f778eda287868ac3102fb95bb7d9bd7f9d7e",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.00082644
+}
