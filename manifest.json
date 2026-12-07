@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:07:06Z",
-  "manifest_sha256": "373b027aeb1c1e15ee95dd3c5b2dd26e6d031c3fa95cb4ed529c72f3b34509db",
-  "slice_count": 94,
+  "generated_at": "2026-12-07T06:07:40Z",
+  "manifest_sha256": "fcd0931c04ffc88defa394ef4a32ebf7915548d85a732548ae025fef0013b294",
+  "slice_count": 95,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1305,6 +1305,26 @@
       "git_commit": "b2f2cb6",
       "notes": "An explicit prime witness belongs to each strict lower half for 2 ≤ n ≤ 50. The interval (2,4) attains one."
     },
+    "b40-oppermann-upper-half-min-n2-to-50": {
+      "rel_dir": "op/b40-oppermann-upper-half-min-n2-to-50",
+      "sha256": "81055956a84eac57db413a4e0ec8ec96496b60db9bee6287e3bb8fa0c6eb20fa",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 167,
+      "source_kb": 8.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Every strict upper half for 2 ≤ n ≤ 50 contains an explicitly certified prime. The paired theorem incorporates the Stage 1 lower-half count. At n=2 the upper half contains just 5. Replaces #2279. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
+    },
     "b42-colossally-abundant-2520-abundancy-26-7": {
       "rel_dir": "co/b42-colossally-abundant-2520-abundancy-26-7",
       "sha256": "e3325eface4616f8cff217c0b0f377c0fd9f6c5ebac9c9a1a1ae1552e183f538",
@@ -1402,7 +1422,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "62a18f6",
       "notes": "Exact open-square prime-count floor 4 on 10 ≤ n ≤ 50. Reuses the Stage 2 upper-half prime plus three disjoint witnesses on 35 rows, and four direct witnesses on six rows. At n=11 the only primes are 127,131,137,139. Replaces #2280. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b44-wheel-2310-coprime-density-exact": {

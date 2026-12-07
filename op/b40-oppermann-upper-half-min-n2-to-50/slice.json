@@ -1,0 +1,17 @@
+{
+  "slug": "b40-oppermann-upper-half-min-n2-to-50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Every strict upper half for 2 ≤ n ≤ 50 contains an explicitly certified prime. The paired theorem incorporates the Stage 1 lower-half count. At n=2 the upper half contains just 5. Replaces #2279. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "81055956a84eac57db413a4e0ec8ec96496b60db9bee6287e3bb8fa0c6eb20fa",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
