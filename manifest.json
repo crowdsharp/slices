@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:08:27Z",
-  "manifest_sha256": "daf6d2d0afc9723d86ceffcc5475005ba1d8617cd8ae667b010622f6974e31de",
-  "slice_count": 80,
+  "generated_at": "2026-12-07T04:09:12Z",
+  "manifest_sha256": "6a8237c830de232be985414813dfe5d3b5074f8e6b5d989f6f2ec777bff81a34",
+  "slice_count": 81,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1122,7 +1122,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "b2f2cb6",
       "notes": "An explicit prime witness belongs to each strict lower half for 2 ≤ n ≤ 50. The interval (2,4) attains one."
     },
     "b42-colossally-abundant-2520-abundancy-26-7": {
@@ -1144,6 +1144,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "330a1ca",
       "notes": "Exact kernel evaluation gives σ(2520) = 9360, hence abundancy 26/7. Reuses the divisor-set identity from the Stage 2 Robin window."
+    },
+    "b44-brocard-primes-between-odd-prime-squares-p31": {
+      "rel_dir": "br/b44-brocard-primes-between-odd-prime-squares-p31",
+      "sha256": "958cb0661126ff73923419958d57c26b8adca8f9cbb4ff35eb4fc1508a68b4db",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Five explicit distinct primes in each admissible open square interval, checked against the locked predicate. The pair 3,5 attains five."
     },
     "b44-wheel-2310-coprime-density-exact": {
       "rel_dir": "wh/b44-wheel-2310-coprime-density-exact",
