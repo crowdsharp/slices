@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:49:59Z",
-  "manifest_sha256": "6c3f14e6ce539323af35afc252f828335514e0bd737d1b542bf40e95e5aaf978",
-  "slice_count": 76,
+  "generated_at": "2026-12-07T03:58:34Z",
+  "manifest_sha256": "e81895f8185dc2858fde806a90897ca945c5ab1e493fe06a5cd27fe07cc971d1",
+  "slice_count": 77,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -104,6 +104,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "13f8670",
       "notes": "The stronger asymptotic scale in OpenAI/LongGapsBetweenPrimes (03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b, Apache-2.0) absorbs every fixed positive multiplier via log t = o(t). Includes the Lean v4.36 compatibility port, the scale comparison and a standalone axiom audit. X0 is existential."
+    },
+    "b20-hardy-ramanujan-partition-c": {
+      "rel_dir": "ha/b20-hardy-ramanujan-partition-c",
+      "sha256": "9c52a72996fa06b4c6fa9c9bc8dc9e3602975ae2b46a00a17af9a6ddc1435ac3",
+      "value_exact": "1/10^19",
+      "value_float": 1e-19,
+      "value_display": "Explicit rational enclosure of width 10^-19",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The endpoints are 2.5650996603237281910 and 2.5650996603237281911. Certified using Mathlib's 20-decimal pi bounds and squared rational bounds for sqrt(2/3)."
     },
     "b21-oppermann-rh-gap-criterion": {
       "rel_dir": "slices/b21-oppermann-rh-gap-criterion",

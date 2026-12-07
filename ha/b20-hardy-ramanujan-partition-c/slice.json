@@ -1,0 +1,17 @@
+{
+  "slug": "b20-hardy-ramanujan-partition-c",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/10000000000000000000",
+  "value_display": "Explicit rational enclosure of width 10^-19",
+  "notes": "The endpoints are 2.5650996603237281910 and 2.5650996603237281911. Certified using Mathlib's 20-decimal pi bounds and squared rational bounds for sqrt(2/3).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c52a72996fa06b4c6fa9c9bc8dc9e3602975ae2b46a00a17af9a6ddc1435ac3",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-19
+}
