@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T08:02:40Z",
-  "manifest_sha256": "cc961b3cf0fe1f5afa04df41ef223f300e296c3f67c0521936ef5e6f174c7957",
-  "slice_count": 118,
+  "generated_at": "2026-12-07T08:03:28Z",
+  "manifest_sha256": "8e6d4d6541563a9d996ef5ec86748958db873dc67ab572acfc45aa1602bc712a",
+  "slice_count": 119,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -64,6 +64,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": ""
+    },
+    "b15-van-der-waerden-w3-4-lower": {
+      "rel_dir": "va/b15-van-der-waerden-w3-4-lower",
+      "sha256": "ae6312759cfc42a9e0f439f573d89b72398b6f6687ebf482213d734ec9908b0a",
+      "value_exact": "293",
+      "value_float": 293.0,
+      "value_display": "293/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 70,
+      "source_kb": 7.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Explicit 3-color power-residue coloring on 292 positions (mod 97). Every feasible common difference is certified by Lean-kernel bitwise intersections for each color class. No monochromatic progression of length 4."
     },
     "b17-stewart-yu-abc-const": {
       "rel_dir": "st/b17-stewart-yu-abc-const",
@@ -2362,7 +2382,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "f3288dd",
       "notes": "Standalone from Weeks's local Euler-Cell PNT donor. On sufficiently large x, the relative error in each Mangoldt prefix sum is at most 10^-6 / log(x)^2. Subtracting prefix sums gives the short-interval coefficient."
     }
   },
