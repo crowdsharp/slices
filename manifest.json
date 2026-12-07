@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:09:35Z",
-  "manifest_sha256": "d79f254a310719e3dc8ca33ecba0643c12fe98ef90cd6f0626b7bb0ae8137ea0",
-  "slice_count": 66,
+  "generated_at": "2026-12-07T03:10:12Z",
+  "manifest_sha256": "e7ff240b4d5a7a8099f1558c7ada26adaee7905723c56238cde857b7df90652a",
+  "slice_count": 67,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -902,7 +902,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "2209d5a",
       "notes": "Extends the verified Stage 2 prefix through 512. Above 512, eight rational log bounds for harmonic numbers combine with kernel-checked abundancy bands. Reuses the smooth-number sieve from the CrowdSharp colossally abundant reduction donor, record 2254."
     },
     "b30-erdos-straus-mod24-covered-classes": {
@@ -1304,6 +1304,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "4b755b8",
       "notes": ""
+    },
+    "smooth-numbers-hensel-lehman": {
+      "rel_dir": "sm/smooth-numbers-hensel-lehman",
+      "sha256": "77a84a2d00a20d5d244f5ae4ccbad916299cab1776da4b3f518fbf6def4dd1d4",
+      "value_exact": "2/317",
+      "value_float": 0.006309148264984227,
+      "value_display": "2/317",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Sharp for the locked numerical disjunction. The second branch equals 2/317. The file also proves minimality for this predicate."
     },
     "stieltjes-gamma1-width": {
       "rel_dir": "stieltjes-gamma1-width",
