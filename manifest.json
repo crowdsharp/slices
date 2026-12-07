@@ -1,10 +1,30 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:44:22Z",
-  "manifest_sha256": "67305721e5a6db38d1c4c90bcd9cd7a54e79178b11d4185f5a0d035bf64005a7",
-  "slice_count": 106,
+  "generated_at": "2026-12-07T06:48:31Z",
+  "manifest_sha256": "dd265c6c1aa5354fbf5df3fdc9763dc504a1e0991a546dded51ede55fd7a6834",
+  "slice_count": 107,
   "summit_slice_count": 0,
   "slices": {
+    "abc-effective-baker-exp": {
+      "rel_dir": "ab/abc-effective-baker-exp",
+      "sha256": "f15cd0d623edb62ac585ed03b2a4e7d0b68305e2a0f2d5ecdaea06035421c376",
+      "value_exact": "1/1000",
+      "value_float": 0.001,
+      "value_display": "1/1000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 6666,
+      "source_kb": 375.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Standalone Lean 4.36 port of Miyamoto-Renya/ABC-RESEARCH, commit 03dcf73fd5936451454d073fc4ab91b88cb5f590, Apache-2.0. The upstream single-log3 radical estimate and a new analytic transfer prove the locked inequality for every real exponent t > 0. The record specializes this theorem at t = 1/1000."
+    },
     "add-thin-basis-order2-const": {
       "rel_dir": "add-thin-basis-order2-const",
       "sha256": "3a92be40f597c5fec20debbc7d9adeb72f7dd13b10046bdff6912dc924726076",
@@ -1082,7 +1102,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "859a10d",
       "notes": "Server-sized retry after the worker timeout on #2962. Through n=8192 every n!+1 is excluded by the previous square gap or a verified modular non-square witness."
     },
     "b28-grimm-base-verification": {
