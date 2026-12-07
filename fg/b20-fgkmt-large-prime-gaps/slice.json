@@ -1,0 +1,17 @@
+{
+  "slug": "b20-fgkmt-large-prime-gaps",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10",
+  "value_display": "10 (explicit large-gap multiplier)",
+  "notes": "The stronger asymptotic scale in OpenAI/LongGapsBetweenPrimes (03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b, Apache-2.0) absorbs every fixed positive multiplier via log t = o(t). Includes the Lean v4.36 compatibility port, the scale comparison and a standalone axiom audit. X0 is existential.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "51f317672c88519da8f3230003eb044b16e96c219611004b99f2aed964679edc",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.0
+}
