@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:32:16Z",
-  "manifest_sha256": "f2baddc1ef4dc2e4cfc5fa4905544901eed3f67f39dd611714105b5da44d4b07",
-  "slice_count": 85,
+  "generated_at": "2026-12-07T04:38:01Z",
+  "manifest_sha256": "b3b2cf6415c015054b5c7eb8fdd0db18279f5ea8f6dda0fb282f0607df2e76b0",
+  "slice_count": 86,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1065,6 +1065,26 @@
       "git_commit": "25c72ee",
       "notes": "Certified prime-divisor supply on [114,126]."
     },
+    "b36-grimm-composite-block-prime-supply-ratio-500": {
+      "rel_dir": "gr/b36-grimm-composite-block-prime-supply-ratio-500",
+      "sha256": "8b17301a72015bc2bc445fbd64d1a00b556948e86fa59b59b56b076697c84367",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 382,
+      "source_kb": 31.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Distinct prime assignments on maximal composite runs give a cardinality lower bound on their prime supply, reusing the verified 114..126 assignment."
+    },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
       "sha256": "cbb451ae0ecd98838d55d0b749e7256e84bfa8049e43b601c055124a702d857a",
@@ -1262,7 +1282,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "bf84acf",
       "notes": "Certified prime-divisor supply on [90,96]."
     },
     "b46-robin-colossally-abundant-55440-ratio-upper": {
