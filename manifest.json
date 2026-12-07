@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T05:03:57Z",
-  "manifest_sha256": "9b65069006ce2c96ad7ea712708097015614bd2bb7e9eb7fd22fc850ce575d03",
-  "slice_count": 92,
+  "generated_at": "2026-12-07T05:05:51Z",
+  "manifest_sha256": "49a0ec78677ab3da1a49fbc2b8d6d04fd8a0e46e50d24a22f931b90fe1e34494",
+  "slice_count": 93,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -144,6 +144,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "ceeef4a",
       "notes": "Strong induction proves 6 times the number of excluded integers through N is at most N. Split the exclusions into multiples of four coming from N/4 and the residue class 7 mod 8. This implies the locked density lower bound."
+    },
+    "b21-grimm-elementary-small-k": {
+      "rel_dir": "gr/b21-grimm-elementary-small-k",
+      "sha256": "2e93656d0e5831c6c21a84a7b5c0910d8d40b942f8377c21a9ac6d65958246fa",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1258,
+      "source_kb": 109.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "For every starting point, each run of up to 11 composites admits distinct prime factors. Finite Hall witnesses handle small starts. Above 2520, choose primes whose valuations exceed their valuations in 2520. The corresponding prime powers are at least 11, certifying injectivity."
     },
     "b21-oppermann-rh-gap-criterion": {
       "rel_dir": "slices/b21-oppermann-rh-gap-criterion",
@@ -1022,7 +1042,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "3cb4c27",
       "notes": "Standalone verified Grimm assignments for every composite block with endpoints in [2,4096]. Reuses a balanced interval certificate and an explicit distinct prime factor assignment per maximal composite run."
     },
     "b30-erdos-straus-mod24-covered-classes": {
