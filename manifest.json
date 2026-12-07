@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:38:40Z",
-  "manifest_sha256": "c3e7b446a2e8087f57cee21a3d29528c95f1041ed27a6a9d7781960e24bc9956",
-  "slice_count": 88,
+  "generated_at": "2026-12-07T04:48:08Z",
+  "manifest_sha256": "ef456f0027e6f29d56c13570d4e7d194ae7e7607792804002947a40a2e34f8d7",
+  "slice_count": 89,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1025,6 +1025,26 @@
       "git_commit": "0b959d5",
       "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
     },
+    "b31-grimm-max-gap-le-1000": {
+      "rel_dir": "gr/b31-grimm-max-gap-le-1000",
+      "sha256": "ce110627525e2d5ba744435b9c620d220dc24d05787936b876410f477bf1ae01",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 158,
+      "source_kb": 14.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "A finite chain of verified primes supplies the upper bound 20 on consecutive prime gaps with right endpoint at most 1000."
+    },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
       "sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
@@ -1262,7 +1282,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "108a967",
       "notes": "For every 6 ≤ n ≤ 50, a certified prime divisor of the five-term product is at least 11."
     },
     "b44-brocard-primes-between-odd-prime-squares-p31": {
