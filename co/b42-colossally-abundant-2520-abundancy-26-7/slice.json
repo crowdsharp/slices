@@ -1,0 +1,17 @@
+{
+  "slug": "b42-colossally-abundant-2520-abundancy-26-7",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26/7",
+  "value_display": "26/7 (exact)",
+  "notes": "Exact kernel evaluation gives σ(2520) = 9360, hence abundancy 26/7. Reuses the divisor-set identity from the Stage 2 Robin window.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3325eface4616f8cff217c0b0f377c0fd9f6c5ebac9c9a1a1ae1552e183f538",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.7142857142857144
+}
