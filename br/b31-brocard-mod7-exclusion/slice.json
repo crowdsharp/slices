@@ -1,0 +1,17 @@
+{
+  "slug": "b31-brocard-mod7-exclusion",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "The threshold improves from 7 to 6: 6!+1 is not a square, and above 6 every Brown base is 1 or 6 modulo 7. The Brown pair (5,11) excludes integer thresholds at most 5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d78c22eec6281f2de1231d5257df3fddef940a5bd02df9799c3908ebd544fd1d",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

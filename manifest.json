@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:07:55Z",
-  "manifest_sha256": "cf0c5f8f4d66d08110f155ac3cd84cfba51287a18af08c26feddfe9e8e40d1ea",
-  "slice_count": 96,
+  "generated_at": "2026-12-07T06:08:18Z",
+  "manifest_sha256": "896b3db1da3e8187cee8897bb168fb72a5bb3fef1f9a9797e14bffad076d7f6b",
+  "slice_count": 97,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1042,7 +1042,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "9da2e42",
       "notes": "All Brown bases with n >= 5 are 1 or 9 modulo 10, so the collection of violations is empty."
     },
     "b28-grimm-base-verification": {
@@ -1084,6 +1084,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0b959d5",
       "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
+    },
+    "b31-brocard-mod7-exclusion": {
+      "rel_dir": "br/b31-brocard-mod7-exclusion",
+      "sha256": "2d5a5ea2de811767d79f4b3d52ad83c26b04b2c1783016551b3cf2c3f61d90cd",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The threshold improves from 7 to 6: 6!+1 is not a square, and above 6 every Brown base is 1 or 6 modulo 7. The Brown pair (5,11) excludes integer thresholds at most 5."
     },
     "b31-grimm-max-gap-le-1000": {
       "rel_dir": "gr/b31-grimm-max-gap-le-1000",
