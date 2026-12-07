@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T23:57:52Z",
-  "manifest_sha256": "b7d7c6be3ce00fe4ede5f5f94bb66446745b75b10016a2eb4428b608b3be0fc0",
-  "slice_count": 149,
+  "generated_at": "2026-12-07T23:58:14Z",
+  "manifest_sha256": "5c4913d94d4a76359d962b9a9eeee6f82b71e2d6cb800826f4d756b88f427ed4",
+  "slice_count": 150,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245,6 +245,26 @@
       "git_commit": "ceeef4a",
       "notes": "Strong induction proves 6 times the number of excluded integers through N is at most N. Split the exclusions into multiples of four coming from N/4 and the residue class 7 mod 8. This implies the locked density lower bound."
     },
+    "b21-carefree-const-k1-width": {
+      "rel_dir": "ca/b21-carefree-const-k1-width",
+      "sha256": "690f493d6db3578dbb883b3e79c45770a6ec4b0d4d1a16f88a6002026a43a662",
+      "value_exact": "1/10000000000",
+      "value_float": 1e-10,
+      "value_display": "0.0000000001",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 110,
+      "source_kb": 8.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
+    },
     "b21-feller-tornier-const-width": {
       "rel_dir": "fe/b21-feller-tornier-const-width",
       "sha256": "c65477920b37fce8fee6ef0528919b1d746d06490f425ce448d332c184cad904",
@@ -482,7 +502,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "de3d28e",
       "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
     },
     "b21-twin-prime-c2-width": {
