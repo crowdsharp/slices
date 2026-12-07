@@ -1,0 +1,17 @@
+{
+  "slug": "b30-erdos-straus-mod24-covered-classes",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23",
+  "value_display": "23 of 24 residue classes (all except 1 mod 24)",
+  "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8b304e37bb043de3e100e87e0656c2146b65e2ac5be77f959b674c738593b30e",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 23.0
+}

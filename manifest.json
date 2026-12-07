@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T00:03:15Z",
-  "manifest_sha256": "a93cdf048c6eb7d98ab1f9e6a23fd5527bff5b9188758b3d275cb2acb5643931",
-  "slice_count": 55,
+  "generated_at": "2026-12-07T00:15:13Z",
+  "manifest_sha256": "661a3fea74b5d2ea9caa9e31733b4e47b78036703e3ac65ad4bda32ff8567e64",
+  "slice_count": 56,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -222,7 +222,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0982a47",
       "notes": "For n ≥ 2, choose a prime divisor p and write n = p·k with k > 0. Dividing the assumed identity for p by k gives the positive denominators x·k, y·k, z·k for n. This certifies the exact threshold 2. Verified locally with Lean v4.36.0 and --trust=0."
     },
     "b23-euler-powers-elkies-k4": {
@@ -804,6 +804,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b30-erdos-straus-mod24-covered-classes": {
+      "rel_dir": "er/b30-erdos-straus-mod24-covered-classes",
+      "sha256": "8b304e37bb043de3e100e87e0656c2146b65e2ac5be77f959b674c738593b30e",
+      "value_exact": "23",
+      "value_float": 23.0,
+      "value_display": "23 of 24 residue classes (all except 1 mod 24)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 7.1,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
