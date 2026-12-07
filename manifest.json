@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:11:55Z",
-  "manifest_sha256": "b39220f9780571708042435caf418db6a48e2a7abb5c83943633b7a942f15051",
-  "slice_count": 139,
+  "generated_at": "2026-12-07T17:12:47Z",
+  "manifest_sha256": "c05427377824dfb017710b1cfcc3360d1de15cf9116dd3d0b612f260b8ecfcab",
+  "slice_count": 140,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1762,7 +1762,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "db504e6",
       "notes": "Two disjoint copies of the intersecting 10-triple family used in the six-point challenge. The full 20-member construction is checked by the Lean kernel."
     },
     "b37-brocard-factorial-square-distance-n8-to-25": {
@@ -2124,6 +2124,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "7434272",
       "notes": "Explicit injective assignment on [114,126], using primes at most 59."
+    },
+    "b43-sunflower-free-3sets-on-6pts-max-10": {
+      "rel_dir": "su/b43-sunflower-free-3sets-on-6pts-max-10",
+      "sha256": "710dd9f8860fe74afb84e358ac34564a8c495db50ef1d420f3ba08405762d662",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Kernel-checked 10-triple sunflower-free family on six points, independently found by finite search."
     },
     "b43-sylvester-schur-k5-min-gpf-n50": {
       "rel_dir": "sy/b43-sylvester-schur-k5-min-gpf-n50",
