@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T16:32:18Z",
-  "manifest_sha256": "a82930cdf6e8fccfec40baf772e6ab31699a03e3d434f952fa35c0909e2d0075",
-  "slice_count": 135,
+  "generated_at": "2026-12-07T16:49:52Z",
+  "manifest_sha256": "f00833f45e05fe6d6ec24f57b1a6a622e32e730897a28d9968063cee84d3bfed",
+  "slice_count": 136,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -542,7 +542,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "177c7c9",
       "notes": "For the exact locked ordinary map, the counted indices are all the odd terms of a period. Kernel-checked escape below 4096, multiplicative bounds along the orbit, and exclusion of each odd count through 146. This counts ordinary odd entries, not accelerated runs."
     },
     "b22-collatz-steiner-no-1-cycle": {
@@ -1544,6 +1544,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0773c4f",
       "notes": "Lean 4.36.0 checks the natural divisor sum equals 482, then casts the equality to the locked real lower bound."
+    },
+    "b33-erdos-rado-classical-factorial-base": {
+      "rel_dir": "er/b33-erdos-rado-classical-factorial-base",
+      "sha256": "8ebe0e4d33d2b61dfe877c65ed917c369c5831b04bf96984c1e7de968347efab",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 159,
+      "source_kb": 10.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Formalizes the Erdos-Rado induction. A maximum disjoint subfamily gives a hitting set; a sufficiently large fiber comes from counting incidences, and erasing its common point preserves distinctness. Lean 4.36.0, standard axioms only."
     },
     "b33-grimm-prime-power-exclusion-span": {
       "rel_dir": "gr/b33-grimm-prime-power-exclusion-span",
