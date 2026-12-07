@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T02:57:26Z",
-  "manifest_sha256": "7fe3ef74e6d951284cab17b6ce6567034f87116df5c3a97aaca2c564c817fa1d",
-  "slice_count": 61,
+  "generated_at": "2026-12-07T02:59:13Z",
+  "manifest_sha256": "b8c5fd21904c3890161bcd57c54cb8a2f63172ea2b7fdcb5794bfc66d9661188",
+  "slice_count": 62,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -905,6 +905,26 @@
       "git_commit": "0b959d5",
       "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
     },
+    "b35-lagarias-rh-criterion-verified-prefix-100": {
+      "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
+      "sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
+      "value_exact": "512",
+      "value_float": 512.0,
+      "value_display": "512 (verified prefix)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 231,
+      "source_kb": 16.8,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Reuses the Stage 1 prefix through 256 and extends the kernel-checked block certificate through 512. Rational Taylor and logarithm bounds are combined with exact divisor sums."
+    },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
       "sha256": "cbb451ae0ecd98838d55d0b749e7256e84bfa8049e43b601c055124a702d857a",
@@ -942,7 +962,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "de9aa11",
       "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor."
     },
     "bt-shift-y50": {

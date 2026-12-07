@@ -1,0 +1,17 @@
+{
+  "slug": "b35-lagarias-rh-criterion-verified-prefix-100",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "512",
+  "value_display": "512 (verified prefix)",
+  "notes": "Reuses the Stage 1 prefix through 256 and extends the kernel-checked block certificate through 512. Rational Taylor and logarithm bounds are combined with exact divisor sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 512.0
+}
