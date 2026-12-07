@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T02:59:13Z",
-  "manifest_sha256": "b8c5fd21904c3890161bcd57c54cb8a2f63172ea2b7fdcb5794bfc66d9661188",
-  "slice_count": 62,
+  "generated_at": "2026-12-07T03:00:20Z",
+  "manifest_sha256": "c356f5895e1d165a0731b103ff23ba11428e52f9515a3cbcdb7b72db921fd7c7",
+  "slice_count": 63,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -922,7 +922,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0485865",
       "notes": "Reuses the Stage 1 prefix through 256 and extends the kernel-checked block certificate through 512. Rational Taylor and logarithm bounds are combined with exact divisor sums."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
@@ -944,6 +944,26 @@
       "recorded_date": "2026-12-06",
       "git_commit": "9ada6e4",
       "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
+    },
+    "b39-lagarias-rh-slack-per-n-2-to-200": {
+      "rel_dir": "la/b39-lagarias-rh-slack-per-n-2-to-200",
+      "sha256": "e23976259de278df1553fd4febf170f355272df0d077b6793b8b2c9e93f0eea6",
+      "value_exact": "26819771/1000000000",
+      "value_float": 0.026819771,
+      "value_display": "0.026819771",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 205,
+      "source_kb": 15.4,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Kernel-checked lower bound for the normalized margin at every n from 2 through 200, using the Lagarias block certificate and divisor-set bridge. The tight case is n=12."
     },
     "b39-robin-ratio-post5040-window-10000-upper": {
       "rel_dir": "ro/b39-robin-ratio-post5040-window-10000-upper",
