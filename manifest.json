@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:11:01Z",
-  "manifest_sha256": "8dadad5bb3c680e4e3885a77153db795011eee3319805e93101d0b088952a6a0",
-  "slice_count": 126,
+  "generated_at": "2026-12-07T15:11:19Z",
+  "manifest_sha256": "e01854ba53681bda875866aec8e555b847fa836442ccbfb85169277abd7ad1fa",
+  "slice_count": 127,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1562,7 +1562,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "7cd252d",
       "notes": "Exactly residues 0, 1, 2 descend for the unaccelerated map within three steps; 7 witnesses failure for residue 3."
     },
     "b36-grimm-114-to-126-distinct-primes-lower": {
@@ -2064,6 +2064,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "a06dab1",
       "notes": "σ(55440)=232128 by kernel-checked prime factorization. Two scaled rational logarithm enclosures bound the denominator. Reuses the Stage 2 Robin window method."
+    },
+    "b46-steiner-collatz-cycle-denominator-floor-m25": {
+      "rel_dir": "st/b46-steiner-collatz-cycle-denominator-floor-m25",
+      "sha256": "422a7b3d2266f77df8e6f4c65441c3b7bd419374f804d2c9ddd4f08fea2064c3",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Kernel evaluation of every allowed (m,k), with equality at (3,5)."
     },
     "b46-voronoi-divisor-remainder-cube-root-n200-upper": {
       "rel_dir": "vo/b46-voronoi-divisor-remainder-cube-root-n200-upper",
