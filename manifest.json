@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T07:52:06Z",
-  "manifest_sha256": "d4a13132625ab77b6ff70320475465e3bd85f266450c998b94f9d1c5ed3c267f",
-  "slice_count": 112,
+  "generated_at": "2026-12-07T07:52:25Z",
+  "manifest_sha256": "7c6c276d996c29b39a98ee94742271e77967f4dda35d3f91044235924dc92cfa",
+  "slice_count": 113,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -265,6 +265,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b21-stieltjes-gamma2-width": {
+      "rel_dir": "st/b21-stieltjes-gamma2-width",
+      "sha256": "36415217930355f358e6847358ae9116d05f5b1a6a37429c873103116e4a1502",
+      "value_exact": "1/500000000000",
+      "value_float": 2e-12,
+      "value_display": "1/500000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 113,
+      "source_kb": 9.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+    },
     "b21-stieltjes-gamma3-width": {
       "rel_dir": "st/b21-stieltjes-gamma3-width",
       "sha256": "3f4424df9fef28786dbb63b9ffe8275c27d6004ece97e7410dfbd798da90ceed",
@@ -282,7 +302,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "c07c1e8",
       "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
     },
     "b21-stieltjes-gamma4-width": {

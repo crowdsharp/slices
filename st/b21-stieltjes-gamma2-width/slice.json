@@ -1,0 +1,17 @@
+{
+  "slug": "b21-stieltjes-gamma2-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/500000000000",
+  "value_display": "1/500000000000",
+  "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49cddbf992758a8d5e47da12706c73af01703b763be31d42ee048c3f0a234f00",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2e-12
+}
