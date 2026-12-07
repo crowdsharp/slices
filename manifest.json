@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:11:19Z",
-  "manifest_sha256": "e01854ba53681bda875866aec8e555b847fa836442ccbfb85169277abd7ad1fa",
-  "slice_count": 127,
+  "generated_at": "2026-12-07T15:15:27Z",
+  "manifest_sha256": "67c657a929323af4a0688a3c8a47d5486d2115dc18e4b8f705dd8fbb70d2cc03",
+  "slice_count": 128,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2025,6 +2025,26 @@
       "git_commit": "22d7217",
       "notes": "Lean kernel computation counts exactly 480 coprime residues modulo 2310."
     },
+    "b46-collatz-max-stopping-time-le-100-n97-118": {
+      "rel_dir": "co/b46-collatz-max-stopping-time-le-100-n97-118",
+      "sha256": "53a1a82ef7bc78b6c99fea2e744895e17a63e220d55b6b0b8aba2308458c72e8",
+      "value_exact": "118",
+      "value_float": 118.0,
+      "value_display": "118/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 6.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The trajectory of 97 first reaches 1 at step 118. The source additionally proves every start from 1 through 100 reaches 1 within 118 steps."
+    },
     "b46-grimm-composite-run-90-to-96-distinct-primes-9": {
       "rel_dir": "gr/b46-grimm-composite-run-90-to-96-distinct-primes-9",
       "sha256": "90c0d7b2ac1e98af4c7873d94910e5a52e28686826b196d8dfd3b126b013d82c",
@@ -2082,7 +2102,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "d91ff92",
       "notes": "Kernel evaluation of every allowed (m,k), with equality at (3,5)."
     },
     "b46-voronoi-divisor-remainder-cube-root-n200-upper": {

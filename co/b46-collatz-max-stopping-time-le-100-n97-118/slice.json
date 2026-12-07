@@ -1,0 +1,17 @@
+{
+  "slug": "b46-collatz-max-stopping-time-le-100-n97-118",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "118",
+  "value_display": "118/1",
+  "notes": "The trajectory of 97 first reaches 1 at step 118. The source additionally proves every start from 1 through 100 reaches 1 within 118 steps.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "61f9cb42ab46f4da696d9af71cd84266487334e56fbaedc70d3bbdc44a39735b",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 118.0
+}
