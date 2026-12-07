@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T02:54:30Z",
-  "manifest_sha256": "586b60e3934467d002838a697319ab31c08e7d2454ef9ff78d89dcb24c6456ab",
-  "slice_count": 60,
+  "generated_at": "2026-12-07T02:57:26Z",
+  "manifest_sha256": "7fe3ef74e6d951284cab17b6ce6567034f87116df5c3a97aaca2c564c817fa1d",
+  "slice_count": 61,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -62,7 +62,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "683e374",
       "notes": "Using the Euler–Mascheroni enclosure from albenweeks and the CrowdSharp donor at 4b755b8, bound exp by rational Taylor certificates. The endpoints are 1.781072417990180 and 1.781072417990208. Built locally on Lean 4.36.0, standard axioms only."
     },
     "b20-chebyshev-1850-bounds": {
@@ -924,6 +924,26 @@
       "recorded_date": "2026-12-06",
       "git_commit": "9ada6e4",
       "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
+    },
+    "b39-robin-ratio-post5040-window-10000-upper": {
+      "rel_dir": "ro/b39-robin-ratio-post5040-window-10000-upper",
+      "sha256": "5ec4a654319cbbb6826beabec59f96a9290b8c3c6073da494a1cd45478fa3496",
+      "value_exact": "1739917/1000000",
+      "value_float": 1.739917,
+      "value_display": "1.739917",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 316,
+      "source_kb": 16.8,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor."
     },
     "bt-shift-y50": {
       "rel_dir": "bt-shift-y50",

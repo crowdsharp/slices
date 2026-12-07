@@ -1,0 +1,17 @@
+{
+  "slug": "b39-robin-ratio-post5040-window-10000-upper",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1739917/1000000",
+  "value_display": "1.739917",
+  "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ec4a654319cbbb6826beabec59f96a9290b8c3c6073da494a1cd45478fa3496",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.739917
+}
