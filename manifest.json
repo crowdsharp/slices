@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:00:20Z",
-  "manifest_sha256": "c356f5895e1d165a0731b103ff23ba11428e52f9515a3cbcdb7b72db921fd7c7",
-  "slice_count": 63,
+  "generated_at": "2026-12-07T03:01:36Z",
+  "manifest_sha256": "ef938fc3ee1718a3f1525987bda470b64126bca71782f26c9e372ad526ede89b",
+  "slice_count": 64,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -962,7 +962,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "71d986e",
       "notes": "Kernel-checked lower bound for the normalized margin at every n from 2 through 200, using the Lagarias block certificate and divisor-set bridge. The tight case is n=12."
     },
     "b39-robin-ratio-post5040-window-10000-upper": {
@@ -984,6 +984,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "de9aa11",
       "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor."
+    },
+    "b46-robin-colossally-abundant-55440-ratio-upper": {
+      "rel_dir": "ro/b46-robin-colossally-abundant-55440-ratio-upper",
+      "sha256": "aa02ad95c7a0ca3267bb24e843dbf3b9dd65adbc3ac27b433bb439ba5ae9a26b",
+      "value_exact": "1751247/1000000",
+      "value_float": 1.751247,
+      "value_display": "1.751247",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 242,
+      "source_kb": 13.0,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "σ(55440)=232128 by kernel-checked prime factorization. Two scaled rational logarithm enclosures bound the denominator. Reuses the Stage 2 Robin window method."
     },
     "bt-shift-y50": {
       "rel_dir": "bt-shift-y50",
