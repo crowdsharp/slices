@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:31:45Z",
-  "manifest_sha256": "971c060a16c093a2564d29510694627a4c61165c61dd6f9a97e2d141f4fd6648",
-  "slice_count": 83,
+  "generated_at": "2026-12-07T04:32:01Z",
+  "manifest_sha256": "2bb71413d2b8cf3084c2007550a1d380e5ff01b75545b8eec258631897b4e9be",
+  "slice_count": 84,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1045,6 +1045,26 @@
       "git_commit": "0485865",
       "notes": "Reuses the Stage 1 prefix through 256 and extends the kernel-checked block certificate through 512. Rational Taylor and logarithm bounds are combined with exact divisor sums."
     },
+    "b36-grimm-114-to-126-distinct-primes-lower": {
+      "rel_dir": "gr/b36-grimm-114-to-126-distinct-primes-lower",
+      "sha256": "07bf1e5666f256be97862851bad6e4cbb9ede3d143dd71cae7632492b4916718",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Certified prime-divisor supply on [114,126]."
+    },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
       "sha256": "cbb451ae0ecd98838d55d0b749e7256e84bfa8049e43b601c055124a702d857a",
@@ -1182,7 +1202,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "7434272",
       "notes": "Explicit injective assignment on [114,126], using primes at most 59."
     },
     "b44-brocard-primes-between-odd-prime-squares-p31": {
