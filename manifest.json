@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:09:54Z",
-  "manifest_sha256": "1976d0bb3049396333392d87b705768af272cb25c6d9fb5451e3d593378aaa90",
-  "slice_count": 102,
+  "generated_at": "2026-12-07T06:10:10Z",
+  "manifest_sha256": "3906a50f4f2ad9ba46c21b1d932430b9f2603c038c8b31191ebbc4204ffdf603",
+  "slice_count": 103,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1385,6 +1385,26 @@
       "git_commit": "be7648c",
       "notes": "Finite prime and offset certificates give 5p ≥ 7k for every admissible k,n. Equality is attained at k=n=5."
     },
+    "b40-brocard-min-sq-gap-n8-to-15": {
+      "rel_dir": "br/b40-brocard-min-sq-gap-n8-to-15",
+      "sha256": "351f500f516bec8c14237de4106fdc2eb857628b7fc55907b068517f59fe9daf",
+      "value_exact": "80",
+      "value_float": 80.0,
+      "value_display": "80",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Consecutive-square certificates give distance at least 80 for every m and n=8 through 15."
+    },
     "b40-oppermann-lower-half-min-n2-to-50": {
       "rel_dir": "op/b40-oppermann-lower-half-min-n2-to-50",
       "sha256": "08183bc1f8e76c661dd7a16b71a967b370e93d2400ea23a36b289090c169bb7e",
@@ -1562,7 +1582,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "b22c63d",
       "notes": "For every n from 10 to 20 the factorial-primorial log margin is at least 0.966129. A finite rational ratio bound and an explicit exponential-series inequality certify the logarithms."
     },
     "b44-wheel-2310-coprime-density-exact": {
