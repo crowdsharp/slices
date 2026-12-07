@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:58:34Z",
-  "manifest_sha256": "e81895f8185dc2858fde806a90897ca945c5ab1e493fe06a5cd27fe07cc971d1",
-  "slice_count": 77,
+  "generated_at": "2026-12-07T03:59:01Z",
+  "manifest_sha256": "9578627f3e5c1cff2218129ca944299d55cbb172dd6bd5e22ee295eed7870f89",
+  "slice_count": 78,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -122,8 +122,28 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "3a195dd",
       "notes": "The endpoints are 2.5650996603237281910 and 2.5650996603237281911. Certified using Mathlib's 20-decimal pi bounds and squared rational bounds for sqrt(2/3)."
+    },
+    "b20-three-squares-density-56": {
+      "rel_dir": "th/b20-three-squares-density-56",
+      "sha256": "c197a0c8597b57bc5a5c7e02af91cf2038bfef64b07c9495e976c0e304da7255",
+      "value_exact": "5/6",
+      "value_float": 0.8333333333333334,
+      "value_display": "5/6 for the Legendre complement, uniformly for N ≥ 1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 84,
+      "source_kb": 7.1,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Strong induction proves 6 times the number of excluded integers through N is at most N. Split the exclusions into multiples of four coming from N/4 and the residue class 7 mod 8. This implies the locked density lower bound."
     },
     "b21-oppermann-rh-gap-criterion": {
       "rel_dir": "slices/b21-oppermann-rh-gap-criterion",

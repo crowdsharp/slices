@@ -1,0 +1,17 @@
+{
+  "slug": "b20-three-squares-density-56",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/6",
+  "value_display": "5/6 for the Legendre complement, uniformly for N ≥ 1",
+  "notes": "Strong induction proves 6 times the number of excluded integers through N is at most N. Split the exclusions into multiples of four coming from N/4 and the residue class 7 mod 8. This implies the locked density lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c197a0c8597b57bc5a5c7e02af91cf2038bfef64b07c9495e976c0e304da7255",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.8333333333333334
+}
