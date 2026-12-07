@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:51:42Z",
-  "manifest_sha256": "5064abeda0dbb3ce67948f294019f25200b270ff7a1d92aee6aefa0aef60285c",
-  "slice_count": 109,
+  "generated_at": "2026-12-07T06:51:57Z",
+  "manifest_sha256": "f0cb3af1648042e105dea578a26c0fc12ae277d029cd8fd916b6fc7641a51211",
+  "slice_count": 110,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -122,7 +122,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "34d966c",
       "notes": "Conditional finiteness at theta=1/2, using the stipulated abc premise only at epsilon=1/4. For a Brown pair the radical of n! times m squared is at most 4^n times m. Factorial domination of geometric growth then gives finiteness."
     },
     "b20-chebyshev-1850-bounds": {
@@ -1644,6 +1644,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "108a967",
       "notes": "For every 6 ≤ n ≤ 50, a certified prime divisor of the five-term product is at least 11."
+    },
+    "b44-brocard-cubic-factorial-gap-n4-to-20": {
+      "rel_dir": "br/b44-brocard-cubic-factorial-gap-n4-to-20",
+      "sha256": "78d163fa160fb1ac810cc87d8deab85d30e20acbbafc31882f246e0dc9b6aa19",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Exact minimum cube-distance bound 2 through n=20, certified by bracketing factorial plus one between consecutive cubes. The lower bound is attained at n=4, m=3."
     },
     "b44-brocard-primes-between-odd-prime-squares-p31": {
       "rel_dir": "br/b44-brocard-primes-between-odd-prime-squares-p31",

@@ -1,0 +1,17 @@
+{
+  "slug": "b44-brocard-cubic-factorial-gap-n4-to-20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Exact minimum cube-distance bound 2 through n=20, certified by bracketing factorial plus one between consecutive cubes. The lower bound is attained at n=4, m=3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "28a4e140c1843710279156fd5f37a1bb7d8a6b6ecb5f2647ca3a21fb4dae9d41",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}
