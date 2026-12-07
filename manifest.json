@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:40:15Z",
-  "manifest_sha256": "64c4bade1de06347803de52770b389158934cce402f4e40ad13ac39ccb5f4660",
-  "slice_count": 133,
+  "generated_at": "2026-12-07T15:45:39Z",
+  "manifest_sha256": "f8fa5148a8645149d16a21f3f74b580d3b05538de27c099b7cc9add122e00376",
+  "slice_count": 134,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -522,8 +522,28 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "1db1638",
       "notes": "Natural-density-one descent with theta just above log(3)/log(4). Uses M. Sharpe's MIT parity and growth lemmas (github.com/msharpe248/collatz), tilted binomial counting and dyadic summation. This is a power bound for orbit values, not the exponent of an exceptional counting function."
+    },
+    "b22-collatz-steiner-no-1-cycle": {
+      "rel_dir": "co/b22-collatz-steiner-no-1-cycle",
+      "sha256": "b129c30d70511b09b02778c35698700d4542ebba249dec1e7778f23331c4ea96",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3465,
+      "source_kb": 157.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Steiner one-cycle classification. Scoped recursion depth at the certified logarithmic bridge to accommodate Linux defaults. Same Davison reduction and standard axiom audit."
     },
     "b22-collatz-stopping-time-mod4": {
       "rel_dir": "slices/b22-collatz-stopping-time-mod4",

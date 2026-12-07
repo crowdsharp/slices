@@ -1,0 +1,17 @@
+{
+  "slug": "b22-collatz-steiner-no-1-cycle",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "0",
+  "value_display": "0/1",
+  "notes": "Steiner one-cycle classification. Scoped recursion depth at the certified logarithmic bridge to accommodate Linux defaults. Same Davison reduction and standard axiom audit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "52377d26b0e51172b9dd66b4ac5dd36d7fe552189e8ab02ae9fa47514f967c34",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0
+}
