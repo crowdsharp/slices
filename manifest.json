@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:32:01Z",
-  "manifest_sha256": "2bb71413d2b8cf3084c2007550a1d380e5ff01b75545b8eec258631897b4e9be",
-  "slice_count": 84,
+  "generated_at": "2026-12-07T04:32:16Z",
+  "manifest_sha256": "f2baddc1ef4dc2e4cfc5fa4905544901eed3f67f39dd611714105b5da44d4b07",
+  "slice_count": 85,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1062,7 +1062,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "25c72ee",
       "notes": "Certified prime-divisor supply on [114,126]."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
@@ -1244,6 +1244,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "22d7217",
       "notes": "Lean kernel computation counts exactly 480 coprime residues modulo 2310."
+    },
+    "b46-grimm-composite-run-90-to-96-distinct-primes-9": {
+      "rel_dir": "gr/b46-grimm-composite-run-90-to-96-distinct-primes-9",
+      "sha256": "90c0d7b2ac1e98af4c7873d94910e5a52e28686826b196d8dfd3b126b013d82c",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Certified prime-divisor supply on [90,96]."
     },
     "b46-robin-colossally-abundant-55440-ratio-upper": {
       "rel_dir": "ro/b46-robin-colossally-abundant-55440-ratio-upper",
