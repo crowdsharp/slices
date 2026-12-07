@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:16:38Z",
-  "manifest_sha256": "b051d3c8d99d463f1be5037bae134aa03cbdb9391818fab1809caae102417191",
-  "slice_count": 144,
+  "generated_at": "2026-12-07T17:47:31Z",
+  "manifest_sha256": "a970d6b9069295fe7d540904b14ef1d587714b985105df00b2935299e2da5804",
+  "slice_count": 145,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1362,7 +1362,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "9a75dde",
       "notes": "Proves the exact locked positivity statement at its sharp allowed value C=1. The predicate uses only C>=1 and positivity of (C*ln k)^k; it contains no condition on sunflower families."
     },
     "b27-frontier-a-c1-stride": {
@@ -1464,6 +1464,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "ec92df3",
       "notes": "The exact Dirichlet hyperbola identity follows by counting two transposed strips with their square overlap. Floor inequalities, harmonic enclosures and the logarithm tangent bound give the all-integer constant 4."
+    },
+    "b29-sunflower-k2-exact-bound": {
+      "rel_dir": "su/b29-sunflower-k2-exact-bound",
+      "sha256": "8beedf46fef771b7ec55439a7ed92eaab995eb2d5e772d13c3427489abc51ae6",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1544,
+      "source_kb": 69.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "A vertex of degree at least r gives a star; otherwise Vizing gives at most r color classes, one of which has a matching of size r once the edge count exceeds r^2. The edge-coloring formalization is by Juan Pablo Traverso Gianini, bundled from LeanPool (Apache-2.0)."
     },
     "b30-capset-f3-dim4-exact-20": {
       "rel_dir": "ca/b30-capset-f3-dim4-exact-20",
