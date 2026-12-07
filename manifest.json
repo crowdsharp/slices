@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:17:34Z",
-  "manifest_sha256": "4df0d71aab7661a62321afb07717f4684f9097f3df61ba519ea45a063faac167",
-  "slice_count": 69,
+  "generated_at": "2026-12-07T03:18:30Z",
+  "manifest_sha256": "605a4708cfc1579e2941346a1da773bb57423bee2582143125403cb6481b0e7d",
+  "slice_count": 70,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -922,7 +922,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "8c75bba",
       "notes": "Exact rational lower bound on (3/50) log(4/3) from a ten-term log series. The locked witnesses are 360 and the exact 480 reduced residues on the 2310 wheel."
     },
     "b30-erdos-straus-mod24-covered-classes": {
@@ -1244,6 +1244,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "4b755b8",
       "notes": ""
+    },
+    "jacobsthal-b1-zf-679238": {
+      "rel_dir": "ja/jacobsthal-b1-zf-679238",
+      "sha256": "e712fc0b2cf7e141b27f3d844bdebf5985db9497d53757a83bf3805c85fd4ccd",
+      "value_exact": "23940",
+      "value_float": 23940.0,
+      "value_display": "23940",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3284,
+      "source_kb": 155.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "The two live finite-regime predicates both quantify over ranks 1 through 171. Same unconditional 105-wheel staircase certificate and parity transfer, checked as a standalone export for this predicate."
     },
     "lpf-telescoping-stage1": {
       "rel_dir": "lpf-telescoping-stage1",
