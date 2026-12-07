@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:07:40Z",
-  "manifest_sha256": "fcd0931c04ffc88defa394ef4a32ebf7915548d85a732548ae025fef0013b294",
-  "slice_count": 95,
+  "generated_at": "2026-12-07T06:07:55Z",
+  "manifest_sha256": "cf0c5f8f4d66d08110f155ac3cd84cfba51287a18af08c26feddfe9e8e40d1ea",
+  "slice_count": 96,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1025,6 +1025,26 @@
       "git_commit": "8c75bba",
       "notes": "Exact rational lower bound on (3/50) log(4/3) from a ten-term log series. The locked witnesses are 360 and the exact 480 reduced residues on the 2310 wheel."
     },
+    "b28-brocard-mod-filter-n8": {
+      "rel_dir": "br/b28-brocard-mod-filter-n8",
+      "sha256": "7217eca6d7fb45dad473b168f4704d6d4c14d8a19193a5de58d364b312114608",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "All Brown bases with n >= 5 are 1 or 9 modulo 10, so the collection of violations is empty."
+    },
     "b28-grimm-base-verification": {
       "rel_dir": "gr/b28-grimm-base-verification",
       "sha256": "2859920c483eff7798ae4ef9dde4794470364056f4723fa1cdd48bfd924a6ba4",
@@ -1322,7 +1342,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "4ee398b",
       "notes": "Every strict upper half for 2 ≤ n ≤ 50 contains an explicitly certified prime. The paired theorem incorporates the Stage 1 lower-half count. At n=2 the upper half contains just 5. Replaces #2279. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b42-colossally-abundant-2520-abundancy-26-7": {
