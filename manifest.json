@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T05:05:51Z",
-  "manifest_sha256": "49a0ec78677ab3da1a49fbc2b8d6d04fd8a0e46e50d24a22f931b90fe1e34494",
-  "slice_count": 93,
+  "generated_at": "2026-12-07T06:07:06Z",
+  "manifest_sha256": "373b027aeb1c1e15ee95dd3c5b2dd26e6d031c3fa95cb4ed529c72f3b34509db",
+  "slice_count": 94,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -162,7 +162,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0870ded",
       "notes": "For every starting point, each run of up to 11 composites admits distinct prime factors. Finite Hall witnesses handle small starts. Above 2520, choose primes whose valuations exceed their valuations in 2520. The corresponding prime powers are at least 11, certifying injectivity."
     },
     "b21-oppermann-rh-gap-criterion": {
@@ -1384,6 +1384,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "3c7d143",
       "notes": "Five explicit distinct primes in each admissible open square interval, checked against the locked predicate. The pair 3,5 attains five."
+    },
+    "b44-legendre-interval-prime-floor-n10-to-50": {
+      "rel_dir": "le/b44-legendre-interval-prime-floor-n10-to-50",
+      "sha256": "d0b39b62af2b61b9fce6fb26c8c3bf375c7d6687e0c0372e2386afee72bffdb6",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 341,
+      "source_kb": 13.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Exact open-square prime-count floor 4 on 10 ≤ n ≤ 50. Reuses the Stage 2 upper-half prime plus three disjoint witnesses on 35 rows, and four direct witnesses on six rows. At n=11 the only primes are 127,131,137,139. Replaces #2280. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b44-wheel-2310-coprime-density-exact": {
       "rel_dir": "wh/b44-wheel-2310-coprime-density-exact",
