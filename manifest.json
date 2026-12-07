@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:48:08Z",
-  "manifest_sha256": "ef456f0027e6f29d56c13570d4e7d194ae7e7607792804002947a40a2e34f8d7",
-  "slice_count": 89,
+  "generated_at": "2026-12-07T04:50:18Z",
+  "manifest_sha256": "4e6e665427fa805da7131a0923cca9d9b3de061e61517038aa60b478215ec59f",
+  "slice_count": 90,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1042,8 +1042,28 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "fef67de",
       "notes": "A finite chain of verified primes supplies the upper bound 20 on consecutive prime gaps with right endpoint at most 1000."
+    },
+    "b31-grimm-verified-prefix-1000": {
+      "rel_dir": "gr/b31-grimm-verified-prefix-1000",
+      "sha256": "fa2014320db2deee0c7ce42485946825eafdb8c5c2a136cf242e9da85a9f56b9",
+      "value_exact": "4096",
+      "value_float": 4096.0,
+      "value_display": "4096",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1768,
+      "source_kb": 161.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Finite Grimm prefix through 4096 via a recursive cover with explicit injective prime assignments."
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
