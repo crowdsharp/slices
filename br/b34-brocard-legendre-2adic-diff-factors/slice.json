@@ -1,0 +1,17 @@
+{
+  "slug": "b34-brocard-legendre-2adic-diff-factors",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Factor m squared minus one. Since four cannot divide both neighbors m-1 and m+1, at least one of the two valuations is at most one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f46fcd521012b83a9630591642c7f1fb50125b55808983cd4823c9fcc7af42be",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

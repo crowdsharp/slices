@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:08:57Z",
-  "manifest_sha256": "772cf1bb359728361b8409429648b6fab9190d8bf974c9ddd57912fb8708abf7",
-  "slice_count": 99,
+  "generated_at": "2026-12-07T06:09:16Z",
+  "manifest_sha256": "aee99116c4631db29cfc527ef34f21aa8531ae3903e4c1c8af12b91d74d38414",
+  "slice_count": 100,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1185,6 +1185,26 @@
       "git_commit": "be2dbff",
       "notes": "Kernel-checked recursive prime cut certificate and explicit distinct prime factor assignments for every qualifying interval through 4096."
     },
+    "b34-brocard-legendre-2adic-diff-factors": {
+      "rel_dir": "br/b34-brocard-legendre-2adic-diff-factors",
+      "sha256": "2435ee262d9a3ea890a1c9441616324d13449d7958e9aaefd55735692ec5a2b6",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Factor m squared minus one. Since four cannot divide both neighbors m-1 and m+1, at least one of the two valuations is at most one."
+    },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
       "sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
@@ -1262,7 +1282,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "94e3af5",
       "notes": "Reuse the Stage 1 square-gap bound through 15 and kernel-check the consecutive-square brackets through 25."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
