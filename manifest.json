@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:13:27Z",
-  "manifest_sha256": "c19899755d8f812129b84bd71f3cfe54fa9025f16bbfb696bef7dcd0a2acf56f",
-  "slice_count": 141,
+  "generated_at": "2026-12-07T17:14:01Z",
+  "manifest_sha256": "1453ceb72fb788a22e0c79385496063665dd12e1f4e890ac7d89b9a40ac9a18e",
+  "slice_count": 142,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1862,7 +1862,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0d9fb66",
       "notes": "Explicit full star centered at 1. Kernel checks verify all 21 triples and every pairwise intersection."
     },
     "b39-grimm-injective-matching-span-114-to-126": {
@@ -2304,6 +2304,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "76748f6",
       "notes": "The trajectory of 97 first reaches 1 at step 118. The source additionally proves every start from 1 through 100 reaches 1 within 118 steps."
+    },
+    "b46-erdos-rado-2uniform-3petal-sunflower-free-max-6": {
+      "rel_dir": "er/b46-erdos-rado-2uniform-3petal-sunflower-free-max-6",
+      "sha256": "ca001549483fef477c7f3bdfca47d7fded08c5a6ad7b740a7b256055047dbc1b",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Kernel-checked K3 disjoint union K3 witness. The six edges have maximum degree two and matching number two."
     },
     "b46-grimm-composite-run-90-to-96-distinct-primes-9": {
       "rel_dir": "gr/b46-grimm-composite-run-90-to-96-distinct-primes-9",
