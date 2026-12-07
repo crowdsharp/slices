@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:38:26Z",
-  "manifest_sha256": "aee209609ce7cbb56c3aa0516020f4ca0adea5cb7851d9c09edc89bd36e508da",
-  "slice_count": 87,
+  "generated_at": "2026-12-07T04:38:40Z",
+  "manifest_sha256": "c3e7b446a2e8087f57cee21a3d29528c95f1041ed27a6a9d7781960e24bc9956",
+  "slice_count": 88,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1182,7 +1182,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "be7648c",
       "notes": "Finite prime and offset certificates give 5p ≥ 7k for every admissible k,n. Equality is attained at k=n=5."
     },
     "b40-oppermann-lower-half-min-n2-to-50": {
@@ -1244,6 +1244,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "7434272",
       "notes": "Explicit injective assignment on [114,126], using primes at most 59."
+    },
+    "b43-sylvester-schur-k5-min-gpf-n50": {
+      "rel_dir": "sy/b43-sylvester-schur-k5-min-gpf-n50",
+      "sha256": "adc6091743c5272c597eee8d1d8080e4b6bed01338f5bcffceaf47f6c0f1fd36",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "For every 6 ≤ n ≤ 50, a certified prime divisor of the five-term product is at least 11."
     },
     "b44-brocard-primes-between-odd-prime-squares-p31": {
       "rel_dir": "br/b44-brocard-primes-between-odd-prime-squares-p31",
