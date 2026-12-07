@@ -1,0 +1,17 @@
+{
+  "slug": "b26-sunflower-3petal-base",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Proves the exact locked positivity statement at its sharp allowed value C=1. The predicate uses only C>=1 and positivity of (C*ln k)^k; it contains no condition on sunflower families.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "833b59e6ce435b730e8cfe8b4c8b0fa8ca7cbfdcc472ef2ac7832d8730492e3f",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

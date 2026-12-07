@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:15:25Z",
-  "manifest_sha256": "fbc952da6c3546fcffec6992133513ca6c399d95b14a9537c7cba066f60d3efb",
-  "slice_count": 143,
+  "generated_at": "2026-12-07T17:16:38Z",
+  "manifest_sha256": "b051d3c8d99d463f1be5037bae134aa03cbdb9391818fab1809caae102417191",
+  "slice_count": 144,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1345,6 +1345,26 @@
       "git_commit": "2209d5a",
       "notes": "Extends the verified Stage 2 prefix through 512. Above 512, eight rational log bounds for harmonic numbers combine with kernel-checked abundancy bands. Reuses the smooth-number sieve from the CrowdSharp colossally abundant reduction donor, record 2254."
     },
+    "b26-sunflower-3petal-base": {
+      "rel_dir": "su/b26-sunflower-3petal-base",
+      "sha256": "833b59e6ce435b730e8cfe8b4c8b0fa8ca7cbfdcc472ef2ac7832d8730492e3f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 34,
+      "source_kb": 4.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Proves the exact locked positivity statement at its sharp allowed value C=1. The predicate uses only C>=1 and positivity of (C*ln k)^k; it contains no condition on sunflower families."
+    },
     "b27-frontier-a-c1-stride": {
       "rel_dir": "fr/b27-frontier-a-c1-stride",
       "sha256": "788daacb043fbf4724ba6c828e693a76022330a6214c472bb5bccf4ffe6db1a5",
@@ -1462,7 +1482,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "f0a7f36",
       "notes": "Lean formalization of the Davis–Maclagan hyperplane-moment argument, including the finite arithmetic, lower-dimensional cap bounds, and the antipodal parity contradiction."
     },
     "b30-erdos-straus-mod24-covered-classes": {
