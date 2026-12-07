@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:50:20Z",
-  "manifest_sha256": "600e4ac10d326f3c223187691df09b672bfb2ca20681fa716272b3fcc02b6b44",
+  "generated_at": "2026-12-07T23:33:24Z",
+  "manifest_sha256": "f6fd8b0e69b7d3375c530be52ba413ee16dae0b5faba0b1a093647bfeb556842",
   "slice_count": 147,
   "summit_slice_count": 0,
   "slices": {
@@ -447,23 +447,23 @@
     },
     "b21-twin-prime-c2-width": {
       "rel_dir": "tw/b21-twin-prime-c2-width",
-      "sha256": "dea547aca524ede963b174217933f778eda287868ac3102fb95bb7d9bd7f9d7e",
-      "value_exact": "20661/25000000",
-      "value_float": 0.00082644,
-      "value_display": "0.00082644",
+      "sha256": "d7b209428a9ea79760e7e57e4f4b917d003451c7fd52f9e3e02263ae24acdb1e",
+      "value_exact": "165086739/1000000000000",
+      "value_float": 0.000165086739,
+      "value_display": "165086739/1000000000000",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 458,
-      "source_kb": 23.1,
+      "line_count": 520,
+      "source_kb": 31.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
       "git_commit": "981220c",
-      "notes": "Standalone Lean v4.36.0 proof of convergence and rational enclosure using directed integer rounding through 800 and a telescoping tail. The target_bound export uses only standard axioms."
+      "notes": "Explicit rational endpoints 660014598822/10^12 and 660179685561/10^12. Extends the verified fixed-point prefix of record 2255 to cutoff 4000, with kernel-checked directed rounding and the analytic tail bound."
     },
     "b22-carmichael-chernick-universal": {
       "rel_dir": "slices/b22-carmichael-chernick-universal",
@@ -962,7 +962,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "166f9d8",
       "notes": "Use one element from each of w disjoint pairs. Two different binary choices disagree on a coordinate, where the third choice agrees with exactly one; the three pairwise intersections cannot coincide. Verified under Lean 4.36.0."
     },
     "b23-sunflower-erdos-rado-k-fact": {

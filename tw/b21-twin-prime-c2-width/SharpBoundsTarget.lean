@@ -317,109 +317,171 @@ theorem twinProductBracket_divide {Q n : ℕ} {B : ℕ×ℕ} (hQ : 0<Q)
 end
 end TwinJacobsthal
 
-section
-set_option linter.constructorNameAsVariable false
 namespace TwinJacobsthal
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
+set_option maxRecDepth 4000
+theorem bracket100 : TwinProductBracket 1000000000000 100 (661377084537,661377084558) := by
+  have hc : twinRoundedRun 0 100 (1000000000000,1000000000000) = (661377084537,661377084558) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 0 100 (1000000000000,1000000000000) (twinProductBracket_initial 1000000000000)
 
-theorem twinProductBracket_00100 :
-    TwinProductBracket 1000000000000 100 (661377084537,661377084558) := by
-  have hc : twinRoundedRun 0 100 (1000000000000,1000000000000)=(661377084537,661377084558) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 0 100 (1000000000000,1000000000000) (twinProductBracket_initial 1000000000000)
-  simpa only [hc] using h
+theorem bracket200 : TwinProductBracket 1000000000000 200 (660658216870,660658216912) := by
+  have hc : twinRoundedRun 100 100 (661377084537,661377084558) = (660658216870,660658216912) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 100 100 (661377084537,661377084558) (bracket100)
 
-theorem twinProductBracket_00200 :
-    TwinProductBracket 1000000000000 200 (660658216870,660658216912) := by
-  have hc : twinRoundedRun 100 100 (661377084537,661377084558)=(660658216870,660658216912) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 100 100 (661377084537,661377084558) (twinProductBracket_00100)
-  simpa only [hc] using h
+theorem bracket300 : TwinProductBracket 1000000000000 300 (660487108147,660487108205) := by
+  have hc : twinRoundedRun 200 100 (660658216870,660658216912) = (660487108147,660487108205) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 200 100 (660658216870,660658216912) (bracket200)
 
-theorem twinProductBracket_00300 :
-    TwinProductBracket 1000000000000 300 (660487108147,660487108205) := by
-  have hc : twinRoundedRun 200 100 (660658216870,660658216912)=(660487108147,660487108205) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 200 100 (660658216870,660658216912) (twinProductBracket_00200)
-  simpa only [hc] using h
+theorem bracket400 : TwinProductBracket 1000000000000 400 (660398965442,660398965516) := by
+  have hc : twinRoundedRun 300 100 (660487108147,660487108205) = (660398965442,660398965516) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 300 100 (660487108147,660487108205) (bracket300)
 
-theorem twinProductBracket_00400 :
-    TwinProductBracket 1000000000000 400 (660398965442,660398965516) := by
-  have hc : twinRoundedRun 300 100 (660487108147,660487108205)=(660398965442,660398965516) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 300 100 (660487108147,660487108205) (twinProductBracket_00300)
-  simpa only [hc] using h
+theorem bracket500 : TwinProductBracket 1000000000000 500 (660342594308,660342594399) := by
+  have hc : twinRoundedRun 400 100 (660398965442,660398965516) = (660342594308,660342594399) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 400 100 (660398965442,660398965516) (bracket400)
+
+theorem bracket600 : TwinProductBracket 1000000000000 600 (660312120518,660312120623) := by
+  have hc : twinRoundedRun 500 100 (660342594308,660342594399) = (660312120518,660312120623) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 500 100 (660342594308,660342594399) (bracket500)
+
+theorem bracket700 : TwinProductBracket 1000000000000 700 (660286488564,660286488685) := by
+  have hc : twinRoundedRun 600 100 (660312120518,660312120623) = (660286488564,660286488685) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 600 100 (660312120518,660312120623) (bracket600)
+
+theorem bracket800 : TwinProductBracket 1000000000000 800 (660269836036,660269836171) := by
+  have hc : twinRoundedRun 700 100 (660286488564,660286488685) = (660269836036,660269836171) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 700 100 (660286488564,660286488685) (bracket700)
+
+theorem bracket900 : TwinProductBracket 1000000000000 900 (660255989157,660255989307) := by
+  have hc : twinRoundedRun 800 100 (660269836036,660269836171) = (660255989157,660255989307) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 800 100 (660269836036,660269836171) (bracket800)
+
+theorem bracket1000 : TwinProductBracket 1000000000000 1000 (660245743887,660245744051) := by
+  have hc : twinRoundedRun 900 100 (660255989157,660255989307) = (660245743887,660245744051) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 900 100 (660255989157,660255989307) (bracket900)
+
+theorem bracket1100 : TwinProductBracket 1000000000000 1100 (660236151934,660236152114) := by
+  have hc : twinRoundedRun 1000 100 (660245743887,660245744051) = (660236151934,660236152114) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1000 100 (660245743887,660245744051) (bracket1000)
+
+theorem bracket1200 : TwinProductBracket 1000000000000 1200 (660230120756,660230120948) := by
+  have hc : twinRoundedRun 1100 100 (660236151934,660236152114) = (660230120756,660230120948) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1100 100 (660236151934,660236152114) (bracket1100)
+
+theorem bracket1300 : TwinProductBracket 1000000000000 1300 (660223777425,660223777632) := by
+  have hc : twinRoundedRun 1200 100 (660230120756,660230120948) = (660223777425,660223777632) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1200 100 (660230120756,660230120948) (bracket1200)
+
+theorem bracket1400 : TwinProductBracket 1000000000000 1400 (660219729723,660219729941) := by
+  have hc : twinRoundedRun 1300 100 (660223777425,660223777632) = (660219729723,660219729941) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1300 100 (660223777425,660223777632) (bracket1300)
+
+theorem bracket1500 : TwinProductBracket 1000000000000 1500 (660214431496,660214431731) := by
+  have hc : twinRoundedRun 1400 100 (660219729723,660219729941) = (660214431496,660214431731) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1400 100 (660219729723,660219729941) (bracket1400)
+
+theorem bracket1600 : TwinProductBracket 1000000000000 1600 (660211150452,660211150699) := by
+  have hc : twinRoundedRun 1500 100 (660214431496,660214431731) = (660211150452,660211150699) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1500 100 (660214431496,660214431731) (bracket1500)
+
+theorem bracket1700 : TwinProductBracket 1000000000000 1700 (660207482997,660207483259) := by
+  have hc : twinRoundedRun 1600 100 (660211150452,660211150699) = (660207482997,660207483259) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1600 100 (660211150452,660211150699) (bracket1600)
+
+theorem bracket1800 : TwinProductBracket 1000000000000 1800 (660204896754,660204897028) := by
+  have hc : twinRoundedRun 1700 100 (660207482997,660207483259) = (660204896754,660204897028) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1700 100 (660207482997,660207483259) (bracket1700)
+
+theorem bracket1900 : TwinProductBracket 1000000000000 1900 (660202584080,660202584366) := by
+  have hc : twinRoundedRun 1800 100 (660204896754,660204897028) = (660202584080,660202584366) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1800 100 (660204896754,660204897028) (bracket1800)
+
+theorem bracket2000 : TwinProductBracket 1000000000000 2000 (660200333780,660200334079) := by
+  have hc : twinRoundedRun 1900 100 (660202584080,660202584366) = (660200333780,660200334079) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 1900 100 (660202584080,660202584366) (bracket1900)
+
+theorem bracket2100 : TwinProductBracket 1000000000000 2100 (660198138402,660198138715) := by
+  have hc : twinRoundedRun 2000 100 (660200333780,660200334079) = (660198138402,660198138715) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2000 100 (660200333780,660200334079) (bracket2000)
+
+theorem bracket2200 : TwinProductBracket 1000000000000 2200 (660196694803,660196695126) := by
+  have hc : twinRoundedRun 2100 100 (660198138402,660198138715) = (660196694803,660196695126) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2100 100 (660198138402,660198138715) (bracket2100)
+
+theorem bracket2300 : TwinProductBracket 1000000000000 2300 (660194739421,660194739759) := by
+  have hc : twinRoundedRun 2200 100 (660196694803,660196695126) = (660194739421,660194739759) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2200 100 (660196694803,660196695126) (bracket2200)
+
+theorem bracket2400 : TwinProductBracket 1000000000000 2400 (660192957216,660192957569) := by
+  have hc : twinRoundedRun 2300 100 (660194739421,660194739759) = (660192957216,660192957569) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2300 100 (660194739421,660194739759) (bracket2300)
+
+theorem bracket2500 : TwinProductBracket 1000000000000 2500 (660191851844,660191852207) := by
+  have hc : twinRoundedRun 2400 100 (660192957216,660192957569) = (660191851844,660191852207) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2400 100 (660192957216,660192957569) (bracket2400)
+
+theorem bracket2600 : TwinProductBracket 1000000000000 2600 (660190734329,660190734703) := by
+  have hc : twinRoundedRun 2500 100 (660191851844,660191852207) = (660190734329,660190734703) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2500 100 (660191851844,660191852207) (bracket2500)
+
+theorem bracket2700 : TwinProductBracket 1000000000000 2700 (660189333561,660189333950) := by
+  have hc : twinRoundedRun 2600 100 (660190734329,660190734703) = (660189333561,660189333950) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2600 100 (660190734329,660190734703) (bracket2600)
+
+theorem bracket2800 : TwinProductBracket 1000000000000 2800 (660188108393,660188108796) := by
+  have hc : twinRoundedRun 2700 100 (660189333561,660189333950) = (660188108393,660188108796) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2700 100 (660189333561,660189333950) (bracket2700)
+
+theorem bracket2900 : TwinProductBracket 1000000000000 2900 (660187130206,660187130621) := by
+  have hc : twinRoundedRun 2800 100 (660188108393,660188108796) = (660187130206,660187130621) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2800 100 (660188108393,660188108796) (bracket2800)
+
+theorem bracket3000 : TwinProductBracket 1000000000000 3000 (660186292703,660186293129) := by
+  have hc : twinRoundedRun 2900 100 (660187130206,660187130621) = (660186292703,660186293129) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 2900 100 (660187130206,660187130621) (bracket2900)
+
+theorem bracket3100 : TwinProductBracket 1000000000000 3100 (660185438428,660185438866) := by
+  have hc : twinRoundedRun 3000 100 (660186292703,660186293129) = (660185438428,660185438866) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3000 100 (660186292703,660186293129) (bracket3000)
+
+theorem bracket3200 : TwinProductBracket 1000000000000 3200 (660184774348,660184774796) := by
+  have hc : twinRoundedRun 3100 100 (660185438428,660185438866) = (660184774348,660184774796) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3100 100 (660185438428,660185438866) (bracket3100)
+
+theorem bracket3300 : TwinProductBracket 1000000000000 3300 (660184083106,660184083565) := by
+  have hc : twinRoundedRun 3200 100 (660184774348,660184774796) = (660184083106,660184083565) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3200 100 (660184774348,660184774796) (bracket3200)
+
+theorem bracket3400 : TwinProductBracket 1000000000000 3400 (660183196703,660183197177) := by
+  have hc : twinRoundedRun 3300 100 (660184083106,660184083565) = (660183196703,660183197177) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3300 100 (660184083106,660184083565) (bracket3300)
+
+theorem bracket3500 : TwinProductBracket 1000000000000 3500 (660182587997,660182588482) := by
+  have hc : twinRoundedRun 3400 100 (660183196703,660183197177) = (660182587997,660182588482) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3400 100 (660183196703,660183197177) (bracket3400)
+
+theorem bracket3600 : TwinProductBracket 1000000000000 3600 (660181853725,660181854224) := by
+  have hc : twinRoundedRun 3500 100 (660182587997,660182588482) = (660181853725,660181854224) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3500 100 (660182587997,660182588482) (bracket3500)
+
+theorem bracket3700 : TwinProductBracket 1000000000000 3700 (660181208738,660181209250) := by
+  have hc : twinRoundedRun 3600 100 (660181853725,660181854224) = (660181208738,660181209250) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3600 100 (660181853725,660181854224) (bracket3600)
+
+theorem bracket3800 : TwinProductBracket 1000000000000 3800 (660180644811,660180645335) := by
+  have hc : twinRoundedRun 3700 100 (660181208738,660181209250) = (660180644811,660180645335) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3700 100 (660181208738,660181209250) (bracket3700)
+
+theorem bracket3900 : TwinProductBracket 1000000000000 3900 (660180154346,660180154881) := by
+  have hc : twinRoundedRun 3800 100 (660180644811,660180645335) = (660180154346,660180154881) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3800 100 (660180644811,660180645335) (bracket3800)
+
+theorem bracket4000 : TwinProductBracket 1000000000000 4000 (660179685015,660179685561) := by
+  have hc : twinRoundedRun 3900 100 (660180154346,660180154881) = (660179685015,660179685561) := by decide +kernel
+  simpa only [hc] using twinRoundedRun_sound 1000000000000 3900 100 (660180154346,660180154881) (bracket3900)
 
 end TwinJacobsthal
-end
 
-section
-set_option linter.constructorNameAsVariable false
-namespace TwinJacobsthal
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
-theorem twinProductBracket_00500 :
-    TwinProductBracket 1000000000000 500 (660342594308,660342594399) := by
-  have hc : twinRoundedRun 400 100 (660398965442,660398965516)=(660342594308,660342594399) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 400 100 (660398965442,660398965516) (twinProductBracket_00400)
-  simpa only [hc] using h
-
-theorem twinProductBracket_00600 :
-    TwinProductBracket 1000000000000 600 (660312120518,660312120623) := by
-  have hc : twinRoundedRun 500 100 (660342594308,660342594399)=(660312120518,660312120623) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 500 100 (660342594308,660342594399) (twinProductBracket_00500)
-  simpa only [hc] using h
-
-theorem twinProductBracket_00700 :
-    TwinProductBracket 1000000000000 700 (660286488564,660286488685) := by
-  have hc : twinRoundedRun 600 100 (660312120518,660312120623)=(660286488564,660286488685) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 600 100 (660312120518,660312120623) (twinProductBracket_00600)
-  simpa only [hc] using h
-
-theorem twinProductBracket_00800 :
-    TwinProductBracket 1000000000000 800 (660269836036,660269836171) := by
-  have hc : twinRoundedRun 700 100 (660286488564,660286488685)=(660269836036,660269836171) := by decide +kernel
-  have h := twinRoundedRun_sound 1000000000000 700 100 (660286488564,660286488685) (twinProductBracket_00700)
-  simpa only [hc] using h
-
-end TwinJacobsthal
-end
-
-
-set_option linter.constructorNameAsVariable false
-namespace TwinJacobsthal
-noncomputable section
-
-set_option maxHeartbeats 4000000
-
-theorem twinPrimePartialProduct_800_enclosure :
-    (660269836036:ℝ)/1000000000000≤twinPrimePartialProduct 800 ∧
-      twinPrimePartialProduct 800≤(660269836171:ℝ)/1000000000000 := by
-  exact twinProductBracket_divide (Q := 1000000000000) (n := 800)
-    (B := (660269836036, 660269836171)) (by norm_num) twinProductBracket_00800
-
-/-- Certified decimals, slightly stronger than the manuscript's requested enclosure. -/
-theorem twinPrimeConstant_enclosure :
-    (65944340:ℝ)/100000000≤twinPrimeConstant ∧ twinPrimeConstant≤(66026984:ℝ)/100000000 := by
-  have hp := twinPrimePartialProduct_800_enclosure
-  have ht := twinPrimeConstant_partial_bounds (N := 800) (by norm_num)
-  have htail : twinPrimePartialProduct 800 * (798 : ℝ) / 799 ≤ twinPrimeConstant := by
-    simpa only [Nat.cast_ofNat, show (800 : ℝ) - 2 = 798 by norm_num,
-      show (800 : ℝ) - 1 = 799 by norm_num] using ht.1
-  constructor
-  · calc
-      (65944340 : ℝ) / 100000000 ≤ (660269836036 : ℝ) / 1000000000000 * 798 / 799 := by norm_num
-      _ ≤ twinPrimePartialProduct 800 * 798 / 799 :=
-        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hp.1 (by norm_num)) (by norm_num)
-      _ ≤ twinPrimeConstant := htail
-  · exact ht.2.trans (hp.2.trans (by norm_num))
-
-end
-end TwinJacobsthal
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0
-   Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit PR to:     https://github.com/crowdsharp/slices under slices/b21-twin-prime-c2-width/ (or sharded slices/tw/b21-twin-prime-c2-width/; exclude .lake/) -/
-
-
+open Classical
 
 namespace SharpBounds
 
@@ -432,17 +494,17 @@ def B21TwinPrimeC2WidthBound (W : ℝ) : Prop :=
       Filter.atTop (nhds C₂) ∧
     (lo : ℝ) ≤ C₂ ∧ C₂ ≤ (hi : ℝ) ∧ (hi : ℝ) - (lo : ℝ) ≤ W
 
-end SharpBounds
 
-namespace SharpBounds
-
-theorem target_bound : B21TwinPrimeC2WidthBound (20661 / 25000000 : ℝ) := by
-  refine ⟨TwinJacobsthal.twinPrimeConstant, 65944340/100000000, 66026984/100000000,
-    TwinJacobsthal.cutoffProduct_tendsto, ?_, ?_, ?_⟩
-  · simpa only [Rat.cast_div, Rat.cast_ofNat] using TwinJacobsthal.twinPrimeConstant_enclosure.1
-  · simpa only [Rat.cast_div, Rat.cast_ofNat] using TwinJacobsthal.twinPrimeConstant_enclosure.2
+theorem target_bound : B21TwinPrimeC2WidthBound (165086739/1000000000000) := by
+  have hp := TwinJacobsthal.twinProductBracket_divide (Q := 1000000000000) (n := 4000)
+    (B := (660179685015,660179685561)) (by norm_num) TwinJacobsthal.bracket4000
+  have ht := TwinJacobsthal.twinPrimeConstant_partial_bounds (N := 4000) (by norm_num)
+  refine ⟨_, 660014598822/1000000000000, 660179685561/1000000000000, TwinJacobsthal.cutoffProduct_tendsto, ?_, ?_, ?_⟩
+  · push_cast
+    apply le_trans _ ht.1
+    norm_num at hp ⊢
+    linarith [hp.1]
+  · apply ht.2.trans (hp.2.trans ?_); norm_num
   · norm_num
-
 end SharpBounds
-
 #print axioms SharpBounds.target_bound
