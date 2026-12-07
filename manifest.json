@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:10:10Z",
-  "manifest_sha256": "3906a50f4f2ad9ba46c21b1d932430b9f2603c038c8b31191ebbc4204ffdf603",
-  "slice_count": 103,
+  "generated_at": "2026-12-07T06:10:24Z",
+  "manifest_sha256": "1f3c6f91366b43bba5509001444cd6190aa374bc0ce8957879aff019d7ca89e9",
+  "slice_count": 104,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1285,6 +1285,26 @@
       "git_commit": "94e3af5",
       "notes": "Reuse the Stage 1 square-gap bound through 15 and kernel-check the consecutive-square brackets through 25."
     },
+    "b37-brocard-ramanujan-largest-brown-base-71": {
+      "rel_dir": "br/b37-brocard-ramanujan-largest-brown-base-71",
+      "sha256": "083bc75509247cc7765f2326f953015fc8ee9fd3d2ad2123e1a44443c0801b45",
+      "value_exact": "71",
+      "value_float": 71.0,
+      "value_display": "71",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Explicit Brown pair n=7, m=71."
+    },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
       "sha256": "cbb451ae0ecd98838d55d0b749e7256e84bfa8049e43b601c055124a702d857a",
@@ -1402,7 +1422,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "9d3b9b7",
       "notes": "Consecutive-square certificates give distance at least 80 for every m and n=8 through 15."
     },
     "b40-oppermann-lower-half-min-n2-to-50": {
