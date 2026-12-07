@@ -2,19 +2,19 @@ import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
 import Lib.DiscreteSeries.Haar.SphereFibreIntegral
 import Lib.Adelic.QuotientMeasure.CocompactIntegrable
 
- 
+/-! Part of: Haar measure of U(J) in Cayley coordinates, volume of U(n), polynomial volume growth
+(known result; see Lib.DiscreteSeries.Haar.RegularRepL2).
 
-
-
+This file: U(n) has total mass one; the measure on U(J) is right invariant. -/
 
 
 open MeasureTheory Measure Fintype
 variable {n} [Fintype.{0} n]
 
- 
+/-- U(n) has mass 1 (the Cayley density has integral `volU n`): one column at a time.
 
-
-
+Known result: Haar measure of U(J) in Cayley coordinates, volume of U(n), polynomial volume
+growth. -/
 instance isProbabilityMeasure_haarU : @IsProbabilityMeasure (U (1 : Matrix n n ℂ)) _ volume := ⟨by
   simp [← lintegral_one, ↓lintegral_eq_cayleyChart]
   induction' hk : card n with k ih generalizing n

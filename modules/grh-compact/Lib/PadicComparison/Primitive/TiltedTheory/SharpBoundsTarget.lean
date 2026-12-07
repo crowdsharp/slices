@@ -1,10 +1,10 @@
 import Lib.PadicComparison.Descent.AlmostAcyclic
 import Lib.PadicComparison.HodgeTate.HodgeTatePairs
 
- 
+/-! Part of: Primitive comparison theorem and period isomorphism (known result; see
+Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology).
 
-
-
+This file: Comparison map from F_p to the tilt; tilted coefficients form a theory with supports. -/
 
 noncomputable section
 
@@ -15,9 +15,9 @@ section
 
 variable {p} [ThePrime p]
 
- 
-
-
+/-- The natural map of 𝔽_p-algebras LC(S[1/p]) ≅ LC(S) → S^♭ for p-adic tests S, LC the locally
+constant 𝔽_p-valued functions on the spectrum; x goes to the constant sequence of its image
+in S/p. -/
 def locConstToTilt : genericTest ⋙ testIncl ⋙ locConstAlg ⟶ tilt ⋙ restrictAlg _ _ := by
   choose φ h using fun c : PadicTest ↦
     @exists_ringHom_of_locallyConstant _ (ModP c.ProdRing p) _ _ (algebra ..)
@@ -34,20 +34,20 @@ def locConstToTilt : genericTest ⋙ testIncl ⋙ locConstAlg ⟶ tilt ⋙ restr
     (by erw [h, eq_comm, ← RingHom.comp_apply, ext_zmod (.comp ..)]; symm; apply h)
     (Localization.localRingHom_to_map _ _ (quotientMap _ f.1 (by simp)) (comap_asIdeal ..) _))
 
- 
-
+/-- The functor from test rings to O^♭-algebras sending S to O^♭ ⊗ LC(S), the tensor product
+over 𝔽_p, LC(S) the locally constant functions Spec S → 𝔽_p. -/
 abbrev oFlatLocConst := (testIncl ⋙ locConstAlg) ⋙ algBaseChange OFlat
 
- 
-
+/-- The natural map of O^♭-algebras from O^♭ ⊗ LC(Spec R[1/p], F_p) to the tilt R^♭, for p-adic
+tests with ring R, LC denoting locally constant functions. -/
 def primitiveMap : genericTest ⋙ oFlatLocConst ⟶ tilt := (baseChangeTranspose ..).2 locConstToTilt
 
 end
 
 variable {p} (Ω) [CommRing.{0} Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]] (M)
 
- 
-
+/-- The theory (ℓ = p) on p-adic tests along R ↦ R[1/p] with coefficient R^♭ ⊗ M over O^♭, assuming
+the coefficient satisfies `IsAcyclicOnPerfect` (acyclicity on every perfect O^♭-algebra). -/
 def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
   Theory (genericTestOver Ω) := let J c I := nearZeros c I (tilt.map · |>.1 |> ker)
   have B c I := surjective_and_dies_of_quotient_sieve tilt (R := killingMaps (ringOf
@@ -56,7 +56,7 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
     _ congr($e.1))⟩) (fun f g h ↦ (map_eq_bot_iff_le_ker _).2 ((map_under (.powers ↑p) c.GenericRing
     I).ge.trans (map_le_of_le_comap fun r b ↦ (mapGeneric_algebraMap ..).trans (OrderBot.bot_le
     (ker _) (eq_of_forall_pow_dvd_sub _ fun n ↦ (c.isTest.2 r (p ^ n)).elim fun e ⟨i, k, l⟩ ↦
-    (mem_jacobson_bot.1 (HenselianRing.jac (mk_ker.le congr($(congr($h ⟨fun _ ↦ e, by simp [(i.map
+    (Ring.mem_jacobson_iff.1 (HenselianRing.jac (mk_ker.le congr($(congr($h ⟨fun _ ↦ e, by simp [(i.map
     _).pow_eq out]⟩).symm.trans ((ker g.1).ker_le_comap _ (mk_ker.ge ⟨_, I.mem_of_dvd (by
     simpa [-map_natCast, algebraMap_pow_isUnit] using! map_dvd (algebraMap _ c.GenericRing) k) b,
     fun d f u ↦ ext fun _ ↦ congr(⟦$(d.eq_zero_of_algebraMap_genericRing _ (u.mul_right_eq_zero.1
