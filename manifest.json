@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:50:18Z",
-  "manifest_sha256": "4e6e665427fa805da7131a0923cca9d9b3de061e61517038aa60b478215ec59f",
-  "slice_count": 90,
+  "generated_at": "2026-12-07T04:52:35Z",
+  "manifest_sha256": "308912a1c75fa35d10281acbd05520bd27de8ec3ee7cf298115bf452e8511c7b",
+  "slice_count": 91,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1062,8 +1062,28 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "7540478",
       "notes": "Finite Grimm prefix through 4096 via a recursive cover with explicit injective prime assignments."
+    },
+    "b33-grimm-prime-power-exclusion-span": {
+      "rel_dir": "gr/b33-grimm-prime-power-exclusion-span",
+      "sha256": "24305f16c901db0e4401828cc70b2a67b169f46c2e961953fcaf281a067b1655",
+      "value_exact": "4096",
+      "value_float": 4096.0,
+      "value_display": "4096",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1764,
+      "source_kb": 161.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Kernel-checked recursive prime cut certificate and explicit distinct prime factor assignments for every qualifying interval through 4096."
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
