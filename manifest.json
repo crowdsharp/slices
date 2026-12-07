@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T17:14:01Z",
-  "manifest_sha256": "1453ceb72fb788a22e0c79385496063665dd12e1f4e890ac7d89b9a40ac9a18e",
-  "slice_count": 142,
+  "generated_at": "2026-12-07T17:15:25Z",
+  "manifest_sha256": "fbc952da6c3546fcffec6992133513ca6c399d95b14a9537c7cba066f60d3efb",
+  "slice_count": 143,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1445,6 +1445,26 @@
       "git_commit": "ec92df3",
       "notes": "The exact Dirichlet hyperbola identity follows by counting two transposed strips with their square overlap. Floor inequalities, harmonic enclosures and the logarithm tangent bound give the all-integer constant 4."
     },
+    "b30-capset-f3-dim4-exact-20": {
+      "rel_dir": "ca/b30-capset-f3-dim4-exact-20",
+      "sha256": "607d310e5c6f411e7b4c508d06e9dadb9e4b695fe7797d33954312203f6985c4",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 540,
+      "source_kb": 26.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Lean formalization of the Davis–Maclagan hyperplane-moment argument, including the finite arithmetic, lower-dimensional cap bounds, and the antipodal parity contradiction."
+    },
     "b30-erdos-straus-mod24-covered-classes": {
       "rel_dir": "er/b30-erdos-straus-mod24-covered-classes",
       "sha256": "8b304e37bb043de3e100e87e0656c2146b65e2ac5be77f959b674c738593b30e",
@@ -2322,7 +2342,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0cc892b",
       "notes": "Kernel-checked K3 disjoint union K3 witness. The six edges have maximum degree two and matching number two."
     },
     "b46-grimm-composite-run-90-to-96-distinct-primes-9": {
