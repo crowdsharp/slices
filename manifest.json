@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:15:46Z",
-  "manifest_sha256": "ae81e41945b98e20aba68f52cd08f92981a8a16f3baf96c8b183693866833b72",
-  "slice_count": 129,
+  "generated_at": "2026-12-07T15:16:05Z",
+  "manifest_sha256": "c12f1cffa654c69938a0a228fd476025bb0963e6769b01c1255251c55d6a2921",
+  "slice_count": 130,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1525,6 +1525,26 @@
       "git_commit": "715b0a2",
       "notes": "Factor m squared minus one. Since four cannot divide both neighbors m-1 and m+1, at least one of the two valuations is at most one."
     },
+    "b35-collatz-27-total-stopping-time-111": {
+      "rel_dir": "co/b35-collatz-27-total-stopping-time-111",
+      "sha256": "1a1b5861331af99ac4f05f1ddd31733f284b4e380fdc9bc6032daaf9a12a9f2a",
+      "value_exact": "111",
+      "value_float": 111.0,
+      "value_display": "111/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 34,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "First hit of 1 at step 111 from 27, with every earlier iterate checked."
+    },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
       "sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
@@ -1862,7 +1882,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "55b517e",
       "notes": "The peak 9232 occurs at step 77; the source also verifies the upper bound over all 112 positions."
     },
     "b42-colossally-abundant-2520-abundancy-26-7": {
