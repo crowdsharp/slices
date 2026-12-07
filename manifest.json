@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T02:53:29Z",
-  "manifest_sha256": "e106b89e7f4479e1bbb99a48ce6731261d6ef073c6fda9fe71b9665d2272165b",
-  "slice_count": 59,
+  "generated_at": "2026-12-07T02:54:30Z",
+  "manifest_sha256": "586b60e3934467d002838a697319ab31c08e7d2454ef9ff78d89dcb24c6456ab",
+  "slice_count": 60,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -44,6 +44,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": ""
+    },
+    "b19-lpw-exp-gamma-width": {
+      "rel_dir": "lp/b19-lpw-exp-gamma-width",
+      "sha256": "9df1afa3632073fe150e2b52d18d32d3571d8afb0b2d0d148bfcc0ab3e3ddd33",
+      "value_exact": "28/10^15",
+      "value_float": 2.8e-14,
+      "value_display": "2.8e-14 (explicit rational endpoints)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 808,
+      "source_kb": 37.8,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Using the Euler–Mascheroni enclosure from albenweeks and the CrowdSharp donor at 4b755b8, bound exp by rational Taylor certificates. The endpoints are 1.781072417990180 and 1.781072417990208. Built locally on Lean 4.36.0, standard axioms only."
     },
     "b20-chebyshev-1850-bounds": {
       "rel_dir": "ch/b20-chebyshev-1850-bounds",
@@ -242,7 +262,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "ea889e0",
       "notes": "Monotonicity of harmonic numbers and rational bounds for exp and log certify consecutive blocks. The kernel checks divisor sums for every n in [1,256]. The rational log lemma is credited in source to Jonas Whidden. Lean 4.36.0, standard axioms only."
     },
     "b22-robin-colossally-abundant-reduction": {
