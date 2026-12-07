@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:08:18Z",
-  "manifest_sha256": "896b3db1da3e8187cee8897bb168fb72a5bb3fef1f9a9797e14bffad076d7f6b",
-  "slice_count": 97,
+  "generated_at": "2026-12-07T06:08:42Z",
+  "manifest_sha256": "d30834f0803631256d8ae8210adb564a691930568d9f5ffaa8819cf953c40c9d",
+  "slice_count": 98,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -705,6 +705,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b24-brocard-mod-obstruction-n8": {
+      "rel_dir": "br/b24-brocard-mod-obstruction-n8",
+      "sha256": "fe247957ba5dfb864d5a4473ea98308b899f5a1d041355b11e7021af981b042c",
+      "value_exact": "720",
+      "value_float": 720.0,
+      "value_display": "720",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Since 6! divides n! for every n >= 6, any Brown square is 1 modulo 720."
+    },
     "b24-congruent-number-5-6-7-witness": {
       "rel_dir": "slices/b24-congruent-number-5-6-7-witness",
       "sha256": "e02d5c837d524a415c68aab9d577d2df84cc41399931338b0f5bccf0d9bab089",
@@ -1102,7 +1122,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "afb1a33",
       "notes": "The threshold improves from 7 to 6: 6!+1 is not a square, and above 6 every Brown base is 1 or 6 modulo 7. The Brown pair (5,11) excludes integer thresholds at most 5."
     },
     "b31-grimm-max-gap-le-1000": {
