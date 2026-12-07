@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:10:25Z",
-  "manifest_sha256": "5107e8a5bab1ef003ff3cb942753e6ff6ef466942853e7207c57c09462666be1",
-  "slice_count": 68,
+  "generated_at": "2026-12-07T03:17:34Z",
+  "manifest_sha256": "4df0d71aab7661a62321afb07717f4684f9097f3df61ba519ea45a063faac167",
+  "slice_count": 69,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -905,6 +905,26 @@
       "git_commit": "2209d5a",
       "notes": "Extends the verified Stage 2 prefix through 512. Above 512, eight rational log bounds for harmonic numbers combine with kernel-checked abundancy bands. Reuses the smooth-number sieve from the CrowdSharp colossally abundant reduction donor, record 2254."
     },
+    "b27-frontier-a-c1-stride": {
+      "rel_dir": "fr/b27-frontier-a-c1-stride",
+      "sha256": "788daacb043fbf4724ba6c828e693a76022330a6214c472bb5bccf4ffe6db1a5",
+      "value_exact": "17260924347106/1000000000000000",
+      "value_float": 0.017260924347106,
+      "value_display": "8630462173553/500000000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Exact rational lower bound on (3/50) log(4/3) from a ten-term log series. The locked witnesses are 360 and the exact 480 reduced residues on the 2310 wheel."
+    },
     "b30-erdos-straus-mod24-covered-classes": {
       "rel_dir": "er/b30-erdos-straus-mod24-covered-classes",
       "sha256": "8b304e37bb043de3e100e87e0656c2146b65e2ac5be77f959b674c738593b30e",
@@ -1042,7 +1062,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "22d7217",
       "notes": "Lean kernel computation counts exactly 480 coprime residues modulo 2310."
     },
     "b46-robin-colossally-abundant-55440-ratio-upper": {
