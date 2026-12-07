@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T03:59:32Z",
-  "manifest_sha256": "75e2a670a6222ea738a29ac7524b35fd4f193ccec751465442cafa220dd2da4e",
-  "slice_count": 79,
+  "generated_at": "2026-12-07T04:08:27Z",
+  "manifest_sha256": "daf6d2d0afc9723d86ceffcc5475005ba1d8617cd8ae667b010622f6974e31de",
+  "slice_count": 80,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -642,7 +642,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "35b1b46",
       "notes": "The witness lies below 3^k. Counting the ones and twos in any representation gives the locked universal lower bound. Lean 4.36.0, lake build with --trust=0 and the three standard axioms."
     },
     "b24-brocard-brown-3-solutions": {
@@ -1104,6 +1104,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "de9aa11",
       "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor."
+    },
+    "b40-oppermann-lower-half-min-n2-to-50": {
+      "rel_dir": "op/b40-oppermann-lower-half-min-n2-to-50",
+      "sha256": "08183bc1f8e76c661dd7a16b71a967b370e93d2400ea23a36b289090c169bb7e",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 91,
+      "source_kb": 5.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "An explicit prime witness belongs to each strict lower half for 2 ≤ n ≤ 50. The interval (2,4) attains one."
     },
     "b42-colossally-abundant-2520-abundancy-26-7": {
       "rel_dir": "co/b42-colossally-abundant-2520-abundancy-26-7",
