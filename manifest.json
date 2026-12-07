@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T08:05:09Z",
-  "manifest_sha256": "faa9dc8b7c7692f7ebbbda51a765054e143c7de82cba7449f6f025929f9cdcc4",
-  "slice_count": 120,
+  "generated_at": "2026-12-07T14:06:16Z",
+  "manifest_sha256": "628a419e892243b4767f76f4981645270af9754f3dc94c8b5877e28c1f12a66e",
+  "slice_count": 121,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -82,7 +82,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "0df9f50",
       "notes": "Explicit 2-color power-residue coloring on 3703 positions (mod 617). Every feasible common difference is certified by Lean-kernel bitwise intersections for each color class. No monochromatic progression of length 7."
     },
     "b15-van-der-waerden-w3-4-lower": {
@@ -1964,6 +1964,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "a06dab1",
       "notes": "σ(55440)=232128 by kernel-checked prime factorization. Two scaled rational logarithm enclosures bound the denominator. Reuses the Stage 2 Robin window method."
+    },
+    "b46-voronoi-divisor-remainder-cube-root-n200-upper": {
+      "rel_dir": "vo/b46-voronoi-divisor-remainder-cube-root-n200-upper",
+      "sha256": "1b6b822b6317110513c78181a2a6f081459c9b83a270a3383022f68d8852d503",
+      "value_exact": "181842255/100000000",
+      "value_float": 1.81842255,
+      "value_display": "1.81842255 (all integers from 1 through 200)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 857,
+      "source_kb": 39.8,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N."
     },
     "bt-shift-y50": {
       "rel_dir": "bt-shift-y50",
