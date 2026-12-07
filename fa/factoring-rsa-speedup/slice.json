@@ -1,0 +1,17 @@
+{
+  "slug": "factoring-rsa-speedup",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1001/48",
+  "value_display": "1001/48 (locked wheel multiplier)",
+  "notes": "For W=30030, phi(W)=5760 exactly, so the locked expression 4W/phi(W) evaluates to 1001/48. This submission certifies a wheel expression and makes no wall-clock benchmark claim.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9105b64fe4c244e38820f6cf9ce9948fe224064071cc05c37a5dd66a0d0f6d46",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 20.854166666666668
+}
