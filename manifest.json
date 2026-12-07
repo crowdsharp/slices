@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:48:31Z",
-  "manifest_sha256": "dd265c6c1aa5354fbf5df3fdc9763dc504a1e0991a546dded51ede55fd7a6834",
-  "slice_count": 107,
+  "generated_at": "2026-12-07T06:51:21Z",
+  "manifest_sha256": "d906e81656b4d3f1f5a58090f90c85255e6df45a5f07bd53e154970a731b401b",
+  "slice_count": 108,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -22,7 +22,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "1b7c9c2",
       "notes": "Standalone Lean 4.36 port of Miyamoto-Renya/ABC-RESEARCH, commit 03dcf73fd5936451454d073fc4ab91b88cb5f590, Apache-2.0. The upstream single-log3 radical estimate and a new analytic transfer prove the locked inequality for every real exponent t > 0. The record specializes this theorem at t = 1/1000."
     },
     "add-thin-basis-order2-const": {
@@ -64,6 +64,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": ""
+    },
+    "b17-stewart-yu-abc-const": {
+      "rel_dir": "st/b17-stewart-yu-abc-const",
+      "sha256": "fa009c27ac7e33428424f4e303b34ab833286241fea69a9dd1796876e9482d86",
+      "value_exact": "1/1000",
+      "value_float": 0.001,
+      "value_display": "1/1000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 6666,
+      "source_kb": 375.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Standalone Lean 4.36 port of Miyamoto-Renya/ABC-RESEARCH, commit 03dcf73fd5936451454d073fc4ab91b88cb5f590, Apache-2.0. The upstream single-log3 radical estimate and a new analytic transfer prove the locked inequality for every real exponent t > 0. The record specializes this theorem at t = 1/1000."
     },
     "b19-lpw-exp-gamma-width": {
       "rel_dir": "lp/b19-lpw-exp-gamma-width",

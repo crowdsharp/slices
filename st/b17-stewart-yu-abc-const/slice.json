@@ -1,0 +1,17 @@
+{
+  "slug": "b17-stewart-yu-abc-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/1000",
+  "value_display": "1/1000",
+  "notes": "Standalone Lean 4.36 port of Miyamoto-Renya/ABC-RESEARCH, commit 03dcf73fd5936451454d073fc4ab91b88cb5f590, Apache-2.0. The upstream single-log3 radical estimate and a new analytic transfer prove the locked inequality for every real exponent t > 0. The record specializes this theorem at t = 1/1000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9db073aa2e424a46ee9ce862e66e45b9bc35d56b4bb88066b7910b1ec69684b6",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.001
+}
