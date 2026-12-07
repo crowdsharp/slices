@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:16:44Z",
-  "manifest_sha256": "758b27c14dac3068ab59d2a5476b506944f827c14434243850968083cce7f304",
-  "slice_count": 131,
+  "generated_at": "2026-12-07T15:36:38Z",
+  "manifest_sha256": "e83a9790a129a5f7ea39add3f60faf34470a870229690ab7baeb35575c4a6f5b",
+  "slice_count": 132,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -524,6 +524,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b22-collatz-terras-density-1": {
+      "rel_dir": "co/b22-collatz-terras-density-1",
+      "sha256": "fa04198d422c07d1ffaaa6e341b906e4bcd8f72ce3c8b6e47e59ef111b6e3e54",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1369,
+      "source_kb": 56.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Terras density 1 for the ordinary map. M. Sharpe's MIT-licensed Collatz.Terras finite binomial window estimate (github.com/msharpe248/collatz) is combined with a dyadic density argument and an accelerated-to-ordinary orbit bridge."
     },
     "b22-divisor-elementary-sqrt": {
       "rel_dir": "slices/b22-divisor-elementary-sqrt",
@@ -1702,7 +1722,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "df11868",
       "notes": "The peak 9232 occurs at step 77; every earlier and later iterate through step 111 is at most 9232."
     },
     "b39-grimm-injective-matching-span-114-to-126": {
