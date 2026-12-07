@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T04:09:12Z",
-  "manifest_sha256": "6a8237c830de232be985414813dfe5d3b5074f8e6b5d989f6f2ec777bff81a34",
-  "slice_count": 81,
+  "generated_at": "2026-12-07T04:31:32Z",
+  "manifest_sha256": "5ba57154d76309d07ef6434c53bc99cb043402bf2ecb4ca16482738af0ba33bb",
+  "slice_count": 82,
   "summit_slice_count": 0,
   "slices": {
     "add-thin-basis-order2-const": {
@@ -1065,6 +1065,26 @@
       "git_commit": "9ada6e4",
       "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
     },
+    "b39-grimm-injective-matching-span-114-to-126": {
+      "rel_dir": "gr/b39-grimm-injective-matching-span-114-to-126",
+      "sha256": "eb6a28abd88d6ee40e31bc55ed5bb70c1ab3bd91d12ce90722bc7d201d4f5ec8",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "All 13 positions admit distinct prime divisors. The assignment starts at 114 and ends at 126; 13 attains the explicit span cap."
+    },
     "b39-lagarias-rh-slack-per-n-2-to-200": {
       "rel_dir": "la/b39-lagarias-rh-slack-per-n-2-to-200",
       "sha256": "e23976259de278df1553fd4febf170f355272df0d077b6793b8b2c9e93f0eea6",
@@ -1162,7 +1182,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "3c7d143",
       "notes": "Five explicit distinct primes in each admissible open square interval, checked against the locked predicate. The pair 3,5 attains five."
     },
     "b44-wheel-2310-coprime-density-exact": {
