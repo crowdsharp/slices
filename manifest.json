@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T15:10:44Z",
-  "manifest_sha256": "f664f79ba5f5f2e9116172a22f3067301dd4a731e7fb5173a863fd46b1dc289c",
-  "slice_count": 125,
+  "generated_at": "2026-12-07T15:11:01Z",
+  "manifest_sha256": "8dadad5bb3c680e4e3885a77153db795011eee3319805e93101d0b088952a6a0",
+  "slice_count": 126,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1545,6 +1545,26 @@
       "git_commit": "0485865",
       "notes": "Reuses the Stage 1 prefix through 256 and extends the kernel-checked block certificate through 512. Rational Taylor and logarithm bounds are combined with exact divisor sums."
     },
+    "b35-terras-mod4-3step-descent-classes": {
+      "rel_dir": "te/b35-terras-mod4-3step-descent-classes",
+      "sha256": "5c79abb6faef629bee52723164f3ecaa1d82f760223dc41c25b312b3f042c852",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 92,
+      "source_kb": 6.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Exactly residues 0, 1, 2 descend for the unaccelerated map within three steps; 7 witnesses failure for residue 3."
+    },
     "b36-grimm-114-to-126-distinct-primes-lower": {
       "rel_dir": "gr/b36-grimm-114-to-126-distinct-primes-lower",
       "sha256": "07bf1e5666f256be97862851bad6e4cbb9ede3d143dd71cae7632492b4916718",
@@ -1862,7 +1882,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "4c0fbec",
       "notes": "Thirteen explicit residue classes. Symbolic affine trajectories valid for every m≥1, using the Stage 1 iterate recurrence."
     },
     "b43-grimm-matching-114-to-126-min-max-prime": {
