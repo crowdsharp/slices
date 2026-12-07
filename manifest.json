@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:51:57Z",
-  "manifest_sha256": "f0cb3af1648042e105dea578a26c0fc12ae277d029cd8fd916b6fc7641a51211",
-  "slice_count": 110,
+  "generated_at": "2026-12-07T07:51:47Z",
+  "manifest_sha256": "73cfc0c2570421375ed25c979ac7d6fc08cbde27eff8a39c2fc0c55aa552e72f",
+  "slice_count": 111,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -264,6 +264,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b21-stieltjes-gamma4-width": {
+      "rel_dir": "st/b21-stieltjes-gamma4-width",
+      "sha256": "f0441786d4fcde2d95ec7ae99ceba80616bd1017f459f69b07da484bb4d78c8b",
+      "value_exact": "1/500000000000",
+      "value_float": 2e-12,
+      "value_display": "1/500000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 113,
+      "source_kb": 9.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
     },
     "b21-twin-prime-c2-width": {
       "rel_dir": "tw/b21-twin-prime-c2-width",
@@ -1662,7 +1682,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "fdace92",
       "notes": "Exact minimum cube-distance bound 2 through n=20, certified by bracketing factorial plus one between consecutive cubes. The lower bound is attained at n=4, m=3."
     },
     "b44-brocard-primes-between-odd-prime-squares-p31": {
