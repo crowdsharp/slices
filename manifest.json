@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T06:51:21Z",
-  "manifest_sha256": "d906e81656b4d3f1f5a58090f90c85255e6df45a5f07bd53e154970a731b401b",
-  "slice_count": 108,
+  "generated_at": "2026-12-07T06:51:42Z",
+  "manifest_sha256": "5064abeda0dbb3ce67948f294019f25200b270ff7a1d92aee6aefa0aef60285c",
+  "slice_count": 109,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -82,7 +82,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "2a3509e",
       "notes": "Standalone Lean 4.36 port of Miyamoto-Renya/ABC-RESEARCH, commit 03dcf73fd5936451454d073fc4ab91b88cb5f590, Apache-2.0. The upstream single-log3 radical estimate and a new analytic transfer prove the locked inequality for every real exponent t > 0. The record specializes this theorem at t = 1/1000."
     },
     "b19-lpw-exp-gamma-width": {
@@ -104,6 +104,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "683e374",
       "notes": "Using the Euler–Mascheroni enclosure from albenweeks and the CrowdSharp donor at 4b755b8, bound exp by rational Taylor certificates. The endpoints are 1.781072417990180 and 1.781072417990208. Built locally on Lean 4.36.0, standard axioms only."
+    },
+    "b19-overholt-brocard-abc-eps": {
+      "rel_dir": "ov/b19-overholt-brocard-abc-eps",
+      "sha256": "2f12a09633fc3095cb28ee480fddac516a370e008319feaf9fffbe3cf33eaee1",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "1/2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 7.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-07",
+      "git_commit": "",
+      "notes": "Conditional finiteness at theta=1/2, using the stipulated abc premise only at epsilon=1/4. For a Brown pair the radical of n! times m squared is at most 4^n times m. Factorial domination of geometric growth then gives finiteness."
     },
     "b20-chebyshev-1850-bounds": {
       "rel_dir": "ch/b20-chebyshev-1850-bounds",

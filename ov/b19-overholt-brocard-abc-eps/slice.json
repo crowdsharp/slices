@@ -1,0 +1,17 @@
+{
+  "slug": "b19-overholt-brocard-abc-eps",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "1/2",
+  "notes": "Conditional finiteness at theta=1/2, using the stipulated abc premise only at epsilon=1/4. For a Brown pair the radical of n! times m squared is at most 4^n times m. Factorial domination of geometric growth then gives finiteness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "33f25e1109c4dfd23f7c8bbb24ed5bd81924e42db2aaaad17a3e63003691ca31",
+  "recorded_date": "2026-12-07",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
