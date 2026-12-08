@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:23:25Z",
-  "manifest_sha256": "9b97a1b4602541d81a33aaf8be2fe417c099d2fd7748069783318204c4b56e7a",
-  "slice_count": 348,
+  "generated_at": "2026-12-08T06:23:56Z",
+  "manifest_sha256": "5b5c59b33d7e54a54b3f9fd1273e4b7b9519732ee63b7f197f2bf4afb2a68ed2",
+  "slice_count": 349,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5598,11 +5598,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 49,
-      "source_kb": 5.5,
+      "source_kb": 5.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "f38d8f5",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-mobius-cross-ratio-shift": {
@@ -5643,6 +5643,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "e07c93d",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-residue-simple-pole-i": {
+      "rel_dir": "re/b71-residue-simple-pole-i",
+      "sha256": "2d8b274448962a881a2848dab4838bd0763386c0382737b0f8f325d4b677b605",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "1/2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-affine-plane-order3-lines": {
