@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:12:53Z",
-  "manifest_sha256": "b78abae403aa9ed49b7a3ad74e1f7da602a16ad1762b7d502d1d7c39c23d0ef1",
-  "slice_count": 329,
+  "generated_at": "2026-12-08T06:13:22Z",
+  "manifest_sha256": "abe4145684aa4be1108e0fe9a3c962f07679038ee0ae5a6016dbd2de3401134a",
+  "slice_count": 330,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5265,6 +5265,26 @@
       "git_commit": "1b519e6",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b71-complex-modulus-mult": {
+      "rel_dir": "co/b71-complex-modulus-mult",
+      "sha256": "5b4807db94d207eb5677cb6a220d43444140f7884b3afd3fda02fe439c8db57e",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b73-affine-plane-order3-lines": {
       "rel_dir": "af/b73-affine-plane-order3-lines",
       "sha256": "ddc97d5ed04d6b3700c6eacfa94cb48da6418781a05644c1d49674fb4d0c468f",
@@ -5922,7 +5942,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "286255b",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-sts13-blocks": {
