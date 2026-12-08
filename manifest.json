@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:44:30Z",
-  "manifest_sha256": "4c9f2ed8c473035f361e32501322337fbbfed019fc0f05994fa1e4c887d5a2f8",
-  "slice_count": 268,
+  "generated_at": "2026-12-08T05:44:53Z",
+  "manifest_sha256": "7ac3c2e2372b321e08a5e1dd64fa6b14ba475103beb9ea832a9ef53d12f69223",
+  "slice_count": 269,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4662,7 +4662,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "cbd22b2",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-hook-length-311": {
@@ -4703,6 +4703,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "959192e",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b70-lie-jacobi-cross-r3": {
+      "rel_dir": "li/b70-lie-jacobi-cross-r3",
+      "sha256": "abe33d7c085e1eeb360e221afc4c7fac92358cf5d11d5f64870dc0bafb9e33d4",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-s3-character-norm": {
