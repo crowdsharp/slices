@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:09:56Z",
-  "manifest_sha256": "22af61af8219aa438288ccabccdaf89188fb3027670c6c1307a658bd79234ec1",
-  "slice_count": 208,
+  "generated_at": "2026-12-08T05:10:30Z",
+  "manifest_sha256": "5dde3fcda1f1552437571de5cc731b5e885591209a9804ad93ff4a14973d896c",
+  "slice_count": 209,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3022,7 +3022,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "adea86a",
       "notes": "Kernel-checked structural recursion verifies all pairs of reduced residue classes at each cutoff. The bound is attained at x=179."
     },
     "b40-oppermann-lower-half-min-n2-to-50": {
@@ -3304,6 +3304,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "7434272",
       "notes": "Explicit injective assignment on [114,126], using primes at most 59."
+    },
+    "b43-mod6-prime-race-max-imbalance-x300": {
+      "rel_dir": "mo/b43-mod6-prime-race-max-imbalance-x300",
+      "sha256": "a095b4a25f80baaa475ab639887dca1dfc337dabcc092d8fbfb139d205687848",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 147,
+      "source_kb": 9.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Kernel-checked structural recursion verifies the discrepancy at each cutoff. The bound is attained at x=269."
     },
     "b43-pellegrino-capset-f3-dim3-exact-9": {
       "rel_dir": "pe/b43-pellegrino-capset-f3-dim3-exact-9",
