@@ -1,0 +1,17 @@
+{
+  "slug": "b66-fermat-curve-f5-points",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "624a4b56f1736a814a8ea1f2da338cd4ea6bb2d211e9c7f712a720c3199e06f5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.0
+}

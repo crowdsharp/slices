@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:34:47Z",
-  "manifest_sha256": "eb93b6eb9001c9412c5e16179abc088862c9016de82c78ea4bc7ccf1a8872b25",
-  "slice_count": 369,
+  "generated_at": "2026-12-08T06:35:18Z",
+  "manifest_sha256": "46bceaaeb81b9fc14c5d5b629b8e39b5463523aa049987ef1b5b7ab9f23e8d9f",
+  "slice_count": 370,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3958,11 +3958,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 48,
-      "source_kb": 5.4,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "c20e16a",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-cayley-salmon-27-lines": {
@@ -4123,6 +4123,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "4b865c8",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-fermat-curve-f5-points": {
+      "rel_dir": "fe/b66-fermat-curve-f5-points",
+      "sha256": "051a643c2754f9b340e47a5d196b317e363a1fce60fb314faa3cc7aa4e6ec421",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-grassmannian-gr24-dim": {
