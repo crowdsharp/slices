@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:04:15Z",
-  "manifest_sha256": "0ee5e38dfd15d23bcfa6a35dceb6c475c8ca2abc489d2b27e2a444a131e89925",
-  "slice_count": 416,
+  "generated_at": "2026-12-08T07:04:57Z",
+  "manifest_sha256": "94876f770c892b0f1cb75d1d73c62505d58eab063287f3436a9853ffe1555b5c",
+  "slice_count": 417,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4562,7 +4562,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "1bed3ab",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-bethe-lattice-percolation": {
@@ -4583,6 +4583,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "bc4daf2",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-bose-einstein-positivity": {
+      "rel_dir": "bo/b67-bose-einstein-positivity",
+      "sha256": "8345743cf93790dd78a39785781153e608d2cec49e35dcd4a60e9be68c0b6f12",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-carnot-cop-refrigerator": {
