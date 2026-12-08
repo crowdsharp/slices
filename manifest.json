@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:29:17Z",
-  "manifest_sha256": "b5cd9a84ee2a1d7f7f16644e7f873dc4368fdd1aa1ef240e069df175c2e9c6d9",
-  "slice_count": 359,
+  "generated_at": "2026-12-08T06:29:46Z",
+  "manifest_sha256": "e942293c06f6b32b5bfcf395f39ee31e42e9233f8638821568ce698050eaa3f9",
+  "slice_count": 360,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5298,11 +5298,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 45,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "c27af96",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-cayley-transform-uhp": {
@@ -5383,6 +5383,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "8a6430b",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-complex-i-pow4": {
+      "rel_dir": "co/b71-complex-i-pow4",
+      "sha256": "0ecc7b0b1031ad37b61c41524ea3a4815066b0bcb90d36566352509c903bf74a",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-complex-modulus-mult": {
