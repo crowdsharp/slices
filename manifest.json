@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:21:42Z",
-  "manifest_sha256": "345b43e3752d62bceb1d069f87325a1fc3ea0cd327dfd1875b562ad827fe823d",
-  "slice_count": 442,
+  "generated_at": "2026-12-08T07:22:47Z",
+  "manifest_sha256": "35018274a18457a2cea2f0001f63602c00acc46f618c2693e91ab0cd56376cc8",
+  "slice_count": 443,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4598,11 +4598,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 52,
-      "source_kb": 5.7,
+      "source_kb": 5.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "09debf0",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-bethe-lattice-percolation": {
@@ -4883,6 +4883,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "c37be0a",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-gibbs-entropy-max-2level": {
+      "rel_dir": "gi/b67-gibbs-entropy-max-2level",
+      "sha256": "70391384216e7a6a65e796ecef3cd319faeb4af608d6577037371e043e3cd3a1",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-harmonic-oscillator-energy": {
