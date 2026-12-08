@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:08:09Z",
-  "manifest_sha256": "11fc494058c7e9cb227fe9040efd159871496b055f46b43f10da92116c7ed1e7",
-  "slice_count": 169,
+  "generated_at": "2026-12-08T03:08:28Z",
+  "manifest_sha256": "392ba029486264a08f3e935e0572737d3f2025a7feefd9a2cc6cb743cf8ea752",
+  "slice_count": 170,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2445,6 +2445,26 @@
       "git_commit": "2602b7b",
       "notes": "Square divisors certify the run at 242. A separate kernel-checked theorem excludes all earlier positive starts."
     },
+    "b41-lehmer-3div-six-prime-product-ceiling": {
+      "rel_dir": "le/b41-lehmer-3div-six-prime-product-ceiling",
+      "sha256": "b946aace4bbccc129a491e52eeb6c3f8e686f72f1682dadb599210026df605ae",
+      "value_exact": "34017/14336",
+      "value_float": 2.372837611607143,
+      "value_display": "34017/14336",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Exact rational evaluation of the specified six-prime product."
+    },
     "b41-lehmer-odd-composite-mod-gap-le-200": {
       "rel_dir": "le/b41-lehmer-odd-composite-mod-gap-le-200",
       "sha256": "42562945099dd524761a37b9ba72456afe99e73810b89d63d93657a7ac2ae0a7",
@@ -2742,7 +2762,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "5078409",
       "notes": "Exact rational evaluation of the six prime-index factors."
     },
     "b44-overholt-factorial-primorial-log-excess-n10-to-20": {
