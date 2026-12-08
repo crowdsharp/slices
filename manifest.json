@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:11:47Z",
-  "manifest_sha256": "c0b1da6b5b36a42b30edf271d100f0a7dfd4384ee8f6bd49dcd41560b4abd586",
-  "slice_count": 173,
+  "generated_at": "2026-12-08T03:12:10Z",
+  "manifest_sha256": "24a97fbb8291d5a69f0a5b2693dabd7c4b1406b347b2d97b8fec6c106c406e78",
+  "slice_count": 174,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -804,6 +804,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "ea889e0",
       "notes": "Monotonicity of harmonic numbers and rational bounds for exp and log certify consecutive blocks. The kernel checks divisor sums for every n in [1,256]. The rational log lemma is credited in source to Jonas Whidden. Lean 4.36.0, standard axioms only."
+    },
+    "b22-lehmer-totient-squarefree-elem": {
+      "rel_dir": "le/b22-lehmer-totient-squarefree-elem",
+      "sha256": "9cf77357526436d00c37c5b3956e65c5c3554f1e38494921ad4305657e84924b",
+      "value_exact": "1/1",
+      "value_float": 1.0,
+      "value_display": "1/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 58,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Every composite Lehmer candidate is odd and squarefree, by prime-power totient divisibility."
     },
     "b22-robin-colossally-abundant-reduction": {
       "rel_dir": "ro/b22-robin-colossally-abundant-reduction",
@@ -1942,7 +1962,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "80b21b5",
       "notes": "A composite candidate has at least eleven distinct prime factors. Uses the prime-pair obstruction, squarefreeness, a mod-three index condition and explicit extremal product bounds."
     },
     "b35-collatz-27-total-stopping-time-111": {
