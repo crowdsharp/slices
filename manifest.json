@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:06:34Z",
-  "manifest_sha256": "199996faf6a8c656b9926c79e8935d8bf5d7594c9477dd56ca4a5471c745a09e",
-  "slice_count": 152,
+  "generated_at": "2026-12-08T00:08:04Z",
+  "manifest_sha256": "566dc2fae395d05d08785b24ca47534a1d3a626b91eb1689a7fb07059789761e",
+  "slice_count": 153,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2465,6 +2465,26 @@
       "git_commit": "22d7217",
       "notes": "Lean kernel computation counts exactly 480 coprime residues modulo 2310."
     },
+    "b45-five-consecutive-nonsquarefree-min-844": {
+      "rel_dir": "fi/b45-five-consecutive-nonsquarefree-min-844",
+      "sha256": "95c9e9fdf99fa50090d57b6fd59b077620ca4fe09097f9646156510513701d41",
+      "value_exact": "844/1",
+      "value_float": 844.0,
+      "value_display": "844",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Square divisors certify the run at 844. A separate kernel-checked theorem excludes all earlier positive starts."
+    },
     "b45-three-consecutive-nonsquarefree-min-48": {
       "rel_dir": "th/b45-three-consecutive-nonsquarefree-min-48",
       "sha256": "210ced855763977e6e8fe335a77dd4bb8c94d1c27b3a745a67b470aa13fd4d03",
@@ -2482,7 +2502,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "a826994",
       "notes": "Explicit square divisors certify the run 48 through 50."
     },
     "b46-collatz-max-stopping-time-le-100-n97-118": {
