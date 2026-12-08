@@ -1,0 +1,17 @@
+{
+  "slug": "b33-grimm-sylvester-schur-binomial-primes",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Used packed prime witnesses and a 360-factorial coprimality certificate for the finite intervals. Refactored from #2958. Lean 4.36.0 --trust=0 on Windows: 30.33 s; peak working set 1235.4 MiB. For every n >= k >= 1, a prime p > k divides one of n+1,...,n+k. Reuses the verified product-form Sylvester-Schur port from AllenGrahamHart/FormalConjectures-Bench, commit 482dacc4d9335240f26218cdc62032da3100392b, together with prime divisibility of a finite product. Replaces #2844. Direct arithmetic normalization of four closed power comparisons. Recursion and numerical evaluation limits are scoped to the two affected theorems. Locally built on Lean 4.36.0 with --trust=0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4a7415f5863063405191cac7da13fa5bcfb8e1d5a778d30b39a5d4c759077da5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

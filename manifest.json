@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:35:12Z",
-  "manifest_sha256": "a62e8728c561abf2ac930722cb774e0840e6f69dfe10ec365daf03c08d8c082c",
-  "slice_count": 202,
+  "generated_at": "2026-12-08T04:36:22Z",
+  "manifest_sha256": "61bad623365b6ec296d562daff2a694d8bb1a1562dd8c38398559c061dc4706d",
+  "slice_count": 203,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1358,11 +1358,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 5855,
-      "source_kb": 298.9,
+      "source_kb": 293.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "98fefc0",
       "notes": "Factored the schedule tail bound and reduced the proof to its four required imports. Refactored from #3019. Lean 4.36.0 --trust=0 on Windows: 83.41 s; peak working set 1161.6 MiB. Ports Troy Lee’s verified Rao–Bell–Chueluecha–Warnke bound and converts log base 1.9 to the natural logarithm of w+2, keeping the logarithmic exponent exactly 1. Standalone Lean 4.36.0, Apache-2.0 source retained."
     },
     "b23-sunflower-erdos-rado-k-fact": {
@@ -2244,6 +2244,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "be2dbff",
       "notes": "Kernel-checked recursive prime cut certificate and explicit distinct prime factor assignments for every qualifying interval through 4096."
+    },
+    "b33-grimm-sylvester-schur-binomial-primes": {
+      "rel_dir": "gr/b33-grimm-sylvester-schur-binomial-primes",
+      "sha256": "e8b310ac8def3ca33264bb72ff41e6f92ce8120478f227f68f747cb1ab5dfb73",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1914,
+      "source_kb": 105.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Used packed prime witnesses and a 360-factorial coprimality certificate for the finite intervals. Refactored from #2958. Lean 4.36.0 --trust=0 on Windows: 30.33 s; peak working set 1235.4 MiB. For every n >= k >= 1, a prime p > k divides one of n+1,...,n+k. Reuses the verified product-form Sylvester-Schur port from AllenGrahamHart/FormalConjectures-Bench, commit 482dacc4d9335240f26218cdc62032da3100392b, together with prime divisibility of a finite product. Replaces #2844. Direct arithmetic normalization of four closed power comparisons. Recursion and numerical evaluation limits are scoped to the two affected theorems. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b34-brocard-brown-pairs-count-le-20": {
       "rel_dir": "br/b34-brocard-brown-pairs-count-le-20",
