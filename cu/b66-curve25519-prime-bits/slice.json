@@ -1,0 +1,17 @@
+{
+  "slug": "b66-curve25519-prime-bits",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1999999/1000000",
+  "value_display": "1999999/1000000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "25a5a2801b5b47d3d2246d173ff6bee3d844374b2018d41b67870cfb4d255096",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.999999
+}
