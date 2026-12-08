@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:13:41Z",
-  "manifest_sha256": "71e97f38bd9c1c6099c5bb8d5fc709b2133c8fce8a83eaaa69b0eea51912af00",
-  "slice_count": 215,
+  "generated_at": "2026-12-08T05:14:06Z",
+  "manifest_sha256": "fcfe1597dc2c989cb7eaa0a3e07765125265770f9fc07725e76d2eb091ac5b61",
+  "slice_count": 216,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2242,7 +2242,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "a111698",
       "notes": "Uses the Stage 2 window-prefix identity and structural certified counting to obtain exactly 11 and 12 primes in classes 1 and 5 respectively."
     },
     "b31-grimm-max-gap-le-1000": {
@@ -3104,6 +3104,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "adea86a",
       "notes": "Kernel-checked structural recursion verifies all pairs of reduced residue classes at each cutoff. The bound is attained at x=179."
+    },
+    "b40-linnik-mod30-max-least-prime-31": {
+      "rel_dir": "li/b40-linnik-mod30-max-least-prime-31",
+      "sha256": "e7817350c470337a4aa80997eea17d5ae80af7b3d226a42122ae46a1291170f1",
+      "value_exact": "31",
+      "value_float": 31.0,
+      "value_display": "31",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Certifies a prime for each of the eight reduced classes modulo 30. The class 1 requires the witness 31."
     },
     "b40-oppermann-lower-half-min-n2-to-50": {
       "rel_dir": "op/b40-oppermann-lower-half-min-n2-to-50",
