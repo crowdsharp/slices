@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:06:13Z",
-  "manifest_sha256": "4f97210302851565641d548a1ae36a47960849d8246f9ce6dc2a71ebf167a614",
-  "slice_count": 151,
+  "generated_at": "2026-12-08T00:06:34Z",
+  "manifest_sha256": "199996faf6a8c656b9926c79e8935d8bf5d7594c9477dd56ca4a5471c745a09e",
+  "slice_count": 152,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2242,7 +2242,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "a8b6f7a",
       "notes": "A kernel-checked five-position covering certificate bounds consecutive squarefree gaps through 500."
     },
     "b42-collatz-27-peak-altitude-9232": {
@@ -2464,6 +2464,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "22d7217",
       "notes": "Lean kernel computation counts exactly 480 coprime residues modulo 2310."
+    },
+    "b45-three-consecutive-nonsquarefree-min-48": {
+      "rel_dir": "th/b45-three-consecutive-nonsquarefree-min-48",
+      "sha256": "210ced855763977e6e8fe335a77dd4bb8c94d1c27b3a745a67b470aa13fd4d03",
+      "value_exact": "48/1",
+      "value_float": 48.0,
+      "value_display": "48",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 36,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Explicit square divisors certify the run 48 through 50."
     },
     "b46-collatz-max-stopping-time-le-100-n97-118": {
       "rel_dir": "co/b46-collatz-max-stopping-time-le-100-n97-118",
