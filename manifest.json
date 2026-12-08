@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:08:32Z",
-  "manifest_sha256": "3bc810f261b6f3918347a0b6c068a3851c77d4f5e04d0157761d4f587bc529a0",
+  "generated_at": "2026-12-08T04:19:34Z",
+  "manifest_sha256": "4824832b7346bde2ebdf1efed9a4fd02554f53cd109897abb4ada9f4db26c741",
   "slice_count": 196,
   "summit_slice_count": 0,
   "slices": {
@@ -2047,23 +2047,23 @@
     },
     "b31-lehmer-totient-no-counterexample-1000": {
       "rel_dir": "le/b31-lehmer-totient-no-counterexample-1000",
-      "sha256": "9dce029eb0902c74b13ecec49353a087c16efead24805267b0d7e8f5232922c0",
-      "value_exact": "1231527235929444/1",
-      "value_float": 1231527235929444.0,
-      "value_display": "1231527235929444/1",
+      "sha256": "e3dcc8bd4fd8fabaae61a1a87a04dcb9d9b0386d4067122eb348b54bd3877ef7",
+      "value_exact": "2767048456145813385454/1",
+      "value_float": 2.7670484561458134e+21,
+      "value_display": "2767048456145813385454/1",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 293,
-      "source_kb": 23.1,
+      "line_count": 4124,
+      "source_kb": 301.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "b235bdb",
-      "notes": "Excludes composite Lehmer solutions through 1231527235929444 via prime-factor congruences, Euler products and ordered product comparison."
+      "notes": "Excludes composite Lehmer solutions through 2767048456145813385454. Uses the certified 14-factor lower bound, exact Euler ratios, and prime-factor congruence branches to bound the minimum possible product. Strengthens our earlier staged prefix."
     },
     "b32-divisor-max-le-1000-exact-32": {
       "rel_dir": "di/b32-divisor-max-le-1000-exact-32",
@@ -2602,7 +2602,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "0a0b9d9",
       "notes": "Exact 3D ball counts by integer planes and rows for all 12 radii. The maximum is 7 − 4π/3 at radius one. The 20-decimal lower enclosure for π gives the exact rational upper bound."
     },
     "b39-gauss-circle-linear-remainder-r1-to-30-upper": {
