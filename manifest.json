@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:09:07Z",
-  "manifest_sha256": "bcc504c6741ed9ebcbd70526749f38e21585e8da61bdb9566fe3bf1dfaa2bc15",
-  "slice_count": 171,
+  "generated_at": "2026-12-08T03:09:31Z",
+  "manifest_sha256": "2c3b4c19f5740b66b7953761600d2f74b9e5215474d4c50c546826067718fe3f",
+  "slice_count": 172,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1922,7 +1922,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "59fff35",
       "notes": "A forbidden divisor would divide both n and n-1. The filtered set of prime-factor pairs is empty."
     },
     "b35-collatz-27-total-stopping-time-111": {
@@ -2144,6 +2144,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "2c2128d",
       "notes": "Explicit Brown pair n=7, m=71."
+    },
+    "b37-lehmer-totient-5prime-index-cap": {
+      "rel_dir": "le/b37-lehmer-totient-5prime-index-cap",
+      "sha256": "3952fe4013836fefc8414b409d07e2649658ecf98e1cd6ec538e9ad61aca67c0",
+      "value_exact": "1001/384",
+      "value_float": 2.6067708333333335,
+      "value_display": "1001/384",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 6.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Finite-set product comparison shows the maximum occurs at the five smallest odd primes."
     },
     "b37-romanoff-odd-coverage-fraction-le-499-lower": {
       "rel_dir": "ro/b37-romanoff-odd-coverage-fraction-le-499-lower",
