@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "11",
-  "value_display": "11/1",
-  "notes": "A composite candidate has at least eleven distinct prime factors. Uses the prime-pair obstruction, squarefreeness, a mod-three index condition and explicit extremal product bounds.",
+  "value_exact": "14",
+  "value_display": "14/1",
+  "notes": "Strengthens our staged bound 11 to 14 using a kernel-checked exhaustive index-two search and wheel certificates.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c2f6fda5408d1e7e3f3a07895050175bdbb24192dcbca111d38bf5e706f227b0",
+  "proof_sha256": "cf844fc8a453872f2d1ff39508df389cd67c1514649bcd95cd453ede0635f990",
   "recorded_date": "2026-12-08",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 11.0
+  "value_float": 14.0
 }

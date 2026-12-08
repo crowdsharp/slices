@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:54:08Z",
-  "manifest_sha256": "4e089b8e6ac53e9adccc824eba89418d1f9f95a1b9b5ef9e5715b496d94aa818",
+  "generated_at": "2026-12-08T03:59:45Z",
+  "manifest_sha256": "01a48e085287c780d3cecb3d87876d3e26103116a0a4c7ee3619d95338f7b1b1",
   "slice_count": 193,
   "summit_slice_count": 0,
   "slices": {
@@ -1818,11 +1818,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 3863,
-      "source_kb": 279.7,
+      "source_kb": 276.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "2ececd1",
       "notes": "Kernel-certified Cohen-Hagis threshold. Reduces composite candidates with at most 13 prime factors to an ordered index-two search; all leaves certified using rational bounds and a 210-wheel."
     },
     "b29-divisor-sum-hyperbola-exact": {
@@ -2167,23 +2167,23 @@
     },
     "b34-lehmer-totient-min-prime-factors-elem": {
       "rel_dir": "le/b34-lehmer-totient-min-prime-factors-elem",
-      "sha256": "81c2ccfe2cd1100be386c1724280e96880a07a7e9e0c650f78f9975ae2871a2c",
-      "value_exact": "11/1",
-      "value_float": 11.0,
-      "value_display": "11/1",
+      "sha256": "cf844fc8a453872f2d1ff39508df389cd67c1514649bcd95cd453ede0635f990",
+      "value_exact": "14/1",
+      "value_float": 14.0,
+      "value_display": "14/1",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 200,
-      "source_kb": 15.7,
+      "line_count": 3868,
+      "source_kb": 276.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "80b21b5",
-      "notes": "A composite candidate has at least eleven distinct prime factors. Uses the prime-pair obstruction, squarefreeness, a mod-three index condition and explicit extremal product bounds."
+      "notes": "Strengthens our staged bound 11 to 14 using a kernel-checked exhaustive index-two search and wheel certificates."
     },
     "b35-collatz-27-total-stopping-time-111": {
       "rel_dir": "co/b35-collatz-27-total-stopping-time-111",
