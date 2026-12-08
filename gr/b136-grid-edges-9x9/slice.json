@@ -1,0 +1,17 @@
+{
+  "slug": "b136-grid-edges-9x9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "144",
+  "value_display": "144",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "466f27227ed1e890a83e6759229bb070f2f150e16e868fcd2a0ca1a45289638e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 144.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b78-turing-2state-tm-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20736",
+  "value_display": "20736",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d92fb9126c83109d56bf664c4d1a16307d01f3fbaffe44e22ec3e22c1556849",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 20736.0
+}
