@@ -1,0 +1,17 @@
+{
+  "slug": "b74-hilbert-h3-det",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2160",
+  "value_display": "1/2160",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "89707aa29f9581cd003eaaa410f9d8f0b842c7492dc700f712f85587d2f0775e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.000462962962962963
+}
