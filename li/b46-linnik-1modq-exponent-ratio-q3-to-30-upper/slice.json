@@ -1,0 +1,17 @@
+{
+  "slug": "b46-linnik-1modq-exponent-ratio-q3-to-30-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "223/125",
+  "value_display": "223/125",
+  "notes": "For each modulus from 3 through 30, certify a prime witness and the exact integer inequality p^125 <= q^223, then apply monotonicity of the logarithm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "70bfa69eba94a3ce4a2fcb9d983ffa4abf70373ee32cc6f00ae1e313a4689a28",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.784
+}
