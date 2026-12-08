@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:12:16Z",
-  "manifest_sha256": "00af12429e606cc81bd6fb0ec8ab2eaf7f355cc6ab481ababd8d958fdf761fdc",
-  "slice_count": 428,
+  "generated_at": "2026-12-08T07:12:54Z",
+  "manifest_sha256": "eaf606faa8e47c98df8bcce3036229e6d850c40dec314565e220f382aa7bef0c",
+  "slice_count": 429,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4958,11 +4958,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 43,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "01fa95e",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-monatomic-adiabatic-index": {
@@ -5003,6 +5003,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "84a2ffe",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-planck-wien-upper": {
+      "rel_dir": "pl/b67-planck-wien-upper",
+      "sha256": "a8050ff18e55fc20237f637dae75d7a272507f1ef61d028180f94db9fdf37287",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-qho-zero-point-energy": {
