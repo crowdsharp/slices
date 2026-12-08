@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:04:57Z",
-  "manifest_sha256": "94876f770c892b0f1cb75d1d73c62505d58eab063287f3436a9853ffe1555b5c",
-  "slice_count": 417,
+  "generated_at": "2026-12-08T07:05:40Z",
+  "manifest_sha256": "cc8aef52bef788d8620503f909a0bfc9ca50cd01e540a61d9f22a977c775e5ca",
+  "slice_count": 418,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4565,6 +4565,26 @@
       "git_commit": "1bed3ab",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b67-bekenstein-hawking-quarter": {
+      "rel_dir": "be/b67-bekenstein-hawking-quarter",
+      "sha256": "83e3f504b7267c28a6e0903b17bd89d9d183f088c8e73f3d0426a2223c981573",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "1/4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b67-bethe-lattice-percolation": {
       "rel_dir": "be/b67-bethe-lattice-percolation",
       "sha256": "3e8f52db768d5896ea6dfd50a9bf28449013b80e4298b91c7fc406f39dad26c2",
@@ -4598,11 +4618,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 43,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "fdcc4b3",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-carnot-cop-refrigerator": {
