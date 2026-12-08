@@ -1,0 +1,17 @@
+{
+  "slug": "b85-trefoil-knot-bridge-number",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4829a3e3966c82915c432eeac8c7698434114a4f9ab4f6ee7222f90e5862986d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}
