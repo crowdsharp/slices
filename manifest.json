@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:03:28Z",
-  "manifest_sha256": "6f4d0f0163229bce5c3f2d7e33138e87114f1fc51a7ddab96906466fe51dc154",
-  "slice_count": 310,
+  "generated_at": "2026-12-08T06:03:55Z",
+  "manifest_sha256": "bee78675d7b347ad672811e80bcaa1c4202f469247456c55ac69220f5a507286",
+  "slice_count": 311,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5298,11 +5298,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "2e976ad",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-cayley-spanning-trees-k4": {
@@ -5343,6 +5343,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "4e060cf",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-chromatic-poly-c4": {
+      "rel_dir": "ch/b73-chromatic-poly-c4",
+      "sha256": "1b84b94b636051536f9b0156efb3fb7103eee19a19e0909c582ae03b57729b35",
+      "value_exact": "18",
+      "value_float": 18.0,
+      "value_display": "18",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-chromatic-poly-k4": {
