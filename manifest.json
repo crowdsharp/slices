@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:03:55Z",
-  "manifest_sha256": "bee78675d7b347ad672811e80bcaa1c4202f469247456c55ac69220f5a507286",
-  "slice_count": 311,
+  "generated_at": "2026-12-08T06:04:23Z",
+  "manifest_sha256": "2fb8490f9b879d0ed619c867b873e8b856ea60993d0970fbce92d4dc0c06ef19",
+  "slice_count": 312,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5358,11 +5358,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "65df3a8",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-chromatic-poly-k4": {
@@ -5503,6 +5503,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "0210731",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-konig-bipartite-matching": {
+      "rel_dir": "ko/b73-konig-bipartite-matching",
+      "sha256": "cae9c61a025e701432f1a460086788ca4a3589ba34c8a36b37d862f9cfb42c59",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-matroid-dual-rank-sum": {
