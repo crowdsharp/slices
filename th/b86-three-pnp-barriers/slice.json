@@ -1,0 +1,17 @@
+{
+  "slug": "b86-three-pnp-barriers",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6f77ca260e7fd8c2d7c23ede45d2fca63bb007e8cb8422b4b7cb9c8eb8e12905",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}
