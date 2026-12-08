@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:22:12Z",
-  "manifest_sha256": "7124a889cecde38153df3127d4a783087c18786f6a616450dab98b8ab7e0a022",
-  "slice_count": 179,
+  "generated_at": "2026-12-08T03:23:13Z",
+  "manifest_sha256": "1fdf3265fa79b57a4b602320051c2ef63e4d800127129165c8104e07086f2592",
+  "slice_count": 180,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1825,6 +1825,26 @@
       "git_commit": "afb1a33",
       "notes": "The threshold improves from 7 to 6: 6!+1 is not a square, and above 6 every Brown base is 1 or 6 modulo 7. The Brown pair (5,11) excludes integer thresholds at most 5."
     },
+    "b31-carmichael-totient-prefix-100": {
+      "rel_dir": "ca/b31-carmichael-totient-prefix-100",
+      "sha256": "52eceb782ad7a099cd80489eaee0e914d290e12ad859a7f8c85da7e5f0638ac5",
+      "value_exact": "2048/1",
+      "value_float": 2048.0,
+      "value_display": "2048/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 135,
+      "source_kb": 20.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Explicit distinct equal-totient witnesses for every positive n through 2048, verified in 32 small kernel certificates."
+    },
     "b31-grimm-max-gap-le-1000": {
       "rel_dir": "gr/b31-grimm-max-gap-le-1000",
       "sha256": "ce110627525e2d5ba744435b9c620d220dc24d05787936b876410f477bf1ae01",
@@ -2922,7 +2942,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "2ddc6cc",
       "notes": "Euler product and finite natural inequalities certify the sigma-of-totient floor through 500."
     },
     "b44-overholt-factorial-primorial-log-excess-n10-to-20": {
