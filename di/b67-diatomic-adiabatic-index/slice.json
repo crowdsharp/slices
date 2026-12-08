@@ -1,0 +1,17 @@
+{
+  "slug": "b67-diatomic-adiabatic-index",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/5",
+  "value_display": "7/5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "786823870a849e554cce097a245e8f3fb100fa6e47dde160b1f528f21a3e5edf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.4
+}
