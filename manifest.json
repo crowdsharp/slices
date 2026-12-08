@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:44:11Z",
-  "manifest_sha256": "73c13ee7106184a85b9eaee87892afb3f22b6245dd5fb7c8c95ba70aedbac8fc",
-  "slice_count": 187,
+  "generated_at": "2026-12-08T03:44:52Z",
+  "manifest_sha256": "9bbab437c288dbbdb8cad391ce7cd5ed0b874e13e86fc0dc85b9e23bf04ae9c1",
+  "slice_count": 188,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1078,11 +1078,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 3744,
-      "source_kb": 723.3,
+      "source_kb": 719.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "21154b9",
       "notes": "Uniform Goldbach singular-series lower bound from the exact Stage 1 prefix through 47, certified integer lower rounding, an explicit infinite-product tail, and positivity of each odd divisor correction."
     },
     "b23-green-tao-consec-primes-ap-10": {
@@ -3204,6 +3204,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0cc892b",
       "notes": "Kernel-checked K3 disjoint union K3 witness. The six edges have maximum degree two and matching number two."
+    },
+    "b46-gauss-3d-ball-lattice-points-r10-exact-4169": {
+      "rel_dir": "ga/b46-gauss-3d-ball-lattice-points-r10-exact-4169",
+      "sha256": "eb2a03dc459613e8c02c013a67bc647f02f029859b7a0825163aa56d4125ec37",
+      "value_exact": "4169/1",
+      "value_float": 4169.0,
+      "value_display": "4,169 lattice points",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Split the three-dimensional integer box into planes and rows. Lean computes the exact ball cardinality 4169."
     },
     "b46-grimm-composite-run-90-to-96-distinct-primes-9": {
       "rel_dir": "gr/b46-grimm-composite-run-90-to-96-distinct-primes-9",

@@ -1,0 +1,17 @@
+{
+  "slug": "b46-gauss-3d-ball-lattice-points-r10-exact-4169",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4169",
+  "value_display": "4,169 lattice points",
+  "notes": "Split the three-dimensional integer box into planes and rows. Lean computes the exact ball cardinality 4169.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb2a03dc459613e8c02c013a67bc647f02f029859b7a0825163aa56d4125ec37",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4169.0
+}
