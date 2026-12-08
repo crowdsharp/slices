@@ -1,0 +1,17 @@
+{
+  "slug": "add-sunflower-alweiss-lovett",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000014&version=1",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Separated the schedule tail estimate and retained four essential imports. Refactored from #3020. Lean 4.36.0 --trust=0 on Windows: 81.54 s; peak working set 1161.7 MiB. Ports Troy Lee’s verified Rao–Bell–Chueluecha–Warnke uniform-family result to this locked logarithmic exponent specification. The witness is 2^60 / ln(1.9). Apache-2.0 source included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8115e7b074abb144efcf9a7702cd06ce81daa7cf39135edcdb9da589029f9a27",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

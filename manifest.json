@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:28:39Z",
-  "manifest_sha256": "54f83d3338f1938d5207a4b10107fdbc09293bd4054ee6879a1a1b1f2276220b",
-  "slice_count": 199,
+  "generated_at": "2026-12-08T04:31:27Z",
+  "manifest_sha256": "89d0ad396b03b5ec4a99394886483614e5ea010920f36173d0af272c05143ba9",
+  "slice_count": 200,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -24,6 +24,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "1b7c9c2",
       "notes": "Standalone Lean 4.36 port of Miyamoto-Renya/ABC-RESEARCH, commit 03dcf73fd5936451454d073fc4ab91b88cb5f590, Apache-2.0. The upstream single-log3 radical estimate and a new analytic transfer prove the locked inequality for every real exponent t > 0. The record specializes this theorem at t = 1/1000."
+    },
+    "add-sunflower-alweiss-lovett": {
+      "rel_dir": "ad/add-sunflower-alweiss-lovett",
+      "sha256": "794edcc3169aa6c1e85fa6e100fb8db004c9bbe7bd2186fe9a88a276a85ab147",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 5855,
+      "source_kb": 298.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Separated the schedule tail estimate and retained four essential imports. Refactored from #3020. Lean 4.36.0 --trust=0 on Windows: 81.54 s; peak working set 1161.7 MiB. Ports Troy Lee’s verified Rao–Bell–Chueluecha–Warnke uniform-family result to this locked logarithmic exponent specification. The witness is 2^60 / ln(1.9). Apache-2.0 source included."
     },
     "add-thin-basis-order2-const": {
       "rel_dir": "add-thin-basis-order2-const",
@@ -2018,11 +2038,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 482,
-      "source_kb": 558.6,
+      "source_kb": 558.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "96689bb",
       "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2961. Lean 4.36.0 --trust=0 on Windows: 46.97 s; peak working set 1383.7 MiB. All n from 8 through 65536 excluded. Reuses the square-distance donor through 25. Every subsequent factorial residue has an explicit non-square witness modulo a prime congruent to 3 mod 4. All modular recurrences and witnesses are kernel checked."
     },
     "b31-carmichael-totient-prefix-100": {
