@@ -1,0 +1,17 @@
+{
+  "slug": "b131-sigma-summatory-60",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3014",
+  "value_display": "3014",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "33904af80fe0acf5e398b619c1109aebd880002daf6ae35795995cf34b4dc9ac",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3014.0
+}
