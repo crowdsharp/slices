@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:24:32Z",
-  "manifest_sha256": "84fb0e38f713dfbf7bc5d3db372367532be7679c49d1d4cc5017f1ed6214ba11",
-  "slice_count": 181,
+  "generated_at": "2026-12-08T03:40:56Z",
+  "manifest_sha256": "e929b68baa39c4062a714c475582e6e4e7eb964cb4024ee47551edba3146520d",
+  "slice_count": 182,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1902,7 +1902,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "b235bdb",
       "notes": "Excludes composite Lehmer solutions through 1231527235929444 via prime-factor congruences, Euler products and ordered product comparison."
     },
     "b32-divisor-max-le-1000-exact-32": {
@@ -2984,6 +2984,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "b22c63d",
       "notes": "For every n from 10 to 20 the factorial-primorial log margin is at least 0.966129. A finite rational ratio bound and an explicit exponential-series inequality certify the logarithms."
+    },
+    "b44-twin-goldbach-c2-euler-prefix-p53-upper": {
+      "rel_dir": "tw/b44-twin-goldbach-c2-euler-prefix-p53-upper",
+      "sha256": "deca3a8331988c5ec599afbe8b0c20fead4a2c5c74ab2b30f3c9832ee2a5b40f",
+      "value_exact": "16213234917387714257/12235717237612216320",
+      "value_float": 1.325074337902214,
+      "value_display": "16213234917387714257/12235717237612216320",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Exact rational value of the doubled Euler product over odd primes through 53. Lean verifies the prime list and the rational arithmetic."
     },
     "b44-wheel-2310-coprime-density-exact": {
       "rel_dir": "wh/b44-wheel-2310-coprime-density-exact",
