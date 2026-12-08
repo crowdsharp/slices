@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:18:52Z",
-  "manifest_sha256": "ca7fa7d40394a9a7e09b3f49d5ad1f3309ac11e795be591fe3240d02ef146f16",
-  "slice_count": 155,
+  "generated_at": "2026-12-08T00:33:49Z",
+  "manifest_sha256": "cde90bc98621a7187386720e84db78f086a2f98d92cb6ea19c4f82c7ef097f1b",
+  "slice_count": 156,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -722,7 +722,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "c2a8af8",
       "notes": "Möbius inversion for cube divisors and a telescoping absolute tail prove the all-real-x coefficient 3/2."
     },
     "b22-lagarias-harmonic-elem-n60": {
@@ -1704,6 +1704,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "7540478",
       "notes": "Finite Grimm prefix through 4096 via a recursive cover with explicit injective prime assignments."
+    },
+    "b32-divisor-max-le-1000-exact-32": {
+      "rel_dir": "di/b32-divisor-max-le-1000-exact-32",
+      "sha256": "828ec21cdc516e1b4575ad2a7c5a39c3e46a29409e0b6efc77bed9edaa62b030",
+      "value_exact": "32",
+      "value_float": 32.0,
+      "value_display": "32 (upper bound through 1000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 83,
+      "source_kb": 6.8,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Replacement for timed-out record 2978. Small trial divisors certify prime factorizations, and the product of exponent-plus-one factors verifies each divisor count through 1000."
     },
     "b32-divisor-sum-d2-exact-100": {
       "rel_dir": "di/b32-divisor-sum-d2-exact-100",
