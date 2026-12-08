@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T09:15:15Z",
-  "manifest_sha256": "e4cfbb79a5cf3569cc00b507a37032b4034ffa0420c38df4d5961e5dde635b51",
-  "slice_count": 643,
+  "generated_at": "2026-12-08T09:19:22Z",
+  "manifest_sha256": "c3767df021ffc8c58d969262867983436323dacb03e88fcf4afdcc4beeeb1b88",
+  "slice_count": 646,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -9202,7 +9202,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "59ab832",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b78-kripke-frames-2worlds": {
@@ -9262,7 +9262,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "59ab832",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b78-robinson-q-axioms": {
@@ -9282,7 +9282,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "59ab832",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b78-ski-combinator-basis": {
@@ -10583,6 +10583,66 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "f706c53",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b85-ls-category-torus-t3": {
+      "rel_dir": "ls/b85-ls-category-torus-t3",
+      "sha256": "eba4069d2c6624e1c64bccc94cc5d3d5b34c5d92a5dae7f4149c3db56b165927",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b85-morse-inequality-torus-t2": {
+      "rel_dir": "mo/b85-morse-inequality-torus-t2",
+      "sha256": "f1aadf4c1b35616ccfd850efe4c588cf0de4066abf50c1fbc8df5a0844aa06f6",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b85-morse-inequality-torus-t3": {
+      "rel_dir": "mo/b85-morse-inequality-torus-t3",
+      "sha256": "20b7bc0c5f8b40d120bc0d85306307512ad3dce30346fe998164e2b02fc32705",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b85-pi4-s3-order": {
