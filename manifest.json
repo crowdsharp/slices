@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:12:10Z",
-  "manifest_sha256": "24a97fbb8291d5a69f0a5b2693dabd7c4b1406b347b2d97b8fec6c106c406e78",
-  "slice_count": 174,
+  "generated_at": "2026-12-08T03:12:33Z",
+  "manifest_sha256": "4d88ee642371217b412fefd881a4651a957ea0f32f3c1bf7e6fee087cd41ea85",
+  "slice_count": 175,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -822,7 +822,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "3d3e021",
       "notes": "Every composite Lehmer candidate is odd and squarefree, by prime-power totient divisibility."
     },
     "b22-robin-colossally-abundant-reduction": {
@@ -1664,6 +1664,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "3cb4c27",
       "notes": "Standalone verified Grimm assignments for every composite block with endpoints in [2,4096]. Reuses a balanced interval certificate and an explicit distinct prime factor assignment per maximal composite run."
+    },
+    "b28-lehmer-totient-no-3div": {
+      "rel_dir": "le/b28-lehmer-totient-no-3div",
+      "sha256": "08ef7b1534918e119ae2b8220920e84343184fec9b724d86be457c3e826d1b66",
+      "value_exact": "0/1",
+      "value_float": 0.0,
+      "value_display": "0/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 58,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Every finite set of triples satisfying the locked prime-factor congruence hypotheses is empty."
     },
     "b29-divisor-sum-hyperbola-exact": {
       "rel_dir": "di/b29-divisor-sum-hyperbola-exact",
