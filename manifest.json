@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:08:53Z",
-  "manifest_sha256": "18a208bede7de015a6f2a02590758ff9d40ea1ec154e8a5992cc033d520f4825",
-  "slice_count": 423,
+  "generated_at": "2026-12-08T07:09:37Z",
+  "manifest_sha256": "9a5ae1f3a703228597b63a71ec78f1e246d4e7d94d18834e1c9ef157120a4d8d",
+  "slice_count": 424,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4745,6 +4745,26 @@
       "git_commit": "3ad2bbe",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b67-fermi-dirac-particle-hole": {
+      "rel_dir": "fe/b67-fermi-dirac-particle-hole",
+      "sha256": "98b53d20b693fc40024c312093155290254eeb17bc2e835e572dd866fa32f7f4",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b67-fresnel-energy-conservation": {
       "rel_dir": "fr/b67-fresnel-energy-conservation",
       "sha256": "eefbea88a01cbc8e98e0120851459887e8a407293d512124b24e53dcf5ef498b",
@@ -4758,11 +4778,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 43,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "70c23cf",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-gibbs-bogoliubov-2level": {
