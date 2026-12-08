@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:45:51Z",
-  "manifest_sha256": "cf5f9724c8f3b014156de09a9d9775f7470803a0a8058bab2b46ebb2f8236b7a",
-  "slice_count": 189,
+  "generated_at": "2026-12-08T03:47:07Z",
+  "manifest_sha256": "959f4dc15ff38f2693a9348528e9391de70bfd5da5254d0d19cfdaae0f188095",
+  "slice_count": 190,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -784,6 +784,26 @@
       "recorded_date": "2026-12-06",
       "git_commit": "24db39f",
       "notes": "Sharpens the baseline of 2 by 13.4%. Uses Mathlib prime factorization and separate bounds for the factors at 2 and 3. The file also proves the real optimum sqrt(3), attained at n = 12. Locally verified on Lean v4.36.0 with --trust=0 and only standard axioms."
+    },
+    "b22-gauss-circle-elem-sqrt": {
+      "rel_dir": "ga/b22-gauss-circle-elem-sqrt",
+      "sha256": "0101d89af0f325840bd207266d8bd3bad16c66abab5ffc0b0433bb50f30c4659",
+      "value_exact": "4494/1000",
+      "value_float": 4.494,
+      "value_display": "4.494",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 328,
+      "source_kb": 14.5,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The union of half-open unit lattice cells lies between two Euclidean disks. Their areas yield the tail estimate from radius 31. The Stage 1 integer-radius certificate covers 1 through 30."
     },
     "b22-giuga-weak-3-prime-30": {
       "rel_dir": "slices/b22-giuga-weak-3-prime-30",
@@ -2482,7 +2502,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "7ee60f6",
       "notes": "Each of the 30 integer disks is counted by rows in the kernel. A 20-decimal enclosure of pi proves the linear remainder cap, attained up to rounding at radius 1."
     },
     "b39-grimm-injective-matching-span-114-to-126": {

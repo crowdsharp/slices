@@ -1,0 +1,17 @@
+{
+  "slug": "b22-gauss-circle-elem-sqrt",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2247/500",
+  "value_display": "4.494",
+  "notes": "The union of half-open unit lattice cells lies between two Euclidean disks. Their areas yield the tail estimate from radius 31. The Stage 1 integer-radius certificate covers 1 through 30.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0101d89af0f325840bd207266d8bd3bad16c66abab5ffc0b0433bb50f30c4659",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.494
+}
