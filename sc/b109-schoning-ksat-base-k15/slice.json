@@ -1,0 +1,17 @@
+{
+  "slug": "b109-schoning-ksat-base-k15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28/15",
+  "value_display": "28/15",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8ff8e3a9108b0e77923630c696287f3fcd7a31cec8ffc9c94e3884e1f5ae331e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.8666666666666667
+}
