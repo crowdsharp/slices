@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:22:47Z",
-  "manifest_sha256": "35018274a18457a2cea2f0001f63602c00acc46f618c2693e91ab0cd56376cc8",
-  "slice_count": 443,
+  "generated_at": "2026-12-08T07:57:41Z",
+  "manifest_sha256": "e2c8760e30d9f0cd9a14ef054e4211eb9e1532470220729bf90ebff04539fef6",
+  "slice_count": 444,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4898,11 +4898,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 50,
-      "source_kb": 5.6,
+      "source_kb": 5.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "7f51978",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-harmonic-oscillator-energy": {
@@ -8403,6 +8403,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "fcefb7e",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b77-bezout-2x3": {
+      "rel_dir": "be/b77-bezout-2x3",
+      "sha256": "6ec72a115d891be050882a7da2eb8d2ee1915cf1dbdfae121999deada416870b",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "bt-shift-y50": {
