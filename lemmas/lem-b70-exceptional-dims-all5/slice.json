@@ -1,0 +1,16 @@
+{
+  "slug": "lem-b70-exceptional-dims-all5",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Checks dimension = rank + root count and divisibility of root count by rank for all five entries by finite decision. Lean 4.36.0 with --trust=0. Axiom audit: propext only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c8c9edba4ee96ab7dcfa152bc64000911845e5b05c8bd4b60a51e7efb9969aa0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper"
+}
