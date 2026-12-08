@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-07T23:58:14Z",
-  "manifest_sha256": "5c4913d94d4a76359d962b9a9eeee6f82b71e2d6cb800826f4d756b88f427ed4",
-  "slice_count": 150,
+  "generated_at": "2026-12-08T00:06:13Z",
+  "manifest_sha256": "4f97210302851565641d548a1ae36a47960849d8246f9ce6dc2a71ebf167a614",
+  "slice_count": 151,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -262,7 +262,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
-      "git_commit": "",
+      "git_commit": "d7e97e9",
       "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
     },
     "b21-feller-tornier-const-width": {
@@ -2224,6 +2224,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "5f272b2",
       "notes": "The Wilson witness 13 is prime and 169 divides 12!+1."
+    },
+    "b41-squarefree-max-gap-le-500": {
+      "rel_dir": "sq/b41-squarefree-max-gap-le-500",
+      "sha256": "8a3b9bda3a17af3f5200d22e7aeda3f7fabab1c2531d5182f0d17f45d557852b",
+      "value_exact": "5/1",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "A kernel-checked five-position covering certificate bounds consecutive squarefree gaps through 500."
     },
     "b42-collatz-27-peak-altitude-9232": {
       "rel_dir": "co/b42-collatz-27-peak-altitude-9232",
