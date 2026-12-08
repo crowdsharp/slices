@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:54:17Z",
-  "manifest_sha256": "c9717daa70f328f0f69e04382101c21da3e40518e51d9ede1199614f32cd21c2",
-  "slice_count": 401,
+  "generated_at": "2026-12-08T06:54:53Z",
+  "manifest_sha256": "3ec23235c27f7ef025c3b2efde4853be3356a5d19fc6250a1dfb28ce0f4896be",
+  "slice_count": 402,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4558,11 +4558,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 43,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "2f9516e",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-burnside-irrep-a4": {
@@ -6243,6 +6243,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "3ca48fa",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b72-dedekind-eta-weight-12": {
+      "rel_dir": "de/b72-dedekind-eta-weight-12",
+      "sha256": "7e478f670797d6017bdd7eaa2e24f526eb33b70aba34ca7ad009e2a31349f259",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b72-eisenstein-euclidean-norm": {
