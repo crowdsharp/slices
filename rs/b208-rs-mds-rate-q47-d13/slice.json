@@ -1,0 +1,17 @@
+{
+  "slug": "b208-rs-mds-rate-q47-d13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35/47",
+  "value_display": "35/47",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ac987359ba848f069241b3356c7683f09bb1c97fd7cdbb34e2cbbc3351a5f8fd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7446808510638298
+}
