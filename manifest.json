@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T08:01:04Z",
-  "manifest_sha256": "28e55457ee74ccd1163b6dbdf340017a717c0146e3494376edc930da2e409dda",
-  "slice_count": 449,
+  "generated_at": "2026-12-08T08:02:09Z",
+  "manifest_sha256": "36429f70c2012380adf96635463093b13468ee376323877135a733a918961662",
+  "slice_count": 450,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -8485,9 +8485,9 @@
       "git_commit": "dfe24b6",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
-    "b77-krull-dim-dedekind-z": {
-      "rel_dir": "kr/b77-krull-dim-dedekind-z",
-      "sha256": "b699b9e6b5b59d7abb8589f4f67f0edd144b1784017ba99b1d94cc69fb58746f",
+    "b77-genus-plane-cubic": {
+      "rel_dir": "ge/b77-genus-plane-cubic",
+      "sha256": "c00885cac22a382938047042bbc2c51430f383c01d9560f7f7932d432e6fc40d",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -8503,6 +8503,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b77-krull-dim-dedekind-z": {
+      "rel_dir": "kr/b77-krull-dim-dedekind-z",
+      "sha256": "b699b9e6b5b59d7abb8589f4f67f0edd144b1784017ba99b1d94cc69fb58746f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "452a432",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b77-krull-dim-hypersurface-p3": {
