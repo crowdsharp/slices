@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:14:31Z",
-  "manifest_sha256": "aeacb49f0e2a367f1dae14c7f9696d8f8fb19b2fe7215f168392f17ad89a8cca",
-  "slice_count": 217,
+  "generated_at": "2026-12-08T05:20:19Z",
+  "manifest_sha256": "fef1bde3e4b0e4a66c2e6202e657fd7713307632bfd2abb20560f46192d0213e",
+  "slice_count": 218,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2842,7 +2842,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "cce7d2c",
       "notes": "Reuses the certified sliding-window recursion from Stage 2. The kernel checks at least three primes congruent to 3 modulo 4 in every allowed inclusive window, with equality at k=284."
     },
     "b39-collatz-27-peak-altitude-9232-lower": {
@@ -3884,6 +3884,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "cb63999",
       "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N."
+    },
+    "b70-burnside-irrep-s4": {
+      "rel_dir": "bu/b70-burnside-irrep-s4",
+      "sha256": "c17464c71dcd08bb68726cf4d66d197f4f62a20b05ebd0ed773e43f2a0bb04c7",
+      "value_exact": "24",
+      "value_float": 24.0,
+      "value_display": "24",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "bt-shift-y50": {
       "rel_dir": "bt-shift-y50",
