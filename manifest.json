@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:12:33Z",
-  "manifest_sha256": "4d88ee642371217b412fefd881a4651a957ea0f32f3c1bf7e6fee087cd41ea85",
-  "slice_count": 175,
+  "generated_at": "2026-12-08T03:13:07Z",
+  "manifest_sha256": "cfe85f703d0da3fdc7d9b069a77b1d1ed4756284d2b258b05ae3f45c5c85c61f",
+  "slice_count": 176,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -804,6 +804,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "ea889e0",
       "notes": "Monotonicity of harmonic numbers and rational bounds for exp and log certify consecutive blocks. The kernel checks divisor sums for every n in [1,256]. The rational log lemma is credited in source to Jonas Whidden. Lean 4.36.0, standard axioms only."
+    },
+    "b22-lehmer-totient-omega-7-elem": {
+      "rel_dir": "le/b22-lehmer-totient-omega-7-elem",
+      "sha256": "3aa8fa6b4fe5a1420a0925ac21bf2ea4a7422c1f03442aa0bff474a721700bd1",
+      "value_exact": "11/1",
+      "value_float": 11.0,
+      "value_display": "11/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 205,
+      "source_kb": 15.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "At least eleven distinct primes, via prime-pair exclusions, a mod-three index bound and comparisons of prime-factor products."
     },
     "b22-lehmer-totient-squarefree-elem": {
       "rel_dir": "le/b22-lehmer-totient-squarefree-elem",
@@ -1682,7 +1702,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "c2f618f",
       "notes": "Every finite set of triples satisfying the locked prime-factor congruence hypotheses is empty."
     },
     "b29-divisor-sum-hyperbola-exact": {
