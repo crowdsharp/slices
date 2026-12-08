@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:08:04Z",
-  "manifest_sha256": "566dc2fae395d05d08785b24ca47534a1d3a626b91eb1689a7fb07059789761e",
-  "slice_count": 153,
+  "generated_at": "2026-12-08T00:08:27Z",
+  "manifest_sha256": "0311ba58db49b34d2c775487c38b6ad6b99200e9c205d56ce17b6c7e600296ed",
+  "slice_count": 154,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2225,6 +2225,26 @@
       "git_commit": "5f272b2",
       "notes": "The Wilson witness 13 is prime and 169 divides 12!+1."
     },
+    "b41-four-consecutive-nonsquarefree-min-242": {
+      "rel_dir": "fo/b41-four-consecutive-nonsquarefree-min-242",
+      "sha256": "e099dde1b5b47dd0420239d7076e7f14c6dcbf0770b431fa382611792e2d0d71",
+      "value_exact": "242/1",
+      "value_float": 242.0,
+      "value_display": "242",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Square divisors certify the run at 242. A separate kernel-checked theorem excludes all earlier positive starts."
+    },
     "b41-squarefree-max-gap-le-500": {
       "rel_dir": "sq/b41-squarefree-max-gap-le-500",
       "sha256": "8a3b9bda3a17af3f5200d22e7aeda3f7fabab1c2531d5182f0d17f45d557852b",
@@ -2482,7 +2502,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "f416413",
       "notes": "Square divisors certify the run at 844. A separate kernel-checked theorem excludes all earlier positive starts."
     },
     "b45-three-consecutive-nonsquarefree-min-48": {
