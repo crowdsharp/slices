@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:00:40Z",
-  "manifest_sha256": "1308a05b0019edb1478fe9eaefb5b9ec537160899f99b0a4aaa67f5602e9320a",
-  "slice_count": 304,
+  "generated_at": "2026-12-08T06:01:09Z",
+  "manifest_sha256": "61d039bcd142f5f4edc782d4a3cf617f72f8e1fe75d0aac9baeb33744f02f2d8",
+  "slice_count": 305,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5378,11 +5378,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 46,
-      "source_kb": 5.4,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "0210731",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-matroid-dual-rank-sum": {
@@ -5423,6 +5423,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "5cc6a88",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-maxflow-mincut-weak": {
+      "rel_dir": "ma/b73-maxflow-mincut-weak",
+      "sha256": "5e9fc5eefd4a5bf9656334871e3efaa01addca7ccdf3b7c87c09cc7f6b2b5679",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-mols-prime-power-q5": {
