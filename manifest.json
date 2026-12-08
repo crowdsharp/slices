@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:08:28Z",
-  "manifest_sha256": "392ba029486264a08f3e935e0572737d3f2025a7feefd9a2cc6cb743cf8ea752",
-  "slice_count": 170,
+  "generated_at": "2026-12-08T03:09:07Z",
+  "manifest_sha256": "bcc504c6741ed9ebcbd70526749f38e21585e8da61bdb9566fe3bf1dfaa2bc15",
+  "slice_count": 171,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1905,6 +1905,26 @@
       "git_commit": "715b0a2",
       "notes": "Factor m squared minus one. Since four cannot divide both neighbors m-1 and m+1, at least one of the two valuations is at most one."
     },
+    "b34-lehmer-totient-3mod4-factor-ban": {
+      "rel_dir": "le/b34-lehmer-totient-3mod4-factor-ban",
+      "sha256": "455992e71ef3685394c7d29bd1019b9d8d6484ca84faf710a94c33677afebd25",
+      "value_exact": "0/1",
+      "value_float": 0.0,
+      "value_display": "0/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "A forbidden divisor would divide both n and n-1. The filtered set of prime-factor pairs is empty."
+    },
     "b35-collatz-27-total-stopping-time-111": {
       "rel_dir": "co/b35-collatz-27-total-stopping-time-111",
       "sha256": "1a1b5861331af99ac4f05f1ddd31733f284b4e380fdc9bc6032daaf9a12a9f2a",
@@ -2462,7 +2482,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "e00f199",
       "notes": "Exact rational evaluation of the specified six-prime product."
     },
     "b41-lehmer-odd-composite-mod-gap-le-200": {
