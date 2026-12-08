@@ -1,0 +1,17 @@
+{
+  "slug": "b67-escape-vs-orbital-velocity",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1414213/1000000",
+  "value_display": "1414213/1000000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7aee1050509c4beb136f740e05873fa8eca5c547832254e873a29771ad82c3ac",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.414213
+}
