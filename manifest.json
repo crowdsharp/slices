@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:51:51Z",
-  "manifest_sha256": "9d9ffa825d0d099534e328e6cc10f802f9eb2606a0dd694a13f4a27725cc3848",
-  "slice_count": 161,
+  "generated_at": "2026-12-08T00:52:12Z",
+  "manifest_sha256": "c351541cf8c4926583c4769e4e3723325834cf77eb80655aecceee187b9b4209",
+  "slice_count": 162,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2182,7 +2182,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "3e6453b",
       "notes": "Kernel evaluation gives the numerator 8254. Five positive logarithm-series terms and a certified lower bound on log 2 enclose the denominator from below."
     },
     "b39-robin-ratio-post5040-window-10000-upper": {
@@ -2464,6 +2464,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "f467f3d",
       "notes": "Kernel computation gives the exact natural floor sum 1098, proving the optimal real lower bound."
+    },
+    "b43-erdos-szekeres-abelian-groups-sum-n100": {
+      "rel_dir": "er/b43-erdos-szekeres-abelian-groups-sum-n100",
+      "sha256": "2daa1cbbbdaf5b834e20a92222e9def7fed7fec6c050a48b87431f5f2b5fb5cd",
+      "value_exact": "185",
+      "value_float": 185.0,
+      "value_display": "185 (exact through order 100)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Exact kernel evaluation of the prime-power partition product summed over orders 1 through 100."
     },
     "b43-grimm-matching-114-to-126-min-max-prime": {
       "rel_dir": "gr/b43-grimm-matching-114-to-126-min-max-prime",
