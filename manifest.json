@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:24:17Z",
-  "manifest_sha256": "1e047dc44aaa7ab7f4b2c5663e2efee4c718fae344fc40b8f792975f2032be5b",
-  "slice_count": 227,
+  "generated_at": "2026-12-08T05:24:42Z",
+  "manifest_sha256": "732b136be57c6c70b73e00eab71cee40cb9d67c47ba0f40038b4ab4e61ec4542",
+  "slice_count": 228,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4079,6 +4079,26 @@
       "lean_file_count": 2,
       "line_count": 44,
       "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "6dbaac0",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b70-sl2-casimir-spin-half": {
+      "rel_dir": "sl/b70-sl2-casimir-spin-half",
+      "sha256": "d9604f48348ddca62741ff357ea666c240b40eb4454ca7b613440f06ff35e641",
+      "value_exact": "3/4",
+      "value_float": 0.75,
+      "value_display": "3/4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
