@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "11",
-  "value_display": "11/1",
-  "notes": "At least eleven distinct primes, via prime-pair exclusions, a mod-three index bound and comparisons of prime-factor products.",
+  "value_exact": "14",
+  "value_display": "14/1",
+  "notes": "Strengthens our staged bound 11 to 14 by excluding every sorted prime-factor list of lengths 11, 12, or 13 in the exact index-two equation.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cd15585702c9460ccec8b873fb0fe02bc2cbd2f75e9271ba89514aff050b88f1",
+  "proof_sha256": "8f7030246b2a55170a8967a6f077173cac5ea107d47d371cfdc3c2535e9a298b",
   "recorded_date": "2026-12-08",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 11.0
+  "value_float": 14.0
 }
