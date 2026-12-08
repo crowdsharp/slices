@@ -1,8 +1,17 @@
 {
-  "contributor": "albenweeks",
-  "recorded_date": "2026-12-04",
-  "value_exact": "1.0616958e56",
-  "value_float": 1.0616958e+56,
+  "slug": "mertens-tail-sharp",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55",
+  "value_display": "Cubic harmonic tail coefficient ≤ 10⁵⁵",
+  "notes": "Sharpens the dyadic logarithm comparison in the weighted-prime bound. Partial summation transfers the improved coefficient to the cubic harmonic tail, with the convergence of the same prime harmonic constant proved in the file.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fc9f7fc2de1b8888e452b75b7fe6217002c249cb458e05c0a04ec039cd26efce"
+  "proof_sha256": "cc0b2fd6801c0a67fde1809f8007a063c06066157bfba5319401b4b9fe775341",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 55.0
 }

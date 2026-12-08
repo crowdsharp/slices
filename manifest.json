@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:13:07Z",
-  "manifest_sha256": "cfe85f703d0da3fdc7d9b069a77b1d1ed4756284d2b258b05ae3f45c5c85c61f",
+  "generated_at": "2026-12-08T03:19:27Z",
+  "manifest_sha256": "5b4f4b463875dfa03ef84938969c549e349ce6206fcf5a48592a8186636d2677",
   "slice_count": 176,
   "summit_slice_count": 0,
   "slices": {
@@ -822,7 +822,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "67a7c37",
       "notes": "At least eleven distinct primes, via prime-pair exclusions, a mod-three index bound and comparisons of prime-factor products."
     },
     "b22-lehmer-totient-squarefree-elem": {
@@ -3427,23 +3427,23 @@
     },
     "mertens-tail-sharp": {
       "rel_dir": "mertens-tail-sharp",
-      "sha256": "fc9f7fc2de1b8888e452b75b7fe6217002c249cb458e05c0a04ec039cd26efce",
-      "value_exact": "1.0616958e56",
-      "value_float": 1.0616958e+56,
-      "value_display": "1.0616958e56",
+      "sha256": "cc0b2fd6801c0a67fde1809f8007a063c06066157bfba5319401b4b9fe775341",
+      "value_exact": "55/1",
+      "value_float": 55.0,
+      "value_display": "Cubic harmonic tail coefficient ≤ 10⁵⁵",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 146,
-      "lean_file_count": 144,
-      "line_count": 21621,
-      "source_kb": 1090.1,
+      "file_count": 147,
+      "lean_file_count": 145,
+      "line_count": 43105,
+      "source_kb": 2147.6,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-04",
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
       "git_commit": "4b755b8",
-      "notes": ""
+      "notes": "Sharpens the dyadic logarithm comparison in the weighted-prime bound. Partial summation transfers the improved coefficient to the cubic harmonic tail, with the convergence of the same prime harmonic constant proved in the file."
     },
     "pi-li2-euler-cell": {
       "rel_dir": "pi-li2-euler-cell",
