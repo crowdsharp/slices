@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:23:13Z",
-  "manifest_sha256": "1fdf3265fa79b57a4b602320051c2ef63e4d800127129165c8104e07086f2592",
-  "slice_count": 180,
+  "generated_at": "2026-12-08T03:24:32Z",
+  "manifest_sha256": "84fb0e38f713dfbf7bc5d3db372367532be7679c49d1d4cc5017f1ed6214ba11",
+  "slice_count": 181,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1842,7 +1842,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "08666bf",
       "notes": "Explicit distinct equal-totient witnesses for every positive n through 2048, verified in 32 small kernel certificates."
     },
     "b31-grimm-max-gap-le-1000": {
@@ -1884,6 +1884,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "7540478",
       "notes": "Finite Grimm prefix through 4096 via a recursive cover with explicit injective prime assignments."
+    },
+    "b31-lehmer-totient-no-counterexample-1000": {
+      "rel_dir": "le/b31-lehmer-totient-no-counterexample-1000",
+      "sha256": "9dce029eb0902c74b13ecec49353a087c16efead24805267b0d7e8f5232922c0",
+      "value_exact": "1231527235929444/1",
+      "value_float": 1231527235929444.0,
+      "value_display": "1231527235929444/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 293,
+      "source_kb": 23.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Excludes composite Lehmer solutions through 1231527235929444 via prime-factor congruences, Euler products and ordered product comparison."
     },
     "b32-divisor-max-le-1000-exact-32": {
       "rel_dir": "di/b32-divisor-max-le-1000-exact-32",
