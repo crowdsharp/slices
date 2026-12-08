@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:58:21Z",
-  "manifest_sha256": "ba6145b9f4937f05063046196c7fec7ba665ee193b19c788d960b40c9cc07b14",
-  "slice_count": 299,
+  "generated_at": "2026-12-08T05:58:47Z",
+  "manifest_sha256": "68e9cf74a29516d54c4b6df226b7aa014428f3507343af7d372116b86f055bcc",
+  "slice_count": 300,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5318,11 +5318,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 43,
-      "source_kb": 5.1,
+      "source_kb": 5.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "1fc8da3",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-matroid-uniform-bases": {
@@ -5363,6 +5363,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "e4c54c4",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-paley-diff-set-11-5-2": {
+      "rel_dir": "pa/b73-paley-diff-set-11-5-2",
+      "sha256": "7497fc57530a9eafe5f3bb08c4bac35190708d9a6a36fab794ecb65154352c77",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-proj-plane-order4-points": {
