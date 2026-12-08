@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:39:44Z",
-  "manifest_sha256": "7fb7104dcbb48c527b968cbd5d6925d61d0ae527439719c8e7bbd529cfa792d6",
-  "slice_count": 258,
+  "generated_at": "2026-12-08T05:40:13Z",
+  "manifest_sha256": "1c5408471f6e6ec55dd62fcc70edb0d0576274bfeacc39d4785385d389a81ea5",
+  "slice_count": 259,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3918,11 +3918,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 50,
-      "source_kb": 7.0,
+      "source_kb": 6.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "da476cd",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-cayley-salmon-27-lines": {
@@ -4023,6 +4023,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "90bfa25",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-euler-four-square-norm": {
+      "rel_dir": "eu/b66-euler-four-square-norm",
+      "sha256": "b9d5c8b7981a05988a86395fa50ad6d907a7bfa7c957851199fb1a83beccd42d",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 7.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-grassmannian-gr24-dim": {
