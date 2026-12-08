@@ -1,0 +1,17 @@
+{
+  "slug": "b118-elem-distinct-n16cube",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "256",
+  "value_display": "256",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f2beffd64d104171c4e0cc1ca24b00d5f40e96991a5513b306728a126af4a00e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 256.0
+}
