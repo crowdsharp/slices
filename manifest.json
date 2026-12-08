@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:48:12Z",
-  "manifest_sha256": "cab1a5cd9b644be281b8081b070e0fe177c98d76f575bac4e69fd865f0e5846a",
-  "slice_count": 192,
+  "generated_at": "2026-12-08T03:54:08Z",
+  "manifest_sha256": "4e089b8e6ac53e9adccc824eba89418d1f9f95a1b9b5ef9e5715b496d94aa818",
+  "slice_count": 193,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -822,7 +822,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "64165d6",
       "notes": "Half-open lattice cells bound the discrepancy for x above 100. Kernel-checked row sums cover x from 1 through 100."
     },
     "b22-giuga-weak-3-prime-30": {
@@ -1804,6 +1804,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "c2f618f",
       "notes": "Every finite set of triples satisfying the locked prime-factor congruence hypotheses is empty."
+    },
+    "b28-lehmer-totient-omega-14": {
+      "rel_dir": "le/b28-lehmer-totient-omega-14",
+      "sha256": "92110e443e8dc90f281d2adc1f29ef7d8c94d849330af90bcdb20cba3fffab0d",
+      "value_exact": "14/1",
+      "value_float": 14.0,
+      "value_display": "14/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3863,
+      "source_kb": 279.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Kernel-certified Cohen-Hagis threshold. Reduces composite candidates with at most 13 prime factors to an ordered index-two search; all leaves certified using rational bounds and a 210-wheel."
     },
     "b29-divisor-sum-hyperbola-exact": {
       "rel_dir": "di/b29-divisor-sum-hyperbola-exact",

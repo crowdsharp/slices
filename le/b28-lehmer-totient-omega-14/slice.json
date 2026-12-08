@@ -1,0 +1,17 @@
+{
+  "slug": "b28-lehmer-totient-omega-14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14",
+  "value_display": "14/1",
+  "notes": "Kernel-certified Cohen-Hagis threshold. Reduces composite candidates with at most 13 prime factors to an ordered index-two search; all leaves certified using rational bounds and a 210-wheel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9b92c6312c8c7f26701d41a91844ceb20f739725c07965afd4b7e1de1f16acc5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 14.0
+}
