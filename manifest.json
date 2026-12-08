@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:11:55Z",
-  "manifest_sha256": "669638151156a5cfe120646b2cba03f303a44b885a48ccf41ae1bde0ce69eaaf",
-  "slice_count": 327,
+  "generated_at": "2026-12-08T06:12:26Z",
+  "manifest_sha256": "3ff5f7d5214ad4724346754da24bf586f2f328af22d3bc0b7b547135edd131f7",
+  "slice_count": 328,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5818,11 +5818,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "4bed6a6",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-paley-diff-set-11-5-2": {
@@ -5883,6 +5883,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "fce27e7",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-srg-hoffman-singleton": {
+      "rel_dir": "sr/b73-srg-hoffman-singleton",
+      "sha256": "9c010cec304fe004c0d1b2a10ad23304a1449774bc35dc627afb3b56304f8dfa",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-sts13-blocks": {
