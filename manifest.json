@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:59:33Z",
-  "manifest_sha256": "dc67c53b3e8154d6ee6fe98abd771a78351b5b2dd2e3b428d4a544f963703947",
-  "slice_count": 409,
+  "generated_at": "2026-12-08T07:00:16Z",
+  "manifest_sha256": "6aa8e1e4d0f3601a84ce4381a0ef37abc1819345625659b25789bfcebc5dcfd1",
+  "slice_count": 410,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4638,7 +4638,27 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 49,
-      "source_kb": 5.5,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "c37be0a",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-kramers-wannier-duality": {
+      "rel_dir": "kr/b67-kramers-wannier-duality",
+      "sha256": "6957dee762055e0eeeacf4ff920211efdd732b8259b34733203d196238503bbf",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
