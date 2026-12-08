@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:19:22Z",
-  "manifest_sha256": "5c9da43a997489ae533eff40983e33c050fedc257b91debf9e8d9fb7f98ef5ad",
+  "generated_at": "2026-12-08T06:20:19Z",
+  "manifest_sha256": "7eec6ff85394eb40774e80d77215461839cee08d487b4408c9c48f23b7396394",
   "slice_count": 342,
   "summit_slice_count": 0,
   "slices": {
@@ -5402,7 +5402,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "589c02b",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-harmonic-re-z3": {
@@ -5478,7 +5478,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.2,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
