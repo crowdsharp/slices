@@ -1,0 +1,17 @@
+{
+  "slug": "b81-pg2-q3-points",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13",
+  "value_display": "13",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "709f53d2f19fed2cb9cafde36dd8a311024263c62e76897f2f31de006a735b3d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 13.0
+}
