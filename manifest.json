@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:56:09Z",
-  "manifest_sha256": "0c72a77820aaf7a7ec2f96f6e146c53a793a269d6260de59947ee6532e34c9d1",
-  "slice_count": 294,
+  "generated_at": "2026-12-08T05:56:36Z",
+  "manifest_sha256": "52cc2d2aac8e2cf7c7e0a22b2854d5da1737694b42f51855e530eb123fb8fd8f",
+  "slice_count": 295,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5278,11 +5278,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 42,
-      "source_kb": 5.1,
+      "source_kb": 5.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "3f49260",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-proj-plane-order4-points": {
@@ -5303,6 +5303,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "fcf8299",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-sqs8-blocks": {
+      "rel_dir": "sq/b73-sqs8-blocks",
+      "sha256": "faeee3d27e7fabf9c1656cd954849bb09aa66cd35f6238011e7b179574005a91",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-sts15-kirkman-blocks": {
