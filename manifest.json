@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:21:54Z",
-  "manifest_sha256": "d8dcad54ddf753640be139db1b025e735979bf13c5f03595e3948d8aa7f82a09",
-  "slice_count": 345,
+  "generated_at": "2026-12-08T06:22:24Z",
+  "manifest_sha256": "69d6d9fd811b2324671f3ca106fa3e61c608f3e0cfd5036a03a86ce65eb047da",
+  "slice_count": 346,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5558,11 +5558,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 53,
-      "source_kb": 5.5,
+      "source_kb": 5.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "793e4fb",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-mobius-cross-ratio-shift": {
@@ -5583,6 +5583,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "608e947",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-picard-exp-nonzero": {
+      "rel_dir": "pi/b71-picard-exp-nonzero",
+      "sha256": "a95b5756e5a531aae8e4a21d74d05b2a900ef7e3e4142eaf0a8d40f3dccca004",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-affine-plane-order3-lines": {
