@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:38:27Z",
-  "manifest_sha256": "9bc155e9e0ec009b7f78a026846d1b91e554116bd51c1338a86dc5f428496064",
-  "slice_count": 204,
+  "generated_at": "2026-12-08T04:47:35Z",
+  "manifest_sha256": "5f43221a12bf32e9206c6c646e6c04ab3a1866370d24d04a5a79f1d4738b86ec",
+  "slice_count": 205,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -258,11 +258,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 3369,
-      "source_kb": 178.1,
+      "source_kb": 174.8,
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "44068e0",
       "notes": "Original proof and solver credit: CrazyChao. Submitted by albenweeks as a verification-time repair of the same 1/4 result. Refactored from #3040. Lean 4.36.0 --trust=0 on Windows: 54.07 s; peak working set 1337.6 MiB. Same locally kernel-verified Hardy result with targeted Mathlib imports to reduce gatekeeper setup (7856 vs 18252 Lake jobs). Original Apache-2.0 proof by Sky / ChironTheCentaur, via the @senamakel flattened port in lefttosolve2/open-math-agents PR 2896. @crazychao ported it to 4.36.0 and derived the locked existential bound. License and notices included."
     },
     "b20-hardy-ramanujan-partition-c": {
@@ -284,6 +284,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "3a195dd",
       "notes": "The endpoints are 2.5650996603237281910 and 2.5650996603237281911. Certified using Mathlib's 20-decimal pi bounds and squared rational bounds for sqrt(2/3)."
+    },
+    "b20-krasikov-lagarias-collatz": {
+      "rel_dir": "kr/b20-krasikov-lagarias-collatz",
+      "sha256": "4defb409bb1ad9ae71ad9e88798d81246b2492f4d988e168bc63c9caff5cb531",
+      "value_exact": "8469/10000",
+      "value_float": 0.8469,
+      "value_display": "8469/10000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 2020,
+      "source_kb": 1156.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Repacked 177,147 exact coefficients into 512-row kernel checkpoints and proved the specialized residue-index calculation equivalent to the original check. Refactored from #3013. Lean 4.36.0 --trust=0 on Windows: 207.62 s; peak working set 1133.9 MiB. Same 8469/10000 all-X exponent with a new checked integer encoding. Certified fixed-point multipliers transfer exactly to the original inequalities. Short packed blocks and indexed lookups brought the complete local build to 385 seconds. Standard axiom audit."
     },
     "b20-three-squares-density-56": {
       "rel_dir": "th/b20-three-squares-density-56",
