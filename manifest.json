@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:08:58Z",
-  "manifest_sha256": "2160d5a0e3a57e8594a2e7559d51b9498f742149c5aa648d507c4e011f3bd1a8",
-  "slice_count": 207,
+  "generated_at": "2026-12-08T05:09:56Z",
+  "manifest_sha256": "22af61af8219aa438288ccabccdaf89188fb3027670c6c1307a658bd79234ec1",
+  "slice_count": 208,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -82,7 +82,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d31a571",
       "notes": "Lean 4.36.0, --trust=0. Uses the LLS coset theorem for q ≥ 20000 and kernel-checked prime certificates below 20000. Only standard axioms. Upstream attribution and licenses are included."
     },
     "b12-sum-sigma-error-explicit": {
@@ -3004,6 +3004,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "9d3b9b7",
       "notes": "Consecutive-square certificates give distance at least 80 for every m and n=8 through 15."
+    },
+    "b40-dirichlet-mod8-max-class-imbalance-x200": {
+      "rel_dir": "di/b40-dirichlet-mod8-max-class-imbalance-x200",
+      "sha256": "561c70cdc76a8cac5a314ccb135345e0d175e4e27a0e5cde5ec9f676fff611c5",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 167,
+      "source_kb": 10.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Kernel-checked structural recursion verifies all pairs of reduced residue classes at each cutoff. The bound is attained at x=179."
     },
     "b40-oppermann-lower-half-min-n2-to-50": {
       "rel_dir": "op/b40-oppermann-lower-half-min-n2-to-50",
