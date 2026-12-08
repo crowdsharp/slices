@@ -1,0 +1,17 @@
+{
+  "slug": "b84-chsh-quantum-win-prob",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17071/20000",
+  "value_display": "17071/20000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "41ec134eb926a550a69194773a57157e86a59fe8b1b450e2d2599ddb7ad25b53",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.85355
+}
