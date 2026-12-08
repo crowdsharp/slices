@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:35:18Z",
-  "manifest_sha256": "46bceaaeb81b9fc14c5d5b629b8e39b5463523aa049987ef1b5b7ab9f23e8d9f",
-  "slice_count": 370,
+  "generated_at": "2026-12-08T06:35:50Z",
+  "manifest_sha256": "a47d9671158de96f9199d3696888616543339aed24e0f83714becfedb7c0f9e1",
+  "slice_count": 371,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4138,11 +4138,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 50,
-      "source_kb": 5.8,
+      "source_kb": 5.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "fb8b1af",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-grassmannian-gr24-dim": {
@@ -4303,6 +4303,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "4ed9fa4",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-ntru-cyclic-norm-bound": {
+      "rel_dir": "nt/b66-ntru-cyclic-norm-bound",
+      "sha256": "8508423e092d4ae5ca9a1b1188e3c37cfaf64721bcebf152797157ba9a3d66d7",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-plucker-genus-quartic": {
