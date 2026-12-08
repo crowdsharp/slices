@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:42:33Z",
-  "manifest_sha256": "0a781ad70f1ca856fe02957e7522e5ad7bd71be60954f40f0995fb8e38a3665b",
-  "slice_count": 186,
+  "generated_at": "2026-12-08T03:44:11Z",
+  "manifest_sha256": "73c13ee7106184a85b9eaee87892afb3f22b6245dd5fb7c8c95ba70aedbac8fc",
+  "slice_count": 187,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -62,7 +62,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "8b0f7bf",
       "notes": "Dirichlet convolution counts triangular rows. Two telescoping Basel-tail estimates and harmonic-number monotonicity give coefficient 1/2 for n ≥ 5. The n = 2 endpoint determines the uniform bound to the displayed precision."
     },
     "b15-odlyzko-totally-real-uncond": {
@@ -1064,6 +1064,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b23-goldbach-singular-series-lower": {
+      "rel_dir": "go/b23-goldbach-singular-series-lower",
+      "sha256": "77075724547f860f2761eb023be6b5204702101b9db829a76718bfe203843d91",
+      "value_exact": "3041106216468949733/2294196982052290560",
+      "value_float": 1.325564561482644,
+      "value_display": "1320322094765419/1000000000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3744,
+      "source_kb": 723.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Uniform Goldbach singular-series lower bound from the exact Stage 1 prefix through 47, certified integer lower rounding, an explicit infinite-product tail, and positivity of each odd divisor correction."
     },
     "b23-green-tao-consec-primes-ap-10": {
       "rel_dir": "slices/b23-green-tao-consec-primes-ap-10",
