@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T01:17:46Z",
-  "manifest_sha256": "4bcb010a85b5d26ca07b61f7c608d3b48e458792b9f87b93069bc6ed426a3185",
-  "slice_count": 166,
+  "generated_at": "2026-12-08T03:02:50Z",
+  "manifest_sha256": "f08137282b72eaffc68dd91a70c35527ccd51cc4e41ef523816d5cf7a85f48b3",
+  "slice_count": 167,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -422,7 +422,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "b8effb3",
       "notes": "The lower endpoint sums the inverse prime cubes through 100000 in ℚ. Telescoping differences of inverse squares bound the remaining nonnegative tail by 1/N². The upper endpoint adds this rational bound."
     },
     "b21-primorial-upper-4-power": {
@@ -2584,6 +2584,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "7434272",
       "notes": "Explicit injective assignment on [114,126], using primes at most 59."
+    },
+    "b43-pellegrino-capset-f3-dim3-exact-9": {
+      "rel_dir": "pe/b43-pellegrino-capset-f3-dim3-exact-9",
+      "sha256": "f5114a392630d48ba43962960ff7faee66396e1a52bd17b9b449d27a61a59b97",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 301,
+      "source_kb": 16.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The nine-point paraboloid is checked explicitly. The companion upper bound of nine reuses the hyperplane-moment lemmas used in the Stage 1 four-dimensional cap proof."
     },
     "b43-sunflower-free-3sets-on-6pts-max-10": {
       "rel_dir": "su/b43-sunflower-free-3sets-on-6pts-max-10",
