@@ -1,0 +1,17 @@
+{
+  "slug": "b78-kolmogorov-incompressible-frac",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1023/1024",
+  "value_display": "1023/1024",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "55c7786d2ff8823810d076d3d5a19253f26371abca4ede3ffd36615f5d059407",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9990234375
+}
