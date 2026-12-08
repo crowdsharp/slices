@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:20:52Z",
-  "manifest_sha256": "cd1770c5f9b14fb1ea2a84dfc37d308328341a7506995da22f3457b4e395d730",
-  "slice_count": 343,
+  "generated_at": "2026-12-08T06:21:23Z",
+  "manifest_sha256": "0bc1108576097ca6e1b9c3c8b05d11eed20772e6372e4373a98f160b88f7f396",
+  "slice_count": 344,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5302,7 +5302,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "85e97b3",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-complex-exp-modulus": {
@@ -5363,6 +5363,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "0d8589d",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-complex-sin-cos-id": {
+      "rel_dir": "co/b71-complex-sin-cos-id",
+      "sha256": "11d6bf1304fd857555166f0e14bf00bc27993c679815f4bf8c15f30b4b650199",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-complex-triangle-ineq": {
