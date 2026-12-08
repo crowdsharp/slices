@@ -1,0 +1,17 @@
+{
+  "slug": "b72-euler-lucky-41-primes",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39",
+  "value_display": "39",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df959e69e393c23a96885c569626ddc5ff78f0ae588d5227a94b18c647f90acf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 39.0
+}
