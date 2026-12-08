@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:20:03Z",
-  "manifest_sha256": "c9d8ed839bdf335dc15126fa701b566df59e23f5c6211e5cfb141e6765f7d1cb",
-  "slice_count": 197,
+  "generated_at": "2026-12-08T04:23:54Z",
+  "manifest_sha256": "6352999e184f4a0233837301a1524e855404bacfb5c4b55f617e843e22d1d9bd",
+  "slice_count": 198,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1144,6 +1144,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "21154b9",
       "notes": "Uniform Goldbach singular-series lower bound from the exact Stage 1 prefix through 47, certified integer lower rounding, an explicit infinite-product tail, and positivity of each odd divisor correction."
+    },
+    "b23-goldbach-small-prefix-lean": {
+      "rel_dir": "go/b23-goldbach-small-prefix-lean",
+      "sha256": "f7275b90626decad1d0183562b3aa50291a63644870b1d56cda36164ed9425f3",
+      "value_exact": "1000000000",
+      "value_float": 1000000000.0,
+      "value_display": "1000000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 12326,
+      "source_kb": 2870.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Every even integer from 4 through 1,000,000,000 is a sum of two primes. Bitset coverage, prime witnesses and the completeness of the small-divisor check are all replayed in the Lean kernel."
     },
     "b23-green-tao-consec-primes-ap-10": {
       "rel_dir": "slices/b23-green-tao-consec-primes-ap-10",
@@ -2378,11 +2398,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 294,
-      "source_kb": 22.8,
+      "source_kb": 22.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "df06444",
       "notes": "Sharp minimum of six for the 401 even numbers 200 through 1000. Six distinct witnesses per input are checked against a certified prime bit table, and 212 attains equality."
     },
     "b36-goldbach-singular-series-euler-prefix-47-lower": {
