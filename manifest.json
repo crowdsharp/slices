@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:12:21Z",
-  "manifest_sha256": "5a9386c78be055e0f22835ac01865edbd327e910411fa034656851ae130c996e",
-  "slice_count": 213,
+  "generated_at": "2026-12-08T05:13:14Z",
+  "manifest_sha256": "4b4ffe78f50d260d7f94f96ac95e25a33d005298da60d87a50d55ab0da99fddf",
+  "slice_count": 214,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2205,6 +2205,26 @@
       "git_commit": "08666bf",
       "notes": "Explicit distinct equal-totient witnesses for every positive n through 2048, verified in 32 small kernel certificates."
     },
+    "b31-dirichlet-ap-mod4-first-10": {
+      "rel_dir": "di/b31-dirichlet-ap-mod4-first-10",
+      "sha256": "38843e03abf4ab13814f40dc4902af8a86585310be662579fcb5d4b61c39ced5",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 154,
+      "source_kb": 9.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Uses the Stage 2 window-prefix identity and structural certified counting to obtain exactly 11 and 13 primes in classes 1 and 3 respectively."
+    },
     "b31-grimm-max-gap-le-1000": {
       "rel_dir": "gr/b31-grimm-max-gap-le-1000",
       "sha256": "ce110627525e2d5ba744435b9c620d220dc24d05787936b876410f477bf1ae01",
@@ -3302,7 +3322,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "5ad2066",
       "notes": "Reuses the Stage 1 certified prime-count recurrence. A structural window audit verifies the sharp upper bound for all 251 cutoffs."
     },
     "b43-dirichlet-divisor-sum-200-exact-1098": {
