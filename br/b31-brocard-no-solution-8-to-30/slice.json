@@ -1,0 +1,17 @@
+{
+  "slug": "b31-brocard-no-solution-8-to-30",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "65536",
+  "value_display": "65536",
+  "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2961. Lean 4.36.0 --trust=0 on Windows: 46.97 s; peak working set 1383.7 MiB. All n from 8 through 65536 excluded. Reuses the square-distance donor through 25. Every subsequent factorial residue has an explicit non-square witness modulo a prime congruent to 3 mod 4. All modular recurrences and witnesses are kernel checked.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d8269bed9bf12b23182cf29905442db703cb3667917c18978e808366287f092",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 65536.0
+}

@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:26:15Z",
-  "manifest_sha256": "1f172d8230b5dcd66a42fbfeb00d9815ac0d5953e5fc824a818733139d9b337b",
-  "slice_count": 198,
+  "generated_at": "2026-12-08T04:28:39Z",
+  "manifest_sha256": "54f83d3338f1938d5207a4b10107fdbc09293bd4054ee6879a1a1b1f2276220b",
+  "slice_count": 199,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1798,11 +1798,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 482,
-      "source_kb": 558.6,
+      "source_kb": 558.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "859a10d",
+      "git_commit": "96cade7",
       "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2962. Lean 4.36.0 --trust=0 on Windows: 55.89 s; peak working set 1383.5 MiB. The finite no-other-solutions range extends to n=65536. The proof reuses the 8 through 25 square-distance bound, followed by 65511 explicit modular non-square certificates and kernel-checked factorial residue propagation."
     },
     "b28-grimm-base-verification": {
@@ -2004,6 +2004,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "afb1a33",
       "notes": "The threshold improves from 7 to 6: 6!+1 is not a square, and above 6 every Brown base is 1 or 6 modulo 7. The Brown pair (5,11) excludes integer thresholds at most 5."
+    },
+    "b31-brocard-no-solution-8-to-30": {
+      "rel_dir": "br/b31-brocard-no-solution-8-to-30",
+      "sha256": "974a0cc9391ddee4eabc5a6f416bf92c70204368869a379c5493ab13c7a53227",
+      "value_exact": "65536",
+      "value_float": 65536.0,
+      "value_display": "65536",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 482,
+      "source_kb": 558.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2961. Lean 4.36.0 --trust=0 on Windows: 46.97 s; peak working set 1383.7 MiB. All n from 8 through 65536 excluded. Reuses the square-distance donor through 25. Every subsequent factorial residue has an explicit non-square witness modulo a prime congruent to 3 mod 4. All modular recurrences and witnesses are kernel checked."
     },
     "b31-carmichael-totient-prefix-100": {
       "rel_dir": "ca/b31-carmichael-totient-prefix-100",
