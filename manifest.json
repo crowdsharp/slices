@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:07:36Z",
-  "manifest_sha256": "2e48d89cb242d0742425ae7c37431c9ddeb4a3cb276d81521f11cecdc80d8868",
-  "slice_count": 421,
+  "generated_at": "2026-12-08T07:08:13Z",
+  "manifest_sha256": "3a8653b0868a06b6d1174420178dda1e8b8a362d5f3ada7401a05fbd01f2f7e7",
+  "slice_count": 422,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4678,11 +4678,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.0,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "51a0bcc",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-diatomic-adiabatic-index": {
@@ -4763,6 +4763,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "c37be0a",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-joule-heating-positivity": {
+      "rel_dir": "jo/b67-joule-heating-positivity",
+      "sha256": "ed7ab6d37fe075fb775b201f5b61b1590c6585973d0c6608cfb23f8b62f12349",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-kramers-wannier-duality": {
