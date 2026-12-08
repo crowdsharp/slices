@@ -1,0 +1,17 @@
+{
+  "slug": "b127-wiener-path-p11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "220",
+  "value_display": "220",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a2c169d0f540b3649e6cc8d4d59f60ef7f3cd98ad75e6873a0279927f764a239",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 220.0
+}
