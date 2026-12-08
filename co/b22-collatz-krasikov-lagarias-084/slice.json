@@ -1,0 +1,17 @@
+{
+  "slug": "b22-collatz-krasikov-lagarias-084",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "84689/100000",
+  "value_display": "84689/100000",
+  "notes": "Repacked 177,147 exact coefficients into 512-row kernel checkpoints and proved the specialized residue-index calculation equivalent to the original check. Refactored from #3018. Lean 4.36.0 --trust=0 on Windows: 203.31 s; peak working set 1134.3 MiB. Eventual coefficient-one exponent 84689/100000, with indexed integer certificate blocks and proved fixed-point multipliers. Clean standalone build and standard axiom audit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "84c4471a65a9cecfee44f72ebb9c83e5cedd587742de728ddf485c2dbd58755b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.84689
+}

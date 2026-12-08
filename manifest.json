@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:47:35Z",
-  "manifest_sha256": "5f43221a12bf32e9206c6c646e6c04ab3a1866370d24d04a5a79f1d4738b86ec",
-  "slice_count": 205,
+  "generated_at": "2026-12-08T04:56:26Z",
+  "manifest_sha256": "d3b9cef4901fbc09ca48127a25e008a81b925e5dfa1369acdae8c14be899a690",
+  "slice_count": 206,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -298,11 +298,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 2020,
-      "source_kb": 1156.2,
+      "source_kb": 1154.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "4b6278f",
       "notes": "Repacked 177,147 exact coefficients into 512-row kernel checkpoints and proved the specialized residue-index calculation equivalent to the original check. Refactored from #3013. Lean 4.36.0 --trust=0 on Windows: 207.62 s; peak working set 1133.9 MiB. Same 8469/10000 all-X exponent with a new checked integer encoding. Certified fixed-point multipliers transfer exactly to the original inequalities. Short packed blocks and indexed lookups brought the complete local build to 385 seconds. Standard axiom audit."
     },
     "b20-three-squares-density-56": {
@@ -764,6 +764,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "1db1638",
       "notes": "Natural-density-one descent with theta just above log(3)/log(4). Uses M. Sharpe's MIT parity and growth lemmas (github.com/msharpe248/collatz), tilted binomial counting and dyadic summation. This is a power bound for orbit values, not the exponent of an exceptional counting function."
+    },
+    "b22-collatz-krasikov-lagarias-084": {
+      "rel_dir": "co/b22-collatz-krasikov-lagarias-084",
+      "sha256": "eb36ca828b8f15cf9d93fd0f8416bdbc41c712350fb2094676b79c05ac33bc65",
+      "value_exact": "84689/100000",
+      "value_float": 0.84689,
+      "value_display": "84689/100000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 2040,
+      "source_kb": 1157.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Repacked 177,147 exact coefficients into 512-row kernel checkpoints and proved the specialized residue-index calculation equivalent to the original check. Refactored from #3018. Lean 4.36.0 --trust=0 on Windows: 203.31 s; peak working set 1134.3 MiB. Eventual coefficient-one exponent 84689/100000, with indexed integer certificate blocks and proved fixed-point multipliers. Clean standalone build and standard axiom audit."
     },
     "b22-collatz-simons-deweger-68-cycles": {
       "rel_dir": "co/b22-collatz-simons-deweger-68-cycles",
