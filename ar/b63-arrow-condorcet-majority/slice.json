@@ -1,0 +1,17 @@
+{
+  "slug": "b63-arrow-condorcet-majority",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2/3",
+  "value_display": "2/3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb027a33af5df1171818a11d7f9624c4d98b34b04bf55ba4e3abb74d4ad2bee4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6666666666666666
+}
