@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:31:27Z",
-  "manifest_sha256": "89d0ad396b03b5ec4a99394886483614e5ea010920f36173d0af272c05143ba9",
-  "slice_count": 200,
+  "generated_at": "2026-12-08T04:32:26Z",
+  "manifest_sha256": "41934f644b64dd01e3661acf538701af2defffceee7e6c6cda1ca0f7e6db5616",
+  "slice_count": 201,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -38,11 +38,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 5855,
-      "source_kb": 298.8,
+      "source_kb": 293.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "6855394",
       "notes": "Separated the schedule tail estimate and retained four essential imports. Refactored from #3020. Lean 4.36.0 --trust=0 on Windows: 81.54 s; peak working set 1161.7 MiB. Ports Troy Lee’s verified Rao–Bell–Chueluecha–Warnke uniform-family result to this locked logarithmic exponent specification. The witness is 2^60 / ln(1.9). Apache-2.0 source included."
     },
     "add-thin-basis-order2-const": {
@@ -624,6 +624,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "de3d28e",
       "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
+    },
+    "b21-sylvester-schur-exact": {
+      "rel_dir": "sy/b21-sylvester-schur-exact",
+      "sha256": "f784c7107da9c5f8ddde6369dac3090c7993b33b9a80b9b5f8ba7f77e7e15ae4",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1900,
+      "source_kb": 105.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Certified the bounded prime intervals with packed witnesses and a common-divisor test against 360 factorial. Refactored from #2957. Lean 4.36.0 --trust=0 on Windows: 27.32 s; peak working set 1235.6 MiB. Lean 4.36 port of the Sylvester-Schur theorem from AllenGrahamHart/FormalConjectures-Bench, commit 482dacc4d9335240f26218cdc62032da3100392b (Erdos699Formalization). Converts the binomial coefficient certificate to a prime divisor of the required consecutive product. Replaces #2641. Direct arithmetic normalization of four closed power comparisons. Recursion and numerical evaluation limits are scoped to the two affected theorems. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b21-twin-prime-c2-width": {
       "rel_dir": "tw/b21-twin-prime-c2-width",
