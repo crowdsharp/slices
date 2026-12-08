@@ -1,0 +1,17 @@
+{
+  "slug": "b65-miller-rabin-round-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "1/4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e67c6a1f23d7214de17cfb9032780c8c3386e0850aefeea35eda1ef9faf2b1a8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}
