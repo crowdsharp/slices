@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:16:58Z",
-  "manifest_sha256": "408bcc1a0cbfc97d62aeac529e4e852fe36fdb18e25bf181381f65bab2f3eccc",
-  "slice_count": 337,
+  "generated_at": "2026-12-08T06:17:27Z",
+  "manifest_sha256": "ce9e962bb99da57849f26598afbac871d9f708959a93128e3cd147f0cf7e9cd5",
+  "slice_count": 338,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5278,11 +5278,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "8a6430b",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-complex-modulus-mult": {
@@ -5403,6 +5403,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "058a946",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-max-modulus-linear-disk": {
+      "rel_dir": "ma/b71-max-modulus-linear-disk",
+      "sha256": "9b6cbbe9ef2956466d5724f95c0af2abe3aa04542d8506b6157d65965c6dd8a1",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-mobius-cross-ratio-shift": {
