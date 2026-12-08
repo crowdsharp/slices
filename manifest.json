@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:41:39Z",
-  "manifest_sha256": "a4a3ed48826b7e8d147951e372666cd0b73ca557ea2e5ff19496cb5dc22fff38",
-  "slice_count": 184,
+  "generated_at": "2026-12-08T03:42:02Z",
+  "manifest_sha256": "73178b3b7dc9b366b2e48b4b2af059cbda01b6acabc7a45353c5a515f656a514",
+  "slice_count": 185,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2142,7 +2142,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "24261e8",
       "notes": "Exact integer disk count at radius 10 by kernel reduction of the locked filter."
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
@@ -2764,6 +2764,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "330a1ca",
       "notes": "Exact kernel evaluation gives σ(2520) = 9360, hence abundancy 26/7. Reuses the divisor-set identity from the Stage 2 Robin window."
+    },
+    "b42-gauss-circle-r20-exact-1257": {
+      "rel_dir": "ga/b42-gauss-circle-r20-exact-1257",
+      "sha256": "2926395e8f7602645c5436d6295cae76b50ffb24259f6d46b0ff1326fd7fd3dc",
+      "value_exact": "1257/1",
+      "value_float": 1257.0,
+      "value_display": "1,257 lattice points",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Split the locked integer grid into rows and kernel-evaluate its exact cardinality at radius 20."
     },
     "b42-terras-mod16-6step-glide-classes-13": {
       "rel_dir": "te/b42-terras-mod16-6step-glide-classes-13",
