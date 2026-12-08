@@ -1,0 +1,17 @@
+{
+  "slug": "b80-koch-snowflake-dim",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25237/20000",
+  "value_display": "25237/20000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd9287f7dc508f3ce20f4830a1c974149019d525e4a4f7bf0bbdd2bad18fd22e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.26185
+}

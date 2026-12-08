@@ -1,0 +1,17 @@
+{
+  "slug": "b80-sierpinski-triangle-dim",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4953/3125",
+  "value_display": "4953/3125",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "80a6eff324116982e15b4639701923d248a27f625d6ac7132d503898494b36ff",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.58496
+}
