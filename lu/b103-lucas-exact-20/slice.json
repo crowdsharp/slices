@@ -1,0 +1,17 @@
+{
+  "slug": "b103-lucas-exact-20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15126",
+  "value_display": "15126",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1a488e3b7f7b25c6d6a051ef6b21a008e255c01853c8731a3381f32f2d81431c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15126.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b103-fib-exact-22",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17710",
+  "value_display": "17710",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dabb74fc97496f1f4dc2f56f8a1fa360220b15c8c1bff4415f1635c8bce2b7bf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 17710.0
+}
