@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:28:18Z",
-  "manifest_sha256": "5a047195d4cef069ff1c818a723e6839d7d3a0413e544e645f62b98deb4b57b1",
-  "slice_count": 357,
+  "generated_at": "2026-12-08T06:28:47Z",
+  "manifest_sha256": "fd5031dff3ace0f403f85ecc900bd4ded0097304eed990629f579fc3660a73de",
+  "slice_count": 358,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5278,11 +5278,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.1,
+      "source_kb": 5.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "010d64a",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-cayley-transform-uhp": {
@@ -5803,6 +5803,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "2a67d80",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-schwarz-pick-origin-deriv": {
+      "rel_dir": "sc/b71-schwarz-pick-origin-deriv",
+      "sha256": "0df2e20328cf0b7823cd52db57da1eb0d4ee75afa63f8528775a20b67ba61cae",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-weierstrass-factor-e1": {
