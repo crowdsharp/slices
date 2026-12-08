@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:02:50Z",
-  "manifest_sha256": "f08137282b72eaffc68dd91a70c35527ccd51cc4e41ef523816d5cf7a85f48b3",
-  "slice_count": 167,
+  "generated_at": "2026-12-08T03:03:17Z",
+  "manifest_sha256": "e46fcc778c8011f0caf3bae52e70bf86cc5f8c22f457fde49d12e9db476da0b5",
+  "slice_count": 168,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -358,7 +358,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 6357,
-      "source_kb": 288.5,
+      "source_kb": 288.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
@@ -578,7 +578,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 1960,
-      "source_kb": 147.0,
+      "source_kb": 145.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
@@ -678,7 +678,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 3465,
-      "source_kb": 157.7,
+      "source_kb": 157.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
@@ -1678,7 +1678,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 1544,
-      "source_kb": 69.0,
+      "source_kb": 67.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
@@ -2445,6 +2445,26 @@
       "git_commit": "2602b7b",
       "notes": "Square divisors certify the run at 242. A separate kernel-checked theorem excludes all earlier positive starts."
     },
+    "b41-lehmer-odd-composite-mod-gap-le-200": {
+      "rel_dir": "le/b41-lehmer-odd-composite-mod-gap-le-200",
+      "sha256": "42562945099dd524761a37b9ba72456afe99e73810b89d63d93657a7ac2ae0a7",
+      "value_exact": "2/1",
+      "value_float": 2.0,
+      "value_display": "2/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Kernel-checked remainder lower bound over all eligible odd composites through 200."
+    },
     "b41-squarefree-max-gap-le-500": {
       "rel_dir": "sq/b41-squarefree-max-gap-le-500",
       "sha256": "8a3b9bda3a17af3f5200d22e7aeda3f7fabab1c2531d5182f0d17f45d557852b",
@@ -2602,7 +2622,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "aa1cd82",
       "notes": "The nine-point paraboloid is checked explicitly. The companion upper bound of nine reuses the hyperplane-moment lemmas used in the Stage 1 four-dimensional cap proof."
     },
     "b43-sunflower-free-3sets-on-6pts-max-10": {
@@ -3158,7 +3178,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 3284,
-      "source_kb": 156.0,
+      "source_kb": 153.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
@@ -3178,7 +3198,7 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 3284,
-      "source_kb": 155.9,
+      "source_kb": 153.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-07",
