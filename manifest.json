@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T01:16:49Z",
-  "manifest_sha256": "b4dfd4a1d2b20ec1dbe61cfd13ad3fd67ae40bf691b1ff2c78c530eff4a0af26",
-  "slice_count": 164,
+  "generated_at": "2026-12-08T01:17:23Z",
+  "manifest_sha256": "9108a1a41a4913445de9d086ecefa1c500de30df24a7ba161552002e81c437ad",
+  "slice_count": 165,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -385,6 +385,26 @@
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
+    "b21-prime-zeta-p2-width": {
+      "rel_dir": "pr/b21-prime-zeta-p2-width",
+      "sha256": "7196eae29c815c01a96f22b696d20451d0e7048a0e3aa5007cb6ccaf8f492ec3",
+      "value_exact": "1/10000000000",
+      "value_float": 1e-10,
+      "value_display": "Prime zeta P(2) width ≤ 10⁻¹⁰",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 83,
+      "source_kb": 7.0,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The endpoints are explicit rational expressions. The lower endpoint sums the inverse prime squares through 10^10. Telescoping differences of reciprocals bound the remaining nonnegative tail by 1/N."
+    },
     "b21-primorial-upper-4-power": {
       "rel_dir": "pr/b21-primorial-upper-4-power",
       "sha256": "1d78c3883080a2c855b16b371fdb57a2b7c7c248d8e40520a6a520a03c0e8368",
@@ -402,7 +422,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "926f19c",
       "notes": "Identifies the locked filtered interval product with Mathlib’s primorial and applies its elementary all-n bound."
     },
     "b21-stieltjes-gamma2-width": {

@@ -1,0 +1,17 @@
+{
+  "slug": "b21-prime-zeta-p2-width",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/10000000000",
+  "value_display": "Prime zeta P(2) width ≤ 10⁻¹⁰",
+  "notes": "The endpoints are explicit rational expressions. The lower endpoint sums the inverse prime squares through 10^10. Telescoping differences of reciprocals bound the remaining nonnegative tail by 1/N.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7196eae29c815c01a96f22b696d20451d0e7048a0e3aa5007cb6ccaf8f492ec3",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-10
+}
