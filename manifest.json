@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:11:25Z",
-  "manifest_sha256": "a7c42327cd08ee52262c235657bf33bc4287de82552e5ea899761371c913791b",
-  "slice_count": 326,
+  "generated_at": "2026-12-08T06:11:55Z",
+  "manifest_sha256": "669638151156a5cfe120646b2cba03f303a44b885a48ccf41ae1bde0ce69eaaf",
+  "slice_count": 327,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5538,11 +5538,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "05798ba",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-hadamard-design-11-5-2": {
@@ -5803,6 +5803,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "e4c54c4",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-moore-bound-girth5": {
+      "rel_dir": "mo/b73-moore-bound-girth5",
+      "sha256": "49925c05cfe0a498e0c67ddcd87bac87e015ef3eff4eb99380c15a4d936a1842",
+      "value_exact": "50",
+      "value_float": 50.0,
+      "value_display": "50",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-paley-diff-set-11-5-2": {
