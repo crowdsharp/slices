@@ -1,0 +1,17 @@
+{
+  "slug": "b81-quantum-shor-9qubit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9",
+  "value_display": "9",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "22197578ad5136a0f8ab6684c94e0931cad81d14513ffb7d25412680d26bb5d4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.0
+}
