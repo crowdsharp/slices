@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:19:34Z",
-  "manifest_sha256": "4824832b7346bde2ebdf1efed9a4fd02554f53cd109897abb4ada9f4db26c741",
-  "slice_count": 196,
+  "generated_at": "2026-12-08T04:20:03Z",
+  "manifest_sha256": "c9d8ed839bdf335dc15126fa701b566df59e23f5c6211e5cfb141e6765f7d1cb",
+  "slice_count": 197,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2062,7 +2062,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "b235bdb",
+      "git_commit": "8b0f2ee",
       "notes": "Excludes composite Lehmer solutions through 2767048456145813385454. Uses the certified 14-factor lower bound, exact Euler ratios, and prime-factor congruence branches to bound the minimum possible product. Strengthens our earlier staged prefix."
     },
     "b32-divisor-max-le-1000-exact-32": {
@@ -2364,6 +2364,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "3ea0690",
       "notes": "Uniform analytic bound for every positive width. The tangent inequality for log gives a global maximum at e*sqrt(2)*log(2), bounded by 1.750577 using rational estimates."
+    },
+    "b36-goldbach-comet-min-pairs-even-200-to-1000": {
+      "rel_dir": "go/b36-goldbach-comet-min-pairs-even-200-to-1000",
+      "sha256": "196c7540bdb3554c01361fe07f28d1794c88d64454316e7df31d8c00a8ea4930",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 294,
+      "source_kb": 22.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Sharp minimum of six for the 401 even numbers 200 through 1000. Six distinct witnesses per input are checked against a certified prime bit table, and 212 attains equality."
     },
     "b36-goldbach-singular-series-euler-prefix-47-lower": {
       "rel_dir": "go/b36-goldbach-singular-series-euler-prefix-47-lower",
