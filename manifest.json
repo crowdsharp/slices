@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:59:23Z",
-  "manifest_sha256": "275c95da4cf35acdbc33dd7face9a8a40ca4a02bfb6a2cec7c4c25d53f9b9114",
-  "slice_count": 163,
+  "generated_at": "2026-12-08T01:16:49Z",
+  "manifest_sha256": "b4dfd4a1d2b20ec1dbe61cfd13ad3fd67ae40bf691b1ff2c78c530eff4a0af26",
+  "slice_count": 164,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -384,6 +384,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "1f73946",
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+    },
+    "b21-primorial-upper-4-power": {
+      "rel_dir": "pr/b21-primorial-upper-4-power",
+      "sha256": "1d78c3883080a2c855b16b371fdb57a2b7c7c248d8e40520a6a520a03c0e8368",
+      "value_exact": "4/1",
+      "value_float": 4.0,
+      "value_display": "Primorial ≤ 4ⁿ",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Identifies the locked filtered interval product with Mathlib’s primorial and applies its elementary all-n bound."
     },
     "b21-stieltjes-gamma2-width": {
       "rel_dir": "st/b21-stieltjes-gamma2-width",
@@ -782,7 +802,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "b703cb4",
       "notes": "Elementary all-real-x squarefree gap bound at the exact exponent 1/3, with explicit interval coefficient 4608."
     },
     "b23-erdos-straus-prime-reduction": {

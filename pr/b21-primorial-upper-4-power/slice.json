@@ -1,0 +1,17 @@
+{
+  "slug": "b21-primorial-upper-4-power",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "Primorial ≤ 4ⁿ",
+  "notes": "Identifies the locked filtered interval product with Mathlib’s primorial and applies its elementary all-n bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d78c3883080a2c855b16b371fdb57a2b7c7c248d8e40520a6a520a03c0e8368",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}
