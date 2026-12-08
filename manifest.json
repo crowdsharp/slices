@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:34:31Z",
-  "manifest_sha256": "42838d5484268fec22c864e9b73c559d179e0110886f38dcf65cbbecdc8f0c4f",
-  "slice_count": 246,
+  "generated_at": "2026-12-08T05:34:55Z",
+  "manifest_sha256": "3232540cfc65469ec7b54ee0589eacb570515cc5b245948bdd61675f42c6f51b",
+  "slice_count": 247,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3885,6 +3885,26 @@
       "git_commit": "cb63999",
       "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N."
     },
+    "b66-bezout-quadric-cubic": {
+      "rel_dir": "be/b66-bezout-quadric-cubic",
+      "sha256": "90e557fa720ee6ad12e45156fced7321e182be0f7eb23183937b46c2699f0888",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b66-congruent-number-n5-point": {
       "rel_dir": "co/b66-congruent-number-n5-point",
       "sha256": "b6d62df1dcc7f1f389eb965855cb6b509afd1b7a2ef338d5c6fa945f3597c3d7",
@@ -3918,11 +3938,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "9c4f95b",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-weierstrass-disc-cm-i": {
