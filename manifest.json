@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:59:43Z",
-  "manifest_sha256": "a6fa5971b3e1fef79e846c9b47248770daf42571a6d771c326760c0b45f26642",
-  "slice_count": 447,
+  "generated_at": "2026-12-08T08:00:24Z",
+  "manifest_sha256": "f71854ed491cbddd4910a50e122a11ffc5034d1c86fdf2a858b24c657a2c05bf",
+  "slice_count": 448,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -8458,11 +8458,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "892f3d6",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b77-brauer-group-real": {
@@ -8483,6 +8483,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "dfe24b6",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b77-krull-dim-hypersurface-p3": {
+      "rel_dir": "kr/b77-krull-dim-hypersurface-p3",
+      "sha256": "c7e2953baaa0a8b8995ca22c8665411fa4b2eda72b69fccb319047a74b1112c2",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "bt-shift-y50": {
