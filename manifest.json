@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:05:39Z",
-  "manifest_sha256": "25c0420be2977d4a7e923032944255ca1754820e770da132c53b46a697449b2d",
-  "slice_count": 193,
+  "generated_at": "2026-12-08T04:06:49Z",
+  "manifest_sha256": "2e583ebe317f4b5a05a867065020cc8500ba1bc4c57a876d8da4af6038c831e0",
+  "slice_count": 194,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -902,7 +902,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "67a7c37",
+      "git_commit": "904fd59",
       "notes": "Strengthens our staged bound 11 to 14 by excluding every sorted prime-factor list of lengths 11, 12, or 13 in the exact index-two equation."
     },
     "b22-lehmer-totient-squarefree-elem": {
@@ -1904,6 +1904,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0b959d5",
       "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
+    },
+    "b30-gauss-circle-elem-perimeter-4sqrt2": {
+      "rel_dir": "ga/b30-gauss-circle-elem-perimeter-4sqrt2",
+      "sha256": "5d6f058d42c2319c39f08be9d2791b3488c06d703317d7566c7a971950b9b4e3",
+      "value_exact": "4494/1000",
+      "value_float": 4.494,
+      "value_display": "4.494",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 328,
+      "source_kb": 14.4,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The unit-cell disk sandwich and Stage 1 small-radius table give the uniform perimeter coefficient 4.494."
     },
     "b30-gauss-circle-r2-exact-r10": {
       "rel_dir": "ga/b30-gauss-circle-r2-exact-r10",
