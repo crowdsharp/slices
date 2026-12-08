@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:27:15Z",
-  "manifest_sha256": "5c6731fac0b8b43dcf26df0b096851a2b49ce76809fc450b59bf05c85fb280b2",
-  "slice_count": 355,
+  "generated_at": "2026-12-08T06:27:47Z",
+  "manifest_sha256": "2c9947ebff41cf380f3ac6cee93b53c2c0e8e01f579701ce6c662aeaeb52859f",
+  "slice_count": 356,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5538,11 +5538,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 51,
-      "source_kb": 8.2,
+      "source_kb": 8.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "6ac4b99",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-harmonic-re-z2": {
@@ -5763,6 +5763,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "8b8271d",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-roots-of-unity-fourth-sum": {
+      "rel_dir": "ro/b71-roots-of-unity-fourth-sum",
+      "sha256": "65af3a4e738c341c950c118cc1b60953b2430ae4f6a0f7cd82b3b414fbe2aa85",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-weierstrass-factor-e1": {
