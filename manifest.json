@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:42:50Z",
-  "manifest_sha256": "aa8c000c268c4dfa947bef2989ab631390764f97c6b85f6dfcfa1119a7c044b0",
-  "slice_count": 265,
+  "generated_at": "2026-12-08T05:43:15Z",
+  "manifest_sha256": "3fb3945eca055044c8735fc18823340782381807f68f1166af6098a25dba2414",
+  "slice_count": 266,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4158,11 +4158,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "1bb969c",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-minkowski-3d-covolume": {
@@ -4243,6 +4243,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "ccf8b6f",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-projective-space-f2-points": {
+      "rel_dir": "pr/b66-projective-space-f2-points",
+      "sha256": "780bc53e4c8c1711b6e6a0456a9f83899d987aee7761c547875958e45f9b13c5",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-riemann-roch-canonical-deg": {
