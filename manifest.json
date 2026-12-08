@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:04:23Z",
-  "manifest_sha256": "2fb8490f9b879d0ed619c867b873e8b856ea60993d0970fbce92d4dc0c06ef19",
-  "slice_count": 312,
+  "generated_at": "2026-12-08T06:04:48Z",
+  "manifest_sha256": "37919409414b886d7946f80dc6da1e51de7793e9866154712ea88c2bdddc1997",
+  "slice_count": 313,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5518,11 +5518,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "459045e",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-matroid-dual-rank-sum": {
@@ -5723,6 +5723,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "8122449",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-tutte-k3-connected": {
+      "rel_dir": "tu/b73-tutte-k3-connected",
+      "sha256": "7c5c6ab22e5457f180c51761bf51afe7b77dfe3488a813070b23dca4d6b9f2b8",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-witt-s4-7-23-blocks": {
