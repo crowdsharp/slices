@@ -1,0 +1,17 @@
+{
+  "slug": "b23-sunflower-alwz-log-w",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000014&version=1",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Factored the schedule tail bound and reduced the proof to its four required imports. Refactored from #3019. Lean 4.36.0 --trust=0 on Windows: 83.41 s; peak working set 1161.6 MiB. Ports Troy Lee’s verified Rao–Bell–Chueluecha–Warnke bound and converts log base 1.9 to the natural logarithm of w+2, keeping the logarithmic exponent exactly 1. Standalone Lean 4.36.0, Apache-2.0 source retained.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6f4c0a6040bceff4b47d11fcf5259d94f5554db87bc9de77c05075f6de781ca",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

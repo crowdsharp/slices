@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:32:26Z",
-  "manifest_sha256": "41934f644b64dd01e3661acf538701af2defffceee7e6c6cda1ca0f7e6db5616",
-  "slice_count": 201,
+  "generated_at": "2026-12-08T04:35:12Z",
+  "manifest_sha256": "a62e8728c561abf2ac930722cb774e0840e6f69dfe10ec365daf03c08d8c082c",
+  "slice_count": 202,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -638,11 +638,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 1900,
-      "source_kb": 105.1,
+      "source_kb": 103.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "a9de857",
       "notes": "Certified the bounded prime intervals with packed witnesses and a common-divisor test against 360 factorial. Refactored from #2957. Lean 4.36.0 --trust=0 on Windows: 27.32 s; peak working set 1235.6 MiB. Lean 4.36 port of the Sylvester-Schur theorem from AllenGrahamHart/FormalConjectures-Bench, commit 482dacc4d9335240f26218cdc62032da3100392b (Erdos699Formalization). Converts the binomial coefficient certificate to a prime divisor of the required consecutive product. Replaces #2641. Direct arithmetic normalization of four closed power comparisons. Recursion and numerical evaluation limits are scoped to the two affected theorems. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b21-twin-prime-c2-width": {
@@ -1344,6 +1344,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "166f9d8",
       "notes": "Use one element from each of w disjoint pairs. Two different binary choices disagree on a coordinate, where the third choice agrees with exactly one; the three pairwise intersections cannot coincide. Verified under Lean 4.36.0."
+    },
+    "b23-sunflower-alwz-log-w": {
+      "rel_dir": "su/b23-sunflower-alwz-log-w",
+      "sha256": "7e833d463087a8ce364d8bf81c600dfdd49f3e40675b661b0be69c6522040684",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 5855,
+      "source_kb": 298.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Factored the schedule tail bound and reduced the proof to its four required imports. Refactored from #3019. Lean 4.36.0 --trust=0 on Windows: 83.41 s; peak working set 1161.6 MiB. Ports Troy Lee’s verified Rao–Bell–Chueluecha–Warnke bound and converts log base 1.9 to the natural logarithm of w+2, keeping the logarithmic exponent exactly 1. Standalone Lean 4.36.0, Apache-2.0 source retained."
     },
     "b23-sunflower-erdos-rado-k-fact": {
       "rel_dir": "su/b23-sunflower-erdos-rado-k-fact",
