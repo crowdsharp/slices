@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:56:51Z",
-  "manifest_sha256": "1253a954d0df36595f62fd9f055245287ba8a25000784dc9265aaaa6a3a062e6",
-  "slice_count": 405,
+  "generated_at": "2026-12-08T06:57:30Z",
+  "manifest_sha256": "ade90280b7ab77d047af854043d51b82de3fb9e4270ddfac7bca6a5e5a975b23",
+  "slice_count": 406,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4578,7 +4578,27 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "b4da500",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-energy-momentum-invariant": {
+      "rel_dir": "en/b67-energy-momentum-invariant",
+      "sha256": "c458b29ef01da2423d9e59de0bd96aaa7f3ec1bc13155012084196d937e2fcbc",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
