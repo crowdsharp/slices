@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:41:35Z",
-  "manifest_sha256": "96f8d8565ddd0c57832d331073edcde24435e041a228d4a8cf66cef14dc598be",
-  "slice_count": 262,
+  "generated_at": "2026-12-08T05:42:01Z",
+  "manifest_sha256": "3fbc7c5199bccea81f9a53a869727e30c591165b421d0e0ea3f7368cdc937bbc",
+  "slice_count": 263,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4062,7 +4062,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "1edc873",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-euler-four-square-norm": {
@@ -4143,6 +4143,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "1a492d5",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-mordell-curve-y2-x3-2": {
+      "rel_dir": "mo/b66-mordell-curve-y2-x3-2",
+      "sha256": "d81180b4abb4b966a26deef0f30b5dda8f64d03fed639bbea41ad7ccc55614e5",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-plucker-genus-quartic": {
