@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:58:52Z",
-  "manifest_sha256": "e3d3d3b450087e52c91417cb19886d8185478766a40352c72a63313bdc9d62a7",
-  "slice_count": 408,
+  "generated_at": "2026-12-08T06:59:33Z",
+  "manifest_sha256": "dc67c53b3e8154d6ee6fe98abd771a78351b5b2dd2e3b428d4a544f963703947",
+  "slice_count": 409,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4538,11 +4538,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "bc4daf2",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-carnot-cop-refrigerator": {
@@ -4623,6 +4623,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "c98f4c4",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-gibbs-bogoliubov-2level": {
+      "rel_dir": "gi/b67-gibbs-bogoliubov-2level",
+      "sha256": "7054534ecd66f9ace85891fc0ce26310183428c8a5113919a6246e5a9625b8a2",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-landauer-erasure-limit": {
