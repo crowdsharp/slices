@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:21:10Z",
-  "manifest_sha256": "a36c1b5bd089a792d647ebbb781c9344cc557029a500c2f4cc1ea6b181b78abd",
-  "slice_count": 220,
+  "generated_at": "2026-12-08T05:21:56Z",
+  "manifest_sha256": "d6e448ff44da87ed9bd2e5928811ce72adf2c29ed417073f3d1a64ec9ea719d3",
+  "slice_count": 221,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3898,11 +3898,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 45,
-      "source_kb": 5.4,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "455f0d1",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-burnside-irrep-s3": {
@@ -3943,6 +3943,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "73902ea",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b70-burnside-irrep-s5": {
+      "rel_dir": "bu/b70-burnside-irrep-s5",
+      "sha256": "dbd6d78954318c9d8f052685c6dda02e019f7b6d53f503e6b36c9733e76b79f4",
+      "value_exact": "120",
+      "value_float": 120.0,
+      "value_display": "120",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "bt-shift-y50": {
