@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:11:06Z",
-  "manifest_sha256": "3ead6866eaf2b14f74e4c89d6edc690b86a54208c44f0206b75a65bef35319b7",
-  "slice_count": 172,
+  "generated_at": "2026-12-08T03:11:47Z",
+  "manifest_sha256": "c0b1da6b5b36a42b30edf271d100f0a7dfd4384ee8f6bd49dcd41560b4abd586",
+  "slice_count": 173,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1924,6 +1924,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "59fff35",
       "notes": "A forbidden divisor would divide both n and n-1. The filtered set of prime-factor pairs is empty."
+    },
+    "b34-lehmer-totient-min-prime-factors-elem": {
+      "rel_dir": "le/b34-lehmer-totient-min-prime-factors-elem",
+      "sha256": "81c2ccfe2cd1100be386c1724280e96880a07a7e9e0c650f78f9975ae2871a2c",
+      "value_exact": "11/1",
+      "value_float": 11.0,
+      "value_display": "11/1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 200,
+      "source_kb": 15.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "A composite candidate has at least eleven distinct prime factors. Uses the prime-pair obstruction, squarefreeness, a mod-three index condition and explicit extremal product bounds."
     },
     "b35-collatz-27-total-stopping-time-111": {
       "rel_dir": "co/b35-collatz-27-total-stopping-time-111",
