@@ -1,0 +1,17 @@
+{
+  "slug": "b81-bec-capacity-eps",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2/3",
+  "value_display": "2/3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "60c2f40e8e16bd94719198aadadab14b21b7cc2005ee0f8e1005fc60e19ac245",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6666666666666666
+}
