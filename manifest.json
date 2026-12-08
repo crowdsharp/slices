@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:20:13Z",
-  "manifest_sha256": "f0266bf2e5d8350069ca49bd8b49ca9f90558ac3bba439691bf1a0e601b5bf87",
-  "slice_count": 440,
+  "generated_at": "2026-12-08T07:20:58Z",
+  "manifest_sha256": "0634c74bb068d7aed288194267a87ce23a478d4ce7d869273cde23a0d65e6520",
+  "slice_count": 441,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4885,6 +4885,26 @@
       "git_commit": "c49436e",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b67-ideal-gas-isothermal-work": {
+      "rel_dir": "id/b67-ideal-gas-isothermal-work",
+      "sha256": "9ee25bfa185c726b6ae4b946777ad67ac83e1a2b0629939f6b0fdecd0b85f641",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b67-joule-heating-positivity": {
       "rel_dir": "jo/b67-joule-heating-positivity",
       "sha256": "ed7ab6d37fe075fb775b201f5b61b1590c6585973d0c6608cfb23f8b62f12349",
@@ -4922,7 +4942,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "b26ec41",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-kramers-wannier-duality": {
