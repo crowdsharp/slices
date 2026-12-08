@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:35:24Z",
-  "manifest_sha256": "8385aef64736849784217778cbf74928d7eba35ac1dced1dae9a67d6bf625e2a",
-  "slice_count": 248,
+  "generated_at": "2026-12-08T05:35:50Z",
+  "manifest_sha256": "633365ca35b018b2a647b743a85a8be9607070e42c2ab0515931a468978514cc",
+  "slice_count": 249,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3951,6 +3951,26 @@
       "value_exact": "84",
       "value_float": 84.0,
       "value_display": "84",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "1a492d5",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-plucker-genus-quartic": {
+      "rel_dir": "pl/b66-plucker-genus-quartic",
+      "sha256": "03fd89bee3db10be70458edf1be6a8af12b77e3b2a2ba15b74bef4b243ad0b2e",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
       "versions": [
         "v4.36.0"
       ],
