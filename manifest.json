@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:00:07Z",
-  "manifest_sha256": "f4425f17acade64973162fff73e5311d871bc1574e3256661df83072b690af87",
-  "slice_count": 303,
+  "generated_at": "2026-12-08T06:00:40Z",
+  "manifest_sha256": "1308a05b0019edb1478fe9eaefb5b9ec537160899f99b0a4aaa67f5602e9320a",
+  "slice_count": 304,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5302,7 +5302,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "09185d6",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-cayley-spanning-trees-k5": {
@@ -5363,6 +5363,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "6171447",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-kirchhoff-k33-trees": {
+      "rel_dir": "ki/b73-kirchhoff-k33-trees",
+      "sha256": "ee66fc08e27c924326428bce7945b4192be1b6f01264eff707722181644bed30",
+      "value_exact": "81",
+      "value_float": 81.0,
+      "value_display": "81",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-matroid-dual-rank-sum": {
