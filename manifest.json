@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:10:30Z",
-  "manifest_sha256": "5dde3fcda1f1552437571de5cc731b5e885591209a9804ad93ff4a14973d896c",
-  "slice_count": 209,
+  "generated_at": "2026-12-08T05:10:57Z",
+  "manifest_sha256": "728b705ff41ae480b363e1a782578e0e3c153623f0dd83ffb43d90dec49f3eca",
+  "slice_count": 210,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -364,6 +364,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "d7e97e9",
       "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
+    },
+    "b21-elementary-dirichlet-inf-primes-4k3": {
+      "rel_dir": "el/b21-elementary-dirichlet-inf-primes-4k3",
+      "sha256": "54f7dce91971a16029a81385e262d6bd16a99a22e7331f7566693c2488799500",
+      "value_exact": "4/3",
+      "value_float": 1.3333333333333333,
+      "value_display": "4/3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 142,
+      "source_kb": 9.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The coefficient 4/3 is sharp at P=3. For P at least 5, use four times the product of primes congruent to 3 modulo 4, minus one, and compare that product with the full primorial using the omitted primes 2 and 5."
     },
     "b21-feller-tornier-const-width": {
       "rel_dir": "fe/b21-feller-tornier-const-width",
@@ -3322,7 +3342,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "6693261",
       "notes": "Kernel-checked structural recursion verifies the discrepancy at each cutoff. The bound is attained at x=269."
     },
     "b43-pellegrino-capset-f3-dim3-exact-9": {
