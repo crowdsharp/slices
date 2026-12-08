@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T01:17:23Z",
-  "manifest_sha256": "9108a1a41a4913445de9d086ecefa1c500de30df24a7ba161552002e81c437ad",
-  "slice_count": 165,
+  "generated_at": "2026-12-08T01:17:46Z",
+  "manifest_sha256": "4bcb010a85b5d26ca07b61f7c608d3b48e458792b9f87b93069bc6ed426a3185",
+  "slice_count": 166,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -402,8 +402,28 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "e929f1e",
       "notes": "The endpoints are explicit rational expressions. The lower endpoint sums the inverse prime squares through 10^10. Telescoping differences of reciprocals bound the remaining nonnegative tail by 1/N."
+    },
+    "b21-prime-zeta-p3-width": {
+      "rel_dir": "pr/b21-prime-zeta-p3-width",
+      "sha256": "f7f0a0fae4907bdb6f36fdcbec3c2ead74faaf00e1d6fee0a8b088d228446e2c",
+      "value_exact": "1/10000000000",
+      "value_float": 1e-10,
+      "value_display": "Prime zeta P(3) width ≤ 10⁻¹⁰",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 83,
+      "source_kb": 7.0,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The lower endpoint sums the inverse prime cubes through 100000 in ℚ. Telescoping differences of inverse squares bound the remaining nonnegative tail by 1/N². The upper endpoint adds this rational bound."
     },
     "b21-primorial-upper-4-power": {
       "rel_dir": "pr/b21-primorial-upper-4-power",
