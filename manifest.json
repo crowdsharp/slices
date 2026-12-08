@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:47:07Z",
-  "manifest_sha256": "959f4dc15ff38f2693a9348528e9391de70bfd5da5254d0d19cfdaae0f188095",
-  "slice_count": 190,
+  "generated_at": "2026-12-08T03:47:28Z",
+  "manifest_sha256": "0abc8468a96426cf736ebead6d4050d29b065bb91775af39c4ddfd15162f7db5",
+  "slice_count": 191,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -802,7 +802,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "c2d5030",
       "notes": "The union of half-open unit lattice cells lies between two Euclidean disks. Their areas yield the tail estimate from radius 31. The Stage 1 integer-radius certificate covers 1 through 30."
     },
     "b22-giuga-weak-3-prime-30": {
@@ -1864,6 +1864,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0b959d5",
       "notes": "Take all residues modulo 24 except 1. A finite case check places each in at least one of five families: n even, 0 or 2 mod 3, 3 mod 4, or 5 mod 8. In each family explicit positive denominators give a polynomial identity after clearing denominators. This raises the recorded bound from 21 to 23. Built locally with Lean v4.36.0 and --trust=0."
+    },
+    "b30-gauss-circle-r2-exact-r10": {
+      "rel_dir": "ga/b30-gauss-circle-r2-exact-r10",
+      "sha256": "23b30037eddeda42b27298a1fe2631ff50d0c3955c51ef700c16f40994b689f9",
+      "value_exact": "317/1",
+      "value_float": 317.0,
+      "value_display": "317 lattice points",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "The exact radius-ten cardinality established in Stage 1 directly discharges this lower-bound predicate."
     },
     "b31-brocard-mod7-exclusion": {
       "rel_dir": "br/b31-brocard-mod7-exclusion",
