@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T13:13:45Z",
-  "manifest_sha256": "cdae4c7f2e7a56335587e2bfd19f8dfb022e57820b65a116a8073d5c2e572bc8",
-  "slice_count": 1218,
+  "generated_at": "2026-12-08T13:19:14Z",
+  "manifest_sha256": "4cf643467e3487748c764bbf0201b4244f9a2a701d5b90fde70122dcbc14e0d2",
+  "slice_count": 1228,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4378,7 +4378,67 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "be4c79a",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b116-goodman-triangles-k18": {
+      "rel_dir": "go/b116-goodman-triangles-k18",
+      "sha256": "506d46f41a57a896bfa2f792776db6aab298041b44f413554669e2f2d7d7b80e",
+      "value_exact": "168",
+      "value_float": 168.0,
+      "value_display": "168",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
       "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b116-goodman-triangles-k19": {
+      "rel_dir": "go/b116-goodman-triangles-k19",
+      "sha256": "3ecd3e90d5cd5f642c6252a3231377032105294a12f0bb2b2cea6f52610b03bd",
+      "value_exact": "199",
+      "value_float": 199.0,
+      "value_display": "199",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 7.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b116-goodman-triangles-k20": {
+      "rel_dir": "go/b116-goodman-triangles-k20",
+      "sha256": "be91f5f58ff5759d4e679387d099e30412c60a151e7eefdb661193489a9ee3bc",
+      "value_exact": "239",
+      "value_float": 239.0,
+      "value_display": "239",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 7.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
@@ -5103,6 +5163,146 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "445551b",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k10": {
+      "rel_dir": "gu/b117-gutman-energy-k10",
+      "sha256": "b1e5a9f90958f06d53bf42043e9dd8dbb94687b710aa7ef25ecad0e576bb5d4d",
+      "value_exact": "18",
+      "value_float": 18.0,
+      "value_display": "18",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k11": {
+      "rel_dir": "gu/b117-gutman-energy-k11",
+      "sha256": "6ef1e7db0c86552c9ab10fe3a97294ee5060dd0e29f6b8916b6a51f2388e5e1a",
+      "value_exact": "19",
+      "value_float": 19.0,
+      "value_display": "19",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k4": {
+      "rel_dir": "gu/b117-gutman-energy-k4",
+      "sha256": "21d5319ebd05a7a9147ff34c742a8a463eee2aeb69b3b2e43146d9cd0da1133b",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k5": {
+      "rel_dir": "gu/b117-gutman-energy-k5",
+      "sha256": "a16db11dab4952cd98f4e17fd631ec0391ec22c1e8f84416b06c0d2a93bb1bd4",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k6": {
+      "rel_dir": "gu/b117-gutman-energy-k6",
+      "sha256": "d8aa9ca6532cb17861513c2941eec1f64a17b393337a71ba5f35235dee6ac9f2",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k7": {
+      "rel_dir": "gu/b117-gutman-energy-k7",
+      "sha256": "8510cae1ae42f85e2de0cb84eeebb63ef13f37abf9fcdd4813e143a929516319",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b117-gutman-energy-k8": {
+      "rel_dir": "gu/b117-gutman-energy-k8",
+      "sha256": "cd5ca652e375875c3b62efe315781ec490d588fb45afca4a8287ac8ede24efb0",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b12-least-prime-ap-grh-const": {
