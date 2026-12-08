@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:41:20Z",
-  "manifest_sha256": "ce62f29631deede1f242b4b4d1ba6fc32404c23eac74268ae01bef10c63a6afa",
-  "slice_count": 183,
+  "generated_at": "2026-12-08T03:41:39Z",
+  "manifest_sha256": "a4a3ed48826b7e8d147951e372666cd0b73ca557ea2e5ff19496cb5dc22fff38",
+  "slice_count": 184,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2125,6 +2125,26 @@
       "git_commit": "d72134f",
       "notes": "Specializes the Stage 1 all-integer lattice-point hyperbola identity to the finite range and casts it to the real-valued specification."
     },
+    "b35-gauss-circle-r10-exact-317": {
+      "rel_dir": "ga/b35-gauss-circle-r10-exact-317",
+      "sha256": "6752d71497e4412ed1dcf183a2f11a7695ab4a0cf78d5e64b04c32d7034ea1cb",
+      "value_exact": "317/1",
+      "value_float": 317.0,
+      "value_display": "317 lattice points",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Exact integer disk count at radius 10 by kernel reduction of the locked filter."
+    },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
       "sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
@@ -2202,7 +2222,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d0085ec",
       "notes": "Exact rational value of the doubled Euler product over odd primes through 47. Lean verifies the prime list and the rational arithmetic."
     },
     "b36-grimm-114-to-126-distinct-primes-lower": {
