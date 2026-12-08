@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:20:45Z",
-  "manifest_sha256": "5670549a8014136a913395f624e17981fbd70bad43bee5896b49ffd40e785103",
-  "slice_count": 219,
+  "generated_at": "2026-12-08T05:21:10Z",
+  "manifest_sha256": "a36c1b5bd089a792d647ebbb781c9344cc557029a500c2f4cc1ea6b181b78abd",
+  "slice_count": 220,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3885,6 +3885,26 @@
       "git_commit": "cb63999",
       "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N."
     },
+    "b70-burnside-irrep-a5": {
+      "rel_dir": "bu/b70-burnside-irrep-a5",
+      "sha256": "4763f8d81ad51428ff6f5161832d2cd7cad4ab214d7890699a71d6a0d3625850",
+      "value_exact": "60",
+      "value_float": 60.0,
+      "value_display": "60",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b70-burnside-irrep-s3": {
       "rel_dir": "bu/b70-burnside-irrep-s3",
       "sha256": "1b55141a2c633b7f1bdc4bc40aa9ec78f19e7e51d8c4e9b3110530b8bc989465",
@@ -3898,11 +3918,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 45,
-      "source_kb": 5.4,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "eb747ef",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-burnside-irrep-s4": {
