@@ -1,0 +1,17 @@
+{
+  "slug": "b84-elitzur-vaidman-50pct",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "1/2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa8371725abde2e4736750aa7ed3d01d7bf3de45fe7c0d544f9f6dc3e7e6281c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

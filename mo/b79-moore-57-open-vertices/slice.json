@@ -1,0 +1,17 @@
+{
+  "slug": "b79-moore-57-open-vertices",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3250",
+  "value_display": "3250",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "edbb04999d1ebbcffc0921ed05e7be70a32f6bf78455f4cb734d357f9250d3cd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3250.0
+}
