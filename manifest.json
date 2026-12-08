@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:44:52Z",
-  "manifest_sha256": "9bbab437c288dbbdb8cad391ce7cd5ed0b874e13e86fc0dc85b9e23bf04ae9c1",
-  "slice_count": 188,
+  "generated_at": "2026-12-08T03:45:51Z",
+  "manifest_sha256": "cf5f9724c8f3b014156de09a9d9775f7470803a0a8058bab2b46ebb2f8236b7a",
+  "slice_count": 189,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2465,6 +2465,26 @@
       "git_commit": "0d9fb66",
       "notes": "Explicit full star centered at 1. Kernel checks verify all 21 triples and every pairwise intersection."
     },
+    "b39-gauss-circle-linear-remainder-r1-to-30-upper": {
+      "rel_dir": "ga/b39-gauss-circle-linear-remainder-r1-to-30-upper",
+      "sha256": "ddecbdf34452c9407ba3847c767910cefcac1cc73f64083ff5b405d6fcaec6e0",
+      "value_exact": "185840734641020676154/100000000000000000000",
+      "value_float": 1.8584073464102067,
+      "value_display": "1.85840734641020676154",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 209,
+      "source_kb": 8.9,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Each of the 30 integer disks is counted by rows in the kernel. A 20-decimal enclosure of pi proves the linear remainder cap, attained up to rounding at radius 1."
+    },
     "b39-grimm-injective-matching-span-114-to-126": {
       "rel_dir": "gr/b39-grimm-injective-matching-span-114-to-126",
       "sha256": "eb6a28abd88d6ee40e31bc55ed5bb70c1ab3bd91d12ce90722bc7d201d4f5ec8",
@@ -3222,7 +3242,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "eda8c62",
       "notes": "Split the three-dimensional integer box into planes and rows. Lean computes the exact ball cardinality 4169."
     },
     "b46-grimm-composite-run-90-to-96-distinct-primes-9": {
