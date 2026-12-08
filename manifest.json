@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T07:17:32Z",
-  "manifest_sha256": "ae9069ab35a377335d53158f9a0a8957dc12fa50bfaceebebd0fd34bda035179",
-  "slice_count": 436,
+  "generated_at": "2026-12-08T07:18:13Z",
+  "manifest_sha256": "98f1444245d3b8475bb992012a2b17cecf00ebf7b61458a9dcd351c8ed5c09cb",
+  "slice_count": 437,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4718,11 +4718,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 42,
-      "source_kb": 5.1,
+      "source_kb": 5.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "b503b46",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-energy-momentum-invariant": {
@@ -4843,6 +4843,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "c37be0a",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b67-harmonic-oscillator-energy": {
+      "rel_dir": "ha/b67-harmonic-oscillator-energy",
+      "sha256": "26235968d7c577eb1f8bfe19c1ab0950c7afd951c76f2a2238f149c663d54f14",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b67-joule-heating-positivity": {
