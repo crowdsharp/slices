@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:51:12Z",
-  "manifest_sha256": "b1967d7b72b20205ceaa7a1eed8354aea87b73ed80f3d86e0397cf92b1d36917",
-  "slice_count": 160,
+  "generated_at": "2026-12-08T00:51:51Z",
+  "manifest_sha256": "9d9ffa825d0d099534e328e6cc10f802f9eb2606a0dd694a13f4a27725cc3848",
+  "slice_count": 161,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2102,7 +2102,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "e6037d7",
       "notes": "Rewrites both divisor sums as exact floor sums, checks both endpoints of a certified interval for log 2 with squared integer inequalities, and transfers them to the locked real bound."
     },
     "b39-erdos-ko-rado-3uniform-n8-intersecting-lower": {
@@ -2164,6 +2164,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "71d986e",
       "notes": "Kernel-checked lower bound for the normalized margin at every n from 2 through 200, using the Lagarias block certificate and divisor-set bridge. The tight case is n=12."
+    },
+    "b39-ramanujan-divisor-square-sum-n200-upper": {
+      "rel_dir": "ra/b39-ramanujan-divisor-square-sum-n200-upper",
+      "sha256": "7a09ac5014e9cc4389d29d5b1162fe29d6b970e500c715a0ba889e4f8dd513bc",
+      "value_exact": "277472894/1000000000",
+      "value_float": 0.277472894,
+      "value_display": "0.277472894 at N = 200",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.9,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Kernel evaluation gives the numerator 8254. Five positive logarithm-series terms and a certified lower bound on log 2 enclose the denominator from below."
     },
     "b39-robin-ratio-post5040-window-10000-upper": {
       "rel_dir": "ro/b39-robin-ratio-post5040-window-10000-upper",
