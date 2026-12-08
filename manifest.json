@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:34:55Z",
-  "manifest_sha256": "3232540cfc65469ec7b54ee0589eacb570515cc5b245948bdd61675f42c6f51b",
-  "slice_count": 247,
+  "generated_at": "2026-12-08T05:35:24Z",
+  "manifest_sha256": "8385aef64736849784217778cbf74928d7eba35ac1dced1dae9a67d6bf625e2a",
+  "slice_count": 248,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3898,11 +3898,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 45,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "7e72434",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-congruent-number-n5-point": {
@@ -3943,6 +3943,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "9c4f95b",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-hurwitz-automorphism-84": {
+      "rel_dir": "hu/b66-hurwitz-automorphism-84",
+      "sha256": "f433487c66bf2cac1b8ad8a723abca039cd2229f1b4aacae6b765aaaf88e1bee",
+      "value_exact": "84",
+      "value_float": 84.0,
+      "value_display": "84",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-weierstrass-disc-cm-i": {
