@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:42:02Z",
-  "manifest_sha256": "73178b3b7dc9b366b2e48b4b2af059cbda01b6acabc7a45353c5a515f656a514",
-  "slice_count": 185,
+  "generated_at": "2026-12-08T03:42:33Z",
+  "manifest_sha256": "0a781ad70f1ca856fe02957e7522e5ad7bd71be60954f40f0995fb8e38a3665b",
+  "slice_count": 186,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -44,6 +44,26 @@
       "recorded_date": "2026-12-04",
       "git_commit": "f15e625",
       "notes": ""
+    },
+    "b12-sum-sigma-error-explicit": {
+      "rel_dir": "su/b12-sum-sigma-error-explicit",
+      "sha256": "92ae46ea676da7132aa0b1fbbc43a9555e599a688489644368f535f244b9c6a2",
+      "value_exact": "512251862/1000000000",
+      "value_float": 0.512251862,
+      "value_display": "0.512251862",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 192,
+      "source_kb": 12.5,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Dirichlet convolution counts triangular rows. Two telescoping Basel-tail estimates and harmonic-number monotonicity give coefficient 1/2 for n ≥ 5. The n = 2 endpoint determines the uniform bound to the displayed precision."
     },
     "b15-odlyzko-totally-real-uncond": {
       "rel_dir": "b15-odlyzko-totally-real-uncond",
@@ -2782,7 +2802,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "b18faa9",
       "notes": "Split the locked integer grid into rows and kernel-evaluate its exact cardinality at radius 20."
     },
     "b42-terras-mod16-6step-glide-classes-13": {

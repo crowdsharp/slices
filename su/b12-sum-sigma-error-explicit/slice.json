@@ -1,0 +1,17 @@
+{
+  "slug": "b12-sum-sigma-error-explicit",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "256125931/500000000",
+  "value_display": "0.512251862",
+  "notes": "Dirichlet convolution counts triangular rows. Two telescoping Basel-tail estimates and harmonic-number monotonicity give coefficient 1/2 for n ≥ 5. The n = 2 endpoint determines the uniform bound to the displayed precision.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "92ae46ea676da7132aa0b1fbbc43a9555e599a688489644368f535f244b9c6a2",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.512251862
+}
