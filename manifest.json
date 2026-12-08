@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:18:24Z",
-  "manifest_sha256": "565283ec37ef8c81a13a89333145a573055923f0f4139f04f2eaa94938974b1f",
-  "slice_count": 340,
+  "generated_at": "2026-12-08T06:18:53Z",
+  "manifest_sha256": "94dacb044a463504f96ae625870af0c70552f2d64675a0380f808a26128bd039",
+  "slice_count": 341,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5265,6 +5265,26 @@
       "git_commit": "1b519e6",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b71-cayley-transform-uhp": {
+      "rel_dir": "ca/b71-cayley-transform-uhp",
+      "sha256": "236804181bdad6f5867d8acc657fe4525ec46ba4b13b119502371a2dc47c7809",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 53,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b71-complex-exp-modulus": {
       "rel_dir": "co/b71-complex-exp-modulus",
       "sha256": "d63ac2edfda639a7e0c75e27bb19bf435412a02f32db7922b20bd15463458563",
@@ -5382,7 +5402,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d57fd58",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-joukowsky-airfoil-lower": {
