@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:41:54Z",
-  "manifest_sha256": "3ae049063c2879ce376c923840a4c05084cb1b7ed536724c541aecf60a59e79c",
-  "slice_count": 158,
+  "generated_at": "2026-12-08T00:42:15Z",
+  "manifest_sha256": "ee05196202471c8b3a3c2c33bdc88be448e600369aaf5bd9b62089419661450b",
+  "slice_count": 159,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1845,6 +1845,26 @@
       "git_commit": "05b13a2",
       "notes": "First hit of 1 at step 111 from 27, with every earlier iterate checked."
     },
+    "b35-dirichlet-divisor-sum-100-exact-482": {
+      "rel_dir": "di/b35-dirichlet-divisor-sum-100-exact-482",
+      "sha256": "d471ee63e1f3794bccbd09f949284320437b2c80268b4a5f0a727f7213a62ca5",
+      "value_exact": "482",
+      "value_float": 482.0,
+      "value_display": "D(100) = 482",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Reuses the Stage 1 exact natural equality and casts the sum to the real equality in this specification."
+    },
     "b35-dirichlet-hyperbola-identity-multiplier-2": {
       "rel_dir": "di/b35-dirichlet-hyperbola-identity-multiplier-2",
       "sha256": "f959520394789bf83ab00dd3a02476219cb156936d08cddb9ec1ff669801ce78",
@@ -2402,7 +2422,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "f467f3d",
       "notes": "Kernel computation gives the exact natural floor sum 1098, proving the optimal real lower bound."
     },
     "b43-grimm-matching-114-to-126-min-max-prime": {
