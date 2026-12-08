@@ -1,0 +1,17 @@
+{
+  "slug": "b110-goldbach-pmin-98",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19",
+  "value_display": "19",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b340e13e58a1aedca9f8062ef6486e279eb5a4d5bcb297e24a9eb43df728ba9c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 19.0
+}
