@@ -1,0 +1,17 @@
+{
+  "slug": "b84-hilbert-dim-10qubits",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1024",
+  "value_display": "1024",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d494438910527219f798a8a33d4ebd8fe2590a2bf00045887f2d650a2f916f9b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1024.0
+}
