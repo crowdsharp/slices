@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:42:15Z",
-  "manifest_sha256": "ee05196202471c8b3a3c2c33bdc88be448e600369aaf5bd9b62089419661450b",
-  "slice_count": 159,
+  "generated_at": "2026-12-08T00:51:12Z",
+  "manifest_sha256": "b1967d7b72b20205ceaa7a1eed8354aea87b73ed80f3d86e0397cf92b1d36917",
+  "slice_count": 160,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -1862,7 +1862,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "853e0f0",
       "notes": "Reuses the Stage 1 exact natural equality and casts the sum to the real equality in this specification."
     },
     "b35-dirichlet-hyperbola-identity-multiplier-2": {
@@ -2084,6 +2084,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "df11868",
       "notes": "The peak 9232 occurs at step 77; every earlier and later iterate through step 111 is at most 9232."
+    },
+    "b39-dirichlet-divisor-dyadic-difference-n200-upper": {
+      "rel_dir": "di/b39-dirichlet-divisor-dyadic-difference-n200-upper",
+      "sha256": "b8897688dae43e0da1e1e94117a074694d0c7bf9c423de4b6fc49171ec3b7c48",
+      "value_exact": "79517745/100000000",
+      "value_float": 0.79517745,
+      "value_display": "0.79517745 (all 10 ≤ N ≤ 200)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 99,
+      "source_kb": 7.9,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Rewrites both divisor sums as exact floor sums, checks both endpoints of a certified interval for log 2 with squared integer inequalities, and transfers them to the locked real bound."
     },
     "b39-erdos-ko-rado-3uniform-n8-intersecting-lower": {
       "rel_dir": "er/b39-erdos-ko-rado-3uniform-n8-intersecting-lower",
