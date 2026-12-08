@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:36:22Z",
-  "manifest_sha256": "61bad623365b6ec296d562daff2a694d8bb1a1562dd8c38398559c061dc4706d",
-  "slice_count": 203,
+  "generated_at": "2026-12-08T04:38:27Z",
+  "manifest_sha256": "9bc155e9e0ec009b7f78a026846d1b91e554116bd51c1338a86dc5f428496064",
+  "slice_count": 204,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -244,6 +244,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "13f8670",
       "notes": "The stronger asymptotic scale in OpenAI/LongGapsBetweenPrimes (03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b, Apache-2.0) absorbs every fixed positive multiplier via log t = o(t). Includes the Lean v4.36 compatibility port, the scale comparison and a standalone axiom audit. X0 is existential."
+    },
+    "b20-hardy-omega-divisor-delta": {
+      "rel_dir": "ha/b20-hardy-omega-divisor-delta",
+      "sha256": "3cdb0f41716645f2c75fad9e04f016d0a8c707b6e5e728612a24f50bd50b276f",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "Hardy Ω(x^(1/4))",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3369,
+      "source_kb": 178.1,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Original proof and solver credit: CrazyChao. Submitted by albenweeks as a verification-time repair of the same 1/4 result. Refactored from #3040. Lean 4.36.0 --trust=0 on Windows: 54.07 s; peak working set 1337.6 MiB. Same locally kernel-verified Hardy result with targeted Mathlib imports to reduce gatekeeper setup (7856 vs 18252 Lake jobs). Original Apache-2.0 proof by Sky / ChironTheCentaur, via the @senamakel flattened port in lefttosolve2/open-math-agents PR 2896. @crazychao ported it to 4.36.0 and derived the locked existential bound. License and notices included."
     },
     "b20-hardy-ramanujan-partition-c": {
       "rel_dir": "ha/b20-hardy-ramanujan-partition-c",
@@ -2258,11 +2278,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 1914,
-      "source_kb": 105.8,
+      "source_kb": 103.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d1555f0",
       "notes": "Used packed prime witnesses and a 360-factorial coprimality certificate for the finite intervals. Refactored from #2958. Lean 4.36.0 --trust=0 on Windows: 30.33 s; peak working set 1235.4 MiB. For every n >= k >= 1, a prime p > k divides one of n+1,...,n+k. Reuses the verified product-form Sylvester-Schur port from AllenGrahamHart/FormalConjectures-Bench, commit 482dacc4d9335240f26218cdc62032da3100392b, together with prime divisibility of a finite product. Replaces #2844. Direct arithmetic normalization of four closed power comparisons. Recursion and numerical evaluation limits are scoped to the two affected theorems. Locally built on Lean 4.36.0 with --trust=0 and standard axioms."
     },
     "b34-brocard-brown-pairs-count-le-20": {
