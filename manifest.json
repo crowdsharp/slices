@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:57:29Z",
-  "manifest_sha256": "1038605f1ec0ce2bc4d72b98bbc17dae88dcb8ca1930a545d9fede75947a98c3",
-  "slice_count": 297,
+  "generated_at": "2026-12-08T05:57:54Z",
+  "manifest_sha256": "044300385e1805f9ada47df8826d4f2c522989cfcb844ba4abc2ab5da69cfa15",
+  "slice_count": 298,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5299,6 +5299,26 @@
       "lean_file_count": 2,
       "line_count": 50,
       "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "6171447",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-matroid-uniform-bases": {
+      "rel_dir": "ma/b73-matroid-uniform-bases",
+      "sha256": "e708c438a5de097c6229c70c147b3c560296272a1e5a8264b7d35ef7ccbc2c27",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
