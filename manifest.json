@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:47:28Z",
-  "manifest_sha256": "0abc8468a96426cf736ebead6d4050d29b065bb91775af39c4ddfd15162f7db5",
-  "slice_count": 191,
+  "generated_at": "2026-12-08T03:48:12Z",
+  "manifest_sha256": "cab1a5cd9b644be281b8081b070e0fe177c98d76f575bac4e69fd865f0e5846a",
+  "slice_count": 192,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -804,6 +804,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "c2d5030",
       "notes": "The union of half-open unit lattice cells lies between two Euclidean disks. Their areas yield the tail estimate from radius 31. The Stage 1 integer-radius certificate covers 1 through 30."
+    },
+    "b22-gauss-circle-jacobi-r2-avg": {
+      "rel_dir": "ga/b22-gauss-circle-jacobi-r2-avg",
+      "sha256": "4d62311ca8e0d495dda0bb0aed6e33bb2349c35f448913f4ed1d2eb48afea434",
+      "value_exact": "46/10",
+      "value_float": 4.6,
+      "value_display": "4.6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 215,
+      "source_kb": 13.4,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Half-open lattice cells bound the discrepancy for x above 100. Kernel-checked row sums cover x from 1 through 100."
     },
     "b22-giuga-weak-3-prime-30": {
       "rel_dir": "slices/b22-giuga-weak-3-prime-30",
@@ -1882,7 +1902,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "ff24568",
       "notes": "The exact radius-ten cardinality established in Stage 1 directly discharges this lower-bound predicate."
     },
     "b31-brocard-mod7-exclusion": {

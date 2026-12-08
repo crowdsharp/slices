@@ -1,0 +1,17 @@
+{
+  "slug": "b22-gauss-circle-jacobi-r2-avg",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23/5",
+  "value_display": "4.6",
+  "notes": "Half-open lattice cells bound the discrepancy for x above 100. Kernel-checked row sums cover x from 1 through 100.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d62311ca8e0d495dda0bb0aed6e33bb2349c35f448913f4ed1d2eb48afea434",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.6
+}
