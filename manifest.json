@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:07:21Z",
-  "manifest_sha256": "56a31c675653074e7ed1f60600c26e721285ebcdd447075bfc9f655d246a2d23",
-  "slice_count": 195,
+  "generated_at": "2026-12-08T04:08:32Z",
+  "manifest_sha256": "3bc810f261b6f3918347a0b6c068a3851c77d4f5e04d0157761d4f587bc529a0",
+  "slice_count": 196,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -842,7 +842,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "f351578",
       "notes": "Uses the ATLAS Jacobi count (Meta, Apache-2.0, attribution and license in file) and the Waring divisor-growth bound to prove absolute convergence. The lower endpoint is floor(10^8 times the sum)/10^8. The enclosure is existential, with unevaluated endpoints."
     },
     "b22-giuga-weak-3-prime-30": {
@@ -2584,6 +2584,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0d9fb66",
       "notes": "Explicit full star centered at 1. Kernel checks verify all 21 triples and every pairwise intersection."
+    },
+    "b39-gauss-3d-sphere-lattice-error-r1-to-12-upper": {
+      "rel_dir": "ga/b39-gauss-3d-sphere-lattice-error-r1-to-12-upper",
+      "sha256": "f01038e517aed858c271dbc5718095eafe67dd6e6c137391ffc954b012a2b409",
+      "value_exact": "843362938564082704616/300000000000000000000",
+      "value_float": 2.811209795213609,
+      "value_display": "2.811209795213609… (upper enclosure)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 131,
+      "source_kb": 7.7,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Exact 3D ball counts by integer planes and rows for all 12 radii. The maximum is 7 − 4π/3 at radius one. The 20-decimal lower enclosure for π gives the exact rational upper bound."
     },
     "b39-gauss-circle-linear-remainder-r1-to-30-upper": {
       "rel_dir": "ga/b39-gauss-circle-linear-remainder-r1-to-30-upper",
