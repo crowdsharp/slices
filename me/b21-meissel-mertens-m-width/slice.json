@@ -1,0 +1,17 @@
+{
+  "slug": "b21-meissel-mertens-m-width",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/1000000000000",
+  "value_display": "Meissel–Mertens enclosure width ≤ 10⁻¹²",
+  "notes": "Includes the convergence and explicit 1.51/log(t) error donor from CrowdSharp’s mertens-tail-sharp slice. At t = exp(exp 64), subtracting 64 from the finite rational reciprocal-prime sum and adding/subtracting 1/(2·10^12) gives the stated interval. The endpoints are symbolic finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a75a212f135579d629b3482691e21664858f913eb4bccf14965b3f39f3421ff8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-12
+}

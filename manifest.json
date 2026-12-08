@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:20:31Z",
-  "manifest_sha256": "ef9e5ca8cb93800607075ea2953f97ced3789285e941864ad421e881e3d078fe",
-  "slice_count": 177,
+  "generated_at": "2026-12-08T03:21:30Z",
+  "manifest_sha256": "0caa947589502d5e2718f7ce1713102045804d8b10c6f7f60914ae4b67d9e400",
+  "slice_count": 178,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -304,6 +304,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "0870ded",
       "notes": "For every starting point, each run of up to 11 composites admits distinct prime factors. Finite Hall witnesses handle small starts. Above 2520, choose primes whose valuations exceed their valuations in 2520. The corresponding prime powers are at least 11, certifying injectivity."
+    },
+    "b21-meissel-mertens-m-width": {
+      "rel_dir": "me/b21-meissel-mertens-m-width",
+      "sha256": "a75a212f135579d629b3482691e21664858f913eb4bccf14965b3f39f3421ff8",
+      "value_exact": "1/1000000000000",
+      "value_float": 1e-12,
+      "value_display": "Meissel–Mertens enclosure width ≤ 10⁻¹²",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3583,
+      "source_kb": 173.2,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Includes the convergence and explicit 1.51/log(t) error donor from CrowdSharp’s mertens-tail-sharp slice. At t = exp(exp 64), subtracting 64 from the finite rational reciprocal-prime sum and adding/subtracting 1/(2·10^12) gives the stated interval. The endpoints are symbolic finite sums."
     },
     "b21-oppermann-rh-gap-criterion": {
       "rel_dir": "slices/b21-oppermann-rh-gap-criterion",
@@ -3442,7 +3462,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "94f0497",
       "notes": "Includes the convergence and explicit 1.51/log(t) error donor from CrowdSharp’s mertens-tail-sharp slice. At t = exp(exp 64), subtracting 64 from the finite rational reciprocal-prime sum and adding/subtracting 1/(2·10^12) gives the stated interval. The endpoints are symbolic finite sums."
     },
     "mertens-tail-sharp": {
