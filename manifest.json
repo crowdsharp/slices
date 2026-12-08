@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:14:06Z",
-  "manifest_sha256": "fcfe1597dc2c989cb7eaa0a3e07765125265770f9fc07725e76d2eb091ac5b61",
-  "slice_count": 216,
+  "generated_at": "2026-12-08T05:14:31Z",
+  "manifest_sha256": "aeacb49f0e2a367f1dae14c7f9696d8f8fb19b2fe7215f168392f17ad89a8cca",
+  "slice_count": 217,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2825,6 +2825,26 @@
       "git_commit": "9ada6e4",
       "notes": "Lean v4.36.0 verified (0 sorry, standard axioms)"
     },
+    "b37-short-window-60-primes-3mod4-floor-500": {
+      "rel_dir": "sh/b37-short-window-60-primes-3mod4-floor-500",
+      "sha256": "249c3cca1a5a608a111b6c4d4805430e0cb17110a0180f8364d91a7f05815427",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 193,
+      "source_kb": 11.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Reuses the certified sliding-window recursion from Stage 2. The kernel checks at least three primes congruent to 3 modulo 4 in every allowed inclusive window, with equality at k=284."
+    },
     "b39-collatz-27-peak-altitude-9232-lower": {
       "rel_dir": "co/b39-collatz-27-peak-altitude-9232-lower",
       "sha256": "3caf7164b17fbd8244670080868703988f5d235686016177cff525e77891c60e",
@@ -3122,7 +3142,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "328f2d8",
       "notes": "Certifies a prime for each of the eight reduced classes modulo 30. The class 1 requires the witness 31."
     },
     "b40-oppermann-lower-half-min-n2-to-50": {
