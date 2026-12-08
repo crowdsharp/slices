@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T08:02:09Z",
-  "manifest_sha256": "36429f70c2012380adf96635463093b13468ee376323877135a733a918961662",
-  "slice_count": 450,
+  "generated_at": "2026-12-08T08:02:48Z",
+  "manifest_sha256": "827d389df1f4a0244a3ab8bfb18c8970e89b8b31d04ed5e890811f35f9414771",
+  "slice_count": 451,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -8491,6 +8491,26 @@
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "e3e798b",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b77-genus-plane-quintic": {
+      "rel_dir": "ge/b77-genus-plane-quintic",
+      "sha256": "c1bc73da382687c8c566434a5a32d5c302c018bbeb7ffcb95cc30068c9759185",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
       "versions": [
         "v4.36.0"
       ],
