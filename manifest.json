@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T03:19:27Z",
-  "manifest_sha256": "5b4f4b463875dfa03ef84938969c549e349ce6206fcf5a48592a8186636d2677",
-  "slice_count": 176,
+  "generated_at": "2026-12-08T03:20:31Z",
+  "manifest_sha256": "ef9e5ca8cb93800607075ea2953f97ced3789285e941864ad421e881e3d078fe",
+  "slice_count": 177,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3425,6 +3425,26 @@
       "git_commit": "4b755b8",
       "notes": ""
     },
+    "meissel-mertens-m-width": {
+      "rel_dir": "me/meissel-mertens-m-width",
+      "sha256": "9ce4e6841b645cce7b8970a12b399212156fb5cb98291fd7faf2bb6c51c88aef",
+      "value_exact": "1/1000000000000",
+      "value_float": 1e-12,
+      "value_display": "Meissel–Mertens enclosure width ≤ 10⁻¹²",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 3584,
+      "source_kb": 173.3,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Includes the convergence and explicit 1.51/log(t) error donor from CrowdSharp’s mertens-tail-sharp slice. At t = exp(exp 64), subtracting 64 from the finite rational reciprocal-prime sum and adding/subtracting 1/(2·10^12) gives the stated interval. The endpoints are symbolic finite sums."
+    },
     "mertens-tail-sharp": {
       "rel_dir": "mertens-tail-sharp",
       "sha256": "cc0b2fd6801c0a67fde1809f8007a063c06066157bfba5319401b4b9fe775341",
@@ -3442,7 +3462,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "4b755b8",
+      "git_commit": "08a6b71",
       "notes": "Sharpens the dyadic logarithm comparison in the weighted-prime bound. Partial summation transfers the improved coefficient to the cubic harmonic tail, with the convergence of the same prime harmonic constant proved in the file."
     },
     "pi-li2-euler-cell": {
