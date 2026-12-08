@@ -1,0 +1,17 @@
+{
+  "slug": "b12-least-prime-ap-grh-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/4",
+  "value_display": "7/4 (1.75), all q ≥ 3 under GRH",
+  "notes": "Lean 4.36.0, --trust=0. Uses the LLS coset theorem for q ≥ 20000 and kernel-checked prime certificates below 20000. Only standard axioms. Upstream attribution and licenses are included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "175d126a3411bad89cafa97ab82dac9a164572480dfdec5a5a480ea0857ca61b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.75
+}
