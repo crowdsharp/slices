@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T09:36:16Z",
-  "manifest_sha256": "df8b82d4144f7cc271c3e4f0041b97497f640381cde92b16657d5a583eb2d0d8",
-  "slice_count": 686,
+  "generated_at": "2026-12-08T09:39:56Z",
+  "manifest_sha256": "bc8fafec074c666c1c066b4bdc2231795885a16275fb847ca47e03421c10194b",
+  "slice_count": 696,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -9522,7 +9522,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-bose-shrikhande-parker-n10": {
@@ -9582,7 +9582,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-golay-23-perfect": {
@@ -9602,7 +9602,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-golay-24-octads": {
@@ -9622,7 +9622,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-golay-rate-23-12": {
@@ -9702,7 +9702,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-hamming-15-11-perfect": {
@@ -9722,7 +9722,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-hamming-7-4-perfect": {
@@ -9738,11 +9738,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-hyperoval-q4": {
@@ -9942,7 +9942,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-reed-muller-2-4-dim": {
@@ -9962,7 +9962,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b81-segre-oval-q5": {
@@ -10002,7 +10002,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b82-arrow-pratt-cara": {
@@ -11225,6 +11225,46 @@
       "git_commit": "aaa1ee7",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b86-alon-boppana-monotone-exp": {
+      "rel_dir": "al/b86-alon-boppana-monotone-exp",
+      "sha256": "9f0e1f8e60763cff33252ce5945770712a5920f4a475ec43e72e009164e4c738",
+      "value_exact": "1/3",
+      "value_float": 0.3333333333333333,
+      "value_display": "1/3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-andreev-formula-exp": {
+      "rel_dir": "an/b86-andreev-formula-exp",
+      "sha256": "ed18bb9ab6cc9e8474805b48da012ec40fa1819d242d4825e624c1cebc1971b1",
+      "value_exact": "5/2",
+      "value_float": 2.5,
+      "value_display": "5/2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b86-barrington-nc1-s5": {
       "rel_dir": "ba/b86-barrington-nc1-s5",
       "sha256": "6d176e6c5ba20aa76289488038a7e7184a8a3649124a2320873c459ef0122a9e",
@@ -11258,6 +11298,46 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "d92a0fa",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-boolean-basis-b2-size": {
+      "rel_dir": "bo/b86-boolean-basis-b2-size",
+      "sha256": "87ff795346754347be91fcc4038ef700d3f312b5d362640c5dbe296ebabd5f18",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-boolean-basis-u2-size": {
+      "rel_dir": "bo/b86-boolean-basis-u2-size",
+      "sha256": "d063f7179f153f9455ba9ec8e745d1a27fb1542bf4e64b9c71ec4032d172e7ad",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
       "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
@@ -11305,6 +11385,46 @@
       "git_commit": "aaa1ee7",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b86-hastad-ac0-depth-exp": {
+      "rel_dir": "ha/b86-hastad-ac0-depth-exp",
+      "sha256": "5417dd0b0521fd1280e24d92e06c904380b3962dc70bee2e6557cb64eca765eb",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "1/2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-hastad-tal-formula-exp": {
+      "rel_dir": "ha/b86-hastad-tal-formula-exp",
+      "sha256": "ceb1f67abf1215e34e12c368cde46e75db366cc8b3b6ca5f9ed70a157bbc28a9",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b86-khrapchenko-formula-exp": {
       "rel_dir": "kh/b86-khrapchenko-formula-exp",
       "sha256": "35596c4fe8b9938038addcc8eca41e346f83f0554945d164884fef7bc699b979",
@@ -11319,6 +11439,26 @@
       "lean_file_count": 2,
       "line_count": 41,
       "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "d92a0fa",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-li-yang-31n-circuit-lb": {
+      "rel_dir": "li/b86-li-yang-31n-circuit-lb",
+      "sha256": "5dc0b9b2786ae3fcbd7a65f67fbf26dfb111167a468c5a0e29c1b204df2d7788",
+      "value_exact": "31/10",
+      "value_float": 3.1,
+      "value_display": "31/10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
@@ -11343,6 +11483,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "aaa1ee7",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-neciporuk-b2-formula-exp": {
+      "rel_dir": "ne/b86-neciporuk-b2-formula-exp",
+      "sha256": "f19d725aaf08d865adf8af32d63227ff8af8d4650fbd0b70c9902e38d99ab5aa",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b86-nisan-szegedy-deg-bs": {
@@ -11403,6 +11563,46 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "aaa1ee7",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-subbotovskaya-formula-exp": {
+      "rel_dir": "su/b86-subbotovskaya-formula-exp",
+      "sha256": "2bda28a0f6b8efd1fc35644477ebcc350e71d1a04ae4fa777d8fe34c9445431d",
+      "value_exact": "3/2",
+      "value_float": 1.5,
+      "value_display": "3/2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b86-u2-circuit-5n-lb": {
+      "rel_dir": "u2/b86-u2-circuit-5n-lb",
+      "sha256": "802b07a5a9aefc73a6a0d46f68ef7ac1c9da148ce34157a96c639a735ee18d07",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b87-3sum-quadratic-conjecture": {
@@ -11538,11 +11738,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b87-graham-list-scheduling-2": {
@@ -11558,11 +11758,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 38,
-      "source_kb": 5.1,
+      "source_kb": 5.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b87-hastad-3lin-half": {
@@ -11658,11 +11858,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 41,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "d92a0fa",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b87-max-2sat-hastad-21-22": {

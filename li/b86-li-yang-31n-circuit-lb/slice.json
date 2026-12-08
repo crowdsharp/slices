@@ -1,0 +1,17 @@
+{
+  "slug": "b86-li-yang-31n-circuit-lb",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31/10",
+  "value_display": "31/10",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dfad547f38f29623f2449ee76465befbeb3686ff2cca0d6153fcb553dc8c2a88",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.1
+}

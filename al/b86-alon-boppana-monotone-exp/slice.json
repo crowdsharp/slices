@@ -1,0 +1,17 @@
+{
+  "slug": "b86-alon-boppana-monotone-exp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/3",
+  "value_display": "1/3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4900c16f6d7fdebe6381377d9db2669039ff5e64aa0c724b4d726894f871095d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.3333333333333333
+}
