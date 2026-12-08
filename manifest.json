@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T06:24:56Z",
-  "manifest_sha256": "48da214f6aa603a35f4fd985294421c10c773148524789388ecd0d17635363a6",
-  "slice_count": 351,
+  "generated_at": "2026-12-08T06:25:32Z",
+  "manifest_sha256": "d6fdda6c6eb3b8158b509bd07f665a9ab558dd1e10204c9c212e2ed6eb7588d8",
+  "slice_count": 352,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5378,11 +5378,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 45,
-      "source_kb": 5.2,
+      "source_kb": 5.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "98ddf58",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-complex-reverse-triangle": {
@@ -5443,6 +5443,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "dd43fe1",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b71-de-moivre-unit-circle": {
+      "rel_dir": "de/b71-de-moivre-unit-circle",
+      "sha256": "1e62d301004503a92b9caf50d831cf90f77255d2e6a642a6e4d19101dea3dc69",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b71-euler-identity-zero": {
