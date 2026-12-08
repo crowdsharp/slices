@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:13:14Z",
-  "manifest_sha256": "4b4ffe78f50d260d7f94f96ac95e25a33d005298da60d87a50d55ab0da99fddf",
-  "slice_count": 214,
+  "generated_at": "2026-12-08T05:13:41Z",
+  "manifest_sha256": "71e97f38bd9c1c6099c5bb8d5fc709b2133c8fce8a83eaaa69b0eea51912af00",
+  "slice_count": 215,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2222,8 +2222,28 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "9279059",
       "notes": "Uses the Stage 2 window-prefix identity and structural certified counting to obtain exactly 11 and 13 primes in classes 1 and 3 respectively."
+    },
+    "b31-dirichlet-ap-mod6-equidist-100": {
+      "rel_dir": "di/b31-dirichlet-ap-mod6-equidist-100",
+      "sha256": "bb00e54f4efde2914f9b83085413d27a385198c04017fa8df017530413e410a8",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 154,
+      "source_kb": 9.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Uses the Stage 2 window-prefix identity and structural certified counting to obtain exactly 11 and 12 primes in classes 1 and 5 respectively."
     },
     "b31-grimm-max-gap-le-1000": {
       "rel_dir": "gr/b31-grimm-max-gap-le-1000",
