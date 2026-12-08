@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "8192",
-  "value_display": "8192",
-  "notes": "Server-sized retry after the worker timeout on #2962. Through n=8192 every n!+1 is excluded by the previous square gap or a verified modular non-square witness.",
+  "value_exact": "65536",
+  "value_display": "65536",
+  "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2962. Lean 4.36.0 --trust=0 on Windows: 55.89 s; peak working set 1383.5 MiB. The finite no-other-solutions range extends to n=65536. The proof reuses the 8 through 25 square-distance bound, followed by 65511 explicit modular non-square certificates and kernel-checked factorial residue propagation.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "467dca6332721bd9bd84e4537839c36c63e7beef8acd4b041daf87a1ea427383",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "7f45c2491e22fc710962466aa107c637826b05d911d9b3ce465c75cf89bfb491",
+  "recorded_date": "2026-12-08",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 8192.0
+  "value_float": 65536.0
 }

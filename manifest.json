@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:23:54Z",
-  "manifest_sha256": "6352999e184f4a0233837301a1524e855404bacfb5c4b55f617e843e22d1d9bd",
+  "generated_at": "2026-12-08T04:26:15Z",
+  "manifest_sha256": "1f172d8230b5dcd66a42fbfeb00d9815ac0d5953e5fc824a818733139d9b337b",
   "slice_count": 198,
   "summit_slice_count": 0,
   "slices": {
@@ -1158,11 +1158,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 12326,
-      "source_kb": 2870.4,
+      "source_kb": 2858.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "8193ff8",
       "notes": "Every even integer from 4 through 1,000,000,000 is a sum of two primes. Bitset coverage, prime witnesses and the completeness of the small-divisor check are all replayed in the Lean kernel."
     },
     "b23-green-tao-consec-primes-ap-10": {
@@ -1787,23 +1787,23 @@
     },
     "b28-brocard-no-other-n-le-100": {
       "rel_dir": "br/b28-brocard-no-other-n-le-100",
-      "sha256": "9bfb9dd39d5ee744c62e323e9773cf6615dbde5f5560ff8b58d26b4c1c9af801",
-      "value_exact": "8192",
-      "value_float": 8192.0,
-      "value_display": "8192",
+      "sha256": "5f1dac3789d398e98ea6d2ebfed8de45300a54caedeeeea4d02ca068e1c3d67b",
+      "value_exact": "65536",
+      "value_float": 65536.0,
+      "value_display": "65536",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 304,
-      "source_kb": 170.3,
+      "line_count": 482,
+      "source_kb": 558.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-08",
       "git_commit": "859a10d",
-      "notes": "Server-sized retry after the worker timeout on #2962. Through n=8192 every n!+1 is excluded by the previous square gap or a verified modular non-square witness."
+      "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2962. Lean 4.36.0 --trust=0 on Windows: 55.89 s; peak working set 1383.5 MiB. The finite no-other-solutions range extends to n=65536. The proof reuses the 8 through 25 square-distance bound, followed by 65511 explicit modular non-square certificates and kernel-checked factorial residue propagation."
     },
     "b28-grimm-base-verification": {
       "rel_dir": "gr/b28-grimm-base-verification",
