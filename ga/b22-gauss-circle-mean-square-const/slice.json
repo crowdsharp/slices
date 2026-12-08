@@ -1,0 +1,17 @@
+{
+  "slug": "b22-gauss-circle-mean-square-const",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/100000000",
+  "value_display": "Existential rational width 0.00000001",
+  "notes": "Uses the ATLAS Jacobi count (Meta, Apache-2.0, attribution and license in file) and the Waring divisor-growth bound to prove absolute convergence. The lower endpoint is floor(10^8 times the sum)/10^8. The enclosure is existential, with unevaluated endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b5baf81731ca116878daf7ff3af55829463f5722242e77aabcc9bd1811bef53e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-08
+}

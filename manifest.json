@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T04:06:49Z",
-  "manifest_sha256": "2e583ebe317f4b5a05a867065020cc8500ba1bc4c57a876d8da4af6038c831e0",
-  "slice_count": 194,
+  "generated_at": "2026-12-08T04:07:21Z",
+  "manifest_sha256": "56a31c675653074e7ed1f60600c26e721285ebcdd447075bfc9f655d246a2d23",
+  "slice_count": 195,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -824,6 +824,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "64165d6",
       "notes": "Half-open lattice cells bound the discrepancy for x above 100. Kernel-checked row sums cover x from 1 through 100."
+    },
+    "b22-gauss-circle-mean-square-const": {
+      "rel_dir": "ga/b22-gauss-circle-mean-square-const",
+      "sha256": "b5baf81731ca116878daf7ff3af55829463f5722242e77aabcc9bd1811bef53e",
+      "value_exact": "1/100000000",
+      "value_float": 1e-08,
+      "value_display": "Existential rational width 0.00000001",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 2354,
+      "source_kb": 112.3,
+      "has_target_lean": true,
+      "contributor": "CrazyChao",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Uses the ATLAS Jacobi count (Meta, Apache-2.0, attribution and license in file) and the Waring divisor-growth bound to prove absolute convergence. The lower endpoint is floor(10^8 times the sum)/10^8. The enclosure is existential, with unevaluated endpoints."
     },
     "b22-giuga-weak-3-prime-30": {
       "rel_dir": "slices/b22-giuga-weak-3-prime-30",
@@ -1922,7 +1942,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "ddf2a8c",
       "notes": "The unit-cell disk sandwich and Stage 1 small-radius table give the uniform perimeter coefficient 4.494."
     },
     "b30-gauss-circle-r2-exact-r10": {
