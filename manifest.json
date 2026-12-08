@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:54:02Z",
-  "manifest_sha256": "47bcf4424605b63c0003cb948adaae3efc6e7a13758da6546f894c48476c8c58",
-  "slice_count": 290,
+  "generated_at": "2026-12-08T05:54:27Z",
+  "manifest_sha256": "74b4ed624e48404827c95d831248bd235b45959531e74e0626e4d8db6280f1f3",
+  "slice_count": 291,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5278,11 +5278,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 44,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "0f5856f",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-sts7-fano-blocks": {
@@ -5303,6 +5303,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "b2d33a4",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b73-sts9-affine-blocks": {
+      "rel_dir": "st/b73-sts9-affine-blocks",
+      "sha256": "09fef612f90602e042d9041e9be50a34c9f64a17dc6a24a07a29d65c050da55e",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-witt-s5-6-12-blocks": {
