@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:36:42Z",
-  "manifest_sha256": "c70f576264496af4ffbebba3455b4ce57678b356966c71ccbcf99145b09aeda9",
-  "slice_count": 251,
+  "generated_at": "2026-12-08T05:37:08Z",
+  "manifest_sha256": "f99a5cb25e161f8bb6d0c05129db552a6f4f16177d6c6fc27a27ceae13b4597d",
+  "slice_count": 252,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -3958,11 +3958,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 45,
-      "source_kb": 5.3,
+      "source_kb": 5.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "72bb342",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-hurwitz-automorphism-84": {
@@ -4023,6 +4023,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "6329d29",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b66-veronese-quadric-dim": {
+      "rel_dir": "ve/b66-veronese-quadric-dim",
+      "sha256": "b10cd85332aaea7d29fcc4184ea746e41234638a5142a251a3661e76a83e8032",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 53,
+      "source_kb": 7.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b66-weierstrass-disc-cm-i": {
