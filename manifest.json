@@ -1,7 +1,7 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T00:52:12Z",
-  "manifest_sha256": "c351541cf8c4926583c4769e4e3723325834cf77eb80655aecceee187b9b4209",
+  "generated_at": "2026-12-08T00:58:21Z",
+  "manifest_sha256": "bab739ea3c1c32ad2152dc522d81c16f3e13f9d15fee29402f1a212435b54a37",
   "slice_count": 162,
   "summit_slice_count": 0,
   "slices": {
@@ -507,23 +507,23 @@
     },
     "b21-twin-prime-c2-width": {
       "rel_dir": "tw/b21-twin-prime-c2-width",
-      "sha256": "d7b209428a9ea79760e7e57e4f4b917d003451c7fd52f9e3e02263ae24acdb1e",
-      "value_exact": "165086739/1000000000000",
-      "value_float": 0.000165086739,
-      "value_display": "165086739/1000000000000",
+      "sha256": "564de9a8071dcbed2f38167fccb02b3c0f95ae360127f127a561449768bd4d96",
+      "value_exact": "16508693/1000000000000",
+      "value_float": 1.6508693e-05,
+      "value_display": "16508693/1000000000000",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 520,
-      "source_kb": 31.0,
+      "line_count": 1960,
+      "source_kb": 147.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-08",
       "git_commit": "49ea1cc",
-      "notes": "Explicit rational endpoints 660014598822/10^12 and 660179685561/10^12. Extends the verified fixed-point prefix of record 2255 to cutoff 4000, with kernel-checked directed rounding and the analytic tail bound."
+      "notes": "Directed integer product certificates through the cutoff 40000 give 0.660146738743 ≤ C₂ ≤ 0.660163247436. The telescoping tail covers every omitted prime. Width 0.000016508693, about 90% narrower than record 3022. Lean 4.36.0; standard axioms."
     },
     "b22-carmichael-chernick-universal": {
       "rel_dir": "slices/b22-carmichael-chernick-universal",
@@ -2482,7 +2482,7 @@
       "has_target_lean": true,
       "contributor": "CrazyChao",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "5a42ad7",
       "notes": "Exact kernel evaluation of the prime-power partition product summed over orders 1 through 100."
     },
     "b43-grimm-matching-114-to-126-min-max-prime": {

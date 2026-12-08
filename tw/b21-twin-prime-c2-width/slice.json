@@ -5,13 +5,13 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "165086739/1000000000000",
-  "value_display": "165086739/1000000000000",
-  "notes": "Explicit rational endpoints 660014598822/10^12 and 660179685561/10^12. Extends the verified fixed-point prefix of record 2255 to cutoff 4000, with kernel-checked directed rounding and the analytic tail bound.",
+  "reference_url": "https://crowdsharp.org/api/export/record/3022",
+  "value_exact": "16508693/1000000000000",
+  "value_display": "16508693/1000000000000",
+  "notes": "Directed integer product certificates through the cutoff 40000 give 0.660146738743 ≤ C₂ ≤ 0.660163247436. The telescoping tail covers every omitted prime. Width 0.000016508693, about 90% narrower than record 3022. Lean 4.36.0; standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "97c06ea57d9441ef71bf0b975cd638e0cf5d571b13fd2e8d0b68574fcf74b0ed",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "9f3002a8dda8ab9d90cd2f22151b53361ae7ab963293efeb9a5585784a1e2d6e",
+  "recorded_date": "2026-12-08",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.000165086739
+  "value_float": 1.6508693e-05
 }
