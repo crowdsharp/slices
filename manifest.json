@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:57:54Z",
-  "manifest_sha256": "044300385e1805f9ada47df8826d4f2c522989cfcb844ba4abc2ab5da69cfa15",
-  "slice_count": 298,
+  "generated_at": "2026-12-08T05:58:21Z",
+  "manifest_sha256": "ba6145b9f4937f05063046196c7fec7ba665ee193b19c788d960b40c9cc07b14",
+  "slice_count": 299,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -5305,6 +5305,26 @@
       "git_commit": "6171447",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b73-matroid-dual-rank-sum": {
+      "rel_dir": "ma/b73-matroid-dual-rank-sum",
+      "sha256": "f81a12a68da46a9271b58b3e543eece1c415d7864576b50f47b1caceb9149f51",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
     "b73-matroid-uniform-bases": {
       "rel_dir": "ma/b73-matroid-uniform-bases",
       "sha256": "e708c438a5de097c6229c70c147b3c560296272a1e5a8264b7d35ef7ccbc2c27",
@@ -5318,11 +5338,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 50,
-      "source_kb": 5.7,
+      "source_kb": 5.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "5cc6a88",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b73-mols-prime-power-q5": {
