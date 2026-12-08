@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:11:29Z",
-  "manifest_sha256": "1ce227e199499a168dd99515f5b857dafb30b43d5176d6286b9092babf6a441e",
-  "slice_count": 211,
+  "generated_at": "2026-12-08T05:11:55Z",
+  "manifest_sha256": "a651d37b7c07b9c50bdb408ec07aee2b6018fafac936917e0ca6daec05c6a0df",
+  "slice_count": 212,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -2725,6 +2725,26 @@
       "git_commit": "2c2128d",
       "notes": "Explicit Brown pair n=7, m=71."
     },
+    "b37-dirichlet-mod8-residue-spread-500-upper": {
+      "rel_dir": "di/b37-dirichlet-mod8-residue-spread-500-upper",
+      "sha256": "9ebff24f256cc8d8c1b5457d01f550cf18307daf8e5d29e2c2813899cee3e276",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 134,
+      "source_kb": 9.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
+      "notes": "Structural trial division and kernel reduction certify counts 20, 25, 24, and 25 for residues 1, 3, 5, and 7 respectively."
+    },
     "b37-lehmer-totient-5prime-index-cap": {
       "rel_dir": "le/b37-lehmer-totient-5prime-index-cap",
       "sha256": "3952fe4013836fefc8414b409d07e2649658ecf98e1cd6ec538e9ad61aca67c0",
@@ -3702,7 +3722,7 @@
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "23fa1d4",
       "notes": "For each modulus from 3 through 30, certify a prime witness and the exact integer inequality p^125 <= q^223, then apply monotonicity of the logarithm."
     },
     "b46-robin-colossally-abundant-55440-ratio-upper": {
