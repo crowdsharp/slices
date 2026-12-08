@@ -1,8 +1,8 @@
 {
   "version": "8.21.10",
-  "generated_at": "2026-12-08T05:29:34Z",
-  "manifest_sha256": "75e11ddf197d6a65be9bdc56b2789cef5cfb02e5447c383b5405ee3740c606ad",
-  "slice_count": 240,
+  "generated_at": "2026-12-08T05:29:55Z",
+  "manifest_sha256": "65498cc8f723462f2dba372f3807fcf8debb86e6f2844a9d41550b1d149c8770",
+  "slice_count": 241,
   "summit_slice_count": 0,
   "slices": {
     "abc-effective-baker-exp": {
@@ -4298,11 +4298,11 @@
       "file_count": 4,
       "lean_file_count": 2,
       "line_count": 46,
-      "source_kb": 5.4,
+      "source_kb": 5.3,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
-      "git_commit": "",
+      "git_commit": "665ea9d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-weyl-order-e6": {
@@ -4323,6 +4323,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-08",
       "git_commit": "490b0b1",
+      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b70-weyl-order-e8": {
+      "rel_dir": "we/b70-weyl-order-e8",
+      "sha256": "266087785efe6e6b9f211cc2f497e426aad180586f5382e37b74f1decce0c69c",
+      "value_exact": "696729600",
+      "value_float": 696729600.0,
+      "value_display": "696729600",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-08",
+      "git_commit": "",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b70-weyl-order-f4": {
