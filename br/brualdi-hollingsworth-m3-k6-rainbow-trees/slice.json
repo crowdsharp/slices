@@ -1,17 +1,17 @@
 {
   "slug": "brualdi-hollingsworth-m3-k6-rainbow-trees",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 609 to 605 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5a7f72143bc50b0f98480580d9a3d6ed1d209d84a7ce682069f2a3713d699655",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e541c19b85c0734f961d15c7a8187a9abfb0fee85bc9d0ce6bea8ee954856c1a",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

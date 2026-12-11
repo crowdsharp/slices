@@ -1,0 +1,16 @@
+{
+  "slug": "summit-aaronson-ambainis-low-degree-influence-2026",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapts the Apache-2.0 formalization of David Turturean and Physical Superintelligence (physical-superintelligence/aaronson-ambainis, commit 2a6ceaef872ae993708950f951989134084b851a; arXiv:2611.09773). The adapter proves the exact coefficient variance and influence identities using Fourier orthogonality, reconciles the cube sign convention, and derives the locked exponent k=6. Lean 4.36.0, lake build, trust 0, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "180ec7bde7155454e09d58859041bb001eb319a370714f0fc5b8e7c8f8e3d5bd",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "summit-park-pham-kahn-kalai-thresholds",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the current witness-cost and p-biased mass formulation. Adapts the Apache-2.0 Lean 4 covering formalization by Dan Clemens Posch and Lean 4 Palomar (dcposch/kahn-kalai-lean, commit 641aa75f8e873d31442f2f7c317b2e7582a26d94) of the Tran and Vu treatment of the Park–Pham theorem. The covering and binomial estimates give a strict contradiction to mass at most one half. Lean 4.36.0 trust 0, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ca663cbb07c031c5d0c847e43a3d40f63dc2d74b3178f181cfebcaa6aafc0968",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

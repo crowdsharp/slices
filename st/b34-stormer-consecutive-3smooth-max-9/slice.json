@@ -1,17 +1,17 @@
 {
   "slug": "b34-stormer-consecutive-3smooth-max-9",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "9",
   "value_display": "9",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 489 to 486 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "531feaed7c593594559908e267bf87a0b79be125849c992656f1ab7e9b64ca6f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "cf0766c87cb58d50b15796643b7ca3e92fd4044192d5bf91c13d1ab6a3a400ab",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 9.0
 }

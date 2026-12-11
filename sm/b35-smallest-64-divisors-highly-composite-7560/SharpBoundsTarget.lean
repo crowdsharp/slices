@@ -1,9 +1,6 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.SplitIfs
 import Mathlib.Basic.Real.Basic
 
 set_option maxHeartbeats 400000
@@ -154,244 +151,128 @@ private theorem scan_sound (p : ℕ → Bool) (s k : ℕ) :
       rwa [he]
 private def histCap (n : ℕ) : ℕ := if n<2 then 1 else if n<4 then 2 else if n<6 then 3 else if n<12 then 4 else if n<24 then 6 else if n<36 then 8 else if n<48 then 9 else if n<60 then 10 else if n<120 then 12 else if n<180 then 16 else if n<240 then 18 else if n<360 then 20 else if n<720 then 24 else if n<840 then 30 else if n<1260 then 32 else if n<1680 then 36 else if n<2520 then 40 else if n<5040 then 48 else 60
 private def capGood (n : ℕ) : Bool := decide (7559<n) || Nat.ble (divisorsFast n) (histCap n)
-set_option maxRecDepth 8192 in
+section
+set_option maxRecDepth 8192
 private theorem cap_chunk_0 : scan capGood (0*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_1 : scan capGood (1*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_2 : scan capGood (2*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_3 : scan capGood (3*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_4 : scan capGood (4*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_5 : scan capGood (5*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_6 : scan capGood (6*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_7 : scan capGood (7*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_8 : scan capGood (8*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_9 : scan capGood (9*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_10 : scan capGood (10*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_11 : scan capGood (11*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_12 : scan capGood (12*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_13 : scan capGood (13*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_14 : scan capGood (14*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_15 : scan capGood (15*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_16 : scan capGood (16*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_17 : scan capGood (17*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_18 : scan capGood (18*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_19 : scan capGood (19*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_20 : scan capGood (20*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_21 : scan capGood (21*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_22 : scan capGood (22*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_23 : scan capGood (23*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_24 : scan capGood (24*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_25 : scan capGood (25*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_26 : scan capGood (26*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_27 : scan capGood (27*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_28 : scan capGood (28*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_29 : scan capGood (29*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_30 : scan capGood (30*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_31 : scan capGood (31*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_32 : scan capGood (32*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_33 : scan capGood (33*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_34 : scan capGood (34*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_35 : scan capGood (35*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_36 : scan capGood (36*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_37 : scan capGood (37*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_38 : scan capGood (38*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_39 : scan capGood (39*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_40 : scan capGood (40*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_41 : scan capGood (41*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_42 : scan capGood (42*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_43 : scan capGood (43*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_44 : scan capGood (44*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_45 : scan capGood (45*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_46 : scan capGood (46*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_47 : scan capGood (47*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_48 : scan capGood (48*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_49 : scan capGood (49*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_50 : scan capGood (50*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_51 : scan capGood (51*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_52 : scan capGood (52*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_53 : scan capGood (53*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_54 : scan capGood (54*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_55 : scan capGood (55*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_56 : scan capGood (56*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_57 : scan capGood (57*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_58 : scan capGood (58*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_59 : scan capGood (59*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_60 : scan capGood (60*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_61 : scan capGood (61*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_62 : scan capGood (62*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_63 : scan capGood (63*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_64 : scan capGood (64*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_65 : scan capGood (65*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_66 : scan capGood (66*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_67 : scan capGood (67*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_68 : scan capGood (68*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_69 : scan capGood (69*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_70 : scan capGood (70*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_71 : scan capGood (71*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_72 : scan capGood (72*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_73 : scan capGood (73*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_74 : scan capGood (74*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_75 : scan capGood (75*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_76 : scan capGood (76*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_77 : scan capGood (77*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_78 : scan capGood (78*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_79 : scan capGood (79*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_80 : scan capGood (80*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_81 : scan capGood (81*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_82 : scan capGood (82*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_83 : scan capGood (83*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_84 : scan capGood (84*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_85 : scan capGood (85*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_86 : scan capGood (86*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_87 : scan capGood (87*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_88 : scan capGood (88*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_89 : scan capGood (89*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_90 : scan capGood (90*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_91 : scan capGood (91*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_92 : scan capGood (92*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_93 : scan capGood (93*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_94 : scan capGood (94*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_95 : scan capGood (95*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_96 : scan capGood (96*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_97 : scan capGood (97*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_98 : scan capGood (98*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_99 : scan capGood (99*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_100 : scan capGood (100*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_101 : scan capGood (101*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_102 : scan capGood (102*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_103 : scan capGood (103*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_104 : scan capGood (104*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_105 : scan capGood (105*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_106 : scan capGood (106*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_107 : scan capGood (107*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_108 : scan capGood (108*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_109 : scan capGood (109*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_110 : scan capGood (110*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_111 : scan capGood (111*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_112 : scan capGood (112*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_113 : scan capGood (113*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_114 : scan capGood (114*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_115 : scan capGood (115*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_116 : scan capGood (116*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_117 : scan capGood (117*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_118 : scan capGood (118*64) 64=true := rfl
+end
 private theorem cap_chunks (i : Fin 119) : scan capGood (i.val*64) 64=true := by
   fin_cases i
   · exact cap_chunk_0

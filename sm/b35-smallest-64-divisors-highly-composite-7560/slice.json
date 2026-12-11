@@ -1,17 +1,17 @@
 {
   "slug": "b35-smallest-64-divisors-highly-composite-7560",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "7560",
   "value_display": "7560",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 616 to 497 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e6512cf19bdf14f7fea478e25698bfecc87360ef27302e1a31659f9d29832752",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0aee21dce19c5bb838323abba2c7883a7b850a788eec23291a6fddd90c3273d9",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 7560.0
 }

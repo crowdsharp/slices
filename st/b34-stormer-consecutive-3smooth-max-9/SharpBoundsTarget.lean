@@ -1,10 +1,7 @@
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Simproc.Factors
 
 set_option maxHeartbeats 400000

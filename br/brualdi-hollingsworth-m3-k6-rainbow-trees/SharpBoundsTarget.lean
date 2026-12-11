@@ -1,9 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Card
-import Mathlib.Logic.Relation
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
 
 set_option maxHeartbeats 400000
 
