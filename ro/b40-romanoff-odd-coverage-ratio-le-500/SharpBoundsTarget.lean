@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ro/b40-romanoff-odd-coverage-ratio-le-500/ (exclude .lake/) -/
 
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.List.Range
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum

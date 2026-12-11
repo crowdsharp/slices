@@ -6,12 +6,6 @@
 
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.FieldSimp
 
 /- @donor: rational-scaled-log-enclosure | Two-sided rational bounds for logarithms via the atanh series and powers of two. -/
 section CrowdSharpDonor
@@ -121,7 +115,10 @@ private def edge (n : ℕ) (t : ℤ) : ℤ :=
 
 private def check (n : ℕ) : Bool :=
   let bound : ℤ := 79517744448000^2 * n
-  decide (edge n 69314718055994 ^ 2 ≤ bound ∧ edge n 69314718055995 ^ 2 ≤ bound)
+  let verify (z : ℤ) := decide (z ^ 2 ≤ bound ∧ (z - 2 * n) ^ 2 ≤ bound)
+  match edge n 69314718055994 with
+  | .ofNat z => verify (.ofNat z)
+  | .negSucc z => verify (.negSucc z)
 
 set_option maxRecDepth 4000 in
 private theorem checked : (List.range 191).all (fun i => check (10+i)) = true := by decide +kernel
@@ -132,28 +129,28 @@ theorem target_bound : target_pred (0.795177444480) := by
   have hn' : 0 < (n:ℝ) := by exact_mod_cast (by omega : 0<n)
   have hc := List.all_eq_true.mp checked (n-10) (List.mem_range.mpr (by omega))
   rw [show 10+(n-10) = n by omega] at hc
-  simp only [check, decide_eq_true_eq] at hc
+  have hShift : edge n 69314718055994 - 2 * n = edge n 69314718055995 := by unfold edge; ring
+  have hs : edge n 69314718055994 ^ 2 ≤ 79517744448000^2 * n ∧
+      edge n 69314718055995 ^ 2 ≤ 79517744448000^2 * n := by
+    rw [← hShift]
+    cases h : edge n 69314718055994 <;> simpa only [check, h, decide_eq_true_eq] using hc
   have edge_le {z : ℤ} (h : z^2 ≤ 79517744448000^2 * (n:ℤ)) :
       |(z:ℝ)| ≤ 79517744448000 * Real.sqrt n := by
     apply abs_le_of_sq_le_sq _ (by positivity)
     rw [mul_pow, Real.sq_sqrt hn'.le]
     exact_mod_cast h
-  have hu := (abs_le.mp (edge_le hc.1)).2
-  have hl := (abs_le.mp (edge_le hc.2)).1
+  have hu := (abs_le.mp (edge_le hs.1)).2
+  have hl := (abs_le.mp (edge_le hs.2)).1
   unfold edge at hu hl
   push_cast at hu hl
   have hlog₀ : (0.69314718055994 : ℝ) ≤ Real.log 2 := by
     have hr : (0.69314718055994 : ℚ) ≤ CrowdSharpRationalLog.lower 2 20 := by decide +kernel
-    have h := ((Rat.cast_le (K := ℝ)).2 hr).trans
-      (CrowdSharpRationalLog.lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 20)
-    norm_num at h ⊢
-    exact h
+    convert ((Rat.cast_le (K := ℝ)).2 hr).trans
+      (CrowdSharpRationalLog.lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 20) using 1 <;> norm_num
   have hlog₁ : Real.log 2 ≤ (0.69314718055995 : ℝ) := by
     have hr : CrowdSharpRationalLog.upper 2 20 ≤ (0.69314718055995 : ℚ) := by decide +kernel
-    have h := (CrowdSharpRationalLog.log_le_upper (by norm_num : (1 : ℚ) ≤ 2) 20).trans
-      ((Rat.cast_le (K := ℝ)).2 hr)
-    norm_num at h ⊢
-    exact h
+    convert (CrowdSharpRationalLog.log_le_upper (by norm_num : (1 : ℚ) ≤ 2) 20).trans
+      ((Rat.cast_le (K := ℝ)).2 hr) using 1 <;> norm_num
   let A : ℝ := total (2*n) - 2 * (total n : ℝ)
   have hab : |A - 2 * n * Real.log 2| ≤ (0.795177444480) * Real.sqrt n := by
     dsimp [A]

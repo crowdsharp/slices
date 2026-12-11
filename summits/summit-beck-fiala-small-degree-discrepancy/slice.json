@@ -1,0 +1,16 @@
+{
+  "slug": "summit-beck-fiala-small-degree-discrepancy",
+  "item_kind": "summit",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "K=36 via Karingula-Lovett (arXiv:2609.20979). Adapted the Apache-2.0 Lean formalization by Gabriel Dahia to the exact CrowdSharp incidence and integer-sign statement. Lean 4.36.0 --trust=0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8fb5bcda98a022a979faf9c8063714209188ea01ca6c3c70ce24042f0c4ba39f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
