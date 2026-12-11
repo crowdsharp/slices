@@ -1,0 +1,18 @@
+{
+  "slug": "par-b64-planar-girth3-vs-girth4",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3,2",
+  "value_display": "(3, 2)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5581eebd15a2b83e2a42a898df2e10861394414f78b1cf84c83bacbab920b648",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "3",
+  "y_exact": "2"
+}
