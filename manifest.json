@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T18:47:52Z",
-  "manifest_sha256": "b2e0a9824d3a6c77736ca642a59371091f1afb7bb505a96608cab8dd44c69b01",
-  "slice_count": 11915,
+  "generated_at": "2026-12-11T18:50:03Z",
+  "manifest_sha256": "04db93ceeffaf6e4b0b09740fdcb2fd01570a4307a526bd006c1a57e20470d7c",
+  "slice_count": 11921,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238304,6 +238304,126 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Adapts the Apache-2.0 formalization by the contributors to yachi/lean-playground (https://github.com/yachi/lean-playground/blob/fa9f1abf44db835b54667120a3c545a7eb2c30e7/LeanPlayground/PerfectCuboid/FermatTriangle.lean). The standalone file preserves its license and connects the descent theorem to the locked goal."
+    },
+    "b34-fermat-area-1-noncongruent-min-whole": {
+      "rel_dir": "fe/b34-fermat-area-1-noncongruent-min-whole",
+      "sha256": "b37086163355fcc6e126149fa5653a9cfb3e91fdc9bf32a0c8d993cf35c8ec79",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 991,
+      "source_kb": 52.89,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The proof excludes areas 1, 2 and 3, excludes 4 by squarefreeness, and constructs the area-five triangle. The included Apache-2.0 Fermat and Genocchi descents are adapted from yachi/lean-playground commit fa9f1abf44db835b54667120a3c545a7eb2c30e7. Area two reduces to Mathlib's a^4+b^4≠c² theorem after clearing rational denominators."
+    },
+    "b44-imaginary-quadratic-class-gt1-disc-le-100": {
+      "rel_dir": "im/b44-imaginary-quadratic-class-gt1-disc-le-100",
+      "sha256": "2a2823fe230b345874ff9542d2e1d4a1a1a5f7c7476571b9e55966df519eda7d",
+      "value_exact": "23",
+      "value_float": 23.0,
+      "value_display": "23",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 96,
+      "source_kb": 9.18,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Kernel-certified lower count using 23 explicit discriminants in the locked filter. Each squarefreeness and residue condition is checked individually."
+    },
+    "b82-brownian-bridge-max-var": {
+      "rel_dir": "br/b82-brownian-bridge-max-var",
+      "sha256": "34c748869658bea52e85daa18045c684511504ca31a293791215647202194c39",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "0.25 (1/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 4.84,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked polynomial variance bound follows by completing the square."
+    },
+    "b82-lil-khinchin-sqrt2": {
+      "rel_dir": "li/b82-lil-khinchin-sqrt2",
+      "sha256": "56c9f6eec4e84076668d8442996fed65b87a1598f3d1d2fc29e05de9f34e525d",
+      "value_exact": "282842712474619/200000000000000",
+      "value_float": 1.414213562373095,
+      "value_display": "1.41421",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.07,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact rational comparison with √2 by squaring. The locked finite sum is also checked."
+    },
+    "b82-quadratic-variation-slope": {
+      "rel_dir": "qu/b82-quadratic-variation-slope",
+      "sha256": "726dd65c0702c3a4cc3107cf44fd4bce998fad9d044bb9096d5e20e2ebc4b5d2",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.13,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked sum has n terms, each exactly 1/n for positive n, so the value equals one."
+    },
+    "b82-levy-arcsine-median": {
+      "rel_dir": "le/b82-levy-arcsine-median",
+      "sha256": "9382682dd69a9a7640ec0c45496953886525687bde9029285cac2ed6fc32445a",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.65,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The exact median value follows from sin(π/4) = √2/2 and the principal inverse sine identity."
     }
   },
   "summit_slices": {
