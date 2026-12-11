@@ -1,0 +1,17 @@
+{
+  "slug": "w7-abel-parts-unit-coeff",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Proves the exact locked numeric constant with Lean 4.36 leaf imports. Lake and trust-zero axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f10d539262f5393017547dc9098705e802d35a30a6db268716a6ef2e939aa20",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

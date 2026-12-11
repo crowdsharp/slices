@@ -1,0 +1,17 @@
+{
+  "slug": "w7-binomial-mean-half",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Proves the exact locked numeric constant with Lean 4.36 leaf imports. Lake and trust-zero axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb0cce9fea1ddae3d3dc515ce11d1d31a3aa23adee93ffdf8eb8151aad07aa12",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
