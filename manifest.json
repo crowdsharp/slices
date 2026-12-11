@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:20:26Z",
-  "manifest_sha256": "fd9827383448ef0411a4cc53628c0a2d320e82281f15d68ef320277a9249184c",
-  "slice_count": 11848,
+  "generated_at": "2026-12-11T16:25:35Z",
+  "manifest_sha256": "4b7a1d1eab0f5bf0be3df9e7ddb352ea67ccd157070e62faf76f3527fb7ed2ec",
+  "slice_count": 11853,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -236958,12 +236958,112 @@
       "file_count": 5,
       "lean_file_count": 2,
       "line_count": 108,
-      "source_kb": 8.73,
+      "source_kb": 8.64,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certifies seven distinct consecutive-prime gaps below 500. The witness pairs for gaps 2, 4, 6, 8, 10, 12, and 14 are (3,5), (7,11), (23,29), (89,97), (139,149), (199,211), and (113,127). The generic witness lemma can be used at other cutoffs."
+      "notes": "Certifies seven distinct consecutive-prime gaps below 500 with the witness pairs (3,5), (7,11), (23,29), (89,97), (139,149), (199,211), and (113,127)."
+    },
+    "b44-pascal-central-binomial-stirling-ratio-n20": {
+      "rel_dir": "pa/b44-pascal-central-binomial-stirling-ratio-n20",
+      "sha256": "d30140ad719abe1bb45ecdf745715d01a0194dc6ca9cf43da4c18288819d37a8",
+      "value_exact": "99377013712463/100000000000000",
+      "value_float": 0.99377013712463,
+      "value_display": "0.99377",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 4.95,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 99377013712463/100000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b41-singmaster-second-mult6-210-upper": {
+      "rel_dir": "si/b41-singmaster-second-mult6-210-upper",
+      "sha256": "f8eabbfacece0d264c4ddc765a86cb5450e683cba64d9f3e789710f3b0bd8c27",
+      "value_exact": "210",
+      "value_float": 210.0,
+      "value_display": "210",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 6.86,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 210 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b28-singmaster-120-mult6": {
+      "rel_dir": "si/b28-singmaster-120-mult6",
+      "sha256": "cec2906c28fe03461dd52d5b6690d642832ede9836f1f98b180d8fa6b670eeaa",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 77,
+      "source_kb": 6.33,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b28-singmaster-3003-mult8": {
+      "rel_dir": "si/b28-singmaster-3003-mult8",
+      "sha256": "8e2e4c47e0f2961ea2c93a3bf4ea6f5d44d79de2fedd7b2e384b9d2b6f3533aa",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 86,
+      "source_kb": 6.74,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 8 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b38-singmaster-second-6fold-pascal-entry-upper": {
+      "rel_dir": "si/b38-singmaster-second-6fold-pascal-entry-upper",
+      "sha256": "a8bcd01c42f4e3e9135634bef74f7f4986f0a5b39da26950b8e09df45d3db200",
+      "value_exact": "210",
+      "value_float": 210.0,
+      "value_display": "210",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 6.87,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 210 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
