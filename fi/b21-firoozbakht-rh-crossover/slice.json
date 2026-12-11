@@ -1,0 +1,17 @@
+{
+  "slug": "b21-firoozbakht-rh-crossover",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1.0",
+  "notes": "The locked implication holds because its global gap premise is false: the gap from 13 to 17 is 4, while the locked expression at 13 is strictly below 4. This receipt certifies the literal implication at the baseline.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "65ffa626654bb456c0d58b42b551b9ede6af3f91e8e7d281f0b5b31973ecaed3",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

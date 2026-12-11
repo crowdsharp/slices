@@ -6,9 +6,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Tactic.Ring
+import Mathlib.Data.Finset.Interval
 
 open scoped Classical
 
@@ -22,76 +21,31 @@ def lemma_unanimity_game_mobius_basis_expansion_spec : Prop :=
       v S = ∑ T ∈ S.powerset.erase ∅,
         ∑ R ∈ T.powerset, ((-1 : ℝ) ^ (T.card - R.card)) * v R
 
-private theorem coeff_cancel {α : Type} [DecidableEq α] (S R : Finset α) (hR : R⊆S) :
-    (∑ T ∈ S.powerset, if R⊆T then (-1:ℝ)^(T.card-R.card) else 0) =
-      if R=S then 1 else 0 := by
-  induction S using Finset.induction_on generalizing R with
-  | empty =>
-    have h : R=∅ := Finset.subset_empty.mp hR
-    subst R
-    simp
-  | @insert a S ha ih =>
-    let f (T : Finset α) : ℝ := if R⊆T then (-1:ℝ)^(T.card-R.card) else 0
-    change (∑ T ∈ (insert a S).powerset, f T) = _
-    rw [Finset.sum_powerset_insert ha]
-    by_cases har : a∈R
-    · let Q := R.erase a
-      have hq : Q⊆S := by
-        intro x hx
-        obtain ⟨hne,hx'⟩ := Finset.mem_erase.mp hx
-        exact (Finset.mem_insert.mp (hR hx')).resolve_left hne
-      have hzero : (∑ T ∈ S.powerset, f T)=0 := by
-        apply Finset.sum_eq_zero
-        intro T hT
-        have hno : ¬ R⊆T := fun hh => ha (Finset.mem_powerset.mp hT (hh har))
-        simp [f,hno]
-      have her (T : Finset α) (hT : T∈S.powerset) :
-          f (insert a T) = if Q⊆T then (-1:ℝ)^(T.card-Q.card) else 0 := by
-        have haT : a∉T := fun h => ha (Finset.mem_powerset.mp hT h)
-        have hiff : R⊆insert a T ↔ Q⊆T := by
-          constructor
-          · intro h x hx
-            obtain ⟨hne,hx'⟩ := Finset.mem_erase.mp hx
-            exact (Finset.mem_insert.mp (h hx')).resolve_left hne
-          · intro h x hx
-            by_cases he : x=a
-            · exact Finset.mem_insert.mpr (Or.inl he)
-            · exact Finset.mem_insert_of_mem (h (Finset.mem_erase.mpr ⟨he,hx⟩))
-        have hcard : Q.card+1=R.card := by
-          rw [show Q.card=(R.erase a).card from rfl,Finset.card_erase_of_mem har]
-          have hh := Finset.one_le_card.mpr ⟨a,har⟩
-          omega
-        simp only [f,hiff,Finset.card_insert_of_notMem haT]
-        have he : T.card+1-R.card=T.card-Q.card := by omega
-        rw [he]
-      rw [hzero,zero_add,Finset.sum_congr rfl her,ih Q hq]
-      have he : Q=S ↔ R=insert a S := by
-        constructor
-        · intro hh
-          calc R = insert a Q := (Finset.insert_erase har).symm
-               _ = _ := by rw [hh]
-        · intro hh
-          dsimp [Q]
-          rw [hh,Finset.erase_insert ha]
-      simp only [he]
-    · have hNo : R≠insert a S := by
-        intro h
-        exact har (h.symm ▸ Finset.mem_insert_self _ _)
-      have hterm (T : Finset α) (hT : T∈S.powerset) : f (insert a T) = -f T := by
-        have haT : a∉T := fun h => ha (Finset.mem_powerset.mp hT h)
-        have he : R⊆insert a T ↔ R⊆T := by
-          constructor
-          · intro h x hx
-            exact (Finset.mem_insert.mp (h hx)).resolve_left (fun he => har (he ▸ hx))
-          · intro h x hx
-            exact Finset.mem_insert_of_mem (h hx)
-        by_cases h : R⊆T
-        · have hc := Finset.card_le_card h
-          simp only [f,he,ite_eq_left h,Finset.card_insert_of_notMem haT,
-            show T.card+1-R.card=T.card-R.card+1 by omega,pow_succ]
-          ring
-        · simp [f,he,h]
-      rw [Finset.sum_congr rfl hterm,Finset.sum_neg_distrib,add_neg_cancel,ite_eq_right hNo]
+private theorem coeff_cancel {α : Type} [DecidableEq α] (S R : Finset α) (hR : R ⊆ S) :
+    (∑ T ∈ S.powerset, if R ⊆ T then (-1 : ℝ) ^ (T.card - R.card) else 0) =
+      if R = S then 1 else 0 := by
+  rw [← Finset.sum_filter, ← Finset.Icc_eq_filter_powerset, Finset.Icc_eq_image_powerset hR]
+  have disjoint_of_mem (T : Finset α) (hT : T ∈ (S \ R).powerset) : Disjoint R T :=
+    disjoint_sdiff_self_right.mono_right (Finset.mem_powerset.mp hT)
+  rw [Finset.sum_image]
+  · calc
+      _ = ∑ T ∈ (S \ R).powerset, (-1 : ℝ) ^ T.card := by
+        refine Finset.sum_congr rfl fun T hT => ?_
+        rw [Finset.card_union_of_disjoint (disjoint_of_mem T hT), Nat.add_sub_cancel_left]
+      _ = (0 : ℝ) ^ (S \ R).card := by
+        simpa only [one_pow, mul_one, neg_add_cancel] using
+          Finset.sum_pow_mul_eq_add_pow (-1 : ℝ) 1 (S \ R)
+      _ = _ := by
+        by_cases h : R = S
+        · subst R
+          simp
+        · have hs : (S \ R).Nonempty :=
+            Finset.sdiff_nonempty.mpr (fun hS => h (Finset.Subset.antisymm hR hS))
+          simp [h, Nat.ne_of_gt (Finset.card_pos.mpr hs)]
+  · intro A hA B hB he
+    simpa only [Finset.union_sdiff_cancel_left (disjoint_of_mem A hA),
+      Finset.union_sdiff_cancel_left (disjoint_of_mem B hB)] using
+        congrArg (fun T => T \ R) he
 
 theorem target_lemma : lemma_unanimity_game_mobius_basis_expansion_spec := by
   intro n v hv S

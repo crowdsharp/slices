@@ -41,77 +41,36 @@ private lemma pointCount_eq (p : ℕ) :
   rw [Finset.card_eq_sum_ones, Finset.sum_filter, Finset.sum_product]
   simp only [pointCount, gridSum_eq]
 
-set_option maxRecDepth 4096 in
+section PointCounts
+
+set_option maxRecDepth 4096
+
 private lemma points_3 : pointCount 3 = 3 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_5 : pointCount 5 = 7 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_7 : pointCount 7 = 7 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_11 : pointCount 11 = 11 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_13 : pointCount 13 = 7 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_17 : pointCount 17 = 15 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_19 : pointCount 19 = 19 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_23 : pointCount 23 = 23 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_29 : pointCount 29 = 39 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_31 : pointCount 31 = 31 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_37 : pointCount 37 = 39 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_41 : pointCount 41 = 31 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_43 : pointCount 43 = 43 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_47 : pointCount 47 = 47 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_53 : pointCount 53 = 39 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_59 : pointCount 59 = 59 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_61 : pointCount 61 = 71 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_67 : pointCount 67 = 67 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_71 : pointCount 71 = 71 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_73 : pointCount 73 = 79 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_79 : pointCount 79 = 79 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_83 : pointCount 83 = 83 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_89 : pointCount 89 = 79 := rfl
-
-set_option maxRecDepth 4096 in
 private lemma points_97 : pointCount 97 = 79 := rfl
+
+end PointCounts
 
 theorem target_bound : target_pred (49/53) := by
   intro p hp
