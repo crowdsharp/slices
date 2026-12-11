@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:20:55Z",
-  "manifest_sha256": "05080a9a33ce43016cd29ff58ba4429f4074a68d02fda6e58fab88545ef7ef4a",
-  "slice_count": 12027,
+  "generated_at": "2026-12-11T22:26:28Z",
+  "manifest_sha256": "958142740b80a2507ff369d3be78b4745915aa3f6b2ae005c2389f6b2da4ecc0",
+  "slice_count": 12028,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240544,6 +240544,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Exact integer identities certify all 45 odd primes at most 200, using sorted denominators at most 8000."
+    },
+    "b77-k1-z-order": {
+      "rel_dir": "k1/b77-k1-z-order",
+      "sha256": "5c00e93f92c446c29974ef789855dcb5e70fc5616c37c4b06bca7228ae18cbb8",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.85,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
