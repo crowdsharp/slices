@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:15:42Z",
-  "manifest_sha256": "9bd3cbd14e971fc4b615abf6419f87c3b4ef2e85fc6b77f4c1d200479d537b2d",
-  "slice_count": 12022,
+  "generated_at": "2026-12-11T22:16:49Z",
+  "manifest_sha256": "ec1aa7d9222a2a5bb487e24ee0a27467e7dd172eacfad2466a3fbc7548ad3239",
+  "slice_count": 12025,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240444,6 +240444,66 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b40-erdos-straus-p73-min-max-denom-730": {
+      "rel_dir": "er/b40-erdos-straus-p73-min-max-denom-730",
+      "sha256": "2e1bc3dffdedad45b4308814e6dbe52678ce2db84ba7aab610cfdec83ea4bc9f",
+      "value_exact": "730",
+      "value_float": 730.0,
+      "value_display": "730",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.28,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The exact identity is 4/73 = 1/20 + 1/292 + 1/730."
+    },
+    "b23-erdos-straus-mod4-3-elem": {
+      "rel_dir": "er/b23-erdos-straus-mod4-3-elem",
+      "sha256": "4be8a801aaf548ac4b6b8f2e837e3adea93c8c86c4d50e8cd236d34fc1b8ef40",
+      "value_exact": "23/24",
+      "value_float": 0.9583333333333334,
+      "value_display": "0.95833 (23/24)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 100,
+      "source_kb": 7.97,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Five explicit formulas cover every positive residue class modulo 24 except 1."
+    },
+    "b30-erdos-straus-verified-prefix-100": {
+      "rel_dir": "er/b30-erdos-straus-verified-prefix-100",
+      "sha256": "c3d3108bdab25eed5bc02f9b3bb07b456d8e29fa9bbe0f3bb821a2861f18d711",
+      "value_exact": "10000",
+      "value_float": 10000.0,
+      "value_display": "10000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 483,
+      "source_kb": 29.02,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Five symbolic formulas cover all but one residue modulo 24. Finite integer certificates cover every remaining input through 10000."
     }
   },
   "summit_slices": {
