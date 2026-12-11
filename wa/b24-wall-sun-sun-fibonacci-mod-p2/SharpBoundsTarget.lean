@@ -2,13 +2,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds

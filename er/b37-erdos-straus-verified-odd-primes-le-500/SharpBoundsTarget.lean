@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under er/b37-erdos-straus-verified-odd-primes-le-500/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum.Prime

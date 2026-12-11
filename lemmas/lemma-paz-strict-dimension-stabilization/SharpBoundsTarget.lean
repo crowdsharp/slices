@@ -5,10 +5,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Bilinear
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 

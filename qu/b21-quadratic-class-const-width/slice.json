@@ -1,0 +1,17 @@
+{
+  "slug": "b21-quadratic-class-const-width",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/1000000000000000000",
+  "value_display": "10^-18",
+  "notes": "The exact live lock takes the inverse of the whole denominator p^2(p+1). Its finite products are decreasing and nonnegative, hence converge. Density of the rationals proves the specified existential enclosure for every positive width, specialized here to 10^-18. This proof does not compute decimal endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "34d33b7a536f25503d855153fae35baacf107a6da59aa9a4456524edddc8bea0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-18
+}
