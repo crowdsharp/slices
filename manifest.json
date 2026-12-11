@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:27:10Z",
-  "manifest_sha256": "26402bf85ab0e496a98fc074239adb3b9851932c3a5eaa6dd257a13e3e60483e",
-  "slice_count": 11992,
+  "generated_at": "2026-12-11T21:31:52Z",
+  "manifest_sha256": "59955daa6866b8ead8f612bd8f7424bee4afff7191d93a118df6e415935a8357",
+  "slice_count": 11996,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -239831,6 +239831,86 @@
       "value_exact": "5",
       "value_float": 5.0,
       "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 7748,
+      "source_kb": 296.03,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Ports the Apache-2.0 q-series proof at e8c905a0f6b3e7ddcb32fefeea79f7bf51ef3b10 and identifies its indexed partition count with Mathlib's locked count."
+    },
+    "b87-vertex-cover-kms-sqrt2": {
+      "rel_dir": "ve/b87-vertex-cover-kms-sqrt2",
+      "sha256": "21b23563b3d1429d09851104d4c90cc9273ed0fcb5e8df6ddd3e4ef28e988e5c",
+      "value_exact": "1767766952966368811/1250000000000000000",
+      "value_float": 1.4142135623730951,
+      "value_display": "1.41421",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 4.63,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1767766952966368811/1250000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b87-goemans-williamson-maxcut": {
+      "rel_dir": "go/b87-goemans-williamson-maxcut",
+      "sha256": "0a57afc4bf05abd9ed99a8c3b4f96f959aaff294fe4921220c0e0ec4a06a9551",
+      "value_exact": "175713441/200000000",
+      "value_float": 0.878567205,
+      "value_display": "0.87857 (175713441/200000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 246,
+      "source_kb": 14.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 175713441/200000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b45-granville-sextic-n6-plus-n-plus1-sqfree-200": {
+      "rel_dir": "gr/b45-granville-sextic-n6-plus-n-plus1-sqfree-200",
+      "sha256": "ecdc86a21ff6f263ead720f69d411ffd8c9d83d92c508cc2acecbc84791a4e38",
+      "value_exact": "170",
+      "value_float": 170.0,
+      "value_display": "170",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 9749,
+      "source_kb": 556.0,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Certifies 170 explicit squarefree values by factorizations into distinct proven primes. Large factors use modular Lucas certificates."
+    },
+    "b57-ramanujan-cong-7": {
+      "rel_dir": "ra/b57-ramanujan-cong-7",
+      "sha256": "948a4d70af47d4a36a908795cf78a66475bb2f037dd65328a6cde7f65aa4aaa7",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
