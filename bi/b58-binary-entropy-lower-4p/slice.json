@@ -1,0 +1,17 @@
+{
+  "slug": "b58-binary-entropy-lower-4p",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6931471803/10000000000",
+  "value_display": "0.6931471803",
+  "notes": "The entropy divided by p(1−p) is antitone up to one half. The sign follows from concavity of p² log p − (1−p)² log(1−p) on that half interval. Symmetry and the certified lower bound for log 2 give the submitted rational.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1e7a829e17f02b4b184af0d3d8bef812accd04e95246a7a2d06125e0b1fa6b55",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6931471803
+}
