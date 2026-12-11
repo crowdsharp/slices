@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:24:43Z",
-  "manifest_sha256": "379e91680bc1e688b6ececa39fd9968c9c94ce88e5b7bf7011d538195ece7b04",
-  "slice_count": 10510,
+  "generated_at": "2026-12-11T02:30:16Z",
+  "manifest_sha256": "5f0e77a1987ed079447d7a3f729edb24817a9da50c1a2b411feaad92c1edbbee",
+  "slice_count": 10513,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -116967,7 +116967,7 @@
     },
     "b30-capset-f3-dim4-exact-20": {
       "rel_dir": "ca/b30-capset-f3-dim4-exact-20",
-      "sha256": "607d310e5c6f411e7b4c508d06e9dadb9e4b695fe7797d33954312203f6985c4",
+      "sha256": "e16ee6b0532fa292864fe477a8e8ec3e9b2c9c865162264628ed645aabd252fe",
       "value_exact": "20",
       "value_float": 20.0,
       "value_display": "20",
@@ -116977,13 +116977,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 540,
-      "source_kb": 26.6,
+      "line_count": 533,
+      "source_kb": 26.2,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
-      "git_commit": "f0a7f366d",
-      "notes": "Lean formalization of the Davis–Maclagan hyperplane-moment argument, including the finite arithmetic, lower-dimensional cap bounds, and the antipodal parity contradiction."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2643f8b97",
+      "notes": "Simplified reusable constant proof from 530 to 523 lines"
     },
     "b30-covering-system-smallest-5-moduli": {
       "rel_dir": "b3/b30-covering-system-smallest-5-moduli",
@@ -151705,6 +151705,26 @@
       "git_commit": "82ec6825d",
       "notes": "Check the full squarefree summation set, then compute each totient and the rational sum."
     },
+    "b40-semiprime-reciprocal-prefix-n100-lower": {
+      "rel_dir": "se/b40-semiprime-reciprocal-prefix-n100-lower",
+      "sha256": "1b7b52642d41ee5b51b35a3a45a9d596e33c46ecd0b8dc1acc822f25b86fa2ef",
+      "value_exact": "13457686265057351533/9932834949506399700",
+      "value_float": 1.3548686083549708,
+      "value_display": "1.35487",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 84,
+      "source_kb": 8.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2643f8b97",
+      "notes": "Proved the locked predicate at 13457686265057351533/9932834949506399700 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b40-sl3z-primitive-lattice-vectors-box3": {
       "rel_dir": "b4/b40-sl3z-primitive-lattice-vectors-box3",
       "sha256": "20757ed74fba230126cf37a3d4f228f986478ea0f25971e016d9ab6bea4fc739",
@@ -154464,6 +154484,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b43-squarefree-semiprime-count-le-200": {
+      "rel_dir": "sq/b43-squarefree-semiprime-count-le-200",
+      "sha256": "4b11c3c01cc85097af1a4fc3a644dd5505ccbd9e642f62872c28db171cebff0e",
+      "value_exact": "56",
+      "value_float": 56.0,
+      "value_display": "56",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 104,
+      "source_kb": 11.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2643f8b97",
+      "notes": "Proved the locked predicate at 56 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b43-sunflower-free-3sets-on-6pts-max-10": {
       "rel_dir": "su/b43-sunflower-free-3sets-on-6pts-max-10",
@@ -204404,6 +204444,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "0c4ccb8e0",
       "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "polya-binary-6bead-necklace-count": {
+      "rel_dir": "po/polya-binary-6bead-necklace-count",
+      "sha256": "b3d81b7b3d700a23aad4ab28423337e6fedaf37eb3de2d13584d56584fda3bb4",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2643f8b97",
+      "notes": "Proved the locked predicate at 14 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "popoviciu-bounded-variance-const": {
       "rel_dir": "po/popoviciu-bounded-variance-const",
