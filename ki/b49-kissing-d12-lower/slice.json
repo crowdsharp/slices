@@ -1,0 +1,17 @@
+{
+  "slug": "b49-kissing-d12-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "841",
+  "value_display": "841",
+  "notes": "Takhanov–Assylbekov–Yun (arXiv:2606.18984), decimal rows from k-nic/841_in_12D at eba37f0368f62828780d1f9d90315b367d2a612f, rescaled to integers. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c425f54e34cfe0c344187385aa7447bc8c68e550323235bade8e2c77d4932ba5",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 841.0
+}

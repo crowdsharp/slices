@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-exgr-r55-bracket-tightening",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2024,46",
+  "value_display": "(2024, 46)",
+  "notes": "Proves the locked weighted quadratic inequality at the existing historical catalog point (2024,46) by bounding each uᵢ² by one. The historical bound is Angeltveit and McKay’s: https://arxiv.org/abs/2409.15709 .",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e0a9062cafa4fcc83638f62dcd0a33a834782b18837993eddc7ffafd895c9a8d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "2024",
+  "y_exact": "46"
+}
