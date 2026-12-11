@@ -1,0 +1,16 @@
+{
+  "slug": "summit-edmonds-matroid-intersection-minimax",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Ports the deletion and contraction argument by Peter Nelson from Apache-2.0 apnelson1/Matroid commit d0ad2211eccced8204e04ad03037a6a07a604695 directly to finite rank functions, with source attribution. Proves the exact rank-axiom predicate with Mathlib leaf imports. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a7ab2c4f6398cf35cef2c86c86e335dfae7bc3addfa97fac70eb63994e752213",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
