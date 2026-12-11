@@ -1,0 +1,17 @@
+{
+  "slug": "tomaszewski-unit-stddev-probability-floor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37/98",
+  "value_display": "0.37755 (37/98)",
+  "notes": "Formalizes Ravi B. Boppana and Ron Holzman's Theorem 2, arXiv:1704.00350, for an arbitrary finite real sign cube. A finite induction reveals one sign at a time, with the two reserved coordinates at the end of the stopping rule. The fourth-moment bound and sign symmetry handle the stop. Reuses finite sign-splitting from the kernel-accepted CrowdSharp Rademacher Chebyshev-radius proof. Lake and Lean v4.36.0 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f557a07787a354c95ff0ba1611e3fc122ad81a2284f09b3a8a23e1697bb167c9",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.37755102040816324
+}
