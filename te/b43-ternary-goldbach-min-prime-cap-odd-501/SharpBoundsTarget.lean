@@ -6,9 +6,7 @@
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.IntervalCases
 
 open Classical

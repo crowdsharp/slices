@@ -1,7 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 open Classical

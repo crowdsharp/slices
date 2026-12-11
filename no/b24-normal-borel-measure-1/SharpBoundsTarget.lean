@@ -1,10 +1,6 @@
 import Mathlib.Probability.StrongLaw
 import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 
 open Classical
 

@@ -1,0 +1,17 @@
+{
+  "slug": "b47-mm-rank-2-2-2-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Winograd’s lower bound, adapted from Thomas Dybdahl Ahle’s Apache-2.0 formalization at d3fece88a24d632dc4dd5f1c53102e68cac4e381. The CrowdSharp entrywise decomposition is converted to a trilinear trace decomposition and checked under Lean v4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3ae9ac81730ca9463bbfe7940c966e5cd846ad55f40fa3422d3a60e636777a97",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}
