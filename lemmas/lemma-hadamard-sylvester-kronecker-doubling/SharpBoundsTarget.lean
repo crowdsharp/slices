@@ -3,9 +3,7 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_hadamard_sylvester_kronecker_doubling/ -/
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.NormNum

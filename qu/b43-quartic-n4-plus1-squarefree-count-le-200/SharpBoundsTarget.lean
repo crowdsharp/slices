@@ -1,9 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Squarefree
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.Simproc.Factors
 
 set_option maxHeartbeats 400000

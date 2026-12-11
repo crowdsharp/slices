@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ro/b40-romanoff-energy-sum-r2-le-200-upper/ (exclude .lake/) -/
 
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.List.Range
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
@@ -19,9 +17,9 @@ def target_pred (C : ℝ) : Prop :=
   (((Finset.Icc 1 200).sum (fun n => (((Finset.Icc 1 8).filter (fun k => 2 ^ k < n ∧ Nat.Prime (n - 2 ^ k))).card) ^ 2) : ℕ) : ℝ) ≤ C * 200
 
 private def primeFast (n : ℕ) : Bool :=
-  decide (2 ≤ n) && (List.range' 2 31).all (fun d => decide (n ≤ d ∨ ¬ d ∣ n))
+  decide (2 ≤ n) && (List.range' 2 13).all (fun d => decide (n ≤ d ∨ ¬ d ∣ n))
 
-private theorem primeFast_correct {n : ℕ} (hn : n ≤ 1024) :
+private theorem primeFast_correct {n : ℕ} (hn : n ≤ 200) :
     primeFast n = true ↔ Nat.Prime n := by
   simp only [primeFast, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
     List.mem_range'_1]
@@ -31,11 +29,11 @@ private theorem primeFast_correct {n : ℕ} (hn : n ≤ 1024) :
     have hmf₂ := (Nat.minFac_prime (by omega : n ≠ 1)).two_le
     have hmflt := (Nat.not_prime_iff_minFac_lt h₂).mp hcomp
     have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) hcomp
-    have hmf₃₃ : n.minFac < 33 := by
+    have hmf₁₅ : n.minFac < 15 := by
       by_contra hlarge
-      have hmono : (33 : ℕ)^2 ≤ n.minFac^2 := Nat.pow_le_pow_left (by omega) 2
+      have hmono : (15 : ℕ)^2 ≤ n.minFac^2 := Nat.pow_le_pow_left (by omega) 2
       omega
-    exact (hcheck n.minFac ⟨hmf₂, hmf₃₃⟩).elim (by omega) (fun h => h (Nat.minFac_dvd n))
+    exact (hcheck n.minFac ⟨hmf₂, hmf₁₅⟩).elim (by omega) (fun h => h (Nat.minFac_dvd n))
   · intro hp
     refine ⟨hp.two_le, ?_⟩
     intro d hd
@@ -53,7 +51,7 @@ private theorem exact_weight {n : ℕ} (hn : n ≤ 200) :
   unfold weight
   congr 2
   ext k
-  have hdiff : n - 2 ^ k ≤ 1024 := le_trans (Nat.sub_le _ _) (le_trans hn (by decide))
+  have hdiff : n - 2 ^ k ≤ 200 := (Nat.sub_le _ _).trans hn
   simp only [Finset.mem_filter, primeFast_correct hdiff]
 
 
@@ -76,23 +74,14 @@ private theorem split_count (a b c : ℕ) (hab : a ≤ b) (hbc : b < c) :
   exact Finset.sum_union hd
 
 private theorem checked_1 : count 1 20 = 40 := rfl
-
 private theorem checked_21 : count 21 40 = 77 := rfl
-
 private theorem checked_41 : count 41 60 = 67 := rfl
-
 private theorem checked_61 : count 61 80 = 113 := rfl
-
 private theorem checked_81 : count 81 100 = 71 := rfl
-
 private theorem checked_101 : count 101 120 = 107 := rfl
-
 private theorem checked_121 : count 121 140 = 82 := rfl
-
 private theorem checked_141 : count 141 160 = 94 := rfl
-
 private theorem checked_161 : count 161 180 = 91 := rfl
-
 private theorem checked_181 : count 181 200 = 111 := rfl
 
 private theorem total_count : count 1 200 = 853 := by

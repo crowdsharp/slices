@@ -1,17 +1,17 @@
 {
   "slug": "b24-pillai-herschfeld-2x-3y",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Same exact bound with a shorter independent standalone proof: 125 source lines versus 153. Local trust-zero build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 125 to 124 lines (5033 to 5002 bytes). Refactors CrowdSharp record #30157 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e05f539524f3a18a5bbf4a3d06ce715e77f1f4028a83beba3b979d8816af690e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "5baaa60a359350ef059a04bf8e747b606f444c7c698802f75206971dd2ce8fe0",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

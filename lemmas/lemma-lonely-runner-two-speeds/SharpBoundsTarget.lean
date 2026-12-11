@@ -1,7 +1,5 @@
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp

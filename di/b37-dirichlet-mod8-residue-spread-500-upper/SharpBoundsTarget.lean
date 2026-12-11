@@ -62,50 +62,23 @@ private theorem primeTest_spec (n : ℕ) : primeTest n = true ↔ n.Prime := by
   · rintro ⟨h, h'⟩
     exact ⟨h, fun d hd _ hd' => h' d hd hd'⟩
 
-private def hit (lo m r p : ℕ) : ℕ :=
-  if decide (lo ≤ p) && primeTest p && decide (p % m = r) then 1 else 0
-
 private def count (lo m r x : ℕ) : ℕ :=
   ((Finset.Icc lo x).filter (fun p => Nat.Prime p ∧ p % m = r)).card
 
-private theorem count_zero (lo m r : ℕ) : count lo m r 0 = 0 := by
-  apply Finset.card_eq_zero.mpr
-  apply Finset.eq_empty_iff_forall_notMem.mpr
-  intro p hp
-  have ⟨hi, hprime, _⟩ := Finset.mem_filter.mp hp
-  have := (Finset.mem_Icc.mp hi).2
-  have := hprime.two_le
-  omega
+private def tally (lo m r x : ℕ) : List ℕ :=
+  (List.range (x+1)).filter (fun p => decide (lo ≤ p) && primeTest p && decide (p % m = r))
 
-private theorem count_succ (lo m r n : ℕ) :
-    count lo m r (n + 1) = count lo m r n + hit lo m r (n + 1) := by
-  by_cases hlo : lo ≤ n + 1
-  · have hmem : n + 1 ∉ Finset.Icc lo n := fun h => by
-      have := (Finset.mem_Icc.mp h).2
-      omega
-    have hins : insert (n + 1) (Finset.Icc lo n) = Finset.Icc lo (n + 1) :=
-      by
-        ext p
-        simp only [Finset.mem_insert, Finset.mem_Icc]
-        omega
-    unfold count hit
-    rw [← hins, Finset.filter_insert]
-    simp only [Bool.and_eq_true, decide_eq_true_eq, primeTest_spec, hlo, true_and]
-    split
-    · rw [Finset.card_insert_of_notMem (fun h => hmem (Finset.mem_filter.mp h).1)]
-    · rw [Nat.add_zero]
-  · have h₁ : Finset.Icc lo (n + 1) = ∅ := Finset.Icc_eq_empty_of_lt (by omega)
-    have h₂ : Finset.Icc lo n = ∅ := Finset.Icc_eq_empty_of_lt (by omega)
-    simp [count, hit, h₁, h₂, hlo]
-
-private def tally (lo m r : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n + 1 => tally lo m r n + hit lo m r (n + 1)
-
-private theorem tally_eq_count (lo m r n : ℕ) : tally lo m r n = count lo m r n := by
-  induction n with
-  | zero => exact (count_zero lo m r).symm
-  | succ n ih => rw [tally, ih, count_succ]
+private theorem tally_eq_count (lo m r x : ℕ) : (tally lo m r x).length = count lo m r x := by
+  have hset : (tally lo m r x).toFinset =
+      (Finset.Icc lo x).filter (fun p => Nat.Prime p ∧ p % m = r) := by
+    ext p
+    simp only [tally, List.mem_toFinset, List.mem_filter, List.mem_range, Nat.lt_succ_iff,
+      Finset.mem_filter, Finset.mem_Icc, Bool.and_eq_true, decide_eq_true_eq, primeTest_spec]
+    exact ⟨fun ⟨hx, ⟨hlo, hp⟩, hr⟩ => ⟨⟨hlo, hx⟩, hp, hr⟩,
+      fun ⟨⟨hlo, hx⟩, hp, hr⟩ => ⟨hx, ⟨hlo, hp⟩, hr⟩⟩
+  rw [count, ← hset]
+  have hnodup : (tally lo m r x).Nodup := List.nodup_range.filter _
+  exact (List.toFinset_card_of_nodup hnodup).symm
 
 theorem target_bound : target_pred 5 := by
   intro a b h
