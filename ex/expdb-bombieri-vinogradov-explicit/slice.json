@@ -1,0 +1,17 @@
+{
+  "slug": "expdb-bombieri-vinogradov-explicit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Formalizes the classical weighted Bombieri–Vinogradov level 1/2 for the exact real-cutoff lock. Reuses the verified weighted theorem underlying CrowdSharp record 31537. The endpoint transfer controls the real versus natural center by one per modulus, absorbs that discrepancy into the logarithmic saving, and covers the bounded initial range separately.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67269dffffb4a8a1e928d325d8e7de4b6125345411e71510648d7f5eea32e592",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
