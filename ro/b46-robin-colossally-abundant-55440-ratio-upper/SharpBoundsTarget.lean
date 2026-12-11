@@ -1,6 +1,79 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+/- @donor: rational-scaled-log-enclosure | Two-sided rational bounds for logarithms via the atanh series and powers of two. -/
+section CrowdSharpDonor
+namespace CrowdSharpRationalLog
+
+/-- The first `terms` terms of the atanh expansion of the logarithm. -/
+def lower (q : ℚ) (terms : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range terms, ((q - 1) / (q + 1)) ^ (2 * i + 1) / (2 * i + 1 : ℕ)
+
+/-- The lower sum plus a geometric majorant of the remaining terms. -/
+def upper (q : ℚ) (terms : ℕ) : ℚ :=
+  lower q terms + 2 * ((q - 1) / (q + 1)) ^ (2 * terms + 1) /
+    (1 - ((q - 1) / (q + 1)) ^ 2)
+
+private theorem transform {q : ℚ} (hq : 1 ≤ q) :
+    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
+    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hden : (0 : ℝ) < (q : ℝ) + 1 := by linarith
+  refine ⟨div_nonneg (by linarith) hden.le, (div_lt_one hden).2 (by linarith), ?_⟩
+  field_simp
+  ring
+
+theorem lower_le_log {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    (lower q terms : ℝ) ≤ Real.log (q : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.sum_range_le_log_div hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold lower
+  push_cast
+  linarith only [h]
+
+theorem log_le_upper {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    Real.log (q : ℝ) ≤ (upper q terms : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.log_div_le_sum_range_add hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold upper lower
+  push_cast
+  rw [mul_div_assoc]
+  linarith only [h]
+
+theorem scaled_bounds (k terms : ℕ) {q lo hi : ℚ} (hq : 1 ≤ q)
+    (hlo : lo ≤ k * lower 2 terms + lower q terms)
+    (hhi : k * upper 2 terms + upper q terms ≤ hi) :
+    (lo : ℝ) ≤ Real.log ((2 : ℝ) ^ k * q) ∧ Real.log ((2 : ℝ) ^ k * q) ≤ hi := by
+  have hq₀ : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℚ) < 1) hq)
+  rw [Real.log_mul (by positivity) hq₀.ne', Real.log_pow]
+  have hlo' := (Rat.cast_le (K := ℝ)).2 hlo
+  have hhi' := (Rat.cast_le (K := ℝ)).2 hhi
+  push_cast at hlo' hhi'
+  have h₂ : (1 : ℚ) ≤ 2 := by norm_num
+  exact ⟨hlo'.trans (add_le_add
+      (mul_le_mul_of_nonneg_left (lower_le_log h₂ terms) (Nat.cast_nonneg k))
+      (lower_le_log hq terms)),
+    (add_le_add (mul_le_mul_of_nonneg_left (log_le_upper h₂ terms) (Nat.cast_nonneg k))
+      (log_le_upper hq terms)).trans hhi'⟩
+
+example : (0.69314718055994 : ℝ) ≤ Real.log 2 := by
+  have h : (69314718055994 / 10^14 : ℚ) ≤ lower 2 18 := by decide +kernel
+  have h' := ((Rat.cast_le (K := ℝ)).2 h).trans
+    (lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 18)
+  norm_num at h' ⊢
+  exact h'
+
+end CrowdSharpRationalLog
+end CrowdSharpDonor
+/- @end_donor -/
 
 /- @donor: coprime-divisor-power-ratio | Computes normalized divisor power sums from arbitrary coprime products and prime powers. -/
 section CrowdSharpDonor
@@ -55,84 +128,19 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 21, (1 : ℕ)) = 21 ∧
   (u ≤ C)
 
-namespace Rat
+private theorem log55440 : (10.92305663386378 : ℝ) ≤ Real.log 55440 := by
+  have h := (CrowdSharpRationalLog.scaled_bounds 15 24
+    (q := 3465/2048) (lo := 10.92305663386378) (hi := 10.92305663386380)
+    (by norm_num) (by decide +kernel) (by decide +kernel)).1
+  convert h using 1 <;> norm_num
 
-/-- The first `N` terms of the atanh-series lower bound for `log q`. -/
-def logSeriesLower (q : Rat) (N : Nat) : Rat :=
-  2 * Finset.sum (Finset.range N)
-    (fun i => ((q - 1) / (q + 1)) ^ (2 * i + 1) / (2 * i + 1 : Nat))
+private theorem loglog55440 : (2.39087584267482 : ℝ) ≤ Real.log 10.92305663386378 := by
+  have h := (CrowdSharpRationalLog.scaled_bounds 3 24
+    (q := 10.92305663386378 / 8) (lo := 2.39087584267482) (hi := 2.39087584267484)
+    (by norm_num) (by decide +kernel) (by decide +kernel)).1
+  convert h using 1 <;> norm_num
 
-/-- The atanh-series lower bound plus a geometric majorant for its tail. -/
-def logSeriesUpper (q : Rat) (N : Nat) : Rat :=
-  logSeriesLower q N +
-    2 * ((q - 1) / (q + 1)) ^ (2 * N + 1) /
-      (1 - ((q - 1) / (q + 1)) ^ 2)
-
-private theorem log_transform {q : Rat} (hq : 1 ≤ q) :
-    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
-    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
-  have hqR : (1 : Real) ≤ q := by exact_mod_cast hq
-  have hDen : (0 : Real) < (q : Real) + 1 := by linarith
-  have hz0 : (0 : Real) ≤ ((q : Real) - 1) / ((q : Real) + 1) :=
-    div_nonneg (by linarith) hDen.le
-  have hz1 : ((q : Real) - 1) / ((q : Real) + 1) < 1 := by
-    apply (div_lt_one hDen).mpr
-    linarith
-  have hRatio :
-      (1 + ((q : Real) - 1) / ((q : Real) + 1)) /
-        (1 - ((q : Real) - 1) / ((q : Real) + 1)) = (q : Real) := by
-    field_simp
-    ring
-  exact ⟨hz0, hz1, hRatio⟩
-
-/-- The rational lower certificate is at most the real logarithm. -/
-theorem logSeriesLower_le_log {q : Rat} (hq : 1 ≤ q) (N : Nat) :
-    (logSeriesLower q N : Real) ≤ Real.log (q : Real) := by
-  obtain ⟨hz0, hz1, hRatio⟩ := log_transform hq
-  have h := Real.sum_range_le_log_div hz0 hz1 N
-  rw [hRatio] at h
-  unfold logSeriesLower
-  push_cast
-  linarith
-
-/-- The real logarithm is at most the rational upper certificate. -/
-theorem log_le_logSeriesUpper {q : Rat} (hq : 1 ≤ q) (N : Nat) :
-    Real.log (q : Real) ≤ (logSeriesUpper q N : Real) := by
-  obtain ⟨hz0, hz1, hRatio⟩ := log_transform hq
-  have h := Real.log_div_le_sum_range_add hz0 hz1 N
-  rw [hRatio] at h
-  unfold logSeriesUpper logSeriesLower
-  push_cast
-  rw [mul_div_assoc]
-  linarith
-
-end Rat
-
-open Real
-private theorem log_of_scaled (q : ℚ) (k t : ℕ) (lo hi : ℚ) (hq : 1 ≤ q)
-    (hl : lo ≤ k * (693147180/10^9 : ℚ) + Rat.logSeriesLower q t)
-    (hu : k * (693147181/10^9 : ℚ) + Rat.logSeriesUpper q t ≤ hi) :
-    (lo : ℝ) ≤ log ((2:ℝ)^k * q) ∧ log ((2:ℝ)^k * q) ≤ hi := by
-  have hpos : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0:ℚ)<1) hq)
-  rw [log_mul (by positivity) hpos.ne', log_pow]
-  have hlo := (Rat.cast_le (K := ℝ)).2 hl
-  have hhi := (Rat.cast_le (K := ℝ)).2 hu
-  push_cast at hlo hhi
-  constructor
-  · apply hlo.trans
-    apply add_le_add _ (Rat.logSeriesLower_le_log hq t)
-    apply mul_le_mul_of_nonneg_left _ (by positivity)
-    linarith only [log_two_gt_d9]
-  · apply le_trans _ hhi
-    apply add_le_add _ (Rat.log_le_logSeriesUpper hq t)
-    apply mul_le_mul_of_nonneg_left _ (by positivity)
-    linarith only [log_two_lt_d9]
-private theorem log55440 : ((21846113/2000000) : ℝ) ≤ log 55440 ∧ log 55440 ≤ (13653821/1250000) := by
-  convert log_of_scaled (3465/2048) 15 14 (21846113/2000000) (13653821/1250000) (by decide +kernel) (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
-private theorem loglog55440 : ((23908757/10000000) : ℝ) ≤ log (21846113/2000000) ∧ log (21846113/2000000) ≤ (597719/250000) := by
-  convert log_of_scaled (21846113/16000000) 3 14 (23908757/10000000) (597719/250000) (by decide +kernel) (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
-
-theorem target_bound : target_pred (87562331/50000000) := by
+theorem target_bound : target_pred (1.751246514888) := by
   unfold target_pred
   refine ⟨by simp, ?_⟩
   have hg : CrowdSharpDivisorRatio.ratio 1 55440 = 232128 / 55440 := by
@@ -157,7 +165,7 @@ theorem target_bound : target_pred (87562331/50000000) := by
   have hd : (Nat.divisors 55440).sum id = ArithmeticFunction.sigma 1 55440 := by
     simpa only [id_eq] using (ArithmeticFunction.sigma_one_apply 55440).symm
   rw [hd, hsum]
-  have h := loglog55440.1.trans (Real.log_le_log (by norm_num) log55440.1)
+  have h := loglog55440.trans (Real.log_le_log (by norm_num) log55440)
   apply (div_le_iff₀ (mul_pos (by norm_num) (by linarith only [h]))).2
   norm_num only [Nat.cast_ofNat]
   linarith only [h]

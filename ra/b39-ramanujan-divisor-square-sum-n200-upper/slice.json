@@ -1,17 +1,17 @@
 {
   "slug": "b39-ramanujan-divisor-square-sum-n200-upper",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "27747289347/100000000000",
-  "value_display": "0.27747 (27747289347/100000000000)",
-  "notes": "Adapts accepted albenweeks donor record 3038. Uses the exact finite divisor numerator and a tighter certified normalization.",
+  "value_exact": "13873644661/50000000000",
+  "value_display": "0.277472893220",
+  "notes": "Sharpened the accepted exact counting proof with a tighter kernel-certified rational logarithm enclosure.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "181a8d3d8d83e5a30b8d6980725334193d142608273fd55ffe965afdcf5d4b49",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "2505eea1dcbdb7d95d555659982c9a56ab14943cd156bd0895029494d8830555",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.27747289347
+  "value_float": 0.27747289322
 }

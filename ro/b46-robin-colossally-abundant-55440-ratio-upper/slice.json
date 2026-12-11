@@ -2,16 +2,16 @@
   "slug": "b46-robin-colossally-abundant-55440-ratio-upper",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "87562331/50000000",
-  "value_display": "1.75125 (87562331/50000000)",
-  "notes": "Simplified reusable constant proof from 176 to 168 lines",
+  "value_exact": "218905814361/125000000000",
+  "value_display": "1.751246514888",
+  "notes": "Reused the exact coprime divisor-power calculation and tightened both nested logarithms with rational certificates. Adapted from accepted CrowdSharp record #32480 by ChubbyChaCha.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6af01b5ca9e1ad1599a0d96128738381b42539f2a3ba4dc1e157b486ad5de99c",
+  "proof_sha256": "71b61f069966d080da073101d02c90712c732f36345b750bc78a8acbd5df9833",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.75124662
+  "value_float": 1.751246514888
 }
