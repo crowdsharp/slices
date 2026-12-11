@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:26:56Z",
-  "manifest_sha256": "a4778c378ed20aef5bda58c34f184fca8a526e5886e138ff96f4d92fde893247",
-  "slice_count": 12106,
+  "generated_at": "2026-12-11T23:31:24Z",
+  "manifest_sha256": "4e32850885f6f3b6c38378095bbe7d14b40920f5ceb42971a287549015792832",
+  "slice_count": 12107,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -94247,7 +94247,7 @@
     },
     "b22-even-perfect-euclid-euler": {
       "rel_dir": "ev/b22-even-perfect-euclid-euler",
-      "sha256": "9fd4e66666373315d039e1f3fa9a232849002ed444d744bc5e64e4e128412245",
+      "sha256": "c4437484e928ea10ffbd2b10e981dbaa2e386f1d29d9ea47073810273aaf7c87",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -94257,13 +94257,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 151,
-      "source_kb": 8.93,
+      "line_count": 148,
+      "source_kb": 8.89,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 139 to 136 lines (5190 to 5086 bytes). Refactors CrowdSharp record #45841 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-gauss-circle-elem-sqrt": {
       "rel_dir": "b2/b22-gauss-circle-elem-sqrt",
@@ -94626,8 +94626,8 @@
       "notes": "CrazyChao’s tangent reduction, with divisor sums certified by strong induction on a compact coprime-factor and prime-power table. Lean 4.36.0 trust zero, standard axioms."
     },
     "b22-smooth-debruijn-psi-lower": {
-      "rel_dir": "b2/b22-smooth-debruijn-psi-lower",
-      "sha256": "f053e8e69e2779cd9429349258641743ac4d777e404b79f781d5563b078d4fc2",
+      "rel_dir": "sm/b22-smooth-debruijn-psi-lower",
+      "sha256": "ad278ae87d01117b725db11722ddae80dc2b7bdc828b5c774d5dbe6fe0799b5e",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -94637,13 +94637,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 143,
-      "source_kb": 10.57,
+      "line_count": 141,
+      "source_kb": 10.51,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 131 to 129 lines (6848 to 6741 bytes). Refactors CrowdSharp record #30588 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-squarefree-density-explicit-error": {
       "rel_dir": "sq/b22-squarefree-density-explicit-error",
@@ -99686,9 +99686,9 @@
       "notes": "Proved the locked predicate at 1/1000000000000000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b24-manin-cayley-27-lines-cubic": {
-      "rel_dir": "b2/b24-manin-cayley-27-lines-cubic",
-      "sha256": "c1ffd67f4590de8c1ff7afb94b262de62cd8de485c3647ac30fde1c5a1be9583",
-      "value_exact": "27.0",
+      "rel_dir": "ma/b24-manin-cayley-27-lines-cubic",
+      "sha256": "400ce10856b479c15d7a3d2d309c83c43b5c889feb3d118a3e1dd069d6338f6b",
+      "value_exact": "27",
       "value_float": 27.0,
       "value_display": "27.0",
       "versions": [
@@ -99697,13 +99697,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 145,
-      "source_kb": 9.2,
+      "line_count": 136,
+      "source_kb": 8.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 133 to 124 lines (5443 to 5151 bytes). Refactors CrowdSharp record #31092 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-manin-fermat-cubic-1729": {
       "rel_dir": "slices/b24-manin-fermat-cubic-1729",
@@ -118667,7 +118667,7 @@
     },
     "b30-wieferich-base3-11-witness": {
       "rel_dir": "wi/b30-wieferich-base3-11-witness",
-      "sha256": "5dc726dacce2968a0c31defe0d4c86a68fd7fe916b94d04f91d8f4a4a929e32e",
+      "sha256": "3c4ec1d49a5cc0cae32b9b8fda93d7cfa7b4d28f5a45f0762215d6cb6282ebd2",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -118677,13 +118677,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 151,
-      "source_kb": 10.96,
+      "line_count": 81,
+      "source_kb": 6.36,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 139 to 69 lines (7263 to 2491 bytes). Refactors CrowdSharp record #32512 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b30-wolstenholme-prime-16843-witness": {
       "rel_dir": "wo/b30-wolstenholme-prime-16843-witness",
@@ -156866,9 +156866,9 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b41-mertens-peak-ratio-n2-to-500": {
-      "rel_dir": "b4/b41-mertens-peak-ratio-n2-to-500",
-      "sha256": "2bb83cc5ceead6606aae1b93eeff0b7c1b79ce050285304fb988bdecd6c538a7",
-      "value_exact": "0.894427191",
+      "rel_dir": "me/b41-mertens-peak-ratio-n2-to-500",
+      "sha256": "6caf3fbbd73ca72c0db6b1e9079694190b8707c290b8a1913012472c38f40eb6",
+      "value_exact": "894427191/1000000000",
       "value_float": 0.894427191,
       "value_display": "0.894427191",
       "versions": [
@@ -156877,13 +156877,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 144,
-      "source_kb": 9.55,
+      "line_count": 141,
+      "source_kb": 9.46,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "The trusted kernel checks integer squares over the stated interval using a structural Möbius recurrence."
+      "notes": "Simplified reusable proof from 132 to 129 lines (5736 to 5633 bytes). Refactors CrowdSharp record #30048 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b41-mertens-zero-count-le-200": {
       "rel_dir": "b4/b41-mertens-zero-count-le-200",
@@ -157387,7 +157387,7 @@
     },
     "b42-cattaneo-quasiperfect-odd-sq-gap-m99": {
       "rel_dir": "ca/b42-cattaneo-quasiperfect-odd-sq-gap-m99",
-      "sha256": "802216698d5ff2d94a7142ceb83f4c742e6821f47dba585843b25bef92e5a1bc",
+      "sha256": "61b55691284a8bdf464bf1b8c89746fbb60903f71ac64be36e02cbc7ede46b54",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -157397,13 +157397,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 156,
-      "source_kb": 11.62,
+      "line_count": 140,
+      "source_kb": 8.64,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 144 to 128 lines (7928 to 4813 bytes). Refactors CrowdSharp record #45842 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-chebyshev-mod4-strict-lead-ratio-p500": {
       "rel_dir": "b4/b42-chebyshev-mod4-strict-lead-ratio-p500",
@@ -211007,7 +211007,7 @@
     },
     "liouville-consecutive-triples-sign-patterns": {
       "rel_dir": "li/liouville-consecutive-triples-sign-patterns",
-      "sha256": "9bef53c9f5333d3125697d14165d619f7528c8c0da2a3654581b8ddfda8b6727",
+      "sha256": "2e58f07155097b2af9e8dbb11a55aab8d7b6ebac8f8ba73435a33fdb0cfcb73b",
       "value_exact": "8",
       "value_float": 8.0,
       "value_display": "8",
@@ -211017,13 +211017,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 144,
-      "source_kb": 10.61,
+      "line_count": 57,
+      "source_kb": 6.24,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 8 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 132 to 45 lines (6834 to 2359 bytes). Refactors CrowdSharp record #31631 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "liouville-divisor-cube-sum-n12": {
       "rel_dir": "li/liouville-divisor-cube-sum-n12",
@@ -239607,7 +239607,7 @@
     },
     "b44-abc-szpiro-high-quality-6-5-hits-le-500": {
       "rel_dir": "ab/b44-abc-szpiro-high-quality-6-5-hits-le-500",
-      "sha256": "0ccb5328e49d954a0e2c2d565397f76af5c8f3cb7c8ee582d0245f8296986584",
+      "sha256": "0226d0dbcbd3ac5df4049ae9c5555ef794af5f1da50d88bf5acc15710f0e6500",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -239617,13 +239617,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 149,
-      "source_kb": 11.2,
+      "line_count": 148,
+      "source_kb": 11.22,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Provides six distinct coprime pairs with c at most 500 and checks each exact sixth/fifth power inequality."
+      "notes": "Simplified reusable proof from 137 to 136 lines (7488 to 7458 bytes). Refactors CrowdSharp record #47333 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b37-lehmer-dual-totient-divisibility-count-1000": {
       "rel_dir": "le/b37-lehmer-dual-totient-divisibility-count-1000",
@@ -242119,6 +242119,26 @@
       "lean_file_count": 2,
       "line_count": 2779,
       "source_kb": 134.84,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "scholz-binary-addition-chain-factor": {
+      "rel_dir": "sc/scholz-binary-addition-chain-factor",
+      "sha256": "b0b67c789187a77d6bbe8f0ea4f0087c57633a71ed5093fed521ebee89a7f105",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 75,
+      "source_kb": 6.72,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
