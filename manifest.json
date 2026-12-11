@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T19:21:23Z",
-  "manifest_sha256": "49335f638d88b987736beec3fc2e6ed834e17ac06b851da2224ca185f1e5a7af",
-  "slice_count": 11932,
+  "generated_at": "2026-12-11T19:23:16Z",
+  "manifest_sha256": "14294cc3667e797ba4cce40d35ae8bf9e69afa34187dfadaaa2123f488a5dd7a",
+  "slice_count": 11938,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238644,6 +238644,126 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "The entropy divided by p(1−p) is antitone up to one half. The sign follows from concavity of p² log p − (1−p)² log(1−p) on that half interval. Symmetry and the certified lower bound for log 2 give the submitted rational."
+    },
+    "b83-dido-semicircle-const": {
+      "rel_dir": "di/b83-dido-semicircle-const",
+      "sha256": "239c9af64115daf33b663f541127ada1b2edfb101adeaa0aeb1ec836f659ce9b",
+      "value_exact": "31830988618379/200000000000000",
+      "value_float": 0.159154943091895,
+      "value_display": "0.15915",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Cancels the positive radius from the locked semicircle ratio and uses Mathlib’s 20-digit upper bound for π."
+    },
+    "b83-modica-mortola-tension": {
+      "rel_dir": "mo/b83-modica-mortola-tension",
+      "sha256": "9814eb86f0a70512c8eec979588684fd5b4447b3d7577bcc8dd6eb172c8896d5",
+      "value_exact": "942809041582063/1000000000000000",
+      "value_float": 0.942809041582063,
+      "value_display": "0.94281",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.33,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The exact rational lower enclosure is checked by squaring. The locked finite sum is also evaluated."
+    },
+    "b83-brachistochrone-speedup": {
+      "rel_dir": "br/b83-brachistochrone-speedup",
+      "sha256": "e47d2e35c45a2090e6edf6546df6456ff4a66baaf2dc9f101bc5f35e9b9be2c5",
+      "value_exact": "886226925452759/1000000000000000",
+      "value_float": 0.886226925452759,
+      "value_display": "0.88623",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.41,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Uses Mathlib’s 20-digit upper bound for π and a rational squared comparison. The locked finite sum is also checked."
+    },
+    "b86-huang-cube-eigenval-n4": {
+      "rel_dir": "hu/b86-huang-cube-eigenval-n4",
+      "sha256": "5101d2bdabf73b828a08eb037b6bc853ee461ffe1e10532f4f9a0c38373ce48f",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.02,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked square-root benchmark equals 2, and its finite sum is evaluated exactly."
+    },
+    "b86-karchmer-wigderson-depth": {
+      "rel_dir": "ka/b86-karchmer-wigderson-depth",
+      "sha256": "647b7869463e3d139542536983e8c39ffb8fb8f14e426d7f65f863c1f4c72fa3",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.05,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Opposite Boolean function values force at least one input bit to differ. This proves the locked zero-bound predicate."
+    },
+    "b86-spira-formula-depth-log": {
+      "rel_dir": "sp/b86-spira-formula-depth-log",
+      "sha256": "5ebbf1861275c0a55344ded987f0dca51678e4bdb3c33b007ad9778e0b66465d",
+      "value_exact": "1709511293/1000000000",
+      "value_float": 1.709511293,
+      "value_display": "1.70951 (1709511293/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact rational upper bound on the locked logarithm ratio. Lean verifies the lower enclosure for log(3/2) using a finite exponential Taylor estimate."
     }
   },
   "summit_slices": {
