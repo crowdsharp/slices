@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:47:27Z",
-  "manifest_sha256": "a6247cb38aa948b9bb0a2d70dcf273d0e4fb281c49d969ab3d0f9069fe18bd51",
+  "generated_at": "2026-12-11T23:47:59Z",
+  "manifest_sha256": "2d67563eba4dbefc31d539c7c26d9574b3b0aadf94e3f919b0809eb56fc351da",
   "slice_count": 12126,
   "summit_slice_count": 2,
   "slices": {
@@ -122426,8 +122426,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b32-totient-sum-exact-n50": {
-      "rel_dir": "b3/b32-totient-sum-exact-n50",
-      "sha256": "4699f19d7eeabe66524dca652e889bf7940d53ff4b3fff451f0768726b0b5921",
+      "rel_dir": "to/b32-totient-sum-exact-n50",
+      "sha256": "43b3240f548a4b66d808ae1bb364248c36ae66d3d0614006408b65e4bc444502",
       "value_exact": "774",
       "value_float": 774.0,
       "value_display": "774",
@@ -122437,13 +122437,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 127,
-      "source_kb": 8.36,
+      "line_count": 125,
+      "source_kb": 8.33,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 115 to 113 lines (4589 to 4512 bytes). Refactors CrowdSharp record #30839 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b32-vinogradov-diagonal-lower-const": {
       "rel_dir": "b3/b32-vinogradov-diagonal-lower-const",
