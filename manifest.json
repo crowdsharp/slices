@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T03:42:52Z",
-  "manifest_sha256": "efccedd8b1ff71d0d5b1e8ee6af2e015d3ed7ded20d20f763d9dbc1281f456a9",
-  "slice_count": 10555,
+  "generated_at": "2026-12-11T03:50:49Z",
+  "manifest_sha256": "46fa7b98339bec857a6ade47c6f17adbd173b58779763f47e6016d95d02f8326",
+  "slice_count": 10561,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -99447,7 +99447,7 @@
     },
     "b24-thabit-small-primes-witness": {
       "rel_dir": "slices/b24-thabit-small-primes-witness",
-      "sha256": "2707870e7334c97713db72476b60ae88b13f9e6c28983b16de569db2b537d1bd",
+      "sha256": "d723a03a46a21ad9076da59b4b9bc184ef6bc140ff384e14654c99a8f8ffd105",
       "value_exact": "10",
       "value_float": 10.0,
       "value_display": "10",
@@ -99455,15 +99455,15 @@
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 4,
-      "lean_file_count": 1,
-      "line_count": 181,
-      "source_kb": 10.5,
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 171,
+      "source_kb": 10.7,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-04",
-      "git_commit": "1f7394656",
-      "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Simplified reusable constant proof from 181 to 161 lines"
     },
     "b24-wagstaff-small-primes-witness": {
       "rel_dir": "slices/b24-wagstaff-small-primes-witness",
@@ -131665,6 +131665,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b35-wall-sun-sun-zero-primes-le-200": {
+      "rel_dir": "wa/b35-wall-sun-sun-zero-primes-le-200",
+      "sha256": "f6f7c61c144780430235d9f7e73c7eede40276cd3703b6a317e997726274ea33",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b350-turan-r9-n10": {
       "rel_dir": "b3/b350-turan-r9-n10",
       "sha256": "3a657c33c9635c60f5449c9d8ef474310a142a7454f95385552d64f693f8d899",
@@ -154045,6 +154065,46 @@
       "git_commit": "82ec6825d",
       "notes": "Evaluate the signed rational prefix exactly. Each binary logarithm is certified by consecutive powers of two."
     },
+    "b41-wall-sun-sun-count-p-le-200-zero": {
+      "rel_dir": "wa/b41-wall-sun-sun-count-p-le-200-zero",
+      "sha256": "df555d8beacfd9d7ebabf19c1e851c67b33172da149af3267e200ed3ce8f06ff",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b41-wieferich-first-prime-1093-upper": {
+      "rel_dir": "wi/b41-wieferich-first-prime-1093-upper",
+      "sha256": "2246a9b60c3a6096ec351875a9d615c18c458212349ae6fff24da86ed1493cea",
+      "value_exact": "1093",
+      "value_float": 1093.0,
+      "value_display": "1093",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Proved the locked predicate at 1093 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b42-andrica-runnerup-gap-113-to-127": {
       "rel_dir": "an/b42-andrica-runnerup-gap-113-to-127",
       "sha256": "2637c701b14d113591cb93f362d809598f8cd73181550ce40c156199e629ade0",
@@ -154647,23 +154707,23 @@
     },
     "b42-terras-mod16-6step-glide-classes-13": {
       "rel_dir": "te/b42-terras-mod16-6step-glide-classes-13",
-      "sha256": "fa91029e23703110a1796a3ecfc8a2bd97219dc4e843670312bc76d7b095dbf8",
+      "sha256": "cddae766b5bce929cb8a9abff8941c1b973aae8a75457648df771754389bf4e0",
       "value_exact": "13",
       "value_float": 13.0,
-      "value_display": "13/1",
+      "value_display": "13",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 192,
-      "source_kb": 9.8,
+      "line_count": 165,
+      "source_kb": 9.4,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
-      "git_commit": "4c0fbecee",
-      "notes": "Thirteen explicit residue classes. Symbolic affine trajectories valid for every m≥1, using the Stage 1 iterate recurrence."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Simplified reusable constant proof from 182 to 155 lines"
     },
     "b42-totient-multiplicity-v24-exact-10": {
       "rel_dir": "b4/b42-totient-multiplicity-v24-exact-10",
@@ -155044,6 +155104,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "82ec6825d",
       "notes": "Kernel-checked structural recursion verifies the discrepancy at each cutoff. The bound is attained at x=269."
+    },
+    "b43-olson-davenport-f2-dim4-exact-5": {
+      "rel_dir": "ol/b43-olson-davenport-f2-dim4-exact-5",
+      "sha256": "2748c2d1fe25bdc35f9ca94a806be2a10957bfdffbfb90641d4652e665c2c36d",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 74,
+      "source_kb": 7.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Five vectors in the four-dimensional ZMod 2 vector space are linearly dependent. Nonzero coefficients equal 1, so their support gives the exact nonempty subset in the locked predicate. Verified on Lean 4.36.0 trust-zero."
     },
     "b43-pellegrino-capset-f3-dim3-exact-9": {
       "rel_dir": "pe/b43-pellegrino-capset-f3-dim3-exact-9",
@@ -156465,6 +156545,26 @@
       "git_commit": "82ec6825d",
       "notes": "None"
     },
+    "b45-wieferich-second-prime-3511-upper": {
+      "rel_dir": "wi/b45-wieferich-second-prime-3511-upper",
+      "sha256": "88ee0fc6615b8e63b7a5bac401912d660944cf64c7111cb97dc0233758bd32ab",
+      "value_exact": "3511",
+      "value_float": 3511.0,
+      "value_display": "3511",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Proved the locked predicate at 3511 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b45-yokoi-first-prime-discriminant-class-gt1-229": {
       "rel_dir": "yo/b45-yokoi-first-prime-discriminant-class-gt1-229",
       "sha256": "332b6908a3d6548961212e22c1112e406361a854386b51c257e5c6c6f12106fe",
@@ -156524,6 +156624,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "The pinned twenty-decimal pi enclosure certifies the absolute error of the locked rational directly."
+    },
+    "b46-brun-twin-prime-reciprocal-prefix-le-5000-lower": {
+      "rel_dir": "br/b46-brun-twin-prime-reciprocal-prefix-le-5000-lower",
+      "sha256": "03780015d0d08ee202b671fbef8cd838eed4aa26c1f172ccb4cc70783e09592a",
+      "value_exact": "15947355983/10000000000",
+      "value_float": 1.5947355983,
+      "value_display": "1.59474 (15947355983/10000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 378,
+      "source_kb": 25.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Certified 126 explicit twin-prime pairs with primality proofs. Added exact rational lower bounds in seven-term blocks and used nonnegativity to pass to the full locked prefix. Lean 4.36.0 trust=0."
     },
     "b46-chebyshev-mod5-nonresidue-lead-primes-le-1000": {
       "rel_dir": "b4/b46-chebyshev-mod5-nonresidue-lead-primes-le-1000",
@@ -198347,7 +198467,7 @@
     },
     "bregman-2regular-permanent-base-sq": {
       "rel_dir": "br/bregman-2regular-permanent-base-sq",
-      "sha256": "ae4163b735cf828c204d9aa51e2466344702d21fee1714fb11c6266258d8d185",
+      "sha256": "89c77222e8f7aa03cdeda50d895ef81e530938061758560fb90a10fc22a36168",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -198357,13 +198477,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 176,
-      "source_kb": 11.8,
+      "line_count": 173,
+      "source_kb": 11.7,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Simplified reusable constant proof from 166 to 163 lines"
     },
     "bregman-3regular-6x6-permanent-cap": {
       "rel_dir": "br/bregman-3regular-6x6-permanent-cap",
@@ -198447,7 +198567,7 @@
     },
     "brocard-initial-ten-intervals-min-primes": {
       "rel_dir": "br/brocard-initial-ten-intervals-min-primes",
-      "sha256": "c666438b75c915c213db09e05fedc718bd659b6151a825125669900f6d35f46e",
+      "sha256": "47d89d3928ee981169531824c77dd0a6d7e5cc507040a61a6f064a9ee01c38b1",
       "value_exact": "5",
       "value_float": 5.0,
       "value_display": "5",
@@ -198457,13 +198577,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 185,
-      "source_kb": 10.4,
+      "line_count": 164,
+      "source_kb": 9.9,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Simplified reusable constant proof from 175 to 154 lines"
     },
     "brualdi-hollingsworth-m3-k6-rainbow-trees": {
       "rel_dir": "br/brualdi-hollingsworth-m3-k6-rainbow-trees",
@@ -199687,7 +199807,7 @@
     },
     "dinitz-n3-latin-list-threshold": {
       "rel_dir": "di/dinitz-n3-latin-list-threshold",
-      "sha256": "b28abd04a7a93d9ea78500b031d5c5dd7818dae212eca563714131c4e8a0cc82",
+      "sha256": "6a9e72ddaaf20b8d63df827f83e85679de091f46ad6f162e6c2eaac3f97428eb",
       "value_exact": "3",
       "value_float": 3.0,
       "value_display": "3",
@@ -199697,13 +199817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 192,
+      "line_count": 190,
       "source_kb": 12.2,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "d71dec2a2",
+      "notes": "Simplified reusable constant proof from 182 to 180 lines"
     },
     "dioph-kloosterman-weil-const": {
       "rel_dir": "di/dioph-kloosterman-weil-const",
