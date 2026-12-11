@@ -1,0 +1,17 @@
+{
+  "slug": "b40-romanoff-odd-coverage-ratio-le-500",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "121/124",
+  "value_display": "0.97581 (121/124)",
+  "notes": "Proves exact coverage of 242 of the 248 odd integers in the locked range. Checked a structural trial-division certificate in 25-row chunks and verified with Lake and Lean 4.36 trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "94b76d70a1e98feacbbd9c12d7f3d2c9fe3014c9ccb9728a624e1e2e21b6b297",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9758064516129032
+}

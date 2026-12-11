@@ -1,0 +1,17 @@
+{
+  "slug": "b46-crocker-polignac-uncovered-odd-count-le-999",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18",
+  "value_display": "18",
+  "notes": "Exact uncovered odd count 18 from 3 through 999. Uses a structural 25-row kernel-reflexivity certificate with trial-division soundness. Lake build and Lean 4.36 trust-zero verification passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8503a546a62a3ad7f8fec46170ea862e2e3ca8e11248d9652edbccc256743c26",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 18.0
+}
