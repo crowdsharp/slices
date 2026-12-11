@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T14:28:21Z",
-  "manifest_sha256": "5189e2d6b6864f8b7606666b70bba44835c2efb9983481c3115e4b3fdbb2259e",
-  "slice_count": 11716,
+  "generated_at": "2026-12-11T14:38:41Z",
+  "manifest_sha256": "3cd99cdf5039f55d7c6e7ee634401c1c0ecb3d1039300dc903fb03d01c195b6a",
+  "slice_count": 11735,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -181865,6 +181865,46 @@
       "git_commit": "1e2a3adf9",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b78-bb1-busy-beaver": {
+      "rel_dir": "bb/b78-bb1-busy-beaver",
+      "sha256": "41bde5db382dc191895825dde6a92dacf1dbb7ca436703247f468ec200a4e434",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "The machine 1RZ0RZ is checked on the exact locked two-symbol tape for 1 steps. All transitions, the prior nonhalting state, and a written cell are certified in Lean."
+    },
+    "b78-bb2-busy-beaver": {
+      "rel_dir": "bb/b78-bb2-busy-beaver",
+      "sha256": "8347b98730d99e73406b0a76e24808427ff5f509913938c5a81ef70972d69d0e",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "The machine 1RB1LB_1LA1RZ is checked on the exact locked two-symbol tape for 6 steps. All transitions, the prior nonhalting state, and a written cell are certified in Lean."
+    },
     "b78-bb3-busy-beaver": {
       "rel_dir": "b7/b78-bb3-busy-beaver",
       "sha256": "921f853e70d303113ca20eced9d6fcb89dcf0a59012e9e6f597e9bb187c02862",
@@ -210105,6 +210145,106 @@
       "git_commit": "696c75255",
       "notes": "Simplified reusable constant proof from 728 to 712 lines"
     },
+    "opt-candes-recht-tao-2009-matrix-completion-dof-exp-1": {
+      "rel_dir": "op/opt-candes-recht-tao-2009-matrix-completion-dof-exp-1",
+      "sha256": "44681af392d587d4765c84a8a2c68a128a1fe86b4d835349f88b8f0674b7b1f6",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "opt-klartag-lehec-2024-bourgain-slicing-exp-0": {
+      "rel_dir": "op/opt-klartag-lehec-2024-bourgain-slicing-exp-0",
+      "sha256": "67e4cc56555672c54ce3b95548522f531d3130c8627c24e9942317cc3a521bd9",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "opt-mss-2015-kadison-singer-bipartite-ramanujan-deg-2": {
+      "rel_dir": "op/opt-mss-2015-kadison-singer-bipartite-ramanujan-deg-2",
+      "sha256": "80e1e91a7a951a7abc94d1e04709826786f3e3127917b2b11a4e8df79d0cae55",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "opt-nesterov-nemirovski-1994-ipm-barrier-exp-1-2": {
+      "rel_dir": "op/opt-nesterov-nemirovski-1994-ipm-barrier-exp-1-2",
+      "sha256": "d26caec3316fdeb54c11b8cf96d145e816428f818ccf3f3482e4282dae290f8b",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "opt-santos-2012-hirsch-polytope-diameter-ratio-44-43": {
+      "rel_dir": "op/opt-santos-2012-hirsch-polytope-diameter-ratio-44-43",
+      "sha256": "c7cf4f1fbf1547cdc4fd407b41343afa51a45067ae3c58126306556189b0223b",
+      "value_exact": "21/20",
+      "value_float": 1.05,
+      "value_display": "1.05 (21/20)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
     "ore-odd-harmonic-min-distinct-primes": {
       "rel_dir": "or/ore-odd-harmonic-min-distinct-primes",
       "sha256": "3575877b1a640d91bca2734bbf90dc48e23f1948068abcc7884afc4b43398c69",
@@ -222745,6 +222885,26 @@
       "git_commit": "f3f177be3",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
+    "w12-bhatia-davis-variance-cap-13-mean-10": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-13-mean-10",
+      "sha256": "7be7f330900dd2266be38968adcb98784f1e8f9dd680dcfd339020e538a7b90e",
+      "value_exact": "30",
+      "value_float": 30.0,
+      "value_display": "30",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-13-mean-6": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-13-mean-6",
       "sha256": "7cca9e19efde0cabf191607a85764cc91230d9b74ccfcdd7d1e2830f5ed3775f",
@@ -222785,6 +222945,26 @@
       "git_commit": "587a5e4d1",
       "notes": "Proves the exact mean-constrained variance bound by summing the pointwise quadratic inequality. Exact constant 42. The pinned Lean trust-zero and axiom checks passed."
     },
+    "w12-bhatia-davis-variance-cap-13-mean-9": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-13-mean-9",
+      "sha256": "ed32bf0b31b116e779d4a69a1f90cb447cf57121e1de70fbe01fbaf29ff8cb81",
+      "value_exact": "36",
+      "value_float": 36.0,
+      "value_display": "36",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-14-mean-1": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-14-mean-1",
       "sha256": "7689d2deab739a051886fb6df6e22c38b5df512582d410e69085971c0b076095",
@@ -222804,6 +222984,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "f3f177be3",
       "notes": "Proves the exact mean-constrained variance bound by summing the pointwise quadratic inequality. Exact constant 13. The pinned Lean trust-zero and axiom checks passed."
+    },
+    "w12-bhatia-davis-variance-cap-14-mean-13": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-14-mean-13",
+      "sha256": "2f074a64d96025462528acda09087199fb858a3a7810179e08bbec5de5e7c84a",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
     },
     "w12-bhatia-davis-variance-cap-14-mean-3": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-14-mean-3",
@@ -222865,6 +223065,26 @@
       "git_commit": "f3f177be3",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
+    "w12-bhatia-davis-variance-cap-15-mean-14": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-15-mean-14",
+      "sha256": "da63cb64c317d3fe3060876664d97ebc56cd0df8fa4648c35217732dfe908902",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-15-mean-2": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-15-mean-2",
       "sha256": "82c5be2d10c46e8b53d48f3320c27bcd2203b8d506332b867a9f32be7f146cfb",
@@ -222883,6 +223103,26 @@
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "03ddf7d06",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
+    "w12-bhatia-davis-variance-cap-15-mean-4": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-15-mean-4",
+      "sha256": "b7c6f482ea30eb7f51808ee137ba8247efceaeb91b540ff34d00cdf8429c679c",
+      "value_exact": "44",
+      "value_float": 44.0,
+      "value_display": "44",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
     "w12-bhatia-davis-variance-cap-15-mean-8": {
@@ -223185,6 +223425,26 @@
       "git_commit": "bf7f1dae6",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
+    "w12-bhatia-davis-variance-cap-17-mean-9": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-17-mean-9",
+      "sha256": "3d538f74056ee06fe4a67194c3408ebd4470aaf25382931f745fac4a4bec39e6",
+      "value_exact": "72",
+      "value_float": 72.0,
+      "value_display": "72",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-18-mean-1": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-18-mean-1",
       "sha256": "963dc11123be492021f700aa88fda6e490aa8b1a35828c8dee3d125e4b232ee0",
@@ -223425,6 +223685,26 @@
       "git_commit": "3630b591c",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
+    "w12-bhatia-davis-variance-cap-19-mean-6": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-19-mean-6",
+      "sha256": "a63e94b8c42b56d158ff6695ba763ee1dff3a9b869b60d41238aac8df38e69b2",
+      "value_exact": "78",
+      "value_float": 78.0,
+      "value_display": "78",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-19-mean-8": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-19-mean-8",
       "sha256": "39200b603e011affd447ffae98256f61effb2efa21953df3cb42d30b1e9be5dc",
@@ -223463,6 +223743,26 @@
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "3630b591c",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
+    "w12-bhatia-davis-variance-cap-20-mean-1": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-20-mean-1",
+      "sha256": "2b85a323af24551eede3f71a33ac6270d19f85c51a792c2007ecbe5dc5d9ff69",
+      "value_exact": "19",
+      "value_float": 19.0,
+      "value_display": "19",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
     "w12-bhatia-davis-variance-cap-20-mean-7": {
@@ -223665,6 +223965,26 @@
       "git_commit": "3630b591c",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
+    "w12-bhatia-davis-variance-cap-23-mean-12": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-23-mean-12",
+      "sha256": "2f6cdf6e36d8cf63efe63b2746c9db22dcdc5b61a6d1423548e4788b59609cbd",
+      "value_exact": "132",
+      "value_float": 132.0,
+      "value_display": "132",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-23-mean-13": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-23-mean-13",
       "sha256": "b27abae7ca29f39337ebe82deb7fb3c995e9bc97f64d38e342c93403b61ab134",
@@ -223723,6 +224043,26 @@
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "5a8c030de",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
+    "w12-bhatia-davis-variance-cap-23-mean-4": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-23-mean-4",
+      "sha256": "2c56da03d8fae83eefd79c209f007edea187fa6f6c07dc4cff068558f4d41716",
+      "value_exact": "76",
+      "value_float": 76.0,
+      "value_display": "76",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
     "w12-bhatia-davis-variance-cap-23-mean-6": {
@@ -223785,6 +224125,26 @@
       "git_commit": "03ddf7d06",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
+    "w12-bhatia-davis-variance-cap-23-mean-9": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-23-mean-9",
+      "sha256": "ad81117a4be4c623d87121c5422db23ca055c8457b11958cd9ebb7c7544fa3c7",
+      "value_exact": "126",
+      "value_float": 126.0,
+      "value_display": "126",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
     "w12-bhatia-davis-variance-cap-24-mean-1": {
       "rel_dir": "w1/w12-bhatia-davis-variance-cap-24-mean-1",
       "sha256": "4ce70e9e497510414036d9633a23c777fe325ae6f181313bd349e045b4a6947a",
@@ -223843,6 +224203,26 @@
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "03ddf7d06",
+      "notes": "Exact bound verified under Lean 4.36.0."
+    },
+    "w12-bhatia-davis-variance-cap-25-mean-4": {
+      "rel_dir": "w1/w12-bhatia-davis-variance-cap-25-mean-4",
+      "sha256": "bff92a9423a3bda873ff25afb87b36a6c7b125f903c9ad7489258ede04c83c0e",
+      "value_exact": "84",
+      "value_float": 84.0,
+      "value_display": "84",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "137f2fd7f",
       "notes": "Exact bound verified under Lean 4.36.0."
     },
     "w12-bhatia-davis-variance-cap-25-mean-9": {
