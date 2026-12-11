@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T05:17:05Z",
-  "manifest_sha256": "4d2f9a70b3c0f04594181570da86373e0435e709707d878a7efbc07f8d48cccf",
-  "slice_count": 10673,
+  "generated_at": "2026-12-11T05:26:09Z",
+  "manifest_sha256": "469f0a05de6a95e32396fca269bd12a0baf76936235bb09c07610c8c41337961",
+  "slice_count": 10700,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -116445,6 +116445,26 @@
       "git_commit": "82ec6825d",
       "notes": "Proved the locked predicate at 1324717957244747/1000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
+    "b29-sophie-germain-first-10-witness": {
+      "rel_dir": "so/b29-sophie-germain-first-10-witness",
+      "sha256": "a1415c51286b2c71c2e9716c5a67f22ede785b7a4aa4c72ada56fa1725665ac6",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 121,
+      "source_kb": 8.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b29-stern-small-odd-verified-100": {
       "rel_dir": "b2/b29-stern-small-odd-verified-100",
       "sha256": "5a036fff506757c7911971cdc0182bcd8ac2f522b087fb9c336f76b4b6007b88",
@@ -120904,6 +120924,46 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "None"
+    },
+    "b32-cunningham-chain-first-kind-len5": {
+      "rel_dir": "cu/b32-cunningham-chain-first-kind-len5",
+      "sha256": "decd002a48fa954dfb45016ff19df1fef462b07f1627c0481d45a08a6aabd421",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b32-cunningham-chain-len6-89": {
+      "rel_dir": "cu/b32-cunningham-chain-len6-89",
+      "sha256": "fce3e69d7adfc25d16e4174bd77884fe7fa3a044b9a1898b019f3fd804f361f9",
+      "value_exact": "89",
+      "value_float": 89.0,
+      "value_display": "89",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b32-divisor-max-le-1000-exact-32": {
       "rel_dir": "b3/b32-divisor-max-le-1000-exact-32",
@@ -128043,6 +128103,46 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b34-sophie-germain-count-le-1000": {
+      "rel_dir": "so/b34-sophie-germain-count-le-1000",
+      "sha256": "43d70f93e423c0ad3afd33ec90544700b2ea30bc9ea9aaf49e83225921f57c87",
+      "value_exact": "37",
+      "value_float": 37.0,
+      "value_display": "37",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 121,
+      "source_kb": 8.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b34-sophie-germain-mod30-admissible-classes": {
+      "rel_dir": "so/b34-sophie-germain-mod30-admissible-classes",
+      "sha256": "ad4a225be068001bb9679f7ea5e613569e388df9e27bbf73eac9e560059c780f",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b34-stern-first-exception-5777": {
@@ -144705,6 +144805,26 @@
       "git_commit": "df4be5c2b",
       "notes": "Proved the locked predicate at 2574877/250000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
+    "b38-cunningham-second-kind-chain-len5-p1531": {
+      "rel_dir": "cu/b38-cunningham-second-kind-chain-len5-p1531",
+      "sha256": "e1d3b8b2521e02c61f6ad20a4149a6d0b53111792f0abed2d34b58f4fe2d75d8",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b38-dickman-u2-smooth-fraction-x1000-y31-upper": {
       "rel_dir": "b3/b38-dickman-u2-smooth-fraction-x1000-y31-upper",
       "sha256": "f64bf05446f08eb53e53c8caa05dc744fd952f7f4a20355ab2891502ea8f05e8",
@@ -145144,6 +145264,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "Proved the locked predicate at 11/7 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b38-safe-primes-count-le-1000-lower": {
+      "rel_dir": "sa/b38-safe-primes-count-le-1000-lower",
+      "sha256": "e91be0662f339375b8b35198f58ddde957b86ba8d4a9398d3c0308dab5e02c84",
+      "value_exact": "25",
+      "value_float": 25.0,
+      "value_display": "25",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 121,
+      "source_kb": 8.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b38-sato-tate-central-band-density-floor": {
       "rel_dir": "b3/b38-sato-tate-central-band-density-floor",
@@ -154625,6 +154765,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b41-cunningham-chain-len6-min-end-2879": {
+      "rel_dir": "cu/b41-cunningham-chain-len6-min-end-2879",
+      "sha256": "e88757541fef4dfc6f86c6856120d745ec1463c4f9c84c7106c3b60641517c2b",
+      "value_exact": "2879",
+      "value_float": 2879.0,
+      "value_display": "2879",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b41-degree3-nonneg-trig-pole-ratio-26-9": {
       "rel_dir": "de/b41-degree3-nonneg-trig-pole-ratio-26-9",
       "sha256": "4875424b2a97a6e8ff7875e04cd9e074ca71b1f8221021c8a98a5e310fe690bd",
@@ -155164,6 +155324,26 @@
       "recorded_date": "2026-12-09",
       "git_commit": "82ec6825d",
       "notes": "Count affine points by rows in the kernel and evaluate the locked expression as a rational."
+    },
+    "b41-sophie-germain-recip-prefix-le-500": {
+      "rel_dir": "so/b41-sophie-germain-recip-prefix-le-500",
+      "sha256": "0df54a2bcee415d99731b322d7debe34c601b52abb9f22ee4d94a86f8035d95e",
+      "value_exact": "133304947/100000000",
+      "value_float": 1.33304947,
+      "value_display": "1.33305 (133304947/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 135,
+      "source_kb": 9.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b41-squarefree-max-gap-le-500": {
       "rel_dir": "b4/b41-squarefree-max-gap-le-500",
@@ -157983,6 +158163,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b45-sophie-germain-second-kind-count-le-1000": {
+      "rel_dir": "so/b45-sophie-germain-second-kind-count-le-1000",
+      "sha256": "ec41ffb74ba0309f3382aa035cf58ac39c9d36a704cff40d10dadc567817a82f",
+      "value_exact": "35",
+      "value_float": 35.0,
+      "value_display": "35",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 121,
+      "source_kb": 8.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b45-stormer-3smooth-consecutive-pairs-count-4": {
@@ -165345,6 +165545,66 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b57-binom-entropy-upper": {
+      "rel_dir": "bi/b57-binom-entropy-upper",
+      "sha256": "1439246b081b01e2f54b9316d18a5782e7678f628a803c767a21c8e6527f9a50",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 127,
+      "source_kb": 8.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Binomial mass at k is at most 1/2 since both adjacent masses are at least half its value. The case n=2, k=1 attains equality and proves optimality."
+    },
+    "b57-binom-lower-nk": {
+      "rel_dir": "bi/b57-binom-lower-nk",
+      "sha256": "c1038edde5d44b828de5e3cecd4e56615c8c2d8153106e1875d0e0126d5d48d3",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Term-by-term comparison of the two descending factorials gives the exact coefficient one."
+    },
+    "b57-binom-stirling-upper": {
+      "rel_dir": "bi/b57-binom-stirling-upper",
+      "sha256": "d7ef51792e268c6bc0e7f85e8619f73aa6f62d2463826f5ef135ca143fec87c3",
+      "value_exact": "271828182845904523537/100000000000000000000",
+      "value_float": 2.718281828459045,
+      "value_display": "2.71828",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 6.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Proves the analytic bound with exact coefficient exp 1 and packages Mathlib’s certified twenty-digit enclosure as an exact rational."
+    },
     "b57-catalan-c10-exact": {
       "rel_dir": "b5/b57-catalan-c10-exact",
       "sha256": "9aabe0f7222628a5520823962e66828c47827c8927186249577215882d16a59e",
@@ -165625,6 +165885,26 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b57-fib-zeckendorf-count": {
+      "rel_dir": "fi/b57-fib-zeckendorf-count",
+      "sha256": "c010fee67c4b1c5f37e469fc9d9ce0cdfc56f33372a79151e770f6c11b6ad5d6",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 68,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Converts Mathlib’s Zeckendorf list to a Finset while preserving its uniform index gap and exact Fibonacci sum."
+    },
     "b57-hockey-stick-identity": {
       "rel_dir": "b5/b57-hockey-stick-identity",
       "sha256": "f03f341848a2edc8d44b004b8e0d1d80b8c4a56d2eb62a5afa977a1e6b9a1338",
@@ -165644,6 +165924,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b57-hook-length-3x3": {
+      "rel_dir": "ho/b57-hook-length-3x3",
+      "sha256": "10416a94ca09069d79066c6d6bd2a95b268426de63d939258a233d0ae4246a90",
+      "value_exact": "42",
+      "value_float": 42.0,
+      "value_display": "42",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 102,
+      "source_kb": 7.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Exhibits 42 distinct base-nine encoded tableaux, checking bijectivity and row/column order on each nine-cell witness."
     },
     "b57-lucas-mod2-count": {
       "rel_dir": "b5/b57-lucas-mod2-count",
@@ -202144,6 +202444,246 @@
       "recorded_date": "2026-12-10",
       "git_commit": "0c4ccb8e0",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "erg-arnold-1967-cat-map-hyperbolic-trace-3": {
+      "rel_dir": "er/erg-arnold-1967-cat-map-hyperbolic-trace-3",
+      "sha256": "1d15ed19786c54d0050553d4198da4a6ed83e1b999bae33158467b516c94df8a",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-avila-forni-2007-weak-mixing-iet-genus-2": {
+      "rel_dir": "er/erg-avila-forni-2007-weak-mixing-iet-genus-2",
+      "sha256": "b2a12a8d95825b61416fd1d7a295180703be62a8cb868d51a083bead20648fbe",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-birkhoff-1931-maximal-ergodic-weak11-const-1": {
+      "rel_dir": "er/erg-birkhoff-1931-maximal-ergodic-weak11-const-1",
+      "sha256": "c589ab1aa5e031b3710e588d20cd8bceca144386669e3ae2f036918c5f3e6245",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-eskin-mirzakhani-2018-magic-wand-sl2r-dim-2": {
+      "rel_dir": "er/erg-eskin-mirzakhani-2018-magic-wand-sl2r-dim-2",
+      "sha256": "bdd3da0c2860926e1df807d098300360d8f5913fa32e5aca47012369b97319dd",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-herman-moser-kam-twist-smoothness-3": {
+      "rel_dir": "er/erg-herman-moser-kam-twist-smoothness-3",
+      "sha256": "5ff71b2427ad9dc9b0b761e14ba37348e477b9118d07e041169c91c044acf260",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-kaloshin-sorrentino-2018-birkhoff-ellipse-deg-2": {
+      "rel_dir": "er/erg-kaloshin-sorrentino-2018-birkhoff-ellipse-deg-2",
+      "sha256": "24246267ef97388ac61dc94c3289d5e868d4a5a8e283a05a70a378d69e99559d",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-lanford-1982-feigenbaum-delta-rigorous-46692": {
+      "rel_dir": "er/erg-lanford-1982-feigenbaum-delta-rigorous-46692",
+      "sha256": "7f60922a2bc66329c896a76d8dfa22d8fe0b34912d783fe4f422d6ecd00094fe",
+      "value_exact": "46692/10000",
+      "value_float": 4.6692,
+      "value_display": "4.6692 (46692/10000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-margulis-1975-superrigidity-rank-threshold-2": {
+      "rel_dir": "er/erg-margulis-1975-superrigidity-rank-threshold-2",
+      "sha256": "f2216603c5696a24465aca185efaa236effc3dc4547b143c9549660f1707a86f",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-poonen-1998-quadratic-rational-period-cap-3": {
+      "rel_dir": "er/erg-poonen-1998-quadratic-rational-period-cap-3",
+      "sha256": "e75ab1c4e51e06ab4cd75fff2e7b5c2718b05fc8ddaa6d665d192d7e5650c370",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-rudolph-1990-furstenberg-x2x3-entropy-floor-0": {
+      "rel_dir": "er/erg-rudolph-1990-furstenberg-x2x3-entropy-floor-0",
+      "sha256": "2a39e73c4f1f617ed6d954b9571d634469409db7f084df3cecc671035d68da20",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-sarnak-2010-mobius-disjointness-entropy-0": {
+      "rel_dir": "er/erg-sarnak-2010-mobius-disjointness-entropy-0",
+      "sha256": "8fce75bcc79306961ed962767cbbfc9e314984b01a1ac784c369709ad9769e0f",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
+    },
+    "erg-sharkovskii-li-yorke-1964-apex-period-3": {
+      "rel_dir": "er/erg-sharkovskii-li-yorke-1964-apex-period-3",
+      "sha256": "ba2003aaa5cd455ee80ad2cfad05fa1d447adfcb0601710769e8000f0cefd70b",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "17ddb2d94",
+      "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0."
     },
     "euclid-primorial-plus-one-certified-count": {
       "rel_dir": "eu/euclid-primorial-plus-one-certified-count",
