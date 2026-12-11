@@ -1,0 +1,17 @@
+{
+  "slug": "factoring-stride-r32768",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "-1352/25",
+  "value_display": "-54.08",
+  "notes": "Lean v4.36.0 --trust=0. Certifies each of the 182 ordered primes by consecutive-gap certificates, evaluates the exact rational product in chunks, and bounds its base-10 logarithm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1c10c2197d5cd07acedc2d14b7c3f5ae3b04a39a20f461a16a8c10784fb519c3",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": -54.08
+}

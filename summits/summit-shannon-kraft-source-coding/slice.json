@@ -1,0 +1,16 @@
+{
+  "slug": "summit-shannon-kraft-source-coding",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Reuses the accepted CrowdSharp Shannon–Gibbs entropy converse under albenweeks. The length ceiling gives pointwise Kraft bounds and strict expected-length inequality by a positive weighted sum. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3b8e6b388275c93efcde2a94fc8353e3cbde3cc5afb900e205ae026a17d2122b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
