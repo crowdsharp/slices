@@ -1,73 +1,85 @@
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-
-/- @donor: finite-progression-error-rationals | Transfers rational class-count variance and absolute-error envelopes to real bounds for arbitrary finite samples and moduli. -/
-section CrowdSharpDonor
-namespace CrowdSharpProgressionErrors
-open scoped BigOperators
-open Finset
-
-def residues (q : ℕ) : Finset ℕ :=
-  (Icc 1 q).filter (fun a => Nat.Coprime a q)
-
-def error (S : Finset ℕ) (q a : ℕ) : ℚ :=
-  ((S.filter (fun n => n % q = a % q)).card : ℚ) - S.card / (Nat.totient q : ℚ)
-
-theorem error_cast (S : Finset ℕ) (q a : ℕ) :
-    (error S q a : ℝ) =
-      ((S.filter (fun n => n % q = a % q)).card : ℝ) - S.card / (Nat.totient q : ℝ) := by
-  unfold error
-  push_cast
-  rfl
-
-theorem variance_cast (S Q : Finset ℕ) :
-    (∑ q ∈ Q, ∑ a ∈ residues q,
-      (((S.filter (fun n => n % q = a % q)).card : ℝ) - S.card / (Nat.totient q : ℝ)) ^ 2) =
-      ((∑ q ∈ Q, ∑ a ∈ residues q, (error S q a)^2 : ℚ) : ℝ) := by
-  push_cast
-  simp only [error_cast]
-
-def envelope (S : Finset ℕ) (q : ℕ) : ℚ :=
-  (insert 0 ((residues q).image (fun a => |error S q a|))).max' (by simp)
-
-theorem error_le_envelope (S : Finset ℕ) {q a : ℕ} (ha : a ∈ residues q) :
-    |error S q a| ≤ envelope S q := by
-  apply le_max' _ _
-  exact mem_insert_of_mem (mem_image_of_mem _ ha)
-
-theorem selected_sum_le_envelope (S Q : Finset ℕ) (f : ℕ → ℕ)
-    (hf : ∀ q ∈ Q, f q ∈ residues q) :
-    (∑ q ∈ Q, |(((S.filter (fun n => n % q = f q % q)).card : ℝ) - S.card / (Nat.totient q : ℝ))|) ≤
-      ((∑ q ∈ Q, envelope S q : ℚ) : ℝ) := by
-  have h : (∑ q ∈ Q, |error S q (f q)|) ≤ ∑ q ∈ Q, envelope S q :=
-    sum_le_sum fun q hq => error_le_envelope S (hf q hq)
-  have hcast := (Rat.cast_le (K := ℝ)).2 h
-  push_cast at hcast
-  rw [Rat.cast_sum]
-  simpa only [error_cast] using hcast
-
-example : |error ({2, 3, 5} : Finset ℕ) 4 1| ≤ envelope {2, 3, 5} 4 :=
-  error_le_envelope _ (by decide)
-
-end CrowdSharpProgressionErrors
-end CrowdSharpDonor
-/- @end_donor -/
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under slices/bd/b37-bdh-prime-progression-variance-x100-q20/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under bd/b37-bdh-prime-progression-variance-x100-q20/ (exclude .lake/) -/
 
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
+/- @donor: rational-scaled-log-enclosure | Two-sided rational bounds for logarithms via the atanh series and powers of two. -/
+section CrowdSharpDonor
+namespace CrowdSharpRationalLog
+
+/-- The first `terms` terms of the atanh expansion of the logarithm. -/
+def lower (q : ℚ) (terms : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range terms, ((q - 1) / (q + 1)) ^ (2 * i + 1) / (2 * i + 1 : ℕ)
+
+/-- The lower sum plus a geometric majorant of the remaining terms. -/
+def upper (q : ℚ) (terms : ℕ) : ℚ :=
+  lower q terms + 2 * ((q - 1) / (q + 1)) ^ (2 * terms + 1) /
+    (1 - ((q - 1) / (q + 1)) ^ 2)
+
+private theorem transform {q : ℚ} (hq : 1 ≤ q) :
+    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
+    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hden : (0 : ℝ) < (q : ℝ) + 1 := by linarith
+  refine ⟨div_nonneg (by linarith) hden.le, (div_lt_one hden).2 (by linarith), ?_⟩
+  field_simp
+  ring
+
+theorem lower_le_log {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    (lower q terms : ℝ) ≤ Real.log (q : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.sum_range_le_log_div hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold lower
+  push_cast
+  linarith only [h]
+
+theorem log_le_upper {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    Real.log (q : ℝ) ≤ (upper q terms : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.log_div_le_sum_range_add hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold upper lower
+  push_cast
+  rw [mul_div_assoc]
+  linarith only [h]
+
+theorem scaled_bounds (k terms : ℕ) {q lo hi : ℚ} (hq : 1 ≤ q)
+    (hlo : lo ≤ k * lower 2 terms + lower q terms)
+    (hhi : k * upper 2 terms + upper q terms ≤ hi) :
+    (lo : ℝ) ≤ Real.log ((2 : ℝ) ^ k * q) ∧ Real.log ((2 : ℝ) ^ k * q) ≤ hi := by
+  have hq₀ : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℚ) < 1) hq)
+  rw [Real.log_mul (by positivity) hq₀.ne', Real.log_pow]
+  have hlo' := (Rat.cast_le (K := ℝ)).2 hlo
+  have hhi' := (Rat.cast_le (K := ℝ)).2 hhi
+  push_cast at hlo' hhi'
+  have h₂ : (1 : ℚ) ≤ 2 := by norm_num
+  exact ⟨hlo'.trans (add_le_add
+      (mul_le_mul_of_nonneg_left (lower_le_log h₂ terms) (Nat.cast_nonneg k))
+      (lower_le_log hq terms)),
+    (add_le_add (mul_le_mul_of_nonneg_left (log_le_upper h₂ terms) (Nat.cast_nonneg k))
+      (log_le_upper hq terms)).trans hhi'⟩
+
+example : (0.69314718055994 : ℝ) ≤ Real.log 2 := by
+  have h : (69314718055994 / 10^14 : ℚ) ≤ lower 2 18 := by decide +kernel
+  have h' := ((Rat.cast_le (K := ℝ)).2 h).trans
+    (lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 18)
+  norm_num at h' ⊢
+  exact h'
+
+end CrowdSharpRationalLog
+end CrowdSharpDonor
+/- @end_donor -/
 
 open Classical
 
@@ -77,23 +89,35 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   (((Finset.Icc 1 20).sum (fun q => (((Finset.Icc 1 q).filter (fun a => Nat.Coprime a q)).sum (fun a => ((((Finset.Icc 2 100).filter (fun p => Nat.Prime p ∧ p % q = a % q)).card : ℝ) - (((Finset.Icc 2 100).filter Nat.Prime).card : ℝ) / (Nat.totient q : ℝ)) ^ 2))))) ≤ C * (100 * Real.log 100)
 
-private def sample : Finset ℕ := {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97}
-set_option maxRecDepth 4096 in
-private theorem sample_eq : (Finset.Icc 2 100).filter Nat.Prime = sample := by
-  decide +kernel
-private theorem log100_lower : (4605170185/1000000000:ℝ) ≤ Real.log 100 := by
-  rw [show (100:ℝ) = 10*10 by norm_num, Real.log_mul (by norm_num) (by norm_num), Real.log_ten_eq]
-  linarith only [Real.log_two_gt_d9, Real.log_five_gt_d9]
+end SharpBounds
 
-theorem target_bound : target_pred (927324277/5000000000) := by
+namespace SharpBounds
+
+private def varianceRat : ℚ :=
+  ∑ q ∈ Finset.Icc 1 20, ∑ a ∈ (Finset.Icc 1 q).filter (fun a => Nat.Coprime a q),
+    (((((Finset.Icc 2 100).filter (fun p => Nat.Prime p ∧ p % q = a % q)).card : ℕ) : ℚ) -
+      (((Finset.Icc 2 100).filter Nat.Prime).card : ℚ) / (Nat.totient q : ℚ)) ^ 2
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1600000 in
+private theorem varianceRat_eq : varianceRat = 12299 / 144 := by
+  decide +kernel
+
+theorem target_bound : target_pred 0.185464855311 := by
+  have hv := congrArg (fun q : ℚ => (q : ℝ)) varianceRat_eq
+  unfold varianceRat at hv
+  push_cast at hv
   unfold target_pred
-  simp_rw [← Finset.filter_filter, sample_eq]
-  have hv := CrowdSharpProgressionErrors.variance_cast sample (Finset.Icc 1 20)
-  change (∑ q ∈ Finset.Icc 1 20, ∑ a ∈ CrowdSharpProgressionErrors.residues q, _) ≤ _
-  rw [hv, show (∑ q ∈ Finset.Icc 1 20, ∑ a ∈ CrowdSharpProgressionErrors.residues q,
-      (CrowdSharpProgressionErrors.error sample q a)^2 : ℚ) = (12299/144:ℚ) by decide +kernel]
-  push_cast
-  linarith only [log100_lower]
+  rw [hv]
+  have hl : ((4.60517018598808 : ℝ)) ≤ Real.log 100 := by
+    have h := (CrowdSharpRationalLog.scaled_bounds 6 20
+      (q := 25/16) (lo := 4.60517018598808) (hi := 4.60517018598810)
+      (by norm_num) (by decide +kernel) (by decide +kernel)).1
+    convert h using 1 <;> norm_num
+  calc
+    (12299 / 144 : ℝ) ≤ 0.185464855311 * (100 * 4.60517018598808) := by norm_num
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left hl (by norm_num)) (by norm_num)
 
 end SharpBounds
 

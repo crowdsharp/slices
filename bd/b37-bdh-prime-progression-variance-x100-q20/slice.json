@@ -1,17 +1,17 @@
 {
   "slug": "b37-bdh-prime-progression-variance-x100-q20",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "927324277/5000000000",
-  "value_display": "0.18546 (927324277/5000000000)",
-  "notes": "Sharpens the accepted finite discrepancy donor record #30215 with the same exact rational error numerator and a tighter normalization. The shared donor handles arbitrary samples and moduli.",
+  "value_exact": "185464855311/1000000000000",
+  "value_display": "0.185464855311",
+  "notes": "Verified the exact finite variance 12299/144, then normalized it with the reused rational logarithm enclosure.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e438ba972e0b1d929cdcf8776764440f309d867fcee98e481d07a5ae5d0aeac8",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "033718af5f858a205686e82b1b4c899b6fecf93ba65eaa7ab5fcd3aa1a9ee7fc",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.1854648554
+  "value_float": 0.185464855311
 }
