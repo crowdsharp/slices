@@ -1,0 +1,17 @@
+{
+  "slug": "b71-beta-half-half-pi",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "157079632679489661923/50000000000000000000",
+  "value_display": "3.14159265358979323846",
+  "notes": "The locked Gamma quotient is exactly π. Mathlib certifies the submitted 20-decimal rational lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fcc586db14352e859fae38fce0aefef38f5027c9e693203d9d4d0180bb73018a",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.141592653589793
+}
