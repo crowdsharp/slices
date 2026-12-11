@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:27:45Z",
-  "manifest_sha256": "958142740b80a2507ff369d3be78b4745915aa3f6b2ae005c2389f6b2da4ecc0",
-  "slice_count": 12028,
+  "generated_at": "2026-12-11T22:29:57Z",
+  "manifest_sha256": "784c2b871ea2d30105304e395d5a767827ee524b05e460ee6fdbb90e9fc8be30",
+  "slice_count": 12029,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -99187,7 +99187,7 @@
     },
     "b24-catalan-euler-32-23": {
       "rel_dir": "ca/b24-catalan-euler-32-23",
-      "sha256": "c3a446603820e2591cd65fd3cfbfe0dad08fee223165ed44bb17673aaf5c2802",
+      "sha256": "8397b34260a297c7b3f84afbaa24a5970488b0de55abdebac2367d95ca604185",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -99197,17 +99197,17 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2292,
-      "source_kb": 85.42,
+      "line_count": 2274,
+      "source_kb": 84.78,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Exact Euler square-cube classification, adapted from cadamcat/catalan-lean4 (7088db731e4c3e30f865ab0cb6d7c7b361571249), Apache-2.0, with a Lean 4.36 port."
+      "notes": "Simplified reusable proof from 2280 to 2262 lines (83464 to 82800 bytes). Refactors CrowdSharp record #32554 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-catalan-ko-chao-no-x2": {
       "rel_dir": "ca/b24-catalan-ko-chao-no-x2",
-      "sha256": "20d1d82e11531313944a047f1e2d438d6cc89ff53dd300b9035b5638cb78f17b",
+      "sha256": "f73eb3f4fe22245468cea92deca21b295b0a9e9b7ab2dcaeeed41ab0012a1882",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -99217,17 +99217,17 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2306,
-      "source_kb": 86.03,
+      "line_count": 2288,
+      "source_kb": 85.38,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Ko Chao classification restricts the solutions to the singleton (3,2,3). Credits cadamcat/catalan-lean4, Apache-2.0, commit 7088db731e4c3e30f865ab0cb6d7c7b361571249."
+      "notes": "Simplified reusable proof from 2294 to 2276 lines (84077 to 83413 bytes). Refactors CrowdSharp record #32557 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-catalan-lebesgue-no-y2": {
       "rel_dir": "ca/b24-catalan-lebesgue-no-y2",
-      "sha256": "2f29560aa4bb2a1f7a0ec57d3d8298a45660fcc6f56bc386501bb25f8e545cce",
+      "sha256": "fb7c702996bbf221d58884d0482a28e20b132969f7d299c91069317bd5104fd1",
       "value_exact": "0",
       "value_float": 0.0,
       "value_display": "0",
@@ -99237,13 +99237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2290,
-      "source_kb": 85.41,
+      "line_count": 2272,
+      "source_kb": 84.74,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Lebesgue exclusion for odd prime exponents via Gaussian integer normalization and multiplicity. Credits cadamcat/catalan-lean4, Apache-2.0, commit 7088db731e4c3e30f865ab0cb6d7c7b361571249."
+      "notes": "Simplified reusable proof from 2278 to 2260 lines (83419 to 82755 bytes). Refactors CrowdSharp record #32556 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-congruent-number-1-not-fermat": {
       "rel_dir": "co/b24-congruent-number-1-not-fermat",
@@ -240564,6 +240564,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b77-koszul-complex-n4-euler": {
+      "rel_dir": "ko/b77-koszul-complex-n4-euler",
+      "sha256": "16f97e1638a5b0b403d41433cd31955f08f4f4ea48f5df5a2d81919f3dc29964",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.45,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
