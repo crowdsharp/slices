@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "203866219/125000000",
-  "value_display": "1.63093 (1630929752/1000000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "1630929753571457437/1000000000000000000",
+  "value_display": "1.630929753571457437",
+  "notes": "Reuses the verified Kushilevitz 6-bit witness. Mathlib odd Taylor-series bounds at 1/3 and 1/2 and exact rational arithmetic certify a sharper lower bound within 1e-18 of log(6)/log(3).",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2c8551d5d44e023e94ecff1d061aae74aa9fa5a331ea1cd06e37a82d44e0e457",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0593ed5ad55753a8534057ab44bfd148335a6cd3302093d7c178b70536c9c546",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.630929752
+  "value_float": 1.6309297535714575
 }

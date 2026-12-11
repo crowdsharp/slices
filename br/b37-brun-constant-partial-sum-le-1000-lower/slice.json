@@ -2,16 +2,16 @@
   "slug": "b37-brun-constant-partial-sum-le-1000-lower",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1518032463559/1000000000000",
-  "value_display": "1.51803",
-  "notes": "Simplified reusable constant proof from 150 to 88 lines",
+  "value_exact": "289727844677230951674328324519671053099749060227664564158027470697817134185697406678243338281801455859479887855358576654475913061114067421999675884313670407772/190857476129236656474568798111487404644877300851671758298731841876722162936763618260858518623939482283450421978932728735524913023500376921453969050177757338655",
+  "value_display": "1.518032463559590988534",
+  "notes": "Checks the complete list of 35 twin-prime starts through 998 and sums their reciprocals exactly.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7f94ab00da343164281695367dff2a63dd6385c1d0c2634ac32caaabb6e84e4b",
+  "proof_sha256": "77fdbd01833057b35cb583d0cbc04b26c70395f363cb205a1d0d6ec722bedf35",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.518032463559
+  "value_float": 1.518032463559591
 }

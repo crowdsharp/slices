@@ -198,10 +198,10 @@ def TwinPrimeConstantC2WidthBound (W : ℝ) : Prop :=
       Filter.atTop (nhds C₂) ∧
     (lo : ℝ) ≤ C₂ ∧ C₂ ≤ (hi : ℝ) ∧ (hi : ℝ) - (lo : ℝ) ≤ W
 
-theorem target_bound : TwinPrimeConstantC2WidthBound (1/1000000) := by
+theorem target_bound : TwinPrimeConstantC2WidthBound (1/1000000000000000000000000) := by
   unfold TwinPrimeConstantC2WidthBound
   have h := CrowdSharpEulerProduct.reciprocal_square_window Nat.Prime
-    (fun i => 1 - (((i : ℝ) - 1) ^ 2)⁻¹) 3 2000000 (by decide) 1 1 (1/1000000)
+    (fun i => 1 - (((i : ℝ) - 1) ^ 2)⁻¹) 3 2000000000000000000000000 (by decide) 1 1 (1/1000000000000000000000000)
     (by norm_num) (by norm_num) ?_ ?_ ?_ (by norm_num)
   · simpa only [one_mul] using h
   · intro i _ hi

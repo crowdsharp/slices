@@ -1,0 +1,17 @@
+{
+  "slug": "b37-lehmer-dual-totient-divisibility-count-1000",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "A verified structural totient computation checks all composite n from 4 to 1000. The exact qualifying list is 15 and 255.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "254e6e950f3104e00c0286579725c010234617193b35a07a2832da599ce1efe6",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

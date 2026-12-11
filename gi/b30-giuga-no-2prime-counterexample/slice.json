@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "27",
-  "value_display": "27",
-  "notes": "The locked strong condition forces at least 27 factors by the reciprocal deficit and a mod-3 restriction.",
+  "value_exact": "200",
+  "value_display": "200",
+  "notes": "Reuses the certified five-prime split and integer-rounded reciprocal caps. The added reduction excludes n = 2 and n = 3 using primality.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8db06ef8335732cf2c57e253bd5a8689df6f8439ab1ddc1211dc89a83420bdf2",
+  "proof_sha256": "ff452cd8d516b6dbd58e4817bb65c55c824828f0a2f9c96d19ade3af5b5e3385",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 27.0
+  "value_float": 200.0
 }

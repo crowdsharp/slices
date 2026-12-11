@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "27",
-  "value_display": "27",
-  "notes": "An odd strong Giuga candidate has at least 27 prime factors. If 3 divides the candidate, all other factors are 2 modulo 3; otherwise every factor is at least 5. Each case has an exact reciprocal bound below one for at most 26 factors.",
+  "value_exact": "200",
+  "value_display": "200",
+  "notes": "Splits on divisibility by 3, 5, 7, 11, and 13. A prime divisor excludes other factors congruent to 1 modulo it, and certified integer-rounded reciprocal caps rule out 199 factors in every case.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "225f7f3fdbfacf6479d51d1cfda603c734252ca9f8efcc2777f662c7582f7ec3",
+  "proof_sha256": "ec516e25cdd7e702e4d54281e897d2c38670ec86097ed507e63a57e620970922",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 27.0
+  "value_float": 200.0
 }

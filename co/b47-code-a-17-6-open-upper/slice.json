@@ -1,0 +1,17 @@
+{
+  "slug": "b47-code-a-17-6-open-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "340",
+  "value_display": "340",
+  "notes": "First Lean slice at the literature bound 340. Uses a 341-word odd subcode, four Delsarte character sums and the far-distance inequality disclosed at https://aeb.win.tue.nl/codes/lpdetail.html. Standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "679f88353ca3a4b1fb19043ed298f8ecb369026aecfbc93d814c4318aa504e6e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 340.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b28-n2-plus-1-squarefree-density",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/1000000",
+  "value_display": "1e-06 (1/1000000)",
+  "notes": "Certifies that the natural density exists using periodic finite sieves and the vanishing prime-counting ratio. The locked rational endpoints are existential, with width at most 1/1000000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6e8f3ad247fc5383b0067a2b361c3a81ceaeb7e85cd9319882eae6824eac4d88",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-06
+}

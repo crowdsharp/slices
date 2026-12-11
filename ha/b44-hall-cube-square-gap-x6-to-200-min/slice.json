@@ -1,0 +1,17 @@
+{
+  "slug": "b44-hall-cube-square-gap-x6-to-200-min",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Checks the nearest three square candidates for each cube and uses monotonicity for all other squares. The value 7 is attained at x = 32 and y = 181.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "66513edf04d56c5e592e656ef73f1845349d71cb964635b1eeb6fa0c75293763",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}
