@@ -1,0 +1,17 @@
+{
+  "slug": "b57-binom-entropy-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Binomial mass at k is at most 1/2 since both adjacent masses are at least half its value. The case n=2, k=1 attains equality and proves optimality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "88f9437363b92026711568e25eb353c8743ecafe5bcf1b5932664c874ad346ee",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

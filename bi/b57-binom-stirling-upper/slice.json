@@ -1,0 +1,17 @@
+{
+  "slug": "b57-binom-stirling-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "271828182845904523537/100000000000000000000",
+  "value_display": "2.71828",
+  "notes": "Proves the analytic bound with exact coefficient exp 1 and packages Mathlib’s certified twenty-digit enclosure as an exact rational.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ac1332ccf66ac9c64ced802e60e21b2d9b4c73a4543bea4d0f0cb2115edf137c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.718281828459045
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-bsc-noise-capacity",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4,18872187/100000000",
+  "value_display": "(1/4, 18872187/100000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e2b23d889dc049a2be62014c9adc8fe5bf984ec25194926b72b37436d6e72574",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1/4",
+  "y_exact": "18872187/100000000"
+}
