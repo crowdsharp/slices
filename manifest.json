@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T17:17:11Z",
-  "manifest_sha256": "ab308d339203f6c2a40afef17dd3fad7b6f93ccd5fd5673a5fe9f0a78fffdca3",
+  "generated_at": "2026-12-11T17:29:33Z",
+  "manifest_sha256": "620b45323cc5a6f0e38c77dc314ff9db78778fde2ba477a78d5f5918ea612e86",
   "slice_count": 11897,
   "summit_slice_count": 2,
   "slices": {
@@ -137366,24 +137366,24 @@
       "notes": "Two disjoint copies of the intersecting 10-triple family used in the six-point challenge. The full 20-member construction is checked by the Lean kernel."
     },
     "b36-ternary-divisor-sum-n100-normalized-upper": {
-      "rel_dir": "b3/b36-ternary-divisor-sum-n100-normalized-upper",
-      "sha256": "a288f17df92fe318a5231f2721c15bd5bf884dbfa3d4957ce6120f8eece40d7e",
-      "value_exact": "69361951606/100000000000",
-      "value_float": 0.69361951606,
-      "value_display": "0.69362 (69361951606/100000000000)",
+      "rel_dir": "te/b36-ternary-divisor-sum-n100-normalized-upper",
+      "sha256": "2b61b3b1b798a1261c7904b7c1c2d43546c7c41cfe98adc419304b0286082cec",
+      "value_exact": "693619515761/1000000000000",
+      "value_float": 0.693619515761,
+      "value_display": "0.693619515761",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 154,
-      "source_kb": 10.01,
+      "line_count": 221,
+      "source_kb": 12.98,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Adapts accepted albenweeks donor record 30310. Uses the exact finite divisor numerator and a tighter certified normalization."
+      "notes": "Sharpened the accepted exact counting proof with a tighter kernel-certified rational logarithm enclosure. Adapted from accepted CrowdSharp record #32606 by ChubbyChaCha."
     },
     "b36-weak-giuga-second-composite-858-gap": {
       "rel_dir": "we/b36-weak-giuga-second-composite-858-gap",
@@ -149986,24 +149986,24 @@
       "notes": "None"
     },
     "b39-dirichlet-divisor-dyadic-difference-n200-upper": {
-      "rel_dir": "b3/b39-dirichlet-divisor-dyadic-difference-n200-upper",
-      "sha256": "b8897688dae43e0da1e1e94117a074694d0c7bf9c423de4b6fc49171ec3b7c48",
-      "value_exact": "79517745/100000000",
-      "value_float": 0.79517745,
-      "value_display": "0.79517745 (all 10 ≤ N ≤ 200)",
+      "rel_dir": "di/b39-dirichlet-divisor-dyadic-difference-n200-upper",
+      "sha256": "704f62830b0d81754f0c6a1daaa9ff42307f16d917544fb43d73d28bb9e1d633",
+      "value_exact": "1242464757/1562500000",
+      "value_float": 0.79517744448,
+      "value_display": "0.795177444480",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 101,
-      "source_kb": 7.97,
+      "line_count": 186,
+      "source_kb": 11.65,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Rewrites both divisor sums as exact floor sums, checks both endpoints of a certified interval for log 2 with squared integer inequalities, and transfers them to the locked real bound."
+      "notes": "Reused the accepted dyadic divisor-count identity with a structural list sum and tighter two-sided rational bounds on log 2. Adapted from accepted CrowdSharp record #3039 by CrazyChao."
     },
     "b39-dusart-pn-second-term-coeff-n6-to-200": {
       "rel_dir": "du/b39-dusart-pn-second-term-coeff-n6-to-200",
