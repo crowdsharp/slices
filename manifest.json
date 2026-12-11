@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:20:50Z",
-  "manifest_sha256": "cd6cc59777182735a8751ab336892472450545d1fe5b87576401b3616ac7401a",
-  "slice_count": 10509,
+  "generated_at": "2026-12-11T02:24:43Z",
+  "manifest_sha256": "379e91680bc1e688b6ececa39fd9968c9c94ce88e5b7bf7011d538195ece7b04",
+  "slice_count": 10510,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -73967,7 +73967,7 @@
     },
     "b19-lpw-exp-gamma-width": {
       "rel_dir": "lp/b19-lpw-exp-gamma-width",
-      "sha256": "9df1afa3632073fe150e2b52d18d32d3571d8afb0b2d0d148bfcc0ab3e3ddd33",
+      "sha256": "34a40b1cae05bb204398f73ef26aec8e5f1abf4f616e5c162978b317423c2c69",
       "value_exact": "28/10^15",
       "value_float": 2.8e-14,
       "value_display": "2.8e-14 (explicit rational endpoints)",
@@ -73977,13 +73977,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 808,
-      "source_kb": 37.8,
+      "line_count": 807,
+      "source_kb": 37.6,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-07",
-      "git_commit": "683e374d2",
-      "notes": "Using the Euler–Mascheroni enclosure from albenweeks and the CrowdSharp donor at 4b755b8, bound exp by rational Taylor certificates. The endpoints are 1.781072417990180 and 1.781072417990208. Built locally on Lean 4.36.0, standard axioms only."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "696c75255",
+      "notes": "Simplified reusable constant proof from 798 to 797 lines"
     },
     "b19-overholt-brocard-abc-eps": {
       "rel_dir": "ov/b19-overholt-brocard-abc-eps",
@@ -93667,7 +93667,7 @@
     },
     "b22-aliquot-geom-mean-ratio": {
       "rel_dir": "al/b22-aliquot-geom-mean-ratio",
-      "sha256": "b3e0a41cb9145007c6b0a7030b0201b9d2f500a519f0bc8b71f96b91b3a096fd",
+      "sha256": "2785d27faad501e64a69a61bc4445a268fef4b627c9968dce93491b399225be0",
       "value_exact": "60727/62500",
       "value_float": 0.971632,
       "value_display": "0.971632",
@@ -93677,13 +93677,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 743,
-      "source_kb": 50.0,
+      "line_count": 737,
+      "source_kb": 49.6,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
-      "git_commit": "0c4ccb8e0",
-      "notes": "A rational majorant for log(x-1) with fourth-order contact at x=2 reduces the problem to two coprime moments of capped prime powers through 199. The omitted tail is controlled by an even-input divisor-sum average and a telescoping reciprocal-square estimate."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "696c75255",
+      "notes": "Simplified reusable constant proof from 733 to 727 lines"
     },
     "b22-amicable-min-odd-prime-factors": {
       "rel_dir": "am/b22-amicable-min-odd-prime-factors",
@@ -123324,6 +123324,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b33-semiprime-count-le-100-exact": {
+      "rel_dir": "se/b33-semiprime-count-le-100-exact",
+      "sha256": "85c5a19c7c407c8022ee7313fa2512050801161579babc8c488031fa4128cb85",
+      "value_exact": "59",
+      "value_float": 59.0,
+      "value_display": "59",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 34,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "696c75255",
+      "notes": "Proved the locked predicate at 59 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b33-sierpinski-7prime-covering-size": {
       "rel_dir": "b3/b33-sierpinski-7prime-covering-size",
@@ -203807,7 +203827,7 @@
     },
     "omega-distinct-primes-robin": {
       "rel_dir": "om/omega-distinct-primes-robin",
-      "sha256": "67f7ac2daef3e82688640b3d9a524836db8b22b61b10901348db8c9a19c9a030",
+      "sha256": "c4ec7ae55b677db6c4b2ea43586fe1f406330afe8f2a77912b824c794e475eb8",
       "value_exact": "1384012741/1000000000",
       "value_float": 1.384012741,
       "value_display": "1.38401 (1384012741/1000000000)",
@@ -203817,13 +203837,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 738,
-      "source_kb": 44.1,
+      "line_count": 722,
+      "source_kb": 43.1,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Certified the global bound 1.384012741 using the first 18 primes and a uniform primorial-growth argument. A checked witness at n = 223092870 gives C > 1.38401274. Lean 4.36.0, trust 0."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "696c75255",
+      "notes": "Simplified reusable constant proof from 728 to 712 lines"
     },
     "ore-odd-harmonic-min-distinct-primes": {
       "rel_dir": "or/ore-odd-harmonic-min-distinct-primes",
