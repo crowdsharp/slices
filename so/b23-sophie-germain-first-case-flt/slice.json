@@ -1,0 +1,17 @@
+{
+  "slug": "b23-sophie-germain-first-case-flt",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Formalizes Sophie Germain's classical auxiliary-prime proof. Power extraction uses the odd geometric cofactor and the reduction modulo 2p+1 forces a contradictory p-th power residue.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5714794f6da51c79983569c09d1634bfdcd196a1c9d8e6d0d0697bf83c831ad1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}

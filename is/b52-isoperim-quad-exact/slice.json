@@ -1,0 +1,17 @@
+{
+  "slug": "b52-isoperim-quad-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/16",
+  "value_display": "0.0625 (1/16)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6e776ec8f5e3e8145d0eebe718b0a46b33b34733361a6be273d9d5baa960fc01",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0625
+}

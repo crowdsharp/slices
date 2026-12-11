@@ -468,75 +468,47 @@ private theorem cutoffScore7 : blockTotal (giugaWeight 100000000 1500 39 [3, 5] 
   change blockTotal w 0 1500 = 86210025
   have h0 : blockTotal w 0 100 = 74382906 := by decide +kernel
   have h100 : blockTotal w 100 100 = 4930382 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 79313288 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 2303836 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 81617124 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1283647 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 82900771 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 776683 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 83677454 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 900775 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 84578229 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 515643 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 85093872 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   have h700 : blockTotal w 700 100 = 261843 := by decide +kernel
-  have e700 : blockTotal w 0 800 = blockTotal w 0 700 + blockTotal w 700 100 :=
-    blockTotal_append w 0 700 100
   have s800 : blockTotal w 0 800 = 85355715 := by
-    rw [e700, s700, h700]
+    rw [blockTotal_append w 0 700 100, s700, h700]
   have h800 : blockTotal w 800 100 = 309019 := by decide +kernel
-  have e800 : blockTotal w 0 900 = blockTotal w 0 800 + blockTotal w 800 100 :=
-    blockTotal_append w 0 800 100
   have s900 : blockTotal w 0 900 = 85664734 := by
-    rw [e800, s800, h800]
+    rw [blockTotal_append w 0 800 100, s800, h800]
   have h900 : blockTotal w 900 100 = 188922 := by decide +kernel
-  have e900 : blockTotal w 0 1000 = blockTotal w 0 900 + blockTotal w 900 100 :=
-    blockTotal_append w 0 900 100
   have s1000 : blockTotal w 0 1000 = 85853656 := by
-    rw [e900, s900, h900]
+    rw [blockTotal_append w 0 900 100, s900, h900]
   have h1000 : blockTotal w 1000 100 = 116672 := by decide +kernel
-  have e1000 : blockTotal w 0 1100 = blockTotal w 0 1000 + blockTotal w 1000 100 :=
-    blockTotal_append w 0 1000 100
   have s1100 : blockTotal w 0 1100 = 85970328 := by
-    rw [e1000, s1000, h1000]
+    rw [blockTotal_append w 0 1000 100, s1000, h1000]
   have h1100 : blockTotal w 1100 100 = 101553 := by decide +kernel
-  have e1100 : blockTotal w 0 1200 = blockTotal w 0 1100 + blockTotal w 1100 100 :=
-    blockTotal_append w 0 1100 100
   have s1200 : blockTotal w 0 1200 = 86071881 := by
-    rw [e1100, s1100, h1100]
+    rw [blockTotal_append w 0 1100 100, s1100, h1100]
   have h1200 : blockTotal w 1200 100 = 91896 := by decide +kernel
-  have e1200 : blockTotal w 0 1300 = blockTotal w 0 1200 + blockTotal w 1200 100 :=
-    blockTotal_append w 0 1200 100
   have s1300 : blockTotal w 0 1300 = 86163777 := by
-    rw [e1200, s1200, h1200]
+    rw [blockTotal_append w 0 1200 100, s1200, h1200]
   have h1300 : blockTotal w 1300 100 = 31647 := by decide +kernel
-  have e1300 : blockTotal w 0 1400 = blockTotal w 0 1300 + blockTotal w 1300 100 :=
-    blockTotal_append w 0 1300 100
   have s1400 : blockTotal w 0 1400 = 86195424 := by
-    rw [e1300, s1300, h1300]
+    rw [blockTotal_append w 0 1300 100, s1300, h1300]
   have h1400 : blockTotal w 1400 100 = 14601 := by decide +kernel
-  have e1400 : blockTotal w 0 1500 = blockTotal w 0 1400 + blockTotal w 1400 100 :=
-    blockTotal_append w 0 1400 100
   have s1500 : blockTotal w 0 1500 = 86210025 := by
-    rw [e1400, s1400, h1400]
+    rw [blockTotal_append w 0 1400 100, s1400, h1400]
   exact s1500
 
 set_option maxRecDepth 12000 in
@@ -546,35 +518,23 @@ private theorem cutoffScore13 : blockTotal (giugaWeight 100000000 700 27 [3, 11]
   change blockTotal w 0 700 = 71380752
   have h0 : blockTotal w 0 100 = 61087958 := by decide +kernel
   have h100 : blockTotal w 100 100 = 6169300 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 67257258 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 2239062 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 69496320 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 864758 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 70361078 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 630472 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 70991550 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 340328 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 71331878 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 48874 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 71380752 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   exact s700
 
 set_option maxRecDepth 12000 in
@@ -584,30 +544,20 @@ private theorem cutoffScore15 : blockTotal (giugaWeight 100000000 600 25 [3] [5,
   change blockTotal w 0 600 = 66472464
   have h0 : blockTotal w 0 100 = 57063714 := by decide +kernel
   have h100 : blockTotal w 100 100 = 5907401 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 62971115 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 2024781 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 64995896 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 838524 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 65834420 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 511997 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 66346417 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 126047 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 66472464 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   exact s600
 
 set_option maxRecDepth 12000 in
@@ -617,100 +567,62 @@ private theorem cutoffScore18 : blockTotal (giugaWeight 100000000 2000 45 [5, 7,
   change blockTotal w 0 2000 = 90015008
   have h0 : blockTotal w 0 100 = 69518373 := by decide +kernel
   have h100 : blockTotal w 100 100 = 7713011 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 77231384 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3451565 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 80682949 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 2538371 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 83221320 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 1539353 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 84760673 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 1181673 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 85942346 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 749056 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 86691402 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   have h700 : blockTotal w 700 100 = 751357 := by decide +kernel
-  have e700 : blockTotal w 0 800 = blockTotal w 0 700 + blockTotal w 700 100 :=
-    blockTotal_append w 0 700 100
   have s800 : blockTotal w 0 800 = 87442759 := by
-    rw [e700, s700, h700]
+    rw [blockTotal_append w 0 700 100, s700, h700]
   have h800 : blockTotal w 800 100 = 611488 := by decide +kernel
-  have e800 : blockTotal w 0 900 = blockTotal w 0 800 + blockTotal w 800 100 :=
-    blockTotal_append w 0 800 100
   have s900 : blockTotal w 0 900 = 88054247 := by
-    rw [e800, s800, h800]
+    rw [blockTotal_append w 0 800 100, s800, h800]
   have h900 : blockTotal w 900 100 = 386687 := by decide +kernel
-  have e900 : blockTotal w 0 1000 = blockTotal w 0 900 + blockTotal w 900 100 :=
-    blockTotal_append w 0 900 100
   have s1000 : blockTotal w 0 1000 = 88440934 := by
-    rw [e900, s900, h900]
+    rw [blockTotal_append w 0 900 100, s900, h900]
   have h1000 : blockTotal w 1000 100 = 406001 := by decide +kernel
-  have e1000 : blockTotal w 0 1100 = blockTotal w 0 1000 + blockTotal w 1000 100 :=
-    blockTotal_append w 0 1000 100
   have s1100 : blockTotal w 0 1100 = 88846935 := by
-    rw [e1000, s1000, h1000]
+    rw [blockTotal_append w 0 1000 100, s1000, h1000]
   have h1100 : blockTotal w 1100 100 = 302774 := by decide +kernel
-  have e1100 : blockTotal w 0 1200 = blockTotal w 0 1100 + blockTotal w 1100 100 :=
-    blockTotal_append w 0 1100 100
   have s1200 : blockTotal w 0 1200 = 89149709 := by
-    rw [e1100, s1100, h1100]
+    rw [blockTotal_append w 0 1100 100, s1100, h1100]
   have h1200 : blockTotal w 1200 100 = 267780 := by decide +kernel
-  have e1200 : blockTotal w 0 1300 = blockTotal w 0 1200 + blockTotal w 1200 100 :=
-    blockTotal_append w 0 1200 100
   have s1300 : blockTotal w 0 1300 = 89417489 := by
-    rw [e1200, s1200, h1200]
+    rw [blockTotal_append w 0 1200 100, s1200, h1200]
   have h1300 : blockTotal w 1300 100 = 96957 := by decide +kernel
-  have e1300 : blockTotal w 0 1400 = blockTotal w 0 1300 + blockTotal w 1300 100 :=
-    blockTotal_append w 0 1300 100
   have s1400 : blockTotal w 0 1400 = 89514446 := by
-    rw [e1300, s1300, h1300]
+    rw [blockTotal_append w 0 1300 100, s1300, h1300]
   have h1400 : blockTotal w 1400 100 = 208456 := by decide +kernel
-  have e1400 : blockTotal w 0 1500 = blockTotal w 0 1400 + blockTotal w 1400 100 :=
-    blockTotal_append w 0 1400 100
   have s1500 : blockTotal w 0 1500 = 89722902 := by
-    rw [e1400, s1400, h1400]
+    rw [blockTotal_append w 0 1400 100, s1400, h1400]
   have h1500 : blockTotal w 1500 100 = 100705 := by decide +kernel
-  have e1500 : blockTotal w 0 1600 = blockTotal w 0 1500 + blockTotal w 1500 100 :=
-    blockTotal_append w 0 1500 100
   have s1600 : blockTotal w 0 1600 = 89823607 := by
-    rw [e1500, s1500, h1500]
+    rw [blockTotal_append w 0 1500 100, s1500, h1500]
   have h1600 : blockTotal w 1600 100 = 115941 := by decide +kernel
-  have e1600 : blockTotal w 0 1700 = blockTotal w 0 1600 + blockTotal w 1600 100 :=
-    blockTotal_append w 0 1600 100
   have s1700 : blockTotal w 0 1700 = 89939548 := by
-    rw [e1600, s1600, h1600]
+    rw [blockTotal_append w 0 1600 100, s1600, h1600]
   have h1700 : blockTotal w 1700 100 = 53053 := by decide +kernel
-  have e1700 : blockTotal w 0 1800 = blockTotal w 0 1700 + blockTotal w 1700 100 :=
-    blockTotal_append w 0 1700 100
   have s1800 : blockTotal w 0 1800 = 89992601 := by
-    rw [e1700, s1700, h1700]
+    rw [blockTotal_append w 0 1700 100, s1700, h1700]
   have h1800 : blockTotal w 1800 100 = 14572 := by decide +kernel
-  have e1800 : blockTotal w 0 1900 = blockTotal w 0 1800 + blockTotal w 1800 100 :=
-    blockTotal_append w 0 1800 100
   have s1900 : blockTotal w 0 1900 = 90007173 := by
-    rw [e1800, s1800, h1800]
+    rw [blockTotal_append w 0 1800 100, s1800, h1800]
   have h1900 : blockTotal w 1900 100 = 7835 := by decide +kernel
-  have e1900 : blockTotal w 0 2000 = blockTotal w 0 1900 + blockTotal w 1900 100 :=
-    blockTotal_append w 0 1900 100
   have s2000 : blockTotal w 0 2000 = 90015008 := by
-    rw [e1900, s1900, h1900]
+    rw [blockTotal_append w 0 1900 100, s1900, h1900]
   exact s2000
 
 set_option maxRecDepth 12000 in
@@ -720,50 +632,32 @@ private theorem cutoffScore19 : blockTotal (giugaWeight 100000000 1000 32 [5, 7]
   change blockTotal w 0 1000 = 79971195
   have h0 : blockTotal w 0 100 = 64178680 := by decide +kernel
   have h100 : blockTotal w 100 100 = 7649953 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 71828633 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 2951565 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 74780198 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 2207859 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 76988057 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 1215086 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 78203143 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 798617 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 79001760 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 446766 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 79448526 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   have h700 : blockTotal w 700 100 = 301357 := by decide +kernel
-  have e700 : blockTotal w 0 800 = blockTotal w 0 700 + blockTotal w 700 100 :=
-    blockTotal_append w 0 700 100
   have s800 : blockTotal w 0 800 = 79749883 := by
-    rw [e700, s700, h700]
+    rw [blockTotal_append w 0 700 100, s700, h700]
   have h800 : blockTotal w 800 100 = 177902 := by decide +kernel
-  have e800 : blockTotal w 0 900 = blockTotal w 0 800 + blockTotal w 800 100 :=
-    blockTotal_append w 0 800 100
   have s900 : blockTotal w 0 900 = 79927785 := by
-    rw [e800, s800, h800]
+    rw [blockTotal_append w 0 800 100, s800, h800]
   have h900 : blockTotal w 900 100 = 43410 := by decide +kernel
-  have e900 : blockTotal w 0 1000 = blockTotal w 0 900 + blockTotal w 900 100 :=
-    blockTotal_append w 0 900 100
   have s1000 : blockTotal w 0 1000 = 79971195 := by
-    rw [e900, s900, h900]
+    rw [blockTotal_append w 0 900 100, s900, h900]
   exact s1000
 
 set_option maxRecDepth 12000 in
@@ -773,45 +667,29 @@ private theorem cutoffScore22 : blockTotal (giugaWeight 100000000 900 31 [5, 13]
   change blockTotal w 0 900 = 76825553
   have h0 : blockTotal w 0 100 = 60039850 := by decide +kernel
   have h100 : blockTotal w 100 100 = 8826316 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 68866166 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3147754 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 72013920 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 2204515 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 74218435 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 1205831 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 75424266 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 631674 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 76055940 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 450353 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 76506293 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   have h700 : blockTotal w 700 100 = 245825 := by decide +kernel
-  have e700 : blockTotal w 0 800 = blockTotal w 0 700 + blockTotal w 700 100 :=
-    blockTotal_append w 0 700 100
   have s800 : blockTotal w 0 800 = 76752118 := by
-    rw [e700, s700, h700]
+    rw [blockTotal_append w 0 700 100, s700, h700]
   have h800 : blockTotal w 800 100 = 73435 := by decide +kernel
-  have e800 : blockTotal w 0 900 = blockTotal w 0 800 + blockTotal w 800 100 :=
-    blockTotal_append w 0 800 100
   have s900 : blockTotal w 0 900 = 76825553 := by
-    rw [e800, s800, h800]
+    rw [blockTotal_append w 0 800 100, s800, h800]
   exact s900
 
 set_option maxRecDepth 12000 in
@@ -821,35 +699,23 @@ private theorem cutoffScore23 : blockTotal (giugaWeight 100000000 700 27 [5] [3,
   change blockTotal w 0 700 = 69979569
   have h0 : blockTotal w 0 100 = 54881110 := by decide +kernel
   have h100 : blockTotal w 100 100 = 8844211 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 63725321 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 2798548 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 66523869 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1968448 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 68492317 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 939501 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 69431818 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 410005 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 69841823 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 137746 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 69979569 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   exact s700
 
 set_option maxRecDepth 12000 in
@@ -859,40 +725,26 @@ private theorem cutoffScore24 : blockTotal (giugaWeight 100000000 800 29 [7, 11,
   change blockTotal w 0 800 = 73760815
   have h0 : blockTotal w 0 100 = 57899498 := by decide +kernel
   have h100 : blockTotal w 100 100 = 8663895 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 66563393 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3508911 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 70072304 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1624739 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 71697043 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 1074003 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 72771046 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 616646 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 73387692 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 294756 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 73682448 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   have h700 : blockTotal w 700 100 = 78367 := by decide +kernel
-  have e700 : blockTotal w 0 800 = blockTotal w 0 700 + blockTotal w 700 100 :=
-    blockTotal_append w 0 700 100
   have s800 : blockTotal w 0 800 = 73760815 := by
-    rw [e700, s700, h700]
+    rw [blockTotal_append w 0 700 100, s700, h700]
   exact s800
 
 set_option maxRecDepth 12000 in
@@ -902,35 +754,23 @@ private theorem cutoffScore25 : blockTotal (giugaWeight 100000000 700 27 [7, 11]
   change blockTotal w 0 700 = 68969881
   have h0 : blockTotal w 0 100 = 52966950 := by decide +kernel
   have h100 : blockTotal w 100 100 = 9510626 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 62477576 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3276770 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 65754346 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1622800 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 67377146 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 960452 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 68337598 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 493387 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 68830985 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 138896 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 68969881 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   exact s700
 
 set_option maxRecDepth 12000 in
@@ -940,35 +780,23 @@ private theorem cutoffScore26 : blockTotal (giugaWeight 100000000 700 27 [7, 13]
   change blockTotal w 0 700 = 70663814
   have h0 : blockTotal w 0 100 = 55236835 := by decide +kernel
   have h100 : blockTotal w 100 100 = 8755695 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 63992530 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3276770 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 67269300 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1854887 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 69124187 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 973382 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 70097569 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 420219 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 70517788 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   have h600 : blockTotal w 600 100 = 146026 := by decide +kernel
-  have e600 : blockTotal w 0 700 = blockTotal w 0 600 + blockTotal w 600 100 :=
-    blockTotal_append w 0 600 100
   have s700 : blockTotal w 0 700 = 70663814 := by
-    rw [e600, s600, h600]
+    rw [blockTotal_append w 0 600 100, s600, h600]
   exact s700
 
 set_option maxRecDepth 12000 in
@@ -978,30 +806,20 @@ private theorem cutoffScore27 : blockTotal (giugaWeight 100000000 600 25 [7] [3,
   change blockTotal w 0 600 = 65187307
   have h0 : blockTotal w 0 100 = 50149532 := by decide +kernel
   have h100 : blockTotal w 100 100 = 9441719 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 59591251 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 2967253 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 62558504 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1698192 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 64256696 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 746741 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 65003437 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 183870 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 65187307 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   exact s600
 
 set_option maxRecDepth 12000 in
@@ -1011,30 +829,20 @@ private theorem cutoffScore28 : blockTotal (giugaWeight 100000000 600 25 [11, 13
   change blockTotal w 0 600 = 65687024
   have h0 : blockTotal w 0 100 = 49879434 := by decide +kernel
   have h100 : blockTotal w 100 100 = 9718877 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 59598311 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3715469 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 63313780 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1435334 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 64749114 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 779590 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 65528704 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 158320 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 65687024 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   exact s600
 
 set_option maxRecDepth 12000 in
@@ -1044,25 +852,17 @@ private theorem cutoffScore29 : blockTotal (giugaWeight 100000000 500 23 [11] [3
   change blockTotal w 0 500 = 59401148
   have h0 : blockTotal w 0 100 = 44606397 := by decide +kernel
   have h100 : blockTotal w 100 100 = 10119165 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 54725562 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3182125 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 57907687 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1154814 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 59062501 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 338647 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 59401148 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   exact s500
 
 set_option maxRecDepth 12000 in
@@ -1072,30 +872,20 @@ private theorem cutoffScore30 : blockTotal (giugaWeight 100000000 600 25 [13] [3
   change blockTotal w 0 600 = 64021191
   have h0 : blockTotal w 0 100 = 47419151 := by decide +kernel
   have h100 : blockTotal w 100 100 = 10054723 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 57473874 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3715469 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 61189343 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1772625 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 62961968 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 900903 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 63862871 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   have h500 : blockTotal w 500 100 = 158320 := by decide +kernel
-  have e500 : blockTotal w 0 600 = blockTotal w 0 500 + blockTotal w 500 100 :=
-    blockTotal_append w 0 500 100
   have s600 : blockTotal w 0 600 = 64021191 := by
-    rw [e500, s500, h500]
+    rw [blockTotal_append w 0 500 100, s500, h500]
   exact s600
 
 set_option maxRecDepth 12000 in
@@ -1105,25 +895,17 @@ private theorem cutoffScore31 : blockTotal (giugaWeight 100000000 500 23 [] [3, 
   change blockTotal w 0 500 = 57468643
   have h0 : blockTotal w 0 100 = 42079446 := by decide +kernel
   have h100 : blockTotal w 100 100 = 10421677 := by decide +kernel
-  have e100 : blockTotal w 0 200 = blockTotal w 0 100 + blockTotal w 100 100 :=
-    blockTotal_append w 0 100 100
   have s200 : blockTotal w 0 200 = 52501123 := by
-    rw [e100, h0, h100]
+    rw [blockTotal_append w 0 100 100, h0, h100]
   have h200 : blockTotal w 200 100 = 3182125 := by decide +kernel
-  have e200 : blockTotal w 0 300 = blockTotal w 0 200 + blockTotal w 200 100 :=
-    blockTotal_append w 0 200 100
   have s300 : blockTotal w 0 300 = 55683248 := by
-    rw [e200, s200, h200]
+    rw [blockTotal_append w 0 200 100, s200, h200]
   have h300 : blockTotal w 300 100 = 1392103 := by decide +kernel
-  have e300 : blockTotal w 0 400 = blockTotal w 0 300 + blockTotal w 300 100 :=
-    blockTotal_append w 0 300 100
   have s400 : blockTotal w 0 400 = 57075351 := by
-    rw [e300, s300, h300]
+    rw [blockTotal_append w 0 300 100, s300, h300]
   have h400 : blockTotal w 400 100 = 393292 := by decide +kernel
-  have e400 : blockTotal w 0 500 = blockTotal w 0 400 + blockTotal w 400 100 :=
-    blockTotal_append w 0 400 100
   have s500 : blockTotal w 0 500 = 57468643 := by
-    rw [e400, s400, h400]
+    rw [blockTotal_append w 0 400 100, s400, h400]
   exact s500
 
 set_option maxHeartbeats 800000 in

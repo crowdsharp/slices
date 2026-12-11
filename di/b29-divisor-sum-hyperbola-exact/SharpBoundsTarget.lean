@@ -1,14 +1,5 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.NumberTheory.Divisors
 
 /- @donor: dirichlet-harmonic-log-remainders | Two-sided logarithm, harmonic, and natural-division remainder bounds for arbitrary cutoffs -/
 section CrowdSharpDonor
@@ -616,8 +607,8 @@ def target_pred (C : ℝ) : Prop :=
 
 theorem target_bound : target_pred 1 := by
   refine ⟨by norm_num, Real.eulerMascheroniConstant, ?_, ?_⟩
-  · change Filter.Tendsto (fun m => CrowdSharpDivisorRemainder.harmonicReal m - Real.log (m : ℝ)) _ _
-    simpa only [CrowdSharpDivisorRemainder.harmonicReal_eq] using Real.tendsto_harmonic_sub_log
+  · simpa only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
+      using Real.tendsto_harmonic_sub_log
 
   · intro n hn
     simpa only [one_mul] using CrowdSharpDivisorRemainder.remainder n hn
