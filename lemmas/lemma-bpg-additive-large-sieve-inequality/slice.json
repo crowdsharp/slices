@@ -2,15 +2,15 @@
   "slug": "lemma-bpg-additive-large-sieve-inequality",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Adapts the CrowdSharp-verified Montgomery–Vaughan coefficient-one large sieve, with frenzyMath/FormalPantheon BV donors, using the rounded representative distance on UnitAddCircle. Exact locked N + 1/delta bound, Lean 4.36.0 trust-zero.",
+  "notes": "Simplified reusable proof from 2781 to 2769 lines (112809 to 112264 bytes). Refactors CrowdSharp record #2936 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7fd1f672b0b0a07f6ac9de0d526ee5945d821c15072e817ba635e560341d57fd",
+  "proof_sha256": "6e482c575cf1a9799c30dfc693e6d23e83213c317871f9dfde7fad97e4d5cdc9",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

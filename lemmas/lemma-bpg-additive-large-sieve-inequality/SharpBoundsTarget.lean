@@ -1,18 +1,6 @@
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Matrix.Hermitian
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Data.ZMod.Units
 import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
