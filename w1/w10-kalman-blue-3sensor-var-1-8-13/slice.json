@@ -1,0 +1,17 @@
+{
+  "slug": "w10-kalman-blue-3sensor-var-1-8-13",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "104/125",
+  "value_display": "0.832 (104/125)",
+  "notes": "Exact reciprocal of the sum of three sensor precisions, verified under Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2028d1906ce8922d54d9cc6bdf7f211acf8bd552cca24ebce180f85dd456f01c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.832
+}

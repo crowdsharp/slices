@@ -1,0 +1,17 @@
+{
+  "slug": "w12-frank-wolfe-primal-gap-d1-l4-k1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/3",
+  "value_display": "1.66667 (5/3)",
+  "notes": "Proves the scaled primal-gap recurrence by induction and telescoping. Exact constant 5/3. The pinned Lean trust-zero and axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "868b895d7a53155fa0d827016ff073808109e4a236687449436465cc9c9da8cd",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.6666666666666667
+}
