@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:28:00Z",
-  "manifest_sha256": "4b7a1d1eab0f5bf0be3df9e7ddb352ea67ccd157070e62faf76f3527fb7ed2ec",
-  "slice_count": 11853,
+  "generated_at": "2026-12-11T16:33:09Z",
+  "manifest_sha256": "33c0d2af3268363c5ce3c19b9fa0466f907b8a1226e34f7ba941f4de0fd46342",
+  "slice_count": 11854,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237064,6 +237064,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 210 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "expdb-bombieri-vinogradov-explicit": {
+      "rel_dir": "ex/expdb-bombieri-vinogradov-explicit",
+      "sha256": "4e8219e16a124d3b38aca82d47a1d3a17701ee12764a087ffd122dd4c57d3461",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55452,
+      "source_kb": 2309.66,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Formalizes the classical weighted Bombieri–Vinogradov level 1/2 for the exact real-cutoff lock. Reuses the verified weighted theorem underlying CrowdSharp record 31537. The endpoint transfer controls the real versus natural center by one per modulus, absorbs that discrepancy into the logarithmic saving, and covers the bounded initial range separately."
     }
   },
   "summit_slices": {
