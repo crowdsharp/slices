@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:31:52Z",
-  "manifest_sha256": "59955daa6866b8ead8f612bd8f7424bee4afff7191d93a118df6e415935a8357",
-  "slice_count": 11996,
+  "generated_at": "2026-12-11T21:37:00Z",
+  "manifest_sha256": "9dd1e39b791c163a587970bf9c68cf77300cf04efce89c2e0c626e6910c7ef23",
+  "slice_count": 11997,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -239924,6 +239924,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Ports the Apache-2.0 q-series proof at e8c905a0f6b3e7ddcb32fefeea79f7bf51ef3b10 and identifies its indexed partition count with Mathlib's locked count."
+    },
+    "b87-unique-games-alphabet": {
+      "rel_dir": "un/b87-unique-games-alphabet",
+      "sha256": "7f52330f2a0137d266335437cd169d13280c2a984267e62479c34492f19570db",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 106,
+      "source_kb": 7.36,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
