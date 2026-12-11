@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T05:11:59Z",
-  "manifest_sha256": "bf19fbbc1e5e1f90f28b0d64bd569c6297e3aed73229780e59147affd58c39db",
-  "slice_count": 10672,
+  "generated_at": "2026-12-11T05:17:05Z",
+  "manifest_sha256": "4d2f9a70b3c0f04594181570da86373e0435e709707d878a7efbc07f8d48cccf",
+  "slice_count": 10673,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -131923,6 +131923,26 @@
       "contributor": "albenweeks",
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b35-hundredth-prime-p100-exact-541": {
+      "rel_dir": "hu/b35-hundredth-prime-p100-exact-541",
+      "sha256": "cee5e18d5442806199d26424ce6badee62054ba3429b523256cad24dc6b158a9",
+      "value_exact": "541",
+      "value_float": 541.0,
+      "value_display": "541",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 95,
+      "source_kb": 7.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "e25d0306a",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
