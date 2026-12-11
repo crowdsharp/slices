@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:43:24Z",
-  "manifest_sha256": "f62400075850843befd0fc2fa321d1d10d094ad922fa99774bb566a95e01c2b2",
-  "slice_count": 11856,
+  "generated_at": "2026-12-11T16:49:51Z",
+  "manifest_sha256": "3534c6871bb35df989592a7a84e367e581b1111273d812069a95bfb255530e58",
+  "slice_count": 11857,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237124,6 +237124,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Leech–Sloane's dimension-nine construction, coordinate order from spherical-codes.org/data/9/306. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0."
+    },
+    "b49-kissing-d10-lower": {
+      "rel_dir": "ki/b49-kissing-d10-lower",
+      "sha256": "8d185cae5ee2e4aacffcd9cce5004b9b2ef35e85933fed3460852c8ab0909d47",
+      "value_exact": "510",
+      "value_float": 510.0,
+      "value_display": "510",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1014,
+      "source_kb": 42.85,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Ganzhinov's dimension-ten configuration (arXiv:2207.08266), using coordinates from spherical-codes.org/data/10/510. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0."
     }
   },
   "summit_slices": {
