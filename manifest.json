@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T03:19:55Z",
-  "manifest_sha256": "a1a8f637a0158c6b1a76a9f21297fdb8e697042c7164e8062ef5d1a68ad2a948",
-  "slice_count": 10546,
+  "generated_at": "2026-12-11T03:25:59Z",
+  "manifest_sha256": "8da5d5cea1e9de1001ee266e0a94f9e2bb4254f41368acff0a7c09e8cca000c9",
+  "slice_count": 10550,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -117487,7 +117487,7 @@
     },
     "b31-andrica-prefix-le-1000": {
       "rel_dir": "an/b31-andrica-prefix-le-1000",
-      "sha256": "c1ea15c080124f1b7cfcc67b612859bee41c8e1f2f2f1da2c48678f3dc568dbf",
+      "sha256": "5da0a463db03de3ad970a42b087b991ee043a08a359d16d783a5aa5443e74077",
       "value_exact": "670874/1000000",
       "value_float": 0.670874,
       "value_display": "0.67087 (670874/1000000)",
@@ -117497,13 +117497,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 215,
-      "source_kb": 12.8,
+      "line_count": 206,
+      "source_kb": 12.7,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "None"
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Simplified reusable constant proof from 205 to 196 lines"
     },
     "b31-bertrand-two-primes-x11": {
       "rel_dir": "b3/b31-bertrand-two-primes-x11",
@@ -117984,6 +117984,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "508a2509d",
       "notes": "Proved the locked predicate at 158070671986249 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b31-pell-small-d-solvability-prefix": {
+      "rel_dir": "pe/b31-pell-small-d-solvability-prefix",
+      "sha256": "8955baf4d85d9483e0980be9f9895378af58a7647d59307de0215cacf30c7505",
+      "value_exact": "1000000",
+      "value_float": 1000000.0,
+      "value_display": "1000000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Proved the locked predicate at 1000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b31-piltz-d3-sum-exact-n50": {
       "rel_dir": "b3/b31-piltz-d3-sum-exact-n50",
@@ -120327,7 +120347,7 @@
     },
     "b32-artin-max-least-prim-root-le-100": {
       "rel_dir": "ar/b32-artin-max-least-prim-root-le-100",
-      "sha256": "3a0d489bcc5ccbd914012185453b9c476c19bb93f94f62b087f90733517e391c",
+      "sha256": "1e028bb5dc261d00f2f3361b9b75b44bf80cdfbc1427c3aeaea6ccd66b7f445c",
       "value_exact": "7",
       "value_float": 7.0,
       "value_display": "7",
@@ -120337,13 +120357,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 227,
-      "source_kb": 14.7,
+      "line_count": 202,
+      "source_kb": 13.8,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Simplified reusable constant proof from 217 to 192 lines"
     },
     "b32-bessel-orthogonality-const-1": {
       "rel_dir": "b3/b32-bessel-orthogonality-const-1",
@@ -143625,6 +143645,26 @@
       "git_commit": "0c4ccb8e0",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b38-bhaskara-negative-pell-d61-log-floor": {
+      "rel_dir": "bh/b38-bhaskara-negative-pell-d61-log-floor",
+      "sha256": "637a3771c1d049569b9e7d03be31f45fcc35699db7d5955b1ad23436aa76c546",
+      "value_exact": "2574877/250000",
+      "value_float": 10.299508,
+      "value_display": "10.29951 (2574877/250000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 399,
+      "source_kb": 20.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Proved the locked predicate at 2574877/250000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b38-dickman-u2-smooth-fraction-x1000-y31-upper": {
       "rel_dir": "b3/b38-dickman-u2-smooth-fraction-x1000-y31-upper",
       "sha256": "f64bf05446f08eb53e53c8caa05dc744fd952f7f4a20355ab2891502ea8f05e8",
@@ -154405,6 +154445,26 @@
       "git_commit": "82ec6825d",
       "notes": "The exact sum of squared divisor counts through 100 is 3046."
     },
+    "b42-richaud-degert-nonprincipal-d10-min": {
+      "rel_dir": "ri/b42-richaud-degert-nonprincipal-d10-min",
+      "sha256": "8265de25e2497279c60e8b6dc306b0c4962e9c57e64284023790e1adb6f50078",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 36,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Proved the locked predicate at 10 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b42-robin-omega-primorial-30030-ratio": {
       "rel_dir": "b4/b42-robin-omega-primorial-30030-ratio",
       "sha256": "a15d6c8e3c9b2561b64f7e2f9f10ef57e976ce13cff669031a07e258e4746b2e",
@@ -156304,6 +156364,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "None"
+    },
+    "b45-yokoi-first-prime-discriminant-class-gt1-229": {
+      "rel_dir": "yo/b45-yokoi-first-prime-discriminant-class-gt1-229",
+      "sha256": "332b6908a3d6548961212e22c1112e406361a854386b51c257e5c6c6f12106fe",
+      "value_exact": "229",
+      "value_float": 229.0,
+      "value_display": "229",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 36,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Proved the locked predicate at 229 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b46-alaoglu-erdos-superabundant-count-le-1000": {
       "rel_dir": "al/b46-alaoglu-erdos-superabundant-count-le-1000",
@@ -198567,7 +198647,7 @@
     },
     "catalan-constant-g-width": {
       "rel_dir": "ca/catalan-constant-g-width",
-      "sha256": "6ba03f37b00a35f57938eaa21d771b51d96e3f4f735f815c2cc34a8b60446561",
+      "sha256": "ef4105ff775902b5ea16cb9581fb608b3261062a7a04a2de03dd1c7782731690",
       "value_exact": "1/200000000000000",
       "value_float": 5e-15,
       "value_display": "5e-15",
@@ -198577,13 +198657,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 227,
-      "source_kb": 13.3,
+      "line_count": 224,
+      "source_kb": 13.1,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-06",
-      "git_commit": "d6826e75e",
-      "notes": "Certifies the rational interval [0.915965594177217, 0.915965594177222] for the locked alternating series. Uses 48 Euler transformation steps, positive Gamma moments, and a kernel-checked rational difference table. Locally verified on Lean v4.36.0 with --trust=0 and only standard axioms."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Simplified reusable constant proof from 217 to 214 lines"
     },
     "cayley-reflector-lipschitz-const": {
       "rel_dir": "ca/cayley-reflector-lipschitz-const",
@@ -203407,7 +203487,7 @@
     },
     "lpf-telescoping-stage3": {
       "rel_dir": "lpf-telescoping-stage3",
-      "sha256": "1d85094617fe85d98d68f550e3e70acf146a289146ae6d5ae8d656c33850a911",
+      "sha256": "ce3fbea4fcdd85a64e4f60e305f3fe0ae33caa1949dd62a70b8acee8ebba8ada",
       "value_exact": "-16/35",
       "value_float": -0.45714285714285713,
       "value_display": "-0.457143 (-16/35)",
@@ -203415,15 +203495,15 @@
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 3,
-      "lean_file_count": 1,
-      "line_count": 224,
-      "source_kb": 13.6,
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 230,
+      "source_kb": 13.9,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-04",
-      "git_commit": "4b755b856",
-      "notes": ""
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "df4be5c2b",
+      "notes": "Simplified reusable constant proof from 224 to 220 lines"
     },
     "lsmooth-optimal-stepsize-drop-factor": {
       "rel_dir": "ls/lsmooth-optimal-stepsize-drop-factor",
