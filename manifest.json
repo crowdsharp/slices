@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T18:40:07Z",
-  "manifest_sha256": "514121da416e89cae69938196e58cab660f2217f01660a2378a3d5746e5f0da8",
-  "slice_count": 11900,
+  "generated_at": "2026-12-11T18:45:14Z",
+  "manifest_sha256": "3a05cc1aabcbd951818ed12d7de2565abf25263ba9cb9eb0087dd4f42bee33f7",
+  "slice_count": 11907,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238004,6 +238004,146 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Locally kernel-checked distinctness and every pair completion for the published 512-point witness. Coordinate source: https://github.com/google-deepmind/funsearch/blob/main/cap_set/n8_size512.txt"
+    },
+    "b37-fibonacci-congruent-5-minimal-denom-upper": {
+      "rel_dir": "fi/b37-fibonacci-congruent-5-minimal-denom-upper",
+      "sha256": "0a9096a7e7218dd11911e66727c5f890845115ef28969c16163c7ce07d029472",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 5.12,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The witness uses numerators 9, 40 and 41 over denominator 6. Lean certifies the right-triangle and area equations and the denominator upper bound."
+    },
+    "b44-tunnell-even-ternary-n6-zero-count": {
+      "rel_dir": "tu/b44-tunnell-even-ternary-n6-zero-count",
+      "sha256": "98d64ede080e5983017eef314ca9602e9753def51b00262c0d61d7e5efc17066",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 53,
+      "source_kb": 5.77,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The verified count in the locked integer box is zero. For each possible x and y, the equation is impossible modulo 8 regardless of z."
+    },
+    "b40-tunnell-odd-ternary-n5-zero-count": {
+      "rel_dir": "tu/b40-tunnell-odd-ternary-n5-zero-count",
+      "sha256": "76641d04968c1d76cb583c04a10fe8710efcb921ac81a5a6508bec4126cda48d",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 53,
+      "source_kb": 5.77,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The verified count in the locked integer box is zero. For each possible x and y, the equation is impossible modulo 8 regardless of z."
+    },
+    "b30-heegner-prime-generating-run-19": {
+      "rel_dir": "he/b30-heegner-prime-generating-run-19",
+      "sha256": "66722d194f1834aeb6a18362be0a696bb4293d02dac064b7128d96e5ccafc836",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 4.47,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b44-cohen-lenstra-c2-euler-prefix-16-upper": {
+      "rel_dir": "co/b44-cohen-lenstra-c2-euler-prefix-16-upper",
+      "sha256": "e70121e879f5f708c282cea78911369fdf383d243553251162ac7a85bd758c3a",
+      "value_exact": "25157374981998228022475852722520640286875/87112285931760246646623899502532662132736",
+      "value_float": 0.2887925016880553,
+      "value_display": "0.28879",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 7.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 25157374981998228022475852722520640286875/87112285931760246646623899502532662132736 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b25-cohen-lenstra-c3-width": {
+      "rel_dir": "co/b25-cohen-lenstra-c3-width",
+      "sha256": "d0bb8afc38b72915f9e68314bd3d2c90dde9ace8be3e7e6e5e66e195661ad0f6",
+      "value_exact": "1/10000000000000000000",
+      "value_float": 1e-19,
+      "value_display": "1e-19 (1/10000000000000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 107,
+      "source_kb": 7.99,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1/10000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b28-cohen-lenstra-c5-width": {
+      "rel_dir": "co/b28-cohen-lenstra-c5-width",
+      "sha256": "07d5ea06cfa79956af340f70fde6cf409fc361fd3968b4836f0a52008c95daa6",
+      "value_exact": "1/100000000000000000000000",
+      "value_float": 1e-23,
+      "value_display": "1e-23 (1/100000000000000000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 114,
+      "source_kb": 8.35,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1/100000000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
