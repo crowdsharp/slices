@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:57:35Z",
-  "manifest_sha256": "559c29ed7d9c75516ee3d5f55f3be340ecf194db66b0a815941340c3e923cbba",
-  "slice_count": 12007,
+  "generated_at": "2026-12-11T22:02:57Z",
+  "manifest_sha256": "15e5aea74d05645326c4f361d0846a2be4a9a90a6d62af6c2bff09874143c17b",
+  "slice_count": 12013,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240144,6 +240144,126 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 69314718055994530941/100000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b31-fermat-f6-factor-274177": {
+      "rel_dir": "fe/b31-fermat-f6-factor-274177",
+      "sha256": "83e3a635f95632b9c155e7e0d94f8ecb2b416abeb119b4075c05ca3aee3317b4",
+      "value_exact": "274177",
+      "value_float": 274177.0,
+      "value_display": "274177",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.15,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Landry's prime factor 274177 certifies that F₆ is composite."
+    },
+    "b31-fermat-first-five-primes-count": {
+      "rel_dir": "fe/b31-fermat-first-five-primes-count",
+      "sha256": "f341ab32dc4dc5c3a61f26bce678fd8a70e141fd1124604ce6b5c9f8db6bb4e1",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.19,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The five Fermat numbers at indices 0 through 4 are prime by exact closed arithmetic."
+    },
+    "b28-fermat-euler-f5-factor": {
+      "rel_dir": "fe/b28-fermat-euler-f5-factor",
+      "sha256": "846efbaef3e7a1557ff22fc7ed5aadbd19b0c8e7ec580d15ff67c9d6e6570a7b",
+      "value_exact": "641",
+      "value_float": 641.0,
+      "value_display": "641",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.19,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Euler's prime factor 641 certifies that F₅ is composite."
+    },
+    "b24-fermat-lucas-divisor-form": {
+      "rel_dir": "fe/b24-fermat-lucas-divisor-form",
+      "sha256": "e782faf5bbd2238353805cf2429469010d7b8d8b10b77d59f17ce724a7ed6247",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.23,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Mathlib’s Fermat factor theorem gives p = k·2^(n+2)+1, hence the required divisibility."
+    },
+    "b34-euler-f5-smallest-prime-factor-641": {
+      "rel_dir": "eu/b34-euler-f5-smallest-prime-factor-641",
+      "sha256": "37feb74456345cb92fe7120e73ffbf1039f85456fe520f71c553e9e05a330294",
+      "value_exact": "641",
+      "value_float": 641.0,
+      "value_display": "641",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.64,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Lucas’s factor restriction leaves four nontrivial candidates below 641. Exact arithmetic excludes all four and verifies 641 as a prime factor."
+    },
+    "b24-fermat-pepin-primality-test": {
+      "rel_dir": "fe/b24-fermat-pepin-primality-test",
+      "sha256": "23710dd49be3a9317e2f5d4f9bbf1db923b6aa522d55e1e59ba6b9f9b15ae53c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.77,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Combines Mathlib’s Pépin sufficiency theorem with Euler’s criterion and quadratic reciprocity to prove necessity for every n≥1."
     }
   },
   "summit_slices": {
