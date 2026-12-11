@@ -4,6 +4,7 @@
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b46-voronoi-divisor-remainder-cube-root-n200-upper/ (or sharded slices/vo/b46-voronoi-divisor-remainder-cube-root-n200-upper/; exclude .lake/) -/
 
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 -- From the CrowdSharp Euler–Mascheroni enclosure, ChebyshevLogCertificate.lean.
 section
@@ -770,7 +771,16 @@ end SharpBounds
 namespace SharpBounds
 open JacobsthalLean JacobsthalFormal
 
-private def total (n : ℕ) := ∑ k ∈ Finset.Icc 1 n, k.divisors.card
+private def total (n : ℕ) := ((List.range' 1 n).map (fun d => n / d)).sum
+
+private theorem floor_total (n : ℕ) :
+    (∑ k ∈ Finset.Icc 1 n, k.divisors.card) = total n := by
+  have hI : Finset.Ioc 0 n = Finset.Icc 1 n := by ext; simp; omega
+  have hsum : (∑ d ∈ Finset.Icc 1 n, n / d) = total n := by
+    rw [Nat.Icc_eq_range']
+    simp [total]
+  simpa only [hI, ArithmeticFunction.sigma_zero_apply, hsum] using
+    ArithmeticFunction.sum_Ioc_sigma0_eq_sum_div n
 
 -- Distances from both ends of the logarithm enclosure, in units of 10⁻¹⁸.
 private def upperGap (n d : ℕ) (v : NIV) : ℤ :=
@@ -783,7 +793,7 @@ private def check (n : ℕ) : Bool :=
   match sharpLogPosNat n with
   | none => false
   | some v =>
-    let limit : ℤ := n * 1818422550000000000 ^ 3
+    let limit : ℤ := n * 1818422548319000000 ^ 3
     decide (upperGap n (total n) v ^ 3 ≤ limit ∧ lowerGap n (total n) v ^ 3 ≤ limit)
 
 set_option maxRecDepth 4000 in
@@ -791,7 +801,7 @@ set_option maxHeartbeats 3200000 in
 private theorem checks : (List.range 200).all (fun i => check (i+1)) = true := by
   decide +kernel
 
-theorem target_bound : target_pred (181842255 / 100000000) := by
+theorem target_bound : target_pred (1.818422548319) := by
   intro n hn
   obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hn
   have hn' : 0 < (n : ℝ) := by exact_mod_cast h1
@@ -809,8 +819,8 @@ theorem target_bound : target_pred (181842255 / 100000000) := by
       norm_num
     have hr0 : 0 < r := Real.rpow_pos_of_pos hn' _
     have odd3 : Odd (3:ℕ) := by decide
-    have cubebound (z : ℤ) (hz : z ^ 3 ≤ (n : ℤ) * 1818422550000000000 ^ 3) :
-        (z : ℝ) ≤ 1818422550000000000 * r := by
+    have cubebound (z : ℤ) (hz : z ^ 3 ≤ (n : ℤ) * 1818422548319000000 ^ 3) :
+        (z : ℝ) ≤ 1818422548319000000 * r := by
       apply odd3.pow_le_pow.mp
       rw [mul_pow, hr, mul_comm]
       exact_mod_cast hz
@@ -823,6 +833,7 @@ theorem target_bound : target_pred (181842255 / 100000000) := by
     norm_num [ivScale] at hlo hhi
     obtain ⟨hglo,hghi⟩ := BrunTitchmarsh.euler_gamma_bounds47
     apply (div_le_iff₀ hr0).mpr
+    rw [floor_total]
     change |(total n : ℝ) - n * (Real.log n + 2 * Real.eulerMascheroniConstant - 1)| ≤ _ * r
     apply abs_le.mpr
     constructor

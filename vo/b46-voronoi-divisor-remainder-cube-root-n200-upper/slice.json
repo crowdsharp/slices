@@ -2,16 +2,16 @@
   "slug": "b46-voronoi-divisor-remainder-cube-root-n200-upper",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "36368451/20000000",
-  "value_display": "1.81842255 (all integers from 1 through 200)",
-  "notes": "Simplified reusable constant proof from 847 to 836 lines",
+  "value_exact": "1818422548319/1000000000000",
+  "value_display": "1.818422548319",
+  "notes": "Tightened the cubic rational certificate, reusing the accepted Euler constant enclosure and a quotient-list representation of the summatory divisor count.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "85daad6222fe6de013a15f54d4442c9bc4d3c53e074ae2b75a03146e5aadee42",
+  "proof_sha256": "909f7d400f043f8ca3467ecfde147b19ae685c9ca267c8fa69fd4381ddd49b5e",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.81842255
+  "value_float": 1.818422548319
 }

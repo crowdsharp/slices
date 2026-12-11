@@ -183,20 +183,20 @@ private theorem log_bounds (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 202) :
 private def remainderOK (n : ℕ) : Bool := decide (
   0 ≤ logLo n ∧
   (countTuples 2 n : ℚ) - (n:ℚ)*(logLo n)^2/2 ≤
-    (19962/15625)*(n:ℚ)*logLo (n+2) ∧
+    (12775679/10000000)*(n:ℚ)*logLo (n+2) ∧
   (n:ℚ)*(logHi n)^2/2 - (countTuples 2 n : ℚ) ≤
-    (19962/15625)*(n:ℚ)*logLo (n+2))
+    (12775679/10000000)*(n:ℚ)*logLo (n+2))
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 400000 in
 private theorem remainder_certificate : (List.range' 1 200).all remainderOK = true := by
   decide +kernel
 
-theorem target_bound : target_pred (19962/15625) := by
+theorem target_bound : target_pred (12775679/10000000) := by
   intro N h
   obtain ⟨hN₁,hN₂⟩ := h
   change |(((box N 2).filter (fun a => a.1*a.2.1*a.2.2 ≤ N)).card:ℝ) -
-    ((N:ℝ)*(Real.log (N:ℝ))^2)/2| ≤ (19962/15625)*((N:ℝ)*Real.log ((N:ℝ)+2))
+    ((N:ℝ)*(Real.log (N:ℝ))^2)/2| ≤ (12775679/10000000)*((N:ℝ)*Real.log ((N:ℝ)+2))
   rw [locked_card]
   have hm : N ∈ List.range' 1 200 := by
     apply List.mem_toFinset.mp
@@ -207,11 +207,11 @@ theorem target_bound : target_pred (19962/15625) := by
   obtain ⟨h₀,h₁,h₂⟩ := of_decide_eq_true hcert
   have h₀' : 0 ≤ (logLo N : ℝ) := by exact_mod_cast h₀
   have h₁' : (countTuples 2 N : ℝ) - (N:ℝ)*(logLo N:ℝ)^2/2 ≤
-      (19962/15625)*(N:ℝ)*(logLo (N+2):ℝ) := by
+      (12775679/10000000)*(N:ℝ)*(logLo (N+2):ℝ) := by
     simpa only [Rat.cast_sub,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_natCast,
       Rat.cast_ofNat] using (Rat.cast_le (K:=ℝ)).2 h₁
   have h₂' : (N:ℝ)*(logHi N:ℝ)^2/2 - (countTuples 2 N : ℝ) ≤
-      (19962/15625)*(N:ℝ)*(logLo (N+2):ℝ) := by
+      (12775679/10000000)*(N:ℝ)*(logLo (N+2):ℝ) := by
     simpa only [Rat.cast_sub,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_natCast,
       Rat.cast_ofNat] using (Rat.cast_le (K:=ℝ)).2 h₂
   have hlog := log_bounds N hN₁ (by omega)
@@ -221,7 +221,7 @@ theorem target_bound : target_pred (19962/15625) := by
   have hB := mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (Real.log_nonneg (by exact_mod_cast hN₁)) hlog.2 2) (Nat.cast_nonneg N)
   have hR := mul_le_mul_of_nonneg_left hright
-    (by positivity : 0 ≤ (19962/15625:ℝ)*(N:ℝ))
+    (by positivity : 0 ≤ (12775679/10000000:ℝ)*(N:ℝ))
   rw [abs_le]
   constructor <;> nlinarith only [hA,hB,hR,h₁',h₂']
 

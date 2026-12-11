@@ -1,0 +1,17 @@
+{
+  "slug": "b48-capset-upper-base",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1377552307/500000000",
+  "value_display": "2.75510 (2755104614/1000000000)",
+  "notes": "Reuse of the locally verified slice-rank and numeric base certificates from b23-capset-ellenberg-gijswijt-2756, with the separate locked eventual bound and its exact no-three-distinct condition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd04cd6e15ec7e227ede829885a2815fd7e4ebacb54a9ccbdee7b6ba614a156d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.755104614
+}

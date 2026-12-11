@@ -2,16 +2,16 @@
   "slug": "euler-mascheroni-gamma-width",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "3/200000000000000",
-  "value_display": "0 (15/10^15)",
-  "notes": "Simplified reusable constant proof from 813 to 808 lines",
+  "value_exact": "3/1000000000000000000",
+  "value_display": "3e-18",
+  "notes": "Tightened the accepted accelerated Euler squeeze by certifying the harmonic blocks at scale 10^23 and using the shared rational logarithm enclosure.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "573b7254d7c1e91128342ca39d81de61046a3f0d3756790abc505f77ea1c3da8",
+  "proof_sha256": "572b3e6ee170258ba7ab1fe0ba35b63fc314d934afd425b529d1334cd24c5f06",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.5e-14
+  "value_float": 3e-18
 }

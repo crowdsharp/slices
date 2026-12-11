@@ -2,16 +2,16 @@
   "slug": "b19-lpw-exp-gamma-width",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "7/250000000000000",
-  "value_display": "2.8e-14 (explicit rational endpoints)",
-  "notes": "Simplified reusable constant proof from 798 to 797 lines",
+  "value_exact": "3/500000000000000000",
+  "value_display": "6e-18",
+  "notes": "Tightened the accepted accelerated Euler squeeze by certifying the harmonic blocks at scale 10^23 and using the shared rational logarithm enclosure.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "34a40b1cae05bb204398f73ef26aec8e5f1abf4f616e5c162978b317423c2c69",
+  "proof_sha256": "2579b1f09a289d8639fec5e67bf09ae8810f99450d79e22a752fdfa02c4af8a7",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.8e-14
+  "value_float": 6e-18
 }

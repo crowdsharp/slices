@@ -1,9 +1,127 @@
 /- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0
-   Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit PR to:     https://github.com/crowdsharp/slices under slices/b19-lpw-exp-gamma-width/ (or sharded slices/lp/b19-lpw-exp-gamma-width/; exclude .lake/) -/
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.B19LpwExpGammaWidthBound (W : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : B19LpwExpGammaWidthBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under lp/b19-lpw-exp-gamma-width/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Complex.ExponentialBounds
+
+/- @donor: rational-scaled-log-enclosure | Two-sided rational bounds for logarithms via the atanh series and powers of two. -/
+section CrowdSharpDonor
+namespace CrowdSharpRationalLog
+
+/-- The first `terms` terms of the atanh expansion of the logarithm. -/
+def lower (q : ℚ) (terms : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range terms, ((q - 1) / (q + 1)) ^ (2 * i + 1) / (2 * i + 1 : ℕ)
+
+/-- The lower sum plus a geometric majorant of the remaining terms. -/
+def upper (q : ℚ) (terms : ℕ) : ℚ :=
+  lower q terms + 2 * ((q - 1) / (q + 1)) ^ (2 * terms + 1) /
+    (1 - ((q - 1) / (q + 1)) ^ 2)
+
+private theorem transform {q : ℚ} (hq : 1 ≤ q) :
+    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
+    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hden : (0 : ℝ) < (q : ℝ) + 1 := by linarith
+  refine ⟨div_nonneg (by linarith) hden.le, (div_lt_one hden).2 (by linarith), ?_⟩
+  field_simp
+  ring
+
+theorem lower_le_log {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    (lower q terms : ℝ) ≤ Real.log (q : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.sum_range_le_log_div hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold lower
+  push_cast
+  linarith only [h]
+
+theorem log_le_upper {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    Real.log (q : ℝ) ≤ (upper q terms : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.log_div_le_sum_range_add hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold upper lower
+  push_cast
+  rw [mul_div_assoc]
+  linarith only [h]
+
+theorem scaled_bounds (k terms : ℕ) {q lo hi : ℚ} (hq : 1 ≤ q)
+    (hlo : lo ≤ k * lower 2 terms + lower q terms)
+    (hhi : k * upper 2 terms + upper q terms ≤ hi) :
+    (lo : ℝ) ≤ Real.log ((2 : ℝ) ^ k * q) ∧ Real.log ((2 : ℝ) ^ k * q) ≤ hi := by
+  have hq₀ : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℚ) < 1) hq)
+  rw [Real.log_mul (by positivity) hq₀.ne', Real.log_pow]
+  have hlo' := (Rat.cast_le (K := ℝ)).2 hlo
+  have hhi' := (Rat.cast_le (K := ℝ)).2 hhi
+  push_cast at hlo' hhi'
+  have h₂ : (1 : ℚ) ≤ 2 := by norm_num
+  exact ⟨hlo'.trans (add_le_add
+      (mul_le_mul_of_nonneg_left (lower_le_log h₂ terms) (Nat.cast_nonneg k))
+      (lower_le_log hq terms)),
+    (add_le_add (mul_le_mul_of_nonneg_left (log_le_upper h₂ terms) (Nat.cast_nonneg k))
+      (log_le_upper hq terms)).trans hhi'⟩
+
+example : (0.69314718055994 : ℝ) ≤ Real.log 2 := by
+  have h : (69314718055994 / 10^14 : ℚ) ≤ lower 2 18 := by decide +kernel
+  have h' := ((Rat.cast_le (K := ℝ)).2 h).trans
+    (lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 18)
+  norm_num at h' ⊢
+  exact h'
+
+end CrowdSharpRationalLog
+end CrowdSharpDonor
+/- @end_donor -/
+
+/- @donor: scaled-harmonic-block-enclosure | Bounds any finite harmonic block by a structural sum of rounded reciprocals. -/
+section CrowdSharpDonor
+namespace CrowdSharpHarmonicBlocks
+
+def floorSum (scale start : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | count + 1 => floorSum scale start count + scale / (start + count + 1)
+
+theorem floorSum_bounds (scale start count : ℕ) :
+    (floorSum scale start count : ℝ) ≤
+        (scale : ℝ) * ((harmonic (start + count) : ℝ) - (harmonic start : ℝ)) ∧
+      (scale : ℝ) * ((harmonic (start + count) : ℝ) - (harmonic start : ℝ)) ≤
+        (floorSum scale start count : ℝ) + count := by
+  induction count with
+  | zero => simp [floorSum]
+  | succ count ih =>
+    let k := start + count + 1
+    have hk : 0 < k := by dsimp [k]; omega
+    have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+    have hlo : (↑(scale / k) : ℝ) ≤ (scale : ℝ) / k := by
+      apply (le_div_iff₀ hk').2
+      exact_mod_cast Nat.div_mul_le_self scale k
+    have hceil : scale < (scale / k + 1) * k := by
+      rw [Nat.add_mul, one_mul, Nat.mul_comm (scale / k) k]
+      have hd := Nat.div_add_mod scale k
+      have hm := Nat.mod_lt scale hk
+      omega
+    have hhi : (scale : ℝ) / k ≤ (↑(scale / k) : ℝ) + 1 := by
+      apply (div_le_iff₀ hk').2
+      exact_mod_cast hceil.le
+    rw [show start + (count + 1) = start + count + 1 by omega, harmonic_succ, floorSum]
+    push_cast
+    rw [div_eq_mul_inv] at hlo hhi
+    dsimp only [k] at hlo hhi
+    push_cast at hlo hhi
+    exact ⟨by linarith only [hlo, ih.1], by linarith only [hhi, ih.2]⟩
+
+example : floorSum 100 1 2 = 83 := rfl
+
+end CrowdSharpHarmonicBlocks
+end CrowdSharpDonor
+/- @end_donor -/
 
 namespace SharpBounds
 
@@ -17,580 +135,7 @@ def B19LpwExpGammaWidthBound (W : ℝ) : Prop :=
 
 end SharpBounds
 
-/- Gamma enclosure by albenweeks and the CrowdSharp Euler–Mascheroni slice contributors,
-   crowdsharp/slices at 4b755b8. Donor modules are inlined for standalone checking. -/
-
-section
-
-/-! Fixed-point logarithm certificates from EulerCellRH. The evaluator uses
-integer intervals and the soundness proof encloses the Mathlib real logarithm. -/
-set_option autoImplicit false
-set_option maxRecDepth 200000
-set_option maxHeartbeats 3200000
-
-namespace JacobsthalLean
-
-/-- Fixed-point scale `S = 10^18`. -/
-def ivScale : Nat := 1000000000000000000
-
-/-- Closed non-negative interval `[lo / ivScale, hi / ivScale]`. -/
-structure NIV where
-  lo : Nat
-  hi : Nat
-  deriving Repr, DecidableEq, Inhabited
-
-namespace NIV
-
-def mkChecked (lo hi : Nat) : Option NIV :=
-  if lo <= hi then some ⟨lo, hi⟩ else none
-
-def ofNat (n : Nat) : NIV :=
-  ⟨ivScale * n, ivScale * n⟩
-
-def frac (num den : Nat) : Option NIV :=
-  if den == 0 then none
-  else mkChecked ((ivScale * num) / den) ((ivScale * num + den - 1) / den)
-
-def add (a b : NIV) : NIV :=
-  ⟨a.lo + b.lo, a.hi + b.hi⟩
-
-def subChecked (a b : NIV) : Option NIV :=
-  if b.hi <= a.lo then
-    mkChecked (a.lo - b.hi) (a.hi - b.lo)
-  else
-    none
-
-def mul (a b : NIV) : NIV :=
-  ⟨(a.lo * b.lo) / ivScale, (ivScale + a.hi * b.hi - 1) / ivScale⟩
-
-def divChecked (a b : NIV) : Option NIV :=
-  if b.lo == 0 then none
-  else mkChecked ((ivScale * a.lo) / b.hi) ((ivScale * a.hi + b.lo - 1) / b.lo)
-
--- Keep the interval operations abstract while proving the recursion equations.
-private def artanhLoopWith (mul : NIV → NIV → NIV) (divide : NIV → NIV → Option NIV)
-    (natIv : Nat → NIV) (add : NIV → NIV → NIV) (w2 : NIV) :
-    Nat → Nat → NIV → NIV → Option NIV
-  | 0, _, _, ser => some ser
-  | fuel + 1, k, pwr, ser =>
-    let nextPwr := mul pwr w2
-    (divide nextPwr (natIv (2 * k + 1))).bind fun term =>
-      artanhLoopWith mul divide natIv add w2 fuel (k + 1) nextPwr (add ser term)
-
-def artanhLoop (w2 : NIV) (k fuel : Nat) (pwr ser : NIV) : Option NIV :=
-  artanhLoopWith mul divChecked ofNat add w2 fuel k pwr ser
-
-private theorem artanhLoopWith_succ (mul : NIV → NIV → NIV) (divide : NIV → NIV → Option NIV)
-    (natIv : Nat → NIV) (add : NIV → NIV → NIV) (w2 : NIV) (k fuel : Nat) (pwr ser : NIV) :
-    artanhLoopWith mul divide natIv add w2 (fuel + 1) k pwr ser =
-      (divide (mul pwr w2) (natIv (2 * k + 1))).bind (fun term =>
-        artanhLoopWith mul divide natIv add w2 fuel (k + 1) (mul pwr w2) (add ser term)) := rfl
-
-theorem artanhLoop_zero (w2 pwr ser : NIV) (k : Nat) : artanhLoop w2 k 0 pwr ser = some ser := rfl
-
-theorem artanhLoop_succ (w2 pwr ser : NIV) (k fuel : Nat) :
-    artanhLoop w2 k (fuel + 1) pwr ser =
-      (divChecked (mul pwr w2) (ofNat (2 * k + 1))).bind (fun term =>
-        artanhLoop w2 (k + 1) fuel (mul pwr w2) (add ser term)) :=
-  artanhLoopWith_succ mul divChecked ofNat add w2 k fuel pwr ser
-
-/-- Pointwise preservation of the original Lean 4.15 evaluator. -/
-theorem frac_eq_original (num den : Nat) :
-    frac num den = (
-  if den == 0 then none
-  else mkChecked ((num * ivScale) / den) ((num * ivScale + den - 1) / den)
-    ) := by
-  simp only [frac, Nat.mul_comm, Nat.add_comm]
-
-
-/-- Pointwise preservation of the original Lean 4.15 evaluator. -/
-theorem mul_eq_original (a b : NIV) :
-    mul a b = (
-  ⟨(a.lo * b.lo) / ivScale, (a.hi * b.hi + ivScale - 1) / ivScale⟩
-    ) := by
-  simp only [mul, Nat.mul_comm, Nat.add_comm]
-
-
-/-- Pointwise preservation of the original Lean 4.15 evaluator. -/
-theorem divChecked_eq_original (a b : NIV) :
-    divChecked a b = (
-  if b.lo == 0 then none
-  else mkChecked ((a.lo * ivScale) / b.hi) ((a.hi * ivScale + b.lo - 1) / b.lo)
-    ) := by
-  simp only [divChecked, Nat.mul_comm, Nat.add_comm]
-
-end NIV
-end JacobsthalLean
-
-namespace JacobsthalFormal
-open JacobsthalLean
-open scoped BigOperators
-
-def logSmallRatio (a : NIV) : Option NIV := do
-  if a.lo < ivScale ∨ 32 * ivScale < 25 * a.hi then none else do
-  let num ← NIV.subChecked a (NIV.ofNat 1)
-  let w ← NIV.divChecked num (NIV.add a (NIV.ofNat 1))
-  let ser ← NIV.artanhLoop (NIV.mul w w) 1 9 w w
-  pure ⟨2 * ser.lo, 2 * ser.hi + 1⟩
-
-
-def sharpLogFiveFourths : NIV := ⟨223143551314209748, 223143551314209769⟩
-def sharpLogThirtyTwoTwentyFifths : NIV := ⟨246860077931525790, 246860077931525811⟩
-def sharpLogEightFifths : NIV := NIV.add sharpLogFiveFourths sharpLogThirtyTwoTwentyFifths
-def sharpLogTwo : NIV := NIV.add sharpLogEightFifths sharpLogFiveFourths
-
-def findLog2Shift (n : Nat) : Nat → Nat → Nat
-  | 0, e => e
-  | fuel + 1, e => if n ≤ 2 * (2 ^ e) then e else findLog2Shift n fuel (e + 1)
-
-def sharpLogPosNat (n : ℕ) : Option NIV := do
-  let e := findLog2Shift n 24 0
-  let p2 := 2 ^ e
-  if n < p2 ∨ 2 * p2 < n then none else
-  if 4 * n ≤ 5 * p2 then do
-    let r ← NIV.frac n p2
-    let lr ← logSmallRatio r
-    pure (NIV.add (NIV.mul (NIV.ofNat e) sharpLogTwo) lr)
-  else if 5 * n ≤ 8 * p2 then do
-    let r ← NIV.frac (4 * n) (5 * p2)
-    let lr ← logSmallRatio r
-    pure (NIV.add (NIV.add (NIV.mul (NIV.ofNat e) sharpLogTwo) sharpLogFiveFourths) lr)
-  else do
-    let r ← NIV.frac (5 * n) (8 * p2)
-    let lr ← logSmallRatio r
-    pure (NIV.add (NIV.add (NIV.mul (NIV.ofNat e) sharpLogTwo) sharpLogEightFifths) lr)
-
-set_option maxHeartbeats 3200000 in
-theorem sharpLogFiveFourths_checked :
-    (NIV.frac 5 4 >>= logSmallRatio) = some sharpLogFiveFourths := by decide +kernel
-
-set_option maxHeartbeats 3200000 in
-theorem sharpLogThirtyTwoTwentyFifths_checked :
-    (NIV.frac 32 25 >>= logSmallRatio) = some sharpLogThirtyTwoTwentyFifths := by decide +kernel
-
-noncomputable section
-
-/-- Mathematical meaning of the existing executable fixed-point intervals. -/
-def Encloses (a : NIV) (x : ℝ) : Prop :=
-  (a.lo : ℝ) ≤ x * (ivScale : ℝ) ∧ x * (ivScale : ℝ) ≤ (a.hi : ℝ)
-
-theorem scale_pos : (0 : ℝ) < ivScale := by norm_num [ivScale]
-
-theorem Encloses.nonneg {a : NIV} {x : ℝ} (h : Encloses a x) : 0 ≤ x := by
-  have hl : (0 : ℝ) ≤ a.lo := Nat.cast_nonneg _
-  have hp := scale_pos
-  dsimp [Encloses] at h
-  nlinarith
-
-theorem Encloses.ordered {a : NIV} {x : ℝ} (h : Encloses a x) : a.lo ≤ a.hi := by
-  have hh := h.1.trans h.2
-  exact_mod_cast hh
-
-theorem mkChecked_values {lo hi : ℕ} {c : NIV} (h : NIV.mkChecked lo hi = some c) :
-    c.lo = lo ∧ c.hi = hi := by
-  unfold NIV.mkChecked at h
-  split at h
-  · cases h; exact ⟨rfl, rfl⟩
-  · contradiction
-
-theorem floor_ceil_scaled (n d : ℕ) (hd : 0 < d) :
-    ((n / d : ℕ) : ℝ) * d ≤ n ∧
-      (n : ℝ) ≤ (((n + d - 1) / d : ℕ) : ℝ) * d := by
-  constructor
-  · exact_mod_cast Nat.div_mul_le_self n d
-  · have hr := Nat.mod_lt (n + d - 1) hd
-    have he : (n + d - 1) / d * d + (n + d - 1) % d = n + d - 1 := by
-      simpa only [Nat.mul_comm] using Nat.div_add_mod (n + d - 1) d
-    have hh : n ≤ (n + d - 1) / d * d := by omega
-    exact_mod_cast hh
-
-theorem encloses_ofNat (n : ℕ) : Encloses (NIV.ofNat n) n := by
-  simp [Encloses, NIV.ofNat, mul_comm]
-
-theorem encloses_add {a b : NIV} {x y : ℝ} (ha : Encloses a x) (hb : Encloses b y) :
-    Encloses (NIV.add a b) (x + y) := by
-  dsimp [Encloses, NIV.add] at *
-  push_cast
-  constructor <;> nlinarith [ha.1, ha.2, hb.1, hb.2]
-
-theorem encloses_mul {a b : NIV} {x y : ℝ} (ha : Encloses a x) (hb : Encloses b y) :
-    Encloses (NIV.mul a b) (x * y) := by
-  rw [NIV.mul_eq_original]
-  have hp := scale_pos
-  have hn : 0 < ivScale := by decide
-  have hlo := (floor_ceil_scaled (a.lo * b.lo) ivScale hn).1
-  have hhi := (floor_ceil_scaled (a.hi * b.hi) ivScale hn).2
-  have hxylo := mul_le_mul ha.1 hb.1 (Nat.cast_nonneg b.lo)
-    (mul_nonneg ha.nonneg hp.le)
-  have hxyhi := mul_le_mul ha.2 hb.2 (mul_nonneg hb.nonneg hp.le) (Nat.cast_nonneg a.hi)
-  push_cast at hlo hhi
-  constructor
-  · change (((a.lo * b.lo) / ivScale : ℕ) : ℝ) ≤ (x * y) * ivScale
-    nlinarith
-  · change (x * y) * ivScale ≤ (((a.hi * b.hi + ivScale - 1) / ivScale : ℕ) : ℝ)
-    nlinarith
-
-theorem encloses_sub {a b c : NIV} {x y : ℝ} (ha : Encloses a x) (hb : Encloses b y)
-    (hc : NIV.subChecked a b = some c) : Encloses c (x - y) := by
-  unfold NIV.subChecked at hc
-  split at hc
-  next hguard =>
-    obtain ⟨hlo, hhi⟩ := mkChecked_values hc
-    have hguard2 : b.lo ≤ a.hi := le_trans hb.ordered (le_trans hguard ha.ordered)
-    constructor
-    · rw [hlo, Nat.cast_sub hguard]
-      nlinarith [ha.1, hb.2]
-    · rw [hhi, Nat.cast_sub hguard2]
-      nlinarith [ha.2, hb.1]
-  next => contradiction
-
-theorem encloses_div {a b c : NIV} {x y : ℝ} (ha : Encloses a x) (hb : Encloses b y)
-    (hc : NIV.divChecked a b = some c) : Encloses c (x / y) := by
-  rw [NIV.divChecked_eq_original] at hc
-  split at hc
-  next => contradiction
-  next hguard =>
-    have hb0 : 0 < b.lo := Nat.pos_of_ne_zero (by simpa using hguard)
-    have hbh : 0 < b.hi := lt_of_lt_of_le hb0 hb.ordered
-    have hy : 0 < y := by
-      have hlo : (0 : ℝ) < b.lo := by exact_mod_cast hb0
-      have hp := scale_pos
-      nlinarith [hb.1]
-    obtain ⟨hcl, hch⟩ := mkChecked_values hc
-    have hlo := (floor_ceil_scaled (a.lo * ivScale) b.hi hbh).1
-    have hhi := (floor_ceil_scaled (a.hi * ivScale) b.lo hb0).2
-    have hmullo := mul_le_mul_of_nonneg_left hb.2 (Nat.cast_nonneg c.lo)
-    have hmulhi := mul_le_mul_of_nonneg_left hb.1 (Nat.cast_nonneg c.hi)
-    push_cast at hlo hhi
-    rw [← hcl] at hlo
-    rw [← hch] at hhi
-    have hp := scale_pos
-    have hxl : (c.lo : ℝ) * y ≤ x * ivScale := by nlinarith [ha.1]
-    have hxh : x * ivScale ≤ (c.hi : ℝ) * y := by nlinarith [ha.2]
-    constructor
-    · change (c.lo : ℝ) ≤ x / y * ivScale
-      rw [div_mul_eq_mul_div]
-      exact (le_div_iff₀ hy).mpr hxl
-    · change x / y * ivScale ≤ (c.hi : ℝ)
-      rw [div_mul_eq_mul_div]
-      exact (div_le_iff₀ hy).mpr hxh
-
-theorem encloses_frac {n d : ℕ} {c : NIV} (hc : NIV.frac n d = some c) :
-    Encloses c ((n : ℝ) / d) := by
-  rw [NIV.frac_eq_original] at hc
-  split at hc
-  next => contradiction
-  next hd =>
-    have hd0 : 0 < d := Nat.pos_of_ne_zero (by simpa using hd)
-    have hdR : (0 : ℝ) < d := by exact_mod_cast hd0
-    obtain ⟨hlo, hhi⟩ := mkChecked_values hc
-    have hb := floor_ceil_scaled (n * ivScale) d hd0
-    push_cast at hb
-    constructor
-    · change (c.lo : ℝ) ≤ (n : ℝ) / d * ivScale
-      rw [hlo, div_mul_eq_mul_div]
-      exact (le_div_iff₀ hdR).mpr hb.1
-    · change (n : ℝ) / d * ivScale ≤ (c.hi : ℝ)
-      rw [hhi, div_mul_eq_mul_div]
-      exact (div_le_iff₀ hdR).mpr hb.2
-
-def oddLogSum (w : ℝ) (k : ℕ) : ℝ := ∑ i ∈ Finset.range k, w^(2*i+1)/(2*i+1)
-
-/-- Exact cancellation of the even powers in the two degree-20 log polynomials. -/
-theorem log_polynomial_difference (w : ℝ) :
-    (∑ i ∈ Finset.range 20, w^(i+1)/(i+1)) -
-    (∑ i ∈ Finset.range 20, (-w)^(i+1)/(i+1)) = 2*oddLogSum w 10 := by
-  norm_num [oddLogSum, Finset.sum_range_succ]
-  ring
-
-theorem log_from_ratio {y : ℝ} (hy : 1 ≤ y) :
-    Real.log (1+(y-1)/(y+1))-Real.log (1-(y-1)/(y+1)) = Real.log y := by
-  have hy0 : 0 < y := by linarith
-  have hd : y+1 ≠ 0 := by linarith
-  have hm : 1-(y-1)/(y+1) ≠ 0 := by
-    rw [show 1-(y-1)/(y+1) = 2/(y+1) by field_simp [hd] <;> ring]
-    exact div_ne_zero (by norm_num) hd
-  have hp : 1+(y-1)/(y+1) ≠ 0 := by
-    rw [show 1+(y-1)/(y+1) = (2*y)/(y+1) by field_simp [hd] <;> ring]
-    exact div_ne_zero (mul_ne_zero (by norm_num) hy0.ne') hd
-  rw [← Real.log_div hp hm]
-  congr 1
-  field_simp
-  ring
-
-theorem oddLogSum_succ (w : ℝ) (k : ℕ) :
-    oddLogSum w (k+1) = oddLogSum w k + w^(2*k+1)/(2*k+1) :=
-  Finset.sum_range_succ _ _
-
-theorem encloses_artanhLoop {w2 pwr ser c : NIV} {w : ℝ} {k : ℕ}
-    (hw2 : Encloses w2 (w*w)) (hp : Encloses pwr (w^(2*k+1)))
-    (hs : Encloses ser (oddLogSum w (k+1))) (fuel : ℕ)
-    (hc : NIV.artanhLoop w2 (k+1) fuel pwr ser = some c) :
-    Encloses c (oddLogSum w (k+fuel+1)) := by
-  induction fuel generalizing k pwr ser c with
-  | zero =>
-    have hsc : ser = c := Option.some.inj
-      ((NIV.artanhLoop_zero w2 pwr ser (k+1)).symm.trans hc)
-    subst c
-    simpa only [Nat.add_zero] using hs
-  | succ fuel ih =>
-    have hstep := (NIV.artanhLoop_succ w2 pwr ser (k+1) fuel).symm.trans hc
-    have hpnext : Encloses (NIV.mul pwr w2) (w^(2*(k+1)+1)) := by
-      have he : w^(2*k+1)*(w*w) = w^(2*(k+1)+1) := by
-        rw [show 2*(k+1)+1 = (2*k+1)+2 by omega, pow_add]
-        ring
-      rw [← he]
-      exact encloses_mul hp hw2
-    cases ht : NIV.divChecked (NIV.mul pwr w2) (NIV.ofNat (2*(k+1)+1)) with
-    | none => simp only [ht, Option.bind_none, reduceCtorEq] at hstep
-    | some term =>
-      have hterm := encloses_div hpnext (encloses_ofNat (2*(k+1)+1)) ht
-      have hsum : Encloses (NIV.add ser term) (oddLogSum w (k+1+1)) := by
-        rw [oddLogSum_succ]
-        simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat] using encloses_add hs hterm
-      have hcnext : NIV.artanhLoop w2 (k+1+1) fuel (NIV.mul pwr w2) (NIV.add ser term) = some c := by
-        simpa only [ht, Option.bind_some] using hstep
-      have h := ih hpnext hsum hcnext
-      simpa only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
-
-theorem oddLogSum_bounds_eighth {w : ℝ} (hw : 0 ≤ w) (hw8 : w ≤ 1/8) :
-    2 * oddLogSum w 10 ≤ Real.log (1 + w) - Real.log (1 - w) ∧
-      Real.log (1 + w) - Real.log (1 - w) ≤ 2 * oddLogSum w 10 + 1 / (ivScale : ℝ) := by
-  have hw1 : |w| < 1 := by rw [abs_of_nonneg hw]; linarith
-  have hn1 : |-w| < 1 := by simpa using hw1
-  have hspos := Real.hasSum_pow_div_log_of_abs_lt_one hw1
-  have hsneg := Real.hasSum_pow_div_log_of_abs_lt_one hn1
-  have hs : HasSum (fun i : ℕ => w^(i + 1) / (i + 1) - (-w)^(i + 1) / (i + 1))
-      (Real.log (1 + w) - Real.log (1 - w)) := by
-    convert hspos.sub hsneg using 1 <;> simp <;> ring
-  have hnonneg (i : ℕ) : 0 ≤ w^(i + 1) / (i + 1) - (-w)^(i + 1) / (i + 1) := by
-    have hp : (-w)^(i + 1) ≤ w^(i + 1) := by
-      calc
-        (-w)^(i + 1) ≤ |(-w)^(i + 1)| := le_abs_self _
-        _ = w^(i + 1) := by simp [abs_of_nonneg hw]
-    exact sub_nonneg.mpr (div_le_div_of_nonneg_right hp (by positivity))
-  have hlo := hs.summable.sum_le_tsum (Finset.range 20) (fun i _ => hnonneg i)
-  rw [hs.tsum_eq, Finset.sum_sub_distrib, log_polynomial_difference] at hlo
-  refine ⟨hlo, ?_⟩
-  have hp := Real.abs_log_sub_add_sum_range_le hw1 20
-  have hn := Real.abs_log_sub_add_sum_range_le hn1 20
-  simp only [abs_of_nonneg hw, abs_neg, sub_neg_eq_add] at hp hn
-  have he := log_polynomial_difference w
-  have hr : 2 * w^21 / (1 - w) ≤ 1 / (ivScale : ℝ) := by
-    calc
-      2 * w^21 / (1 - w) ≤ 2 * (1/8 : ℝ)^21 / (1 - 1/8) := by gcongr
-      _ ≤ 1 / (ivScale : ℝ) := by norm_num [ivScale]
-  have hp' := (abs_le.mp hp).1
-  have hn' := (abs_le.mp hn).2
-  have hr' : 2 * (w^21 / (1 - w)) ≤ 1 / (ivScale : ℝ) := by simpa only [mul_div_assoc] using hr
-  norm_num only at hp' hn'
-  linarith only [he, hp', hn', hr']
-
-theorem encloses_logSmallRatio {a out : NIV} {y : ℝ} (ha : Encloses a y)
-    (he : logSmallRatio a = some out) : Encloses out (Real.log y) := by
-  unfold logSmallRatio at he
-  split at he
-  next => contradiction
-  next h =>
-    have hlo : ivScale ≤ a.lo := by omega
-    have hhi : 25 * a.hi ≤ 32 * ivScale := by omega
-    have hy : 1 ≤ y ∧ 25 * y ≤ 32 := by
-      have hl : (ivScale : ℝ) ≤ a.lo := by exact_mod_cast hlo
-      have hh : 25 * (a.hi : ℝ) ≤ 32 * (ivScale : ℝ) := by exact_mod_cast hhi
-      have hS := scale_pos
-      constructor <;> nlinarith [ha.1, ha.2]
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
-    obtain ⟨num, hn, w, hw, ser, hs, ho⟩ := he
-    cases Option.some.inj ho
-    have hn' := encloses_sub ha (show Encloses (NIV.ofNat 1) (1 : ℝ) by simpa using encloses_ofNat 1) hn
-    have hd' := encloses_add ha (show Encloses (NIV.ofNat 1) (1 : ℝ) by simpa using encloses_ofNat 1)
-    have hw' := encloses_div hn' hd' hw
-    have hp : Encloses w (((y - 1) / (y + 1))^(2 * 0 + 1)) := by simpa using hw'
-    have hz : Encloses w (oddLogSum ((y - 1) / (y + 1)) (0 + 1)) := by simpa [oddLogSum] using hw'
-    have hser := encloses_artanhLoop (encloses_mul hw' hw') hp hz 9 hs
-    have hw8 : (y - 1) / (y + 1) ≤ 1 / 8 := (div_le_iff₀ (by linarith)).mpr (by linarith)
-    have hb := oddLogSum_bounds_eighth hw'.nonneg hw8
-    rw [log_from_ratio hy.1] at hb
-    have hS := scale_pos
-    have hpad : (1 / (ivScale : ℝ)) * (ivScale : ℝ) = 1 := by field_simp [hS.ne']
-    dsimp [Encloses] at hser ⊢
-    push_cast
-    constructor <;> nlinarith [hser.1, hser.2, hb.1, hb.2, hpad]
-
-theorem sharpLogFiveFourths_sound : Encloses sharpLogFiveFourths (Real.log (5 / 4 : ℝ)) := by
-  have hc := sharpLogFiveFourths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
-  obtain ⟨r, hr, hl⟩ := hc
-  simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
-
-theorem sharpLogThirtyTwoTwentyFifths_sound :
-    Encloses sharpLogThirtyTwoTwentyFifths (Real.log (32 / 25 : ℝ)) := by
-  have hc := sharpLogThirtyTwoTwentyFifths_checked
-  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
-  obtain ⟨r, hr, hl⟩ := hc
-  simpa only [Nat.cast_ofNat] using encloses_logSmallRatio (encloses_frac hr) hl
-
-theorem sharpLogEightFifths_sound : Encloses sharpLogEightFifths (Real.log (8 / 5 : ℝ)) := by
-  have h := encloses_add sharpLogFiveFourths_sound sharpLogThirtyTwoTwentyFifths_sound
-  have hl : Real.log (5 / 4 : ℝ) + Real.log (32 / 25 : ℝ) = Real.log (8 / 5 : ℝ) := by
-    rw [← Real.log_mul (by norm_num) (by norm_num)]
-    norm_num
-  rwa [hl] at h
-
-theorem sharpLogTwo_sound : Encloses sharpLogTwo (Real.log 2) := by
-  have h := encloses_add sharpLogEightFifths_sound sharpLogFiveFourths_sound
-  have hl : Real.log (8 / 5 : ℝ) + Real.log (5 / 4 : ℝ) = Real.log 2 := by
-    rw [← Real.log_mul (by norm_num) (by norm_num)]
-    norm_num
-  rwa [hl] at h
-
-theorem encloses_sharpLogPosNat {n : ℕ} {out : NIV}
-    (he : sharpLogPosNat n = some out) : Encloses out (Real.log (n : ℝ)) := by
-  unfold sharpLogPosNat at he
-  dsimp only at he
-  let e := findLog2Shift n 24 0
-  let p2 := 2 ^ e
-  change (if n < p2 ∨ 2 * p2 < n then none else _) = some out at he
-  split at he
-  next => contradiction
-  next hbd =>
-    have hp2_pos : 0 < p2 := Nat.pos_of_ne_zero (by positivity)
-    have hn_lo : p2 ≤ n := by omega
-    have hn_pos : (0 : ℝ) < n := by exact_mod_cast (lt_of_lt_of_le hp2_pos hn_lo)
-    have hp2R_pos : (0 : ℝ) < p2 := by exact_mod_cast hp2_pos
-    have hp2_cast : (p2 : ℝ) = (2 : ℝ) ^ e := by dsimp [p2]; push_cast; rfl
-    have hbase : Encloses (NIV.mul (NIV.ofNat e) sharpLogTwo) ((e : ℝ) * Real.log 2) :=
-      encloses_mul (encloses_ofNat e) sharpLogTwo_sound
-    have hlog_p2 : Real.log (p2 : ℝ) = (e : ℝ) * Real.log 2 := by
-      rw [hp2_cast, Real.log_pow]
-    split at he
-    · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
-      obtain ⟨r, hr, lr, hlr, ho⟩ := he
-      cases Option.some.inj ho
-      have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
-      have htot := encloses_add hbase hlr'
-      have hid : (e : ℝ) * Real.log 2 + Real.log ((n : ℝ) / (p2 : ℝ)) = Real.log (n : ℝ) := by
-        rw [← hlog_p2, ← Real.log_mul hp2R_pos.ne' (div_pos hn_pos hp2R_pos).ne',
-          mul_div_cancel₀ _ hp2R_pos.ne']
-      rwa [hid] at htot
-    · split at he
-      · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
-        obtain ⟨r, hr, lr, hlr, ho⟩ := he
-        cases Option.some.inj ho
-        have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
-        have htot := encloses_add (encloses_add hbase sharpLogFiveFourths_sound) hlr'
-        push_cast at hlr' htot
-        have hid : (e : ℝ) * Real.log 2 + Real.log (5 / 4 : ℝ) +
-            Real.log (4 * (n : ℝ) / (5 * (p2 : ℝ))) = Real.log (n : ℝ) := by
-          rw [← hlog_p2, ← Real.log_mul hp2R_pos.ne' (by norm_num : (5 / 4 : ℝ) ≠ 0),
-            ← Real.log_mul (mul_ne_zero hp2R_pos.ne' (by norm_num))
-              (div_pos (by positivity) (by positivity)).ne']
-          congr 1
-          field_simp [hp2R_pos.ne'] <;> ring
-        rw [hp2_cast] at hid
-        rwa [hid] at htot
-      · simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at he
-        obtain ⟨r, hr, lr, hlr, ho⟩ := he
-        cases Option.some.inj ho
-        have hlr' := encloses_logSmallRatio (encloses_frac hr) hlr
-        have htot := encloses_add (encloses_add hbase sharpLogEightFifths_sound) hlr'
-        push_cast at hlr' htot
-        have hid : (e : ℝ) * Real.log 2 + Real.log (8 / 5 : ℝ) +
-            Real.log (5 * (n : ℝ) / (8 * (p2 : ℝ))) = Real.log (n : ℝ) := by
-          rw [← hlog_p2, ← Real.log_mul hp2R_pos.ne' (by norm_num : (8 / 5 : ℝ) ≠ 0),
-            ← Real.log_mul (mul_ne_zero hp2R_pos.ne' (by norm_num))
-              (div_pos (by positivity) (by positivity)).ne']
-          congr 1
-          field_simp [hp2R_pos.ne'] <;> ring
-        rw [hp2_cast] at hid
-        rwa [hid] at htot
-
-end
-end JacobsthalFormal
-end
-
-section
-
-namespace JacobsthalFormal
-open JacobsthalLean
-open scoped BigOperators
-
-def harmonicAccEval (start : ℕ) : ℕ → NIV → Option NIV
-  | 0, v => some v
-  | count+1, v => do
-    let f ← NIV.frac 1 (start+1)
-    harmonicAccEval (start+1) count (NIV.add v f)
-
-noncomputable section
-
-theorem encloses_harmonicAccEval {start count : ℕ} {v out : NIV}
-    (hv : Encloses v (harmonic start : ℝ))
-    (hev : harmonicAccEval start count v = some out) :
-    Encloses out (harmonic (start + count) : ℝ) := by
-  induction count generalizing start v with
-  | zero =>
-    simp only [harmonicAccEval, Option.some.injEq] at hev
-    subst out
-    simpa using hv
-  | succ count ih =>
-    simp only [harmonicAccEval, Option.bind_eq_bind, Option.bind_eq_some_iff] at hev
-    rcases hev with ⟨f, hf, he⟩
-    have hnext : Encloses (NIV.add v f) (harmonic (start + 1) : ℝ) := by
-      have h := encloses_add hv (encloses_frac hf)
-      rw [harmonic_succ]
-      push_cast
-      simpa only [Nat.cast_add, Nat.cast_one, one_div] using h
-    have h := ih hnext he
-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
-
-def eulerMidSeq (n : ℕ) : ℝ := (harmonic n : ℝ) - Real.log n - 1 / (2 * n)
-
-end
-end JacobsthalFormal
-end
-
-section
-set_option autoImplicit false
-set_option maxRecDepth 200000
-set_option maxHeartbeats 3200000
-namespace JacobsthalFormal
-open JacobsthalLean
-
-theorem gammaH8192_step0_checked : harmonicAccEval 0 1024 ⟨0, 0⟩ = some ⟨7509175672278133358, 7509175672278134352⟩ := by decide +kernel
-
-theorem gammaH8192_step1_checked : harmonicAccEval 1024 1024 ⟨7509175672278133358, 7509175672278134352⟩ = some ⟨8202078771817715825, 8202078771817717838⟩ := by decide +kernel
-
-theorem gammaH8192_step2_checked : harmonicAccEval 2048 1024 ⟨8202078771817715825, 8202078771817717838⟩ = some ⟨8607462510755443169, 8607462510755446204⟩ := by decide +kernel
-
-theorem gammaH8192_step3_checked : harmonicAccEval 3072 1024 ⟨8607462510755443169, 8607462510755446204⟩ = some ⟨8895103896966320877, 8895103896966324932⟩ := by decide +kernel
-
-theorem gammaH8192_step4_checked : harmonicAccEval 4096 1024 ⟨8895103896966320877, 8895103896966324932⟩ = some ⟨9118223036006169456, 9118223036006174533⟩ := by decide +kernel
-
-theorem gammaH8192_step5_checked : harmonicAccEval 5120 1024 ⟨9118223036006169456, 9118223036006174533⟩ = some ⟨9300528317729791852, 9300528317729797953⟩ := by decide +kernel
-
-theorem gammaH8192_step6_checked : harmonicAccEval 6144 1024 ⟨9300528317729791852, 9300528317729797953⟩ = some ⟨9454667372398686358, 9454667372398693481⟩ := by decide +kernel
-
-theorem gammaH8192_step7_checked : harmonicAccEval 7168 1024 ⟨9454667372398686358, 9454667372398693481⟩ = some ⟨9588190046095304421, 9588190046095312566⟩ := by decide +kernel
-
-def gammaH8192Iv : NIV := ⟨9588190046095304421, 9588190046095312566⟩
-def gammaMid8192Iv : NIV := ⟨577215663659764884, 577215663659773848⟩
-
-def gammaMid8192Eval : Option NIV := do
-  let l ← sharpLogPosNat 8192
-  let s ← NIV.subChecked gammaH8192Iv l
-  let f ← NIV.frac 1 16384
-  NIV.subChecked s f
-
-theorem gammaMid8192_checked : gammaMid8192Eval = some gammaMid8192Iv := by decide +kernel
-
-end JacobsthalFormal
-end
-
-section
-
-/-! Adapted from Oppermann Pass 17, GammaEnclosure.lean.
-Accelerated harmonic bounds for the Euler--Mascheroni constant.
-The correction terms and their validity are proved, not assumed. -/
+-- Accelerated Euler bounds adapted from the accepted Oppermann Pass 17 proof.
 namespace BrunTitchmarsh
 open Filter Topology
 
@@ -711,87 +256,117 @@ theorem gamma_accelerated_squeeze (n : ℕ) :
   exact ⟨hm.monotone.ge_of_tendsto (gammaLower_tendsto.comp (tendsto_add_atTop_nat 1)) n,
     ha.antitone.le_of_tendsto (gammaUpper_tendsto.comp (tendsto_add_atTop_nat 1)) n⟩
 
-theorem euler_gamma_enclosure :
-    (57721565/10^8 : ℝ) < Real.eulerMascheroniConstant ∧
-      Real.eulerMascheroniConstant < 57721568/10^8 := by
-  have h := gamma_accelerated_squeeze 31
-  have hlog : Real.log (32 : ℝ) = 5*Real.log 2 := by
-    rw [show (32 : ℝ) = 2^5 by norm_num, Real.log_pow]
-    norm_num
-  norm_num [gammaLower, gammaUpper, harmonic, Finset.sum_range_succ] at h
-  rw [hlog] at h
-  have h2 := Real.log_two_near_10
-  obtain ⟨ha,hb⟩ := abs_le.mp h2
-  constructor <;> linarith
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock0 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 0 1024 = 750917567227813383337223 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock1 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 1024 1024 = 69290309953958297937875 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock2 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 2048 1024 = 40538373893772784914167 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock3 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 3072 1024 = 28764138621087821002372 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock4 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 4096 1024 = 22311913903984908154373 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock5 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 5120 1024 = 18230528172362290515676 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock6 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 6144 1024 = 15413905466889502274535 := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem harmonicBlock7 :
+    CrowdSharpHarmonicBlocks.floorSum 100000000000000000000000 7168 1024 = 13352267369661857065753 := by
+  decide +kernel
+
+private theorem harmonic8192_bounds :
+    (958819004609530845201974/100000000000000000000000 : ℝ) ≤ (harmonic 8192 : ℝ) ∧
+      (harmonic 8192 : ℝ) ≤ (958819004609530845210166/100000000000000000000000 : ℝ) := by
+  have h0 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 0 1024
+  rw [harmonicBlock0] at h0
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h0
+  have h1 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 1024 1024
+  rw [harmonicBlock1] at h1
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h1
+  have h2 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 2048 1024
+  rw [harmonicBlock2] at h2
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h2
+  have h3 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 3072 1024
+  rw [harmonicBlock3] at h3
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h3
+  have h4 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 4096 1024
+  rw [harmonicBlock4] at h4
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h4
+  have h5 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 5120 1024
+  rw [harmonicBlock5] at h5
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h5
+  have h6 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 6144 1024
+  rw [harmonicBlock6] at h6
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h6
+  have h7 := CrowdSharpHarmonicBlocks.floorSum_bounds 100000000000000000000000 7168 1024
+  rw [harmonicBlock7] at h7
+  norm_num only [Nat.cast_ofNat, Nat.reduceAdd, harmonic_zero, Rat.cast_zero, sub_zero] at h7
+  constructor <;> linarith only [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2, h5.1, h5.2, h6.1, h6.2, h7.1, h7.2]
+
+theorem euler_gamma_bounds50 :
+    (0.577215664901532860 : ℝ) ≤ Real.eulerMascheroniConstant ∧
+      Real.eulerMascheroniConstant ≤ 0.577215664901532863 := by
+  have hlog : (9.010913347279289022424 : ℝ) ≤ Real.log 8192 ∧
+      Real.log 8192 ≤ 9.010913347279289022425 := by
+    have h := CrowdSharpRationalLog.scaled_bounds 13 28
+      (q := 1) (lo := 9.010913347279289022424) (hi := 9.010913347279289022425)
+      (by norm_num) (by decide +kernel) (by decide +kernel)
+    convert h using 1 <;> norm_num
+  have hg : gammaLower 8192 ≤ Real.eulerMascheroniConstant ∧
+      Real.eulerMascheroniConstant ≤ gammaUpper 8192 := gamma_accelerated_squeeze 8191
+  dsimp only [gammaLower, gammaUpper] at hg
+  have hH := harmonic8192_bounds
+  norm_num only [Nat.cast_ofNat] at hg
+  constructor <;> linarith only [hlog.1, hlog.2, hg.1, hg.2, hH.1, hH.2]
 
 end BrunTitchmarsh
-end
-
-section
-
-namespace BrunTitchmarsh
-open JacobsthalFormal JacobsthalLean
-set_option Elab.async false
-set_option maxHeartbeats 3200000
-
-theorem gammaH8192_sound47 : Encloses gammaH8192Iv (harmonic 8192 : ℝ) := by
-  have h0 : Encloses (NIV.ofNat 0) (harmonic 0 : ℝ) := by simpa using encloses_ofNat 0
-  have h1 := encloses_harmonicAccEval (start := 0) (count := 1024) h0 gammaH8192_step0_checked
-  have h2 := encloses_harmonicAccEval (start := 1024) (count := 1024) h1 gammaH8192_step1_checked
-  have h3 := encloses_harmonicAccEval (start := 2048) (count := 1024) h2 gammaH8192_step2_checked
-  have h4 := encloses_harmonicAccEval (start := 3072) (count := 1024) h3 gammaH8192_step3_checked
-  have h5 := encloses_harmonicAccEval (start := 4096) (count := 1024) h4 gammaH8192_step4_checked
-  have h6 := encloses_harmonicAccEval (start := 5120) (count := 1024) h5 gammaH8192_step5_checked
-  have h7 := encloses_harmonicAccEval (start := 6144) (count := 1024) h6 gammaH8192_step6_checked
-  have h8 := encloses_harmonicAccEval (start := 7168) (count := 1024) h7 gammaH8192_step7_checked
-  exact h8
-
-theorem gammaMid8192_encloses47 : Encloses gammaMid8192Iv (eulerMidSeq 8192) := by
-  have hc := gammaMid8192_checked
-  unfold gammaMid8192Eval at hc
-  simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at hc
-  obtain ⟨l, hl, s, hs, f, hf, ho⟩ := hc
-  have hmid := encloses_sub (encloses_sub gammaH8192_sound47 (encloses_sharpLogPosNat hl) hs)
-    (encloses_frac hf) ho
-  simpa only [eulerMidSeq, Nat.cast_one, Nat.cast_ofNat,
-    show (2 : ℝ)*8192=16384 by norm_num] using hmid
-
-theorem euler_gamma_bounds47 :
-    (577215664901523/1000000000000000 : ℝ) < Real.eulerMascheroniConstant ∧
-    Real.eulerMascheroniConstant < (577215664901538/1000000000000000 : ℝ) := by
-  have hm := gammaMid8192_encloses47
-  have hg : gammaLower 8192 ≤ Real.eulerMascheroniConstant ∧ Real.eulerMascheroniConstant ≤ gammaUpper 8192 := gamma_accelerated_squeeze 8191
-  dsimp only [Encloses,gammaMid8192Iv,eulerMidSeq] at hm
-  dsimp only [gammaLower,gammaUpper] at hg
-  generalize (harmonic 8192 : ℝ)=H at hm hg
-  norm_num [ivScale] at hm hg
-  constructor <;> linarith [hm.1,hm.2,hg.1,hg.2]
-
-end BrunTitchmarsh
-end
 
 namespace SharpBounds
 open Real
+
 theorem exp_gamma_endpoints :
-    1.781072417990180 ≤ exp eulerMascheroniConstant ∧
-      exp eulerMascheroniConstant ≤ 1.781072417990208 := by
-  obtain ⟨hl, hu⟩ := BrunTitchmarsh.euler_gamma_bounds47
+    1.781072417990197984 ≤ exp eulerMascheroniConstant ∧ exp eulerMascheroniConstant ≤ 1.781072417990197990 := by
+  obtain ⟨hl, hu⟩ := BrunTitchmarsh.euler_gamma_bounds50
   constructor
-  · apply le_trans _ (exp_le_exp.mpr hl.le)
-    have h := sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 577215664901523/10^15) 20
+  · apply le_trans _ (exp_le_exp.mpr hl)
+    have h := sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 0.577215664901532860) 20
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
     linarith only [h]
-  · apply le_trans (exp_le_exp.mpr hu.le)
-    have h := exp_bound' (x := 577215664901538/10^15) (by norm_num) (by norm_num)
-      (n := 20) (by decide)
+  · apply le_trans (exp_le_exp.mpr hu) _
+    have h := exp_bound' (x := 0.577215664901532863) (by norm_num) (by norm_num) (n := 20) (by decide)
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
     linarith only [h]
 
-theorem target_bound : B19LpwExpGammaWidthBound (28 / 10^15 : ℝ) := by
-  refine ⟨eulerMascheroniConstant, 1781072417990180/10^15, 1781072417990208/10^15, ?_, ?_, ?_, ?_⟩
+theorem target_bound : B19LpwExpGammaWidthBound (6 / 10^18 : ℝ) := by
+  refine ⟨eulerMascheroniConstant, 1.781072417990197984, 1.781072417990197990, ?_, ?_, ?_, ?_⟩
   · simpa [harmonic, one_div] using tendsto_harmonic_sub_log_add_one
   · convert exp_gamma_endpoints.1 using 1 <;> norm_num
   · convert exp_gamma_endpoints.2 using 1 <;> norm_num
   · norm_num
+
 end SharpBounds
+
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
