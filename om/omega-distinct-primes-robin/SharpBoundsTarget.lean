@@ -1,15 +1,5 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
@@ -479,9 +469,8 @@ private theorem robin_small_bound (n r : ℕ) (hr₀ : 4≤r) (hr₁ : r≤12)
     have hlo : (0:ℝ) < 7745002803513/1000000000000 := by norm_num
     have hprim : (7745002803513/1000000000000:ℝ) ≤ Real.log (2310:ℝ) := by simpa only [div_one] using robinLog5.1
     have hlogp := hprim.trans (Real.log_le_log (by norm_num) hnum)
-    have hfun : Real.log (7745002803513/1000000000000:ℝ) ≤ 2047047835848/1000000000000 := by
-      rw [show (7745002803513/1000000000000:ℝ) = 7745002803513/1000000000000 by norm_num]
-      exact robinLogLower5.2
+    have hfun : Real.log (7745002803513/1000000000000:ℝ) ≤ 2047047835848/1000000000000 :=
+      robinLogLower5.2
     have hf := mul_le_mul_of_nonneg_left hfun (show (0:ℝ) ≤ 5 by norm_num)
     have hbase : (5:ℝ)*Real.log (7745002803513/1000000000000) ≤ robinC*(7745002803513/1000000000000) :=
       hf.trans (by norm_num [robinC])
@@ -507,9 +496,8 @@ private theorem robin_small_bound (n r : ℕ) (hr₀ : 4≤r) (hr₁ : r≤12)
     have hlo : (0:ℝ) < 13143165505031/1000000000000 := by norm_num
     have hprim : (13143165505031/1000000000000:ℝ) ≤ Real.log (510510:ℝ) := by simpa only [div_one] using robinLog7.1
     have hlogp := hprim.trans (Real.log_le_log (by norm_num) hnum)
-    have hfun : Real.log (13143165505031/1000000000000:ℝ) ≤ 2575901890060/1000000000000 := by
-      rw [show (13143165505031/1000000000000:ℝ) = 13143165505031/1000000000000 by norm_num]
-      exact robinLogLower7.2
+    have hfun : Real.log (13143165505031/1000000000000:ℝ) ≤ 2575901890060/1000000000000 :=
+      robinLogLower7.2
     have hf := mul_le_mul_of_nonneg_left hfun (show (0:ℝ) ≤ 7 by norm_num)
     have hbase : (7:ℝ)*Real.log (13143165505031/1000000000000) ≤ robinC*(13143165505031/1000000000000) :=
       hf.trans (by norm_num [robinC])
@@ -535,9 +523,8 @@ private theorem robin_small_bound (n r : ℕ) (hr₀ : 4≤r) (hr₁ : r≤12)
     have hlo : (0:ℝ) < 19223098700127/1000000000000 := by norm_num
     have hprim : (19223098700127/1000000000000:ℝ) ≤ Real.log (223092870:ℝ) := by simpa only [div_one] using robinLog9.1
     have hlogp := hprim.trans (Real.log_le_log (by norm_num) hnum)
-    have hfun : Real.log (19223098700127/1000000000000:ℝ) ≤ 2956112613241/1000000000000 := by
-      rw [show (19223098700127/1000000000000:ℝ) = 19223098700127/1000000000000 by norm_num]
-      exact robinLogLower9.2
+    have hfun : Real.log (19223098700127/1000000000000:ℝ) ≤ 2956112613241/1000000000000 :=
+      robinLogLower9.2
     have hf := mul_le_mul_of_nonneg_left hfun (show (0:ℝ) ≤ 9 by norm_num)
     have hbase : (9:ℝ)*Real.log (19223098700127/1000000000000) ≤ robinC*(19223098700127/1000000000000) :=
       hf.trans (by norm_num [robinC])
@@ -549,9 +536,8 @@ private theorem robin_small_bound (n r : ℕ) (hr₀ : 4≤r) (hr₁ : r≤12)
     have hlo : (0:ℝ) < 22590394530113/1000000000000 := by norm_num
     have hprim : (22590394530113/1000000000000:ℝ) ≤ Real.log (6469693230:ℝ) := by simpa only [div_one] using robinLog10.1
     have hlogp := hprim.trans (Real.log_le_log (by norm_num) hnum)
-    have hfun : Real.log (22590394530113/1000000000000:ℝ) ≤ 3117524795142/1000000000000 := by
-      rw [show (22590394530113/1000000000000:ℝ) = 22590394530113/1000000000000 by norm_num]
-      exact robinLogLower10.2
+    have hfun : Real.log (22590394530113/1000000000000:ℝ) ≤ 3117524795142/1000000000000 :=
+      robinLogLower10.2
     have hf := mul_le_mul_of_nonneg_left hfun (show (0:ℝ) ≤ 10 by norm_num)
     have hbase : (10:ℝ)*Real.log (22590394530113/1000000000000) ≤ robinC*(22590394530113/1000000000000) :=
       hf.trans (by norm_num [robinC])
@@ -577,9 +563,8 @@ private theorem robin_small_bound (n r : ℕ) (hr₀ : 4≤r) (hr₁ : r≤12)
     have hlo : (0:ℝ) < 29635299647243/1000000000000 := by norm_num
     have hprim : (29635299647243/1000000000000:ℝ) ≤ Real.log (7420738134810:ℝ) := by simpa only [div_one] using robinLog12.1
     have hlogp := hprim.trans (Real.log_le_log (by norm_num) hnum)
-    have hfun : Real.log (29635299647243/1000000000000:ℝ) ≤ 3388966206453/1000000000000 := by
-      rw [show (29635299647243/1000000000000:ℝ) = 29635299647243/1000000000000 by norm_num]
-      exact robinLogLower12.2
+    have hfun : Real.log (29635299647243/1000000000000:ℝ) ≤ 3388966206453/1000000000000 :=
+      robinLogLower12.2
     have hf := mul_le_mul_of_nonneg_left hfun (show (0:ℝ) ≤ 12 by norm_num)
     have hbase : (12:ℝ)*Real.log (29635299647243/1000000000000) ≤ robinC*(29635299647243/1000000000000) :=
       hf.trans (by norm_num [robinC])
@@ -717,7 +702,6 @@ theorem witness_floor (C : ℝ) (h : OmegaDistinctPrimesRobinBound C) :
   have hrat : (138401274/100000000 : ℝ)*(19223098700132/1000000000000) < 9*(2956112613236/1000000000000) := by norm_num
   exact (not_lt_of_ge ((hl.trans hb).trans hu)) hrat
 
-#print axioms witness_floor
 
 theorem target_bound : OmegaDistinctPrimesRobinBound (1384012741/1000000000) := by
   exact robin_distinct_primes

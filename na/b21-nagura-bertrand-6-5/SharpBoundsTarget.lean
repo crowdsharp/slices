@@ -1,14 +1,7 @@
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.SpecialFunctions.Log.Sum
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.IntervalCases
 
 set_option maxHeartbeats 400000
 

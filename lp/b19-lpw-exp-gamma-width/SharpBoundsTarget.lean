@@ -3,7 +3,7 @@
    Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b19-lpw-exp-gamma-width/ (or sharded slices/lp/b19-lpw-exp-gamma-width/; exclude .lake/) -/
 
-import Mathlib
+import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
 namespace SharpBounds
 
@@ -26,7 +26,7 @@ section
 integer intervals and the soundness proof encloses the Mathlib real logarithm. -/
 set_option autoImplicit false
 set_option maxRecDepth 200000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalLean
 
@@ -160,11 +160,11 @@ def sharpLogPosNat (n : ℕ) : Option NIV := do
     let lr ← logSmallRatio r
     pure (NIV.add (NIV.add (NIV.mul (NIV.ofNat e) sharpLogTwo) sharpLogEightFifths) lr)
 
-set_option maxHeartbeats 16000000 in
+set_option maxHeartbeats 3200000 in
 theorem sharpLogFiveFourths_checked :
     (NIV.frac 5 4 >>= logSmallRatio) = some sharpLogFiveFourths := by decide +kernel
 
-set_option maxHeartbeats 16000000 in
+set_option maxHeartbeats 3200000 in
 theorem sharpLogThirtyTwoTwentyFifths_checked :
     (NIV.frac 32 25 >>= logSmallRatio) = some sharpLogThirtyTwoTwentyFifths := by decide +kernel
 
@@ -552,7 +552,7 @@ end
 section
 set_option autoImplicit false
 set_option maxRecDepth 200000
-set_option maxHeartbeats 16000000
+set_option maxHeartbeats 3200000
 namespace JacobsthalFormal
 open JacobsthalLean
 
@@ -732,7 +732,7 @@ section
 namespace BrunTitchmarsh
 open JacobsthalFormal JacobsthalLean
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 3200000
 
 theorem gammaH8192_sound47 : Encloses gammaH8192Iv (harmonic 8192 : ℝ) := by
   have h0 : Encloses (NIV.ofNat 0) (harmonic 0 : ℝ) := by simpa using encloses_ofNat 0
@@ -760,8 +760,7 @@ theorem euler_gamma_bounds47 :
     (577215664901523/1000000000000000 : ℝ) < Real.eulerMascheroniConstant ∧
     Real.eulerMascheroniConstant < (577215664901538/1000000000000000 : ℝ) := by
   have hm := gammaMid8192_encloses47
-  have hg := gamma_accelerated_squeeze 8191
-  change gammaLower 8192 ≤ Real.eulerMascheroniConstant ∧ Real.eulerMascheroniConstant ≤ gammaUpper 8192 at hg
+  have hg : gammaLower 8192 ≤ Real.eulerMascheroniConstant ∧ Real.eulerMascheroniConstant ≤ gammaUpper 8192 := gamma_accelerated_squeeze 8191
   dsimp only [Encloses,gammaMid8192Iv,eulerMidSeq] at hm
   dsimp only [gammaLower,gammaUpper] at hg
   generalize (harmonic 8192 : ℝ)=H at hm hg

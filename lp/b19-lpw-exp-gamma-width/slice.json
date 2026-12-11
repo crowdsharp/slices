@@ -1,17 +1,17 @@
 {
   "slug": "b19-lpw-exp-gamma-width",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "7/250000000000000",
   "value_display": "2.8e-14 (explicit rational endpoints)",
-  "notes": "Using the Euler–Mascheroni enclosure from albenweeks and the CrowdSharp donor at 4b755b8, bound exp by rational Taylor certificates. The endpoints are 1.781072417990180 and 1.781072417990208. Built locally on Lean 4.36.0, standard axioms only.",
+  "notes": "Simplified reusable constant proof from 798 to 797 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9df1afa3632073fe150e2b52d18d32d3571d8afb0b2d0d148bfcc0ab3e3ddd33",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "34a40b1cae05bb204398f73ef26aec8e5f1abf4f616e5c162978b317423c2c69",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.8e-14
 }
