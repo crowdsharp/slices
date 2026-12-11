@@ -1,0 +1,16 @@
+{
+  "slug": "summit-hardy-littlewood-polya-majorization",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapts the Apache-2.0 Axiomatic_AI formalization by Winston Yin and Frank Koppens in LeanPool.AxQM.ToMathlib.Analysis.Convex.Majorization, with its finite multiset helper. Relates the locked sorted prefix sums to largestKSum and unfolds the doubly stochastic row and column constraints. Lake and the Lean v4.36.0 trust-zero audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "23b3d3bbff78851be397f803a76fbb2b8872715737b4f1219298f786b1e5d392",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

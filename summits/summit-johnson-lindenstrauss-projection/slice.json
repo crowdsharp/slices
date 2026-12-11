@@ -1,0 +1,16 @@
+{
+  "slug": "summit-johnson-lindenstrauss-projection",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapts the Apache-2.0 LeanPool.JohnsonLindenstraussLean development by claytomode, based on the Johnson–Lindenstrauss paper DOI 10.1090/conm/026/737400. The proof certifies the locked dimension constant 24, handles repeated points and expands the normalized Gaussian projection to the required matrix. Lake and the Lean v4.36.0 trust-zero audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "231c2cddf4532047e3e926578eb109622df2399df79ebb2c37fad3b57b8fb446",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
