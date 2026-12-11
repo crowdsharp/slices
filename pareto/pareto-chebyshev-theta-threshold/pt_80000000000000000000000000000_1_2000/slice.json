@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-chebyshev-theta-threshold",
+  "item_kind": "pareto",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "80000000000000000000000000000,1/2000",
+  "value_display": "(80000000000000000000000000000, 1/2000)",
+  "notes": "Exact rational frontier point. Checked against the locked specification in Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bbbb8236f86b258ba7459018bf1e200f436ddfb0bf819290441760d8e1ef1d18",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "80000000000000000000000000000",
+  "y_exact": "1/2000"
+}
