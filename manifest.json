@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T17:06:41Z",
-  "manifest_sha256": "7509f72601cc175898e23d440e73688d637505ec62c5d019b4cac3ef8675bea7",
-  "slice_count": 11887,
+  "generated_at": "2026-12-11T17:12:02Z",
+  "manifest_sha256": "86cfe828012aa5249459472c44d29aae78956ed27c104b8de6306eb32f3c788d",
+  "slice_count": 11893,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237739,6 +237739,126 @@
       "lean_file_count": 2,
       "line_count": 55,
       "source_kb": 5.61,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b34-three-cubes-mod9-forbidden-classes": {
+      "rel_dir": "th/b34-three-cubes-mod9-forbidden-classes",
+      "sha256": "6f4fc1c647fbaae8cfd70dac11c641a2df8439b3b5f55198a337f50c33129c34",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 71,
+      "source_kb": 6.57,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b38-sums-three-nonneg-cubes-count-200-lower": {
+      "rel_dir": "su/b38-sums-three-nonneg-cubes-count-200-lower",
+      "sha256": "9c81605945eab20e461972c20001da5f43c72639d00d6d9da061bf1d5ff1135e",
+      "value_exact": "47",
+      "value_float": 47.0,
+      "value_display": "47",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 105,
+      "source_kb": 11.12,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b41-mordell-three-cubes-n3-second-witness-5": {
+      "rel_dir": "mo/b41-mordell-three-cubes-n3-second-witness-5",
+      "sha256": "9eccb6e2afec057d70cf8fe5632f483f54692c3c2cc934203af3349a69493742",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.17,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b38-hardy-ramanujan-taxicab-ta2-upper": {
+      "rel_dir": "ha/b38-hardy-ramanujan-taxicab-ta2-upper",
+      "sha256": "3c3b12ab3a848efd65a20dc87581ccbabcbec301e0a29abc7c26a29deaa4f51a",
+      "value_exact": "1729",
+      "value_float": 1729.0,
+      "value_display": "1729",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.18,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b34-mahler-parametric-3cubes-degree": {
+      "rel_dir": "ma/b34-mahler-parametric-3cubes-degree",
+      "sha256": "612290ea3c568e1b777350709bd96245c612c6ae518ec4a3e32bf32ff843a6fc",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.45,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b31-sums-three-cubes-33-witness": {
+      "rel_dir": "su/b31-sums-three-cubes-33-witness",
+      "sha256": "5d8fcb1e2c543d1863994df74b1ebc91dfedc1fda46f95e8bc5401592d1f2b0c",
+      "value_exact": "33",
+      "value_float": 33.0,
+      "value_display": "33",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.04,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
