@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-bpg-zhang-ladder-to-polymath8b",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Chooses the cutoff 51 and transfers the assumed y > 50 estimate to y ≥ 51. The input estimate remains a hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a094cf27bb299f4b9759e2987549f7f1d184c6dd8656d649ca6dd7e69b6cd22b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

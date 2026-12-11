@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-bt-y50-to-asymptotic-large-y",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Specializes the literal fractional-linear map in the lock, which simplifies to the identity. Positivity of the denominators is certified.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9dcc5bae6ff5ea7886dc2d324884c18d1f9327dac66b365fa9156e422b54ff94",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
