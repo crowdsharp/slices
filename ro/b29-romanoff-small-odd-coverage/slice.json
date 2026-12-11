@@ -1,0 +1,17 @@
+{
+  "slug": "b29-romanoff-small-odd-coverage",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "125",
+  "value_display": "125",
+  "notes": "Kernel-checked every odd n from 5 through 125 using bounded exponents then reconstructed the prime-plus-power equation. Lake and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4fbadd1c9000688e6e01fabc6c6a4eaef99ccf52cc750fc7833f392770ac05c0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 125.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b43-erdos-covering-system-min-max-mod-12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Certifies the classic Erdos cover 0 mod 2, 0 mod 3, 1 mod 4, 5 mod 6, 7 mod 12 across twelve residues. Source: https://www.kurims.kyoto-u.ac.jp/EMIS/journals/EJC/Volume_8/PDF/v8i1a1.pdf (Porubsky and Schonheim survey). Lake and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "06c859e27e4661a88219b2d9c978cd0acc584e20df9fc530ac0a4eaa7bc5d4e6",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}
