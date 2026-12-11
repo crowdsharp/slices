@@ -8,11 +8,7 @@ import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Data.Nat.Periodic
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 
@@ -135,6 +131,7 @@ theorem target_bound : B24NormalCopelandErdosPrimesBound 1 := by
       linarith only [h]
   · norm_num [exampleReal]
 
+set_option pp.fullNames true in
 #print axioms target_bound
 
 end SharpBounds

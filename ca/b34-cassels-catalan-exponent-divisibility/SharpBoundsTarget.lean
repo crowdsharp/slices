@@ -1,35 +1,10 @@
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.NumberTheory.Multiplicity
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Algebra.BigOperators.ModEq
-import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.GCongr.Core
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.SplitIfs
 
 set_option maxHeartbeats 400000
 
@@ -2422,11 +2397,9 @@ theorem target_bound : target_pred 1 := by
   have hx' : x ≠ 0 := by omega
   have hy' : y ≠ 0 := by omega
   obtain ⟨hqx, hpy⟩ := casselsNat p q x y hp hq (by omega) (by omega) hx' hy' h
-  have hqpow : q ^ 1 ∣ x := by simpa using hqx
-  have hppow : p ^ 1 ∣ y := by simpa using hpy
   rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  exact ⟨by exact_mod_cast (Nat.pow_dvd_iff_le_multiplicity hq.ne_one hx').mp hqpow,
-    by exact_mod_cast (Nat.pow_dvd_iff_le_multiplicity hp.ne_one hy').mp hppow⟩
+  exact ⟨by exact_mod_cast (Nat.pow_dvd_iff_le_multiplicity hq.ne_one hx').mp (by simpa only [pow_one] using hqx),
+    by exact_mod_cast (Nat.pow_dvd_iff_le_multiplicity hp.ne_one hy').mp (by simpa only [pow_one] using hpy)⟩
 
 end SharpBounds
 

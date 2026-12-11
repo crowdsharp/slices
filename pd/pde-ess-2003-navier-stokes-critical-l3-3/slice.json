@@ -1,0 +1,17 @@
+{
+  "slug": "pde-ess-2003-navier-stokes-critical-l3-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 verifies the locked numerical predicate at the value in the official lease.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f719e4f8022602afaa6d2dd023e00fe353b57179eafb41bb86a11576152340e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

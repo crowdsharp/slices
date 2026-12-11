@@ -1,28 +1,10 @@
 import Mathlib.NumberTheory.PythagoreanTriples
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.NumberTheory.Pell
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
 import Mathlib.NumberTheory.PellMatiyasevic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.GCongr.Core
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.SplitIfs
 
 set_option maxHeartbeats 400000
 
@@ -2332,9 +2314,8 @@ theorem target_bound : target_pred 2 := by
   have hy2 := (Finset.mem_Icc.mp hy).1
   have hn3 := (Finset.mem_Icc.mp hn).1
   by_contra h
-  have hr := lt_of_not_ge h
   have hcast : |((x ^ 2 : ℕ) : ℤ) - ((y ^ n : ℕ) : ℤ)| < (2 : ℤ) := by
-    exact_mod_cast hr
+    exact_mod_cast (lt_of_not_ge h)
   have ⟨hlo, hhi⟩ := abs_lt.mp hcast
   have hsplit : x ^ 2 = y ^ n + 1 ∨ y ^ n = x ^ 2 + 1 := by omega
   exact hsplit.elim (fun he => hklass (onlyUpperStep x y n hx2 hy2 hn3 he))
