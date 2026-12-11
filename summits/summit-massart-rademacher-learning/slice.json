@@ -1,0 +1,16 @@
+{
+  "slug": "summit-massart-rademacher-learning",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Factors the exponential moment into coordinate cosh factors, applies the Mathlib Gaussian upper bound and finite Jensen inequality, then optimizes the tilt. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1bd209226cede703d8096fa74663d3dd96283071e134001c572a7cfecf466289",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

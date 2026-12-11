@@ -1,0 +1,16 @@
+{
+  "slug": "summit-frank-wolfe-projection-free",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Compares the selected atom to a convex combination, derives the one-step gap recurrence, and proves the locked rate by induction. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ad8e4b1b6a502db78a926fc7cd112f5fe23484c363781d1888ba887d549d707e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
