@@ -300,20 +300,16 @@ theorem exists_sq_sq_eq_of_isCoprime {a b c : ℤ} (h : IsCoprime a b) (heq : a 
 /-! ### Coprimality of `m, n, m - n, m + n` -/
 
 theorem isCoprime_left_sub {m n : ℤ} (h : IsCoprime m n) : IsCoprime m (m - n) := by
-  obtain ⟨u, v, huv⟩ := h
-  exact ⟨u + v, -v, by linear_combination huv⟩
+  simpa only [mul_one] using (IsCoprime.mul_sub_left_right_iff (z := 1)).2 h
 
 theorem isCoprime_left_add {m n : ℤ} (h : IsCoprime m n) : IsCoprime m (m + n) := by
-  obtain ⟨u, v, huv⟩ := h
-  exact ⟨u - v, v, by linear_combination huv⟩
+  simpa only [mul_one] using h.mul_add_left_right 1
 
 theorem isCoprime_right_sub {m n : ℤ} (h : IsCoprime m n) : IsCoprime n (m - n) := by
-  obtain ⟨u, v, huv⟩ := h
-  exact ⟨v + u, u, by linear_combination huv⟩
+  simpa only [mul_one] using (IsCoprime.sub_mul_left_right_iff (z := 1)).2 h.symm
 
 theorem isCoprime_right_add {m n : ℤ} (h : IsCoprime m n) : IsCoprime n (m + n) := by
-  obtain ⟨u, v, huv⟩ := h
-  exact ⟨v - u, u, by linear_combination huv⟩
+  simpa only [mul_one] using h.symm.add_mul_left_right 1
 
 /-- For coprime `m, n` of opposite parity, `m - n` and `m + n` are coprime. -/
 theorem isCoprime_sub_add_of_odd {m n : ℤ} (h : IsCoprime m n) (hodd : Odd (m - n)) :

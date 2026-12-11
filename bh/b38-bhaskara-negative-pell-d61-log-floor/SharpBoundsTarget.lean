@@ -1,9 +1,5 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 
