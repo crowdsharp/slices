@@ -2,15 +2,16 @@
   "slug": "vdw-3x3-doubly-stochastic-perm-floor",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/vd/vdw-3x3-doubly-stochastic-perm-floor",
+  "reference_url": "",
   "value_exact": "2/9",
   "value_display": "0.22222 (2/9)",
-  "notes": "None",
+  "notes": "Simplified reusable proof from 112 to 110 lines (4822 to 4755 bytes). Refactors CrowdSharp record #30798 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "973ab15c6d8d55cb7a78a31f06e4011b96e5f0d4ed5364413d0f64d81597ad53",
-  "recorded_date": "2026-12-10",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "c35d3bd7ec9398f21f40a5559d6174d26f5076a0f35fa7459e48f95ca31fa958",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.2222222222222222
 }

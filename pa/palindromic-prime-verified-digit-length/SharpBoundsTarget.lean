@@ -25,10 +25,7 @@ private theorem prime11177 : Nat.Prime 11177 := by
     (factorization := [(2,3), (11,1), (127,1)])
   · intro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-    rcases hf with rfl | rfl | rfl
-    · norm_num
-    · norm_num
-    · norm_num
+    rcases hf with rfl | rfl | rfl <;> norm_num
   · decide +kernel
 
 private theorem prime405373 : Nat.Prime 405373 := by
@@ -36,12 +33,7 @@ private theorem prime405373 : Nat.Prime 405373 := by
     (factorization := [(2,2), (3,1), (11,1), (37,1), (83,1)])
   · intro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-    rcases hf with rfl | rfl | rfl | rfl | rfl
-    · norm_num
-    · norm_num
-    · norm_num
-    · norm_num
-    · norm_num
+    rcases hf with rfl | rfl | rfl | rfl | rfl <;> norm_num
   · decide +kernel
 
 private theorem prime2432239 : Nat.Prime 2432239 := by
@@ -49,10 +41,9 @@ private theorem prime2432239 : Nat.Prime 2432239 := by
     (factorization := [(2,1), (3,1), (405373,1)])
   · intro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-    rcases hf with rfl | rfl | rfl
-    · norm_num
-    · norm_num
-    · exact prime405373
+    rcases hf with rfl | rfl | rfl <;> first
+      | exact prime405373
+      | norm_num
   · decide +kernel
 
 private theorem prime38585039497 : Nat.Prime 38585039497 := by
@@ -60,11 +51,9 @@ private theorem prime38585039497 : Nat.Prime 38585039497 := by
     (factorization := [(2,3), (3,1), (661,1), (2432239,1)])
   · intro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-    rcases hf with rfl | rfl | rfl | rfl
-    · norm_num
-    · norm_num
-    · norm_num
-    · exact prime2432239
+    rcases hf with rfl | rfl | rfl | rfl <;> first
+      | exact prime2432239
+      | norm_num
   · decide +kernel
 
 private theorem prime1389061421893 : Nat.Prime 1389061421893 := by
@@ -72,10 +61,9 @@ private theorem prime1389061421893 : Nat.Prime 1389061421893 := by
     (factorization := [(2,2), (3,2), (38585039497,1)])
   · intro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-    rcases hf with rfl | rfl | rfl
-    · norm_num
-    · norm_num
-    · exact prime38585039497
+    rcases hf with rfl | rfl | rfl <;> first
+      | exact prime38585039497
+      | norm_num
   · decide +kernel
 
 private theorem prime1000000000000000109010000000000000001 : Nat.Prime 1000000000000000109010000000000000001 := by
@@ -83,14 +71,10 @@ private theorem prime1000000000000000109010000000000000001 : Nat.Prime 100000000
     (factorization := [(2,16), (3,1), (5,16), (19,1), (113,1), (11177,1), (1389061421893,1)])
   · intro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-    rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · norm_num
-    · norm_num
-    · norm_num
-    · norm_num
-    · norm_num
-    · exact prime11177
-    · exact prime1389061421893
+    rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact prime11177
+      | exact prime1389061421893
+      | norm_num
   · decide +kernel
 
 theorem verified_digit_length :

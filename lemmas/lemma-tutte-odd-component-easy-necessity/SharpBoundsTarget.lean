@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Group.End
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
 
 set_option maxHeartbeats 400000
