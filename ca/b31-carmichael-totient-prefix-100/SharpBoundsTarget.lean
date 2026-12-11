@@ -1,7 +1,5 @@
 import Mathlib.Data.Nat.Totient
-import Mathlib.NumberTheory.Divisors
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 namespace SharpBounds
 

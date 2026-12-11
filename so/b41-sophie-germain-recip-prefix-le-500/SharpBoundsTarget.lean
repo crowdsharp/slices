@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.List.Nodup
 import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Tactic.NormNum.Inv
 import Mathlib.Tactic.NormNum.Ineq
 
 /- @donor: finite-prime-counting-by-trial-division | Certifies prime counts using a kernel-reducible list and bounded trial division. -/
@@ -104,13 +101,11 @@ private theorem sgSet :
   ext p
   simp only [filteredSG, List.mem_toFinset, List.mem_filter, List.mem_range, Nat.lt_succ_iff,
     Finset.mem_filter, Finset.mem_Icc, Bool.and_eq_true, decide_eq_true_eq]
-  constructor
-  · rintro ⟨⟨hp2, hp⟩, hprime, hsafe⟩
-    exact ⟨hp, hp2, (FinitePrimeCount.primeTest_iff (by omega)).2 hprime,
-      (FinitePrimeCount.primeTest_iff (by omega)).2 hsafe⟩
-  · rintro ⟨hp, hp2, hprime, hsafe⟩
-    exact ⟨⟨hp2,hp⟩, (FinitePrimeCount.primeTest_iff (by omega)).1 hprime,
-      (FinitePrimeCount.primeTest_iff (by omega)).1 hsafe⟩
+  simp only [and_assoc]
+  rw [and_left_comm (a := 2 ≤ p) (b := p ≤ 500)]
+  refine and_congr_right fun hp => and_congr_right fun _ => ?_
+  rw [FinitePrimeCount.primeTest_iff (show p < 32 * 32 by omega),
+    FinitePrimeCount.primeTest_iff (show 2 * p + 1 < 32 * 32 by omega)]
 
 theorem target_bound : target_pred (133304947/100000000) := by
   have hs : filteredSG 500 = [2, 3, 5, 11, 23, 29, 41, 53, 83, 89, 113, 131, 173, 179, 191, 233, 239, 251, 281, 293, 359, 419, 431, 443, 491] := rfl
