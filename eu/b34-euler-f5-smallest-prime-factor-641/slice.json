@@ -1,0 +1,17 @@
+{
+  "slug": "b34-euler-f5-smallest-prime-factor-641",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "641",
+  "value_display": "641",
+  "notes": "Lucas’s factor restriction leaves four nontrivial candidates below 641. Exact arithmetic excludes all four and verifies 641 as a prime factor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cdd17f86b86f7a34eec3cdd25ac0182aafa112f138c9d8f7dc96061c0f8429a9",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 641.0
+}

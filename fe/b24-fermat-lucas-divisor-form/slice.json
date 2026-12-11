@@ -1,0 +1,17 @@
+{
+  "slug": "b24-fermat-lucas-divisor-form",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Mathlib’s Fermat factor theorem gives p = k·2^(n+2)+1, hence the required divisibility.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dfd6d18a6fc18da89ba2dd6c57961f4785574ca1f6f0a97fba07e75b398c8bad",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

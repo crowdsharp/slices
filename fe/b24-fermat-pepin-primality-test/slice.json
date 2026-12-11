@@ -1,0 +1,17 @@
+{
+  "slug": "b24-fermat-pepin-primality-test",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Combines Mathlib’s Pépin sufficiency theorem with Euler’s criterion and quadratic reciprocity to prove necessity for every n≥1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ecf2654198765cb4dbea89a7cd87e0061e370e9f6e92929073277956af1ebf51",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
