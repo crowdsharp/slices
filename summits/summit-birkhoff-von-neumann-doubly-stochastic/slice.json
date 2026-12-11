@@ -1,0 +1,16 @@
+{
+  "slug": "summit-birkhoff-von-neumann-doubly-stochastic",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Projects the Mathlib Birkhoff decomposition to the upper-left block, applies Caratheodory in dimension (n-1)^2, and reconstructs the full matrix from its row and column sums. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "554bc2685ee17c7c122e3553556bfeba0237be865ca495a519a714f5d2a73d86",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

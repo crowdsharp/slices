@@ -1,0 +1,16 @@
+{
+  "slug": "summit-leftover-hash-lemma-extractor",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Derives the seeded extractor bound from pairwise collision control, the exact sum of squared output counts, and finite Cauchy-Schwarz. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c1a2ba693588bd839cbcf31869125a4275c4f13f22e180532ee598fba30531ca",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

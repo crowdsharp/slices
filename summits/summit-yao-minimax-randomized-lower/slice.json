@@ -1,0 +1,16 @@
+{
+  "slug": "summit-yao-minimax-randomized-lower",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Chooses the best deterministic strategy for each input distribution and bounds the average cost of any randomized strategy by its worst input cost, preserving the locked finite sup and inf. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cab557cfe0916fc00fe63eceb1524cc9dcd561f16321cbb41daa5a0157503df8",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
