@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:44:34Z",
-  "manifest_sha256": "c22e5d45150d185ce03b42d068010d0cce7c3fd01226700ee17711a9d9ff9aa1",
-  "slice_count": 12045,
+  "generated_at": "2026-12-11T22:45:39Z",
+  "manifest_sha256": "6a199543628e96c0f02b40d128505a1d0b5af09348be445f55eaa16002f371df",
+  "slice_count": 12053,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -160267,7 +160267,7 @@
     },
     "b45-kynea-primes-count-n-le-25": {
       "rel_dir": "ky/b45-kynea-primes-count-n-le-25",
-      "sha256": "a9127bbbbd4837ed02ea295c47cf386917cd1d19dff1405fd3542901c77d7042",
+      "sha256": "5e560ba2779c5dd5eedad6615b5d82e31adfb74f688fcdda4e3af25d706cb61a",
       "value_exact": "12",
       "value_float": 12.0,
       "value_display": "12",
@@ -160277,13 +160277,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 578,
-      "source_kb": 22.78,
+      "line_count": 574,
+      "source_kb": 22.73,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 566 to 562 lines (19395 to 19247 bytes). Refactors CrowdSharp record #46845 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b45-least-quadratic-nonresidue-four-primes-qr-311": {
       "rel_dir": "b4/b45-least-quadratic-nonresidue-four-primes-qr-311",
@@ -239807,7 +239807,7 @@
     },
     "b24-sqfree-poly-est-n2-plus-1": {
       "rel_dir": "sq/b24-sqfree-poly-est-n2-plus-1",
-      "sha256": "dbb6496b1888170ecbe26b97fa683ec68ab3710c506dcb5d74c7bf2d97230eff",
+      "sha256": "9d3a6689914f3ec6ab84b232e9c34be77c1aba801041bbf71fcedca0e6e37144",
       "value_exact": "447411/500000",
       "value_float": 0.894822,
       "value_display": "0.89482 (447411/500000)",
@@ -239817,13 +239817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 626,
-      "source_kb": 30.11,
+      "line_count": 620,
+      "source_kb": 29.91,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 447411/500000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 614 to 608 lines (26830 to 26571 bytes). Refactors CrowdSharp record #47319 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b57-ramanujan-cong-5": {
       "rel_dir": "ra/b57-ramanujan-cong-5",
@@ -240904,6 +240904,166 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Formalizes Sophie Germain's classical auxiliary-prime proof. Power extraction uses the odd geometric cofactor and the reduction modulo 2p+1 forces a contradictory p-th power residue."
+    },
+    "b61-pi-100-exact": {
+      "rel_dir": "pi/b61-pi-100-exact",
+      "sha256": "33ccac466147eae1a2f453994f13c0dc76a1c71cb3bc9dd3557742705b93d22b",
+      "value_exact": "25",
+      "value_float": 25.0,
+      "value_display": "25",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 4.77,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 25 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-mertens-sum-recip-100": {
+      "rel_dir": "me/b61-mertens-sum-recip-100",
+      "sha256": "1f3bea4bd0ebe335af9ce5a6ee35a65a224b571b255d013bfd73eb5c07eca3fe",
+      "value_exact": "4156517583588203716343221884611037839/2305567963945518424753102147331756070",
+      "value_float": 1.802817201048871,
+      "value_display": "1.80282",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.07,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4156517583588203716343221884611037839/2305567963945518424753102147331756070 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-hardy-littlewood-c2-partial": {
+      "rel_dir": "ha/b61-hardy-littlewood-c2-partial",
+      "sha256": "16cfb7ba90125a5667ccd4281e9598f37fbd68d923677cd4e0956cea54548b63",
+      "value_exact": "35581668485730147314063883241836825223/26899683491522321347525241437421568000",
+      "value_float": 1.3227541690943698,
+      "value_display": "1.32275",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 35581668485730147314063883241836825223/26899683491522321347525241437421568000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b52-grid-isoperim-z2-n16": {
+      "rel_dir": "gr/b52-grid-isoperim-z2-n16",
+      "sha256": "f62687d6a26d8e8740c55aa65bcff4b7ca26f30629de46c09040583b8b026e02",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 138,
+      "source_kb": 8.83,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-grid-isoperim-z2-n9": {
+      "rel_dir": "gr/b52-grid-isoperim-z2-n9",
+      "sha256": "fa9647ac4e1ab2df080f13d7ace72f34a412f16daf34f10d1d5e6f2cd31b9919",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 138,
+      "source_kb": 8.82,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-loomis-whitney-3d": {
+      "rel_dir": "lo/b52-loomis-whitney-3d",
+      "sha256": "a0d94681fdd2269803bcbc6b5c473730a4904e7e021c18b4c067cd15736ff013",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 134,
+      "source_kb": 9.49,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b61-totient-sum-density-100": {
+      "rel_dir": "to/b61-totient-sum-density-100",
+      "sha256": "c335bf281596a3d66cc404bd116e344b46b31638ce99d05948f71ae2b0d09282",
+      "value_exact": "761/2500",
+      "value_float": 0.3044,
+      "value_display": "0.3044 (761/2500)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 4.74,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 761/2500 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-totient-ratio-lower-6": {
+      "rel_dir": "to/b61-totient-ratio-lower-6",
+      "sha256": "efdc6e92da959ab9d60b17dc672f20368330fe44a0714971632f98b931316194",
+      "value_exact": "4/15",
+      "value_float": 0.26666666666666666,
+      "value_display": "0.26667 (4/15)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.77,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4/15 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
