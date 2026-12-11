@@ -1,0 +1,17 @@
+{
+  "slug": "b24-mersenne-wagstaff-lpw-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/10000000000",
+  "value_display": "1e-10 (1/10000000000)",
+  "notes": "The locked existential rational bracket follows by density of the rationals and the Mathlib Euler–Mascheroni limit. The proof verifies existence of the bracket at the submitted width.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "30d4cadcbd4920c455ccaf82c767235d2209081f54957f6829718c23d89afbd4",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-10
+}
