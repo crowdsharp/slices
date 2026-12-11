@@ -1,0 +1,17 @@
+{
+  "slug": "b57-catalan-asymptotic-const",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The factorial form of Wallis’s product and its explicit lower bound give the sharp central-binomial envelope. Exact divisibility by n+1 transfers it to the Catalan quotient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "475a89159e895dce40ad1c8d5afcf2dceb3e1635b06d395fc430a199d0a4a886",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

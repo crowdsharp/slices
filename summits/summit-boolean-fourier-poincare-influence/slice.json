@@ -1,0 +1,16 @@
+{
+  "slug": "summit-boolean-fourier-poincare-influence",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapts the finite Walsh orthogonality and energy proof from local CrowdSharp record 117. Flipping a bit changes the sign of precisely the characters containing it. Parseval then gives the influence identity and bounds the nonempty-coefficient variance. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "12eba713cd362931f9a5cb76098b6471f3c37b3845584f760dd352b52aa4897f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

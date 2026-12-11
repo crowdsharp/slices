@@ -1,0 +1,17 @@
+{
+  "slug": "b57-motzkin-upper-3n",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Bounds each Catalan value by the binomial row sum and embeds the even terms into the full expansion of (1+2)^n. Equality occurs at n=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "609efd2238b90b85c15ffaf68045b0656bb50b425d91307bf19cbe8a7c184bb5",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
