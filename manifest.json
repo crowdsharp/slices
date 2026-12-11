@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:52:02Z",
-  "manifest_sha256": "32f30ff8ab4024799ca4847efa19d639d5773b4221741e04f64e38a1305fa14a",
-  "slice_count": 12064,
+  "generated_at": "2026-12-11T22:53:34Z",
+  "manifest_sha256": "2192c9c569218bedd6aaa6370bf5d912f3c52e6e5c63cfa04060864fdd27c1a0",
+  "slice_count": 12065,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -241279,6 +241279,26 @@
       "lean_file_count": 2,
       "line_count": 48,
       "source_kb": 5.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b82-bdg-l2-isometry": {
+      "rel_dir": "bd/b82-bdg-l2-isometry",
+      "sha256": "c5a5706ccd084178d53090ea6b667261439cedf12245d3097680f35e5130d6f5",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 99,
+      "source_kb": 7.59,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
