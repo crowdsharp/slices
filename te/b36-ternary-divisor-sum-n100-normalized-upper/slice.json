@@ -2,16 +2,16 @@
   "slug": "b36-ternary-divisor-sum-n100-normalized-upper",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "34680975803/50000000000",
-  "value_display": "0.69362 (69361951606/100000000000)",
-  "notes": "Simplified reusable constant proof from 142 to 133 lines",
+  "value_exact": "693619515761/1000000000000",
+  "value_display": "0.693619515761",
+  "notes": "Sharpened the accepted exact counting proof with a tighter kernel-certified rational logarithm enclosure. Adapted from accepted CrowdSharp record #32606 by ChubbyChaCha.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ccea6f2deb2517f1da236767af6cabd5378eb520173259b9d80b403b4f0567fa",
+  "proof_sha256": "37763d08e101b182771c0f16eb6a83d27971f594d4225a60141af53b91081858",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.69361951606
+  "value_float": 0.693619515761
 }
