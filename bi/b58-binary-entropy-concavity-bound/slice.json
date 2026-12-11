@@ -1,0 +1,17 @@
+{
+  "slug": "b58-binary-entropy-concavity-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "108304247/156250000",
+  "value_display": "0.6931471808",
+  "notes": "The squared entropy divided by p(1−p) is monotone up to one half. The sign follows from convexity of p log p − (1−p) log(1−p) on that half interval. Symmetry and the certified upper bound for log 2 give the submitted rational.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9308529ecbf6118d41b9b997f3e8b45ba9066fe7b4cb02d6d2f43a5509a6e140",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6931471808
+}

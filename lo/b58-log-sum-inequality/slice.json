@@ -1,0 +1,17 @@
+{
+  "slug": "b58-log-sum-inequality",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Applies log t ≤ t−1 to the normalized ratios and sums the weighted inequalities. The sum on the affine side cancels exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e1e2d916472f43416cf9b7a43c1640506209134b0534ebdd424170d9d0a0834f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
