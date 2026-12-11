@@ -1,0 +1,16 @@
+{
+  "slug": "summit-sauer-shelah-vc-shattering",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Uses Mathlib Sauer-Shelah shatterer bounds and closure under restriction to turn the absence of a shattered (d+1)-set into a VC dimension bound. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "20b51c9ae2255aaabe1e55f4b2c71e4bbc924f102acebff1ee7f058c0d2ca01d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

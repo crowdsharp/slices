@@ -1,0 +1,16 @@
+{
+  "slug": "summit-kantorovich-rubinstein-wasserstein",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the transport lower bound from the marginals. Constructs a maximal coupling from diagonal minimum mass plus the normalized product of residuals, with a separate zero-residual case. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f8f4fa47678de9c2336e13a2fcb81c2e3d6c0ec80a5780519da95d40a4db9ce0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
