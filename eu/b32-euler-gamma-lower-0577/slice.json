@@ -1,17 +1,17 @@
 {
   "slug": "b32-euler-gamma-lower-0577",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1154431329803/2000000000000",
   "value_display": "0.57722",
-  "notes": "Use the quartic telescoping harmonic remainder at n = 128 and a certified 16-term odd series for log 2.",
+  "notes": "Simplified reusable constant proof from 249 to 241 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fd64f4f5100835260c4d727b39db6996084b7ed80e2b85f4f79c426ff1bc9e3e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "be4eca5456f8061eb353812b00ae385f88a288ce7ea5d691d7e13efbf4937036",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.5772156649015
 }

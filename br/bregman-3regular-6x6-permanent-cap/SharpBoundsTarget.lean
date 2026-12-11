@@ -1,10 +1,6 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Pow
 
 set_option maxHeartbeats 400000
 

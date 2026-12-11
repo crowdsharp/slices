@@ -4,18 +4,7 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pi/b36-piltz-d3-leading-remainder-sup-n200/ (exclude .lake/) -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open Classical
 
@@ -100,11 +89,11 @@ private theorem locked_card (N : ℕ) :
 
 private def scaleLog (n : ℕ) : ℕ := Nat.log 2 n + 1
 
-private def logRatio (n : ℕ) : ℚ := 1 - (n:ℚ)/2^(scaleLog n)
+private def logRatio (n : ℕ) : ℚ := (2^(scaleLog n) - (n:ℚ))/(2^(scaleLog n) + (n:ℚ))
 
 private def logCenter (n : ℕ) : ℚ :=
   (scaleLog n : ℚ)*(6931471805/10000000000) -
-    ∑ i ∈ Finset.range 24, (logRatio n)^(i+1) / ((i:ℚ)+1)
+    2 * ∑ i ∈ Finset.range 8, (logRatio n)^(2*i+1) / (2*(i:ℚ)+1)
 
 private def logLo (n : ℕ) : ℚ :=
   if n=1 then 0 else logCenter n - 1/10000000
@@ -133,32 +122,38 @@ private theorem log_error (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 202) :
       rw [pow_succ']
       exact Nat.mul_le_mul_left _ (Nat.pow_log_le_self 2 (by omega))
     exact_mod_cast h
-  have hz : z=1-(n:ℝ)/2^k := by
-    simp [z,k,logRatio]
-  have hpow : 0 < (2:ℝ)^k := by positivity
+  have hz : z = ((2:ℝ)^k-n)/((2:ℝ)^k+n) := by simp [z,k,logRatio]
+  have hp : 0 < (2:ℝ)^k := by positivity
+  have hnR : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
+  have hd : 0 < (2:ℝ)^k+n := add_pos hp hnR
   have hz0 : 0 ≤ z := by
     rw [hz]
-    exact sub_nonneg.mpr ((div_le_one₀ hpow).mpr hb)
-  have hz1 : z ≤ 1/2 := by
+    exact div_nonneg (sub_nonneg.mpr hb) hd.le
+  have hz1 : z ≤ 1/3 := by
+    rw [hz, div_le_iff₀ hd]
+    linarith only [ha]
+  have hzlt : z < 1 := hz1.trans_lt (by norm_num)
+  have hzsq := pow_le_pow_left₀ hz0 hz1 2
+  have hzpow := pow_le_pow_left₀ hz0 hz1 17
+  have hr : z^17/(1-z^2) ≤ 1/33554432 := by
+    apply (div_le_iff₀ (by nlinarith only [hzsq] : 0 < 1-z^2)).2
+    norm_num at hzsq hzpow ⊢
+    linarith only [hzsq,hzpow]
+  have hne : 1-((2:ℝ)^k-n)/((2:ℝ)^k+n) ≠ 0 := by
+    rw [← hz]
+    exact (sub_pos.mpr hzlt).ne'
+  have ht : (1+z)/(1-z) = (2:ℝ)^k/n := by
     rw [hz]
-    have hh : (1/2:ℝ) ≤ (n:ℝ)/2^k := (le_div_iff₀ hpow).2 (by linarith only [ha])
-    linarith
-  let u := ∑ i ∈ Finset.range 24, z^(i+1)/((i:ℝ)+1)
-  have ht := Real.abs_log_sub_add_sum_range_le
-    (show |z| < 1 by rw [abs_of_nonneg hz0]; linarith) 24
-  change |u+Real.log (1-z)| ≤ |z|^25/(1-|z|) at ht
-  have hr : |z|^25/(1-|z|) ≤ 1/16777216 := by
-    rw [abs_of_nonneg hz0]
-    have hp := pow_le_pow_left₀ hz0 hz1 25
-    apply (div_le_iff₀ (by linarith : 0<1-z)).2
-    norm_num at hp ⊢
-    linarith only [hp,hz1]
-  have hτ := abs_le.mp (ht.trans hr)
-  have hDec : Real.log (n:ℝ) = (k:ℝ)*Real.log 2+Real.log (1-z) := by
-    rw [hz,sub_sub_cancel,Real.log_div (by positivity : (n:ℝ) ≠ 0) hpow.ne',
-      Real.log_pow]
+    field_simp [hd.ne', hnR.ne', hne] <;> ring
+  have hlo := Real.sum_range_le_log_div hz0 hzlt 8
+  have hhi := Real.log_div_le_sum_range_add hz0 hzlt 8
+  let u := ∑ i ∈ Finset.range 8, z^(2*i+1)/(2*(i:ℝ)+1)
+  change u ≤ 1/2*Real.log ((1+z)/(1-z)) at hlo
+  change 1/2*Real.log ((1+z)/(1-z)) ≤ u+z^17/(1-z^2) at hhi
+  have hDec : Real.log (n:ℝ) = (k:ℝ)*Real.log 2-Real.log ((1+z)/(1-z)) := by
+    rw [ht, Real.log_div hp.ne' hnR.ne', Real.log_pow]
     ring
-  have hC : (logCenter n : ℝ) = (k:ℝ)*(6931471805/10000000000)-u := by
+  have hC : (logCenter n : ℝ) = (k:ℝ)*(6931471805/10000000000)-2*u := by
     simp [logCenter,k,z,u,Rat.cast_sum]
   have hPlus :
       (k:ℝ)*Real.log 2 ≤ (k:ℝ)*(6931471805/10000000000)+(8:ℝ)*(3/10000000000) := by
@@ -171,7 +166,7 @@ private theorem log_error (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 202) :
     have h₂ := mul_le_mul_of_nonneg_right hk8 (by norm_num : (0:ℝ) ≤ 3/10000000000)
     linarith only [h₁,h₂]
   rw [hDec,hC,abs_le]
-  constructor <;> linarith only [hτ.1,hτ.2,hPlus,hMinus]
+  constructor <;> linarith only [hlo,hhi,hr,hPlus,hMinus]
 
 private theorem log_bounds (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 202) :
     (logLo n : ℝ) ≤ Real.log (n:ℝ) ∧ Real.log (n:ℝ) ≤ (logHi n : ℝ) := by
@@ -213,14 +208,12 @@ theorem target_bound : target_pred (19962/15625) := by
   have h₀' : 0 ≤ (logLo N : ℝ) := by exact_mod_cast h₀
   have h₁' : (countTuples 2 N : ℝ) - (N:ℝ)*(logLo N:ℝ)^2/2 ≤
       (19962/15625)*(N:ℝ)*(logLo (N+2):ℝ) := by
-    have hc := (Rat.cast_le (K:=ℝ)).2 h₁
     simpa only [Rat.cast_sub,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_natCast,
-      Rat.cast_ofNat] using hc
+      Rat.cast_ofNat] using (Rat.cast_le (K:=ℝ)).2 h₁
   have h₂' : (N:ℝ)*(logHi N:ℝ)^2/2 - (countTuples 2 N : ℝ) ≤
       (19962/15625)*(N:ℝ)*(logLo (N+2):ℝ) := by
-    have hc := (Rat.cast_le (K:=ℝ)).2 h₂
     simpa only [Rat.cast_sub,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_natCast,
-      Rat.cast_ofNat] using hc
+      Rat.cast_ofNat] using (Rat.cast_le (K:=ℝ)).2 h₂
   have hlog := log_bounds N hN₁ (by omega)
   have hright := (log_bounds (N+2) (by omega) (by omega)).1
   push_cast at hright
@@ -246,16 +239,17 @@ theorem coefficient_floor (C : ℝ) (h : target_pred C) : (1277567/1000000:ℝ) 
   have hRat : (1277567/1000000:ℚ)*4*logHi 6 ≤ 13-4*(logHi 4)^2/2 := by
     decide +kernel
   have hReal : (1277567/1000000:ℝ)*4*(logHi 6:ℝ) ≤ 13-4*(logHi 4:ℝ)^2/2 := by
-    have hc' := (Rat.cast_le (K:=ℝ)).2 hRat
-    simpa only [Rat.cast_sub,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_ofNat] using hc'
+    simpa only [Rat.cast_sub,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_ofNat] using (Rat.cast_le (K:=ℝ)).2 hRat
   have hA : (13:ℝ) - 4*(Real.log 4)^2/2 ≤ C*(4*Real.log 6) :=
     (le_abs_self _).trans (by exact_mod_cast h4)
   have hmul : (1277567/1000000:ℝ)*(4*Real.log 6) ≤ C*(4*Real.log 6) := by
     linarith only [hsq,hr,hReal,hA]
   exact le_of_mul_le_mul_right hmul (by positivity)
 
+set_option pp.fullNames true in
 #print axioms coefficient_floor
 
+set_option pp.fullNames true in
 #print axioms target_bound
 
 end SharpBounds

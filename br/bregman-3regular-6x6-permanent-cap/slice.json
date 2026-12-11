@@ -1,17 +1,17 @@
 {
   "slug": "bregman-3regular-6x6-permanent-cap",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "36",
   "value_display": "36",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 252 to 248 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "717adabc06e266b35f5aa656b46bbc838a990849a7bd61401a2ec898c430a374",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "3d80d5307551b5065770d67e4233239fac4ca9ac47b9a82e920b5f7f7fc233cf",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 36.0
 }

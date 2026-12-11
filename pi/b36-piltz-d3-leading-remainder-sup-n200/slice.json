@@ -1,17 +1,17 @@
 {
   "slug": "b36-piltz-d3-leading-remainder-sup-n200",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "19962/15625",
   "value_display": "1.27757 (19962/15625)",
-  "notes": "Recursive tuple counts and rigorously bounded dyadic Taylor approximations to the logarithms certify each of the 200 cases. The rational coefficient is 1.277568.",
+  "notes": "Simplified reusable constant proof from 261 to 255 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ddb862ae4e0e126a4de448a7d67d955605c476faff589083a8cc0e8c680f7a32",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "d50d65bf0b438ba62ea9122165ed6eea518ab4ac4a185277ff8281e91dc60b0d",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.277568
 }

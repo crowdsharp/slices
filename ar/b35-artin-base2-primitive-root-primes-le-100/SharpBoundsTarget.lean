@@ -39,202 +39,170 @@ theorem target_bound : target_pred (12) := by
       (h : x ∈ s ∧ Q x) : x ∈ @Finset.filter ℕ Q inst s :=
     (@Finset.mem_filter ℕ Q inst s x).mpr h
   have h3 : orderOf (2:ZMod 3) = 2 := by
-    change orderOf (2:ZMod 3) = 2
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 2) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h5 : orderOf (2:ZMod 5) = 4 := by
-    change orderOf (2:ZMod 5) = 4
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 4) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h7 : orderOf (2:ZMod 7) = 3 := by
-    change orderOf (2:ZMod 7) = 3
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 3) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h11 : orderOf (2:ZMod 11) = 10 := by
-    change orderOf (2:ZMod 11) = 10
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 10) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h13 : orderOf (2:ZMod 13) = 12 := by
-    change orderOf (2:ZMod 13) = 12
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 12) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h17 : orderOf (2:ZMod 17) = 8 := by
-    change orderOf (2:ZMod 17) = 8
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 8) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h19 : orderOf (2:ZMod 19) = 18 := by
-    change orderOf (2:ZMod 19) = 18
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 18) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h23 : orderOf (2:ZMod 23) = 11 := by
-    change orderOf (2:ZMod 23) = 11
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 11) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h29 : orderOf (2:ZMod 29) = 28 := by
-    change orderOf (2:ZMod 29) = 28
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 28) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h31 : orderOf (2:ZMod 31) = 5 := by
-    change orderOf (2:ZMod 31) = 5
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 5) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h37 : orderOf (2:ZMod 37) = 36 := by
-    change orderOf (2:ZMod 37) = 36
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 36) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl <;> decide
   have h41 : orderOf (2:ZMod 41) = 20 := by
-    change orderOf (2:ZMod 41) = 20
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 20) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h43 : orderOf (2:ZMod 43) = 14 := by
-    change orderOf (2:ZMod 43) = 14
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 14) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h47 : orderOf (2:ZMod 47) = 23 := by
-    change orderOf (2:ZMod 47) = 23
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 23) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h53 : orderOf (2:ZMod 53) = 52 := by
-    change orderOf (2:ZMod 53) = 52
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 52) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h59 : orderOf (2:ZMod 59) = 58 := by
-    change orderOf (2:ZMod 59) = 58
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 58) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h61 : orderOf (2:ZMod 61) = 60 := by
-    change orderOf (2:ZMod 61) = 60
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 60) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl <;> decide
   have h67 : orderOf (2:ZMod 67) = 66 := by
-    change orderOf (2:ZMod 67) = 66
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 66) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h71 : orderOf (2:ZMod 71) = 35 := by
-    change orderOf (2:ZMod 71) = 35
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 35) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h73 : orderOf (2:ZMod 73) = 9 := by
-    change orderOf (2:ZMod 73) = 9
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 9) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h79 : orderOf (2:ZMod 79) = 39 := by
-    change orderOf (2:ZMod 79) = 39
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 39) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h83 : orderOf (2:ZMod 83) = 82 := by
-    change orderOf (2:ZMod 83) = 82
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 82) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h89 : orderOf (2:ZMod 89) = 11 := by
-    change orderOf (2:ZMod 89) = 11
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 11) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h97 : orderOf (2:ZMod 97) = 48 := by
-    change orderOf (2:ZMod 97) = 48
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 48) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl | rfl <;> decide
+  have certified (p : ℕ) (hp : p ∈ Finset.Icc 3 100) (prime : p.Prime)
+      (order : orderOf (2 : ZMod p) = p - 1) :
+      p ∈ (Finset.Icc 3 100).filter (fun p => Nat.Prime p ∧ orderOf (2 : ZMod p) = p - 1) :=
+    filterIntro ⟨hp, prime, order⟩
   let S : Finset ℕ := {3, 5, 11, 13, 19, 29, 37, 53, 59, 61, 67, 83}
   have hS : S ⊆ (Finset.Icc 3 100).filter (fun p => Nat.Prime p ∧ orderOf (2:ZMod p)=p-1) := by
     intro p hp
     simp only [S,Finset.mem_insert,Finset.mem_singleton] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h3⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h5⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h11⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h13⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h19⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h29⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h37⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h53⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h59⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h61⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h67⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h83⟩
+    · exact certified 3 (by decide) (by norm_num) h3
+    · exact certified 5 (by decide) (by norm_num) h5
+    · exact certified 11 (by decide) (by norm_num) h11
+    · exact certified 13 (by decide) (by norm_num) h13
+    · exact certified 19 (by decide) (by norm_num) h19
+    · exact certified 29 (by decide) (by norm_num) h29
+    · exact certified 37 (by decide) (by norm_num) h37
+    · exact certified 53 (by decide) (by norm_num) h53
+    · exact certified 59 (by decide) (by norm_num) h59
+    · exact certified 61 (by decide) (by norm_num) h61
+    · exact certified 67 (by decide) (by norm_num) h67
+    · exact certified 83 (by decide) (by norm_num) h83
   have hT : (Finset.Icc 3 100).filter (fun p => Nat.Prime p ∧ orderOf (2:ZMod p)=p-1) ⊆ S := by
     intro p hp
     obtain ⟨hi,hp,h⟩ := Finset.mem_filter.mp hp

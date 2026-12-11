@@ -5,11 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/me/b29-mertens-trivial-third-bound/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 

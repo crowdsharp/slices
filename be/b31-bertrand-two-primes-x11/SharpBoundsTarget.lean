@@ -1,11 +1,5 @@
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Ring
-import Mathlib.Basic.Real.Basic
 
 namespace SharpBounds
 
@@ -128,9 +122,18 @@ private theorem manyLarge (n : ℕ) (hn : 8192 ≤ n) : 5 ≤ ((Finset.Icc (n+1)
       Nat.mul_le_mul (by omega) (b.trans (Nat.mul_le_mul_left _ hpow))
     _ = _ := by rw [pow_add]; ring
   exact (not_lt_of_ge (b'.trans (analyticBound n hn))) h0
+private theorem count_witnesses (x : ℕ) {k : ℕ} (S : Finset ℕ) (hs : S.card = k)
+    (inc : ∀ p ∈ S, x / 2 + 1 ≤ p ∧ p ≤ x ∧ Nat.Prime p) :
+    k ≤ ((Finset.Icc (x / 2 + 1) x).filter Nat.Prime).card := by
+  rw [← hs]
+  apply Finset.card_le_card
+  intro p hp
+  obtain ⟨hlo, hhi, hprime⟩ := inc p hp
+  exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hlo, hhi⟩, hprime⟩
+
 private theorem interval5 (x : ℕ) (lo : 41 ≤ x) (hi : x ≤ 16383) : 5 ≤ Nat.primeCounting x - Nat.primeCounting (x/2) := by
   rw [halfCount]
-  let hit (S : Finset ℕ) (hs : S.card=5) (inc : ∀ p∈S,x/2+1≤p ∧ p≤x ∧ Nat.Prime p) : 5 ≤ ((Finset.Icc (x/2+1) x).filter Nat.Prime).card := hs.ge.trans <| Finset.card_le_card (fun p hp => Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨(inc p hp).1,(inc p hp).2.1⟩,(inc p hp).2.2⟩)
+  have hit := count_witnesses x (k := 5)
   by_cases h41 : x ≤ 45
   · apply hit ({23,29,31,37,41} : Finset ℕ) (by decide)
     intro p hp
@@ -214,7 +217,7 @@ private theorem five (m : ℕ) (hm : 41 ≤ m) : 5 ≤ Nat.primeCounting m - Nat
     exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hp).1,(Finset.mem_Icc.mp hp).2.trans (by omega)⟩,hprime⟩))
 private theorem interval2 (x : ℕ) (lo : 11 ≤ x) (hi : x ≤ 40) : 2 ≤ Nat.primeCounting x - Nat.primeCounting (x/2) := by
   rw [halfCount]
-  let hit (S : Finset ℕ) (hs : S.card=2) (inc : ∀ p∈S,x/2+1≤p ∧ p≤x ∧ Nat.Prime p) : 2 ≤ ((Finset.Icc (x/2+1) x).filter Nat.Prime).card := hs.ge.trans <| Finset.card_le_card (fun p hp => Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨(inc p hp).1,(inc p hp).2.1⟩,(inc p hp).2.2⟩)
+  have hit := count_witnesses x (k := 2)
   by_cases h11 : x ≤ 13
   · apply hit ({7,11} : Finset ℕ) (by decide)
     intro p hp

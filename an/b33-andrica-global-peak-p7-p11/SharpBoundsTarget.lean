@@ -4,11 +4,9 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/an/b33-andrica-global-peak-p7-p11/ (exclude .lake/) -/
 
-import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Positivity
 
 namespace SharpBounds
@@ -35,14 +33,30 @@ private theorem trial_correct (n k : ℕ) :
     · intro h
       exact ⟨h (k+2) (by omega) (by omega),fun d hd hdp => h d hd (by omega)⟩
 
+-- Below 90², a composite number has a prime factor at most 89.
+private def smallFactorial : ℕ := 16507955160908461081216919262453619309839666236496541854913520707833171034378509739399912570787600662729080382999756800000000000000000000
+
+private theorem smallFactorial_value : (89 : ℕ).factorial = smallFactorial := by decide +kernel
+
 private def primeTest (n : ℕ) : Bool :=
-  decide (2 ≤ n) && trial n (n.sqrt-1)
+  if 89 < n ∧ n < 8100 then decide (n.Coprime smallFactorial)
+  else decide (2 ≤ n) && trial n (n.sqrt-1)
 
 private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
-  rw [Nat.prime_def_le_sqrt]
-  simp only [primeTest,Bool.and_eq_true,decide_eq_true_eq,trial_correct]
-  exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
-    fun h d hd hb => h d hd (by omega)⟩
+  by_cases hb : 89 < n ∧ n < 8100
+  · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
+      Nat.coprime_factorial_iff (by omega : n ≠ 1)]
+    constructor
+    · intro h
+      by_contra hnp
+      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 90 ≤ n.minFac by omega)]
+    · intro hp
+      simpa only [hp.minFac_eq] using hb.1
+  · rw [primeTest, ite_eq_right hb, Nat.prime_def_le_sqrt]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, trial_correct]
+    exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
+      fun h d hd hb => h d hd (by omega)⟩
 
 private def nextPrime (p : ℕ) : ℕ → ℕ
   | 0 => 0
@@ -178,70 +192,48 @@ private theorem chunk30 : scanOK testGap 7502 250 = true := by decide +kernel
 private theorem chunk31 : scanOK testGap 7752 167 = true := by decide +kernel
 end Verification
 
+private theorem fullChunk (i : ℕ) (hi : i < 31) : scanOK testGap (2+i*250) 250 = true := by
+  interval_cases i
+  · exact chunk0
+  · exact chunk1
+  · exact chunk2
+  · exact chunk3
+  · exact chunk4
+  · exact chunk5
+  · exact chunk6
+  · exact chunk7
+  · exact chunk8
+  · exact chunk9
+  · exact chunk10
+  · exact chunk11
+  · exact chunk12
+  · exact chunk13
+  · exact chunk14
+  · exact chunk15
+  · exact chunk16
+  · exact chunk17
+  · exact chunk18
+  · exact chunk19
+  · exact chunk20
+  · exact chunk21
+  · exact chunk22
+  · exact chunk23
+  · exact chunk24
+  · exact chunk25
+  · exact chunk26
+  · exact chunk27
+  · exact chunk28
+  · exact chunk29
+  · exact chunk30
+
 private theorem gp p (hl : 2 ≤ p) (hu : p ≤ 7918) (hp : p.Prime) : testGap p = true := by
-  by_cases h : p < 252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk0
-  by_cases h : p < 502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk1
-  by_cases h : p < 752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk2
-  by_cases h : p < 1002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk3
-  by_cases h : p < 1252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk4
-  by_cases h : p < 1502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk5
-  by_cases h : p < 1752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk6
-  by_cases h : p < 2002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk7
-  by_cases h : p < 2252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk8
-  by_cases h : p < 2502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk9
-  by_cases h : p < 2752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk10
-  by_cases h : p < 3002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk11
-  by_cases h : p < 3252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk12
-  by_cases h : p < 3502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk13
-  by_cases h : p < 3752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk14
-  by_cases h : p < 4002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk15
-  by_cases h : p < 4252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk16
-  by_cases h : p < 4502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk17
-  by_cases h : p < 4752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk18
-  by_cases h : p < 5002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk19
-  by_cases h : p < 5252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk20
-  by_cases h : p < 5502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk21
-  by_cases h : p < 5752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk22
-  by_cases h : p < 6002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk23
-  by_cases h : p < 6252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk24
-  by_cases h : p < 6502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk25
-  by_cases h : p < 6752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk26
-  by_cases h : p < 7002
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk27
-  by_cases h : p < 7252
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk28
-  by_cases h : p < 7502
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk29
-  by_cases h : p < 7752
-  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk30
-  exact scan_spec _ _ _ p (by omega) (by omega) hp chunk31
+  by_cases last : p < 7752
+  · let i := (p-2)/250
+    have hi : i < 31 := by dsimp [i]; omega
+    have lo : 2+i*250 ≤ p := by dsimp [i]; omega
+    have hi' : p < 2+i*250+250 := by dsimp [i]; omega
+    exact scan_spec _ _ _ p lo hi' hp (fullChunk i hi)
+  · exact scan_spec _ _ _ p (by omega) (by omega) hp chunk31
 
 theorem target_bound : target_pred (670874/1000000) := by
   intro p q hp hq hpq hqB hmin

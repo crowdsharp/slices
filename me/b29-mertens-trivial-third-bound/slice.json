@@ -1,17 +1,17 @@
 {
   "slug": "b29-mertens-trivial-third-bound",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3/13",
   "value_display": "0.23077 (3/13)",
-  "notes": "Cancel the terms with prime factors 2 and 3. A rank bound controls the remaining residues above 500, and an exact recurrence checks the smaller interval.",
+  "notes": "Simplified reusable constant proof from 250 to 246 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b5016cc458b41271b5aa180d58bac6f9667ec6af509ccddac9fbe98eda96a4bb",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "04a52fd9d286200326f01244b3b6942c58b9f37b693f5e7493fc891553225abc",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.23076923076923078
 }

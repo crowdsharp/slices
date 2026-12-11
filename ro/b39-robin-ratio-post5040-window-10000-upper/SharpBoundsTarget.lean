@@ -3,7 +3,10 @@
    Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b39-robin-ratio-post5040-window-10000-upper/ (or sharded slices/ro/b39-robin-ratio-post5040-window-10000-upper/; exclude .lake/) -/
 
-import Mathlib
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds
 
@@ -42,9 +45,9 @@ def logSeriesUpper (q : Rat) (N : Nat) : Rat :=
     2 * ((q - 1) / (q + 1)) ^ (2 * N + 1) /
       (1 - ((q - 1) / (q + 1)) ^ 2)
 
-/-- The rational lower certificate is at most the real logarithm. -/
-theorem logSeriesLower_le_log {q : Rat} (hq : 1 ≤ q) (N : Nat) :
-    (logSeriesLower q N : Real) ≤ Real.log (q : Real) := by
+private theorem log_transform {q : Rat} (hq : 1 ≤ q) :
+    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
+    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
   have hqR : (1 : Real) ≤ q := by exact_mod_cast hq
   have hDen : (0 : Real) < (q : Real) + 1 := by linarith
   have hz0 : (0 : Real) ≤ ((q : Real) - 1) / ((q : Real) + 1) :=
@@ -57,6 +60,12 @@ theorem logSeriesLower_le_log {q : Rat} (hq : 1 ≤ q) (N : Nat) :
         (1 - ((q : Real) - 1) / ((q : Real) + 1)) = (q : Real) := by
     field_simp
     ring
+  exact ⟨hz0, hz1, hRatio⟩
+
+/-- The rational lower certificate is at most the real logarithm. -/
+theorem logSeriesLower_le_log {q : Rat} (hq : 1 ≤ q) (N : Nat) :
+    (logSeriesLower q N : Real) ≤ Real.log (q : Real) := by
+  obtain ⟨hz0, hz1, hRatio⟩ := log_transform hq
   have h := Real.sum_range_le_log_div hz0 hz1 N
   rw [hRatio] at h
   unfold logSeriesLower
@@ -66,18 +75,7 @@ theorem logSeriesLower_le_log {q : Rat} (hq : 1 ≤ q) (N : Nat) :
 /-- The real logarithm is at most the rational upper certificate. -/
 theorem log_le_logSeriesUpper {q : Rat} (hq : 1 ≤ q) (N : Nat) :
     Real.log (q : Real) ≤ (logSeriesUpper q N : Real) := by
-  have hqR : (1 : Real) ≤ q := by exact_mod_cast hq
-  have hDen : (0 : Real) < (q : Real) + 1 := by linarith
-  have hz0 : (0 : Real) ≤ ((q : Real) - 1) / ((q : Real) + 1) :=
-    div_nonneg (by linarith) hDen.le
-  have hz1 : ((q : Real) - 1) / ((q : Real) + 1) < 1 := by
-    apply (div_lt_one hDen).mpr
-    linarith
-  have hRatio :
-      (1 + ((q : Real) - 1) / ((q : Real) + 1)) /
-        (1 - ((q : Real) - 1) / ((q : Real) + 1)) = (q : Real) := by
-    field_simp
-    ring
+  obtain ⟨hz0, hz1, hRatio⟩ := log_transform hq
   have h := Real.log_div_le_sum_range_add hz0 hz1 N
   rw [hRatio] at h
   unfold logSeriesUpper logSeriesLower
@@ -254,7 +252,7 @@ private theorem blocks_sound {d b j : ℕ} (h : allBlocks d b)
     by_cases hmid : j < b+2^d
     · exact ih ha hl hmid
     · exact ih hb (by omega) (by omega)
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 3200000 in
 private theorem all_checked : allBlocks 6 0 := by
   iterate 6 (all_goals apply And.intro)
   all_goals change checkRun checkAbundance 78 _ = true
