@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:47:15Z",
-  "manifest_sha256": "07759bb78b3df4906c7c2b381dc775fd8b1d49d0c95a8bc60f4669d5b699c1d9",
-  "slice_count": 12002,
+  "generated_at": "2026-12-11T21:52:12Z",
+  "manifest_sha256": "4e47160caad56f5f891a197c0f415ca21a5e6dcde04cc66707abbd00c637255d",
+  "slice_count": 12004,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -146687,7 +146687,7 @@
     },
     "b38-pell-fundamental-solution-d94-log-floor": {
       "rel_dir": "pe/b38-pell-fundamental-solution-d94-log-floor",
-      "sha256": "7e2100b94581ae288082033dc3051fb11a628dca23c5f156910bf6b724814732",
+      "sha256": "e0dfc32df3a7bf9ac3174c31acf37cf8435e468ceccca77dcd16147733680485",
       "value_exact": "7288927/500000",
       "value_float": 14.577854,
       "value_display": "14.57785 (7288927/500000)",
@@ -146697,13 +146697,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 4422,
-      "source_kb": 200.17,
+      "line_count": 153,
+      "source_kb": 10.22,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 7288927/500000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 4410 to 141 lines (196536 to 6384 bytes). Refactors CrowdSharp record #32514 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-perfect-power-min-gap-30-to-1000-lower": {
       "rel_dir": "b3/b38-perfect-power-min-gap-30-to-1000-lower",
@@ -240044,25 +240044,65 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
-    }
-  },
-  "summit_slices": {
-    "summit-bruns-constant-exact": {
-      "rel_dir": "summits/summit-bruns-constant-exact",
-      "sha256": "6974d5199fddef77f4c832b3474709fea87df2700e773a942a71e9eaac3d2c8d",
+    },
+    "b75-partition-lattice-bell4": {
+      "rel_dir": "pa/b75-partition-lattice-bell4",
+      "sha256": "dabfd8147f1fd77a04498edbffe6b37e2dda70edeaa056b5e7c7508d43559188",
+      "value_exact": "15",
+      "value_float": 15.0,
+      "value_display": "15",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 3590,
-      "source_kb": 162.42,
+      "line_count": 105,
+      "source_kb": 7.22,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Exact locked existential rational enclosure of width at most 1e-6. Uses Brun summability and the positive term at p=3, then rational density to obtain the endpoints. The proof does not compute specific rational endpoints. Credits Steve Hubbard and Claude, goldbach-lean commit c213f6f704d158d9d5dffed820cc0a3f1a15aa0b, Apache-2.0, for the Selberg sieve and Brun convergence development. Port removes custom local notation and passes Lean 4.36.0 trust=0 with the three standard axioms."
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b75-partition-lattice-bell5": {
+      "rel_dir": "pa/b75-partition-lattice-bell5",
+      "sha256": "817db1f153606825d5249c795fc88941b633ff1732dd62d5238a0b591af9c563",
+      "value_exact": "52",
+      "value_float": 52.0,
+      "value_display": "52",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 142,
+      "source_kb": 8.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    }
+  },
+  "summit_slices": {
+    "summit-bruns-constant-exact": {
+      "rel_dir": "summits/summit-bruns-constant-exact",
+      "sha256": "d1fcbbfb236013ae35a67086d04b9421f2577a9c7a574c6bcfd538aa3d88a035",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 3570,
+      "source_kb": 161.36,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Simplified reusable proof from 3578 to 3558 lines (161968 to 161199 bytes). Refactors CrowdSharp record #85 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "summit-distinct-prime-factors": {
       "rel_dir": "summits/summit-distinct-prime-factors",
