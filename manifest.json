@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T18:38:58Z",
-  "manifest_sha256": "86148273cb8b6249b6120daa27b5fcb9f9cb635705d9a343c3043db7e7e38a84",
+  "generated_at": "2026-12-11T18:40:07Z",
+  "manifest_sha256": "514121da416e89cae69938196e58cab660f2217f01660a2378a3d5746e5f0da8",
   "slice_count": 11900,
   "summit_slice_count": 2,
   "slices": {
@@ -141086,24 +141086,24 @@
       "notes": "None"
     },
     "b37-bdh-prime-progression-variance-x100-q20": {
-      "rel_dir": "b3/b37-bdh-prime-progression-variance-x100-q20",
-      "sha256": "e438ba972e0b1d929cdcf8776764440f309d867fcee98e481d07a5ae5d0aeac8",
-      "value_exact": "927324277/5000000000",
-      "value_float": 0.1854648554,
-      "value_display": "0.18546 (927324277/5000000000)",
+      "rel_dir": "bd/b37-bdh-prime-progression-variance-x100-q20",
+      "sha256": "acec67091c9184b4c85235d6905769b21d8ae3ec140dec2719e2a1af3e500f69",
+      "value_exact": "185464855311/1000000000000",
+      "value_float": 0.185464855311,
+      "value_display": "0.185464855311",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 113,
-      "source_kb": 8.64,
+      "line_count": 137,
+      "source_kb": 9.45,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Sharpens the accepted finite discrepancy donor record #30215 with the same exact rational error numerator and a tighter normalization. The shared donor handles arbitrary samples and moduli."
+      "notes": "Verified the exact finite variance 12299/144, then normalized it with the reused rational logarithm enclosure."
     },
     "b37-bombieri-vinogradov-sum-x200-q14-upper": {
       "rel_dir": "b3/b37-bombieri-vinogradov-sum-x200-q14-upper",
