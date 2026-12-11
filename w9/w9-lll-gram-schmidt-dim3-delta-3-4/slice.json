@@ -1,0 +1,17 @@
+{
+  "slug": "w9-lll-gram-schmidt-dim3-delta-3-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4 (4/1)",
+  "notes": "Proves the exact locked Lovasz norm-decay constant C = 4/1 using the adjacent norm-ratio estimate and induction. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "950f741fda81d98eaa8bdd00b6c5a8365333b7a147953a281b673ed223e47a02",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w9-lll-gram-schmidt-dim6-delta-9-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3200000/371293",
+  "value_display": "8.61853 (3200000/371293)",
+  "notes": "Proves the exact locked Lovasz norm-decay constant C = 3200000/371293 using the adjacent norm-ratio estimate and induction. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f3c2181d3a13aa628f605087a92b88952c2a4efb639582f871bef9a9fee8c454",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.61853037897294
+}
