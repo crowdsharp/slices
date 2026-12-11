@@ -1,0 +1,17 @@
+{
+  "slug": "b49-kissing-d10-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "510",
+  "value_display": "510",
+  "notes": "Ganzhinov's dimension-ten configuration (arXiv:2207.08266), using coordinates from spherical-codes.org/data/10/510. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aa7fd90dd8dc6038a0292bcf97634cebfbf2113d16b30df9b0ea893c63271ae4",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 510.0
+}
