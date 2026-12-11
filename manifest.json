@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:43:06Z",
-  "manifest_sha256": "9f9c4ed7c87d2c51c31d2820df9bf0ba9b1cb6cb8f4dfa312603c1ff5335b7f0",
+  "generated_at": "2026-12-11T23:45:48Z",
+  "manifest_sha256": "7e4cd5346ca254c3e90bff83743cacf360adfc8e1030ae2f76d8eb258641cd42",
   "slice_count": 12118,
   "summit_slice_count": 2,
   "slices": {
@@ -155026,8 +155026,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b40-landau-n2-plus-1-squarefree-ratio-n200": {
-      "rel_dir": "b4/b40-landau-n2-plus-1-squarefree-ratio-n200",
-      "sha256": "a422d599bf9c90f5fc997addea72de0c7a8aa806a29171e3a890779c0013a9dc",
+      "rel_dir": "la/b40-landau-n2-plus-1-squarefree-ratio-n200",
+      "sha256": "8062cc5bc9997e38aee090677f114099fa18670755a60c3b281bedcbbd9995fb",
       "value_exact": "179/200",
       "value_float": 0.895,
       "value_display": "0.895 (179/200)",
@@ -155037,13 +155037,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 132,
-      "source_kb": 12.39,
+      "line_count": 129,
+      "source_kb": 12.31,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Checks distinct explicit prime factorizations for 179 certified squarefree values."
+      "notes": "Simplified reusable proof from 120 to 117 lines (8659 to 8556 bytes). Refactors CrowdSharp record #28703 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b40-landau-ramanujan-euler-sq-p11-lower": {
       "rel_dir": "la/b40-landau-ramanujan-euler-sq-p11-lower",
@@ -155467,7 +155467,7 @@
     },
     "b40-sums-two-squares-count-b200": {
       "rel_dir": "su/b40-sums-two-squares-count-b200",
-      "sha256": "5b5bdb512c90f9e95694b2b6583a1440d869a4ce944210ecde730cb70b10919b",
+      "sha256": "79f47a983b563695273dd9aa043e20aaf9bf4ed55e7930bdd36db480ff751c3e",
       "value_exact": "79",
       "value_float": 79.0,
       "value_display": "79",
@@ -155477,13 +155477,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 133,
-      "source_kb": 10.99,
+      "line_count": 65,
+      "source_kb": 6.29,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 79 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 121 to 53 lines (7290 to 2419 bytes). Refactors CrowdSharp record #32385 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b40-szemeredi-r4-15-exact-4ap-free-max": {
       "rel_dir": "b4/b40-szemeredi-r4-15-exact-4ap-free-max",
@@ -156886,8 +156886,8 @@
       "notes": "Simplified reusable proof from 132 to 129 lines (5736 to 5633 bytes). Refactors CrowdSharp record #30048 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b41-mertens-zero-count-le-200": {
-      "rel_dir": "b4/b41-mertens-zero-count-le-200",
-      "sha256": "eead63269005a390da71e416041a5bc35afb3c59a87ebd32351909190fa92386",
+      "rel_dir": "me/b41-mertens-zero-count-le-200",
+      "sha256": "2cc9fe8eecc94341a634addd998463b9b28966c6ff810e46420921b29c9f9a7d",
       "value_exact": "15",
       "value_float": 15.0,
       "value_display": "15",
@@ -156897,13 +156897,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 132,
-      "source_kb": 8.58,
+      "line_count": 130,
+      "source_kb": 8.53,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Count exact zero hits with the structurally recursive Möbius sum and transfer to the locked filter."
+      "notes": "Simplified reusable proof from 120 to 118 lines (4780 to 4709 bytes). Refactors CrowdSharp record #30044 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b41-minimal-totally-real-quartic-disc-725": {
       "rel_dir": "b4/b41-minimal-totally-real-quartic-disc-725",
@@ -208027,7 +208027,7 @@
     },
     "fermat-squarefree-wieferich-exclusion-bound": {
       "rel_dir": "fe/fermat-squarefree-wieferich-exclusion-bound",
-      "sha256": "cbcfa7b092df1bbc9fb02df51f7929ed514d684459c205fd0d604fe4a3657035",
+      "sha256": "1ccbaa0c539bf1f11e533b377c5d007c0daf6a5165f37c7a320e38e3cba8355f",
       "value_exact": "4000",
       "value_float": 4000.0,
       "value_display": "4000",
@@ -208037,13 +208037,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 133,
-      "source_kb": 9.36,
+      "line_count": 132,
+      "source_kb": 9.38,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 121 to 120 lines (5638 to 5569 bytes). Refactors CrowdSharp record #30772 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "fibonacci-prime-indices-le100-count": {
       "rel_dir": "fi/fibonacci-prime-indices-le100-count",
@@ -211267,23 +211267,23 @@
     },
     "lpf-telescoping-stage1": {
       "rel_dir": "lpf-telescoping-stage1",
-      "sha256": "63d4a9372e6a30d39fdf955220193bc851196e712449c8cfe7654d3deacbaf47",
+      "sha256": "7c3748ff7c4296fe9021dae9883f4da20099ba38ad930934909f003819e1243d",
       "value_exact": "-2/3",
       "value_float": -0.6666666666666666,
-      "value_display": "-2/3",
+      "value_display": "-0.666667 (-2/3)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 5,
-      "lean_file_count": 1,
-      "line_count": 122,
-      "source_kb": 8.38,
+      "file_count": 6,
+      "lean_file_count": 2,
+      "line_count": 131,
+      "source_kb": 8.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-04",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": ""
+      "notes": "Simplified reusable proof from 121 to 119 lines (4829 to 4744 bytes). Refactors CrowdSharp record #91 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "lpf-telescoping-stage2": {
       "rel_dir": "lpf-telescoping-stage2",
