@@ -1,0 +1,17 @@
+{
+  "slug": "b21-stephens-const-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/10000000000",
+  "value_display": "1e-10 (1/10000000000)",
+  "notes": "The cutoff products decrease and are bounded below by zero. Rational density around the infimum provides an interval of the submitted width. The locked predicate requires existence of rational endpoints, which are obtained by density.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9944d06b8fe94bcb193b1529612e93121609b04c3e1611edc0bdac76f3334e6b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-10
+}
