@@ -1,0 +1,17 @@
+{
+  "slug": "b82-levy-arcsine-median",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "The exact median value follows from sin(π/4) = √2/2 and the principal inverse sine identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9382682dd69a9a7640ec0c45496953886525687bde9029285cac2ed6fc32445a",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
