@@ -1,0 +1,17 @@
+{
+  "slug": "b255-rm-dim-r2-m12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "79",
+  "value_display": "79",
+  "notes": "The locked binomial sum 1 + 12 + choose(12, 2) evaluates to 79.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "23f44057208fcb38d56b50aae379e9b97507cb0842730a311be8f4a90a25721f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 79.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b74-gauss-legendre-3pt-x6-err",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/15750",
+  "value_display": "1/15750",
+  "notes": "Use symmetry to cancel odd powers and evaluate the even powers exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "345158c20afd99bf35c544e4f372d2d776e4e158b35909bda360ebba6a2ca03e",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.349206349206349e-05
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "bpg-zhang-to-polymath8b-uncond-gap",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "246",
+  "value_display": "246",
+  "notes": "Unconditional H₁ ≤ 246 on Lean 4.36.0 at 400,000 heartbeats. Enlarged-simplex sieve and packed certificate by AxiomMath/PrimeGapsLib, ported to Lean 4.36 and expanded into ordinary Lean declarations. Reuses the CrowdSharp kernel-accepted Bombieri–Vinogradov proof 31537, Engelsma 50-tuple proofs 31527 and 2356, and prime-gap reduction 2363. Checked locally with --trust=0 and only propext, Classical.choice, and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b713f8ab6326940c4f99e466d57ccc585dacae9637762ed4a23fbde1edfa33b2",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 246.0
+}

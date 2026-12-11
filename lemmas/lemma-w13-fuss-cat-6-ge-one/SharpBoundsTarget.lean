@@ -1,0 +1,44 @@
+/- CrowdSharp Structural Lemma Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
+   Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_w13_fuss_cat_6_ge_one/ -/
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Nat.Choose.Basic
+
+namespace CrowdSharp.Lemmas
+
+/-- C^(6)_n ≥ 1 -/
+noncomputable def lemma_w13_fuss_cat_6_ge_one_spec : Prop :=
+  ∀ n : ℕ, 1 ≤ ((Nat.choose (6 * n) n) : ℝ) / ((5 * n + 1) : ℝ)
+
+private theorem fuss_cat_ge_one (n : ℕ) :
+    (1 : ℝ) ≤ (Nat.choose (6 * n) n : ℝ) / ((5 * n + 1) : ℝ) := by
+  have h : 5 * n + 1 ≤ Nat.choose (6 * n) n := by
+    by_cases hn : n = 0
+    · subst n
+      decide
+    calc
+      5 * n + 1 = Nat.choose (5 * n + 1) (5 * n) := (Nat.choose_succ_self_right _).symm
+      _ ≤ Nat.choose (6 * n) (5 * n) := Nat.choose_le_choose _ (by omega)
+      _ = Nat.choose (6 * n) n := by
+        simpa only [show 6 * n - n = 5 * n by omega] using
+          (Nat.choose_symm (show n ≤ 6 * n by omega))
+  have hc : ((5 * n + 1 : ℕ) : ℝ) ≤ (Nat.choose (6 * n) n : ℝ) := by
+    exact_mod_cast h
+  apply (le_div_iff₀ (by positivity)).2
+  push_cast at hc
+  simpa only [one_mul] using hc
+
+theorem target_lemma : lemma_w13_fuss_cat_6_ge_one_spec := by
+  exact fuss_cat_ge_one
+
+#print axioms target_lemma
+
+end CrowdSharp.Lemmas

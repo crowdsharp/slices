@@ -1,0 +1,17 @@
+{
+  "slug": "ftcs-2d-heat-cfl-threshold",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Proved the locked predicate at 1/4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "13c391977b7ed7eb58f6914955cff6fa62950a00f909064a2a67eae5713f3169",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}

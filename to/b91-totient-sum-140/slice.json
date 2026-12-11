@@ -1,0 +1,17 @@
+{
+  "slug": "b91-totient-sum-140",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6000",
+  "value_display": "6000",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 6000 at 140.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "baa62444e433a0873f9ed4b02f99267d91a4b6e2127851050f58c595d30afb09",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6000.0
+}

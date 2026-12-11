@@ -1,0 +1,17 @@
+{
+  "slug": "b139-balls-bins-load-2pow15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4541/1000",
+  "value_display": "4541/1000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df2bcf787cc3148f177c9498405aec95097859bfe9c3f96da911cd568b2270bc",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.541
+}

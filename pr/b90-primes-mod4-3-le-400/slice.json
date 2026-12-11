@@ -1,0 +1,17 @@
+{
+  "slug": "b90-primes-mod4-3-le-400",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "afd226badd23e1fce250c748bfbd36ed400ed78f125a0cdffa54df64dbf6725c",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 40.0
+}

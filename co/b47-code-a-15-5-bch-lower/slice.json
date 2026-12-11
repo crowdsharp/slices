@@ -1,0 +1,17 @@
+{
+  "slug": "b47-code-a-15-5-bch-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "128",
+  "value_display": "128",
+  "notes": "Binary XOR-linear generator with 128 messages. All nonzero messages have certified weight at least 5, giving the minimum-distance bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a2533b8a2b2cde200e8cfc3ab0d356e62007d435e4244585b73475efa096d345",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 128.0
+}

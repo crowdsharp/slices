@@ -1,0 +1,17 @@
+{
+  "slug": "b90-twin-primes-le-250",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17",
+  "value_display": "17",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8f10d1199c82fc92f3b9d5194f60f32add69ba14e0ce1b80fef5e3b5416f717c",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 17.0
+}

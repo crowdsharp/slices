@@ -1,0 +1,17 @@
+{
+  "slug": "riemann-von-mangoldt-s-t",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The locked predicate uses the principal complex logarithm, whose imaginary part is bounded by pi. Thus the exact coefficient 0 holds with additive constant 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a8028d0f775d4c361a9fe476b539a0f58d55e884d945c0064d17e9873950f455",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0
+}

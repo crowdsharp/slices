@@ -1,0 +1,17 @@
+{
+  "slug": "b80-arnold-cat-map-entropy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48121/50000",
+  "value_display": "48121/50000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "260a4a8d71a6540b6a394b4b497efbad390f5d9c4529e54d1491768fd81d0aae",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.96242
+}

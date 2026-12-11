@@ -1,0 +1,17 @@
+{
+  "slug": "b30-lemoine-min-rep-count-ge-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "All odd inputs from 9 through 201 have two prime representations. The integer threshold 8 improves the prior threshold of 17.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e9c0025f12abc3463b8bd5de5840780fa229865c195afa006c0b8b874adf3438",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
+}

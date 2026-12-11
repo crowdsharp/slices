@@ -1,0 +1,17 @@
+{
+  "slug": "b38-double-wieferich-free-prime-horizon-500",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "500",
+  "value_display": "500",
+  "notes": "A least-factor certificate covers every prime up to 500. Exact modular exponentiation then excludes simultaneous Wieferich congruences for all eligible pairs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "45ae62595b948c588e02b2b0a72c06be80b5d4339c02046cf2ced41fbe42379b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 500.0
+}

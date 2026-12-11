@@ -1,0 +1,17 @@
+{
+  "slug": "b121-perfect-number-6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5f51bbde56992493c5819400a194d5bdcf77a222f6fa8a1c18aa9a6ee32ead24",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

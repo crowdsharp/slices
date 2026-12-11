@@ -1,0 +1,17 @@
+{
+  "slug": "b62-henon-jacobian-contraction",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/10",
+  "value_display": "3/10",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "84628a4f966594260466d0767e6e68f0691a1257cd285db9196b06a850a9a426",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.3
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b78-bb3-busy-beaver",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21",
+  "value_display": "21",
+  "notes": "A three-state binary Turing-machine witness that first halts at step 21 and leaves a marked cell, with separate kernel checks.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "921f853e70d303113ca20eced9d6fcb89dcf0a59012e9e6f597e9bb187c02862",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 21.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b48-vdw-w-6-2-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1132",
+  "value_display": "1132",
+  "notes": "An explicit two-coloring of 0 through 1130 has no monochromatic six-term progression. Lean checks all eligible differences with exact natural-number bit masks.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d0c77b6ab7bcf3d5653537f99a31767aaf76e3283477c136e7f981929baac3eb",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1132.0
+}

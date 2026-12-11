@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w1-boolean-circuits-formulas",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "The exact locked inequality follows from Nat.lt_two_pow_self, which proves the stronger n < 2^n for every natural n.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3cfba427664a47dd56c0b6d77ac379d998a5b8f7217af792a631fa131660da6",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper"
+}

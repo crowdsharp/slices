@@ -1,0 +1,17 @@
+{
+  "slug": "b53-hurwitz-golden-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2236067977499789/1000000000000000",
+  "value_display": "2236067977499789/1000000000000000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e056b30838de3bdfd9b26d4e39f41cf00b6f7e8523073be050c885119e0b0dc7",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.236067977499789
+}

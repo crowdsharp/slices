@@ -1,0 +1,17 @@
+{
+  "slug": "b91-squarefree-count-120",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "75",
+  "value_display": "75",
+  "notes": "A kernel-checked recursive square-divisibility test counts exactly 75 squarefree integers in [1, 120].",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "01cdeb20a77fa5597d187e91838095548df8688b2af92027bae913c39bd21de0",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 75.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b119-binary-entropy-4-40",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "117/250",
+  "value_display": "117/250",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bb65c4136a0b7487f1a5d0b6360a57cf38b454b21c1aa70f7c8906ab36b49cd3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.468
+}

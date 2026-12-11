@@ -1,0 +1,17 @@
+{
+  "slug": "b101-carmichael-lambda-60",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c277c41c27e0ebbb6258995ab8fc68114732ab25e8d795f4b1284046811994f6",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

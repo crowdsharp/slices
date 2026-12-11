@@ -1,0 +1,17 @@
+{
+  "slug": "birkhoff-2x2-caratheodory-terms",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "The row and column sums make the matrix a mixture of identity and swap with weights M₀₀ and 1−M₀₀. The all-halves matrix needs both.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ac64ef8cdf42d31548850c37da88a6322a506d48ac3deca9aa6e6a1818f624a3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

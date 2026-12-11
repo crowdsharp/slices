@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-paxos-read-quorum-vs-write-quorum",
+  "item_kind": "pareto",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1,10",
+  "value_display": "(1, 10)",
+  "notes": "Exact rational frontier point. Checked against the locked specification in Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "96bdfdf13a92b0373327986d964762420e56c738216e216740f0a0a14f251466",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1",
+  "y_exact": "10"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b23-stern-polignac-2k-counterexample",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "127",
+  "value_display": "127",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "746936f612dd12fb6655a3aeef14e2b9555e125fb88ba1458cc0696097f79fe3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 127.0
+}

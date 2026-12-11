@@ -1,0 +1,17 @@
+{
+  "slug": "ogd-fixed-stepsize-regret-coeff",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Substitute the specified step size into the telescoping bound and use the initial radius and gradient norm assumptions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b6183fe58429b1e2169bc44a9021b23f54669a385fdd4f7a6463f8b2e0cc8343",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

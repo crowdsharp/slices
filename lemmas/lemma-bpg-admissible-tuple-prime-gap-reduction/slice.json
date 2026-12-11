@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-admissible-tuple-prime-gap-reduction",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Choose a shift at or beyond the Nth prime. Extract two distinct prime offsets and order them. The smaller prime has index m at least N, and the prime at m+1 is at most the larger prime. The tuple diameter therefore bounds the consecutive gap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6cdc66077ad5e2dca5317a2285d8ab76529247237ce87623975fa60ecafdc4c0",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

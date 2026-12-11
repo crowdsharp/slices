@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-double-counting-bipartite",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Project each ordered pair of distinct row neighbors to its columns. Distinct rows in the same fiber would form a forbidden rectangle.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fafb231b847de9428d9d9ab8b29c2fc4e8d1eb0e73fda42e61ea4feee08ef465",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper"
+}

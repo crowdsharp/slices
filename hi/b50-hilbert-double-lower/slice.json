@@ -1,0 +1,17 @@
+{
+  "slug": "b50-hilbert-double-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7501/5000",
+  "value_display": "7501/5000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e9439876426fbcf7f6374af3f29d8da89af638df8bb9b1b28cd09767e041d50d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.5002
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b255-rm-dim-r2-m13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "92",
+  "value_display": "92",
+  "notes": "The locked binomial sum 1 + 13 + choose(13, 2) evaluates to 92.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "109ba136921ff98ef02e6bb6891b69d2441d8568c080a79125f4627cb47317ce",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 92.0
+}

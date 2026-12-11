@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-proth-primality-theorem",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Reduces to the smallest prime divisor, proves its unit group order is divisible by the full power of two, and contradicts the nonprime size bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b8ba8deae004ce5f29d2c23aa1217415b69d3b7739ec982df2de51e4195bd11",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper"
+}

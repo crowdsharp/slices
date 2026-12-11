@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Algebra.Polynomial.RuleOfSigns
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.NumberTheory.DiophantineApproximation.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Tactic.NormNum.Prime
 /- Eric Merle, One Obstruction, Three Faces, https://doi.org/10.5281/zenodo.23498095 (CC BY 4.0). Source: https://github.com/ericmerle3789/one-obstruction-three-faces-lean, module Logs23.TwoLog. Adapted as a single file; module scopes and private names adjusted.
 Attribution 4.0 International
 
@@ -1322,23 +1330,20 @@ theorem pos_le {k l : ℕ} {h : ℤ} (hk : 1 ≤ k) (hl : 1 ≤ l) (hh : 1 ≤ h
   obtain ⟨hD, hDn⟩ := pos_facts hl hh he
   refine ⟨hD, ?_⟩
   rw [← hDn]
-  apply mul_le_mul_of_nonneg_left _ hD.le
-  nlinarith [two_le_two_pow hk]
+  exact mul_le_mul_of_nonneg_left (by nlinarith [two_le_two_pow hk]) hD.le
 
 theorem neg_le {k l : ℕ} {h : ℤ} (hk : 1 ≤ k) (hl : 1 ≤ l) (hh : h ≤ -1) (he : DavisonEq k l h) :
     0 < (3 : ℤ) ^ k - 2 ^ (k + l) ∧ ((3 : ℤ) ^ k - 2 ^ (k + l)) * (2 ^ k + 1) ≤ 3 ^ k - 2 ^ k := by
   obtain ⟨hE, hEn⟩ := neg_facts hl hh he
   refine ⟨hE, ?_⟩
   rw [← hEn]
-  apply mul_le_mul_of_nonneg_left _ hE.le
-  nlinarith [two_le_two_pow hk]
+  exact mul_le_mul_of_nonneg_left (by nlinarith [two_le_two_pow hk]) hE.le
 
 theorem pos_nat {k L : ℕ} (hD : 0 < (2 : ℤ) ^ L - 3 ^ k)
     (hle : ((2 : ℤ) ^ L - 3 ^ k) * (2 ^ k - 1) ≤ 3 ^ k - 2 ^ k) :
     3 ^ k < 2 ^ L ∧ (2 ^ L - 3 ^ k) * (2 ^ k - 1) ≤ 3 ^ k - 2 ^ k := by
   have h1 : 3 ^ k < 2 ^ L := by
-    have : (3 : ℤ) ^ k < 2 ^ L := by linarith
-    exact_mod_cast this
+    exact_mod_cast (show (3 : ℤ) ^ k < 2 ^ L by linarith)
   refine ⟨h1, ?_⟩
   have h23 : 2 ^ k ≤ 3 ^ k := Nat.pow_le_pow_left (by norm_num) k
   have h1k : 1 ≤ 2 ^ k := Nat.one_le_two_pow
@@ -1349,8 +1354,7 @@ theorem neg_nat {k L : ℕ} (hE : 0 < (3 : ℤ) ^ k - 2 ^ L)
     (hle : ((3 : ℤ) ^ k - 2 ^ L) * (2 ^ k + 1) ≤ 3 ^ k - 2 ^ k) :
     2 ^ L < 3 ^ k ∧ (3 ^ k - 2 ^ L) * (2 ^ k + 1) ≤ 3 ^ k - 2 ^ k := by
   have h1 : 2 ^ L < 3 ^ k := by
-    have : (2 : ℤ) ^ L < 3 ^ k := by linarith
-    exact_mod_cast this
+    exact_mod_cast (show (2 : ℤ) ^ L < 3 ^ k by linarith)
   refine ⟨h1, ?_⟩
   have h23 : 2 ^ k ≤ 3 ^ k := Nat.pow_le_pow_left (by norm_num) k
   zify [h1.le, h23]
@@ -1728,13 +1732,11 @@ theorem tstar_circuit_gen (B : ℕ → Prop)
   obtain ⟨rfl, rfl, -⟩ := steiner_gen B hL k l h hk hB hl h1 heq
   exact ⟨1, 0, rfl⟩
 
-theorem steiner_bridge_thm : steiner_bridge := by
-  intro k l h hk hk' hl hh he
-  exact steiner_gen (· < qBr') (fun k l hk hk' => lam_lower_bridge_thm k l hk hk') k l h hk hk' hl hh he
+theorem steiner_bridge_thm : steiner_bridge :=
+  steiner_gen (· < qBr') lam_lower_bridge_thm
 
-theorem steiner_cycle_bridge_thm : steiner_cycle_bridge := by
-  intro n k l hn hk hk' hc
-  exact steiner_cycle_gen (· < qBr') (fun k l hk hk' => lam_lower_bridge_thm k l hk hk') n k l hn hk hk' hc
+theorem steiner_cycle_bridge_thm : steiner_cycle_bridge :=
+  steiner_cycle_gen (· < qBr') lam_lower_bridge_thm
 
 theorem reduction_thm : reduction := by
   intro hL
@@ -2263,7 +2265,7 @@ theorem Um_lowerTriangular (h : ℝ) : (Um (L := L) (K := K) h).IsLowerTriangula
   intro i i' hii'
   have h' : i < i' := hii'
   simp only [Um]
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨hl, hk⟩
   rcases lt_cases h' with h1 | ⟨_, h2⟩
   · exact (lt_irrefl _) (hl ▸ h1)
@@ -2289,7 +2291,7 @@ theorem sum_row (h z : ℝ) (hh : h ≠ 0) (i : Fin (L * (K + 1))) :
     · intro l _ hl
       refine Finset.sum_eq_zero fun ι _ => ?_
       simp only [Um, pr, Equiv.symm_apply_apply]
-      rw [if_neg (fun h' => hl h'.1), zero_mul]
+      rw [ite_eq_right (fun h' => hl h'.1), zero_mul]
     · simp
   have hqK : (q : ℕ) < K + 1 := q.2
   have h2 : ∑ ι : Fin (K + 1), (if ι ≤ q then ((q : ℕ).choose (ι : ℕ) : ℝ) * h ^ (ι : ℕ) else 0) *
@@ -2305,10 +2307,10 @@ theorem sum_row (h z : ℝ) (hh : h ≠ 0) (i : Fin (L * (K + 1))) :
       E * ∑ m ∈ Finset.range ((q : ℕ) + 1), (h * wh h z) ^ m * 1 ^ ((q : ℕ) - m) * ((q : ℕ).choose m : ℝ) := by
     rw [← Finset.sum_range_add_sum_Ico _ (show (q : ℕ) + 1 ≤ K + 1 by omega)]
     rw [Finset.sum_eq_zero (s := Finset.Ico ((q : ℕ) + 1) (K + 1)) (fun m hm => by
-      rw [Finset.mem_Ico] at hm; rw [if_neg (by omega), zero_mul]), add_zero, Finset.mul_sum]
+      rw [Finset.mem_Ico] at hm; rw [ite_eq_right (by omega), zero_mul]), add_zero, Finset.mul_sum]
     refine Finset.sum_congr rfl fun m hm => ?_
     rw [Finset.mem_range] at hm
-    rw [if_pos (by omega), one_pow, mul_one, mul_pow]
+    rw [ite_eq_left (by omega), one_pow, mul_one, mul_pow]
     ring
   rw [h1, h2, h3, ← add_pow]
   have hw : h * wh h z + 1 = Real.exp (h * z) := by
@@ -2422,8 +2424,8 @@ theorem vprod_muh_ge {h : ℝ} (hh : 0 < h) (h1 : h ≤ 1) (hK : K * h ≤ Real.
     intro i hi
     obtain ⟨hs, hx⟩ := muh_sub_of_lt hh.le (Finset.mem_Iio.mp hi)
     by_cases hb : (pr i).1 = (pr j).1
-    · rw [if_pos hb]; exact hs hb
-    · rw [if_neg hb]; have := hx hb; linarith
+    · rw [ite_eq_left hb]; exact hs hb
+    · rw [ite_eq_right hb]; have := hx hb; linarith
   have hprod : h ^ A.card * c ^ B.card ≤ ∏ i ∈ Finset.Iio j, (muh h j - muh h i) := by
     calc h ^ A.card * c ^ B.card = ∏ i ∈ Finset.Iio j, (if (pr i).1 = (pr j).1 then h else c) := by
           rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const]
@@ -3396,9 +3398,8 @@ theorem lam_lower_thm : lam_lower := by
   intro k l hk
   by_cases hsmall : k < qBr'
   · exact lam_lower_bridge_thm k l hk hsmall
-  · rw [not_lt] at hsmall
-    have hq : 2 ^ 334 ≤ qBr' := by unfold qBr'; decide +kernel
-    exact lam_lower_large_thm k l (hq.trans hsmall)
+  · have hq : 2 ^ 334 ≤ qBr' := by unfold qBr'; decide +kernel
+    exact lam_lower_large_thm k l (hq.trans (le_of_not_gt hsmall))
 
 theorem steiner_nh_thm : steiner_nh := (reduction_thm lam_lower_thm).1
 theorem steiner_int_nh_thm : steiner_int_nh := (reduction_thm lam_lower_thm).2.1
@@ -3429,21 +3430,16 @@ theorem target_bound : B22CollatzSteinerNo1CycleBound 0 := by
   refine ⟨le_rfl,?_⟩
   intro _ k l n hk hl hn he
   rw [pow_add] at he
-  have H : (3:ℕ)^k*(n+1) = 2^k*(2^l*n+1) := by
-    exact_mod_cast (show (3:ℤ)^k*((n:ℤ)+1) = 2^k*(2^l*(n:ℤ)+1) by linarith only [he])
-  have hd : (2:ℕ)^k ∣ 3^k*(n+1) := ⟨_,H⟩
+  have HZ : (3:ℤ)^k*((n:ℤ)+1) = 2^k*(2^l*(n:ℤ)+1) := by linarith only [he]
+  have H : (3:ℕ)^k*(n+1) = 2^k*(2^l*n+1) := by exact_mod_cast HZ
   have hc : Nat.Coprime (2^k) (3^k) := ((by decide : Nat.Coprime 2 3).pow_left _).pow_right _
-  obtain ⟨v,hv⟩ := hc.dvd_of_dvd_mul_left hd
-  have hvpos : 1 ≤ v := by
-    cases v with
-    | zero => simp at hv
-    | succ v => omega
+  obtain ⟨v,hv⟩ := hc.dvd_of_dvd_mul_left (show (2:ℕ)^k ∣ 3^k*(n+1) from ⟨_,H⟩)
+  have hvpos : 1 ≤ v := Nat.one_le_iff_ne_zero.mpr (fun hz => by simpa [hz] using hv)
   have hev : (n:ℤ)+1 = 2^k*(v:ℤ) := by exact_mod_cast hv
-  have hh : 2^k*(3^k*(v:ℤ) - (2^l*(n:ℤ)+1))=0 := by
-    have HH : (3:ℤ)^k*((n:ℤ)+1) = 2^k*(2^l*(n:ℤ)+1) := by exact_mod_cast H
-    rw [hev] at HH
-    linarith only [HH]
-  have hs := (mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ (by norm_num))
+  rw [hev] at HZ
+  have hs : 3^k*(v:ℤ) - (2^l*(n:ℤ)+1) = 0 := by
+    apply (mul_eq_zero.mp (_ : (2:ℤ)^k * _ = 0)).resolve_left (pow_ne_zero _ (by norm_num))
+    linarith only [HZ]
   have hdav : Steiner.DavisonEq k l v := by
     unfold Steiner.DavisonEq
     rw [pow_add]

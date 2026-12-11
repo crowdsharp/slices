@@ -1,0 +1,17 @@
+{
+  "slug": "b168-simplex-ratio-r12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2048/4095",
+  "value_display": "2048/4095",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "95af4bd23a85dd95b81381128575759c99afe7d75f6500e13e59d20e8be73038",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5001221001221001
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b83-faber-krahn-unit-disk",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "57831859/10000000",
+  "value_display": "5.78319 (57831859/10000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2431e3c88b4b79becaa357d19ba76d2e7a823f249526d414b8553ac4fd69e72f",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.7831859
+}

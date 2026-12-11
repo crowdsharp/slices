@@ -1,0 +1,17 @@
+{
+  "slug": "b38-liouville-summatory-peak-le-100-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10",
+  "value_display": "10",
+  "notes": "Uses the explicit index eighty and checks the Liouville prefix sum as exact signed arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6229b9ee68eda5050f0c1cb32606db4f40eed066693141a98b49d74898bebc34",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.0
+}

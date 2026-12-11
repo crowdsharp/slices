@@ -1,0 +1,17 @@
+{
+  "slug": "b63-log-sum-exp-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The exponential sum is at most twice the larger exponential. Apply log and expand the product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b0f9cda0da6b85d3615e3bbbb07a9f7c8edf1b44740a4b747c2abc55a8cffd70",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

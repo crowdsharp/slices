@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-poset-width-vs-height-coverage",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5,7",
+  "value_display": "(5, 7)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da2678a057b594690c08d389172773b663f92cc146358be83b5e7592807379f1",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "5",
+  "y_exact": "7"
+}

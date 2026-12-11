@@ -1,0 +1,17 @@
+{
+  "slug": "b97-ramanujan-threshold-d6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4473/1000",
+  "value_display": "4473/1000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3691f367fe2ed43c23201fb01c02b26069a69dd4a27463e4a5484c3f7e43d57c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.473
+}

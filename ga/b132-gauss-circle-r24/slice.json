@@ -1,0 +1,17 @@
+{
+  "slug": "b132-gauss-circle-r24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1793",
+  "value_display": "1793",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eede18ff84d07e1d4a6c6ace60f649fcd1169e2b40bee3bfa010743ccac2b227",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1793.0
+}

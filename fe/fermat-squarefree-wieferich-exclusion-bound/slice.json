@@ -1,0 +1,17 @@
+{
+  "slug": "fermat-squarefree-wieferich-exclusion-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4000",
+  "value_display": "4000",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cbcfa7b092df1bbc9fb02df51f7929ed514d684459c205fd0d604fe4a3657035",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4000.0
+}

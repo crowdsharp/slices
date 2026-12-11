@@ -1,0 +1,17 @@
+{
+  "slug": "b47-mm-rank-4-4-4-strassen2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49",
+  "value_display": "49",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ab52ce4fc3a736a7a05115c396a109ebd7e9105a940dca56dfbd3526a733b9a8",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 49.0
+}

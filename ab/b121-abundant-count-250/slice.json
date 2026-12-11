@@ -1,0 +1,17 @@
+{
+  "slug": "b121-abundant-count-250",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "57",
+  "value_display": "57",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b0c9f1e6e529057b6f22899079ab61cbba76b8c06a2d022104f513ca20b13009",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 57.0
+}

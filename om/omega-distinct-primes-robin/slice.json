@@ -1,0 +1,17 @@
+{
+  "slug": "omega-distinct-primes-robin",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1384012741/1000000000",
+  "value_display": "1.38401 (1384012741/1000000000)",
+  "notes": "Certified the global bound 1.384012741 using the first 18 primes and a uniform primorial-growth argument. A checked witness at n = 223092870 gives C > 1.38401274. Lean 4.36.0, trust 0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67f7ac2daef3e82688640b3d9a524836db8b22b61b10901348db8c9a19c9a030",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.384012741
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "summit-gale-ryser-bipartite-degree-realization",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the complete locked Gale–Ryser equivalence. Necessity uses the verified easy-cut idea. Sufficiency starts with the Ferrers matrix and performs a column-preserving row transfer whenever the ordered target has a deficit, strictly decreasing the total deficit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0c22a3a9c851f650ef3b286beb7f305adb8a6bac5e357165455fe45c6feb152",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

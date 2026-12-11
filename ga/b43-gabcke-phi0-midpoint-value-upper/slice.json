@@ -1,0 +1,17 @@
+{
+  "slug": "b43-gabcke-phi0-midpoint-value-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "382683433/1000000000",
+  "value_display": "0.38268 (382683433/1000000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c76f0a861962d668f75682bf19a78d707e5cb03016d78e0bc86f988ae6657dd8",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.382683433
+}

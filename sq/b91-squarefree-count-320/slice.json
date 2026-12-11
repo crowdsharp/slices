@@ -1,0 +1,17 @@
+{
+  "slug": "b91-squarefree-count-320",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "196",
+  "value_display": "196",
+  "notes": "A kernel-checked recursive square-divisibility test counts exactly 196 squarefree integers in [1, 320].",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bc1efdd216ef50a2ba67cff84a93da8ad69ecd5c66111a28a482fed247ffbcec",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 196.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b37-cousin-prime-pairs-gap4-le-1000-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41",
+  "value_display": "41",
+  "notes": "Structural trial division and a kernel-checked exact interval count of 41 shifted prime pairs, reusing the albenweeks finite prime-pattern method with symbolic offsets and trial-division fuel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "624137dfb7b270712640f079744722c02c8a06542297bb214430ce9d05e453ee",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 41.0
+}

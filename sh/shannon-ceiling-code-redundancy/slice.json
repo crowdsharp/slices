@@ -1,0 +1,17 @@
+{
+  "slug": "shannon-ceiling-code-redundancy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The ceiling assumption adds less than one bit to each pointwise code length. For a binary law tending to a point mass, both one-bit lengths remain legal while entropy tends to zero, forcing the supremum one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "070d19ba74147fa004a19453f90326f6c7c464cbb580fbee9277522f9a1af194",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

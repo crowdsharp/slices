@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-w6-zero-density-a-vs-short-interval-theta",
+  "item_kind": "pareto",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2,1/2",
+  "value_display": "(2, 1/2)",
+  "notes": "Lean verifies the locked arithmetic conversion 1 − 1/x ≤ y at x=2 and y=1/2. The predicates about zeta zeros and prime counts are outside this arithmetic certificate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "197681a512613398606522867185a031df21fe917ac48e8fc55b886ab93535bd",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "2",
+  "y_exact": "1/2"
+}

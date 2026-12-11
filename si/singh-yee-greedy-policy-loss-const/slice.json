@@ -1,0 +1,17 @@
+{
+  "slug": "singh-yee-greedy-policy-loss-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Rearrange the one-step residual bound by the positive factor 1−γ. At γ=1/2, ε=1, D=2 the inequality is sharp.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3367b5c4e4cd1a869a2b586f32ed80e069b37a34768aa733280cdde15a936297",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

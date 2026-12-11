@@ -1,0 +1,17 @@
+{
+  "slug": "b41-goldbach-other-odd-composites-le-999",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "332",
+  "value_display": "332",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "60820821bdc437f6e858d13e7bdf8d0453e37f34817ffeabf94910781c481588",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 332.0
+}

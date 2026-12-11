@@ -1,0 +1,17 @@
+{
+  "slug": "b138-gv-rate-delta-17-60",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/50",
+  "value_display": "7/50",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b92e55dc4a0f088f4b787446b29b8ab514fbb6d8970e4dfdc643f6bed34fd125",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.14
+}

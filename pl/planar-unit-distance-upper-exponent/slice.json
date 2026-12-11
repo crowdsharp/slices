@@ -1,0 +1,17 @@
+{
+  "slug": "planar-unit-distance-upper-exponent",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b51064a41d5adfd654397cc6f817249da3fcf6e9617ed1e1c546feb04e9af9f8",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.5
+}

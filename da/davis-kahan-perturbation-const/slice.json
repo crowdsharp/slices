@@ -1,0 +1,17 @@
+{
+  "slug": "davis-kahan-perturbation-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Apply the pointwise quadratic inequality, then use the normalization of u and the bound on δ.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f4d2dba2d07337c31b186514c2c5fd4da190fd530f953adb7afe15d671b929c8",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

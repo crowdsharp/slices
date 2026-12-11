@@ -1,0 +1,17 @@
+{
+  "slug": "b38-taeisinger-harmonic-integer-distance-n32-floor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11675421053/2329089562800",
+  "value_display": "0.00501 (11675421053/2329089562800)",
+  "notes": "Exactly evaluate each harmonic sum from 2 through 32 and compare it with the two neighboring integers. Equality is attained at n = 30 and m = 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "867497987827e9ac19b201a25efcba200654dcdc6a1869a52875287f2c4ed1df",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.005012869079608929
+}

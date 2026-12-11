@@ -1,0 +1,17 @@
+{
+  "slug": "b42-liouville-sum-peak-le-200",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "Checks all 201 prefixes with a structural fuel recursion and proves that the check bounds the original finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b8870e23105e475444cdec4314020f28e525ebc3478f00b96bb4b2ce89112f4e",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 16.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b46-bellard-binary-pi-3term-tail-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2612877/50000000000000000",
+  "value_display": "5.2258e-11 (5225754/100000000000000000)",
+  "notes": "The pinned twenty-decimal pi enclosure certifies the absolute error of the locked rational directly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0c756e928263acd2b1f75cf73c14b71ab599f73a0c20bbebb217bdf2a3421cef",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.225754e-11
+}

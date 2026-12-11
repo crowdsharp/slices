@@ -1,0 +1,17 @@
+{
+  "slug": "b63-nesterov-agm-momentum",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "For k ≥ 1, k+1 ≤ 2k. Squaring and clearing the positive denominators proves the locked inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb38ce47a1ec99f9235695fbe0122ac712c308960de9a438e5c0715277a92c04",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

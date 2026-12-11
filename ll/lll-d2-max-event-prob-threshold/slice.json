@@ -1,0 +1,17 @@
+{
+  "slug": "lll-d2-max-event-prob-threshold",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4/27",
+  "value_display": "0.14815 (4/27)",
+  "notes": "The maximum occurs at x=1/3. The deficit factors as (4/3−x)(x−1/3)^2 and is nonnegative throughout the witness interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "72f4f0526d70e16566892eadcb362078f55192b10c79d052d3ef5c6df7f8216e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.14814814814814814
+}

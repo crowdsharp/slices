@@ -1,0 +1,17 @@
+{
+  "slug": "b57-partition-hr-upper-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "641274915081/250000000000",
+  "value_display": "2.56510",
+  "notes": "Encode partitions by multiplicities, compare a coefficient to a finite Euler product, and bound its logarithm by pi squared over 6t using geometric sums. Optimize t to obtain the certified Hardy-Ramanujan constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fac2c384aa38620f41f0ad71c127ecffbd2598c9ccbb584139d6533584b8d075",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.565099660324
+}

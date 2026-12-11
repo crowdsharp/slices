@@ -1,16 +1,19 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B12SumSigmaErrorExplicitBound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B12SumSigmaErrorExplicitBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit OR PR to https://github.com/crowdsharp/slices under slices/su/b12-sum-sigma-error-explicit/ (exclude .lake/) -/
+module
 
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+public section
 
 namespace SharpBounds
 
@@ -115,7 +118,7 @@ private theorem global_estimate (n : ℕ) (hn : 5 ≤ n) :
       intro j hj
       by_cases he : j = 1
       · subst j; simp [X,Q]; ring_nf; rfl
-      · rw [if_neg he, add_zero]
+      · rw [ite_eq_right he, add_zero]
         have ⟨a,b⟩ := hx j hj
         have u : 0 ≤ X j := by dsimp [X]; positivity
         have v : 0 ≤ Q j := by dsimp [Q]; positivity
@@ -133,7 +136,7 @@ private theorem global_estimate (n : ℕ) (hn : 5 ≤ n) :
     simp only [X, I, mul_sum, div_eq_mul_inv, mul_pow, inv_pow, one_mul]
   have rows := sigma_rows n
   change 2 * _ = ∑ j ∈ I, Q j * (Q j + 1) at rows
-  simp only [sum_add_distrib, sum_sub_distrib, sum_ite_eq', if_pos h1, xsum, sqsum,
+  simp only [sum_add_distrib, sum_sub_distrib, sum_ite_eq', ite_eq_left h1, xsum, sqsum,
     ← rows] at lo hi
   obtain ⟨tl,tu⟩ := basel_tail n hn'
   have U := mul_le_mul_of_nonneg_left tu (sq_nonneg (n:ℝ))
@@ -156,11 +159,17 @@ private theorem global_estimate (n : ℕ) (hn : 5 ≤ n) :
   · rw [mul_add] at L
     nlinarith only [hi,L,margin,mul_le_mul_of_nonneg_left harmonicHi (Nat.cast_nonneg n : (0:ℝ) ≤ n)]
 
-theorem target_bound : B12SumSigmaErrorExplicitBound (512251862/1000000000) := by
+theorem target_bound : B12SumSigmaErrorExplicitBound (51225186094667591/100000000000000000) := by
   intro n hn
   by_cases h : 5 ≤ n
   · exact (global_estimate n h).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg n)) (Real.log_natCast_nonneg n))
-  have hlog := Real.log_two_gt_d9
+  -- For n = 2 the leading digit estimates of log 2 lose precision.
+  -- Sum positive terms of the atanh series at 1/3.
+  have hlog : (0.693147180559945309 : ℝ) ≤ Real.log 2 := by
+    have hz := Real.sum_range_le_log_div (show (0:ℝ) ≤ 1/3 by norm_num) (by norm_num) 19
+    rw [show (1 + 1/3:ℝ) / (1 - 1/3) = 2 by norm_num] at hz
+    norm_num [sum_range_succ] at hz
+    linarith only [hz]
   have hlo : (3.14159265358979323846:ℝ)^2 < Real.pi^2 := by
     gcongr; exact Real.pi_gt_d20
   have hhi : Real.pi^2 < (3.14159265358979323847:ℝ)^2 := by

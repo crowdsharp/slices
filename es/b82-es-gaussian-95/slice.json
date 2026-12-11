@@ -1,0 +1,17 @@
+{
+  "slug": "b82-es-gaussian-95",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20627128073/10000000000",
+  "value_display": "2.06271 (20627128073/10000000000)",
+  "notes": "Bracket the exact quantile using rigorous integrated Taylor bounds and the pinned π bracket, then apply the intermediate value theorem and a density lower bound at the upper endpoint.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0f50d7423191e094926cd796fadd5d3320ebe3c376820043a634226deeda09e3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0627128073
+}

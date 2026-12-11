@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Computability.Reduce
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Nat.GCD.BigOperators
+import Mathlib.NumberTheory.Primorial
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds
 
@@ -2066,6 +2072,12 @@ theorem lower_step (k p n l u : ℕ) (hk : 0 < k) (hp : primeAt k = p)
   rw [oddPrimorial_succ hk]
   exact lower_delete _ _ _ _ _ (primeAt_prime k) (primeAt_coprime_oddPrimorial k) hl hu
 
+private theorem lower_step_from_wheel (k p n l u : ℕ) (hk : 4 ≤ k) (hp : primeAt k = p)
+    (hl : Lower (oddPrimorial k) n l)
+    (hu : Upper (oddPrimorial 4) ((n + p - 1) / p) u) :
+    Lower (oddPrimorial (k + 1)) n (l - u) :=
+  lower_step k p n l u (by omega) hp hl (upper_divisor_mono (oddPrimorial_dvd hk) hu)
+
 theorem upper_step (k p n u l : ℕ) (hk : 0 < k) (hp : primeAt k = p)
     (hu : Upper (oddPrimorial k) n u)
     (hl : Lower (oddPrimorial k) (n / p) l) :
@@ -2661,580 +2673,332 @@ private theorem s0_47_11970 : Lower (oddPrimorial 47) 11970 1583 :=
   lower_step 46 211 11970 1609 26 (by decide) prime_46 s0_46_11970 s1_46_57
 private theorem s1_4_54 : Upper (oddPrimorial 4) 54 26 :=
   upper_base 54 26 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_47_54 : Upper (oddPrimorial 47) 54 26 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 47)) s1_4_54
 private theorem s0_48_11970 : Lower (oddPrimorial 48) 11970 1557 :=
-  lower_step 47 223 11970 1583 26 (by decide) prime_47 s0_47_11970 s1_47_54
+  lower_step_from_wheel 47 223 11970 1583 26 (by decide) prime_47 s0_47_11970 s1_4_54
 private theorem s1_4_53 : Upper (oddPrimorial 4) 53 26 :=
   upper_base 53 26 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_48_53 : Upper (oddPrimorial 48) 53 26 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 48)) s1_4_53
 private theorem s0_49_11970 : Lower (oddPrimorial 49) 11970 1531 :=
-  lower_step 48 227 11970 1557 26 (by decide) prime_48 s0_48_11970 s1_48_53
-private theorem s1_49_53 : Upper (oddPrimorial 49) 53 26 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 49)) s1_4_53
+  lower_step_from_wheel 48 227 11970 1557 26 (by decide) prime_48 s0_48_11970 s1_4_53
 private theorem s0_50_11970 : Lower (oddPrimorial 50) 11970 1505 :=
-  lower_step 49 229 11970 1531 26 (by decide) prime_49 s0_49_11970 s1_49_53
+  lower_step_from_wheel 49 229 11970 1531 26 (by decide) prime_49 s0_49_11970 s1_4_53
 private theorem s1_4_52 : Upper (oddPrimorial 4) 52 26 :=
   upper_base 52 26 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_50_52 : Upper (oddPrimorial 50) 52 26 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 50)) s1_4_52
 private theorem s0_51_11970 : Lower (oddPrimorial 51) 11970 1479 :=
-  lower_step 50 233 11970 1505 26 (by decide) prime_50 s0_50_11970 s1_50_52
+  lower_step_from_wheel 50 233 11970 1505 26 (by decide) prime_50 s0_50_11970 s1_4_52
 private theorem s1_4_51 : Upper (oddPrimorial 4) 51 25 :=
   upper_base 51 25 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_51_51 : Upper (oddPrimorial 51) 51 25 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 51)) s1_4_51
 private theorem s0_52_11970 : Lower (oddPrimorial 52) 11970 1454 :=
-  lower_step 51 239 11970 1479 25 (by decide) prime_51 s0_51_11970 s1_51_51
+  lower_step_from_wheel 51 239 11970 1479 25 (by decide) prime_51 s0_51_11970 s1_4_51
 private theorem s1_4_50 : Upper (oddPrimorial 4) 50 25 :=
   upper_base 50 25 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_52_50 : Upper (oddPrimorial 52) 50 25 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 52)) s1_4_50
 private theorem s0_53_11970 : Lower (oddPrimorial 53) 11970 1429 :=
-  lower_step 52 241 11970 1454 25 (by decide) prime_52 s0_52_11970 s1_52_50
+  lower_step_from_wheel 52 241 11970 1454 25 (by decide) prime_52 s0_52_11970 s1_4_50
 private theorem s1_4_48 : Upper (oddPrimorial 4) 48 24 :=
   upper_base 48 24 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_53_48 : Upper (oddPrimorial 53) 48 24 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 53)) s1_4_48
 private theorem s0_54_11970 : Lower (oddPrimorial 54) 11970 1405 :=
-  lower_step 53 251 11970 1429 24 (by decide) prime_53 s0_53_11970 s1_53_48
+  lower_step_from_wheel 53 251 11970 1429 24 (by decide) prime_53 s0_53_11970 s1_4_48
 private theorem s1_4_47 : Upper (oddPrimorial 4) 47 23 :=
   upper_base 47 23 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_54_47 : Upper (oddPrimorial 54) 47 23 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 54)) s1_4_47
 private theorem s0_55_11970 : Lower (oddPrimorial 55) 11970 1382 :=
-  lower_step 54 257 11970 1405 23 (by decide) prime_54 s0_54_11970 s1_54_47
+  lower_step_from_wheel 54 257 11970 1405 23 (by decide) prime_54 s0_54_11970 s1_4_47
 private theorem s1_4_46 : Upper (oddPrimorial 4) 46 23 :=
   upper_base 46 23 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_55_46 : Upper (oddPrimorial 55) 46 23 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 55)) s1_4_46
 private theorem s0_56_11970 : Lower (oddPrimorial 56) 11970 1359 :=
-  lower_step 55 263 11970 1382 23 (by decide) prime_55 s0_55_11970 s1_55_46
+  lower_step_from_wheel 55 263 11970 1382 23 (by decide) prime_55 s0_55_11970 s1_4_46
 private theorem s1_4_45 : Upper (oddPrimorial 4) 45 22 :=
   upper_base 45 22 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_56_45 : Upper (oddPrimorial 56) 45 22 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 56)) s1_4_45
 private theorem s0_57_11970 : Lower (oddPrimorial 57) 11970 1337 :=
-  lower_step 56 269 11970 1359 22 (by decide) prime_56 s0_56_11970 s1_56_45
-private theorem s1_57_45 : Upper (oddPrimorial 57) 45 22 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 57)) s1_4_45
+  lower_step_from_wheel 56 269 11970 1359 22 (by decide) prime_56 s0_56_11970 s1_4_45
 private theorem s0_58_11970 : Lower (oddPrimorial 58) 11970 1315 :=
-  lower_step 57 271 11970 1337 22 (by decide) prime_57 s0_57_11970 s1_57_45
+  lower_step_from_wheel 57 271 11970 1337 22 (by decide) prime_57 s0_57_11970 s1_4_45
 private theorem s1_4_44 : Upper (oddPrimorial 4) 44 22 :=
   upper_base 44 22 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_58_44 : Upper (oddPrimorial 58) 44 22 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 58)) s1_4_44
 private theorem s0_59_11970 : Lower (oddPrimorial 59) 11970 1293 :=
-  lower_step 58 277 11970 1315 22 (by decide) prime_58 s0_58_11970 s1_58_44
+  lower_step_from_wheel 58 277 11970 1315 22 (by decide) prime_58 s0_58_11970 s1_4_44
 private theorem s1_4_43 : Upper (oddPrimorial 4) 43 21 :=
   upper_base 43 21 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_59_43 : Upper (oddPrimorial 59) 43 21 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 59)) s1_4_43
 private theorem s0_60_11970 : Lower (oddPrimorial 60) 11970 1272 :=
-  lower_step 59 281 11970 1293 21 (by decide) prime_59 s0_59_11970 s1_59_43
-private theorem s1_60_43 : Upper (oddPrimorial 60) 43 21 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 60)) s1_4_43
+  lower_step_from_wheel 59 281 11970 1293 21 (by decide) prime_59 s0_59_11970 s1_4_43
 private theorem s0_61_11970 : Lower (oddPrimorial 61) 11970 1251 :=
-  lower_step 60 283 11970 1272 21 (by decide) prime_60 s0_60_11970 s1_60_43
+  lower_step_from_wheel 60 283 11970 1272 21 (by decide) prime_60 s0_60_11970 s1_4_43
 private theorem s1_4_41 : Upper (oddPrimorial 4) 41 20 :=
   upper_base 41 20 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_61_41 : Upper (oddPrimorial 61) 41 20 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 61)) s1_4_41
 private theorem s0_62_11970 : Lower (oddPrimorial 62) 11970 1231 :=
-  lower_step 61 293 11970 1251 20 (by decide) prime_61 s0_61_11970 s1_61_41
+  lower_step_from_wheel 61 293 11970 1251 20 (by decide) prime_61 s0_61_11970 s1_4_41
 private theorem s1_4_39 : Upper (oddPrimorial 4) 39 19 :=
   upper_base 39 19 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_62_39 : Upper (oddPrimorial 62) 39 19 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 62)) s1_4_39
 private theorem s0_63_11970 : Lower (oddPrimorial 63) 11970 1212 :=
-  lower_step 62 307 11970 1231 19 (by decide) prime_62 s0_62_11970 s1_62_39
-private theorem s1_63_39 : Upper (oddPrimorial 63) 39 19 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 63)) s1_4_39
+  lower_step_from_wheel 62 307 11970 1231 19 (by decide) prime_62 s0_62_11970 s1_4_39
 private theorem s0_64_11970 : Lower (oddPrimorial 64) 11970 1193 :=
-  lower_step 63 311 11970 1212 19 (by decide) prime_63 s0_63_11970 s1_63_39
-private theorem s1_64_39 : Upper (oddPrimorial 64) 39 19 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 64)) s1_4_39
+  lower_step_from_wheel 63 311 11970 1212 19 (by decide) prime_63 s0_63_11970 s1_4_39
 private theorem s0_65_11970 : Lower (oddPrimorial 65) 11970 1174 :=
-  lower_step 64 313 11970 1193 19 (by decide) prime_64 s0_64_11970 s1_64_39
+  lower_step_from_wheel 64 313 11970 1193 19 (by decide) prime_64 s0_64_11970 s1_4_39
 private theorem s1_4_38 : Upper (oddPrimorial 4) 38 19 :=
   upper_base 38 19 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_65_38 : Upper (oddPrimorial 65) 38 19 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 65)) s1_4_38
 private theorem s0_66_11970 : Lower (oddPrimorial 66) 11970 1155 :=
-  lower_step 65 317 11970 1174 19 (by decide) prime_65 s0_65_11970 s1_65_38
+  lower_step_from_wheel 65 317 11970 1174 19 (by decide) prime_65 s0_65_11970 s1_4_38
 private theorem s1_4_37 : Upper (oddPrimorial 4) 37 19 :=
   upper_base 37 19 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_66_37 : Upper (oddPrimorial 66) 37 19 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 66)) s1_4_37
 private theorem s0_67_11970 : Lower (oddPrimorial 67) 11970 1136 :=
-  lower_step 66 331 11970 1155 19 (by decide) prime_66 s0_66_11970 s1_66_37
+  lower_step_from_wheel 66 331 11970 1155 19 (by decide) prime_66 s0_66_11970 s1_4_37
 private theorem s1_4_36 : Upper (oddPrimorial 4) 36 18 :=
   upper_base 36 18 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_67_36 : Upper (oddPrimorial 67) 36 18 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 67)) s1_4_36
 private theorem s0_68_11970 : Lower (oddPrimorial 68) 11970 1118 :=
-  lower_step 67 337 11970 1136 18 (by decide) prime_67 s0_67_11970 s1_67_36
+  lower_step_from_wheel 67 337 11970 1136 18 (by decide) prime_67 s0_67_11970 s1_4_36
 private theorem s1_4_35 : Upper (oddPrimorial 4) 35 18 :=
   upper_base 35 18 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_68_35 : Upper (oddPrimorial 68) 35 18 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 68)) s1_4_35
 private theorem s0_69_11970 : Lower (oddPrimorial 69) 11970 1100 :=
-  lower_step 68 347 11970 1118 18 (by decide) prime_68 s0_68_11970 s1_68_35
-private theorem s1_69_35 : Upper (oddPrimorial 69) 35 18 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 69)) s1_4_35
+  lower_step_from_wheel 68 347 11970 1118 18 (by decide) prime_68 s0_68_11970 s1_4_35
 private theorem s0_70_11970 : Lower (oddPrimorial 70) 11970 1082 :=
-  lower_step 69 349 11970 1100 18 (by decide) prime_69 s0_69_11970 s1_69_35
+  lower_step_from_wheel 69 349 11970 1100 18 (by decide) prime_69 s0_69_11970 s1_4_35
 private theorem s1_4_34 : Upper (oddPrimorial 4) 34 17 :=
   upper_base 34 17 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_70_34 : Upper (oddPrimorial 70) 34 17 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 70)) s1_4_34
 private theorem s0_71_11970 : Lower (oddPrimorial 71) 11970 1065 :=
-  lower_step 70 353 11970 1082 17 (by decide) prime_70 s0_70_11970 s1_70_34
-private theorem s1_71_34 : Upper (oddPrimorial 71) 34 17 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 71)) s1_4_34
+  lower_step_from_wheel 70 353 11970 1082 17 (by decide) prime_70 s0_70_11970 s1_4_34
 private theorem s0_72_11970 : Lower (oddPrimorial 72) 11970 1048 :=
-  lower_step 71 359 11970 1065 17 (by decide) prime_71 s0_71_11970 s1_71_34
+  lower_step_from_wheel 71 359 11970 1065 17 (by decide) prime_71 s0_71_11970 s1_4_34
 private theorem s1_4_33 : Upper (oddPrimorial 4) 33 17 :=
   upper_base 33 17 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_72_33 : Upper (oddPrimorial 72) 33 17 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 72)) s1_4_33
 private theorem s0_73_11970 : Lower (oddPrimorial 73) 11970 1031 :=
-  lower_step 72 367 11970 1048 17 (by decide) prime_72 s0_72_11970 s1_72_33
-private theorem s1_73_33 : Upper (oddPrimorial 73) 33 17 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 73)) s1_4_33
+  lower_step_from_wheel 72 367 11970 1048 17 (by decide) prime_72 s0_72_11970 s1_4_33
 private theorem s0_74_11970 : Lower (oddPrimorial 74) 11970 1014 :=
-  lower_step 73 373 11970 1031 17 (by decide) prime_73 s0_73_11970 s1_73_33
+  lower_step_from_wheel 73 373 11970 1031 17 (by decide) prime_73 s0_73_11970 s1_4_33
 private theorem s1_4_32 : Upper (oddPrimorial 4) 32 17 :=
   upper_base 32 17 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_74_32 : Upper (oddPrimorial 74) 32 17 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 74)) s1_4_32
 private theorem s0_75_11970 : Lower (oddPrimorial 75) 11970 997 :=
-  lower_step 74 379 11970 1014 17 (by decide) prime_74 s0_74_11970 s1_74_32
-private theorem s1_75_32 : Upper (oddPrimorial 75) 32 17 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 75)) s1_4_32
+  lower_step_from_wheel 74 379 11970 1014 17 (by decide) prime_74 s0_74_11970 s1_4_32
 private theorem s0_76_11970 : Lower (oddPrimorial 76) 11970 980 :=
-  lower_step 75 383 11970 997 17 (by decide) prime_75 s0_75_11970 s1_75_32
+  lower_step_from_wheel 75 383 11970 997 17 (by decide) prime_75 s0_75_11970 s1_4_32
 private theorem s1_4_31 : Upper (oddPrimorial 4) 31 16 :=
   upper_base 31 16 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_76_31 : Upper (oddPrimorial 76) 31 16 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 76)) s1_4_31
 private theorem s0_77_11970 : Lower (oddPrimorial 77) 11970 964 :=
-  lower_step 76 389 11970 980 16 (by decide) prime_76 s0_76_11970 s1_76_31
-private theorem s1_77_31 : Upper (oddPrimorial 77) 31 16 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 77)) s1_4_31
+  lower_step_from_wheel 76 389 11970 980 16 (by decide) prime_76 s0_76_11970 s1_4_31
 private theorem s0_78_11970 : Lower (oddPrimorial 78) 11970 948 :=
-  lower_step 77 397 11970 964 16 (by decide) prime_77 s0_77_11970 s1_77_31
+  lower_step_from_wheel 77 397 11970 964 16 (by decide) prime_77 s0_77_11970 s1_4_31
 private theorem s1_4_30 : Upper (oddPrimorial 4) 30 15 :=
   upper_base 30 15 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_78_30 : Upper (oddPrimorial 78) 30 15 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 78)) s1_4_30
 private theorem s0_79_11970 : Lower (oddPrimorial 79) 11970 933 :=
-  lower_step 78 401 11970 948 15 (by decide) prime_78 s0_78_11970 s1_78_30
-private theorem s1_79_30 : Upper (oddPrimorial 79) 30 15 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 79)) s1_4_30
+  lower_step_from_wheel 78 401 11970 948 15 (by decide) prime_78 s0_78_11970 s1_4_30
 private theorem s0_80_11970 : Lower (oddPrimorial 80) 11970 918 :=
-  lower_step 79 409 11970 933 15 (by decide) prime_79 s0_79_11970 s1_79_30
+  lower_step_from_wheel 79 409 11970 933 15 (by decide) prime_79 s0_79_11970 s1_4_30
 private theorem s1_4_29 : Upper (oddPrimorial 4) 29 15 :=
   upper_base 29 15 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_80_29 : Upper (oddPrimorial 80) 29 15 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 80)) s1_4_29
 private theorem s0_81_11970 : Lower (oddPrimorial 81) 11970 903 :=
-  lower_step 80 419 11970 918 15 (by decide) prime_80 s0_80_11970 s1_80_29
-private theorem s1_81_29 : Upper (oddPrimorial 81) 29 15 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 81)) s1_4_29
+  lower_step_from_wheel 80 419 11970 918 15 (by decide) prime_80 s0_80_11970 s1_4_29
 private theorem s0_82_11970 : Lower (oddPrimorial 82) 11970 888 :=
-  lower_step 81 421 11970 903 15 (by decide) prime_81 s0_81_11970 s1_81_29
+  lower_step_from_wheel 81 421 11970 903 15 (by decide) prime_81 s0_81_11970 s1_4_29
 private theorem s1_4_28 : Upper (oddPrimorial 4) 28 14 :=
   upper_base 28 14 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_82_28 : Upper (oddPrimorial 82) 28 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 82)) s1_4_28
 private theorem s0_83_11970 : Lower (oddPrimorial 83) 11970 874 :=
-  lower_step 82 431 11970 888 14 (by decide) prime_82 s0_82_11970 s1_82_28
-private theorem s1_83_28 : Upper (oddPrimorial 83) 28 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 83)) s1_4_28
+  lower_step_from_wheel 82 431 11970 888 14 (by decide) prime_82 s0_82_11970 s1_4_28
 private theorem s0_84_11970 : Lower (oddPrimorial 84) 11970 860 :=
-  lower_step 83 433 11970 874 14 (by decide) prime_83 s0_83_11970 s1_83_28
-private theorem s1_84_28 : Upper (oddPrimorial 84) 28 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 84)) s1_4_28
+  lower_step_from_wheel 83 433 11970 874 14 (by decide) prime_83 s0_83_11970 s1_4_28
 private theorem s0_85_11970 : Lower (oddPrimorial 85) 11970 846 :=
-  lower_step 84 439 11970 860 14 (by decide) prime_84 s0_84_11970 s1_84_28
-private theorem s1_85_28 : Upper (oddPrimorial 85) 28 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 85)) s1_4_28
+  lower_step_from_wheel 84 439 11970 860 14 (by decide) prime_84 s0_84_11970 s1_4_28
 private theorem s0_86_11970 : Lower (oddPrimorial 86) 11970 832 :=
-  lower_step 85 443 11970 846 14 (by decide) prime_85 s0_85_11970 s1_85_28
+  lower_step_from_wheel 85 443 11970 846 14 (by decide) prime_85 s0_85_11970 s1_4_28
 private theorem s1_4_27 : Upper (oddPrimorial 4) 27 14 :=
   upper_base 27 14 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_86_27 : Upper (oddPrimorial 86) 27 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 86)) s1_4_27
 private theorem s0_87_11970 : Lower (oddPrimorial 87) 11970 818 :=
-  lower_step 86 449 11970 832 14 (by decide) prime_86 s0_86_11970 s1_86_27
-private theorem s1_87_27 : Upper (oddPrimorial 87) 27 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 87)) s1_4_27
+  lower_step_from_wheel 86 449 11970 832 14 (by decide) prime_86 s0_86_11970 s1_4_27
 private theorem s0_88_11970 : Lower (oddPrimorial 88) 11970 804 :=
-  lower_step 87 457 11970 818 14 (by decide) prime_87 s0_87_11970 s1_87_27
+  lower_step_from_wheel 87 457 11970 818 14 (by decide) prime_87 s0_87_11970 s1_4_27
 private theorem s1_4_26 : Upper (oddPrimorial 4) 26 14 :=
   upper_base 26 14 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_88_26 : Upper (oddPrimorial 88) 26 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 88)) s1_4_26
 private theorem s0_89_11970 : Lower (oddPrimorial 89) 11970 790 :=
-  lower_step 88 461 11970 804 14 (by decide) prime_88 s0_88_11970 s1_88_26
-private theorem s1_89_26 : Upper (oddPrimorial 89) 26 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 89)) s1_4_26
+  lower_step_from_wheel 88 461 11970 804 14 (by decide) prime_88 s0_88_11970 s1_4_26
 private theorem s0_90_11970 : Lower (oddPrimorial 90) 11970 776 :=
-  lower_step 89 463 11970 790 14 (by decide) prime_89 s0_89_11970 s1_89_26
-private theorem s1_90_26 : Upper (oddPrimorial 90) 26 14 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 90)) s1_4_26
+  lower_step_from_wheel 89 463 11970 790 14 (by decide) prime_89 s0_89_11970 s1_4_26
 private theorem s0_91_11970 : Lower (oddPrimorial 91) 11970 762 :=
-  lower_step 90 467 11970 776 14 (by decide) prime_90 s0_90_11970 s1_90_26
+  lower_step_from_wheel 90 467 11970 776 14 (by decide) prime_90 s0_90_11970 s1_4_26
 private theorem s1_4_25 : Upper (oddPrimorial 4) 25 13 :=
   upper_base 25 13 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_91_25 : Upper (oddPrimorial 91) 25 13 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 91)) s1_4_25
 private theorem s0_92_11970 : Lower (oddPrimorial 92) 11970 749 :=
-  lower_step 91 479 11970 762 13 (by decide) prime_91 s0_91_11970 s1_91_25
-private theorem s1_92_25 : Upper (oddPrimorial 92) 25 13 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 92)) s1_4_25
+  lower_step_from_wheel 91 479 11970 762 13 (by decide) prime_91 s0_91_11970 s1_4_25
 private theorem s0_93_11970 : Lower (oddPrimorial 93) 11970 736 :=
-  lower_step 92 487 11970 749 13 (by decide) prime_92 s0_92_11970 s1_92_25
-private theorem s1_93_25 : Upper (oddPrimorial 93) 25 13 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 93)) s1_4_25
+  lower_step_from_wheel 92 487 11970 749 13 (by decide) prime_92 s0_92_11970 s1_4_25
 private theorem s0_94_11970 : Lower (oddPrimorial 94) 11970 723 :=
-  lower_step 93 491 11970 736 13 (by decide) prime_93 s0_93_11970 s1_93_25
+  lower_step_from_wheel 93 491 11970 736 13 (by decide) prime_93 s0_93_11970 s1_4_25
 private theorem s1_4_24 : Upper (oddPrimorial 4) 24 12 :=
   upper_base 24 12 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_94_24 : Upper (oddPrimorial 94) 24 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 94)) s1_4_24
 private theorem s0_95_11970 : Lower (oddPrimorial 95) 11970 711 :=
-  lower_step 94 499 11970 723 12 (by decide) prime_94 s0_94_11970 s1_94_24
-private theorem s1_95_24 : Upper (oddPrimorial 95) 24 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 95)) s1_4_24
+  lower_step_from_wheel 94 499 11970 723 12 (by decide) prime_94 s0_94_11970 s1_4_24
 private theorem s0_96_11970 : Lower (oddPrimorial 96) 11970 699 :=
-  lower_step 95 503 11970 711 12 (by decide) prime_95 s0_95_11970 s1_95_24
-private theorem s1_96_24 : Upper (oddPrimorial 96) 24 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 96)) s1_4_24
+  lower_step_from_wheel 95 503 11970 711 12 (by decide) prime_95 s0_95_11970 s1_4_24
 private theorem s0_97_11970 : Lower (oddPrimorial 97) 11970 687 :=
-  lower_step 96 509 11970 699 12 (by decide) prime_96 s0_96_11970 s1_96_24
+  lower_step_from_wheel 96 509 11970 699 12 (by decide) prime_96 s0_96_11970 s1_4_24
 private theorem s1_4_23 : Upper (oddPrimorial 4) 23 12 :=
   upper_base 23 12 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_97_23 : Upper (oddPrimorial 97) 23 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 97)) s1_4_23
 private theorem s0_98_11970 : Lower (oddPrimorial 98) 11970 675 :=
-  lower_step 97 521 11970 687 12 (by decide) prime_97 s0_97_11970 s1_97_23
-private theorem s1_98_23 : Upper (oddPrimorial 98) 23 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 98)) s1_4_23
+  lower_step_from_wheel 97 521 11970 687 12 (by decide) prime_97 s0_97_11970 s1_4_23
 private theorem s0_99_11970 : Lower (oddPrimorial 99) 11970 663 :=
-  lower_step 98 523 11970 675 12 (by decide) prime_98 s0_98_11970 s1_98_23
-private theorem s1_99_23 : Upper (oddPrimorial 99) 23 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 99)) s1_4_23
+  lower_step_from_wheel 98 523 11970 675 12 (by decide) prime_98 s0_98_11970 s1_4_23
 private theorem s0_100_11970 : Lower (oddPrimorial 100) 11970 651 :=
-  lower_step 99 541 11970 663 12 (by decide) prime_99 s0_99_11970 s1_99_23
+  lower_step_from_wheel 99 541 11970 663 12 (by decide) prime_99 s0_99_11970 s1_4_23
 private theorem s1_4_22 : Upper (oddPrimorial 4) 22 12 :=
   upper_base 22 12 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_100_22 : Upper (oddPrimorial 100) 22 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 100)) s1_4_22
 private theorem s0_101_11970 : Lower (oddPrimorial 101) 11970 639 :=
-  lower_step 100 547 11970 651 12 (by decide) prime_100 s0_100_11970 s1_100_22
-private theorem s1_101_22 : Upper (oddPrimorial 101) 22 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 101)) s1_4_22
+  lower_step_from_wheel 100 547 11970 651 12 (by decide) prime_100 s0_100_11970 s1_4_22
 private theorem s0_102_11970 : Lower (oddPrimorial 102) 11970 627 :=
-  lower_step 101 557 11970 639 12 (by decide) prime_101 s0_101_11970 s1_101_22
-private theorem s1_102_22 : Upper (oddPrimorial 102) 22 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 102)) s1_4_22
+  lower_step_from_wheel 101 557 11970 639 12 (by decide) prime_101 s0_101_11970 s1_4_22
 private theorem s0_103_11970 : Lower (oddPrimorial 103) 11970 615 :=
-  lower_step 102 563 11970 627 12 (by decide) prime_102 s0_102_11970 s1_102_22
-private theorem s1_103_22 : Upper (oddPrimorial 103) 22 12 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 103)) s1_4_22
+  lower_step_from_wheel 102 563 11970 627 12 (by decide) prime_102 s0_102_11970 s1_4_22
 private theorem s0_104_11970 : Lower (oddPrimorial 104) 11970 603 :=
-  lower_step 103 569 11970 615 12 (by decide) prime_103 s0_103_11970 s1_103_22
+  lower_step_from_wheel 103 569 11970 615 12 (by decide) prime_103 s0_103_11970 s1_4_22
 private theorem s1_4_21 : Upper (oddPrimorial 4) 21 11 :=
   upper_base 21 11 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_104_21 : Upper (oddPrimorial 104) 21 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 104)) s1_4_21
 private theorem s0_105_11970 : Lower (oddPrimorial 105) 11970 592 :=
-  lower_step 104 571 11970 603 11 (by decide) prime_104 s0_104_11970 s1_104_21
-private theorem s1_105_21 : Upper (oddPrimorial 105) 21 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 105)) s1_4_21
+  lower_step_from_wheel 104 571 11970 603 11 (by decide) prime_104 s0_104_11970 s1_4_21
 private theorem s0_106_11970 : Lower (oddPrimorial 106) 11970 581 :=
-  lower_step 105 577 11970 592 11 (by decide) prime_105 s0_105_11970 s1_105_21
-private theorem s1_106_21 : Upper (oddPrimorial 106) 21 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 106)) s1_4_21
+  lower_step_from_wheel 105 577 11970 592 11 (by decide) prime_105 s0_105_11970 s1_4_21
 private theorem s0_107_11970 : Lower (oddPrimorial 107) 11970 570 :=
-  lower_step 106 587 11970 581 11 (by decide) prime_106 s0_106_11970 s1_106_21
-private theorem s1_107_21 : Upper (oddPrimorial 107) 21 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 107)) s1_4_21
+  lower_step_from_wheel 106 587 11970 581 11 (by decide) prime_106 s0_106_11970 s1_4_21
 private theorem s0_108_11970 : Lower (oddPrimorial 108) 11970 559 :=
-  lower_step 107 593 11970 570 11 (by decide) prime_107 s0_107_11970 s1_107_21
+  lower_step_from_wheel 107 593 11970 570 11 (by decide) prime_107 s0_107_11970 s1_4_21
 private theorem s1_4_20 : Upper (oddPrimorial 4) 20 11 :=
   upper_base 20 11 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_108_20 : Upper (oddPrimorial 108) 20 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 108)) s1_4_20
 private theorem s0_109_11970 : Lower (oddPrimorial 109) 11970 548 :=
-  lower_step 108 599 11970 559 11 (by decide) prime_108 s0_108_11970 s1_108_20
-private theorem s1_109_20 : Upper (oddPrimorial 109) 20 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 109)) s1_4_20
+  lower_step_from_wheel 108 599 11970 559 11 (by decide) prime_108 s0_108_11970 s1_4_20
 private theorem s0_110_11970 : Lower (oddPrimorial 110) 11970 537 :=
-  lower_step 109 601 11970 548 11 (by decide) prime_109 s0_109_11970 s1_109_20
-private theorem s1_110_20 : Upper (oddPrimorial 110) 20 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 110)) s1_4_20
+  lower_step_from_wheel 109 601 11970 548 11 (by decide) prime_109 s0_109_11970 s1_4_20
 private theorem s0_111_11970 : Lower (oddPrimorial 111) 11970 526 :=
-  lower_step 110 607 11970 537 11 (by decide) prime_110 s0_110_11970 s1_110_20
-private theorem s1_111_20 : Upper (oddPrimorial 111) 20 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 111)) s1_4_20
+  lower_step_from_wheel 110 607 11970 537 11 (by decide) prime_110 s0_110_11970 s1_4_20
 private theorem s0_112_11970 : Lower (oddPrimorial 112) 11970 515 :=
-  lower_step 111 613 11970 526 11 (by decide) prime_111 s0_111_11970 s1_111_20
-private theorem s1_112_20 : Upper (oddPrimorial 112) 20 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 112)) s1_4_20
+  lower_step_from_wheel 111 613 11970 526 11 (by decide) prime_111 s0_111_11970 s1_4_20
 private theorem s0_113_11970 : Lower (oddPrimorial 113) 11970 504 :=
-  lower_step 112 617 11970 515 11 (by decide) prime_112 s0_112_11970 s1_112_20
-private theorem s1_113_20 : Upper (oddPrimorial 113) 20 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 113)) s1_4_20
+  lower_step_from_wheel 112 617 11970 515 11 (by decide) prime_112 s0_112_11970 s1_4_20
 private theorem s0_114_11970 : Lower (oddPrimorial 114) 11970 493 :=
-  lower_step 113 619 11970 504 11 (by decide) prime_113 s0_113_11970 s1_113_20
+  lower_step_from_wheel 113 619 11970 504 11 (by decide) prime_113 s0_113_11970 s1_4_20
 private theorem s1_4_19 : Upper (oddPrimorial 4) 19 11 :=
   upper_base 19 11 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_114_19 : Upper (oddPrimorial 114) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 114)) s1_4_19
 private theorem s0_115_11970 : Lower (oddPrimorial 115) 11970 482 :=
-  lower_step 114 631 11970 493 11 (by decide) prime_114 s0_114_11970 s1_114_19
-private theorem s1_115_19 : Upper (oddPrimorial 115) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 115)) s1_4_19
+  lower_step_from_wheel 114 631 11970 493 11 (by decide) prime_114 s0_114_11970 s1_4_19
 private theorem s0_116_11970 : Lower (oddPrimorial 116) 11970 471 :=
-  lower_step 115 641 11970 482 11 (by decide) prime_115 s0_115_11970 s1_115_19
-private theorem s1_116_19 : Upper (oddPrimorial 116) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 116)) s1_4_19
+  lower_step_from_wheel 115 641 11970 482 11 (by decide) prime_115 s0_115_11970 s1_4_19
 private theorem s0_117_11970 : Lower (oddPrimorial 117) 11970 460 :=
-  lower_step 116 643 11970 471 11 (by decide) prime_116 s0_116_11970 s1_116_19
-private theorem s1_117_19 : Upper (oddPrimorial 117) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 117)) s1_4_19
+  lower_step_from_wheel 116 643 11970 471 11 (by decide) prime_116 s0_116_11970 s1_4_19
 private theorem s0_118_11970 : Lower (oddPrimorial 118) 11970 449 :=
-  lower_step 117 647 11970 460 11 (by decide) prime_117 s0_117_11970 s1_117_19
-private theorem s1_118_19 : Upper (oddPrimorial 118) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 118)) s1_4_19
+  lower_step_from_wheel 117 647 11970 460 11 (by decide) prime_117 s0_117_11970 s1_4_19
 private theorem s0_119_11970 : Lower (oddPrimorial 119) 11970 438 :=
-  lower_step 118 653 11970 449 11 (by decide) prime_118 s0_118_11970 s1_118_19
-private theorem s1_119_19 : Upper (oddPrimorial 119) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 119)) s1_4_19
+  lower_step_from_wheel 118 653 11970 449 11 (by decide) prime_118 s0_118_11970 s1_4_19
 private theorem s0_120_11970 : Lower (oddPrimorial 120) 11970 427 :=
-  lower_step 119 659 11970 438 11 (by decide) prime_119 s0_119_11970 s1_119_19
-private theorem s1_120_19 : Upper (oddPrimorial 120) 19 11 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 120)) s1_4_19
+  lower_step_from_wheel 119 659 11970 438 11 (by decide) prime_119 s0_119_11970 s1_4_19
 private theorem s0_121_11970 : Lower (oddPrimorial 121) 11970 416 :=
-  lower_step 120 661 11970 427 11 (by decide) prime_120 s0_120_11970 s1_120_19
+  lower_step_from_wheel 120 661 11970 427 11 (by decide) prime_120 s0_120_11970 s1_4_19
 private theorem s1_4_18 : Upper (oddPrimorial 4) 18 10 :=
   upper_base 18 10 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_121_18 : Upper (oddPrimorial 121) 18 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 121)) s1_4_18
 private theorem s0_122_11970 : Lower (oddPrimorial 122) 11970 406 :=
-  lower_step 121 673 11970 416 10 (by decide) prime_121 s0_121_11970 s1_121_18
-private theorem s1_122_18 : Upper (oddPrimorial 122) 18 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 122)) s1_4_18
+  lower_step_from_wheel 121 673 11970 416 10 (by decide) prime_121 s0_121_11970 s1_4_18
 private theorem s0_123_11970 : Lower (oddPrimorial 123) 11970 396 :=
-  lower_step 122 677 11970 406 10 (by decide) prime_122 s0_122_11970 s1_122_18
-private theorem s1_123_18 : Upper (oddPrimorial 123) 18 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 123)) s1_4_18
+  lower_step_from_wheel 122 677 11970 406 10 (by decide) prime_122 s0_122_11970 s1_4_18
 private theorem s0_124_11970 : Lower (oddPrimorial 124) 11970 386 :=
-  lower_step 123 683 11970 396 10 (by decide) prime_123 s0_123_11970 s1_123_18
-private theorem s1_124_18 : Upper (oddPrimorial 124) 18 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 124)) s1_4_18
+  lower_step_from_wheel 123 683 11970 396 10 (by decide) prime_123 s0_123_11970 s1_4_18
 private theorem s0_125_11970 : Lower (oddPrimorial 125) 11970 376 :=
-  lower_step 124 691 11970 386 10 (by decide) prime_124 s0_124_11970 s1_124_18
-private theorem s1_125_18 : Upper (oddPrimorial 125) 18 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 125)) s1_4_18
+  lower_step_from_wheel 124 691 11970 386 10 (by decide) prime_124 s0_124_11970 s1_4_18
 private theorem s0_126_11970 : Lower (oddPrimorial 126) 11970 366 :=
-  lower_step 125 701 11970 376 10 (by decide) prime_125 s0_125_11970 s1_125_18
+  lower_step_from_wheel 125 701 11970 376 10 (by decide) prime_125 s0_125_11970 s1_4_18
 private theorem s1_4_17 : Upper (oddPrimorial 4) 17 10 :=
   upper_base 17 10 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_126_17 : Upper (oddPrimorial 126) 17 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 126)) s1_4_17
 private theorem s0_127_11970 : Lower (oddPrimorial 127) 11970 356 :=
-  lower_step 126 709 11970 366 10 (by decide) prime_126 s0_126_11970 s1_126_17
-private theorem s1_127_17 : Upper (oddPrimorial 127) 17 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 127)) s1_4_17
+  lower_step_from_wheel 126 709 11970 366 10 (by decide) prime_126 s0_126_11970 s1_4_17
 private theorem s0_128_11970 : Lower (oddPrimorial 128) 11970 346 :=
-  lower_step 127 719 11970 356 10 (by decide) prime_127 s0_127_11970 s1_127_17
-private theorem s1_128_17 : Upper (oddPrimorial 128) 17 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 128)) s1_4_17
+  lower_step_from_wheel 127 719 11970 356 10 (by decide) prime_127 s0_127_11970 s1_4_17
 private theorem s0_129_11970 : Lower (oddPrimorial 129) 11970 336 :=
-  lower_step 128 727 11970 346 10 (by decide) prime_128 s0_128_11970 s1_128_17
-private theorem s1_129_17 : Upper (oddPrimorial 129) 17 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 129)) s1_4_17
+  lower_step_from_wheel 128 727 11970 346 10 (by decide) prime_128 s0_128_11970 s1_4_17
 private theorem s0_130_11970 : Lower (oddPrimorial 130) 11970 326 :=
-  lower_step 129 733 11970 336 10 (by decide) prime_129 s0_129_11970 s1_129_17
-private theorem s1_130_17 : Upper (oddPrimorial 130) 17 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 130)) s1_4_17
+  lower_step_from_wheel 129 733 11970 336 10 (by decide) prime_129 s0_129_11970 s1_4_17
 private theorem s0_131_11970 : Lower (oddPrimorial 131) 11970 316 :=
-  lower_step 130 739 11970 326 10 (by decide) prime_130 s0_130_11970 s1_130_17
-private theorem s1_131_17 : Upper (oddPrimorial 131) 17 10 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 131)) s1_4_17
+  lower_step_from_wheel 130 739 11970 326 10 (by decide) prime_130 s0_130_11970 s1_4_17
 private theorem s0_132_11970 : Lower (oddPrimorial 132) 11970 306 :=
-  lower_step 131 743 11970 316 10 (by decide) prime_131 s0_131_11970 s1_131_17
+  lower_step_from_wheel 131 743 11970 316 10 (by decide) prime_131 s0_131_11970 s1_4_17
 private theorem s1_4_16 : Upper (oddPrimorial 4) 16 9 :=
   upper_base 16 9 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_132_16 : Upper (oddPrimorial 132) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 132)) s1_4_16
 private theorem s0_133_11970 : Lower (oddPrimorial 133) 11970 297 :=
-  lower_step 132 751 11970 306 9 (by decide) prime_132 s0_132_11970 s1_132_16
-private theorem s1_133_16 : Upper (oddPrimorial 133) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 133)) s1_4_16
+  lower_step_from_wheel 132 751 11970 306 9 (by decide) prime_132 s0_132_11970 s1_4_16
 private theorem s0_134_11970 : Lower (oddPrimorial 134) 11970 288 :=
-  lower_step 133 757 11970 297 9 (by decide) prime_133 s0_133_11970 s1_133_16
-private theorem s1_134_16 : Upper (oddPrimorial 134) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 134)) s1_4_16
+  lower_step_from_wheel 133 757 11970 297 9 (by decide) prime_133 s0_133_11970 s1_4_16
 private theorem s0_135_11970 : Lower (oddPrimorial 135) 11970 279 :=
-  lower_step 134 761 11970 288 9 (by decide) prime_134 s0_134_11970 s1_134_16
-private theorem s1_135_16 : Upper (oddPrimorial 135) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 135)) s1_4_16
+  lower_step_from_wheel 134 761 11970 288 9 (by decide) prime_134 s0_134_11970 s1_4_16
 private theorem s0_136_11970 : Lower (oddPrimorial 136) 11970 270 :=
-  lower_step 135 769 11970 279 9 (by decide) prime_135 s0_135_11970 s1_135_16
-private theorem s1_136_16 : Upper (oddPrimorial 136) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 136)) s1_4_16
+  lower_step_from_wheel 135 769 11970 279 9 (by decide) prime_135 s0_135_11970 s1_4_16
 private theorem s0_137_11970 : Lower (oddPrimorial 137) 11970 261 :=
-  lower_step 136 773 11970 270 9 (by decide) prime_136 s0_136_11970 s1_136_16
-private theorem s1_137_16 : Upper (oddPrimorial 137) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 137)) s1_4_16
+  lower_step_from_wheel 136 773 11970 270 9 (by decide) prime_136 s0_136_11970 s1_4_16
 private theorem s0_138_11970 : Lower (oddPrimorial 138) 11970 252 :=
-  lower_step 137 787 11970 261 9 (by decide) prime_137 s0_137_11970 s1_137_16
-private theorem s1_138_16 : Upper (oddPrimorial 138) 16 9 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 138)) s1_4_16
+  lower_step_from_wheel 137 787 11970 261 9 (by decide) prime_137 s0_137_11970 s1_4_16
 private theorem s0_139_11970 : Lower (oddPrimorial 139) 11970 243 :=
-  lower_step 138 797 11970 252 9 (by decide) prime_138 s0_138_11970 s1_138_16
+  lower_step_from_wheel 138 797 11970 252 9 (by decide) prime_138 s0_138_11970 s1_4_16
 private theorem s1_4_15 : Upper (oddPrimorial 4) 15 8 :=
   upper_base 15 8 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_139_15 : Upper (oddPrimorial 139) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 139)) s1_4_15
 private theorem s0_140_11970 : Lower (oddPrimorial 140) 11970 235 :=
-  lower_step 139 809 11970 243 8 (by decide) prime_139 s0_139_11970 s1_139_15
-private theorem s1_140_15 : Upper (oddPrimorial 140) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 140)) s1_4_15
+  lower_step_from_wheel 139 809 11970 243 8 (by decide) prime_139 s0_139_11970 s1_4_15
 private theorem s0_141_11970 : Lower (oddPrimorial 141) 11970 227 :=
-  lower_step 140 811 11970 235 8 (by decide) prime_140 s0_140_11970 s1_140_15
-private theorem s1_141_15 : Upper (oddPrimorial 141) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 141)) s1_4_15
+  lower_step_from_wheel 140 811 11970 235 8 (by decide) prime_140 s0_140_11970 s1_4_15
 private theorem s0_142_11970 : Lower (oddPrimorial 142) 11970 219 :=
-  lower_step 141 821 11970 227 8 (by decide) prime_141 s0_141_11970 s1_141_15
-private theorem s1_142_15 : Upper (oddPrimorial 142) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 142)) s1_4_15
+  lower_step_from_wheel 141 821 11970 227 8 (by decide) prime_141 s0_141_11970 s1_4_15
 private theorem s0_143_11970 : Lower (oddPrimorial 143) 11970 211 :=
-  lower_step 142 823 11970 219 8 (by decide) prime_142 s0_142_11970 s1_142_15
-private theorem s1_143_15 : Upper (oddPrimorial 143) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 143)) s1_4_15
+  lower_step_from_wheel 142 823 11970 219 8 (by decide) prime_142 s0_142_11970 s1_4_15
 private theorem s0_144_11970 : Lower (oddPrimorial 144) 11970 203 :=
-  lower_step 143 827 11970 211 8 (by decide) prime_143 s0_143_11970 s1_143_15
-private theorem s1_144_15 : Upper (oddPrimorial 144) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 144)) s1_4_15
+  lower_step_from_wheel 143 827 11970 211 8 (by decide) prime_143 s0_143_11970 s1_4_15
 private theorem s0_145_11970 : Lower (oddPrimorial 145) 11970 195 :=
-  lower_step 144 829 11970 203 8 (by decide) prime_144 s0_144_11970 s1_144_15
-private theorem s1_145_15 : Upper (oddPrimorial 145) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 145)) s1_4_15
+  lower_step_from_wheel 144 829 11970 203 8 (by decide) prime_144 s0_144_11970 s1_4_15
 private theorem s0_146_11970 : Lower (oddPrimorial 146) 11970 187 :=
-  lower_step 145 839 11970 195 8 (by decide) prime_145 s0_145_11970 s1_145_15
-private theorem s1_146_15 : Upper (oddPrimorial 146) 15 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 146)) s1_4_15
+  lower_step_from_wheel 145 839 11970 195 8 (by decide) prime_145 s0_145_11970 s1_4_15
 private theorem s0_147_11970 : Lower (oddPrimorial 147) 11970 179 :=
-  lower_step 146 853 11970 187 8 (by decide) prime_146 s0_146_11970 s1_146_15
+  lower_step_from_wheel 146 853 11970 187 8 (by decide) prime_146 s0_146_11970 s1_4_15
 private theorem s1_4_14 : Upper (oddPrimorial 4) 14 8 :=
   upper_base 14 8 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_147_14 : Upper (oddPrimorial 147) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 147)) s1_4_14
 private theorem s0_148_11970 : Lower (oddPrimorial 148) 11970 171 :=
-  lower_step 147 857 11970 179 8 (by decide) prime_147 s0_147_11970 s1_147_14
-private theorem s1_148_14 : Upper (oddPrimorial 148) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 148)) s1_4_14
+  lower_step_from_wheel 147 857 11970 179 8 (by decide) prime_147 s0_147_11970 s1_4_14
 private theorem s0_149_11970 : Lower (oddPrimorial 149) 11970 163 :=
-  lower_step 148 859 11970 171 8 (by decide) prime_148 s0_148_11970 s1_148_14
-private theorem s1_149_14 : Upper (oddPrimorial 149) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 149)) s1_4_14
+  lower_step_from_wheel 148 859 11970 171 8 (by decide) prime_148 s0_148_11970 s1_4_14
 private theorem s0_150_11970 : Lower (oddPrimorial 150) 11970 155 :=
-  lower_step 149 863 11970 163 8 (by decide) prime_149 s0_149_11970 s1_149_14
-private theorem s1_150_14 : Upper (oddPrimorial 150) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 150)) s1_4_14
+  lower_step_from_wheel 149 863 11970 163 8 (by decide) prime_149 s0_149_11970 s1_4_14
 private theorem s0_151_11970 : Lower (oddPrimorial 151) 11970 147 :=
-  lower_step 150 877 11970 155 8 (by decide) prime_150 s0_150_11970 s1_150_14
-private theorem s1_151_14 : Upper (oddPrimorial 151) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 151)) s1_4_14
+  lower_step_from_wheel 150 877 11970 155 8 (by decide) prime_150 s0_150_11970 s1_4_14
 private theorem s0_152_11970 : Lower (oddPrimorial 152) 11970 139 :=
-  lower_step 151 881 11970 147 8 (by decide) prime_151 s0_151_11970 s1_151_14
-private theorem s1_152_14 : Upper (oddPrimorial 152) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 152)) s1_4_14
+  lower_step_from_wheel 151 881 11970 147 8 (by decide) prime_151 s0_151_11970 s1_4_14
 private theorem s0_153_11970 : Lower (oddPrimorial 153) 11970 131 :=
-  lower_step 152 883 11970 139 8 (by decide) prime_152 s0_152_11970 s1_152_14
-private theorem s1_153_14 : Upper (oddPrimorial 153) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 153)) s1_4_14
+  lower_step_from_wheel 152 883 11970 139 8 (by decide) prime_152 s0_152_11970 s1_4_14
 private theorem s0_154_11970 : Lower (oddPrimorial 154) 11970 123 :=
-  lower_step 153 887 11970 131 8 (by decide) prime_153 s0_153_11970 s1_153_14
-private theorem s1_154_14 : Upper (oddPrimorial 154) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 154)) s1_4_14
+  lower_step_from_wheel 153 887 11970 131 8 (by decide) prime_153 s0_153_11970 s1_4_14
 private theorem s0_155_11970 : Lower (oddPrimorial 155) 11970 115 :=
-  lower_step 154 907 11970 123 8 (by decide) prime_154 s0_154_11970 s1_154_14
-private theorem s1_155_14 : Upper (oddPrimorial 155) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 155)) s1_4_14
+  lower_step_from_wheel 154 907 11970 123 8 (by decide) prime_154 s0_154_11970 s1_4_14
 private theorem s0_156_11970 : Lower (oddPrimorial 156) 11970 107 :=
-  lower_step 155 911 11970 115 8 (by decide) prime_155 s0_155_11970 s1_155_14
-private theorem s1_156_14 : Upper (oddPrimorial 156) 14 8 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 156)) s1_4_14
+  lower_step_from_wheel 155 911 11970 115 8 (by decide) prime_155 s0_155_11970 s1_4_14
 private theorem s0_157_11970 : Lower (oddPrimorial 157) 11970 99 :=
-  lower_step 156 919 11970 107 8 (by decide) prime_156 s0_156_11970 s1_156_14
+  lower_step_from_wheel 156 919 11970 107 8 (by decide) prime_156 s0_156_11970 s1_4_14
 private theorem s1_4_13 : Upper (oddPrimorial 4) 13 7 :=
   upper_base 13 7 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_157_13 : Upper (oddPrimorial 157) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 157)) s1_4_13
 private theorem s0_158_11970 : Lower (oddPrimorial 158) 11970 92 :=
-  lower_step 157 929 11970 99 7 (by decide) prime_157 s0_157_11970 s1_157_13
-private theorem s1_158_13 : Upper (oddPrimorial 158) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 158)) s1_4_13
+  lower_step_from_wheel 157 929 11970 99 7 (by decide) prime_157 s0_157_11970 s1_4_13
 private theorem s0_159_11970 : Lower (oddPrimorial 159) 11970 85 :=
-  lower_step 158 937 11970 92 7 (by decide) prime_158 s0_158_11970 s1_158_13
-private theorem s1_159_13 : Upper (oddPrimorial 159) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 159)) s1_4_13
+  lower_step_from_wheel 158 937 11970 92 7 (by decide) prime_158 s0_158_11970 s1_4_13
 private theorem s0_160_11970 : Lower (oddPrimorial 160) 11970 78 :=
-  lower_step 159 941 11970 85 7 (by decide) prime_159 s0_159_11970 s1_159_13
-private theorem s1_160_13 : Upper (oddPrimorial 160) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 160)) s1_4_13
+  lower_step_from_wheel 159 941 11970 85 7 (by decide) prime_159 s0_159_11970 s1_4_13
 private theorem s0_161_11970 : Lower (oddPrimorial 161) 11970 71 :=
-  lower_step 160 947 11970 78 7 (by decide) prime_160 s0_160_11970 s1_160_13
-private theorem s1_161_13 : Upper (oddPrimorial 161) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 161)) s1_4_13
+  lower_step_from_wheel 160 947 11970 78 7 (by decide) prime_160 s0_160_11970 s1_4_13
 private theorem s0_162_11970 : Lower (oddPrimorial 162) 11970 64 :=
-  lower_step 161 953 11970 71 7 (by decide) prime_161 s0_161_11970 s1_161_13
-private theorem s1_162_13 : Upper (oddPrimorial 162) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 162)) s1_4_13
+  lower_step_from_wheel 161 953 11970 71 7 (by decide) prime_161 s0_161_11970 s1_4_13
 private theorem s0_163_11970 : Lower (oddPrimorial 163) 11970 57 :=
-  lower_step 162 967 11970 64 7 (by decide) prime_162 s0_162_11970 s1_162_13
-private theorem s1_163_13 : Upper (oddPrimorial 163) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 163)) s1_4_13
+  lower_step_from_wheel 162 967 11970 64 7 (by decide) prime_162 s0_162_11970 s1_4_13
 private theorem s0_164_11970 : Lower (oddPrimorial 164) 11970 50 :=
-  lower_step 163 971 11970 57 7 (by decide) prime_163 s0_163_11970 s1_163_13
-private theorem s1_164_13 : Upper (oddPrimorial 164) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 164)) s1_4_13
+  lower_step_from_wheel 163 971 11970 57 7 (by decide) prime_163 s0_163_11970 s1_4_13
 private theorem s0_165_11970 : Lower (oddPrimorial 165) 11970 43 :=
-  lower_step 164 977 11970 50 7 (by decide) prime_164 s0_164_11970 s1_164_13
-private theorem s1_165_13 : Upper (oddPrimorial 165) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 165)) s1_4_13
+  lower_step_from_wheel 164 977 11970 50 7 (by decide) prime_164 s0_164_11970 s1_4_13
 private theorem s0_166_11970 : Lower (oddPrimorial 166) 11970 36 :=
-  lower_step 165 983 11970 43 7 (by decide) prime_165 s0_165_11970 s1_165_13
-private theorem s1_166_13 : Upper (oddPrimorial 166) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 166)) s1_4_13
+  lower_step_from_wheel 165 983 11970 43 7 (by decide) prime_165 s0_165_11970 s1_4_13
 private theorem s0_167_11970 : Lower (oddPrimorial 167) 11970 29 :=
-  lower_step 166 991 11970 36 7 (by decide) prime_166 s0_166_11970 s1_166_13
-private theorem s1_167_13 : Upper (oddPrimorial 167) 13 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 167)) s1_4_13
+  lower_step_from_wheel 166 991 11970 36 7 (by decide) prime_166 s0_166_11970 s1_4_13
 private theorem s0_168_11970 : Lower (oddPrimorial 168) 11970 22 :=
-  lower_step 167 997 11970 29 7 (by decide) prime_167 s0_167_11970 s1_167_13
+  lower_step_from_wheel 167 997 11970 29 7 (by decide) prime_167 s0_167_11970 s1_4_13
 private theorem s1_4_12 : Upper (oddPrimorial 4) 12 7 :=
   upper_base 12 7 (wheel_upper (by decide) (by decide +kernel))
-private theorem s1_168_12 : Upper (oddPrimorial 168) 12 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 168)) s1_4_12
 private theorem s0_169_11970 : Lower (oddPrimorial 169) 11970 15 :=
-  lower_step 168 1009 11970 22 7 (by decide) prime_168 s0_168_11970 s1_168_12
-private theorem s1_169_12 : Upper (oddPrimorial 169) 12 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 169)) s1_4_12
+  lower_step_from_wheel 168 1009 11970 22 7 (by decide) prime_168 s0_168_11970 s1_4_12
 private theorem s0_170_11970 : Lower (oddPrimorial 170) 11970 8 :=
-  lower_step 169 1013 11970 15 7 (by decide) prime_169 s0_169_11970 s1_169_12
-private theorem s1_170_12 : Upper (oddPrimorial 170) 12 7 :=
-  upper_divisor_mono (oddPrimorial_dvd (by decide : 4 ≤ 170)) s1_4_12
+  lower_step_from_wheel 169 1013 11970 15 7 (by decide) prime_169 s0_169_11970 s1_4_12
 private theorem s0_171_11970 : Lower (oddPrimorial 171) 11970 1 :=
-  lower_step 170 1019 11970 8 7 (by decide) prime_170 s0_170_11970 s1_170_12
+  lower_step_from_wheel 170 1019 11970 8 7 (by decide) prime_170 s0_170_11970 s1_4_12
 theorem cap171 : JacobsthalLean.IsJacobsthalBound (JacobsthalFormal.primorial 171) 23940 := by
   rw [primorial_parity (by decide : 0 < (171 : ℕ))]
   exact jacobsthal_of_odd_lower (oddPrimorial_odd 171) (lower_weaken (by decide : 1 ≤ 1) s0_171_11970)

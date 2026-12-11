@@ -1,0 +1,17 @@
+{
+  "slug": "b51-shrikhande-lambda2-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Check the adjacency and common-neighbor table of the Shrikhande graph on pairs modulo four. Apply its square identity to bound the Rayleigh form.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5124149d906a8130de2e0ae33baab4efba8a9c6f3bfffdf618a80ed2f3d0d944",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "exponential-grid-transcendence-product-cap",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean v4.36 port of the classical six-exponentials proof from Shawn Krisman’s StrongSix project (https://github.com/telaviv/strong-six-exponentials/tree/b7f16499df6fa26840c72c1af0121f2ac4a159b5), with a new grid-restriction wrapper for the exact CrowdSharp C = 6 predicate. Apache 2.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "326910887313c28de2829c612af1f738eca4d57f90d297d99e861683a0e23f2e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b98-huang-sensitivity-q28",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5291/1000",
+  "value_display": "5291/1000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7f4b4adea23d61ee3971e337442fb62b442b7a66a35a650fd1d305bbf1a264b9",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.291
+}

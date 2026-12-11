@@ -1,0 +1,17 @@
+{
+  "slug": "b37-zagier-markov-count-ratio-10000-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11/50",
+  "value_display": "11/50",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a7b0b12f0396ed7797a5dd30d04dcff681cc4c11da2b729180a397436176823e",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.22
+}

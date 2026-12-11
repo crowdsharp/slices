@@ -1,0 +1,17 @@
+{
+  "slug": "el-zahar-sauer-verified-chromatic-ceiling",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Certifies the baseline C=3. The k=1 case uses one edge in each factor, and k=2 uses synchronized odd closed walks. The C=4 case also requires the 3-colorability implication.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "41b5ef40a17f351bfca58ccf40d3a1c89acd72d3e580f3fcd7833e30765a32bc",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}

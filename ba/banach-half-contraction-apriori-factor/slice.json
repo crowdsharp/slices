@@ -1,0 +1,17 @@
+{
+  "slug": "banach-half-contraction-apriori-factor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Bound the initial error from the first step, then iterate the one-half contraction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "331e05df6727c3894db216a6911f8131aad0cebf72af3934f198f229b233782f",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

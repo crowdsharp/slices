@@ -1,0 +1,17 @@
+{
+  "slug": "b158-binary-entropy-1-32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "65/324",
+  "value_display": "65/324",
+  "notes": "Certifies the entropy lower bound by an exact integer-power comparison and monotonicity of the logarithm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49b2086b8e9fc8228ba76eb83f8b1a84f7b6e0f20dfef3b5e59a7c57072af194",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.2006172839506173
+}

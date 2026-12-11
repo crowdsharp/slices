@@ -1,0 +1,17 @@
+{
+  "slug": "b61-carmichael-561-smallest",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "561",
+  "value_display": "561",
+  "notes": "Mathlib certifies 561 is Carmichael and its units modulo 561 have 560th power one, giving an explicit witness for the locked bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b7286ba2584a1d11fcf7b12579f24ac57ff674be01132075ffab9a9e88ea9c98",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 561.0
+}

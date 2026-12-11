@@ -1,0 +1,17 @@
+{
+  "slug": "b99-approx-hastad-max-3sat-7-8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/8",
+  "value_display": "7/8",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a9428c1dd31592a26fe1b47552a8fdfaf90d8b0f639a33024b71b1290174ceb8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.875
+}

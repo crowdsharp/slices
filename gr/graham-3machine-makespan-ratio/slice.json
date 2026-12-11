@@ -1,0 +1,17 @@
+{
+  "slug": "graham-3machine-makespan-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/3",
+  "value_display": "1.66667 (5/3)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "09005652371df65dcfbcd82b7510e604d3f96f9c4f9346a9354b5596a01462bc",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.6666666666666667
+}

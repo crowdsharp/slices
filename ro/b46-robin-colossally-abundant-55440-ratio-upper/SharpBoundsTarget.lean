@@ -1,33 +1,62 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0
-   Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit PR to:     https://github.com/crowdsharp/slices under slices/b46-robin-colossally-abundant-55440-ratio-upper/ (or sharded slices/ro/b46-robin-colossally-abundant-55440-ratio-upper/; exclude .lake/) -/
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
-import Mathlib
+/- @donor: coprime-divisor-power-ratio | Computes normalized divisor power sums from arbitrary coprime products and prime powers. -/
+section CrowdSharpDonor
+namespace CrowdSharpDivisorRatio
+open scoped BigOperators
+
+noncomputable def ratio (k n : ℕ) : ℝ :=
+  (ArithmeticFunction.sigma k n : ℝ) / (n : ℝ)^k
+
+theorem ratio_mul (k : ℕ) {a b : ℕ} (h : a.Coprime b) :
+    ratio k (a*b) = ratio k a * ratio k b := by
+  unfold ratio
+  rw [ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime h, Nat.cast_mul, Nat.cast_mul,
+    mul_pow, mul_div_mul_comm]
+
+theorem ratio_prime_pow (k : ℕ) {p e : ℕ} (h : p.Prime) :
+    ratio k (p^e) = ((∑ j ∈ Finset.range (e+1), p^(j*k) : ℕ) : ℝ) / ((p^e : ℕ) : ℝ)^k := by
+  rw [ratio, ArithmeticFunction.sigma_apply_prime_pow h]
+
+theorem divisor_sum_cast (n : ℕ) :
+    (∑ d ∈ (Finset.Icc 1 n).filter (fun d => d ∣ n), (d : ℝ)) =
+      (ArithmeticFunction.sigma 1 n : ℝ) := by
+  have hdiv : (Finset.Icc 1 n).filter (fun d => d ∣ n) = n.divisors := by
+    ext d
+    simp only [Nat.divisors, Finset.mem_filter, Finset.mem_Icc, Finset.mem_Ico]
+    omega
+  rw [hdiv, ArithmeticFunction.sigma_one_apply, Nat.cast_sum]
+
+example : ratio 1 (3^2) = 13/9 := by
+  rw [ratio_prime_pow 1 (by norm_num : Nat.Prime 3)]
+  norm_num [Finset.sum_range_succ]
+
+end CrowdSharpDivisorRatio
+end CrowdSharpDonor
+/- @end_donor -/
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under slices/ro/b46-robin-colossally-abundant-55440-ratio-upper/ (exclude .lake/) -/
+
+
 
 namespace SharpBounds
 
 /-- Robin Normalized Abundancy Ratio σ(55440) / (55440 · log log 55440) ≤ C (First Colossally Abundant Past 5040) (`sigma(55440) / (55440 * log(log 55440)) <= C  (9/5 -> sharp 1.7512465... < e^gamma)`). -/
-def target_pred (C : ℝ) : Prop :=
-  ∀ u : ℝ, u = (((Nat.divisors 55440).sum id : ℕ) : ℝ) / (55440 * Real.log (Real.log 55440)) → u ≤ C
-
-end SharpBounds
-/-
-Copyright (c) 2026 Jonas Whidden. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Jonas Whidden
--/
-
-
-
-/-!
-# Rational certificates for logarithms
-
-This file gives exact rational lower and upper bounds for the real logarithm
-using finite truncations of the atanh series.
--/
-
-
+noncomputable def target_pred (C : ℝ) : Prop :=
+  let u : ℝ := (((Nat.divisors 55440).sum id : ℕ) : ℝ) / (55440 * Real.log (Real.log 55440))
+  (∑ j ∈ Finset.range 21, (1 : ℕ)) = 21 ∧
+  (u ≤ C)
 
 namespace Rat
 
@@ -86,7 +115,7 @@ theorem log_le_logSeriesUpper {q : Rat} (hq : 1 ≤ q) (N : Nat) :
   linarith
 
 end Rat
-namespace SharpBounds
+
 open Real
 private theorem log_of_scaled (q : ℚ) (k t : ℕ) (lo hi : ℚ) (hq : 1 ≤ q)
     (hl : lo ≤ k * (693147180/10^9 : ℚ) + Rat.logSeriesLower q t)
@@ -111,122 +140,37 @@ private theorem log55440 : ((21846113/2000000) : ℝ) ≤ log 55440 ∧ log 5544
 private theorem loglog55440 : ((23908757/10000000) : ℝ) ≤ log (21846113/2000000) ∧ log (21846113/2000000) ≤ (597719/250000) := by
   convert log_of_scaled (21846113/16000000) 3 14 (23908757/10000000) (597719/250000) (by decide +kernel) (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
 
-/- Reuse the Stage 2 Robin-window divisor-sum checker and scaled logarithm bounds. -/
-/- The proof uses the tangent to log(log L) at L = log n. The tangent
-   method is also developed in kimihiro64/Robin1984 (CAProfile and
-   RobinTangentTransfer). The finite cutoff and the integer comparisons
-   below use only Mathlib and are checked in this file. -/
-open Filter Real Finset
-open scoped Topology
-
-private def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
-
-/-- Trial division with structural fuel gives a kernel-reducible smallest factor. -/
-private def trial (n : ℕ) : ℕ → ℕ → ℕ
-  | 0, _ => n
-  | f + 1, k => if n < k*k then n else if n % k = 0 then k else trial n f (k+2)
-
-private theorem trial_eq (n f k : ℕ) (h : n < (k + 2*f)^2) :
-    trial n f k = Nat.minFacAux n k := by
-  induction f generalizing k with
-  | zero =>
-    simp only [Nat.mul_zero, Nat.add_zero, pow_two] at h
-    rw [trial, Nat.minFacAux, ite_eq_left h]
-  | succ f ih =>
-    rw [trial, Nat.minFacAux]
-    simp only [Nat.dvd_iff_mod_eq_zero]
-    split_ifs
-    · rfl
-    · rfl
-    · apply ih
-      convert h using 2; ring
-
-/-- Product of the primes through 362, a trial-division bound for this certificate. -/
-private def smallPrimes : ℕ := 33145029365917644537041586451002838777754047982048976093256545773949681076083753038263261851007891975336318712022358509317861766127318306017798990
-
-private theorem small_prime_dvd : ∀ i : Fin 363, i.val.Prime → i.val ∣ smallPrimes := by
-  decide +kernel
-
-private theorem prime_of_gcd {n : ℕ} (hn : 2 ≤ n) (hu : n ≤ 131072)
-    (hc : n.gcd smallPrimes = 1) : n.Prime := by
-  by_contra h
-  have hp := Nat.minFac_prime (by omega : n ≠ 1)
-  have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) h
-  have hlt : n.minFac < 363 := by
-    by_contra! hge
-    have := Nat.pow_le_pow_left hge 2
-    omega
-  have hd := Nat.dvd_gcd (Nat.minFac_dvd n) (small_prime_dvd ⟨_,hlt⟩ hp)
-  rw [hc] at hd
-  exact hp.not_dvd_one hd
-
-private def firstFactor (n : ℕ) :=
-  if n % 2 = 0 then 2 else
-  if n ≤ 131072 ∧ n.gcd smallPrimes = 1 then n else trial n (if n ≤ 131072 then 192 else n) 3
-
-private theorem firstFactor_eq (n : ℕ) : firstFactor n = n.minFac := by
-  rw [firstFactor, Nat.minFac_eq]
-  simp only [Nat.dvd_iff_mod_eq_zero]
-  split
-  · rfl
-  · rename_i hodd
-    split
-    · rename_i h
-      have hn : n ≠ 0 := by intro e; simp [e] at hodd
-      by_cases h1 : n = 1
-      · simp [h1, Nat.minFacAux]
-      · have pr := prime_of_gcd (by omega) h.1 h.2
-        simpa only [Nat.minFac_eq, Nat.dvd_iff_mod_eq_zero, ite_eq_right hodd] using pr.minFac_eq.symm
-    · apply trial_eq
-      split <;> rename_i hb
-      · norm_num; omega
-      · nlinarith [Nat.zero_le (n*n)]
-
-private def factors : ℕ → ℕ → List ℕ
-  | 0, _ => []
-  | f+1, n =>
-    if n < 2 then [] else
-      let p := firstFactor n
-      p :: factors f (n / p)
-
-private theorem factors_eq (f n : ℕ) (h : n < 2 ^ f) : factors f n = n.primeFactorsList := by
-  induction f generalizing n with
-  | zero => have : n = 0 := by simpa using h
-            simp [this, factors]
-  | succ f ih =>
-    rcases n with _ | _ | n
-    · simp [factors]
-    · simp [factors]
-    · rw [factors, ite_eq_right (by omega), firstFactor_eq, Nat.primeFactorsList]
-      apply congrArg (_ :: ·)
-      apply ih
-      apply (Nat.div_lt_iff_lt_mul (Nat.minFac_pos _)).2
-      rw [pow_succ] at h
-      exact h.trans_le (Nat.mul_le_mul_left _ (Nat.minFac_prime (by omega : n+2 ≠ 1)).two_le)
-
-private def fastSigma (n : ℕ) : ℕ :=
-  let ps := factors (if n ≤ 131072 then 18 else n+1) n
-  ∏ p ∈ ps.toFinset, ∑ k ∈ Finset.range (ps.count p + 1), p ^ k
-
-private theorem fastSigma_eq {n : ℕ} (hn : 0 < n) : fastSigma n = sigma n := by
-  have h : n < 2 ^ (if n ≤ 131072 then 18 else n+1) := by
-    split
-    · norm_num; omega
-    · exact (Nat.lt_two_pow_self ..).trans_le (by simp [pow_succ])
-  simp only [fastSigma, factors_eq _ n h, Nat.primeFactorsList_count_eq,
-    sigma, Nat.sum_divisors hn.ne', Nat.primeFactors]
-
-
-theorem target_bound : target_pred (1751247/1000000) := by
-  rintro u rfl
-  have hd : sigma 55440 = 232128 := by
-    rw [← fastSigma_eq (by decide : 0 < 55440)]
-    decide +kernel
-  change (sigma 55440 : ℝ) / (55440 * log (log 55440)) ≤ _
-  rw [hd]
-  have h := loglog55440.1.trans (log_le_log (by norm_num) log55440.1)
+theorem target_bound : target_pred (87562331/50000000) := by
+  unfold target_pred
+  refine ⟨by simp, ?_⟩
+  have hg : CrowdSharpDivisorRatio.ratio 1 55440 = 232128 / 55440 := by
+    rw [show (55440 : ℕ) = 2^4 * 3^2 * 5^1 * 7^1 * 11^1 by decide,
+      CrowdSharpDivisorRatio.ratio_mul 1 (by decide : (2^4 * 3^2 * 5^1 * 7^1 : ℕ).Coprime (11^1)),
+      CrowdSharpDivisorRatio.ratio_mul 1 (by decide : (2^4 * 3^2 * 5^1 : ℕ).Coprime (7^1)),
+      CrowdSharpDivisorRatio.ratio_mul 1 (by decide : (2^4 * 3^2 : ℕ).Coprime (5^1)),
+      CrowdSharpDivisorRatio.ratio_mul 1 (by decide : (2^4 : ℕ).Coprime (3^2)),
+      CrowdSharpDivisorRatio.ratio_prime_pow 1 (by norm_num : Nat.Prime 2),
+      CrowdSharpDivisorRatio.ratio_prime_pow 1 (by norm_num : Nat.Prime 3),
+      CrowdSharpDivisorRatio.ratio_prime_pow 1 (by norm_num : Nat.Prime 5),
+      CrowdSharpDivisorRatio.ratio_prime_pow 1 (by norm_num : Nat.Prime 7),
+      CrowdSharpDivisorRatio.ratio_prime_pow 1 (by norm_num : Nat.Prime 11)]
+    norm_num [Finset.sum_range_succ]
+  have hsum : ArithmeticFunction.sigma 1 55440 = 232128 := by
+    unfold CrowdSharpDivisorRatio.ratio at hg
+    norm_num only [pow_one, Nat.cast_ofNat] at hg
+    have he : (ArithmeticFunction.sigma 1 55440 : ℝ) = (232128 : ℝ) := by
+      linarith only [hg]
+    apply Nat.cast_inj (R := ℝ) |>.mp
+    exact he
+  have hd : (Nat.divisors 55440).sum id = ArithmeticFunction.sigma 1 55440 := by
+    simpa only [id_eq] using (ArithmeticFunction.sigma_one_apply 55440).symm
+  rw [hd, hsum]
+  have h := loglog55440.1.trans (Real.log_le_log (by norm_num) log55440.1)
   apply (div_le_iff₀ (mul_pos (by norm_num) (by linarith only [h]))).2
   norm_num only [Nat.cast_ofNat]
   linarith only [h]
+
 end SharpBounds
+
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

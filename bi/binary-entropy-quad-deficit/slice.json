@@ -1,0 +1,17 @@
+{
+  "slug": "binary-entropy-quad-deficit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "The binary entropy plus twice the squared distance from one-half is concave by its second derivative and symmetric, so it is maximized at one-half.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6880180510e96ad80044621f4f47fd8d90ebfab9827b27c97fe1ee2b3432ae79",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

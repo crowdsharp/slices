@@ -1,0 +1,17 @@
+{
+  "slug": "google-matrix-alpha85-l1-contraction",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17/20",
+  "value_display": "0.85 (17/20)",
+  "notes": "Proved the locked predicate at 17/20 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b21a476b86b0570d7c55fc1d2b660bdb7c7a4c64e54d5214e33edb60ca8cc74b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.85
+}

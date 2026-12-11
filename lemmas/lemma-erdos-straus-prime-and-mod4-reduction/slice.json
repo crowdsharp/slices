@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-erdos-straus-prime-and-mod4-reduction",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Scale all denominators by k for the divisor lift. Use denominators m, 2m, 2m for even inputs and k+1, 2(k+1)(4k+3), 2(k+1)(4k+3) for inputs 4k+3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a34e60ce3b639f584ba755fcfa685034e548ee35f49276fedf72c857c8ee5936",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,23 +1,6 @@
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Multiplicity
-import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.NumberTheory.AbelSummation
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.Primorial
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.Order.DenselyOrdered
 
 
 section
@@ -450,7 +433,7 @@ theorem primePowerFloorCredit_nonneg {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime
   intro j hj
   exact mul_nonneg (by positivity) (Real.log_nonneg (by exact_mod_cast (hP p hp).one_lt.le))
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 3200000 in
 /-- The exact floor credit is subtracted before applying Stirling. -/
 theorem prime_floor_log_sum_add_credit_le_factorial {P : Finset ℕ} {n : ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≤ n) (k : ℕ) :
@@ -575,7 +558,7 @@ Runtime guards check:
 -/
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalLean
 
@@ -808,7 +791,7 @@ theorem mul_eq_original (a b : NIV) :
     mul a b = (
   ⟨(a.lo * b.lo) / ivScale, (a.hi * b.hi + ivScale - 1) / ivScale⟩
     ) := by
-  simp only [mul, Nat.mul_comm, Nat.add_comm]
+  simp only [mul, Nat.add_comm]
 
 
 /-- Pointwise preservation of the original Lean 4.15 evaluator. -/
@@ -1271,7 +1254,7 @@ end
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.LogarithmRemainder
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalFormal
 open JacobsthalLean
@@ -1354,7 +1337,7 @@ end
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.LogarithmSoundness
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 set_option maxRecDepth 200000
 
 namespace JacobsthalFormal
@@ -1768,7 +1751,7 @@ theorem artanhTrace_sound (w2 : NIV) (k : ℕ) (pwr ser : NIV) (ts : List (NIV �
   | nil => exact NIV.artanhLoop_zero w2 pwr ser k
   | cons v ts ih =>
     rcases v with ⟨p,s⟩
-    simp only [artanhTrace,Bool.and_eq_true,decide_eq_true_eq] at h
+    simp only [artanhTrace,Bool.and_eq_true] at h
     obtain ⟨⟨hp,hs⟩,ht⟩ := h
     have hp := nivEqual_sound hp
     have hs := optionNivEqual_sound hs
@@ -1922,7 +1905,7 @@ section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.PrimePowerUpperLogsV215
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option maxHeartbeats 0
+set_option maxHeartbeats 3200000
 namespace JacobsthalFormal
 open JacobsthalLean
 
@@ -3520,7 +3503,7 @@ private def prefixQ (n : ℕ) : ℚ :=
 
 private theorem harmonic_prefix (t : ℝ) :
     supportPrimeHarmonic t = (prefixQ ⌊t⌋₊ : ℝ) := by
-  simp only [prefixQ, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, supportPrimeHarmonic,
+  simp only [prefixQ, Rat.cast_sum, supportPrimeHarmonic,
     supportCumulative, Finset.sum_filter]
   unfold supportPrimeReciprocal
   symm
@@ -3564,11 +3547,10 @@ theorem target_bound : MeisselMertensMWidthBound (1/1000000000000) := by
   · simp only [Rat.cast_add, Rat.cast_sub, a, Rat.cast_ofNat]
     linarith [hb.1]
   · push_cast
-    dsimp [e]
-    push_cast
-    ring_nf
-    norm_num
+    norm_num [e]
+    <;> ring
 
+set_option pp.fullNames true in
 #print axioms target_bound
 
 end SharpBounds

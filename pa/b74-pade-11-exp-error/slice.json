@@ -1,0 +1,17 @@
+{
+  "slug": "b74-pade-11-exp-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2817181717/10000000000",
+  "value_display": "0.28172 (2817181717/10000000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d16463920602e802396f246a38543a7f3daf3861208c593d8d2ea538bd29669",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.2817181717
+}

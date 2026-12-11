@@ -1,0 +1,17 @@
+{
+  "slug": "b12-abundant-number-density-width",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/1000000000000",
+  "value_display": "0.000000000001",
+  "notes": "Proved existence of the abundant-number density by finite divisor truncation, a prime-divisor second moment and an injective deletion argument near ratio 2. Rational density gives every positive existential interval width. This does not compute explicit endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd36a0a3cc2df8ce168e4f07b0c9355d371ee517c54986b5fa3d8db0e3d0d968",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-12
+}

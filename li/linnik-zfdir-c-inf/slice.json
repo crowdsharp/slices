@@ -1,0 +1,17 @@
+{
+  "slug": "linnik-zfdir-c-inf",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "441/400",
+  "value_display": "1.1025 (441/400)",
+  "notes": "The formal LLS coset theorem, specialized to one residue class, gives coefficient 441/400 under the locked GRH assumption. For q≥2^200 the explicit logarithm and totient lower bounds absorb the error terms. Provenance and upstream licenses are included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "718747fd5df08bb103ee67f299928bbe17019a7b97122a6d5f6ed70382589125",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.1025
+}

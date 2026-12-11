@@ -1,0 +1,17 @@
+{
+  "slug": "b45-hermite-pade-ln2-deg3-131-189-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "63719/2500000000",
+  "value_display": "254876/10000000000",
+  "notes": "Applies the certified logarithm or exponential enclosure and checks the Padé rational error by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "297855e8a96550700ab5512c0d3d36e515d72272ed6b05009315011a924503f4",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.54876e-05
+}

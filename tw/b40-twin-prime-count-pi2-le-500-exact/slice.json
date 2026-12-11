@@ -1,0 +1,17 @@
+{
+  "slug": "b40-twin-prime-count-pi2-le-500-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24",
+  "value_display": "24",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "855a5238a4a07d4aa30bfcbf7389d86106c7a9604f9078bcd0b3a3b3caa38331",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 24.0
+}

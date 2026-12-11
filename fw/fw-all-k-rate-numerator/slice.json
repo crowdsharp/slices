@@ -1,0 +1,17 @@
+{
+  "slug": "fw-all-k-rate-numerator",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Induct on the step index using the exact difference between the recurrence and the harmonic bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4e2bbc87083700a8b65c1019827e6f84638cbc7f5688d1f4f97a0784e3cff8b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

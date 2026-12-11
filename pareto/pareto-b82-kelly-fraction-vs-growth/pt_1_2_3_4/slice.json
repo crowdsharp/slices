@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-b82-kelly-fraction-vs-growth",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2,3/4",
+  "value_display": "(1/2, 3/4)",
+  "notes": "At half Kelly exposure, relative growth is at least 3/4 throughout the locked interval, with equality at the endpoint.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6d0228e19a0cdddd18382df73fe897e54acd58d4ef44eb54cf74b3671d8202ea",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1/2",
+  "y_exact": "3/4"
+}

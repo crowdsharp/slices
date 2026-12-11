@@ -1,0 +1,17 @@
+{
+  "slug": "paz-matrix-word-length-exponent",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Word spaces reach the entire matrix algebra by length n squared minus one, which implies the requested exponent-two growth bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c50e12cab8c1b30ddbc62bd76e295286279ae412f9b4c3dcc3bc4f825daaa099",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

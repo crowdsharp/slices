@@ -1,0 +1,17 @@
+{
+  "slug": "b61-twin-prime-brun-partial-100",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "190843701043052923832/143384735125371745005",
+  "value_display": "1.3309903657190867 (exact finite sum)",
+  "notes": "Lean v4.36.0 with --trust=0 and standard axioms. Proves the complete list of eight twin-prime pairs with larger prime at most 100 and evaluates their reciprocal sum exactly, attaining the optimum of the locked lower-bound predicate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7e0c7d3a62db48214582efdd6b67d67d2a548008cfa71c60a922f671560222a9",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.3309903657190867
+}

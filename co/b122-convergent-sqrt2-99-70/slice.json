@@ -1,0 +1,17 @@
+{
+  "slug": "b122-convergent-sqrt2-99-70",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "141/50",
+  "value_display": "141/50",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d8b45d044c4e231ebdc8aacf6bf7c7a0d5a6f2893e4f836b6c0e05af383357a",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.82
+}

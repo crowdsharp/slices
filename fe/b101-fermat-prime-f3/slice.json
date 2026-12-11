@@ -1,0 +1,17 @@
+{
+  "slug": "b101-fermat-prime-f3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "257",
+  "value_display": "257",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "330c0e1e6623ca7411b1e981ce151fc7bda9df3b29604e50c28f5ac9ac9d79f8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 257.0
+}

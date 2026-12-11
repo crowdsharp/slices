@@ -1,0 +1,17 @@
+{
+  "slug": "b91-totient-sum-25",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "200",
+  "value_display": "200",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 200 at 25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a50bfbd0cb454367e3b4b024c266f2d8661972f7f1f99ee79bee64dbad3b553",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 200.0
+}

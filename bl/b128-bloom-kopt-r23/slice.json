@@ -1,0 +1,17 @@
+{
+  "slug": "b128-bloom-kopt-r23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15993/1000",
+  "value_display": "15993/1000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a02214f5038b9d7b0fdd6aa430625efb1149d91afb21cbb6c50f13e26602ee3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15.993
+}

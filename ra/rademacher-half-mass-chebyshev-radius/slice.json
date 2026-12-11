@@ -1,0 +1,17 @@
+{
+  "slug": "rademacher-half-mass-chebyshev-radius",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1414213563/1000000000",
+  "value_display": "1.41421 (1414213563/1000000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8b67f194e88dd134eca02cb909c0a5bcf712d20e84be2db4429cbac6d40cb2b7",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.414213563
+}

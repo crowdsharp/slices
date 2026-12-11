@@ -1,0 +1,17 @@
+{
+  "slug": "dicut-submodular-uncrossing-factor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Each arc separately satisfies the submodular indicator inequality. One arc with the two shores equal forces the factor to be at least one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cbb75a1f73320aba41afcf666f3346c7c44afdb79f63f1be9fa4fa2c7e10e60e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

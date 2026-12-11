@@ -1,0 +1,17 @@
+{
+  "slug": "bertrand-nagura-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6/31",
+  "value_display": "0.19355 (6/31)",
+  "notes": "Exact uniform ratio on real x ≥ 25. The proof uses a strengthened Chebyshev interval estimate, 90 checked prime steps, and a lower bound from the gap from 31 to 37.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "04e5a0fefde476a22181b11c476ce0437729515d7630e019e8b937ae90654fff",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.1935483870967742
+}

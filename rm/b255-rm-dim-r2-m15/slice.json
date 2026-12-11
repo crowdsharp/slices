@@ -1,0 +1,17 @@
+{
+  "slug": "b255-rm-dim-r2-m15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "121",
+  "value_display": "121",
+  "notes": "The locked binomial sum 1 + 15 + choose(15, 2) evaluates to 121.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "30db45e6ac54124b3fab956ab760d0405bf8c4e80453e555def08fdace9a290f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 121.0
+}

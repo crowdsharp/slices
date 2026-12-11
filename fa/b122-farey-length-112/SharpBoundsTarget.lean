@@ -1,0 +1,75 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/fa/b122-farey-length-112/ (exclude .lake/) -/
+
+
+namespace SharpBounds
+
+/-- Farey Sequence Length |F_{112}| = 1 + Φ(112) ≥ C (Exact 3837) (Exact number of reduced fractions in [0,1] with denominator ≤ 112). -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ((1 + ∑ k ∈ Finset.Icc 1 112, Nat.totient k : ℕ) : ℝ)
+
+set_option maxRecDepth 2048 in
+set_option maxHeartbeats 400000 in
+theorem target_bound : target_pred (3837) := by
+  unfold target_pred
+  let count (a k : ℕ) : ℕ := Nat.rec 0 (fun j acc => acc + if a.Coprime j then 1 else 0) k
+  have hcount (a k : ℕ) : count a k = ∑ j ∈ Finset.range k, if a.Coprime j then 1 else 0 := by
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [Finset.sum_range_succ]
+      change count a k + (if a.Coprime k then 1 else 0) = _
+      rw [ih]
+  have hphi (k : ℕ) : Nat.totient k = count k k := by
+    rw [Nat.totient, Finset.card_filter, hcount]
+  simp only [hphi]
+  have h1 : (∑ k ∈ Finset.Ico 1 9, count k k : ℕ) = 22 := by rfl
+  have h9 : (∑ k ∈ Finset.Ico 9 17, count k k : ℕ) = 58 := by rfl
+  have h17 : (∑ k ∈ Finset.Ico 17 25, count k k : ℕ) = 100 := by rfl
+  have h25 : (∑ k ∈ Finset.Ico 25 33, count k k : ℕ) = 144 := by rfl
+  have h33 : (∑ k ∈ Finset.Ico 33 41, count k k : ℕ) = 166 := by rfl
+  have h41 : (∑ k ∈ Finset.Ico 41 49, count k k : ℕ) = 222 := by rfl
+  have h49 : (∑ k ∈ Finset.Ico 49 57, count k k : ℕ) = 252 := by rfl
+  have h57 : (∑ k ∈ Finset.Ico 57 65, count k k : ℕ) = 296 := by rfl
+  have h65 : (∑ k ∈ Finset.Ico 65 73, count k k : ℕ) = 328 := by rfl
+  have h73 : (∑ k ∈ Finset.Ico 73 81, count k k : ℕ) = 378 := by rfl
+  have h81 : (∑ k ∈ Finset.Ico 81 89, count k k : ℕ) = 402 := by rfl
+  have h89 : (∑ k ∈ Finset.Ico 89 97, count k k : ℕ) = 438 := by rfl
+  have h97 : (∑ k ∈ Finset.Ico 97 105, count k k : ℕ) = 520 := by rfl
+  have h105 : (∑ k ∈ Finset.Ico 105 113, count k k : ℕ) = 510 := by rfl
+  rw [← Finset.Ico_add_one_right_eq_Icc, show (112 : ℕ) + 1 = 113 by rfl]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 1 ≤ 9 by norm_num) (show 9 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 9 ≤ 17 by norm_num) (show 17 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 17 ≤ 25 by norm_num) (show 25 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 25 ≤ 33 by norm_num) (show 33 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 33 ≤ 41 by norm_num) (show 41 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 41 ≤ 49 by norm_num) (show 49 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 49 ≤ 57 by norm_num) (show 57 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 57 ≤ 65 by norm_num) (show 65 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 65 ≤ 73 by norm_num) (show 73 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 73 ≤ 81 by norm_num) (show 81 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 81 ≤ 89 by norm_num) (show 89 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 89 ≤ 97 by norm_num) (show 97 ≤ 113 by norm_num)]
+  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 97 ≤ 105 by norm_num) (show 105 ≤ 113 by norm_num)]
+  norm_num [h1, h9, h17, h25, h33, h41, h49, h57, h65, h73, h81, h89, h97, h105]
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

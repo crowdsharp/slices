@@ -1,26 +1,27 @@
-module
-public import Mathlib.Analysis.Fourier.LpSpace
-public import Mathlib.Analysis.MellinInversion
-public import Mathlib.Analysis.PSeriesComplex
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.SpecialFunctions.Stirling
-public import Mathlib.MeasureTheory.Function.Floor
-public import Mathlib.NumberTheory.Harmonic.Bounds
-public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
-public import Mathlib.NumberTheory.LSeries.SumCoeff
-@[expose] public section
-open Classical
-set_option Elab.async false
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0
    Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b20-hardy-omega-divisor-delta/ (or sharded slices/ha/b20-hardy-omega-divisor-delta/; exclude .lake/) -/
 
+import Mathlib.Algebra.Algebra.Field
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Fourier.LpSpace
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.MellinInversion
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Stirling
+import Mathlib.NumberTheory.Harmonic.Bounds
+import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+import Mathlib.NumberTheory.LSeries.SumCoeff
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /- CrowdSharp adaptation by @crazychao. Port to Lean 4.36.0, with the definitions and existential lower bound required by the locked specification. Credits and original notices follow. -/
 
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 set_option linter.unusedTactic false
 set_option linter.unusedSimpArgs false
@@ -31,12 +32,12 @@ open Filter Asymptotics Real
 
 namespace DirichletDivisorProblem
 
-/- The divisor summatory function $D(x) = \sum_{n \le x} d(n)$, where $d(n)$ is the number of
+/-- The divisor summatory function $D(x) = \sum_{n \le x} d(n)$, where $d(n)$ is the number of
 divisors of $n$. -/
 noncomputable def divisorSummatory (x : ℝ) : ℝ :=
   ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (n.divisors.card : ℝ)
 
-/- The error term $\Delta(x) = D(x) - x \log x - (2\gamma - 1) x$ in the divisor summatory
+/-- The error term $\Delta(x) = D(x) - x \log x - (2\gamma - 1) x$ in the divisor summatory
 asymptotic, where $\gamma$ is the Euler–Mascheroni constant. -/
 noncomputable def divisorError (x : ℝ) : ℝ :=
   divisorSummatory x - x * Real.log x - (2 * eulerMascheroniConstant - 1) * x
@@ -168,7 +169,7 @@ namespace LeanClassics.ZetaFourthMoment
 
 open LeanClassics.ZetaMeanSquare (term_eq)
 
-/- `ζ(s)² = ∑ d(n) n^{−s}` for `Re s > 1`, with the series absolutely convergent. -/
+/-- `ζ(s)² = ∑ d(n) n^{−s}` for `Re s > 1`, with the series absolutely convergent. -/
 lemma sq_zeta_eq {s : ℂ} (hs : 1 < s.re) :
     LSeries (fun n => ((sigma 0 n : ℕ) : ℂ)) s = riemannZeta s ^ 2 ∧
       LSeriesSummable (fun n => ((sigma 0 n : ℕ) : ℂ)) s := by
@@ -210,10 +211,10 @@ noncomputable section
 
 namespace DirichletDivisorProblem.HardyD1
 
-/- The Mellin-type transform `G(s) = ∫_{x > 1} Δ(x) x^{−(s+1)} dx` of FC's divisor error. -/
+/-- The Mellin-type transform `G(s) = ∫_{x > 1} Δ(x) x^{−(s+1)} dx` of FC's divisor error. -/
 def G (s : ℂ) : ℂ := ∫ x in Ioi (1 : ℝ), (divisorError x : ℂ) * (x : ℂ) ^ (-(s + 1))
 
-/- The polar part `1/(s−1)² + (2γ−1)/(s−1)` of `ζ(s)²/s` at `s = 1`. -/
+/-- The polar part `1/(s−1)² + (2γ−1)/(s−1)` of `ζ(s)²/s` at `s = 1`. -/
 def P (s : ℂ) : ℂ := 1 / (s - 1) ^ 2 + (2 * eulerMascheroniConstant - 1) / (s - 1)
 
 lemma divisorSummatory_eq_sum (x : ℝ) :
@@ -230,7 +231,7 @@ lemma measurable_divisorError : Measurable divisorError := by
   exact (measurable_divisorSummatory.sub (measurable_id.mul Real.measurable_log)).sub
     (measurable_const.mul measurable_id)
 
-/- `Σ_{k ≤ n} d(k) ≤ C n^r` for `r > 1`. -/
+/-- `Σ_{k ≤ n} d(k) ≤ C n^r` for `r > 1`. -/
 lemma sum_sigma_zero_le {r : ℝ} (hr : 1 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, ∑ k ∈ Finset.Icc 1 n, ((ArithmeticFunction.sigma 0 k : ℕ) : ℝ) ≤ C * (n : ℝ) ^ r := by
   set f : ℕ → ℂ := fun n => ((ArithmeticFunction.sigma 0 n : ℕ) : ℂ)
@@ -255,7 +256,7 @@ lemma sum_sigma_zero_le {r : ℝ} (hr : 1 < r) :
         mul_le_mul_of_nonneg_left (hS.sum_le_tsum _ fun k _ => norm_nonneg _) (by positivity)
     _ = _ := mul_comm _ _
 
-/- Abel summation: `∫_{x>1} D(x) x^{−s−1} dx = ζ(s)²/s` for `Re s > 1`. -/
+/-- Abel summation: `∫_{x>1} D(x) x^{−s−1} dx = ζ(s)²/s` for `Re s > 1`. -/
 lemma integral_divisorSummatory {s : ℂ} (hs : 1 < s.re) :
     ∫ x in Ioi (1 : ℝ), (divisorSummatory x : ℂ) * (x : ℂ) ^ (-(s + 1)) = riemannZeta s ^ 2 / s := by
   set r : ℝ := (1 + s.re) / 2
@@ -286,7 +287,7 @@ lemma cpow_mul_self {x : ℝ} (hx : 0 < x) (s : ℂ) :
   rw [← Complex.cpow_add _ _ hx0]
   ring_nf
 
-/- `∫_{x>1} x · x^{−s−1} dx = 1/(s−1)` for `Re s > 1`. -/
+/-- `∫_{x>1} x · x^{−s−1} dx = 1/(s−1)` for `Re s > 1`. -/
 lemma integral_id_cpow {s : ℂ} (hs : 1 < s.re) :
     ∫ x in Ioi (1 : ℝ), (x : ℂ) * (x : ℂ) ^ (-(s + 1)) = 1 / (s - 1) := by
   rw [setIntegral_congr_fun measurableSet_Ioi fun x hx => cpow_mul_self (zero_lt_one.trans hx) s,
@@ -331,7 +332,7 @@ lemma integrableOn_log_cpow {s : ℂ} (hs : 1 < s.re) :
       _ = δ⁻¹ * x ^ (δ - s.re) := by
           rw [sub_eq_add_neg, Real.rpow_add hx0]; ring
 
-/- `∫_{x>1} log x · x^{−s} dx = 1/(s−1)²` for `Re s > 1`. -/
+/-- `∫_{x>1} log x · x^{−s} dx = 1/(s−1)²` for `Re s > 1`. -/
 lemma integral_log_cpow {s : ℂ} (hs : 1 < s.re) :
     ∫ x in Ioi (1 : ℝ), (Real.log x : ℂ) * (x : ℂ) ^ (-s) = 1 / (s - 1) ^ 2 := by
   set a : ℂ := s - 1
@@ -393,7 +394,7 @@ lemma log_mul_cpow {x : ℝ} (hx : 0 < x) (s : ℂ) :
     (x * Real.log x : ℂ) * (x : ℂ) ^ (-(s + 1)) = (Real.log x : ℂ) * (x : ℂ) ^ (-s) := by
   rw [mul_comm (x : ℂ), mul_assoc, cpow_mul_self hx]
 
-/- `∫_{x>1} D(x) x^{−s−1}` is absolutely convergent for `Re s > 1`. -/
+/-- `∫_{x>1} D(x) x^{−s−1}` is absolutely convergent for `Re s > 1`. -/
 lemma integrableOn_divisorSummatory {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun x : ℝ => (divisorSummatory x : ℂ) * (x : ℂ) ^ (-(s + 1))) (Ioi 1) := by
   set r : ℝ := (1 + s.re) / 2
@@ -417,7 +418,7 @@ lemma integrableOn_divisorSummatory {s : ℂ} (hs : 1 < s.re) :
       _ = C * x ^ (r - s.re - 1) := by
           rw [mul_assoc, ← Real.rpow_add hx0]; congr 2; simp; ring
 
-/- **Item 1.** For `Re s > 1`, `G(s) = ζ(s)²/s − 1/(s−1)² − (2γ−1)/(s−1)`. -/
+/-- **Item 1.** For `Re s > 1`, `G(s) = ζ(s)²/s − 1/(s−1)² − (2γ−1)/(s−1)`. -/
 theorem mellin_divisorError_of_one_lt {s : ℂ} (hs : 1 < s.re) :
     G s = riemannZeta s ^ 2 / s - P s := by
   have hD := integrableOn_divisorSummatory hs
@@ -470,7 +471,7 @@ noncomputable section
 
 namespace DirichletDivisorProblem.HardyD1
 
-/- The divisor error `Δ = O(x^{1/4})` (the hypothesis of the continuation). -/
+/-- The divisor error `Δ = O(x^{1/4})` (the hypothesis of the continuation). -/
 abbrev QuarterBigO : Prop := divisorError =O[atTop] fun x => x ^ ((1 : ℝ) / 4)
 
 lemma divisorSummatory_nonneg (x : ℝ) : 0 ≤ divisorSummatory x :=
@@ -521,7 +522,7 @@ lemma exists_bound_of_isBigO (h : QuarterBigO) :
       _ ≤ (max c 0 + B) * x ^ ((1 : ℝ) / 4) := by
           gcongr; linarith [le_max_right c 0]
 
-/- `1_{x > 1} Δ(x)`, the function whose Mellin transform at `−s` is `G(s)`. -/
+/-- `1_{x > 1} Δ(x)`, the function whose Mellin transform at `−s` is `G(s)`. -/
 def Gf : ℝ → ℂ := (Ioi (1 : ℝ)).indicator fun x => (divisorError x : ℂ)
 
 lemma G_eq_mellin (s : ℂ) : G s = mellin Gf (-s) := by
@@ -556,7 +557,7 @@ lemma locallyIntegrable_Gf (h : QuarterBigO) : LocallyIntegrable Gf := by
     exact hC y hy1.le
   · simp only [Gf, indicator_of_notMem hy, norm_zero]; exact hm
 
-/- **Item 2.** Under `Δ = O(x^{1/4})`, `G` is complex-differentiable at every `s` with `Re s > 1/4`. -/
+/-- **Item 2.** Under `Δ = O(x^{1/4})`, `G` is complex-differentiable at every `s` with `Re s > 1/4`. -/
 theorem differentiableAt_G (h : QuarterBigO) {s : ℂ} (hs : 1 / 4 < s.re) :
     DifferentiableAt ℂ G s := by
   have hG : G = fun s => mellin Gf (-s) := funext G_eq_mellin
@@ -584,7 +585,7 @@ lemma differentiableAt_rhs {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
       ((differentiableAt_const _).div hd hs1)
   exact (((differentiableAt_riemannZeta h1).pow 2).div differentiableAt_id h0).sub hP
 
-/- Identity theorem on a convex open set inside `{Re s > 1/4} \ {1}` that meets `{Re s > 1}`. -/
+/-- Identity theorem on a convex open set inside `{Re s > 1/4} \ {1}` that meets `{Re s > 1}`. -/
 lemma G_eqOn_of_convex (h : QuarterBigO) {U : Set ℂ} (hUo : IsOpen U) (hUc : Convex ℝ U)
     (hU : ∀ z ∈ U, 1 / 4 < z.re ∧ z ≠ 1) {z₀ : ℂ} (hz₀ : z₀ ∈ U) (hz₀re : 1 < z₀.re) :
     EqOn G (fun s => riemannZeta s ^ 2 / s - P s) U := by
@@ -599,7 +600,7 @@ lemma G_eqOn_of_convex (h : QuarterBigO) {U : Set ℂ} (hUo : IsOpen U) (hUc : C
   filter_upwards [(isOpen_lt (f := fun _ : ℂ => (1 : ℝ)) continuous_const Complex.continuous_re).mem_nhds hz₀re] with z hz
   exact mellin_divisorError_of_one_lt hz
 
-/- **Item 3.** Under `Δ = O(x^{1/4})`: `G(s) = ζ(s)²/s − P(s)` for `Re s > 1/4`, `Im s ≠ 0`. -/
+/-- **Item 3.** Under `Δ = O(x^{1/4})`: `G(s) = ζ(s)²/s − P(s)` for `Re s > 1/4`, `Im s ≠ 0`. -/
 theorem G_eq_of_im_ne_zero (h : QuarterBigO) {s : ℂ} (hs : 1 / 4 < s.re) (him : s.im ≠ 0) :
     G s = riemannZeta s ^ 2 / s - P s := by
   rcases lt_or_gt_of_ne him with hneg | hpos
@@ -656,7 +657,7 @@ lemma norm_sq_Lp_eq (F : Lp ℂ 2 (volume : Measure ℝ)) : ‖F‖ ^ 2 = ∫ x,
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow]
 
-/- **Plancherel for `L¹ ∩ L²`.** -/
+/-- **Plancherel for `L¹ ∩ L²`.** -/
 theorem integral_norm_sq_fourier {f : ℝ → ℂ} (hf1 : Integrable f) (hf2 : MemLp f 2) :
     ∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
   set F : Lp ℂ 2 (volume : Measure ℝ) := hf2.toLp f with hF
@@ -735,7 +736,7 @@ noncomputable section
 
 namespace DirichletDivisorProblem.HardyD1
 
-/- `φ_σ(u) = e^{σu} · 1_{e^{−u} > 1} Δ(e^{−u})`. -/
+/-- `φ_σ(u) = e^{σu} · 1_{e^{−u} > 1} Δ(e^{−u})`. -/
 def phi (σ u : ℝ) : ℂ := Real.exp (σ * u) • Gf (Real.exp (-u))
 
 lemma G_eq_fourier (σ t : ℝ) : G (σ + t * I) = 𝓕 (phi σ) (-t / (2 * π)) := by
@@ -764,7 +765,7 @@ lemma norm_phi_of_neg (σ : ℝ) {u : ℝ} (hu : u < 0) :
 lemma exp_neg_rpow_quarter (u : ℝ) : Real.exp (-u) ^ ((1 : ℝ) / 4) = Real.exp (-u / 4) := by
   rw [← Real.exp_mul]; ring_nf
 
-/- `|φ_σ(u)| ≤ C e^{(σ−1/4)u} 1_{u<0}` from `|Δ(x)| ≤ C x^{1/4}` on `[1, ∞)`. -/
+/-- `|φ_σ(u)| ≤ C e^{(σ−1/4)u} 1_{u<0}` from `|Δ(x)| ≤ C x^{1/4}` on `[1, ∞)`. -/
 lemma norm_phi_le {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ x, 1 ≤ x → |divisorError x| ≤ C * x ^ ((1 : ℝ) / 4))
     (σ u : ℝ) : ‖phi σ u‖ ≤ C * (Iio 0).indicator (fun u => Real.exp ((σ - 1 / 4) * u)) u := by
   rcases lt_or_ge u 0 with hu | hu
@@ -802,7 +803,7 @@ lemma phi_integrable_memLp (h : QuarterBigO) {σ : ℝ} (hσ : 1 / 4 < σ) :
   rw [Real.norm_of_nonneg (by positivity), ← indicator_exp_sq, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hb u) 2
 
-/- The Fourier side of Plancherel is integrable (it has the same, finite, integral as `|f|²`, and a
+/-- The Fourier side of Plancherel is integrable (it has the same, finite, integral as `|f|²`, and a
 non-integrable function has Bochner integral `0`). -/
 lemma integrable_fourier_sq {f : ℝ → ℂ} (hf1 : Integrable f) (hf2 : MemLp f 2) :
     Integrable fun ξ => ‖𝓕 f ξ‖ ^ 2 := by
@@ -820,7 +821,7 @@ lemma integrable_fourier_sq {f : ℝ → ℂ} (hf1 : Integrable f) (hf2 : MemLp 
     simp [this]
   exact hni (by simp only [hF]; simp)
 
-/- **Item 4 (Plancherel).** Under `Δ = O(x^{1/4})`, for `σ > 1/4`: `t ↦ |G(σ+it)|²` is integrable and
+/-- **Item 4 (Plancherel).** Under `Δ = O(x^{1/4})`, for `σ > 1/4`: `t ↦ |G(σ+it)|²` is integrable and
 `∫ |G(σ+it)|² dt = 2π ∫ |φ_σ(u)|² du`. -/
 theorem plancherel_G (h : QuarterBigO) {σ : ℝ} (hσ : 1 / 4 < σ) :
     Integrable (fun t : ℝ => ‖G (σ + t * I)‖ ^ 2) ∧
@@ -843,7 +844,7 @@ theorem plancherel_G (h : QuarterBigO) {σ : ℝ} (hσ : 1 / 4 < σ) :
   congr 1
   rw [inv_neg, abs_neg, one_div, inv_inv, abs_of_pos (by positivity)]
 
-/- **Item 5.** Under `Δ = o(x^{1/4})`: `ε ∫ |G(1/4+ε+it)|² dt → 0` as `ε → 0+`. -/
+/-- **Item 5.** Under `Δ = o(x^{1/4})`: `ε ∫ |G(1/4+ε+it)|² dt → 0` as `ε → 0+`. -/
 theorem tendsto_eps_mul_integral (h : divisorError =o[atTop] fun x => x ^ ((1 : ℝ) / 4)) :
     Tendsto (fun ε : ℝ => ε * ∫ t : ℝ, ‖G (((1 / 4 + ε : ℝ)) + t * I)‖ ^ 2) (𝓝[>] 0) (𝓝 0) := by
   have hO : QuarterBigO := h.isBigO
@@ -939,7 +940,7 @@ theorem tendsto_eps_mul_integral (h : divisorError =o[atTop] fun x => x ^ ((1 : 
   rw [(plancherel_G hO (by linarith : (1 : ℝ) / 4 < 1 / 4 + ε)).2]
   ring
 
-/- `|P(σ+it)|² ≤ K/(1+t²)` for `σ ≤ 1/2`, with `K = 4 (2 + |2γ−1|)²`. -/
+/-- `|P(σ+it)|² ≤ K/(1+t²)` for `σ ≤ 1/2`, with `K = 4 (2 + |2γ−1|)²`. -/
 lemma norm_P_sq_le {σ t : ℝ} (hσ : σ ≤ 1 / 2) :
     ‖P (σ + t * I)‖ ^ 2 ≤
       4 * (2 + ‖(2 * (eulerMascheroniConstant : ℂ) - 1)‖) ^ 2 * (1 + t ^ 2)⁻¹ := by
@@ -971,7 +972,7 @@ lemma norm_P_sq_le {σ t : ℝ} (hσ : σ ≤ 1 / 2) :
         div_le_div_of_nonneg_left (by positivity) (by positivity) hw4
     _ = 4 * (2 + A) ^ 2 * (1 + t ^ 2)⁻¹ := by field_simp
 
-/- The lower bound that rungs D2-D4 must prove: `ε ∫ |ζ(1/4+ε+it)|⁴/|1/4+ε+it|² dt ≥ c > 0` for small `ε > 0`,
+/-- The lower bound that rungs D2-D4 must prove: `ε ∫ |ζ(1/4+ε+it)|⁴/|1/4+ε+it|² dt ≥ c > 0` for small `ε > 0`,
 asked only when the integrand is integrable. -/
 def LowerBoundD : Prop :=
   ∃ c > (0 : ℝ), ∀ᶠ ε : ℝ in 𝓝[>] 0,
@@ -982,7 +983,7 @@ lemma line_ne {ε t : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 4) :
     (1 / 4 + ε + t * I : ℂ) ≠ 0 ∧ (1 / 4 + ε + t * I : ℂ) ≠ 1 := by
   constructor <;> intro h <;> have := congrArg Complex.re h <;> simp at this <;> linarith
 
-/- **Item 6 (rung D1's deliverable).** `LowerBoundD` implies formal-conjectures' `divisor_error_hardy`
+/-- **Item 6 (rung D1's deliverable).** `LowerBoundD` implies formal-conjectures' `divisor_error_hardy`
 statement. -/
 theorem divisor_error_hardy_of_lowerBound (hL : LowerBoundD) :
     ¬ (divisorError =o[atTop] fun x => x ^ ((1 : ℝ) / 4)) := by
@@ -1097,7 +1098,7 @@ open scoped Real Nat
 
 namespace HardyOmegaFC.Vendor.Stirling
 
-/- The third Bernoulli polynomial `B₃(u) = u³ − 3u²/2 + u/2`. -/
+/-- The third Bernoulli polynomial `B₃(u) = u³ − 3u²/2 + u/2`. -/
 noncomputable def B3 (u : ℝ) : ℝ := u ^ 3 - 3 / 2 * u ^ 2 + 1 / 2 * u
 
 lemma abs_B3_le {u : ℝ} (h0 : 0 ≤ u) (h1 : u ≤ 1) : |B3 u| ≤ 1 / 16 := by
@@ -1107,10 +1108,10 @@ lemma abs_B3_le {u : ℝ} (h0 : 0 ≤ u) (h1 : u ≤ 1) : |B3 u| ≤ 1 / 16 := b
     nlinarith [mul_nonneg h01 (sq_nonneg (u - 1 / 2)), sq_nonneg (u - 1 / 2), mul_nonneg h0 h01,
       mul_nonneg (sub_nonneg.2 h1) h01]
 
-/- Gudermann's term `g(w) = (w + 1/2)(Log(w+1) − Log w) − 1`. -/
+/-- Gudermann's term `g(w) = (w + 1/2)(Log(w+1) − Log w) − 1`. -/
 noncomputable def gT (w : ℂ) : ℂ := (w + 1 / 2) * (log (w + 1) - log w) - 1
 
-/- `g(w)` minus its telescoping main part `1/(12w) − 1/(12(w+1))`. -/
+/-- `g(w)` minus its telescoping main part `1/(12w) − 1/(12(w+1))`. -/
 noncomputable def hT (w : ℂ) : ℂ := gT w - (1 / (12 * w) - 1 / (12 * (w + 1)))
 
 lemma slit {w : ℂ} (hw : w.im ≠ 0) (u : ℝ) : w + u ∈ slitPlane := by
@@ -1118,7 +1119,7 @@ lemma slit {w : ℂ} (hw : w.im ≠ 0) (u : ℝ) : w + u ∈ slitPlane := by
 
 lemma ne0 {w : ℂ} (hw : w.im ≠ 0) (u : ℝ) : w + (u : ℂ) ≠ 0 := slitPlane_ne_zero (slit hw u)
 
-/- An antiderivative of `B₃(u)/(w+u)³` in `t = u`. -/
+/-- An antiderivative of `B₃(u)/(w+u)³` in `t = u`. -/
 noncomputable def prim (w t : ℂ) : ℂ :=
   t + (-3 * (w + 1 / 2)) * log (w + t) - (3 * w ^ 2 + 3 * w + 1 / 2) * (w + t)⁻¹
     + (w * (w + 1) * (w + 1 / 2) / 2) * ((w + t) ^ 2)⁻¹
@@ -1151,7 +1152,7 @@ lemma hT_eq_integral {w : ℂ} (hw : w.im ≠ 0) :
   field_simp
   ring
 
-/- `φ_v(s) = s / (v² √(s² + v²))`, an antiderivative of `(s² + v²)^{-3/2}`. -/
+/-- `φ_v(s) = s / (v² √(s² + v²))`, an antiderivative of `(s² + v²)^{-3/2}`. -/
 noncomputable def phi (v s : ℝ) : ℝ := s / (v ^ 2 * √(s ^ 2 + v ^ 2))
 
 lemma hasDerivAt_phi {v : ℝ} (hv : v ≠ 0) (s : ℝ) :
@@ -1193,7 +1194,7 @@ lemma norm_integrand_le {w : ℂ} (hw : w.im ≠ 0) {u : ℝ} (hu : u ∈ Icc (0
   gcongr
   exact abs_B3_le hu.1 hu.2
 
-/- The per-term bound `‖h(w)‖ ≤ (φ_v(a+1) − φ_v(a))/48`, `a = Re w`, `v = Im w`. -/
+/-- The per-term bound `‖h(w)‖ ≤ (φ_v(a+1) − φ_v(a))/48`, `a = Re w`, `v = Im w`. -/
 lemma norm_hT_le {w : ℂ} (hw : w.im ≠ 0) :
     ‖hT w‖ ≤ 1 / 48 * (phi w.im (w.re + 1) - phi w.im w.re) := by
   rw [hT_eq_integral hw, norm_mul]
@@ -1251,10 +1252,10 @@ lemma norm_tsum_hT_le {z : ℂ} (hz : z.im ≠ 0) : ‖∑' k : ℕ, hT (z + k)�
   (norm_tsum_le_tsum_norm (summable_of_sum_range_le (fun _ => norm_nonneg _) (sum_norm_hT_le hz))).trans
     (Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) (sum_norm_hT_le hz))
 
-/- The Stirling remainder `θ(z) = 1/(12z) + Σ_{k≥0} h(z+k)` (equal to Gudermann's series `Σ g(z+k)`). -/
+/-- The Stirling remainder `θ(z) = 1/(12z) + Σ_{k≥0} h(z+k)` (equal to Gudermann's series `Σ g(z+k)`). -/
 noncomputable def theta (z : ℂ) : ℂ := 1 / (12 * z) + ∑' k : ℕ, hT (z + k)
 
-/- Explicit bound, every real part: `‖θ(z)‖ ≤ 1/(12|Im z|) + 1/(24 (Im z)²)`. -/
+/-- Explicit bound, every real part: `‖θ(z)‖ ≤ 1/(12|Im z|) + 1/(24 (Im z)²)`. -/
 theorem norm_theta_le {z : ℂ} (hz : z.im ≠ 0) :
     ‖theta z‖ ≤ 1 / (12 * |z.im|) + 1 / (24 * z.im ^ 2) := by
   have hz0 : z ≠ 0 := fun h => hz (by simp [h])
@@ -1263,7 +1264,7 @@ theorem norm_theta_le {z : ℂ} (hz : z.im ≠ 0) :
   gcongr
   exact Complex.abs_im_le_norm z
 
-/- HB main.tex (eq:vertical-stirling): `‖θ(z)‖ < 1/(12(v₀ − 1))` for `v₀ = |Im z| > 1`. -/
+/-- HB main.tex (eq:vertical-stirling): `‖θ(z)‖ < 1/(12(v₀ − 1))` for `v₀ = |Im z| > 1`. -/
 theorem norm_theta_lt {z : ℂ} (hz : 1 < |z.im|) : ‖theta z‖ < 1 / (12 * (|z.im| - 1)) := by
   have hz0 : z.im ≠ 0 := fun h => by simp [h] at hz; linarith
   refine (norm_theta_le hz0).trans_lt ?_
@@ -1277,7 +1278,7 @@ theorem norm_theta_lt {z : ℂ} (hz : 1 < |z.im|) : ‖theta z‖ < 1 / (12 * (|
 
 /-! ### `Γ(z) = exp((z − 1/2) Log z − z + log(2π)/2 + θ(z))` from Euler's limit -/
 
-/- Summation by parts: `Σ_{j≤n} Log(z+j) = (z+n+1/2) Log(z+n) − (z−1/2) Log z − n − Σ_{k<n} g(z+k)`. -/
+/-- Summation by parts: `Σ_{j≤n} Log(z+j) = (z+n+1/2) Log(z+n) − (z−1/2) Log z − n − Σ_{k<n} g(z+k)`. -/
 lemma sum_log_eq (z : ℂ) (n : ℕ) :
     ∑ j ∈ Finset.range (n + 1), log (z + j) =
       (z + n + 1 / 2) * log (z + n) - (z - 1 / 2) * log z - n - ∑ k ∈ Finset.range n, gT (z + k) := by
@@ -1300,7 +1301,7 @@ lemma GammaSeq_eq_exp {z : ℂ} (hz : z.im ≠ 0) {n : ℕ} (hn : n ≠ 0) :
   · rw [mul_comm z]
   · exact Finset.prod_congr rfl fun j _ => (exp_log (hj j)).symm
 
-/- `log n! − (n + 1/2) log n + n → log(2π)/2` (Mathlib's Stirling). -/
+/-- `log n! − (n + 1/2) log n + n → log(2π)/2` (Mathlib's Stirling). -/
 lemma tendsto_log_factorial :
     Tendsto (fun n : ℕ => Real.log (n ! : ℕ) - (n + 1 / 2) * Real.log n + n) atTop
       (𝓝 (Real.log (2 * π) / 2)) := by
@@ -1316,7 +1317,7 @@ lemma tendsto_log_factorial :
   rw [Real.log_mul (by norm_num) hn0.ne', Real.log_div hn0.ne' (Real.exp_pos 1).ne', Real.log_exp]
   ring
 
-/- `(z + n + 1/2)(Log(z+n) − log n) → z`. -/
+/-- `(z + n + 1/2)(Log(z+n) − log n) → z`. -/
 lemma tendsto_log_shift {z : ℂ} (hz : z.im ≠ 0) :
     Tendsto (fun n : ℕ => (z + n + 1 / 2) * (log (z + n) - (Real.log n : ℂ))) atTop (𝓝 z) := by
   have hz0 : z ≠ 0 := by simpa using ne0 hz 0
@@ -1346,7 +1347,7 @@ lemma tendsto_log_shift {z : ℂ} (hz : z.im ≠ 0) :
   field_simp
   ring
 
-/- The partial Gudermann sums converge to `θ(z)`. -/
+/-- The partial Gudermann sums converge to `θ(z)`. -/
 lemma tendsto_sum_gT {z : ℂ} (hz : z.im ≠ 0) :
     Tendsto (fun n : ℕ => ∑ k ∈ Finset.range n, gT (z + k)) atTop (𝓝 (theta z)) := by
   have hj : ∀ j : ℕ, z + j ≠ 0 := fun j => by simpa using ne0 hz j
@@ -1375,7 +1376,7 @@ lemma tendsto_sum_gT {z : ℂ} (hz : z.im ≠ 0) :
     simp
   exact hsum.symm
 
-/- **Stirling's formula with the Gudermann remainder**, valid for every `z` off the real axis:
+/-- **Stirling's formula with the Gudermann remainder**, valid for every `z` off the real axis:
 `Γ(z) = exp((z − 1/2) Log z − z + log(2π)/2 + θ(z))`. -/
 theorem Gamma_eq_exp {z : ℂ} (hz : z.im ≠ 0) :
     Gamma z = cexp ((z - 1 / 2) * log z - z + (Real.log (2 * π) / 2 : ℝ) + theta z) := by
@@ -1397,7 +1398,7 @@ theorem Gamma_eq_exp {z : ℂ} (hz : z.im ≠ 0) :
   congr 1
   ring
 
-/- HB arXiv:2610.12803 main.tex:300-319, eq. (vertical-stirling), in the form it is used: for
+/-- HB arXiv:2610.12803 main.tex:300-319, eq. (vertical-stirling), in the form it is used: for
 `v₀ = |Im z| > 1` and every real part, `Γ(z) = exp((z − 1/2) Log z − z + log(2π)/2 + θ)` with
 `|θ| < 1/(12(v₀ − 1))`. -/
 theorem vertical_stirling {z : ℂ} (hz : 1 < |z.im|) :
@@ -1441,11 +1442,11 @@ open scoped Real
 
 namespace DirichletDivisorProblem.HardyD2
 
-/- The functional-equation factor in Mathlib's normalisation: `ζ(s) = χ(s) ζ(1 − s)` (`zeta_eq_chi_mul`). -/
+/-- The functional-equation factor in Mathlib's normalisation: `ζ(s) = χ(s) ζ(1 − s)` (`zeta_eq_chi_mul`). -/
 noncomputable def chi (s : ℂ) : ℂ :=
   2 * (2 * π) ^ (s - 1) * Gamma (1 - s) * cos (π * (1 - s) / 2)
 
-/- `ζ(s) = χ(s) ζ(1 − s)` off the real axis (Mathlib `riemannZeta_one_sub` at `1 − s`). -/
+/-- `ζ(s) = χ(s) ζ(1 − s)` off the real axis (Mathlib `riemannZeta_one_sub` at `1 − s`). -/
 theorem zeta_eq_chi_mul {s : ℂ} (hs : s.im ≠ 0) : riemannZeta s = chi s * riemannZeta (1 - s) := by
   have h1 : ∀ n : ℕ, (1 - s) ≠ -(n : ℂ) := by
     intro n h
@@ -1461,7 +1462,7 @@ theorem zeta_eq_chi_mul {s : ℂ} (hs : s.im ≠ 0) : riemannZeta s = chi s * ri
   rw [sub_sub_cancel] at this
   rw [this, chi, neg_sub]
 
-/- Lower bound for `Γ` on vertical lines, real part in `[1/2, 1]`, from the explicit vertical Stirling formula. -/
+/-- Lower bound for `Γ` on vertical lines, real part in `[1/2, 1]`, from the explicit vertical Stirling formula. -/
 theorem norm_Gamma_ge {z : ℂ} (hx0 : 1 / 2 ≤ z.re) (hx1 : z.re ≤ 1) (hy : 2 ≤ |z.im|) :
     Real.exp (-2) * |z.im| ^ (z.re - 1 / 2) * Real.exp (-(π * |z.im| / 2)) ≤ ‖Gamma z‖ := by
   obtain ⟨θ, hθ, hG⟩ := HardyOmegaFC.Vendor.Stirling.vertical_stirling (z := z) (by linarith)
@@ -1497,7 +1498,7 @@ theorem norm_Gamma_ge {z : ℂ} (hx0 : 1 / 2 ≤ z.re) (hx1 : z.re ≤ 1) (hy : 
     mul_le_mul_of_nonneg_left hlog (by linarith)
   nlinarith
 
-/- `‖cos w‖ ≥ (e^{|Im w|} − 1)/2`. -/
+/-- `‖cos w‖ ≥ (e^{|Im w|} − 1)/2`. -/
 theorem norm_cos_ge (w : ℂ) : (Real.exp |w.im| - 1) / 2 ≤ ‖cos w‖ := by
   have hcos : cos w = (cexp (w * I) + cexp (-w * I)) / 2 := Complex.cos.eq_1 w
   have ha : ‖cexp (w * I)‖ = Real.exp (-w.im) := by rw [Complex.norm_exp]; simp
@@ -1522,12 +1523,12 @@ theorem norm_cos_ge (w : ℂ) : (Real.exp |w.im| - 1) / 2 ≤ ‖cos w‖ := by
     rw [ha, hb] at *
     linarith
 
-/- The constant of D2: `K = 4π e²`. -/
+/-- The constant of D2: `K = 4π e²`. -/
 noncomputable def K : ℝ := 4 * π * Real.exp 2
 
 lemma K_pos : 0 < K := by unfold K; positivity
 
-/- **D2.** For `0 ≤ σ ≤ 1/2` and `|t| ≥ 2`: `‖χ(σ + it)‖ ≥ |t|^{1/2−σ} / (4π e²)`. -/
+/-- **D2.** For `0 ≤ σ ≤ 1/2` and `|t| ≥ 2`: `‖χ(σ + it)‖ ≥ |t|^{1/2−σ} / (4π e²)`. -/
 theorem norm_chi_ge {s : ℂ} (hσ0 : 0 ≤ s.re) (hσ1 : s.re ≤ 1 / 2) (ht : 2 ≤ |s.im|) :
     |s.im| ^ (1 / 2 - s.re) / K ≤ ‖chi s‖ := by
   have ht0 : 0 < |s.im| := by linarith
@@ -1578,14 +1579,14 @@ theorem norm_chi_ge {s : ℂ} (hσ0 : 0 ≤ s.re) (hσ1 : s.re ≤ 1 / 2) (ht : 
     _ ≤ _ := by
         gcongr
 
-/- **D2, zeta form.** For `0 ≤ σ ≤ 1/2` and `|t| ≥ 2`: `‖ζ(s)‖ ≥ |t|^{1/2−σ}/(4π e²) · ‖ζ(1 − s)‖`. -/
+/-- **D2, zeta form.** For `0 ≤ σ ≤ 1/2` and `|t| ≥ 2`: `‖ζ(s)‖ ≥ |t|^{1/2−σ}/(4π e²) · ‖ζ(1 − s)‖`. -/
 theorem norm_zeta_ge {s : ℂ} (hσ0 : 0 ≤ s.re) (hσ1 : s.re ≤ 1 / 2) (ht : 2 ≤ |s.im|) :
     |s.im| ^ (1 / 2 - s.re) / K * ‖riemannZeta (1 - s)‖ ≤ ‖riemannZeta s‖ := by
   have hs : s.im ≠ 0 := by intro h; rw [h, abs_zero] at ht; linarith
   rw [zeta_eq_chi_mul hs, norm_mul]
   exact mul_le_mul_of_nonneg_right (norm_chi_ge hσ0 hσ1 ht) (norm_nonneg _)
 
-/- **D2, D4's shape.** For `0 ≤ σ ≤ 1/2` and `|t| ≥ 2`:
+/-- **D2, D4's shape.** For `0 ≤ σ ≤ 1/2` and `|t| ≥ 2`:
 `‖ζ(s)²/s‖² ≥ |t|^{−4σ} / (2 K⁴) · ‖ζ(1 − s)‖⁴` (at `σ = 1/4 + ε` the exponent is `−1 − 4ε`). -/
 theorem norm_zeta_sq_div_sq_ge {s : ℂ} (hσ0 : 0 ≤ s.re) (hσ1 : s.re ≤ 1 / 2) (ht : 2 ≤ |s.im|) :
     |s.im| ^ (-4 * s.re) / (2 * K ^ 4) * ‖riemannZeta (1 - s)‖ ^ 4
@@ -1692,7 +1693,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f g : ℂ → E
 
 /- A LowerUIntegral is the integral of a function over a |-| shape. -/
 
-/- A function is `HolomorphicOn` a set if it is complex
+/-- A function is `HolomorphicOn` a set if it is complex
   differentiable on that set. -/
 abbrev HolomorphicOn (f : ℂ → E) (s : Set ℂ) : Prop :=
     DifferentiableOn ℂ f s
@@ -1760,7 +1761,7 @@ open Finset Interval MeasureTheory
 
 variable {𝕜 : Type*} [RCLike 𝕜] {f : ℝ → 𝕜} {a b : ℝ}
 
-/- The 1st Bernoulli function. -/
+/-- The 1st Bernoulli function. -/
 noncomputable def B1 (x : ℝ) : ℝ := x - ⌊x⌋₊ - 1 / 2
 
 lemma aestronglyMeasurable_B1 : AEStronglyMeasurable B1 := by
@@ -1865,7 +1866,7 @@ noncomputable def riemannZeta0 (N : ℕ) (s : ℂ) : ℂ :=
   (- N ^ (1 - s)) / (1 - s) + (- N ^ (-s)) / 2
       + s * ∫ x in Ioi (N : ℝ), (⌊x⌋ + 1 / 2 - x) / (x : ℂ) ^ (s + 1)
 
-/- We use `ζ` to denote the Rieman zeta function and `ζ₀` to denote the alternative Rieman zeta
+/-- We use `ζ` to denote the Rieman zeta function and `ζ₀` to denote the alternative Rieman zeta
 function. -/
 
 lemma riemannZeta0_apply (N : ℕ) (s : ℂ) : riemannZeta0 N s =
@@ -2423,7 +2424,7 @@ namespace LeanClassics.Density
 
 open LeanClassics.Nyman.Plancherel
 
-/- The tail on `Re s = σ`, as a function of `t`. -/
+/-- The tail on `Re s = σ`, as a function of `t`. -/
 def tailFn (N σ t : ℝ) : ℂ :=
   ∫ x in Ioi N, ((⌊x⌋ : ℂ) + 1 / 2 - (x : ℂ)) / (x : ℂ) ^ (((σ : ℂ) + t * I) + 1)
 
@@ -2519,7 +2520,7 @@ namespace DirichletDivisorProblem.HardyD3
 open LeanClassics.Density (zeta_split tailFn line_ne_one)
 open LeanClassics.ZetaMeanSquare (norm_integral_exp_le term_eq)
 
-/- The Euler–Maclaurin remainder is at most `N^{−σ}/(2σ)` pointwise. -/
+/-- The Euler–Maclaurin remainder is at most `N^{−σ}/(2σ)` pointwise. -/
 lemma norm_tailFn_le {σ N : ℝ} (hσ : 0 < σ) (hN : 0 < N) (t : ℝ) :
     ‖tailFn N σ t‖ ≤ N ^ (-σ) / (2 * σ) := by
   unfold tailFn
@@ -2549,7 +2550,7 @@ lemma norm_tailFn_le {σ N : ℝ} (hσ : 0 < σ) (hN : 0 < N) (t : ℝ) :
         rw [this]
         field_simp
 
-/- `‖∫_a^b e^{ict} dt‖ ≤ 4/|c|`. -/
+/-- `‖∫_a^b e^{ict} dt‖ ≤ 4/|c|`. -/
 lemma norm_integral_exp_Icc_le {c : ℝ} (hc : c ≠ 0) (a b : ℝ) :
     ‖∫ t in a..b, cexp ((c : ℂ) * t * I)‖ ≤ 4 / |c| := by
   have hi : ∀ x y : ℝ, IntervalIntegrable (fun t : ℝ => cexp ((c : ℂ) * t * I)) volume x y :=
@@ -2560,7 +2561,7 @@ lemma norm_integral_exp_Icc_le {c : ℝ} (hc : c ≠ 0) (a b : ℝ) :
     _ ≤ 2 / |c| + 2 / |c| := add_le_add (norm_integral_exp_le hc b) (norm_integral_exp_le hc a)
     _ = 4 / |c| := by ring
 
-/- `∑_{1 ≤ i < N} (i + 1)^{−a} ≤ N^{1−a}/(1 − a)` for `0 < a < 1`. -/
+/-- `∑_{1 ≤ i < N} (i + 1)^{−a} ≤ N^{1−a}/(1 − a)` for `0 < a < 1`. -/
 lemma sum_rpow_le {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) :
     ∑ i ∈ Finset.Ico 1 N, ((i : ℝ) + 1) ^ (-a) ≤ (N : ℝ) ^ (1 - a) / (1 - a) := by
   have hanti : AntitoneOn (fun x : ℝ => x ^ (-a)) (Icc ((1 : ℕ) : ℝ) ((N : ℕ) : ℝ)) := by
@@ -2575,7 +2576,7 @@ lemma sum_rpow_le {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N)
   have : 0 < 1 - a := by linarith
   exact div_le_div_of_nonneg_right (by linarith) this.le
 
-/- Cauchy–Schwarz on an interval: `(∫_a^b f)² ≤ (b − a) ∫_a^b f²`. -/
+/-- Cauchy–Schwarz on an interval: `(∫_a^b f)² ≤ (b − a) ∫_a^b f²`. -/
 lemma sq_integral_le {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : IntervalIntegrable f volume a b)
     (hf2 : IntervalIntegrable (fun x => f x ^ 2) volume a b) :
     (∫ x in a..b, f x) ^ 2 ≤ (b - a) * ∫ x in a..b, f x ^ 2 := by
@@ -2603,7 +2604,7 @@ lemma sq_integral_le {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : Interva
     _ = L * (m ^ 2 * L) := by ring
     _ ≤ L * I2 := mul_le_mul_of_nonneg_left this hL0.le
 
-/- `N^e ≤ 2 T^{3/4}` for `1 ≤ N ≤ 2T²`, `e ≤ 3/8`. -/
+/-- `N^e ≤ 2 T^{3/4}` for `1 ≤ N ≤ 2T²`, `e ≤ 3/8`. -/
 lemma rpow_le_of_le_two_sq {T N e : ℝ} (hT : 1 ≤ T) (hN1 : 1 ≤ N) (hN : N ≤ 2 * T ^ 2)
     (he : e ≤ 3 / 8) : N ^ e ≤ 2 * T ^ ((3 : ℝ) / 4) := by
   have hT0 : 0 ≤ T := by linarith
@@ -2619,7 +2620,7 @@ lemma rpow_le_of_le_two_sq {T N e : ℝ} (hT : 1 ≤ T) (hN1 : 1 ≤ N) (hN : N 
               Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
           _ = 2 := Real.rpow_one 2
 
-/- `N^{−σ} ≤ T^{−5/4}` for `N ≥ T² ≥ 1`, `σ ≥ 5/8`. -/
+/-- `N^{−σ} ≤ T^{−5/4}` for `N ≥ T² ≥ 1`, `σ ≥ 5/8`. -/
 lemma rpow_neg_le {T N σ : ℝ} (hT : 1 ≤ T) (hN : T ^ 2 ≤ N) (hσ : 5 / 8 ≤ σ) :
     N ^ (-σ) ≤ T ^ (-(5 : ℝ) / 4) := by
   have hT0 : 0 ≤ T := by linarith
@@ -2641,7 +2642,7 @@ lemma continuousOn_zeta_line (σ : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (differentiableAt_riemannZeta (line_ne_one ht0)).continuousAt
   exact (ContinuousAt.comp (g := riemannZeta) (f := fun t : ℝ => (σ : ℂ) + t * I) h2 h1).continuousWithinAt
 
-/- **First moment of `ζ` right of the critical line.** For `5/8 ≤ σ ≤ 3/4` and `T ≥ 1`,
+/-- **First moment of `ζ` right of the critical line.** For `5/8 ≤ σ ≤ 3/4` and `T ≥ 1`,
 `‖∫_T^{2T} ζ(σ + it) dt − T‖ ≤ 40 T^{3/4}`. -/
 theorem first_moment {σ : ℝ} (hσ1 : 5 / 8 ≤ σ) (hσ2 : σ ≤ 3 / 4) {T : ℝ} (hT : 1 ≤ T) :
     ‖(∫ t in T..2 * T, riemannZeta ((σ : ℂ) + t * I)) - T‖ ≤ 40 * T ^ ((3 : ℝ) / 4) := by
@@ -2822,7 +2823,7 @@ theorem first_moment {σ : ℝ} (hσ1 : 5 / 8 ≤ σ) (hσ2 : σ ≤ 3 / 4) {T :
     _ ≤ 32 * θ + 2 * θ + θ + 3 * θ := by gcongr
     _ ≤ 40 * θ := by linarith
 
-/- **Fourth moment of `ζ` right of the critical line, lower bound.** For `5/8 ≤ σ ≤ 3/4` and
+/-- **Fourth moment of `ζ` right of the critical line, lower bound.** For `5/8 ≤ σ ≤ 3/4` and
 `T ≥ 80⁴`, `T/16 ≤ ∫_T^{2T} ‖ζ(σ + it)‖⁴ dt`. -/
 theorem fourth_moment_ge {σ : ℝ} (hσ1 : 5 / 8 ≤ σ) (hσ2 : σ ≤ 3 / 4) {T : ℝ}
     (hT : (80 : ℝ) ^ 4 ≤ T) :
@@ -2876,14 +2877,14 @@ theorem fourth_moment_ge {σ : ℝ} (hσ1 : 5 / 8 ≤ σ) (hσ2 : σ ≤ 3 / 4) 
   have hJ4 : (T / 4) ^ 2 ≤ T * J4 := le_trans (pow_le_pow_left₀ (by linarith) hJ2' 2) cs2
   nlinarith
 
-/- `ζ(σ − it)` has the same norm as `ζ(σ + it)` (`riemannZeta_conj`). -/
+/-- `ζ(σ − it)` has the same norm as `ζ(σ + it)` (`riemannZeta_conj`). -/
 lemma norm_zeta_neg (σ t : ℝ) :
     ‖riemannZeta ((σ : ℂ) - t * I)‖ = ‖riemannZeta ((σ : ℂ) + t * I)‖ := by
   have e : (σ : ℂ) - t * I = (starRingEnd ℂ) ((σ : ℂ) + t * I) := by
     simp [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I]; ring
   rw [e, riemannZeta_conj, Complex.norm_conj]
 
-/- **Fourth moment at negative height** (the shape `ζ(1 − s)`, `s = 1/4 + ε + it`, that D2 produces). -/
+/-- **Fourth moment at negative height** (the shape `ζ(1 − s)`, `s = 1/4 + ε + it`, that D2 produces). -/
 theorem fourth_moment_ge_neg {σ : ℝ} (hσ1 : 5 / 8 ≤ σ) (hσ2 : σ ≤ 3 / 4) {T : ℝ}
     (hT : (80 : ℝ) ^ 4 ≤ T) :
     T / 16 ≤ ∫ t in T..2 * T, ‖riemannZeta ((σ : ℂ) - t * I)‖ ^ 4 := by
@@ -2923,7 +2924,7 @@ namespace DirichletDivisorProblem.HardyD4
 open DirichletDivisorProblem.HardyD2 (K K_pos norm_zeta_sq_div_sq_ge)
 open DirichletDivisorProblem.HardyD3 (fourth_moment_ge_neg)
 
-/- The integrand of `LowerBoundD`. -/
+/-- The integrand of `LowerBoundD`. -/
 def f (ε t : ℝ) : ℝ := ‖riemannZeta (1 / 4 + (ε : ℂ) + t * I) ^ 2 / (1 / 4 + (ε : ℂ) + t * I)‖ ^ 2
 
 lemma f_nonneg (ε t : ℝ) : 0 ≤ f ε t := by unfold f; positivity
@@ -2940,7 +2941,7 @@ lemma continuous_f {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 4) : Continuous (f
   unfold f
   exact (((hzc.pow 2).div hl h0).norm).pow 2
 
-/- **Item 1.** Pointwise lower bound on `Re s = 1/4 + ε`, `t ≥ 2`. -/
+/-- **Item 1.** Pointwise lower bound on `Re s = 1/4 + ε`, `t ≥ 2`. -/
 theorem pointwise_ge {ε t : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (ht : 2 ≤ t) :
     t ^ (-4 * (1 / 4 + ε)) / (2 * K ^ 4) * ‖riemannZeta (((3 / 4 - ε : ℝ) : ℂ) - t * I)‖ ^ 4 ≤ f ε t := by
   set s : ℂ := 1 / 4 + (ε : ℂ) + t * I with hs
@@ -2952,7 +2953,7 @@ theorem pointwise_ge {ε t : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (ht : 2 �
   rw [hre, him, abs_of_nonneg (by linarith), h1s] at h
   exact h
 
-/- **Item 2.** One block `[T, 2T]`, `T ≥ 80⁴`. -/
+/-- **Item 2.** One block `[T, 2T]`, `T ≥ 80⁴`. -/
 theorem block_ge {ε T : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (hT : (80 : ℝ) ^ 4 ≤ T) :
     (2 * T) ^ (-4 * (1 / 4 + ε)) * T / (32 * K ^ 4) ≤ ∫ t in T..2 * T, f ε t := by
   have hT0 : 0 < T := lt_of_lt_of_le (by norm_num) hT
@@ -2992,12 +2993,12 @@ theorem block_ge {ε T : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (hT : (80 : �
     _ ≤ C * ∫ t in T..2 * T, g t := mul_le_mul_of_nonneg_left hD3 hC0
     _ ≤ _ := hmono
 
-/- `T₀ = 80⁴`, the start of the first block. -/
+/-- `T₀ = 80⁴`, the start of the first block. -/
 def T₀ : ℝ := (80 : ℝ) ^ 4
 
 lemma T₀_pos : 0 < T₀ := by unfold T₀; norm_num
 
-/- `T₀^{4ε} ≤ 6400` for `0 ≤ ε ≤ 1/8`. -/
+/-- `T₀^{4ε} ≤ 6400` for `0 ≤ ε ≤ 1/8`. -/
 lemma T₀_rpow_le {ε : ℝ} (_hε : 0 ≤ ε) (hε' : ε ≤ 1 / 8) : T₀ ^ (4 * ε) ≤ 6400 := by
   have h1 : T₀ ^ (4 * ε) ≤ T₀ ^ ((1 : ℝ) / 2) :=
     Real.rpow_le_rpow_of_exponent_le (by unfold T₀; norm_num) (by linarith)
@@ -3008,7 +3009,7 @@ lemma T₀_rpow_le {ε : ℝ} (_hε : 0 ≤ ε) (hε' : ε ≤ 1 / 8) : T₀ ^ (
     norm_num
   linarith
 
-/- `(2^M)^{4ε} ≤ 32` when `M ε ≤ 1 + ε` and `ε ≤ 1/8`. -/
+/-- `(2^M)^{4ε} ≤ 32` when `M ε ≤ 1 + ε` and `ε ≤ 1/8`. -/
 lemma two_pow_rpow_le {ε : ℝ} (_hε : 0 ≤ ε) (hε' : ε ≤ 1 / 8) {M : ℕ} (hM : (M : ℝ) * ε ≤ 1 + ε) :
     ((2 : ℝ) ^ M) ^ (4 * ε) ≤ 32 := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
@@ -3016,12 +3017,12 @@ lemma two_pow_rpow_le {ε : ℝ} (_hε : 0 ≤ ε) (hε' : ε ≤ 1 / 8) {M : �
         Real.rpow_le_rpow_of_exponent_le (by norm_num) (by nlinarith)
     _ = 32 := by norm_num
 
-/- The constant of `LowerBoundD`. -/
+/-- The constant of `LowerBoundD`. -/
 def c : ℝ := 1 / (6400 * 32 * 64 * K ^ 4)
 
 lemma c_pos : 0 < c := by unfold c; have := K_pos; positivity
 
-/- **Item 3.** `ε ∫_ℝ f ε ≥ c` for `0 < ε ≤ 1/8`, when `f ε` is integrable. -/
+/-- **Item 3.** `ε ∫_ℝ f ε ≥ c` for `0 < ε ≤ 1/8`, when `f ε` is integrable. -/
 theorem eps_mul_integral_ge {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (hint : Integrable (f ε)) :
     c ≤ ε * ∫ t, f ε t := by
   set M : ℕ := ⌈1 / ε⌉₊ with hM
@@ -3089,7 +3090,7 @@ theorem eps_mul_integral_ge {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (hin
     _ ≤ ε * ((M : ℝ) * c') := by nlinarith
     _ ≤ ε * ∫ t, f ε t := mul_le_mul_of_nonneg_left (hge.trans hR) hε.le
 
-/- **D4.** `LowerBoundD` holds, with `c = 1/(6400·32·64·K⁴)`, no hypothesis. -/
+/-- **D4.** `LowerBoundD` holds, with `c = 1/(6400·32·64·K⁴)`, no hypothesis. -/
 theorem lowerBoundD : DirichletDivisorProblem.HardyD1.LowerBoundD := by
   refine ⟨c, c_pos, ?_⟩
   filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 8 by norm_num)] with ε hε hint
@@ -3110,9 +3111,6 @@ open Filter Asymptotics Real
 
 namespace SharpBounds
 
-/- Airtight Mathlib-bound spec: Hardy's (1916) Ω-lower bound exponent `θ` for the Dirichlet
-    divisor problem: there exists `c > 0` such that for every `X ≥ 2`, there exists `x ≥ X` with
-    `|∑_{n ≤ x} d(n) - x (log x + 2 γ - 1)| ≥ c * x^θ` (Hardy 1916: exact `θ = 1/4`). -/
 /-- Airtight Mathlib-bound spec: Hardy's (1916) Ω-lower bound exponent `θ` for the Dirichlet
     divisor problem: there exists `c > 0` such that for every `X ≥ 2`, there exists `x ≥ X` with
     `|∑_{n ≤ x} d(n) - x (log x + 2 γ - 1)| ≥ c * x^θ` (Hardy 1916: exact `θ = 1/4`). -/
@@ -3355,5 +3353,3 @@ end SharpBounds
    limitations under the License.
 
 -/
-
-#print axioms SharpBounds.target_bound

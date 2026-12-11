@@ -1,0 +1,17 @@
+{
+  "slug": "b91-totient-sum-90",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2480",
+  "value_display": "2480",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 2480 at 90.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cd53f542715ce6155928025c0cc9b4797b88055eae9d096d783751e668749e97",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2480.0
+}

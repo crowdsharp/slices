@@ -1,0 +1,17 @@
+{
+  "slug": "b47-code-a-16-6-nr-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "256",
+  "value_display": "256",
+  "notes": "An explicit 256-word binary code of length 16, with every pair's XOR weight certified at least 6 by structural kernel evaluation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82d32bfe14a953574aa182e44957a482c7358889caf78465d5e3c85bb0b004b3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 256.0
+}

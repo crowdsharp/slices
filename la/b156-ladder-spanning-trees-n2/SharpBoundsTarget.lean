@@ -1,0 +1,42 @@
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+
+namespace SharpBounds
+
+/-- Ladder Graph Spanning Trees τ(L_2) (ladder P_2 □ K₂). -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ((2 + Real.sqrt 3) ^ 2 - (2 - Real.sqrt 3) ^ 2) / (2 * Real.sqrt 3)
+
+end SharpBounds
+
+namespace SharpBounds
+private theorem evalConjugate (z : ℝ) (hz : z^2 = 3) :
+    (2 + z)^2 = 7 + 4*z := by
+  have step (u v : ℝ) : (u+v*z)*(2+z) = (2*u+3*v)+(u+2*v)*z := by
+    linear_combination v * hz
+  have h0 : (2 + z)^0 = 1 + 0*z := by ring
+  have h1 : (2 + z)^1 = 2 + 1*z := by
+    rw [pow_succ, h0, step]
+    ring
+  have h2 : (2 + z)^2 = 7 + 4*z := by
+    rw [pow_succ, h1, step]
+    ring
+  exact h2
+
+private theorem count_le : (4 : ℝ) ≤ ((2 + Real.sqrt 3)^2 -
+    (2 - Real.sqrt 3)^2) / (2 * Real.sqrt 3) := by
+  have h : (Real.sqrt 3)^2 = 3 := Real.sq_sqrt (by norm_num)
+  have hp := evalConjugate _ h
+  have hm := evalConjugate (-Real.sqrt 3) (by simpa only [neg_sq] using h)
+  apply le_of_eq
+  apply (eq_div_iff (by positivity)).2
+  rw [sub_eq_add_neg (2 : ℝ) (Real.sqrt 3), hp, hm]
+  ring
+
+theorem target_bound : target_pred (4) := count_le
+end SharpBounds
+
+#print axioms SharpBounds.target_bound

@@ -1,0 +1,17 @@
+{
+  "slug": "b64-sperner-1d-parity",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Induction on the endpoint finds an adjacent color transition, making the filtered finset nonempty.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9efb7eb209f73bb2eb08ff458b79e525610d770c174f2a3a1a2a7ed07624ef23",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

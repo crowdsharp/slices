@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-b74-quadrature-nodes-vs-peano",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3,1/16300",
+  "value_display": "(3, 1/16300)",
+  "notes": "Use symmetric nodes with r² = 301/500, with weights chosen to integrate degrees 0 and 2 exactly. Check the normalized errors at degrees 4 and 6.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e10913e4e2f0bb045604d9b53c72c41946140278dde367166d89b5942c6b8608",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "3",
+  "y_exact": "1/16300"
+}

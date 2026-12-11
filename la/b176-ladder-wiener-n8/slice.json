@@ -1,0 +1,17 @@
+{
+  "slug": "b176-ladder-wiener-n8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "400",
+  "value_display": "400",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aa005f8d4d20f4d860dc9c6dc89f615775912e4660f2ce2c9695a9c2e6201eec",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 400.0
+}

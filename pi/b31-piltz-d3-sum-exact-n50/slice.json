@@ -1,0 +1,17 @@
+{
+  "slug": "b31-piltz-d3-sum-exact-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "564",
+  "value_display": "564",
+  "notes": "Count the final factor by integer division and recurse over the admissible initial factors. A structural list computation gives the exact locked cardinality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f4b4214c2bb9534d7db6e74e8ed79adc5f4c76f972949fd8d08595b76ba8eb03",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 564.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b129-random-ksat-density-k9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1777/5",
+  "value_display": "1777/5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d008a83622ca5d1ce17c8850b23cad2e602a248e02fa6dcfe13a6f0b10938afd",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 355.4
+}

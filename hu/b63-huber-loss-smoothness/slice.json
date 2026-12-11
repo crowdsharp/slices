@@ -1,0 +1,17 @@
+{
+  "slug": "b63-huber-loss-smoothness",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The central branch is equality and the tail follows by expanding (|x|−1)^2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d887c5a4a241fa964cf09e88de1345f5b497c4d937baec5bf65352b6ba7bba2",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

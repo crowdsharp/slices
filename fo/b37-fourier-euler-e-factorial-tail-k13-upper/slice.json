@@ -1,0 +1,17 @@
+{
+  "slug": "b37-fourier-euler-e-factorial-tail-k13-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1728767/10000000000000000",
+  "value_display": "1728767/10000000000000000",
+  "notes": "Checks the first four terms exactly and bounds the remainder by a telescoping factorial inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5f2df64ba9988fe43bf59da4e3e427916ab990ab1654b9224f5473a5728c2e4a",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.728767e-10
+}

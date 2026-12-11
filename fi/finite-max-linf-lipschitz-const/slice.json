@@ -1,0 +1,17 @@
+{
+  "slug": "finite-max-linf-lipschitz-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Select one maximizing action for each function and use the pointwise absolute difference bound. A singleton action attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e6ccb03d24d6746a101e8b7e0a86871224eb25af715d37d42a7ee35532dafd7",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

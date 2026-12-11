@@ -1,0 +1,17 @@
+{
+  "slug": "b60-polya-3d-return-prob",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "170269/500000",
+  "value_display": "170269/500000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9be7ae4398dfcb829ed56272a5f4e5535d1847578efde97c2526e90ee9771293",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.340538
+}

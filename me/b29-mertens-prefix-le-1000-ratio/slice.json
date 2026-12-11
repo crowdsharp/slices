@@ -1,0 +1,17 @@
+{
+  "slug": "b29-mertens-prefix-le-1000-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5671049641/10000000000",
+  "value_display": "0.5671049641",
+  "notes": "The trusted kernel checks integer squares over the stated interval using a structural Möbius recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "caab9934eaba3089781d001aefb4762380724c082f317deed8279400191455f5",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5671049641
+}

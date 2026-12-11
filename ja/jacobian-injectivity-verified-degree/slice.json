@@ -1,0 +1,17 @@
+{
+  "slug": "jacobian-injectivity-verified-degree",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "A polynomial restriction of degree at most two has symmetric difference equal to twice its linear coefficient. The determinant at the midpoint then forces the input difference to vanish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a14ef110f4ac1a893328b8ef12542741085eb97909b6fd6bd161419d8f649e3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

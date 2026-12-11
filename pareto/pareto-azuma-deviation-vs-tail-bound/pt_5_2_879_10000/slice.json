@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-azuma-deviation-vs-tail-bound",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/2,879/10000",
+  "value_display": "(5/2, 879/10000)",
+  "notes": "At a normalized deviation of 2.5, the minimizing exponent is −25/8. A rational Taylor lower bound on exp(25/8) gives the certified two-sided tail cap 0.0879.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6b704d4e5cbabf9e33377cc17f10007a6f0bf409bc826aa382a124db813bd046",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "5/2",
+  "y_exact": "879/10000"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b129-lll-threshold-d5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "563/10000",
+  "value_display": "563/10000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6bbcb4ac869837995106a37143f0e7b7dd00900128afcf528e116b23d3ac3ac3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0563
+}

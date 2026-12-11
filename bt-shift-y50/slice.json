@@ -1,8 +1,17 @@
 {
-  "contributor": "albenweeks",
-  "recorded_date": "2026-12-04",
-  "value_exact": "24225/10000",
-  "value_float": 2.4225,
+  "slug": "bt-shift-y50",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30337/12500",
+  "value_display": "2.42696",
+  "notes": "Lean v4.36.0, --trust=0, standard axioms only. Builds on record 28682 and the Brun–Titchmarsh formalization by Alben Weeks. Adds certified sieve levels 2400 and 4750, recomputes finite crossover certificates, and derives tighter analytic windows and origin-error estimates.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "da4a4ef50773b0cab66273dfdd18b990b9dea82da66ab7314d67ee6b2388e4c0"
+  "proof_sha256": "496f8f138eab78721b97b8da66f1979a73bbe63c4c1f07b1d1a7c5018849cb58",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.42696
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "b130-prime-zeta-p2-19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4419/10000",
+  "value_display": "4419/10000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fc6dd8fe9009d54dfff75a10a5fbab6e72cdd4de2357977f115a55508e032905",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.4419
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b90-nth-prime-50-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "229",
+  "value_display": "229",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "522152a84240637290d0ffa85c8a74cc13bc98889c450d94a3dbcc8ecc7b65d2",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 229.0
+}

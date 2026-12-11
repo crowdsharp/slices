@@ -1,0 +1,17 @@
+{
+  "slug": "b63-strong-convexity-gd-opt",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Use μ ≤ λ ≤ L to bound the numerator L+μ−2λ in absolute value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "94fb845bb9550e5d575b196ac332dec017ecf657f80f435f345b5f65a4852624",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

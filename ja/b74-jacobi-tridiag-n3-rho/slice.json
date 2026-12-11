@@ -1,0 +1,17 @@
+{
+  "slug": "b74-jacobi-tridiag-n3-rho",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28284271247461901/40000000000000000",
+  "value_display": "0.707106781186547525",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3454aa1c95a7c401ea475d2eb1eb33cb250982db9e7b6dc5fde18b151e91ffeb",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7071067811865476
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b105-hamming-bound-n16-t3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "94",
+  "value_display": "94",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cc79f29d893a6dfe47b7f262c9773db612ccf08014d6cf0d1da1ed7a8a7522e4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 94.0
+}

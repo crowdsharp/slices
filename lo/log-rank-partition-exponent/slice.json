@@ -1,0 +1,17 @@
+{
+  "slug": "log-rank-partition-exponent",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Choose a spanning collection of at most r columns from the factorization. Their Boolean values determine each entire row, so the row code and entry bit give at most two to the power r plus one monochromatic rectangles.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b4d648352f1f6b979250b3f844ddfaf9a290e211ad5d88682640635dbe054839",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

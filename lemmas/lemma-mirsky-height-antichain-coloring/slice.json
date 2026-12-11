@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-mirsky-height-antichain-coloring",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Color each vertex by the maximum chain length strictly below it. A comparable successor strictly extends the predecessor's chain, and the height hypothesis keeps all ranks below L.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b29d5efaa758820ebc78587908ba6a72c7cc53fad6f8cd9fb7adf49287a0060",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

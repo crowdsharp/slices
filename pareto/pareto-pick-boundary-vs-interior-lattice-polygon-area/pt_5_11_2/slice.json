@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-pick-boundary-vs-interior-lattice-polygon-area",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5,11/2",
+  "value_display": "(5, 11/2)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bfcb762b6b2df5e4598c0ab9cafa5521f9e5b4336aae772b9cf1ab5f877f5901",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "5",
+  "y_exact": "11/2"
+}

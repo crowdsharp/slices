@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-birkhoff-dim-vs-caratheodory-sparsity",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5,17",
+  "value_display": "(5, 17)",
+  "notes": "Project the doubly stochastic polytope to its 4×4 northwest block of dimension 16. Carathéodory gives at most 17 projected permutations. The preserved row and column sums recover the full matrix, and zero padding makes the support list exactly 17.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ad9183345d03426f3be5b7761b27162da989b7efa407dd1bed330121652e0ee7",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "5",
+  "y_exact": "17"
+}

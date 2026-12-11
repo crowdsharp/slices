@@ -1,0 +1,17 @@
+{
+  "slug": "agm-triangle-join-exponent",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "Apply the projection inequality to the join, then bound each projection by its input relation. Three full binary relations attain the exponent.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e47b4208029e05173e0ce18b35c59246def7c9f74037971cb8d13af5c1daaf7",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.5
+}

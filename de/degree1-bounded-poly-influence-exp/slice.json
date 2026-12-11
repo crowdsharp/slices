@@ -1,0 +1,17 @@
+{
+  "slug": "degree1-bounded-poly-influence-exp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The signed input yields ℓ1 norm at most one; the squared ℓ2 norm is at most the largest absolute coefficient. A single unit coefficient forces the factor 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "153514a854f605541ce5ef0a085d3fc0ae1426e58368079a4206986f97c7c995",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

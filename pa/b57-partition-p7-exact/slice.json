@@ -1,0 +1,17 @@
+{
+  "slug": "b57-partition-p7-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Lean verifies 15 distinct explicit partitions of 7, proving the locked lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fc7db0a1bd9ca2710bb4ca2d644ccb24d77aba6623f0c361550cb8fd17916d1f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15.0
+}

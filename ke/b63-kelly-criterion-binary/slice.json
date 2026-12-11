@@ -1,0 +1,17 @@
+{
+  "slug": "b63-kelly-criterion-binary",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8175752246321/62500000000000",
+  "value_display": "0.13081",
+  "notes": "Reduce growth to one quarter of log(27/16) and certify the rational lower bound with 16 terms of the odd log series.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c04342f83d2ca31988bc7854ab20f4b4cf1bb949781ae9f473b25a310e6b0ff",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.130812035941136
+}

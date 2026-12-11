@@ -1,0 +1,17 @@
+{
+  "slug": "b23-erdos-discrepancy-c3-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13000",
+  "value_display": "13000",
+  "notes": "Verifies a completely multiplicative sign sequence at length 13,000 by certifying its ordinary prefix sums and transferring them to all homogeneous progressions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9bb87632fe8d4ef702e21e094da69bb7b024cce4e07cab484e71d1ecb2c17bec",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 13000.0
+}

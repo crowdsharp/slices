@@ -1,17 +1,17 @@
 {
   "slug": "b39-ramanujan-divisor-square-sum-n200-upper",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "138736447/500000000",
-  "value_display": "0.277472894 at N = 200",
-  "notes": "Kernel evaluation gives the numerator 8254. Five positive logarithm-series terms and a certified lower bound on log 2 enclose the denominator from below.",
+  "value_exact": "27747289347/100000000000",
+  "value_display": "0.27747 (27747289347/100000000000)",
+  "notes": "Adapts accepted albenweeks donor record 3038. Uses the exact finite divisor numerator and a tighter certified normalization.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7a09ac5014e9cc4389d29d5b1162fe29d6b970e500c715a0ba889e4f8dd513bc",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "181a8d3d8d83e5a30b8d6980725334193d142608273fd55ffe965afdcf5d4b49",
+  "recorded_date": "2026-12-10",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.277472894
+  "value_float": 0.27747289347
 }

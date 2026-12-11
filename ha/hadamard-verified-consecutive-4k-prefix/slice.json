@@ -1,0 +1,17 @@
+{
+  "slug": "hadamard-verified-consecutive-4k-prefix",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22",
+  "value_display": "22",
+  "notes": "The two Paley constructions over finite fields give the odd indices through 21, and Sylvester doubling provides all even indices through 22.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bd1f5622b1a14f265b75d1ae11b07500961d02e8099562469ffed4408d9e48c3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 22.0
+}

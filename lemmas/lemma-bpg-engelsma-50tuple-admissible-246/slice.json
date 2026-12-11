@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-engelsma-50tuple-admissible-246",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Use the explicit Engelsma 50-tuple from Axiom Math, PrimeGapsTheory/Gap246/Tuple/H50.lean (Apache-2.0). Verify cardinality and membership of 0 and 246. For primes up to 50 check the residue images individually. For p > 50 bound the image cardinality by 50.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6a9832886b2d8302cb46a52689cebfd20c9372eb1537925ea4840f02bf39759",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

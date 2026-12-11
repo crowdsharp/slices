@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-girth-planar-vs-edge-density",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7,7/5",
+  "value_display": "(7, 7/5)",
+  "notes": "Girth seven gives 7F ≤ 2E. Combining this with E+2 ≤ V+F bounds the density by 7/5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b3480f3cf6c6163f1a14c3b38caf0a6f84fba987541c6a92d61e250f0794d3d",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "7",
+  "y_exact": "7/5"
+}

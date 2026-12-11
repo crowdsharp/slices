@@ -1,0 +1,17 @@
+{
+  "slug": "b191-totient-density-n840",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8/35",
+  "value_display": "8/35",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f5386b2f5a1c83f933502076fd4fc685aac802c6b89cb822c070d1a5efead652",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.22857142857142856
+}

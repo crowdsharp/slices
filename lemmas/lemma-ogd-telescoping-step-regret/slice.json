@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-ogd-telescoping-step-regret",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Expand each projected update, then sum the potential differences over successive time indices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3fbcc25a3174503bc1eac8ac0a1e5e3f596c135ab79fec0f9eb8f6fd1a32d21b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b199-expected-collisions-k30",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "97/200",
+  "value_display": "97/200",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "568c32938991a5204f35df94c5f84cedbb4d3b0d83093d8984283044f439f80f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.485
+}

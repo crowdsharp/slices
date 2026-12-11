@@ -1,0 +1,17 @@
+{
+  "slug": "b187-harmonic-star-k1-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/4",
+  "value_display": "7/4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "53419e7f7ff84b83e6c8a3255ebff35097e534b8ff9b99bab0aeb0875fcbfc99",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.75
+}

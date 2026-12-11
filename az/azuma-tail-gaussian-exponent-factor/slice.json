@@ -1,0 +1,17 @@
+{
+  "slug": "azuma-tail-gaussian-exponent-factor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Choose s=t/V and evaluate the quadratic exactly. With t=V=1 its minimum is −1/2, so the coefficient cannot exceed 1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0111f2be8c0fc63eb3492051d56ff243d2aa653c286cc530216016bcb4820bb2",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

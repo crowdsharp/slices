@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-ingham-cubic-prime-gaps",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "At x=n³ the hypothesized gap is at most 3n². Expanding (n+1)³ shows the extra 3n+1 is strictly positive.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e64408fc24c3ee6f6be4f99a02c80594a4ba9d3074d126872743475d317edfe",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

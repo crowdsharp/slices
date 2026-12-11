@@ -1,0 +1,17 @@
+{
+  "slug": "mantel-triangle-free-density",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Inject the sorted representatives into the undirected edge finset and apply Mathlib's Turán-number bound for r=2. The complete graph on 2 vertices attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8caa1ed9e35d3dbf1ba454ede3c35334c1c349ea134d22d2f0d2cd6a25d6e1de",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}

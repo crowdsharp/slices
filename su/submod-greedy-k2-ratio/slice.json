@@ -1,0 +1,17 @@
+{
+  "slug": "submod-greedy-k2-ratio",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/4",
+  "value_display": "0.75 (3/4)",
+  "notes": "Proved the locked predicate at 3/4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd7fe9ce4193b7d2dbb12db812c39ac9d917a37f93ae3aff01ab84fa4aa418ee",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.75
+}

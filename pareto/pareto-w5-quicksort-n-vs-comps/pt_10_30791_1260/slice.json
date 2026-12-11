@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-w5-quicksort-n-vs-comps",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10,30791/1260",
+  "value_display": "(10, 30791/1260)",
+  "notes": "The n=10 witness has exact expected comparison count 22*(7381/2520)-40 = 30791/1260.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "53853d22aab913dd8a9fe87e3ec62c868a4a9b633787678b0c2064a8e758ddc0",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "10",
+  "y_exact": "30791/1260"
+}

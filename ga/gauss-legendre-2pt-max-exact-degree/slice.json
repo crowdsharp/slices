@@ -1,0 +1,17 @@
+{
+  "slug": "gauss-legendre-2pt-max-exact-degree",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ed7968a670ef61468bd75d96d9d5ee30f7fe6a5b1841d3dfe7d894e404d8b06e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}

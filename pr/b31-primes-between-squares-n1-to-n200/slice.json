@@ -1,0 +1,17 @@
+{
+  "slug": "b31-primes-between-squares-n1-to-n200",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "512",
+  "value_display": "512",
+  "notes": "Every open interval between consecutive squares from n = 1 through 512 has an explicit prime witness. Lean checks each witness by trial division through n, which covers every divisor through its square root. Verified in Lean 4.36.0 with --trust=0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6103d628abb9796dfaa6e2229f949abbe5e04b72489b9df42ffbee6d88865a8f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 512.0
+}

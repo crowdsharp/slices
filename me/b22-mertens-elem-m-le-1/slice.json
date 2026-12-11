@@ -1,0 +1,17 @@
+{
+  "slug": "b22-mertens-elem-m-le-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Use the floor convolution identity and bound the remaining fractional parts. The term k=1 contributes zero to the error.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5d06f269f184a17094ad3cb6a6759eff1fea12c0b2f4be53a064cda71809bf88",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

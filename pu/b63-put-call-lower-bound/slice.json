@@ -1,0 +1,17 @@
+{
+  "slug": "b63-put-call-lower-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Put-call parity and nonnegativity of put and call give the two terms of the maximum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2121e5d91122971bea2cee0796e7c8f5e47c4763d41ea2e28d6462923d681b15",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

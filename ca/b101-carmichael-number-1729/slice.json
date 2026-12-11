@@ -1,0 +1,17 @@
+{
+  "slug": "b101-carmichael-number-1729",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1739",
+  "value_display": "1739",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d56c1984d3d79bb5e9696c3134200f3d87c0a5676968c48f95b6a286d6d7927b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1739.0
+}

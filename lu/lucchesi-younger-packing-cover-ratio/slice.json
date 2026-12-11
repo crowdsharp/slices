@@ -1,0 +1,17 @@
+{
+  "slug": "lucchesi-younger-packing-cover-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Disjoint cuts force distinct selected arcs, so the packing size is bounded by the dijoin size. A single arc attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "40262add9f5a292f9284efd09e29d352734efb28604c21d85c49c09effb2f3fa",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

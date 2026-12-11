@@ -1,0 +1,17 @@
+{
+  "slug": "van-der-waerden-4x4-permanent-floor",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/32",
+  "value_display": "0.09375 (3/32)",
+  "notes": "Proved the locked predicate at 3/32 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6de83c4cc876c81cdfb6b806695c242d7e334bfbfa890070c5586e3674f1f7ca",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.09375
+}

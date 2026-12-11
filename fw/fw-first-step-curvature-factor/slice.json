@@ -1,0 +1,17 @@
+{
+  "slug": "fw-first-step-curvature-factor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "At step size one, the gap cancels the initial error and the curvature term is multiplied by one half.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "22b589d8a34dbf5a474acfe06bc580238312e90f7ceb157e0b61ce2296513ba4",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

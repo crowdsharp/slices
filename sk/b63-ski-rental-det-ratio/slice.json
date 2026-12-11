@@ -1,0 +1,17 @@
+{
+  "slug": "b63-ski-rental-det-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Clear the positive buy-cost denominator to bound the deterministic ratio by 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "74d665c8a209a91fc65a180e7d85f03e481fc124531bfe70ad02303a4d0df097",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "birkhoff-permutation-max-trace-floor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The n cyclic permutations have total transversal weight n by the row sums. One therefore has weight at least one, attained sharply by the singleton matrix.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3843a7791cd609034254b1d32f9fb281ca0e1093260875c77d641d04d29a7dae",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

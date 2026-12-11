@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-w1-totient-scale-vs-sum",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "200,12232",
+  "value_display": "(200, 12232)",
+  "notes": "The admissible denominator cap 200 yields the exact totient prefix 12232 via a certified recursive coprimality count.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2321a779044f506efeb3095041c354fa69ad8a8b091a826c015b497cec103f8b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "200",
+  "y_exact": "12232"
+}

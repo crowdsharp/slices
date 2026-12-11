@@ -1,0 +1,17 @@
+{
+  "slug": "mahler-d4-volume-product-floor",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "761/500",
+  "value_display": "1.522 (761/500)",
+  "notes": "Unconditional four-dimensional floor 761/500 via John position. John ellipsoid decomposition adapted from https://github.com/mario-ullrich/Lean-SNumbers and affine volume-product invariance adapted from OpenAI's Apache 2.0 Mahler formalization https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/Mahler. The analytic lower bound is pi^4/64.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9f811dd0ffe6b2240590131464ef3a869484698976bba452aeebdbdff30e8b9c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.522
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b25-turan-kubilius-explicit-c",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "All N at coefficient 3/2. Counts the first two moments, bounds prime counts with residues modulo 30 and 210, and verifies the small range by explicit reciprocal sums and factor counts.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67854ce9fcbc7f58194218c84e8a91612ccd9cbab1c096b19e6c137e01e2bd64",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.5
+}

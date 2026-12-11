@@ -1,0 +1,17 @@
+{
+  "slug": "bertrand-axler-log3-ratio",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1000",
+  "value_display": "1000",
+  "notes": "For all sufficiently large real x, a prime lies in [x, x+x/(1000 (log x)^3)]. Adapts the JacobsthalFormal analytic development in the CrowdSharp Fiori–Kadiri–Swidinsky slice (contributor albenweeks) to obtain a fourth-power logarithmic error for the prime-only Chebyshev sum. Comparing the sum at both endpoints gives the result. Lean 4.36.0, --trust=0, standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2af1999582ee75d9773ef73cd6508401b9c50a393d896c1c96f2a26adf94fe63",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1000.0
+}

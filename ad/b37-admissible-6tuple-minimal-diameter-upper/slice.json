@@ -1,0 +1,17 @@
+{
+  "slug": "b37-admissible-6tuple-minimal-diameter-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "Exhibits {0, 4, 6, 10, 12, 16} with diameter 16. The parametric residue test checks only primes up to the tuple cardinality. The six-shift witness follows the accepted albenweeks donor record 14112.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c61ce309be52aa6dc1ac4b22ebdcc350dd2cce334accaa23e689a500a03426f4",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 16.0
+}

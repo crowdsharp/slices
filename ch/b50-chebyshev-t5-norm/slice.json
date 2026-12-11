@@ -1,0 +1,17 @@
+{
+  "slug": "b50-chebyshev-t5-norm",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/16",
+  "value_display": "1/16",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1da9c63d876ebc486c3c6ef7dc206c1a36ee7f23e83d9d18fc790dc90937e9ea",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0625
+}

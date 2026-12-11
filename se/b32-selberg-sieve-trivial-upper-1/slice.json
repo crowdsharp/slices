@@ -1,0 +1,17 @@
+{
+  "slug": "b32-selberg-sieve-trivial-upper-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Each coprime term contributes the square of λ(1), and the other terms are nonnegative.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1f7208092f93aa8f4fb29004a6475acafd75faa8561c03d65451a193ac5c16e5",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

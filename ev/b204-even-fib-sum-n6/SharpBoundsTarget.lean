@@ -1,0 +1,44 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ev/b204-even-fib-sum-n6/ (exclude .lake/) -/
+
+
+namespace SharpBounds
+
+/-- Even-Index Fibonacci Sum ∑_{k≤6} F_{2k} (n = 6). -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ((∑ k ∈ Finset.Icc 1 6, Nat.fib (2 * k) : ℕ) : ℝ)
+
+theorem target_bound : target_pred (232) := by
+  unfold target_pred
+  have h2 : Nat.fib 2 = 1 := by rfl
+  have h4 : Nat.fib 4 = 3 := by rfl
+  have h6 : Nat.fib 6 = 8 := by rfl
+  have h8 : Nat.fib 8 = 21 := by rfl
+  have h10 : Nat.fib 10 = 55 := by rfl
+  have h12 : Nat.fib 12 = 144 := by rfl
+  rw [show Finset.Icc (1:ℕ) 6 = Finset.Ico 1 7 by decide,
+    Finset.sum_Ico_eq_sum_range]
+  norm_num [Finset.sum_range_succ, h2, h4, h6, h8, h10, h12]
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

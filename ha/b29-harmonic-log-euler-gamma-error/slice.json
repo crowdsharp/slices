@@ -1,0 +1,17 @@
+{
+  "slug": "b29-harmonic-log-euler-gamma-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Combine the telescoping upper bound with nonnegativity of each harmonic defect.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a17f6c1a0295acd2310da6372fdfaceae266ad7642fc6a16c0628dbf748229b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

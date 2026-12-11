@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-shannon-gibbs-code-length-lower",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Apply log(q/P)≤q/P−1 to q=2^−ℓ and sum against P. The Kraft sum bounds the total error, and division by ln 2 yields the binary entropy converse.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2383dd465a9209b5ff320b4a30da368c7d78198ef9f482290fa8a38a4828217a",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

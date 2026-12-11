@@ -1,0 +1,17 @@
+{
+  "slug": "b91-squarefree-count-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "61",
+  "value_display": "61",
+  "notes": "A kernel-checked recursive square-divisibility test counts exactly 61 squarefree integers in [1, 100].",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ce6f969c05971e74cdde24e80d17eb4e006c781ce4a69381a7b0fbb077090df",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 61.0
+}

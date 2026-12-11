@@ -1,0 +1,17 @@
+{
+  "slug": "b105-hadamard-log2-det-n24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2751/50",
+  "value_display": "2751/50",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b67321caedb8a656b49ed92f83f9108664d25599b179d98d89ef6a2f6a58e1f1",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 55.02
+}

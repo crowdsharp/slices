@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-w11-log-fact-n-vs-nats",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20,105839041/2500000",
+  "value_display": "(20, 105839041/2500000)",
+  "notes": "Reduces 20! by a power of two, then uses a rational Taylor error bound on the resulting logarithm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "208bb12ee3a2d1f2e65528c041cfa8eeb4515340dd5239b5de8f2f9a49cc1b96",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "20",
+  "y_exact": "105839041/2500000"
+}

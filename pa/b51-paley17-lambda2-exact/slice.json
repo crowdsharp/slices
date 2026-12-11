@@ -1,0 +1,17 @@
+{
+  "slug": "b51-paley17-lambda2-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1561552812809/1000000000000",
+  "value_display": "1.561552812809",
+  "notes": "Check the adjacency and common-neighbor table of the Paley graph on residues modulo 17. Apply its square identity to bound the Rayleigh form.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4bacf0fb33f17c2fd79569e39cb09549bc7e688b254ad4f064cc98f61e93e859",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.561552812809
+}

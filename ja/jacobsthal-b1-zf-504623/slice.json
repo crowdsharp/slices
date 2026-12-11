@@ -1,17 +1,17 @@
 {
   "slug": "jacobsthal-b1-zf-504623",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "23940",
   "value_display": "23940",
-  "notes": "Unconditional cap for every primorial through rank 171. A 105-wheel deletion certificate proves Lower (oddPrimorial 171) 11970 1, then parity and divisibility give the natural-interval witness. Lean v4.36.0, standard axioms.",
+  "notes": "Simplified reusable constant proof from 3275 to 3039 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ff785178dcdf074d58918c6886371088d872e7c05479b012cc7b54b25ba18484",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "b1745cb3066c360c6395a1ca07319b9f75f86d1d113053d7c67d691521445d5d",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 23940.0
 }

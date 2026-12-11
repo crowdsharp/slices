@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-b76-dim-vs-packing-density",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6,-1/2",
+  "value_display": "(6, -1/2)",
+  "notes": "Scaled D6 lattice with determinant 16. The integer coordinate sum is even, so nonzero lattice vectors have squared norm at least four after scaling. The locked density exceeds 8/25, which certifies (6, -1/2).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ec814d26b5fc9ccbc1a26d9d77aa5f1b22f006b13fa2117312682490ff585812",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "6",
+  "y_exact": "-1/2"
+}

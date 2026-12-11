@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-staircase-bonferroni-wheelcaps",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Computes φ(30030) by coprime factorization and proves the finite union bound by restricting every residue event to the ambient set. The donor exports both the union bound and its complement form.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "54c11cff1dd29d9427b8015182add594730c8ea23614beb7e6fe9fc882bb7ae0",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

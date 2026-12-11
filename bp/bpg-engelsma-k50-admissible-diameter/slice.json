@@ -1,0 +1,17 @@
+{
+  "slug": "bpg-engelsma-k50-admissible-diameter",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "246",
+  "value_display": "246",
+  "notes": "Verified the explicit Engelsma 50-tuple using the Apache-2.0 tuple data from Axiom Math, PrimeGapsTheory/Gap246/Tuple/H50.lean. For primes through 50 the kernel checks residue images. Larger primes are handled by cardinality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "16fa929a0d1184faa8c2d07990f76f16335e0e2d19b634f50bd1de13a869eb4b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 246.0
+}

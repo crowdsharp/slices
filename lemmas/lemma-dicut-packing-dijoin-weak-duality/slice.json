@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-dicut-packing-dijoin-weak-duality",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Choose one arc from each intersection with the dijoin. Disjointness makes the choices injective into the dijoin.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "62d663755d410eb1de39a8fe63c11f3b0482e0fa361dbf10569a1baa82834c7c",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

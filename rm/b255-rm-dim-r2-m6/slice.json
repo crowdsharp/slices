@@ -1,0 +1,17 @@
+{
+  "slug": "b255-rm-dim-r2-m6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22",
+  "value_display": "22",
+  "notes": "The locked binomial sum 1 + 6 + choose(6, 2) evaluates to 22.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8e08f202c80679b0fc051a323482a753ea5067a5d81dc359111014855745464d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 22.0
+}

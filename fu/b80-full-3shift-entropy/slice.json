@@ -1,0 +1,17 @@
+{
+  "slug": "b80-full-3shift-entropy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "109861/100000",
+  "value_display": "109861/100000",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "69dbb8c4c438b5bbe29c8c4cb01f5d332ebd169fa5b823c52e7216ef39001d90",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.09861
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "borsuk-dim4-partition-pieces-cap",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24",
+  "value_display": "24",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0564986c476b8e53e097779f59e50042ef80d1c563499a06744bdeff4a3b3262",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 24.0
+}

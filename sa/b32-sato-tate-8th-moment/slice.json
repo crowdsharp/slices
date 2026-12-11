@@ -1,0 +1,17 @@
+{
+  "slug": "b32-sato-tate-8th-moment",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14",
+  "value_display": "14",
+  "notes": "Use the cosine-power recurrence on [0, π] after replacing sin² by 1 − cos².",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1b74725bce2457d2bcc08b001b3cf976bf63c0b203fc2ee2fee292155e1f3d69",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 14.0
+}

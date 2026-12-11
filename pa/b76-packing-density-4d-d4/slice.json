@@ -1,0 +1,17 @@
+{
+  "slug": "b76-packing-density-4d-d4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1542125687/2500000000",
+  "value_display": "0.61685 (6168502748/10000000000)",
+  "notes": "Certified rational lower bound for the locked packing-density formula using the CrowdSharp pi and square-root brackets and exact arithmetic in Lean v4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "718e2774824e34514a3191a9f8c423c9b0afbdcc4cbdd724dfe0160f52c5a5dc",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6168502748
+}

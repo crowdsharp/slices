@@ -1,0 +1,17 @@
+{
+  "slug": "b22-aliquot-geom-mean-ratio",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "60727/62500",
+  "value_display": "0.971632",
+  "notes": "A rational majorant for log(x-1) with fourth-order contact at x=2 reduces the problem to two coprime moments of capped prime powers through 199. The omitted tail is controlled by an even-input divisor-sum average and a telescoping reciprocal-square estimate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3e0a41cb9145007c6b0a7030b0201b9d2f500a519f0bc8b71f96b91b3a096fd",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.971632
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b90-pi-exact-500",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "95",
+  "value_display": "95",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0509f7e3f4aa5436e803fce98c6a5886977a8afd9b135db46e52ace22fe2bacf",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 95.0
+}

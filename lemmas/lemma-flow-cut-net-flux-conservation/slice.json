@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-flow-cut-net-flux-conservation",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Summing conservation inside the cut leaves the source imbalance. The two sums on internal arcs cancel by transposition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "831300a886a41edcada4c3d872661980e0375d00a560829fa0d20ae940c31a3f",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

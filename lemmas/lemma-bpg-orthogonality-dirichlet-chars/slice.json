@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-orthogonality-dirichlet-chars",
+  "item_kind": "lemma",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Lean v4.36.0, --trust=0, standard axioms only. Uses Mathlib character orthogonality and identifies complex conjugation at the unit residue a with character evaluation at a inverse. Applies to every nonzero modulus, including composite moduli.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b28d76854eb9635dbabf68c08c0a1d8e26c28bdbb33b8848bdebc169141a0c99",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

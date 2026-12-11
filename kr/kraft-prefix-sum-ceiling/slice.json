@@ -1,0 +1,17 @@
+{
+  "slug": "kraft-prefix-sum-ceiling",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Count disjoint binary extension cylinders, then divide by 2^L. One empty codeword fills the cylinder, proving sharpness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aae921764e053a7c1e346a49d57f7fba61d6bc11296cc6473404b479b429d0fc",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

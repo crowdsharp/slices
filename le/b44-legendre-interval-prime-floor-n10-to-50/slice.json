@@ -1,17 +1,17 @@
 {
   "slug": "b44-legendre-interval-prime-floor-n10-to-50",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "4",
   "value_display": "4",
-  "notes": "Exact open-square prime-count floor 4 on 10 ≤ n ≤ 50. Reuses the Stage 2 upper-half prime plus three disjoint witnesses on 35 rows, and four direct witnesses on six rows. At n=11 the only primes are 127,131,137,139. Replaces #2280. Interval-by-interval primality certificates in place of bulk kernel reduction. Locally built on Lean 4.36.0 with --trust=0 and standard axioms.",
+  "notes": "Shorter proof of the exact floor using 164 explicit prime witnesses, four in each of the 41 intervals. Checks range, primality and distinctness on the witnesses and applies cardinality monotonicity. Trust-zero Lean 4.36.0.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d0b39b62af2b61b9fce6fb26c8c3bf375c7d6687e0c0372e2386afee72bffdb6",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "3d3722a0da785bbfbabe2a66fe5d97af81abe1569365db38b5c8e50122e588c6",
+  "recorded_date": "2026-12-09",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 4.0
 }

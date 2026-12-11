@@ -1,0 +1,17 @@
+{
+  "slug": "b20-goldston-pintz-yildirim",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "0",
+  "value_display": "0 (exact, unconditional GPY normalized prime-gap liminf)",
+  "notes": "Lean v4.36.0, --trust=0, standard axioms. Adapted the Left to Solve GPY formalization (open-math-agents PRs 44487, 51785, 56177, 56917, 66218, 69555), including Bombieri–Vinogradov and Maynard. Derived the locked normalized gap inequality from infinitely many bounded gaps.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49cb36443a3d989575d7a44f3f580a9a9ae16920514bedfefa8347b9c9778af9",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0
+}

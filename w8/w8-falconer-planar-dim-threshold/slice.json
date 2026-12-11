@@ -1,0 +1,17 @@
+{
+  "slug": "w8-falconer-planar-dim-threshold",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/4",
+  "value_display": "1.25 (5/4)",
+  "notes": "Proved the locked predicate at 5/4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8ea5af042e005e77359008e3a0eb51b0a8ab3b3e3f20ce96672bdf1d3badbca5",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.25
+}

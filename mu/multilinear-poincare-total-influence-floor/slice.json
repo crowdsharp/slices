@@ -1,0 +1,17 @@
+{
+  "slug": "multilinear-poincare-total-influence-floor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "A nonempty support contributes its cardinality times its squared coefficient to the total influence. A one-coordinate spectrum attains the factor one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "65ce5a8a53203695605b2a3213e3638dcf8b72a0089536b5e4fc4158441248db",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

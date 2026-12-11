@@ -1,0 +1,17 @@
+{
+  "slug": "b91-totient-sum-30",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "278",
+  "value_display": "278",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 278 at 30.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a59709cb5b7f2c8694c8e5427bd12319ffe7b31f24e688a19ae748357040ea80",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 278.0
+}

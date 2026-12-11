@@ -1,0 +1,17 @@
+{
+  "slug": "yao-minimax-distributional-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Choose the minimum input-averaged deterministic cost and the maximum randomized cost using the same bilinear average. The singleton matrix of unit cost forces the factor to be at most one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "36c9d80f830b641baf59b9d17a11860c192c20fbf9da601eff4f9562fe7ac623",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b119-birthday-collision-20bit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12107/10",
+  "value_display": "12107/10",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a9abcbee619a500dbdc61da6c2b8a73e79400a231064bcd188f288f7994fdb4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1210.7
+}

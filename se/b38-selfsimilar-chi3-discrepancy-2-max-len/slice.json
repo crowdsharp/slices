@@ -1,0 +1,17 @@
+{
+  "slug": "b38-selfsimilar-chi3-discrepancy-2-max-len",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Uses the mod-three character after removing powers of three and checks all progressions through the chosen cutoff.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fae01cb62bcdc018d691fc0521eeb2bb673bcfa483f4c48e427a16a53cab6f94",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

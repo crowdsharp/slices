@@ -4,34 +4,11 @@
    Required Export:  theorem target_bound : B22GaussCircleMeanSquareConstBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit OR PR to https://github.com/crowdsharp/slices under slices/ga/b22-gauss-circle-mean-square-const/ (exclude .lake/) -/
 
-import Mathlib.Algebra.GroupWithZero.Associated
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.NumberTheory.Zsqrtd.Basic
-import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
-import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
 import Mathlib.NumberTheory.SumTwoSquares
-import Mathlib.Order.Interval.Finset.Basic
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Finset.NatDivisors
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic
 
 open Classical
 
@@ -2289,10 +2266,13 @@ private theorem shell_count (n : ℕ) (hn : 1 ≤ n) :
     simp only [shell, mem_filter, mem_product, mem_Icc, and_iff_right_iff_imp]
     intro h
     have bound (a b : ℤ) (e : a^2+b^2 = (n:ℤ)) : -(n:ℤ) ≤ a ∧ a ≤ n := by
-      have hab : 0 ≤ b^2 := sq_nonneg _
-      have hi : a ≤ a^2 := by nlinarith only [show 0 ≤ a*(a-1) by by_cases ha : 1 ≤ a <;> first | exact mul_nonneg (by omega) (by omega) | exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)]
-      have hj : -a ≤ (-a)^2 := by nlinarith only [show 0 ≤ (-a)*(-a-1) by by_cases ha : 1 ≤ -a <;> first | exact mul_nonneg (by omega) (by omega) | exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)]
-      constructor <;> nlinarith
+      have le_sq (z : ℤ) : z ≤ z^2 := by
+        have hm : 0 ≤ z * (z - 1) := by
+          by_cases hz : 1 ≤ z
+          · exact mul_nonneg (by omega) (by omega)
+          · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+        nlinarith only [hm]
+      constructor <;> nlinarith only [le_sq a, le_sq (-a), sq_nonneg b, e]
     exact Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr (bound _ _ h), Finset.mem_Icc.mpr (bound p.2 p.1 (by linarith))⟩
   let e : ↥(shell n) ≃ {p : ℤ × ℤ // p.1^2+p.2^2 = (n:ℤ)} :=
     ⟨fun p => ⟨p.val,(mem _).mp p.property⟩, fun p => ⟨p.val,(mem _).mpr p.property⟩,

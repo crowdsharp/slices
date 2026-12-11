@@ -1,0 +1,17 @@
+{
+  "slug": "b52-mahler-volume-d3-cube",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32/3",
+  "value_display": "32/3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "05b47ca224dba2c93c5f5bac0be00e4f0dae2d1c5a6b31212f05dcdf5fef5dfd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.666666666666666
+}

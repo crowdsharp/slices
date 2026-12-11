@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-b82-var-vs-es-quantile",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "199/200,722967/250000",
+  "value_display": "(199/200, 722967/250000)",
+  "notes": "Certify a 99.5% quantile in [2.57582, 2.57584] with integrated Taylor bounds, then derive the exact upper tail and a rational expected-shortfall lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2e4326dad449df6ddd423d59e46cd609613feb9b90f7a72cf98aa68a63cb94a8",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "199/200",
+  "y_exact": "722967/250000"
+}

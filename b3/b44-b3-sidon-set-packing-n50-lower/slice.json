@@ -1,0 +1,17 @@
+{
+  "slug": "b44-b3-sidon-set-packing-n50-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "The six explicit marks lie in [1,50]. Structural enumeration of sorted triples, including repeats, certifies distinct sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "de7ca1fdbf5945d43730c4ade25d5e61e1f7ec0588497fb52c7c794a16d4f6fe",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "azuma-symmetric-mgf-exponent-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "The secant bound reduces the moment to cosh, bounded by exp(t²/2) in Mathlib. The symmetric two-point law forces the factor 1/2 via the quadratic lower bound on cosh.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f83260ac7044b3c53c6cae16c797657135742aec82c86ea614d0a9aa21359c35",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "bpg-bombieri-vinogradov-level-half",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36 port of the local TwinRetryGaps weighted Bombieri–Vinogradov proof, reusing the coefficient-one additive and character large sieves. Center against the modulus-one estimate, remove prime powers, use Abel partial summation, and connect the exact locked cutoff and reduced-residue discrepancy.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0c4ac6253fd9c586b2d15a03a325de2dc779a89c79ed37681a2c86322797923b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

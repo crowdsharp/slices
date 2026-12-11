@@ -1,0 +1,17 @@
+{
+  "slug": "b33-amicable-pair-minimum-smaller-member",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "220",
+  "value_display": "220",
+  "notes": "A proved paired-divisor scan eliminates every starter from 1 through 219 and certifies 220 and 284.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2be5df3d6b7a143497f77ac8b23077c892f890916f0984168729fd4cf30cebca",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 220.0
+}

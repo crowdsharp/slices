@@ -1,0 +1,84 @@
+/- CrowdSharp Structural Lemma Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
+   Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_w13_stirling2_k4_le_kn/ -/
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Combinatorics.Enumerative.Stirling
+
+namespace CrowdSharp.Lemmas
+
+/-- S(n, 4) ≤ 4^n -/
+noncomputable def lemma_w13_stirling2_k4_le_kn_spec : Prop :=
+  ∀ n : ℕ, (1 : ℝ) / ((Nat.factorial 4) : ℝ) * ∑ j ∈ Finset.range (4 + 1), ((-1 : ℝ) ^ (4 - j)) * ((Nat.choose 4 j) : ℝ) * ((j : ℝ) ^ n) ≤ (4 : ℝ) ^ n
+
+private noncomputable def stirling_formula (n k : ℕ) : ℝ :=
+  (1 : ℝ) / (Nat.factorial k : ℝ) *
+    ∑ j ∈ Finset.range (k + 1), (-1 : ℝ) ^ (k - j) * (Nat.choose k j : ℝ) * (j : ℝ) ^ n
+
+private theorem stirling_formula_step_1 (n : ℕ) :
+    stirling_formula (n + 1) 1 = (1 : ℝ) * stirling_formula n 1 + stirling_formula n 0 := by
+  norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose, pow_succ] <;> ring
+
+private theorem stirling_formula_step_2 (n : ℕ) :
+    stirling_formula (n + 1) 2 = (2 : ℝ) * stirling_formula n 2 + stirling_formula n 1 := by
+  norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose, pow_succ] <;> ring
+
+private theorem stirling_formula_step_3 (n : ℕ) :
+    stirling_formula (n + 1) 3 = (3 : ℝ) * stirling_formula n 3 + stirling_formula n 2 := by
+  norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose, pow_succ] <;> ring
+
+private theorem stirling_formula_step_4 (n : ℕ) :
+    stirling_formula (n + 1) 4 = (4 : ℝ) * stirling_formula n 4 + stirling_formula n 3 := by
+  norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose, pow_succ] <;> ring
+
+private theorem stirling_formula_chart (n : ℕ) :
+    stirling_formula n 0 = (Nat.stirlingSecond n 0 : ℝ) ∧
+    stirling_formula n 1 = (Nat.stirlingSecond n 1 : ℝ) ∧
+    stirling_formula n 2 = (Nat.stirlingSecond n 2 : ℝ) ∧
+    stirling_formula n 3 = (Nat.stirlingSecond n 3 : ℝ) ∧
+    stirling_formula n 4 = (Nat.stirlingSecond n 4 : ℝ) := by
+  induction n with
+  | zero =>
+    norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose, Nat.stirlingSecond]
+  | succ n ih =>
+    rcases ih with ⟨h0, h1, h2, h3, h4⟩
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose,
+        Nat.stirlingSecond_succ_zero, pow_succ]
+    · rw [stirling_formula_step_1, h1, h0, Nat.stirlingSecond_succ_succ n 0]
+      norm_num [Nat.cast_add, Nat.cast_mul]
+    · rw [stirling_formula_step_2, h2, h1, Nat.stirlingSecond_succ_succ n 1]
+      norm_num [Nat.cast_add, Nat.cast_mul]
+    · rw [stirling_formula_step_3, h3, h2, Nat.stirlingSecond_succ_succ n 2]
+      norm_num [Nat.cast_add, Nat.cast_mul]
+    · rw [stirling_formula_step_4, h4, h3, Nat.stirlingSecond_succ_succ n 3]
+      norm_num [Nat.cast_add, Nat.cast_mul]
+
+private theorem stirling_formula_spec (n : ℕ) :
+    stirling_formula n 4 = (Nat.stirlingSecond n 4 : ℝ) :=
+  (stirling_formula_chart n).2.2.2.2
+
+theorem target_lemma : lemma_w13_stirling2_k4_le_kn_spec := by
+  intro n
+  change stirling_formula n 4 ≤ (4 : ℝ) ^ n
+  rw [stirling_formula_spec]
+  by_cases hn : 4 ≤ n
+  · have hterm := Finset.single_le_sum (s := Finset.range (n + 1))
+      (f := fun j : ℕ => Nat.stirlingSecond n j * (4 : ℕ).descFactorial j) (a := 4)
+      (fun j _ => Nat.zero_le _) (Finset.mem_range.mpr (by omega))
+    rw [← Nat.pow_eq_sum_stirlingSecond_mul_descFactorial,
+      show (4 : ℕ).descFactorial 4 = Nat.factorial 4 by decide] at hterm
+    exact_mod_cast (Nat.le_mul_of_pos_right (Nat.stirlingSecond n 4) (Nat.factorial_pos 4)).trans hterm
+  · rw [Nat.stirlingSecond_eq_zero_of_lt (by omega : n < 4)]
+    positivity
+
+#print axioms target_lemma
+
+end CrowdSharp.Lemmas

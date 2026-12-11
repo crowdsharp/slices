@@ -1,0 +1,17 @@
+{
+  "slug": "b91-squarefree-count-360",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "219",
+  "value_display": "219",
+  "notes": "A kernel-checked recursive square-divisibility test counts exactly 219 squarefree integers in [1, 360].",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aa07f4a72c9e3bb70cac298ecde00d50d87f3fa107e0461cd37adb26ce7d37e3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 219.0
+}

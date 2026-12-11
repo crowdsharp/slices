@@ -1,0 +1,17 @@
+{
+  "slug": "b91-squarefree-count-40",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26",
+  "value_display": "26",
+  "notes": "A kernel-checked recursive square-divisibility test counts exactly 26 squarefree integers in [1, 40].",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8571633ee850643c6c143893076082dcf39cf9bcbe49d3feead1c2d02e3023f3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 26.0
+}

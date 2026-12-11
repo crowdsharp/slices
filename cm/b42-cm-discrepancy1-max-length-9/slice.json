@@ -1,0 +1,17 @@
+{
+  "slug": "b42-cm-discrepancy1-max-length-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9",
+  "value_display": "9",
+  "notes": "Forces the first ten even-prefix sums to vanish and uses multiplicativity at 4, 6, 9, and 10 to obtain a contradiction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a005dc67126908c8f4d02984a05348173df485ee06d7460e6265f810b356f2e1",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b26-ktuple-singular-series-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/10000000",
+  "value_display": "1e-07 (1/10000000)",
+  "notes": "Proves the locked existential rational enclosure at width 1/10000000 by specializing the same reciprocal-square Euler-product donor used for the twin-prime constant. The triple local loss is at most 4/(p-1)^2, so a prefix at 200000000 suffices without evaluating the huge rational product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "55e42a3e3804183e9c71ecabace89e7770a785c3948b1d34ff0b1ffd8d3b1f3b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-07
+}

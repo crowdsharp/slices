@@ -1,0 +1,26 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ca/b257-cantelli-k5/ (exclude .lake/) -/
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+namespace SharpBounds
+
+/-- Cantelli One-Sided Tail Bound at k = 5σ -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  ((1 : ℝ) / (1 + (5 : ℝ) ^ 2)) ≤ C
+
+theorem target_bound : target_pred (1 / 26) := by
+  norm_num [target_pred]
+
+#print axioms target_bound
+
+end SharpBounds

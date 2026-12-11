@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-gauss-sum-modulus-sqrt",
+  "item_kind": "lemma",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Lean v4.36.0, --trust=0, standard axioms only. Reindexes the sum over representatives as the Gauss sum for the standard additive character on ZMod q and applies Mathlib’s primitive Dirichlet Gauss sum norm theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "59393745976a41514d1fdd75b906f746b604834f1564a5aef4dabd55bb90737b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper"
+}

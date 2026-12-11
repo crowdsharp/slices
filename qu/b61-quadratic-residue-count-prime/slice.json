@@ -1,0 +1,17 @@
+{
+  "slug": "b61-quadratic-residue-count-prime",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "1/2",
+  "notes": "Squaring is injective on the positive representatives up to p/2, since opposite residues cannot both lie in that interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e732df6008882e4bb0396aee8f41d0f6a17d62326c46813d14123f6081efd11",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

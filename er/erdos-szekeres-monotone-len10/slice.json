@@ -1,0 +1,17 @@
+{
+  "slug": "erdos-szekeres-monotone-len10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Color the position-value strict poset by predecessor-chain length when no increasing subsequence of length four exists. One of the three fibers has four positions and those positions decrease in value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e80cc4e63323f97f523c0b704a128c04eca674fdf10b4dff928fe5739496777e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "256125931/500000000",
-  "value_display": "0.512251862",
-  "notes": "Dirichlet convolution counts triangular rows. Two telescoping Basel-tail estimates and harmonic-number monotonicity give coefficient 1/2 for n ≥ 5. The n = 2 endpoint determines the uniform bound to the displayed precision.",
+  "value_exact": "51225186094667591/100000000000000000",
+  "value_display": "0.51225186094667591",
+  "notes": "Sharpens the prior hyperbola and Basel tail argument with a 19-term positive series for log 2 at the limiting input n = 2.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "92ae46ea676da7132aa0b1fbbc43a9555e599a688489644368f535f244b9c6a2",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "b9a9ea67fbfbe121bba9c25d13d0d8b882087105a0e916912c9eb65b1286b57f",
+  "recorded_date": "2026-12-09",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.512251862
+  "value_float": 0.512251860946676
 }

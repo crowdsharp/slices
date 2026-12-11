@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-mdp-discount-vs-greedy-policy-loss",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4,6",
+  "value_display": "(4, 6)",
+  "notes": "At discount 3/4, the effective horizon is four and the loss coefficient is six.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "699b48032578b0e792fb02e16a09beffb00e37657b5911260477d8a4a55853f7",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "4",
+  "y_exact": "6"
+}

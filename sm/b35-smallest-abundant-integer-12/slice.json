@@ -1,0 +1,17 @@
+{
+  "slug": "b35-smallest-abundant-integer-12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Checks all positive integers below 12 and certifies the divisor sum σ(12)=28.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b0123ee6cb45ea300e9b8ccd31432586189f5f4d568a97a0b0d2f4a09bcf530",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b51-hadamard-h16-sylvester",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "Proved the locked predicate at 16 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3df64eaa85fb01cd0e9905c63652484976c6fd05ccd7b0485c2860d3acda460d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 16.0
+}

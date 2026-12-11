@@ -1,0 +1,17 @@
+{
+  "slug": "b177-forgotten-q6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13824",
+  "value_display": "13824",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b55b33c5e9e2bad1c7f46a6f3bb39afbdb15ca568d3f07bc783651557805de14",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 13824.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b33-polignac-gap4-cousin-primes-le-1000",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41",
+  "value_display": "41",
+  "notes": "Structural trial division and a kernel-checked exact interval count of 41 shifted prime pairs, reusing the albenweeks finite prime-pattern method with symbolic offsets and trial-division fuel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d895c11a90b099adc7c5eb71cb17213946429af4a04d4f521d62f22396a2bd1d",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 41.0
+}

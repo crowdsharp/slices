@@ -1,0 +1,17 @@
+{
+  "slug": "b29-catalan-unique-small-box",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "50",
+  "value_display": "50",
+  "notes": "A sorted exact certificate covers all powers with bases 2 through 50 and exponents 2 through 10. Only 8 and 9 are consecutive, and their generating pairs are unique.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ec063653cb8577e71e2cc6f0f36e77e5f6aae5f3d3dcf338447e18e4817f755",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 50.0
+}

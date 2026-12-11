@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-lll-degree-vs-event-prob",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5,3125/46656",
+  "value_display": "(5, 3125/46656)",
+  "notes": "For dependency degree five, the witness z=1/6 certifies probability (1/6)(5/6)^5 = 3125/46656.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ce27eda0186c93118bc2001ec88bf0568dc8fe14e0994a138ff0c7a65533803c",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "5",
+  "y_exact": "3125/46656"
+}

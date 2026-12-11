@@ -1,0 +1,17 @@
+{
+  "slug": "doeblin-half-minorization-rate",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Subtract the common one-half minorant. Its contribution cancels for equal-mass inputs and the remaining rows have mass one half.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d0c3a548a2e04f935e677e0a7efde45fe8d40f9368ee432bb0d7ec7f1c5666e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

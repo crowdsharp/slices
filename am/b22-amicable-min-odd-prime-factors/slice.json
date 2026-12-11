@@ -1,0 +1,17 @@
+{
+  "slug": "b22-amicable-min-odd-prime-factors",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Factor reciprocal abundancies into prime-power ratios. With at most three odd primes only 3,5,r for r in {7,11,13} can remain. Kernel-checked rational interval splits exclude equality for all six unbounded exponents.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6af709ead7ff4b4d524b3353e01538af4c522cae2655c2997741680c381a6f3d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

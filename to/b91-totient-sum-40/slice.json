@@ -1,0 +1,17 @@
+{
+  "slug": "b91-totient-sum-40",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "490",
+  "value_display": "490",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 490 at 40.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "007c7170c43bc3143527814b2dacc2649b9ca34a80a3f53e32ce47f04c825546",
+  "recorded_date": "2026-12-09",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 490.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "thrackle-bipartite-planar-edge-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "The Euler and face inequalities give the factor 3/2. In the locked arithmetic model, the family V=2k+2, E=3k, F=k approaches equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ec44897c057a0b1642f61bb3c2fb252984155d3647653e4f485eb890fa336a2",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.5
+}

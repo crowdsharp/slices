@@ -1,0 +1,17 @@
+{
+  "slug": "mub-dim6-max-bases-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Five projector differences per basis have dual coefficient functionals. Their independence in the 36-dimensional complex matrix space forces at most seven bases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a29443b3d9bb400c9f70e6e558f3c1088abb04af507c960537686c26dfc6d9e3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}
