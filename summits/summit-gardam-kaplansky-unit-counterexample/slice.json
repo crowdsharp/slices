@@ -1,16 +1,16 @@
 {
   "slug": "summit-gardam-kaplansky-unit-counterexample",
   "item_kind": "summit",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
+  "notes": "Simplified reusable proof from 1147 to 1122 lines (38391 to 37787 bytes). Refactors CrowdSharp record #96 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0320676c3fa8a3af0920eef66cc5e4a44835f1000094322d1755810408c853ef",
+  "proof_sha256": "420d419f56c850f3ea7e55c58aa9ee3c89d6efa42106fe5db22c13dcabd3a612",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

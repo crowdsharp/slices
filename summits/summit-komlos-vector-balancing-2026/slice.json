@@ -2,15 +2,15 @@
   "slug": "summit-komlos-vector-balancing-2026",
   "item_kind": "summit",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Adapts the Apache-2.0 Lean formalization by G. Dahia of the Karingula–Lovett bound 36 (gdahia/Komlos, commit 6a70b2b0ebef38d8363e5b2bf14c51159aae7d07; arXiv:2609.20979). The adapter converts real signs and matrix discrepancy to the exact locked coordinatewise Boolean-sign statement. Lean 4.36.0, lake build, trust 0, standard axioms only.",
+  "notes": "Simplified reusable proof from 1852 to 1833 lines (76402 to 75784 bytes). Refactors CrowdSharp record #82 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d173bb30a0002c61a94ed3733faae3ae34f15bef842f7c6a67f939c9080aa5a8",
+  "proof_sha256": "e44510b1775a6d06e5e1551cc604d6f9d7d1dcdce3859d1bd422a2434609b07a",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

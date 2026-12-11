@@ -931,53 +931,28 @@ lemma zero_of_twice_zero : ∀ a : ℤ, a + a = 0 → a = 0 := by omega
 
 end IntegralCoordinate
 
+private theorem square_coordinates_eq_zero {g : P} (h : g * g = 1) : P.sq g = 0 := by
+  rw [sq_square] at h
+  exact congrArg Prod.fst h
+
 /-- The only element of `P` with order dividing `2` is the identity. -/
 theorem square_free : ∀ {g : P}, g * g = (1 : P) → g = (1 : P)
   | ((p, q, r), .e) => by
       intro h
-      let g : P := ((p, q, r), Q.e)
-      have hg : g * g = 1 := h
-      rw [sq_square] at hg
-      change ((p + p, q + q, r + r), Q.e) = (((0, 0, 0) : K), Q.e) at hg
-      injection hg with hk _
-      injection hk with hp hqr
-      injection hqr with hq hr
-      have hp0 := IntegralCoordinate.zero_of_twice_zero p hp
-      have hq0 := IntegralCoordinate.zero_of_twice_zero q hq
-      have hr0 := IntegralCoordinate.zero_of_twice_zero r hr
-      rw [P.one]
-      simp [hp0, hq0, hr0]
-      rfl
-  | ((p, q, r), .a) => by
-      intro h
-      let g : P := ((p, q, r), Q.a)
-      have hg : g * g = 1 := h
-      rw [sq_square] at hg
-      change ((p + p + 1, 0, 0), Q.e) = (((0, 0, 0) : K), Q.e) at hg
-      injection hg with hk _
-      injection hk with hp _
-      exact False.elim (IntegralCoordinate.odd_ne_zero p hp)
-  | ((p, q, r), .b) => by
-      intro h
-      let g : P := ((p, q, r), Q.b)
-      have hg : g * g = 1 := h
-      rw [sq_square] at hg
-      change ((0, q + q + 1, 0), Q.e) = (((0, 0, 0) : K), Q.e) at hg
-      injection hg with hk _
-      injection hk with _ hqr
-      injection hqr with hq _
-      exact False.elim (IntegralCoordinate.odd_ne_zero q hq)
-  | ((p, q, r), .c) => by
-      intro h
-      let g : P := ((p, q, r), Q.c)
-      have hg : g * g = 1 := h
-      rw [sq_square] at hg
-      change ((0, 0, r + r + 1), Q.e) = (((0, 0, 0) : K), Q.e) at hg
-      injection hg with hk _
-      injection hk with _ hqr
-      injection hqr with _ hr
-      exact False.elim (IntegralCoordinate.odd_ne_zero r hr)
-
+      have hcoords := square_coordinates_eq_zero h
+      change (p + p, q + q, r + r) = ((0, 0, 0) : K) at hcoords
+      simp only [Prod.mk.injEq] at hcoords
+      obtain ⟨hp, hq, hr⟩ := hcoords
+      rw [P.one, IntegralCoordinate.zero_of_twice_zero p hp,
+        IntegralCoordinate.zero_of_twice_zero q hq, IntegralCoordinate.zero_of_twice_zero r hr]
+  | ((p, q, r), .a) => fun h =>
+      (IntegralCoordinate.odd_ne_zero p (congrArg Prod.fst (square_coordinates_eq_zero h))).elim
+  | ((p, q, r), .b) => fun h =>
+      (IntegralCoordinate.odd_ne_zero q
+        (congrArg (fun k : K => k.2.1) (square_coordinates_eq_zero h))).elim
+  | ((p, q, r), .c) => fun h =>
+      (IntegralCoordinate.odd_ne_zero r
+        (congrArg (fun k : K => k.2.2) (square_coordinates_eq_zero h))).elim
 
 /-! ### **Step 4:** Showing square powers of torsion elements are trivial. -/
 

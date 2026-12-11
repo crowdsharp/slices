@@ -1,23 +1,6 @@
 import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.GCongr.Core
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.SplitIfs
 
 set_option maxHeartbeats 400000
 
@@ -324,8 +307,7 @@ lemma finsum_gridF_sq {N : ℕ} (hN : 0 < N) : ∑ᶠ j, gridF N j ^ 2 = 1 := by
   rw [finsum_eq_sum_of_support_subset (s := Icc (-(gridM N : ℤ)) (gridM N)) _ ?_]
   · simp_rw [gridF, div_pow, Real.sq_sqrt (gridZ_pos hN).le]
     rw [← sum_div, ← gridZ, div_self (gridZ_pos hN).ne']
-  · rw [Function.support_pow _ two_ne_zero]
-    exact support_gridF_subset N
+  · simpa only [Function.support_pow _ two_ne_zero] using support_gridF_subset N
 
 /-- `gridF N ^ 2` has total mass `1`, computed on any `Finset` containing the support of the
 translate `gridF N (· - m)`. -/
@@ -338,9 +320,8 @@ lemma sum_gridF_sub_sq {N : ℕ} (hN : 0 < N) (m : ℤ) {K : Finset ℤ}
 
 lemma sum_gridF_sq {N : ℕ} (hN : 0 < N) {K : Finset ℤ} (hK : Function.support (gridF N) ⊆ K) :
     ∑ j ∈ K, gridF N j ^ 2 = 1 := by
-  rw [← finsum_eq_sum_of_support_subset _ ?_]
-  · exact finsum_gridF_sq hN
-  · rwa [Function.support_pow _ two_ne_zero]
+  rw [← finsum_eq_sum_of_support_subset _ (by rwa [Function.support_pow _ two_ne_zero])]
+  exact finsum_gridF_sq hN
 
 /-- The squared `L²` distance between `gridF N` and its translate by `m` is at most
 `m ^ 2 / (12 * N ^ 2)`. -/

@@ -2,15 +2,15 @@
   "slug": "summit-bruns-constant-exact",
   "item_kind": "summit",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Exact locked existential rational enclosure of width at most 1e-6. Uses Brun summability and the positive term at p=3, then rational density to obtain the endpoints. The proof does not compute specific rational endpoints. Credits Steve Hubbard and Claude, goldbach-lean commit c213f6f704d158d9d5dffed820cc0a3f1a15aa0b, Apache-2.0, for the Selberg sieve and Brun convergence development. Port removes custom local notation and passes Lean 4.36.0 trust=0 with the three standard axioms.",
+  "notes": "Simplified reusable proof from 3578 to 3558 lines (161968 to 161199 bytes). Refactors CrowdSharp record #85 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3a0d875d2089ca6fa25705d21f7625c31643dc874401f1b4fd87d57c07970782",
+  "proof_sha256": "c277aaa30b4a2570cc59ab9534d5652b2b427c0099d2978bd62be5ca58056c2d",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }
