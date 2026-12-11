@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-bt-all-y-to-y50",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Restricts the assumed all-y Brun–Titchmarsh estimate to y > 50. The input estimate remains a hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "59c39b15577657922edf7c7e1c34076cbae57483f2abe4e9e499de7e0cdb5176",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
