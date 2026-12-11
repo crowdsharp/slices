@@ -1,10 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
 
 open Classical
 
@@ -22,99 +17,36 @@ private theorem explicitFilterMember (s : Finset ℕ) (P : ℕ → Prop)
   (@Finset.mem_filter ℕ P d s n).mpr h
 
 
-set_option maxHeartbeats 800000 in
+private def squareSum (xy : ℕ × ℕ) : ℕ := xy.1 ^ 2 + xy.2 ^ 2
+
+private def witnesses : List (ℕ × ℕ) :=
+  [(0, 1), (1, 1), (0, 2), (1, 2), (2, 2), (0, 3), (1, 3), (2, 3),
+   (0, 4), (1, 4), (3, 3), (2, 4), (3, 4), (1, 5), (2, 5), (4, 4),
+   (3, 5), (0, 6), (1, 6), (2, 6), (4, 5), (3, 6), (0, 7), (5, 5),
+   (4, 6), (2, 7), (3, 7), (5, 6), (0, 8), (4, 7), (2, 8), (6, 6),
+   (3, 8), (5, 7), (4, 8), (0, 9), (1, 9), (6, 7), (5, 8), (3, 9),
+   (4, 9), (7, 7), (6, 8), (1, 10), (2, 10), (5, 9), (3, 10), (7, 8),
+   (4, 10), (6, 9), (0, 11), (1, 11), (5, 10), (8, 8), (7, 9), (6, 10),
+   (4, 11), (0, 12), (8, 9), (5, 11), (2, 12), (7, 10), (3, 12), (6, 11),
+   (4, 12), (9, 9), (8, 10), (5, 12), (7, 11), (2, 13), (3, 13), (6, 12),
+   (9, 10), (8, 11), (7, 12), (5, 13), (0, 14), (1, 14), (10, 10)]
+
 theorem target_bound : target_pred (79 : ℝ) := by
+  have checked : witnesses.all (fun xy =>
+      decide (xy.1 ≤ 15 ∧ xy.2 ≤ 15 ∧ 1 ≤ squareSum xy ∧ squareSum xy ≤ 200)) =
+      true := by decide +kernel
+  have hc : (witnesses.toFinset.image squareSum).card = 79 := by decide +kernel
   unfold target_pred
   apply (Nat.cast_le (α := ℝ)).2
-  let F : Finset ℕ := ([1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25, 26, 29, 32, 34, 36, 37, 40, 41, 45, 49, 50, 52, 53, 58, 61, 64, 65, 68, 72, 73, 74, 80, 81, 82, 85, 89, 90, 97, 98, 100, 101, 104, 106, 109, 113, 116, 117, 121, 122, 125, 128, 130, 136, 137, 144, 145, 146, 148, 149, 153, 157, 160, 162, 164, 169, 170, 173, 178, 180, 181, 185, 193, 194, 196, 197, 200] : List ℕ).toFinset
-  have hc : F.card = 79 := by decide +kernel
-  calc
-    79 = F.card := hc.symm
-    _ ≤ _ := Finset.card_le_card (by
-      intro n hn
-      simp only [F, List.mem_toFinset, List.mem_cons, List.not_mem_nil, or_false] at hn
-      rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      all_goals apply explicitFilterMember
-      all_goals refine ⟨by norm_num, ?_⟩
-      · exact ⟨0,by norm_num,1,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,1,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,2,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,2,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,2,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,3,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,3,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,3,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,4,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,4,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,3,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,4,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,4,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,5,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,5,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,4,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,5,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,5,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,5,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,6,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨7,by norm_num,7,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨7,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨8,by norm_num,8,by norm_num,by norm_num⟩
-      · exact ⟨7,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨8,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨7,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨4,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨9,by norm_num,9,by norm_num,by norm_num⟩
-      · exact ⟨8,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨7,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨2,by norm_num,13,by norm_num,by norm_num⟩
-      · exact ⟨3,by norm_num,13,by norm_num,by norm_num⟩
-      · exact ⟨6,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨9,by norm_num,10,by norm_num,by norm_num⟩
-      · exact ⟨8,by norm_num,11,by norm_num,by norm_num⟩
-      · exact ⟨7,by norm_num,12,by norm_num,by norm_num⟩
-      · exact ⟨5,by norm_num,13,by norm_num,by norm_num⟩
-      · exact ⟨0,by norm_num,14,by norm_num,by norm_num⟩
-      · exact ⟨1,by norm_num,14,by norm_num,by norm_num⟩
-      · exact ⟨10,by norm_num,10,by norm_num,by norm_num⟩)
+  refine hc.ge.trans (Finset.card_le_card ?_)
+  intro n hn
+  obtain ⟨xy, hxy, rfl⟩ := Finset.mem_image.mp hn
+  obtain ⟨hx, hy, hlo, hhi⟩ :=
+    of_decide_eq_true (List.all_eq_true.mp checked xy (List.mem_toFinset.mp hxy))
+  exact explicitFilterMember _ _ _ _ ⟨Finset.mem_Icc.mpr ⟨hlo, hhi⟩,
+    xy.1, Finset.mem_Icc.mpr ⟨Nat.zero_le _, hx⟩,
+    xy.2, Finset.mem_Icc.mpr ⟨Nat.zero_le _, hy⟩, rfl⟩
+
 end SharpBounds
 
 set_option pp.fullNames true in

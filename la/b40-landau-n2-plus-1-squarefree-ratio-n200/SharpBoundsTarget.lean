@@ -5,10 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/la/b40-landau-n2-plus-1-squarefree-ratio-n200/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Squarefree
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds

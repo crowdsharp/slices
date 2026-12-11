@@ -1,4 +1,3 @@
-import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Int.Interval
 
 set_option maxHeartbeats 400000

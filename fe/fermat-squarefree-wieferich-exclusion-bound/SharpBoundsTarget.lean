@@ -19,6 +19,11 @@ namespace SharpBounds
 def FermatSquarefreeWieferichExclusionBound (C : ℝ) : Prop :=
   ∀ (m p : ℕ), Nat.Prime p → (p : ℝ) ≤ C → ¬ ((p ^ 2) ∣ (2 ^ (2 ^ m) + 1))
 
+private theorem pow_two_succ_of_add_eq_zero {R : Type*} [Ring R] {x : R} {m : ℕ}
+    (h : x ^ (2 ^ m) + 1 = 0) : x ^ (2 ^ (m + 1)) = 1 := by
+  rw [pow_succ (2 : ℕ), pow_mul, eq_neg_of_add_eq_zero_left h]
+  simp
+
 private theorem fermat_square_reduction (m p : ℕ) (hp : Nat.Prime p)
     (h : p^2 ∣ 2^(2^m)+1) :
     (2^(m+1) ∣ p-1) ∧ (p^2 ∣ 2^(p-1)-1) := by
@@ -28,35 +33,29 @@ private theorem fermat_square_reduction (m p : ℕ) (hp : Nat.Prime p)
   have hcast : (2 : ZMod p)^(2^m) + 1 = 0 := by
     simpa only [Nat.cast_add, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using
       (ZMod.natCast_eq_zero_iff _ _).mpr hsmall
-  have hp2 : p ≠ 2 := by
-    intro he
-    subst p
-    rw [show (2 : ZMod 2) = 0 from ZMod.natCast_self 2, zero_pow (pow_ne_zero _ (by decide : (2:ℕ) ≠ 0)), zero_add] at hcast
-    exact one_ne_zero hcast
   have h2nz : (2 : ZMod p) ≠ 0 := by
     intro h2
     rw [h2, zero_pow (pow_ne_zero _ (by decide : (2:ℕ) ≠ 0)), zero_add] at hcast
     exact one_ne_zero hcast
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    exact h2nz (ZMod.natCast_self 2)
   have hP : (2 : ZMod p)^(2^m) = -1 := eq_neg_of_add_eq_zero_left hcast
   have hn : (2 : ZMod p)^(2^m) ≠ 1 := by
     intro hh
     rw [hP, ZMod.neg_one_eq_one_iff] at hh
     exact hh.elim hp.ne_one hp2
   have hOrd : orderOf (2 : ZMod p) = 2^(m+1) :=
-    orderOf_eq_prime_pow hn (by rw [pow_succ (2 : ℕ), pow_mul, hP]; simp)
+    orderOf_eq_prime_pow hn (pow_two_succ_of_add_eq_zero hcast)
   have hd := ZMod.orderOf_dvd_card_sub_one h2nz
   rw [hOrd] at hd
   refine ⟨hd, ?_⟩
   have hcast' : (2 : ZMod (p^2))^(2^m) + 1 = 0 := by
     simpa only [Nat.cast_add, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using
       (ZMod.natCast_eq_zero_iff _ _).mpr h
-  have hP' : (2 : ZMod (p^2))^(2^m) = -1 := eq_neg_of_add_eq_zero_left hcast'
-  have hb : (2 : ZMod (p^2))^(2^(m+1)) = 1 := by
-    rw [pow_succ (2 : ℕ), pow_mul, hP']
-    simp
   have h' : (2 : ZMod (p^2))^(p-1) = 1 := by
     obtain ⟨k,hk⟩ := hd
-    rw [hk,pow_mul,hb,one_pow]
+    rw [hk, pow_mul, pow_two_succ_of_add_eq_zero hcast', one_pow]
   have hm : 1 ≡ 2^(p-1) [MOD p^2] := by
     apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
     simpa only [Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using h'.symm

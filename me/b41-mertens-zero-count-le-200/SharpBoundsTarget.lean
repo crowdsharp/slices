@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/me/b41-mertens-zero-count-le-200/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 

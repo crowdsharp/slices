@@ -1,8 +1,17 @@
 {
+  "slug": "lpf-telescoping-stage1",
+  "item_kind": "constant",
   "contributor": "albenweeks",
-  "recorded_date": "2026-12-04",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
   "value_exact": "-2/3",
-  "value_float": -0.6666666666666666,
+  "value_display": "-0.666667 (-2/3)",
+  "notes": "Simplified reusable proof from 121 to 119 lines (4829 to 4744 bytes). Refactors CrowdSharp record #91 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "63d4a9372e6a30d39fdf955220193bc851196e712449c8cfe7654d3deacbaf47"
+  "proof_sha256": "7c3748ff7c4296fe9021dae9883f4da20099ba38ad930934909f003819e1243d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": -0.6666666666666666
 }

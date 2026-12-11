@@ -3,7 +3,6 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit OR PR to https://github.com/crowdsharp/slices under slices/lemmas/theorem-euclid-euler-even-perfect/ -/
 
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.LucasLehmer
 import Mathlib.Tactic.NormNum.Prime
 
