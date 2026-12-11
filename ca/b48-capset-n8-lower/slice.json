@@ -1,0 +1,17 @@
+{
+  "slug": "b48-capset-n8-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "512",
+  "value_display": "512",
+  "notes": "Locally kernel-checked distinctness and every pair completion for the published 512-point witness. Coordinate source: https://github.com/google-deepmind/funsearch/blob/main/cap_set/n8_size512.txt",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "828e521cd01d9dade79566e8b447843e58134b5538279d4e7aaec4b835c76fec",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 512.0
+}
