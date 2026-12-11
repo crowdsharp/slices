@@ -1,0 +1,17 @@
+{
+  "slug": "cassini-fibonacci-unit-determinant",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Derives exact absolute value one for every positive index by the Fibonacci recurrence and the alternating sign identity. Lean 4.36, Lake and trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0b04647dccc9cffd38c7c83429cd812107e5afa2163c482d2a4461a11351e660",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b37-romanoff-offdiag-collision-energy-x1024-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1861/512",
+  "value_display": "3.63477 (1861/512)",
+  "notes": "Certifies the exact off-diagonal collision count of 3722. Lean verifies the prime table by structural trial division, checks the ten exponent rows by reflexivity, and connects the resulting counts directly to the locked filter. Lake build and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f5f5932ad7751e38f4556c9a44d17715d85959b267d7a94aa575523b24bd9643",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.634765625
+}

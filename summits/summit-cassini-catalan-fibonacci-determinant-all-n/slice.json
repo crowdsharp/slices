@@ -1,0 +1,16 @@
+{
+  "slug": "summit-cassini-catalan-fibonacci-determinant-all-n",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the Cassini sign recurrence by induction on the positive Fibonacci index, and uses Mathlib Nat.fib_coprime_fib_succ for the consecutive coprimality conjunct. Lake and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "11451e7817e677f5042e681f594a2f0db6d9ae29c6091a8e1647a4fa27cfa61f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
