@@ -1,13 +1,7 @@
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 
 open Classical
 
