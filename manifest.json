@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:47:33Z",
-  "manifest_sha256": "776c3afe82d06777fc754b3391b73d05578d3a6b3f892eb6611255e49acc3b79",
+  "generated_at": "2026-12-11T22:49:23Z",
+  "manifest_sha256": "12d2fa46760b01c8922552b8bbf22bac155b973ebec18cbcd433cd87a4471ee6",
   "slice_count": 12053,
   "summit_slice_count": 2,
   "slices": {
@@ -147067,7 +147067,7 @@
     },
     "b38-zeta2-logarithmic-derivative-euler-97-lower": {
       "rel_dir": "ze/b38-zeta2-logarithmic-derivative-euler-97-lower",
-      "sha256": "c615946bbe64d3b69580892e31f8d9fdf2dfc1c2b4f055f2a7e34d43507192e2",
+      "sha256": "332ea23e2606c617e3dd0ca5c151ad7bc800adba678a02aaa06059cd57e2f434",
       "value_exact": "11201369/20000000",
       "value_float": 0.56006845,
       "value_display": "0.56007 (11201369/20000000)",
@@ -147077,13 +147077,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 436,
-      "source_kb": 26.58,
+      "line_count": 195,
+      "source_kb": 12.35,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 11201369/20000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 425 to 184 lines (23178 to 8564 bytes). Refactors CrowdSharp record #32411 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b380-johnson-k4-edges-n10": {
       "rel_dir": "b3/b380-johnson-k4-edges-n10",
