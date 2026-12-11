@@ -1,0 +1,16 @@
+{
+  "slug": "summit-discrete-cheeger-conductance",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Credits ChubbyChaCha for the CrowdSharp cone Rayleigh, truncation and sweep Cauchy-Schwarz proofs. This revision keeps one summit namespace and makes the reused declarations private. The finite co-area argument decreases support by removing its minimum positive level. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd018db7e02b057ffd2cd9a13980c5614624285673c76c00e84172339b222ded",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

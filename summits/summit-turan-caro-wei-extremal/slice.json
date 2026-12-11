@@ -1,0 +1,16 @@
+{
+  "slug": "summit-turan-caro-wei-extremal",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Reuses the accepted Caro–Wei and harmonic-to-Turán lemmas by albenweeks. Proves the exact complement degree and ordered edge-count identities, then applies Caro–Wei to the complement. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c44b67762c4bdeed4f8f235a2242a5e5d57ff1b2fe3ac24515a31ca006273e5d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

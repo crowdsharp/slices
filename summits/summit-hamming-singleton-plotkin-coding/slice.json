@@ -1,0 +1,16 @@
+{
+  "slug": "summit-hamming-singleton-plotkin-coding",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Reuses the accepted CrowdSharp Singleton puncturing and Plotkin distance-sum proofs by ChubbyChaCha. Translates the real Plotkin estimate back to the locked natural subtraction under n < 2d. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5f8c3675bdd59163b3cd1110ce404e6a9fee03e3f9f90d1e35e78455bb63d419",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

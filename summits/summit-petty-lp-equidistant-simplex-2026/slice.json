@@ -1,0 +1,16 @@
+{
+  "slug": "summit-petty-lp-equidistant-simplex-2026",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Reuses the CrowdSharp Schoenberg squared-distance identity by ChubbyChaCha. A zero-sum affine dependence yields the negative sum of squared coefficients, forcing all coefficients to vanish and giving m ≤ d + 1. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "948b121fe18c349ea24029a91097cb0b3b15445b4a20cfa52f93ab9fab63dcbb",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

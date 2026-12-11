@@ -1,0 +1,17 @@
+{
+  "slug": "b26-carmichael-3prime-korselt-min",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "561",
+  "value_display": "561",
+  "notes": "Kernel-checked exact Korselt witness; where the lock requires minimality, each smaller candidate is excluded by a prime, a repeated prime factor, or a Korselt divisibility counterexample.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "42a0c1a6ef69c432d083cabd9aab52fe946612e3ec512bf54677b86177a1e206",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 561.0
+}

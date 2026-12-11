@@ -1,0 +1,17 @@
+{
+  "slug": "b22-carmichael-smallest-561",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "561",
+  "value_display": "561",
+  "notes": "Kernel-checked exact Korselt witness; where the lock requires minimality, each smaller candidate is excluded by a prime, a repeated prime factor, or a Korselt divisibility counterexample.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7aab9b7d1e73de6969bd68504027d6310c371c649d01a5f463469bb008388f2c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 561.0
+}
