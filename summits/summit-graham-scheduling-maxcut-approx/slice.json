@@ -1,0 +1,16 @@
+{
+  "slug": "summit-graham-scheduling-maxcut-approx",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Uses the critical job load for the scheduling estimate and pairs Boolean cuts by one-bit flips to show that the average cut attains half the off-diagonal weight. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "87ce3a9d0e50461452fda90b99174ae6f05a388019ef946a47ba017d7a1963a7",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

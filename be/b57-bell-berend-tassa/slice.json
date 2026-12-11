@@ -1,0 +1,17 @@
+{
+  "slug": "b57-bell-berend-tassa",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7918392971/10000000000",
+  "value_display": "0.79184 (7918392971/10000000000)",
+  "notes": "Dobinski’s sum is reduced to exact finite Stirling numbers for n=1 through 14. Exponential tilting at t=(2/3)log(n+1) handles every n>=15, yielding C=7918392971/10000000000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a086976b345a0837b039e6c6ab9dc88f310cc18fe7a0acc3076a89f737b37408",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7918392971
+}

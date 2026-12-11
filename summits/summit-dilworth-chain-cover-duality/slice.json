@@ -1,0 +1,16 @@
+{
+  "slug": "summit-dilworth-chain-cover-duality",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact Erdos-Szekeres statement by assigning longest nondecreasing and strictly decreasing ending lengths. Its two heights would inject ab+1 indices into Fin a times Fin b if both desired subsequences were absent. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50daa318bd1469b263402c3bc26e9a500da5479ad373b8041a7bf52a7cf54fb1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

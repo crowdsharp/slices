@@ -1,0 +1,16 @@
+{
+  "slug": "summit-fano-data-processing-converses",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves a finite log-sum inequality from Real.log_le_sub_one_of_pos. Applies it columnwise for data processing, and to the distribution outside the distinguished symbol for the entropy bound. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ac6077865cc606e90e9882dc10144d7605c5e94aaabce34171210c78604f66d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
