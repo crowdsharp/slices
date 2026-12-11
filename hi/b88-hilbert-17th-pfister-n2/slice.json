@@ -1,0 +1,17 @@
+{
+  "slug": "b88-hilbert-17th-pfister-n2",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Port of LordMike et al.'s Hilbert 17 assembly (open-math-agents PR 4885) and Anatolii Horodnyk's Pfister bound (lean-fc-proofs a25a41b), with a checked fixed-length specialization and shared-denominator argument.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3be9af8e79574b08efbf45111d9fcba515a04c3758e59ae918ffd96187ec0cb0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}
