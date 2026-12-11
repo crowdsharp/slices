@@ -1,0 +1,17 @@
+{
+  "slug": "b67-onsager-2d-ising-tc",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "453837/200000",
+  "value_display": "2.26918 (453837/200000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3155d87e65add1f2036b136a708c44b873d87988402f4745d4eb46fcc01f2814",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.269185
+}
