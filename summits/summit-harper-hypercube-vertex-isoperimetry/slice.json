@@ -2,15 +2,15 @@
   "slug": "summit-harper-hypercube-vertex-isoperimetry",
   "item_kind": "summit",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Proves the exact Boolean-function Hamming-ball isoperimetric lock. The support bijection transports the closed neighborhood to finite subsets. A fiberwise binomial count and the simplicial-order argument then apply full Harper. Credits Alexey Milovanov, LeanPool BooleanIsoperimetry, Apache-2.0. Checked in Lean 4.36.0 with trust=0 and only the standard axioms.",
+  "notes": "Simplified reusable proof from 10059 to 10026 lines (477792 to 476513 bytes). Refactors CrowdSharp record #88 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "061f9d23b168a40f0573f629940823320f937adeb0d92256b081abb8f20a232d",
+  "proof_sha256": "59e8625c6749cc2b65fb3f61228cbfcb51495f8bc97fa722a09e2f085eca7f46",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

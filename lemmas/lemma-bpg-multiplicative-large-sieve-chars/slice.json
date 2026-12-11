@@ -2,15 +2,15 @@
   "slug": "lemma-bpg-multiplicative-large-sieve-chars",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Reuses the verified frenzyMath/FormalPantheon Bombieri–Vinogradov primitive-twist second moment, then identifies positive-modulus intervals and the primitive subtype with the exact locked filtered Finset. Lean 4.36.0 trust-zero; standard axioms.",
+  "notes": "Simplified reusable proof from 8893 to 8737 lines (381553 to 374757 bytes). Refactors CrowdSharp record #2935 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bbe9d0fe31200450a95ede7832f27d5b00ef9c35e8f8519795a963efa17704a5",
+  "proof_sha256": "541ddd5ad5caf46311084660f5450352ea76fab2db1d2b7dbe68aa060dbd5d37",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

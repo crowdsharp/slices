@@ -1,23 +1,6 @@
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Multiplicity
-import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.NumberTheory.AbelSummation
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.Primorial
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Order.DenselyOrdered
 /- Source: JacobsthalFormal.PrimeChebyshevV28, EulerCellRH / JacobsthalFormal. -/
 section
 set_option autoImplicit false
@@ -2528,7 +2511,7 @@ theorem support_loglog_hasDeriv {t B : ℝ} (ht : 1 < t) :
     HasDerivAt (fun x : ℝ => Real.log (Real.log x)+B) (1/(t*Real.log t)) t := by
   have ht0 : 0 < t := by linarith
   have hL : 0 < Real.log t := Real.log_pos ht
-  convert ((Real.hasDerivAt_log ht0.ne').log hL.ne').add_const B using 1 <;> field_simp <;> ring
+  convert ((Real.hasDerivAt_log ht0.ne').log hL.ne').add_const B using 1 <;> field_simp
 
 theorem support_loglog_deriv_continuous {a b B : ℝ} (ha : 1 < a) :
     ContinuousOn (deriv (fun x : ℝ => Real.log (Real.log x)+B)) (Set.Icc a b) := by

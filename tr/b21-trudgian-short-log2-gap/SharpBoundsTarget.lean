@@ -1,49 +1,12 @@
-import Mathlib.NumberTheory.LSeries.Dirichlet
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.NatFactorial
-import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.NumberTheory.AbelSummation
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.PSeries
 import Mathlib.NumberTheory.EulerProduct.Basic
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Tactic.GCongr
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.MellinInversion
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Sqrt
 import Mathlib.Data.Nat.Prime.Int
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Tactic.IntervalCases
 
 set_option maxHeartbeats 400000
 
@@ -403,7 +366,7 @@ theorem support_loglog_hasDeriv {t B : ℝ} (ht : 1 < t) :
     HasDerivAt (fun x : ℝ => Real.log (Real.log x)+B) (1/(t*Real.log t)) t := by
   have ht0 : 0 < t := by linarith
   have hL : 0 < Real.log t := Real.log_pos ht
-  convert ((Real.hasDerivAt_log ht0.ne').log hL.ne').add_const B using 1 <;> field_simp <;> ring
+  convert ((Real.hasDerivAt_log ht0.ne').log hL.ne').add_const B using 1 <;> field_simp
 
 theorem support_loglog_deriv_continuous {a b B : ℝ} (ha : 1 < a) :
     ContinuousOn (deriv (fun x : ℝ => Real.log (Real.log x)+B)) (Set.Icc a b) := by
@@ -1079,7 +1042,7 @@ theorem zetaMangoldtWeight_le_power {σ : ℝ} (hσ : 1 < σ) (n : ℕ) :
     _ = (2/(σ-1))*(n : ℝ)^(-((σ+1)/2)) := by
       rw [div_right_comm, ← Real.rpow_sub hnR]
       rw [show (σ-1)/2-σ = -((σ+1)/2) by ring]
-      field_simp <;> ring
+      field_simp
 
 /-- A fully explicit logarithmic-derivative bound, uniform over every height. -/
 theorem zetaNegativeLogDerivative_norm_upper {s : ℂ} (hs : 1 < s.re) :
@@ -1101,7 +1064,7 @@ theorem zetaNegativeLogDerivative_norm_upper {s : ℂ} (hs : 1 < s.re) :
   rw [hratio] at hbound
   convert hbound using 1
   rw [pow_two]
-  field_simp [hden] <;> ring
+  field_simp [hden]
 
 end
 end JacobsthalFormal
@@ -1395,7 +1358,7 @@ theorem zeta_sub_pole_norm_bound {s : ℂ} (hs : 0 < s.re) (hne : s ≠ 1) :
   rw [zetaPoleRemoved, Function.update_of_ne hne] at h
   have hden : s-1 ≠ 0 := sub_ne_zero.mpr hne
   have he : (s-1)*(riemannZeta s-1/(s-1)) = (s-1)*riemannZeta s-1 := by
-    field_simp <;> ring
+    field_simp
   rw [← he, norm_mul, mul_assoc] at h
   exact (mul_le_mul_iff_right₀ (norm_pos_iff.mpr hden)).mp h
 
@@ -1991,7 +1954,7 @@ theorem hasDerivAt_pow_logCoeff {f : ℂ → ℂ} {z d : ℂ}
   | zero => simp
   | succ n =>
     simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, pow_succ]
-    field_simp <;> ring
+    field_simp
 
 /-- Exact logarithmic derivative of a finite product of powered analytic factors. -/
 theorem finiteProduct_pow_logDerivative {ι : Type*} (S : Finset ι)
@@ -2025,7 +1988,7 @@ theorem logDerivative_mul {f g : ℂ → ℂ} {z : ℂ}
       deriv f z/f z + deriv g z/g z := by
   change deriv (f * g) z / (f z * g z) = _
   rw [deriv_mul hf hg]
-  field_simp <;> ring
+  field_simp
 
 /-- A complete finite zero factorization gives an exact partial-fraction identity. -/
 theorem logDerivative_of_finite_factor {f g : ℂ → ℂ} (S : Finset ℂ) (m : ℂ → ℕ)
@@ -2420,7 +2383,7 @@ private theorem JacobsthalFormal_DiskPrimitiveV224_integrated_monomial_hasDeriv 
   · funext w
     rfl
   · simp only [id_eq, Nat.add_sub_cancel, mul_one, Nat.cast_add, Nat.cast_one]
-    field_simp [hn] <;> ring
+    field_simp [hn]
 
 /-- Integration of the series is justified on every smaller disk by uniform
 summable bounds on the derivatives and convergence at the center. -/
@@ -3788,7 +3751,7 @@ theorem zetaPerronFunction_residue_one {x : ℝ} (hx : 0 < x) :
   filter_upwards [he.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with s hsn hs
   have hs' : s ≠ 1 := hs
   rw [zetaPerronFunction_pole_decomposition hx hs' hsn]
-  field_simp [sub_ne_zero.mpr hs'] <;> ring
+  field_simp [sub_ne_zero.mpr hs']
 
 end
 end JacobsthalFormal
@@ -3964,7 +3927,7 @@ private theorem JacobsthalFormal_RectanglePoleIntegralV224_verticalPolePrimitive
     have hd := JacobsthalFormal_RectanglePoleIntegralV224_vertical_ne_zero hr t
     dsimp [perronVertical] at hd
     field_simp [hrC, hqC, hd]
-    <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    <;> ring_nf <;> simp [Complex.I_sq]
 
 /-- The imaginary logarithm terms cancel at the symmetric endpoints. -/
 theorem rectanglePole_vertical_integral {r : ℝ} (hr : r ≠ 0) (T : ℝ) :
@@ -4370,7 +4333,7 @@ theorem smoothedPerronKernel_norm_bound {σ x : ℝ} (hσ : 1 ≤ σ) (hx : 0 < 
   calc
     (2*Real.pi)⁻¹ * ‖∫ t : ℝ, smoothedPerronMultiplier σ x t‖ ≤
       (2*Real.pi)⁻¹ * (x^σ*Real.pi) := mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = x^σ/2 := by field_simp <;> ring
+    _ = x^σ/2 := by field_simp
 
 def zetaSmoothedPerronTruncated (σ x T : ℝ) : ℂ :=
   ((2*Real.pi : ℝ)⁻¹ : ℂ) * ∫ t in -T..T, zetaSmoothedPerronIntegrand σ x t
@@ -4388,7 +4351,7 @@ theorem zetaSmoothedPerron_truncation_bound {σ x T : ℝ}
   calc
     _ ≤ (2*Real.pi)⁻¹ * (2*((∑' n, zetaMangoldtWeight σ n)*x^σ)/T) :=
       mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 /-- The weighted kernel series is absolutely convergent, not only conditionally summable. -/
 theorem zetaSmoothedPerron_kernel_series_summable_norm {σ x : ℝ}
@@ -4408,7 +4371,7 @@ theorem zetaSmoothedPerron_kernel_series_summable_norm {σ x : ℝ}
   calc
     _ ≤ (2*Real.pi)⁻¹ * ((zetaMangoldtWeight σ n*x^σ)*Real.pi) :=
       mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 /-- The truncation bound with an entirely explicit coefficient. -/
 theorem zetaSmoothedPerron_truncation_explicit {σ x T : ℝ}
@@ -4707,7 +4670,7 @@ theorem perronComplexMultiplier_norm_bound_half {x a : ℝ}
   calc
     _ ≤ x^a/((1+t^2)/4) := div_le_div_of_nonneg_left
       (Real.rpow_nonneg hx.le _) (by positivity) (perronVertical_denominator_norm_lower_half ha t)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 theorem perronComplexMultiplier_norm_bound_height {x σ r t : ℝ}
     (hx : 1 ≤ x) (hr : r ≤ σ) (ht : t ≠ 0) :
@@ -4888,7 +4851,7 @@ theorem zetaPerronHorizontalCorrection_norm_bound {x σ T : ℝ}
   calc
     _ ≤ (2*Real.pi)⁻¹*(2*((σ-zetaContourLeft T)*x^σ*(1/T+zetaContourBound T)/T^2)) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 /-- A fully explicit error budget with free finite-height contour parameters. -/
 def smoothedMangoldtContourError (σ x T : ℝ) : ℝ :=
@@ -5448,7 +5411,7 @@ theorem integratedMangoldtSum_error {x : ℝ} (hx : Real.exp 1 ≤ x) :
   have hx0 : 0 < x := (Real.exp_pos 1).trans_le hx
   have he : integratedMangoldtSum x-x^2/2 = x^2*(smoothedMangoldtSum x/x-1/2) := by
     rw [integratedMangoldtSum_eq_mul_smoothed hx0]
-    field_simp <;> ring
+    field_simp
   rw [he, abs_mul, abs_of_nonneg (sq_nonneg x)]
   exact mul_le_mul_of_nonneg_left (smoothedMangoldtSum_decay_bound hx) (sq_nonneg x)
 
@@ -5473,13 +5436,13 @@ theorem mangoldtSummatory_unsmoothed_bounds {x h : ℝ}
         (x-h)^2*smoothedMangoldtDecayBound (x-h))/h =
         (h*x-h^2/2-(x^2*smoothedMangoldtDecayBound x+
           (x-h)^2*smoothedMangoldtDecayBound (x-h)))/h := by
-      field_simp <;> ring
+      field_simp
     rw [he]
     apply (div_le_iff₀ hh).mpr
     nlinarith only [hsL, he0.1, heL.2]
   · have he : x+h/2+((x+h)^2*smoothedMangoldtDecayBound (x+h)+x^2*smoothedMangoldtDecayBound x)/h =
         (h*x+h^2/2+((x+h)^2*smoothedMangoldtDecayBound (x+h)+x^2*smoothedMangoldtDecayBound x))/h := by
-      field_simp <;> ring
+      field_simp
     rw [he]
     apply (le_div_iff₀ hh).mpr
     nlinarith only [hsU, heU.2, he0.1]
@@ -5552,7 +5515,7 @@ theorem mangoldtSummatory_proportional_error {θ x : ℝ}
   apply hb.trans_eq
   unfold mangoldtUnsmoothingError mangoldtProportionalError
   rw [hm, hp]
-  field_simp <;> ring
+  field_simp
 
 /-- For each fixed proportional window, its analytic error tends to zero. -/
 theorem mangoldtProportionalError_tendsto_zero {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) :
