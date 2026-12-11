@@ -1,0 +1,16 @@
+{
+  "slug": "summit-chebyshev-korkine-monotone-sum-all-n",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Uses the verified double-difference Korkine identity and sums its pointwise nonnegative terms. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "466eb6293a62ce42dd21f4eac858ff2cb8a472a7b1771b733008d11322a0e09b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
