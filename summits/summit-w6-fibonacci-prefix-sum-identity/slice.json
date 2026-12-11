@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w6-fibonacci-prefix-sum-identity",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact Fibonacci prefix-sum identity for all natural indices, using induction and the Mathlib Fibonacci recurrence. Lake build and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9b153759ccce56761841b4dc91f86fb9e9e64cb0b99bda36e5111f53c4082c98",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

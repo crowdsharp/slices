@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w6-galileo-odd-sum-squares",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact all-index sum of consecutive odd integers by induction using the square gnomon identity. Lake build and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a32461d2599af319ee5a8f1a14b3f0382d88662f2cef514fd4dfa5bdfa0a85db",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

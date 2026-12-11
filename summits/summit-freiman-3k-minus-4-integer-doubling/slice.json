@@ -1,0 +1,16 @@
+{
+  "slug": "summit-freiman-3k-minus-4-integer-doubling",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Lighter retry of record 225. The original exact source passed Lean 4.36 fresh-kernel replay locally. This version puts the locked predicate first, replaces a heavy dependency with the accepted CrowdSharp ordered integer sumset lemma, and preserves the full theorem. Credits Mantas Bakšys and Yaël Dillies, Apache-2.0 misc-yd commit f2f1d413b681dfd7a0f0e8481aee3ab7e0bae7ba for Kneser. Lake and trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e69c34f7b2f858e4e690348fcfba06dbf202fec336b357ad3076b58461fa1f3e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
