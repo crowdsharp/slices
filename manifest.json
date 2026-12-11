@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:54:58Z",
-  "manifest_sha256": "78c1741655eef8f9e8a92bfaa33ac43b14c2f341a38d2c1783439dc8105bb7f0",
-  "slice_count": 11881,
+  "generated_at": "2026-12-11T17:01:09Z",
+  "manifest_sha256": "fbaefb006f50828e88c34cc5c72fd9b15a1a1e8d7a7fb3fce104b228191ec1eb",
+  "slice_count": 11886,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237619,6 +237619,106 @@
       "lean_file_count": 2,
       "line_count": 88,
       "source_kb": 7.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b30-mersenne-composite-m11-factor": {
+      "rel_dir": "me/b30-mersenne-composite-m11-factor",
+      "sha256": "7ec9893adac122a9920b04be7309987283c66a0abb95e34bf85fcec9acc0b014",
+      "value_exact": "23",
+      "value_float": 23.0,
+      "value_display": "23",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b24-mersenne-wagstaff-lpw-const": {
+      "rel_dir": "me/b24-mersenne-wagstaff-lpw-const",
+      "sha256": "30d4cadcbd4920c455ccaf82c767235d2209081f54957f6829718c23d89afbd4",
+      "value_exact": "1/10000000000",
+      "value_float": 1e-10,
+      "value_display": "1e-10 (1/10000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.98,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked existential rational bracket follows by density of the rationals and the Mathlib Euler–Mascheroni limit. The proof verifies existence of the bracket at the submitted width."
+    },
+    "b24-mersenne-prime-exponent-prime": {
+      "rel_dir": "me/b24-mersenne-prime-exponent-prime",
+      "sha256": "42df5e8da248811be538ff1915d5e6cc577c76850b6111e1b492d8ac1a82b69f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 78,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b30-mersenne-first-8-exponents": {
+      "rel_dir": "me/b30-mersenne-first-8-exponents",
+      "sha256": "7344f129a2d288cf34db8748a4b38f4d99d4798b86ad8bf983adb0d898222a6c",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 60,
+      "source_kb": 5.82,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b26-mersenne-divisor-mod-2p": {
+      "rel_dir": "me/b26-mersenne-divisor-mod-2p",
+      "sha256": "ac69ebd82c627e7d3696f5ee30c69ca95f5288de27a45d7d1b528d9b7f40c0b6",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 83,
+      "source_kb": 6.65,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
