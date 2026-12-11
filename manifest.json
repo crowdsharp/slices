@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T17:12:02Z",
-  "manifest_sha256": "86cfe828012aa5249459472c44d29aae78956ed27c104b8de6306eb32f3c788d",
-  "slice_count": 11893,
+  "generated_at": "2026-12-11T17:17:11Z",
+  "manifest_sha256": "ab308d339203f6c2a40afef17dd3fad7b6f93ccd5fd5673a5fe9f0a78fffdca3",
+  "slice_count": 11897,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237859,6 +237859,86 @@
       "lean_file_count": 2,
       "line_count": 42,
       "source_kb": 5.04,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b57-derangement-ratio-e": {
+      "rel_dir": "de/b57-derangement-ratio-e",
+      "sha256": "ec202b0c58e83775c08f8307eab2887075bc9953cba3b2c219de0db89d0aaabf",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.68,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b57-stirling2-s6-3": {
+      "rel_dir": "st/b57-stirling2-s6-3",
+      "sha256": "278cd4b89f3f4e5b6780a319346e13847b36b168d86844d0fb42ede35dd3d33c",
+      "value_exact": "90",
+      "value_float": 90.0,
+      "value_display": "90",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 103,
+      "source_kb": 7.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b57-stirling2-s5-3": {
+      "rel_dir": "st/b57-stirling2-s5-3",
+      "sha256": "a6dba8617802ec2d2d08a14b61dfdcef913561af86d9d7b8d3a682ee4c89a3bc",
+      "value_exact": "25",
+      "value_float": 25.0,
+      "value_display": "25",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 103,
+      "source_kb": 7.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b57-erdos-szekeres-monotone": {
+      "rel_dir": "er/b57-erdos-szekeres-monotone",
+      "sha256": "1ae05c46f619770b131b0c3db6cac216354f9d04e91bee5e8ef0fcb100437a32",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 149,
+      "source_kb": 9.88,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
