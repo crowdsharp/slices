@@ -4,14 +4,8 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/kl/b44-kloosterman-weil-p13-normalized-max/ (exclude .lake/) -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -47,7 +41,7 @@ private theorem startBound (r : ℕ) (hr : r≤6) (c : ℝ)
   have hB' := abs_sub_le (Real.cos (smallRat r)) (1-(smallRat r)^2/2) c
   linarith only [hB,hB',hL,hT,hP,hrnd,hxπ]
 
-private theorem dblAt (x : ℝ) (k : ℕ) (c d : ℝ) {e : ℝ}
+private theorem dblAt (x : ℝ) (k : ℕ) {c : ℝ} (d : ℝ) {e : ℝ}
     (h : |Real.cos ((2 : ℝ)^k*x)-c| ≤ e) (hc : |c| ≤ 1)
     (hd : |(2*c^2-1)-d| ≤ 1/1000000000000) :
     |Real.cos ((2 : ℝ)^(k+1)*x)-d| ≤ 4*e+1/1000000000000 := by
@@ -68,52 +62,29 @@ private theorem dblAt (x : ℝ) (k : ℕ) (c d : ℝ) {e : ℝ}
   exact (abs_sub_le (Real.cos (2*t)) (2*c^2-1) d).trans (add_le_add hSmall hd)
 
 private theorem certified0 : |Real.cos (angle 0) - (1000000000000/1000000000000 : ℝ)| ≤ 1/50000 := by
-  have h₀ := startBound 0 (by decide) (1000000000000/1000000000000 : ℝ) (by norm_num [smallRat])
-  have h0 : |Real.cos ((2 : ℝ)^0*(angle 0/512)) - (1000000000000/1000000000000 : ℝ)| ≤ 7/100000000000 := by
-    simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 0 / 512) 0 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h0
-    (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 0 / 512) 1 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h1
-    (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 0 / 512) 2 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h2
-    (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 0 / 512) 3 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h3
-    (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 0 / 512) 4 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h4
-    (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 0 / 512) 5 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h5
-    (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 0 / 512) 6 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h6
-    (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 0 / 512) 7 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h7
-    (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 0 / 512) 8 (1000000000000/1000000000000 : ℝ) (1000000000000/1000000000000 : ℝ) h8
-    (by norm_num) (by norm_num)
-  have hx : (2 : ℝ)^9*(angle 0/512) = angle 0 := by norm_num; ring
-  rw [hx] at h9
-  exact h9.trans (by norm_num)
+  norm_num [angle]
 
 private theorem certified1 : |Real.cos (angle 1) - (885455947496/1000000000000 : ℝ)| ≤ 1/50000 := by
   have h₀ := startBound 1 (by decide) (999999554443/1000000000000 : ℝ) (by norm_num [smallRat])
   have h0 : |Real.cos ((2 : ℝ)^0*(angle 1/512)) - (999999554443/1000000000000 : ℝ)| ≤ 7/100000000000 := by
     simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 1 / 512) 0 (999999554443/1000000000000 : ℝ) (999998217772/1000000000000 : ℝ) h0
+  have h1 := dblAt (angle 1 / 512) 0 (999998217772/1000000000000 : ℝ) h0
     (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 1 / 512) 1 (999998217772/1000000000000 : ℝ) (999992871094/1000000000000 : ℝ) h1
+  have h2 := dblAt (angle 1 / 512) 1 (999992871094/1000000000000 : ℝ) h1
     (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 1 / 512) 2 (999992871094/1000000000000 : ℝ) (999971484478/1000000000000 : ℝ) h2
+  have h3 := dblAt (angle 1 / 512) 2 (999971484478/1000000000000 : ℝ) h2
     (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 1 / 512) 3 (999971484478/1000000000000 : ℝ) (999885939538/1000000000000 : ℝ) h3
+  have h4 := dblAt (angle 1 / 512) 3 (999885939538/1000000000000 : ℝ) h3
     (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 1 / 512) 4 (999885939538/1000000000000 : ℝ) (999543784172/1000000000000 : ℝ) h4
+  have h5 := dblAt (angle 1 / 512) 4 (999543784172/1000000000000 : ℝ) h4
     (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 1 / 512) 5 (999543784172/1000000000000 : ℝ) (998175552954/1000000000000 : ℝ) h5
+  have h6 := dblAt (angle 1 / 512) 5 (998175552954/1000000000000 : ℝ) h5
     (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 1 / 512) 6 (998175552954/1000000000000 : ℝ) (992708869030/1000000000000 : ℝ) h6
+  have h7 := dblAt (angle 1 / 512) 6 (992708869030/1000000000000 : ℝ) h6
     (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 1 / 512) 7 (992708869030/1000000000000 : ℝ) (970941797302/1000000000000 : ℝ) h7
+  have h8 := dblAt (angle 1 / 512) 7 (970941797302/1000000000000 : ℝ) h7
     (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 1 / 512) 8 (970941797302/1000000000000 : ℝ) (885455947496/1000000000000 : ℝ) h8
+  have h9 := dblAt (angle 1 / 512) 8 (885455947496/1000000000000 : ℝ) h8
     (by norm_num) (by norm_num)
   have hx : (2 : ℝ)^9*(angle 1/512) = angle 1 := by norm_num; ring
   rw [hx] at h9
@@ -123,23 +94,23 @@ private theorem certified2 : |Real.cos (angle 2) - (568064693043/1000000000000 :
   have h₀ := startBound 2 (by decide) (999998217773/1000000000000 : ℝ) (by norm_num [smallRat])
   have h0 : |Real.cos ((2 : ℝ)^0*(angle 2/512)) - (999998217773/1000000000000 : ℝ)| ≤ 7/100000000000 := by
     simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 2 / 512) 0 (999998217773/1000000000000 : ℝ) (999992871098/1000000000000 : ℝ) h0
+  have h1 := dblAt (angle 2 / 512) 0 (999992871098/1000000000000 : ℝ) h0
     (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 2 / 512) 1 (999992871098/1000000000000 : ℝ) (999971484494/1000000000000 : ℝ) h1
+  have h2 := dblAt (angle 2 / 512) 1 (999971484494/1000000000000 : ℝ) h1
     (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 2 / 512) 2 (999971484494/1000000000000 : ℝ) (999885939602/1000000000000 : ℝ) h2
+  have h3 := dblAt (angle 2 / 512) 2 (999885939602/1000000000000 : ℝ) h2
     (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 2 / 512) 3 (999885939602/1000000000000 : ℝ) (999543784428/1000000000000 : ℝ) h3
+  have h4 := dblAt (angle 2 / 512) 3 (999543784428/1000000000000 : ℝ) h3
     (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 2 / 512) 4 (999543784428/1000000000000 : ℝ) (998175553977/1000000000000 : ℝ) h4
+  have h5 := dblAt (angle 2 / 512) 4 (998175553977/1000000000000 : ℝ) h4
     (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 2 / 512) 5 (998175553977/1000000000000 : ℝ) (992708873115/1000000000000 : ℝ) h5
+  have h6 := dblAt (angle 2 / 512) 5 (992708873115/1000000000000 : ℝ) h5
     (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 2 / 512) 6 (992708873115/1000000000000 : ℝ) (970941813523/1000000000000 : ℝ) h6
+  have h7 := dblAt (angle 2 / 512) 6 (970941813523/1000000000000 : ℝ) h6
     (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 2 / 512) 7 (970941813523/1000000000000 : ℝ) (885456010495/1000000000000 : ℝ) h7
+  have h8 := dblAt (angle 2 / 512) 7 (885456010495/1000000000000 : ℝ) h7
     (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 2 / 512) 8 (885456010495/1000000000000 : ℝ) (568064693043/1000000000000 : ℝ) h8
+  have h9 := dblAt (angle 2 / 512) 8 (568064693043/1000000000000 : ℝ) h8
     (by norm_num) (by norm_num)
   have hx : (2 : ℝ)^9*(angle 2/512) = angle 2 := by norm_num; ring
   rw [hx] at h9
@@ -149,23 +120,23 @@ private theorem certified3 : |Real.cos (angle 3) - (120536117186/1000000000000 :
   have h₀ := startBound 3 (by decide) (999995989988/1000000000000 : ℝ) (by norm_num [smallRat])
   have h0 : |Real.cos ((2 : ℝ)^0*(angle 3/512)) - (999995989988/1000000000000 : ℝ)| ≤ 7/100000000000 := by
     simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 3 / 512) 0 (999995989988/1000000000000 : ℝ) (999983959984/1000000000000 : ℝ) h0
+  have h1 := dblAt (angle 3 / 512) 0 (999983959984/1000000000000 : ℝ) h0
     (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 3 / 512) 1 (999983959984/1000000000000 : ℝ) (999935840451/1000000000000 : ℝ) h1
+  have h2 := dblAt (angle 3 / 512) 1 (999935840451/1000000000000 : ℝ) h1
     (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 3 / 512) 2 (999935840451/1000000000000 : ℝ) (999743370037/1000000000000 : ℝ) h2
+  have h3 := dblAt (angle 3 / 512) 2 (999743370037/1000000000000 : ℝ) h2
     (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 3 / 512) 3 (999743370037/1000000000000 : ℝ) (998973611866/1000000000000 : ℝ) h3
+  have h4 := dblAt (angle 3 / 512) 3 (998973611866/1000000000000 : ℝ) h3
     (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 3 / 512) 4 (998973611866/1000000000000 : ℝ) (995896554409/1000000000000 : ℝ) h4
+  have h5 := dblAt (angle 3 / 512) 4 (995896554409/1000000000000 : ℝ) h4
     (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 3 / 512) 5 (995896554409/1000000000000 : ℝ) (983619894167/1000000000000 : ℝ) h5
+  have h6 := dblAt (angle 3 / 512) 5 (983619894167/1000000000000 : ℝ) h5
     (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 3 / 512) 6 (983619894167/1000000000000 : ℝ) (935016192402/1000000000000 : ℝ) h6
+  have h7 := dblAt (angle 3 / 512) 6 (935016192402/1000000000000 : ℝ) h6
     (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 3 / 512) 7 (935016192402/1000000000000 : ℝ) (748510560108/1000000000000 : ℝ) h7
+  have h8 := dblAt (angle 3 / 512) 7 (748510560108/1000000000000 : ℝ) h7
     (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 3 / 512) 8 (748510560108/1000000000000 : ℝ) (120536117186/1000000000000 : ℝ) h8
+  have h9 := dblAt (angle 3 / 512) 8 (120536117186/1000000000000 : ℝ) h8
     (by norm_num) (by norm_num)
   have hx : (2 : ℝ)^9*(angle 3/512) = angle 3 := by norm_num; ring
   rw [hx] at h9
@@ -175,23 +146,23 @@ private theorem certified4 : |Real.cos (angle 4) - (-354605896594/1000000000000 
   have h₀ := startBound 4 (by decide) (999992871091/1000000000000 : ℝ) (by norm_num [smallRat])
   have h0 : |Real.cos ((2 : ℝ)^0*(angle 4/512)) - (999992871091/1000000000000 : ℝ)| ≤ 7/100000000000 := by
     simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 4 / 512) 0 (999992871091/1000000000000 : ℝ) (999971484466/1000000000000 : ℝ) h0
+  have h1 := dblAt (angle 4 / 512) 0 (999971484466/1000000000000 : ℝ) h0
     (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 4 / 512) 1 (999971484466/1000000000000 : ℝ) (999885939490/1000000000000 : ℝ) h1
+  have h2 := dblAt (angle 4 / 512) 1 (999885939490/1000000000000 : ℝ) h1
     (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 4 / 512) 2 (999885939490/1000000000000 : ℝ) (999543783980/1000000000000 : ℝ) h2
+  have h3 := dblAt (angle 4 / 512) 2 (999543783980/1000000000000 : ℝ) h2
     (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 4 / 512) 3 (999543783980/1000000000000 : ℝ) (998175552186/1000000000000 : ℝ) h3
+  have h4 := dblAt (angle 4 / 512) 3 (998175552186/1000000000000 : ℝ) h3
     (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 4 / 512) 4 (998175552186/1000000000000 : ℝ) (992708865964/1000000000000 : ℝ) h4
+  have h5 := dblAt (angle 4 / 512) 4 (992708865964/1000000000000 : ℝ) h4
     (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 4 / 512) 5 (992708865964/1000000000000 : ℝ) (970941785127/1000000000000 : ℝ) h5
+  have h6 := dblAt (angle 4 / 512) 5 (970941785127/1000000000000 : ℝ) h5
     (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 4 / 512) 6 (970941785127/1000000000000 : ℝ) (885455900211/1000000000000 : ℝ) h6
+  have h7 := dblAt (angle 4 / 512) 6 (885455900211/1000000000000 : ℝ) h6
     (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 4 / 512) 7 (885455900211/1000000000000 : ℝ) (568064302437/1000000000000 : ℝ) h7
+  have h8 := dblAt (angle 4 / 512) 7 (568064302437/1000000000000 : ℝ) h7
     (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 4 / 512) 8 (568064302437/1000000000000 : ℝ) (-354605896594/1000000000000 : ℝ) h8
+  have h9 := dblAt (angle 4 / 512) 8 (-354605896594/1000000000000 : ℝ) h8
     (by norm_num) (by norm_num)
   have hx : (2 : ℝ)^9*(angle 4/512) = angle 4 := by norm_num; ring
   rw [hx] at h9
@@ -201,23 +172,23 @@ private theorem certified5 : |Real.cos (angle 5) - (-748512241564/1000000000000 
   have h₀ := startBound 5 (by decide) (999988861079/1000000000000 : ℝ) (by norm_num [smallRat])
   have h0 : |Real.cos ((2 : ℝ)^0*(angle 5/512)) - (999988861079/1000000000000 : ℝ)| ≤ 7/100000000000 := by
     simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 5 / 512) 0 (999988861079/1000000000000 : ℝ) (999955444564/1000000000000 : ℝ) h0
+  have h1 := dblAt (angle 5 / 512) 0 (999955444564/1000000000000 : ℝ) h0
     (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 5 / 512) 1 (999955444564/1000000000000 : ℝ) (999821782226/1000000000000 : ℝ) h1
+  have h2 := dblAt (angle 5 / 512) 1 (999821782226/1000000000000 : ℝ) h1
     (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 5 / 512) 2 (999821782226/1000000000000 : ℝ) (999287192427/1000000000000 : ℝ) h2
+  have h3 := dblAt (angle 5 / 512) 2 (999287192427/1000000000000 : ℝ) h2
     (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 5 / 512) 3 (999287192427/1000000000000 : ℝ) (997149785897/1000000000000 : ℝ) h3
+  have h4 := dblAt (angle 5 / 512) 3 (997149785897/1000000000000 : ℝ) h3
     (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 5 / 512) 4 (997149785897/1000000000000 : ℝ) (988615391029/1000000000000 : ℝ) h4
+  have h5 := dblAt (angle 5 / 512) 4 (988615391029/1000000000000 : ℝ) h4
     (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 5 / 512) 5 (988615391029/1000000000000 : ℝ) (954720782759/1000000000000 : ℝ) h5
+  have h6 := dblAt (angle 5 / 512) 5 (954720782759/1000000000000 : ℝ) h5
     (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 5 / 512) 6 (954720782759/1000000000000 : ℝ) (822983546064/1000000000000 : ℝ) h6
+  have h7 := dblAt (angle 5 / 512) 6 (822983546064/1000000000000 : ℝ) h6
     (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 5 / 512) 7 (822983546064/1000000000000 : ℝ) (354603834184/1000000000000 : ℝ) h7
+  have h8 := dblAt (angle 5 / 512) 7 (354603834184/1000000000000 : ℝ) h7
     (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 5 / 512) 8 (354603834184/1000000000000 : ℝ) (-748512241564/1000000000000 : ℝ) h8
+  have h9 := dblAt (angle 5 / 512) 8 (-748512241564/1000000000000 : ℝ) h8
     (by norm_num) (by norm_num)
   have hx : (2 : ℝ)^9*(angle 5/512) = angle 5 := by norm_num; ring
   rw [hx] at h9
@@ -227,23 +198,23 @@ private theorem certified6 : |Real.cos (angle 6) - (-970942738107/1000000000000 
   have h₀ := startBound 6 (by decide) (999983959954/1000000000000 : ℝ) (by norm_num [smallRat])
   have h0 : |Real.cos ((2 : ℝ)^0*(angle 6/512)) - (999983959954/1000000000000 : ℝ)| ≤ 7/100000000000 := by
     simpa only [pow_zero,one_mul] using h₀
-  have h1 := dblAt (angle 6 / 512) 0 (999983959954/1000000000000 : ℝ) (999935840331/1000000000000 : ℝ) h0
+  have h1 := dblAt (angle 6 / 512) 0 (999935840331/1000000000000 : ℝ) h0
     (by norm_num) (by norm_num)
-  have h2 := dblAt (angle 6 / 512) 1 (999935840331/1000000000000 : ℝ) (999743369557/1000000000000 : ℝ) h1
+  have h2 := dblAt (angle 6 / 512) 1 (999743369557/1000000000000 : ℝ) h1
     (by norm_num) (by norm_num)
-  have h3 := dblAt (angle 6 / 512) 2 (999743369557/1000000000000 : ℝ) (998973609946/1000000000000 : ℝ) h2
+  have h3 := dblAt (angle 6 / 512) 2 (998973609946/1000000000000 : ℝ) h2
     (by norm_num) (by norm_num)
-  have h4 := dblAt (angle 6 / 512) 3 (998973609946/1000000000000 : ℝ) (995896546737/1000000000000 : ℝ) h3
+  have h4 := dblAt (angle 6 / 512) 3 (995896546737/1000000000000 : ℝ) h3
     (by norm_num) (by norm_num)
-  have h5 := dblAt (angle 6 / 512) 4 (995896546737/1000000000000 : ℝ) (983619863605/1000000000000 : ℝ) h4
+  have h5 := dblAt (angle 6 / 512) 4 (983619863605/1000000000000 : ℝ) h4
     (by norm_num) (by norm_num)
-  have h6 := dblAt (angle 6 / 512) 5 (983619863605/1000000000000 : ℝ) (935016072157/1000000000000 : ℝ) h5
+  have h6 := dblAt (angle 6 / 512) 5 (935016072157/1000000000000 : ℝ) h5
     (by norm_num) (by norm_num)
-  have h7 := dblAt (angle 6 / 512) 6 (935016072157/1000000000000 : ℝ) (748510110384/1000000000000 : ℝ) h6
+  have h7 := dblAt (angle 6 / 512) 6 (748510110384/1000000000000 : ℝ) h6
     (by norm_num) (by norm_num)
-  have h8 := dblAt (angle 6 / 512) 7 (748510110384/1000000000000 : ℝ) (120534770694/1000000000000 : ℝ) h7
+  have h8 := dblAt (angle 6 / 512) 7 (120534770694/1000000000000 : ℝ) h7
     (by norm_num) (by norm_num)
-  have h9 := dblAt (angle 6 / 512) 8 (120534770694/1000000000000 : ℝ) (-970942738107/1000000000000 : ℝ) h8
+  have h9 := dblAt (angle 6 / 512) 8 (-970942738107/1000000000000 : ℝ) h8
     (by norm_num) (by norm_num)
   have hx : (2 : ℝ)^9*(angle 6/512) = angle 6 := by norm_num; ring
   rw [hx] at h9

@@ -1,17 +1,17 @@
 {
   "slug": "b39-turan-omega-variance-n500-upper",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "58331149/200000000",
-  "value_display": "58331149/200000000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_display": "0.29166 (58331149/200000000)",
+  "notes": "Simplified reusable constant proof from 372 to 350 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9af9312e3002375f1678aa449ca0cb790fcb004b7c73b325b12e066ad75152f3",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "1cca8a3af96e81245d343f7b68a0e81847bbbfbb1434ce39c7e4244034c6fc42",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.291655745
 }

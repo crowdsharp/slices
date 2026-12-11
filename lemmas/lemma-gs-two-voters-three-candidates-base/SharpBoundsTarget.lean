@@ -1,9 +1,5 @@
 import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Logic.Function.Basic
-import Mathlib.Order.Fin.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Basic
-import Mathlib.Tactic.Push
 
 open scoped Classical
 
@@ -343,9 +339,8 @@ private theorem socialChoice {n m} {f : Prof n m → Fin m} (hs : SP f) (onto : 
     simpa [e,yes] using less)
   exact wyes hz P (fun _ => Iff.rfl) rfl
 
-theorem target_lemma : lemma_gs_two_voters_three_candidates_base_spec := by
-  intro f onto hs
-  exact socialChoice hs onto (by decide) (.inl rfl)
+theorem target_lemma : lemma_gs_two_voters_three_candidates_base_spec :=
+  fun _ onto hs => socialChoice hs onto (by decide) (.inl rfl)
 
 end CrowdSharp.Lemmas
 

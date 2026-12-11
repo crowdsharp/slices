@@ -24,101 +24,90 @@ namespace OmegaVariancePrefix
 def f (i : ℕ) := (i+2).primeFactors.card
 def g (i : ℕ) := f i ^ 2
 
-set_option maxHeartbeats 400000 in
+section
+set_option maxHeartbeats 400000
+
 theorem checkf0 : (∑ i ∈ Finset.range 32, f (0+i)) = 47 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf32 : (∑ i ∈ Finset.range 32, f (32+i)) = 57 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf64 : (∑ i ∈ Finset.range 32, f (64+i)) = 61 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf96 : (∑ i ∈ Finset.range 32, f (96+i)) = 61 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf128 : (∑ i ∈ Finset.range 32, f (128+i)) = 65 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf160 : (∑ i ∈ Finset.range 32, f (160+i)) = 64 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf192 : (∑ i ∈ Finset.range 32, f (192+i)) = 67 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf224 : (∑ i ∈ Finset.range 32, f (224+i)) = 64 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf256 : (∑ i ∈ Finset.range 32, f (256+i)) = 68 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf288 : (∑ i ∈ Finset.range 32, f (288+i)) = 68 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf320 : (∑ i ∈ Finset.range 32, f (320+i)) = 67 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf352 : (∑ i ∈ Finset.range 32, f (352+i)) = 69 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf384 : (∑ i ∈ Finset.range 32, f (384+i)) = 69 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf416 : (∑ i ∈ Finset.range 32, f (416+i)) = 69 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf448 : (∑ i ∈ Finset.range 32, f (448+i)) = 71 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkf480 : (∑ i ∈ Finset.range 19, f (480+i)) = 41 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
+
+end
 
 theorem totalf : (∑ i ∈ Finset.range 499, f i) = 1008 := by
   rw [show 499 = 480+19 from rfl, Finset.sum_range_add, checkf480]
@@ -138,101 +127,90 @@ theorem totalf : (∑ i ∈ Finset.range 499, f i) = 1008 := by
   rw [show 64 = 32+32 from rfl, Finset.sum_range_add, checkf32]
   rw [show (∑ i ∈ Finset.range 32, f i) = 47 by simpa only [Nat.zero_add] using checkf0]
 
-set_option maxHeartbeats 400000 in
+section
+set_option maxHeartbeats 400000
+
 theorem checkg0 : (∑ i ∈ Finset.range 32, g (0+i)) = 79 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg32 : (∑ i ∈ Finset.range 32, g (32+i)) = 111 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg64 : (∑ i ∈ Finset.range 32, g (64+i)) = 129 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg96 : (∑ i ∈ Finset.range 32, g (96+i)) = 131 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg128 : (∑ i ∈ Finset.range 32, g (128+i)) = 145 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg160 : (∑ i ∈ Finset.range 32, g (160+i)) = 144 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg192 : (∑ i ∈ Finset.range 32, g (192+i)) = 153 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg224 : (∑ i ∈ Finset.range 32, g (224+i)) = 146 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg256 : (∑ i ∈ Finset.range 32, g (256+i)) = 162 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg288 : (∑ i ∈ Finset.range 32, g (288+i)) = 158 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg320 : (∑ i ∈ Finset.range 32, g (320+i)) = 157 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg352 : (∑ i ∈ Finset.range 32, g (352+i)) = 165 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg384 : (∑ i ∈ Finset.range 32, g (384+i)) = 163 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg416 : (∑ i ∈ Finset.range 32, g (416+i)) = 169 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg448 : (∑ i ∈ Finset.range 32, g (448+i)) = 175 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
 
-set_option maxHeartbeats 400000 in
 theorem checkg480 : (∑ i ∈ Finset.range 19, g (480+i)) = 97 := by
   norm_num [Finset.sum_range_succ, g, f, ← Nat.toFinset_factors, Nat.primeFactorsList_ofNat,
     List.toFinset_cons, List.toFinset_nil, Finset.card_insert_of_notMem, Finset.card_empty,
     Finset.mem_insert, Finset.notMem_empty]
+
+end
 
 theorem totalg : (∑ i ∈ Finset.range 499, g i) = 2284 := by
   rw [show 499 = 480+19 from rfl, Finset.sum_range_add, checkg480]
