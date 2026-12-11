@@ -1,0 +1,16 @@
+{
+  "slug": "summit-welch-equiangular-frame-coherence",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Reuses the CrowdSharp Gram Frobenius lower bound and off-diagonal extraction by ChubbyChaCha. The normalized columns give diagonal Gram squares equal to one. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ae33f3c3759d2bf305f02c3227e3de12124c8bb876b3df36d2b1df2f52b69ab",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
