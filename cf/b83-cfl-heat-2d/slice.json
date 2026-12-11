@@ -1,0 +1,17 @@
+{
+  "slug": "b83-cfl-heat-2d",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3eaca765cb3ca2ea24e816205da8c10a8195855e203daac7726e30c10e484ab1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}
