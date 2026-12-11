@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:36:01Z",
-  "manifest_sha256": "ff6283c5ed5e1a1794af88521ea43d15c79b0051306b48ed4c77cc751afbee7a",
+  "generated_at": "2026-12-11T23:38:38Z",
+  "manifest_sha256": "31a5096d96823eb9f38c86d51902fbb6287597ab52e924836e84c005585881c4",
   "slice_count": 12112,
   "summit_slice_count": 2,
   "slices": {
@@ -118806,9 +118806,9 @@
       "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2961. Lean 4.36.0 --trust=0 on Windows: 46.97 s; peak working set 1383.7 MiB. All n from 8 through 65536 excluded. Reuses the square-distance donor through 25. Every subsequent factorial residue has an explicit non-square witness modulo a prime congruent to 3 mod 4. All modular recurrences and witnesses are kernel checked."
     },
     "b31-carmichael-totient-prefix-100": {
-      "rel_dir": "b3/b31-carmichael-totient-prefix-100",
-      "sha256": "52eceb782ad7a099cd80489eaee0e914d290e12ad859a7f8c85da7e5f0638ac5",
-      "value_exact": "2048/1",
+      "rel_dir": "ca/b31-carmichael-totient-prefix-100",
+      "sha256": "ae230616af5e6e2c8c1c11892164d9757d73bf6ba9e7c345881715bce4cae95e",
+      "value_exact": "2048",
       "value_float": 2048.0,
       "value_display": "2048",
       "versions": [
@@ -118817,13 +118817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 137,
-      "source_kb": 20.52,
+      "line_count": 135,
+      "source_kb": 20.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Explicit distinct equal-totient witnesses for every positive n through 2048, verified in 32 small kernel certificates."
+      "notes": "Simplified reusable proof from 125 to 123 lines (16972 to 16905 bytes). Refactors CrowdSharp record #4560 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b31-catalan-g-first-5-terms-lower": {
       "rel_dir": "ca/b31-catalan-g-first-5-terms-lower",
@@ -157167,7 +157167,7 @@
     },
     "b41-sophie-germain-recip-prefix-le-500": {
       "rel_dir": "so/b41-sophie-germain-recip-prefix-le-500",
-      "sha256": "0df54a2bcee415d99731b322d7debe34c601b52abb9f22ee4d94a86f8035d95e",
+      "sha256": "993833fda493904b6b5eb7a8c53c948afe62941f8b1ce3a405967e0964c0809b",
       "value_exact": "133304947/100000000",
       "value_float": 1.33304947,
       "value_display": "1.33305 (133304947/100000000)",
@@ -157177,13 +157177,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 137,
-      "source_kb": 9.64,
+      "line_count": 132,
+      "source_kb": 9.52,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 125 to 120 lines (5880 to 5664 bytes). Refactors CrowdSharp record #45864 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b41-squarefree-max-gap-le-500": {
       "rel_dir": "b4/b41-squarefree-max-gap-le-500",
