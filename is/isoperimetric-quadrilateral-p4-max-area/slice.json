@@ -1,0 +1,17 @@
+{
+  "slug": "isoperimetric-quadrilateral-p4-max-area",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Exact quadrilateral area ceiling by four-factor AM–GM, verified under Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c3f541dff774cf69fe6367d0e43338011b9de74f0ee1cc36324128b1f66a3c55",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
