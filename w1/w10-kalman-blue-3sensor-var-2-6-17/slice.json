@@ -1,0 +1,17 @@
+{
+  "slug": "w10-kalman-blue-3sensor-var-2-6-17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51/37",
+  "value_display": "1.37838 (51/37)",
+  "notes": "Proves the exact inverse-variance minimum 51/37 by completing the three weighted squares. Lean v4.36.0 trust-zero and standard axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7cbd6d54f281796024763c4441e6e9165c0fdf894de7a62846408d9924457c04",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.3783783783783783
+}
