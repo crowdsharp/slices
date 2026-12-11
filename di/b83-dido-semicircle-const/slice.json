@@ -1,0 +1,17 @@
+{
+  "slug": "b83-dido-semicircle-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31830988618379/200000000000000",
+  "value_display": "0.15915",
+  "notes": "Cancels the positive radius from the locked semicircle ratio and uses Mathlib’s 20-digit upper bound for π.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "239c9af64115daf33b663f541127ada1b2edfb101adeaa0aeb1ec836f659ce9b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.159154943091895
+}

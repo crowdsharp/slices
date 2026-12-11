@@ -1,0 +1,17 @@
+{
+  "slug": "b86-spira-formula-depth-log",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1709511293/1000000000",
+  "value_display": "1.70951 (1709511293/1000000000)",
+  "notes": "Exact rational upper bound on the locked logarithm ratio. Lean verifies the lower enclosure for log(3/2) using a finite exponential Taylor estimate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ebbf1861275c0a55344ded987f0dca51678e4bdb3c33b007ad9778e0b66465d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.709511293
+}

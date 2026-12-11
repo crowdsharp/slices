@@ -1,0 +1,17 @@
+{
+  "slug": "b83-brachistochrone-speedup",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "886226925452759/1000000000000000",
+  "value_display": "0.88623",
+  "notes": "Uses Mathlib’s 20-digit upper bound for π and a rational squared comparison. The locked finite sum is also checked.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e47d2e35c45a2090e6edf6546df6456ff4a66baaf2dc9f101bc5f35e9b9be2c5",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.886226925452759
+}
