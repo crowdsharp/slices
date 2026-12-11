@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w9-lll-gram-schmidt-all-step-decay-7-9",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact locked all-rank Lovasz norm-decay theorem by induction from the adjacent inequality. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd05ecbed78339d274a2eb6fa321dd670c35622bd7fce5f9e65dd7ffa63b318c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
