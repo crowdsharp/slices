@@ -1,15 +1,6 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FinCases
 
 set_option maxHeartbeats 400000
 
@@ -155,170 +146,93 @@ private theorem scan_sound (p : ℕ → Bool) (s k : ℕ) :
     intro h i hi
     change (scan p s k && p (s+k))=true at h
     obtain ⟨h1,h2⟩ := Bool.and_eq_true_iff.mp h
-    by_cases h' : i<k
-    · exact ih h1 i h'
-    · have he : i=k := by omega
-      rwa [he]
+    rcases lt_or_eq_of_le (Nat.lt_succ_iff.mp hi) with hlt | rfl
+    · exact ih h1 i hlt
+    · exact h2
 private def histCap (n : ℕ) : ℕ := if n<2 then 1 else if n<4 then 2 else if n<6 then 3 else if n<12 then 4 else if n<24 then 6 else if n<36 then 8 else if n<48 then 9 else if n<60 then 10 else if n<120 then 12 else if n<180 then 16 else if n<240 then 18 else if n<360 then 20 else if n<720 then 24 else if n<840 then 30 else if n<1260 then 32 else if n<1680 then 36 else if n<2520 then 40 else 48
 private def capGood (n : ℕ) : Bool := decide (5000<n) || Nat.ble (divisorsFast n) (histCap n)
-set_option maxRecDepth 8192 in
+section
+set_option maxRecDepth 8192
 private theorem cap_chunk_0 : scan capGood (0*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_1 : scan capGood (1*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_2 : scan capGood (2*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_3 : scan capGood (3*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_4 : scan capGood (4*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_5 : scan capGood (5*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_6 : scan capGood (6*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_7 : scan capGood (7*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_8 : scan capGood (8*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_9 : scan capGood (9*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_10 : scan capGood (10*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_11 : scan capGood (11*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_12 : scan capGood (12*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_13 : scan capGood (13*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_14 : scan capGood (14*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_15 : scan capGood (15*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_16 : scan capGood (16*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_17 : scan capGood (17*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_18 : scan capGood (18*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_19 : scan capGood (19*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_20 : scan capGood (20*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_21 : scan capGood (21*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_22 : scan capGood (22*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_23 : scan capGood (23*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_24 : scan capGood (24*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_25 : scan capGood (25*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_26 : scan capGood (26*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_27 : scan capGood (27*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_28 : scan capGood (28*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_29 : scan capGood (29*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_30 : scan capGood (30*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_31 : scan capGood (31*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_32 : scan capGood (32*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_33 : scan capGood (33*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_34 : scan capGood (34*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_35 : scan capGood (35*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_36 : scan capGood (36*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_37 : scan capGood (37*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_38 : scan capGood (38*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_39 : scan capGood (39*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_40 : scan capGood (40*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_41 : scan capGood (41*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_42 : scan capGood (42*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_43 : scan capGood (43*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_44 : scan capGood (44*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_45 : scan capGood (45*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_46 : scan capGood (46*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_47 : scan capGood (47*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_48 : scan capGood (48*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_49 : scan capGood (49*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_50 : scan capGood (50*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_51 : scan capGood (51*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_52 : scan capGood (52*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_53 : scan capGood (53*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_54 : scan capGood (54*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_55 : scan capGood (55*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_56 : scan capGood (56*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_57 : scan capGood (57*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_58 : scan capGood (58*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_59 : scan capGood (59*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_60 : scan capGood (60*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_61 : scan capGood (61*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_62 : scan capGood (62*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_63 : scan capGood (63*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_64 : scan capGood (64*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_65 : scan capGood (65*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_66 : scan capGood (66*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_67 : scan capGood (67*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_68 : scan capGood (68*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_69 : scan capGood (69*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_70 : scan capGood (70*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_71 : scan capGood (71*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_72 : scan capGood (72*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_73 : scan capGood (73*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_74 : scan capGood (74*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_75 : scan capGood (75*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_76 : scan capGood (76*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_77 : scan capGood (77*64) 64=true := rfl
-set_option maxRecDepth 8192 in
 private theorem cap_chunk_78 : scan capGood (78*64) 64=true := rfl
+end
 private theorem cap_chunks (i : Fin 79) : scan capGood (i.val*64) 64=true := by
   fin_cases i
   · exact cap_chunk_0
@@ -1637,78 +1551,78 @@ theorem target_bound : target_pred (101734/100000) := by
     · have h := log_n_24.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),h36,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,ite_false,ite_true] using hc
   by_cases h48 : n<48
   · apply ratio_interval n 36 9 (by omega) (by omega) ?_ ?_ intervalNumeric_36
     · have h := log_n_36.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),h48,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,ite_false,ite_true] using hc
   by_cases h60 : n<60
   · apply ratio_interval n 48 10 (by omega) (by omega) ?_ ?_ intervalNumeric_48
     · have h := log_n_48.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),h60,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,ite_false,ite_true] using hc
   by_cases h120 : n<120
   · apply ratio_interval n 60 12 (by omega) (by omega) ?_ ?_ intervalNumeric_60
     · have h := log_n_60.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),h120,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,ite_false,ite_true] using hc
   by_cases h180 : n<180
   · apply ratio_interval n 120 16 (by omega) (by omega) ?_ ?_ intervalNumeric_120
     · have h := log_n_120.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),h180,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,ite_false,ite_true] using hc
   by_cases h240 : n<240
   · apply ratio_interval n 180 18 (by omega) (by omega) ?_ ?_ intervalNumeric_180
     · have h := log_n_180.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),h240,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,ite_false,ite_true] using hc
   by_cases h360 : n<360
   · apply ratio_interval n 240 20 (by omega) (by omega) ?_ ?_ intervalNumeric_240
     · have h := log_n_240.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),h360,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,ite_false,ite_true] using hc
   by_cases h720 : n<720
   · apply ratio_interval n 360 24 (by omega) (by omega) ?_ ?_ intervalNumeric_360
     · have h := log_n_360.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),(show ¬ n<360 by omega),h720,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,h720,ite_false,ite_true] using hc
   by_cases h840 : n<840
   · apply ratio_interval n 720 30 (by omega) (by omega) ?_ ?_ intervalNumeric_720
     · have h := log_n_720.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),(show ¬ n<360 by omega),(show ¬ n<720 by omega),h840,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,h720,h840,ite_false,ite_true] using hc
   by_cases h1260 : n<1260
   · apply ratio_interval n 840 32 (by omega) (by omega) ?_ ?_ intervalNumeric_840
     · have h := log_n_840.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),(show ¬ n<360 by omega),(show ¬ n<720 by omega),(show ¬ n<840 by omega),h1260,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,h720,h840,h1260,ite_false,ite_true] using hc
   by_cases h1680 : n<1680
   · apply ratio_interval n 1260 36 (by omega) (by omega) ?_ ?_ intervalNumeric_1260
     · have h := log_n_1260.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),(show ¬ n<360 by omega),(show ¬ n<720 by omega),(show ¬ n<840 by omega),(show ¬ n<1260 by omega),h1680,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,h720,h840,h1260,h1680,ite_false,ite_true] using hc
   by_cases h2520 : n<2520
   · apply ratio_interval n 1680 40 (by omega) (by omega) ?_ ?_ intervalNumeric_1680
     · have h := log_n_1680.1
       norm_num only [Nat.cast_ofNat]
       linarith only [h,Real.exp_one_lt_d9]
-    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),(show ¬ n<360 by omega),(show ¬ n<720 by omega),(show ¬ n<840 by omega),(show ¬ n<1260 by omega),(show ¬ n<1680 by omega),h2520,ite_false,ite_true] using hc
+    · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,h720,h840,h1260,h1680,h2520,ite_false,ite_true] using hc
   apply ratio_interval n 2520 48 (by omega) (by omega) ?_ ?_ intervalNumeric_2520
   · have h := log_n_2520.1
     norm_num only [Nat.cast_ofNat]
     linarith only [h,Real.exp_one_lt_d9]
-  · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),(show ¬ n<24 by omega),(show ¬ n<36 by omega),(show ¬ n<48 by omega),(show ¬ n<60 by omega),(show ¬ n<120 by omega),(show ¬ n<180 by omega),(show ¬ n<240 by omega),(show ¬ n<360 by omega),(show ¬ n<720 by omega),(show ¬ n<840 by omega),(show ¬ n<1260 by omega),(show ¬ n<1680 by omega),(show ¬ n<2520 by omega),ite_false,ite_true] using hc
+  · simpa only [histCap,(show ¬ n<2 by omega),(show ¬ n<4 by omega),(show ¬ n<6 by omega),(show ¬ n<12 by omega),h24,h36,h48,h60,h120,h180,h240,h360,h720,h840,h1260,h1680,h2520,ite_false,ite_true] using hc
 
 end SharpBounds
 

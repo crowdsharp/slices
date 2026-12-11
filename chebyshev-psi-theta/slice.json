@@ -1,8 +1,17 @@
 {
-  "contributor": "albenweeks",
-  "recorded_date": "2026-12-05",
-  "value_exact": "77/50",
-  "value_float": 1.54,
+  "slug": "chebyshev-psi-theta",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "713096644607/500000000000",
+  "value_display": "1.426193289214 (exact to 10^-12; x=361 tight)",
+  "notes": "Simplified reusable constant proof from 2207 to 2199 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7ea835c9f94a60b451f0d15f650e4fb22fdd31d4bd416e761a126836b186a9b8"
+  "proof_sha256": "77cfcfeb2ebdc0e5dc893cb27b6c89b1ff222b0a0de94733110224ab91a027cf",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.426193289214
 }

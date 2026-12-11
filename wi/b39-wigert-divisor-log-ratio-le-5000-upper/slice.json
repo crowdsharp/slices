@@ -1,17 +1,17 @@
 {
   "slug": "b39-wigert-divisor-log-ratio-le-5000-upper",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "50867/50000",
   "value_display": "1.01734 (101734/100000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 1716 to 1630 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b5d0903474a02f627a34a9dd97634527681b7e6fe4d08661a70788cd893298dd",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "b1222e249cf6358ba4377fe104ed6d3b6c64973794cc468a4c76c61e2336f47b",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.01734
 }
