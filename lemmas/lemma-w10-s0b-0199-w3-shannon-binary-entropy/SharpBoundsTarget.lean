@@ -4,12 +4,9 @@
    Required Export:  theorem target_lemma : w10_s0b_0199_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w10-s0b-0199-w3-shannon-binary-entropy`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w10-s0b-0199-w3-shannon-binary-entropy/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -25,16 +22,14 @@ def w10_s0b_0199_spec : Prop :=
 
 theorem target_lemma : w10_s0b_0199_spec := by
   intro n u v h
-  apply Finset.sum_le_sum
-  intro i _
-  have hu : 0 ≤ (36 : ℝ) * u i := by have := (h i).1; positivity
-  have hv : 0 ≤ (6 : ℝ) * v i := by have := (h i).2; positivity
-  have hhi : |(36 : ℝ) * u i - 6 * v i| ≤ 36 * u i + 6 * v i :=
+  refine Finset.sum_le_sum (fun i _ => ?_)
+  have hu : 0 ≤ (36 : ℝ) * u i := mul_nonneg (by norm_num) (h i).1
+  have hv : 0 ≤ (6 : ℝ) * v i := mul_nonneg (by norm_num) (h i).2
+  have habs : |(36 : ℝ) * u i - (6 : ℝ) * v i| ≤ 36 * u i + 6 * v i :=
     abs_le.mpr ⟨by linarith, by linarith⟩
-  calc
-    _ = |(36 : ℝ)*u i - 6*v i| * |(36 : ℝ)*u i - 6*v i| := by rw [← pow_two, sq_abs]
-    _ ≤ _ := mul_le_mul_of_nonneg_right hhi (abs_nonneg _)
-
-#print axioms target_lemma
+  rw [← sq_abs, pow_two]
+  exact mul_le_mul_of_nonneg_right habs (abs_nonneg _)
 
 end CrowdSharp.Lemmas
+
+#print axioms CrowdSharp.Lemmas.target_lemma

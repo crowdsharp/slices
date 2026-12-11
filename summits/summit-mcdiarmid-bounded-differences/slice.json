@@ -1,0 +1,16 @@
+{
+  "slug": "summit-mcdiarmid-bounded-differences",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "A direct finite-product proof. Uses the Hoeffding lemma in Mathlib.Probability.Moments.SubGaussian and PMF.integral_eq_sum for one marginal. Inductively averages one coordinate and applies the MGF bound to the remaining coordinates. A finite Chernoff argument at 4t divided by the sum of squared widths gives the exact coefficient 2. Lake and the Lean v4.36.0 trust-zero audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e1acf171d2504bf40380595cee0c6872cbcdcf5e42772cdd31af43b7d7731a7b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

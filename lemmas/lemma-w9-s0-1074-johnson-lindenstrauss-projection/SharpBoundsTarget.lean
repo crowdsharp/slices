@@ -4,12 +4,10 @@
    Required Export:  theorem target_lemma : w9_s0_1074_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w9-s0-1074-johnson-lindenstrauss-projection`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w9-s0-1074-johnson-lindenstrauss-projection/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
 open scoped Classical
 
@@ -25,21 +23,19 @@ def w9_s0_1074_spec : Prop :=
       (∑ i : Fin n, w i * (x i - ((2 : ℝ) / (12 : ℝ))) ^ 2)
 
 theorem target_lemma : w9_s0_1074_spec := by
-  intro n w x hw hw1
-  let m := ∑ i, w i * x i
-  let Q := ∑ i, w i * (x i)^2
-  have h (a : ℝ) : (∑ i, w i * (x i - a)^2) = Q - 2*a*m + a^2 := by
+  intro n w x _ hw
+  let μ := ∑ i, w i * x i
+  have h (t : ℝ) : (∑ i, w i * (x i - t) ^ 2) =
+      (∑ i, w i * x i ^ 2) - 2 * t * μ + t ^ 2 := by
     calc
-      _ = ∑ i, (w i * (x i)^2 - (2*a)*(w i*x i) + a^2*w i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+      _ = ∑ i, (w i * x i ^ 2 - (2 * t) * (w i * x i) + w i * t ^ 2) :=
+        Finset.sum_congr rfl (fun i _ => by ring)
       _ = _ := by
-        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-          ← Finset.mul_sum, hw1, mul_one]
-  rw [h m, h]
-  nlinarith only [sq_nonneg (m - (2 : ℝ)/12)]
-
-#print axioms target_lemma
+        simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul, hw, one_mul, μ]
+  change (∑ i, w i * (x i - μ) ^ 2) ≤ ∑ i, w i * (x i - 2 / 12) ^ 2
+  rw [h μ, h (2 / 12)]
+  nlinarith [sq_nonneg (μ - 2 / 12)]
 
 end CrowdSharp.Lemmas
+
+#print axioms CrowdSharp.Lemmas.target_lemma
