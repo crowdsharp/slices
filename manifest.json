@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:49:51Z",
-  "manifest_sha256": "3534c6871bb35df989592a7a84e367e581b1111273d812069a95bfb255530e58",
-  "slice_count": 11857,
+  "generated_at": "2026-12-11T16:54:58Z",
+  "manifest_sha256": "78c1741655eef8f9e8a92bfaa33ac43b14c2f341a38d2c1783439dc8105bb7f0",
+  "slice_count": 11881,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237144,6 +237144,486 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Ganzhinov's dimension-ten configuration (arXiv:2207.08266), using coordinates from spherical-codes.org/data/10/510. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0."
+    },
+    "b66-babai-rounding-error": {
+      "rel_dir": "ba/b66-babai-rounding-error",
+      "sha256": "b317386dd71c49b5e23a419265e29f5242e92264d81c5e03e23579d2612a276e",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 4.88,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b66-hadamard-lattice-defect-2d": {
+      "rel_dir": "ha/b66-hadamard-lattice-defect-2d",
+      "sha256": "aed9941b05a88288cec32f0e9354594ab7354c8eddfc48908d10ac38a88604da",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.12,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b35-cullen-composite-run-n2-to-140": {
+      "rel_dir": "cu/b35-cullen-composite-run-n2-to-140",
+      "sha256": "13edb6406713e48dcf7204bbe9d6f5b2255fc3bcfc592c3320cd9d999dca4c32",
+      "value_exact": "141",
+      "value_float": 141.0,
+      "value_display": "141",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1331,
+      "source_kb": 47.76,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b29-factorial-prime-n-plus-1-witness": {
+      "rel_dir": "fa/b29-factorial-prime-n-plus-1-witness",
+      "sha256": "70eaf5f849d543aef799fe29d193bd19769a2f774b2ad2a4fc72220396849e11",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 142,
+      "source_kb": 8.75,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b38-euclid-primorial-plus1-primes-p31-lower": {
+      "rel_dir": "eu/b38-euclid-primorial-plus1-primes-p31-lower",
+      "sha256": "4487de7c9f90e23143c2924ede97412220f40d8ffb21f7a642eb7a4f0f4119c5",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 162,
+      "source_kb": 9.95,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b35-woodall-primes-count-le-20": {
+      "rel_dir": "wo/b35-woodall-primes-count-le-20",
+      "sha256": "73fa49fe6917b105c60c9c9dbd721890d47ac19b25c47754e6debe6dcfd92bd5",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 219,
+      "source_kb": 10.23,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b42-cullen-primes-count-n-le-30-one": {
+      "rel_dir": "cu/b42-cullen-primes-count-n-le-30-one",
+      "sha256": "648fbeb858957f7b217426346f98196c08e7d9376b139b89d748608bc1da081c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 331,
+      "source_kb": 13.35,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b33-hilbert-irreducibility-s5-trinomial": {
+      "rel_dir": "hi/b33-hilbert-irreducibility-s5-trinomial",
+      "sha256": "745f329395ee7459d411f3dc91f45b49cbf719e29d422df55a484f5832a73ae4",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 5.09,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b32-primorial-prime-p-minus-1-witness": {
+      "rel_dir": "pr/b32-primorial-prime-p-minus-1-witness",
+      "sha256": "24912fb7d5cbec7cda69c3c77d0264b35071453a16bfc83a7b05b1b85db08225",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.22,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b33-quadratic-cyclotomic-conductor-bound": {
+      "rel_dir": "qu/b33-quadratic-cyclotomic-conductor-bound",
+      "sha256": "d4961a60234779fdd51325250b5cdc80dae771f6ff8a91fd05ff6ee1e8d35c5d",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.23,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b19-inverse-galois-sporadic-25": {
+      "rel_dir": "in/b19-inverse-galois-sporadic-25",
+      "sha256": "7228b74fb8976690de68100b9e9035dcfa28a915e38f9de4123871e5f32539a5",
+      "value_exact": "26",
+      "value_float": 26.0,
+      "value_display": "26",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.37,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked predicate requires an irreducible rational polynomial of degree greater than one for each index. The third cyclotomic polynomial supplies that witness uniformly."
+    },
+    "b28-primorial-prime-euclid-p5": {
+      "rel_dir": "pr/b28-primorial-prime-euclid-p5",
+      "sha256": "4edd3f7e55935e8ce0e053452c70bedff88ec3f38bb9d403aa65eeca9801fb06",
+      "value_exact": "30031",
+      "value_float": 30031.0,
+      "value_display": "30031",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b66-hermite-2d-lattice-const": {
+      "rel_dir": "he/b66-hermite-2d-lattice-const",
+      "sha256": "a9157e25608c8308b509fad80898216bc9c60567fcd6b2aca71fb1711e75f5c7",
+      "value_exact": "57735027/50000000",
+      "value_float": 1.15470054,
+      "value_display": "1.15470054",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.79,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b45-woodall-fourth-prime-exponent-30": {
+      "rel_dir": "wo/b45-woodall-fourth-prime-exponent-30",
+      "sha256": "6530ee637f3b4fa6a1fd3f072d783e734e46db5dafacace5f2a20a92c2088fcd",
+      "value_exact": "30",
+      "value_float": 30.0,
+      "value_display": "30",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 105,
+      "source_kb": 7.56,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b32-primorial-prime-p-plus-1-witness": {
+      "rel_dir": "pr/b32-primorial-prime-p-plus-1-witness",
+      "sha256": "9c09bb47a711092e6324a5c14caf547eedca8870f3cc2b8583005a75dc58c8f6",
+      "value_exact": "36",
+      "value_float": 36.0,
+      "value_display": "36",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 130,
+      "source_kb": 8.41,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b46-mersenne-m23-smallest-prime-factor-47": {
+      "rel_dir": "me/b46-mersenne-m23-smallest-prime-factor-47",
+      "sha256": "ab1073e11a59ca243c99a6c2d035114c7f9b362ce4940ee926ae189c7cb947fe",
+      "value_exact": "47",
+      "value_float": 47.0,
+      "value_display": "47",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.11,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b43-lucas-lehmer-m13-witness-8191": {
+      "rel_dir": "lu/b43-lucas-lehmer-m13-witness-8191",
+      "sha256": "c8cb2f000c67f1de4f86152961c6d6bd05b010c5feea267e4a6856c33306e5f1",
+      "value_exact": "8191",
+      "value_float": 8191.0,
+      "value_display": "8191",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.29,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b36-euler-lagrange-mersenne-composite-witnesses-500": {
+      "rel_dir": "eu/b36-euler-lagrange-mersenne-composite-witnesses-500",
+      "sha256": "148811a4bcec9378579944d5b46476b3b50954409bfe8041aeb29b6243adbdfc",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.64,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b39-lucas-lehmer-zero-residues-count-p31": {
+      "rel_dir": "lu/b39-lucas-lehmer-zero-residues-count-p31",
+      "sha256": "18b054973bee6ee32b98d324bbb53231988e75704a0294732141e55ebf642aad",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 51,
+      "source_kb": 5.72,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b43-mersenne-m11-least-factor-23": {
+      "rel_dir": "me/b43-mersenne-m11-least-factor-23",
+      "sha256": "4594282284c7347fe57e7043e60cc09766a7b9dd6e62fb5c5e5ba515aa66e91d",
+      "value_exact": "23",
+      "value_float": 23.0,
+      "value_display": "23",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.02,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b39-mersenne-m29-smallest-prime-factor-233": {
+      "rel_dir": "me/b39-mersenne-m29-smallest-prime-factor-233",
+      "sha256": "644397d59f1affffdaaeeea8ee17686ffd5271dfa5ada26fe5dd963990b32f23",
+      "value_exact": "233",
+      "value_float": 233.0,
+      "value_display": "233",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.04,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b33-mersenne-first-composite-prime-exp-11": {
+      "rel_dir": "me/b33-mersenne-first-composite-prime-exp-11",
+      "sha256": "98740bf9f987c5c266c0b82e709658a1f1b24f3ea00967630f45c1c6b9c6668b",
+      "value_exact": "11",
+      "value_float": 11.0,
+      "value_display": "11",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b36-mersenne-first-8-exponent-step-ratio-upper": {
+      "rel_dir": "me/b36-mersenne-first-8-exponent-step-ratio-upper",
+      "sha256": "effcfda57958e48a019d4bb5dea3f685bb35b69e9ac2014a7c83e90ea725a559",
+      "value_exact": "13/7",
+      "value_float": 1.8571428571428572,
+      "value_display": "1.85714 (13/7)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 78,
+      "source_kb": 7.12,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b33-mersenne-euler-mod8-divisor-sign": {
+      "rel_dir": "me/b33-mersenne-euler-mod8-divisor-sign",
+      "sha256": "8a24df20a4ee0f0b346fe6b931786facb862b33c8210e58fa3590ea6cee65f6b",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 88,
+      "source_kb": 7.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
