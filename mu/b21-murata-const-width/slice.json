@@ -1,17 +1,17 @@
 {
   "slug": "b21-murata-const-width",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/10000000000",
-  "value_display": "1/10000000000",
-  "notes": "Proved the locked predicate at 1/10000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_display": "1e-10 (1/10000000000)",
+  "notes": "Simplified reusable proof from 116 to 109 lines (4542 to 4288 bytes). Refactors CrowdSharp record #28470 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "73212e941039c1525532315e4a4f5b33838e82b184b1650e1c60597277cad1f0",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "7d88816e835500fb69bf59ee8509d64dfafc1e6e8cce37dbcc1fde430988e5ea",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1e-10
 }

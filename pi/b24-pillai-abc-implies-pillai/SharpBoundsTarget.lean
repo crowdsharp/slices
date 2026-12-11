@@ -1,11 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Order.Interval.Set.Nat
-import Mathlib.Basic.Finite.Prod
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring.RingNF
 
 namespace SharpBounds
 

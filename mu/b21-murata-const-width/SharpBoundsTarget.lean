@@ -1,13 +1,7 @@
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 open Classical
 
@@ -53,7 +47,8 @@ private theorem antiE (n:ℕ) (hn:2≤n) : E (n+1) ≤ E n := by
     have h₀ : 0<t := by linarith
     have h₁ : 0<t-1 := by linarith
     field_simp
-    nlinarith
+    ring_nf
+    linarith
   unfold E
   rw [step n (by omega)]
   push_cast
@@ -73,14 +68,12 @@ private theorem majorant (m:ℕ) (hm:2≤m) (n:ℕ) : P n ≤ E m := by
     apply le_mul_of_one_le_left (P_nonneg k)
     apply (le_div_iff₀ (by linarith : 0 < (k:ℝ)-1)).2
     linarith
-  by_cases hnm : n≤m
+  rcases le_total n m with hnm | hmn
   · exact (monoP hnm).trans (hPE m hm)
-  · have hmn : m≤n := by omega
-    apply (hPE n (by omega)).trans
-    clear hnm
+  · refine (hPE n (hm.trans hmn)).trans ?_
     induction n, hmn using Nat.le_induction with
     | base => exact le_rfl
-    | succ n hn ih => exact (antiE n (by omega)).trans ih
+    | succ n hn ih => exact (antiE n (hm.trans hn)).trans ih
 
 private def rationalProduct (n:ℕ) : ℚ :=
   ∏ p ∈ (Finset.Icc 2 n).filter Nat.Prime, (1+(((p:ℚ)-1)^2)⁻¹)

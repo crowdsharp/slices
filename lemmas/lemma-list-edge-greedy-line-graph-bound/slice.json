@@ -1,16 +1,16 @@
 {
   "slug": "lemma-list-edge-greedy-line-graph-bound",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 107 to 106 lines (5887 to 6016 bytes). Refactors CrowdSharp record #1871 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b9b43283a2387ffc214480ab8b179d1396eceb5ab58f5d7537f43d3032c4cdac",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "ec52a19af7a9b7ba6386f27e20f93930be84b1dcb4053c4b7b70910c469cd807",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

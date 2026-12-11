@@ -1,7 +1,5 @@
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Card
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Tauto
 
 open scoped Classical
 
@@ -73,24 +71,25 @@ private theorem greedyLists (n D : ℕ) (adj : Fin n → Fin n → Bool) (L : Fi
         have h : fresh u v ↔ fresh v u := by unfold fresh; tauto
         simp [c',h,cs u v]
       · intro u v h
-        rcases (newDone u v).mp h with h|h
-        · rw [show c' u v = col by simp [c',h]]
-          rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+        by_cases hf : fresh u v
+        · simp only [c', if_pos hf]
+          rcases hf with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
           · exact hcol
           · exact (sym _ _).2 ▸ hcol
-        · by_cases hf : fresh u v
-          · simp only [c',if_pos hf]
-            rcases hf with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
-            · exact hcol
-            · exact (sym _ _).2 ▸ hcol
-          · simpa [c',hf] using cm u v h
+        · simpa only [c', if_neg hf] using cm u v ((newDone u v).mp h |>.resolve_left hf)
       · intro u v w hv hw hne
         have hv' := (newDone u v).mp hv
         have hw' := (newDone u w).mp hw
         by_cases fv : fresh u v <;> by_cases fw : fresh u w
-        · exfalso
-          unfold fresh at fv fw
-          grind
+        · have habNe : a ≠ b := by
+            rintro rfl
+            rw [(deg a).1] at hab
+            contradiction
+          rcases fv with ⟨h₁, hv⟩ | ⟨h₁, hv⟩ <;> rcases fw with ⟨h₂, hw⟩ | ⟨h₂, hw⟩
+          · exact (hne (hv.trans hw.symm)).elim
+          · exact (habNe (h₁.symm.trans h₂)).elim
+          · exact (habNe (h₂.symm.trans h₁)).elim
+          · exact (hne (hv.trans hw.symm)).elim
         · simpa [c',fv,fw] using sep u v w fv (hw'.resolve_left fw) hne
         · simpa [c',fv,fw] using (sep u w v fw (hv'.resolve_left fv) hne.symm).symm
         · simpa [c',fv,fw] using cd u v w (hv'.resolve_left fv) (hw'.resolve_left fw) hne
