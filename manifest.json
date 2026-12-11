@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T18:22:20Z",
-  "manifest_sha256": "27f98c690519a78ea10c32332a3a1eea5f6662fc0f81f0ca4732f77dedb7c091",
-  "slice_count": 11899,
+  "generated_at": "2026-12-11T18:28:27Z",
+  "manifest_sha256": "86148273cb8b6249b6120daa27b5fcb9f9cb635705d9a343c3043db7e7e38a84",
+  "slice_count": 11900,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237984,6 +237984,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Reuse of the locally verified slice-rank and numeric base certificates from b23-capset-ellenberg-gijswijt-2756, with the separate locked eventual bound and its exact no-three-distinct condition."
+    },
+    "b48-capset-n8-lower": {
+      "rel_dir": "ca/b48-capset-n8-lower",
+      "sha256": "828e521cd01d9dade79566e8b447843e58134b5538279d4e7aaec4b835c76fec",
+      "value_exact": "512",
+      "value_float": 512.0,
+      "value_display": "512",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1137,
+      "source_kb": 49.34,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Locally kernel-checked distinctness and every pair completion for the published 512-point witness. Coordinate source: https://github.com/google-deepmind/funsearch/blob/main/cap_set/n8_size512.txt"
     }
   },
   "summit_slices": {
