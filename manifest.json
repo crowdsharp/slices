@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:52:12Z",
-  "manifest_sha256": "4e47160caad56f5f891a197c0f415ca21a5e6dcde04cc66707abbd00c637255d",
+  "generated_at": "2026-12-11T21:54:44Z",
+  "manifest_sha256": "e53b3d30c02b8b0f90d3d6e8d01d5dccc9ddc887df4afa4ca196fd5245506284",
   "slice_count": 12004,
   "summit_slice_count": 2,
   "slices": {
@@ -91227,7 +91227,7 @@
     },
     "b21-trudgian-short-log2-gap": {
       "rel_dir": "tr/b21-trudgian-short-log2-gap",
-      "sha256": "bdb362605e8eaa81b0f7fe893faed2fdfd976da4082259aae30c96ea24166eb9",
+      "sha256": "83fc4d4728ac03f01e6872ecda4ac383a28ead2fa3dba4de2b61368827180649",
       "value_exact": "1000",
       "value_float": 1000.0,
       "value_display": "1000",
@@ -91237,13 +91237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 6358,
-      "source_kb": 288.85,
+      "line_count": 6321,
+      "source_kb": 286.99,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Unconditional proof of the locked eventual inequality at coefficient 1000, with an explicit Lean-defined starting threshold. Reuses the previously verified Euler-cell analytic estimates from albenweeks record 2972. Verified on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 6346 to 6309 lines (291643 to 289849 bytes). Refactors CrowdSharp record #32508 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-twin-prime-c2-width": {
       "rel_dir": "tw/b21-twin-prime-c2-width",
@@ -94387,7 +94387,7 @@
     },
     "b22-hardy-ramanujan-normal-order-var": {
       "rel_dir": "ha/b22-hardy-ramanujan-normal-order-var",
-      "sha256": "876e73bad73dd3afe9c3d309fd174806d95bf9990aa149966d980503cbf6d8e2",
+      "sha256": "8062590770a5f38c98845e85710840d1ee7596d947e5c63b5d49a73d3f20f3e3",
       "value_exact": "1000001/1000000",
       "value_float": 1.000001,
       "value_display": "1.00000 (1000001/1000000)",
@@ -94397,13 +94397,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 3700,
-      "source_kb": 184.08,
+      "line_count": 3680,
+      "source_kb": 179.54,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "All sufficiently large real x satisfy the log-log-centered variance bound with coefficient 1000001/1000000. Uses albenweeks’ checked moment expansion, the checked EulerCellRH Mertens oscillation bound, and Mathlib’s prime number theorem."
+      "notes": "Simplified reusable proof from 3688 to 3668 lines (184352 to 179772 bytes). Refactors CrowdSharp record #45886 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-jordan-j2-summatory-error": {
       "rel_dir": "b2/b22-jordan-j2-summatory-error",
@@ -116767,7 +116767,7 @@
     },
     "b29-erdos-688-mertens-sum-log-e": {
       "rel_dir": "er/b29-erdos-688-mertens-sum-log-e",
-      "sha256": "be532a9c4d0f4611336444e9c244371b2fb4b716de26347bb0114c66924ed7f4",
+      "sha256": "c3f91ab0cd98c2b5054a82a6bd5235204c460f2cc584b9c3355c4395b82bac21",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -116777,13 +116777,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 3428,
-      "source_kb": 171.91,
+      "line_count": 3411,
+      "source_kb": 171.13,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Unconditional window estimate from Alben Weeks's archived elementary prime harmonic oscillation proof. Reused the EulerCellRH/JacobsthalFormal source under the existing archive attribution, using the locked sum at exponent exp(-1)."
+      "notes": "Simplified reusable proof from 3416 to 3399 lines (171948 to 171211 bytes). Refactors CrowdSharp record #32580 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b29-euler-gamma-second-order-err": {
       "rel_dir": "b2/b29-euler-gamma-second-order-err",
