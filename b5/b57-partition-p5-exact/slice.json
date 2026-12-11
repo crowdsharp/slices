@@ -1,0 +1,16 @@
+{
+  "slug": "b57-partition-p5-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b57-partition-p5-exact",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean verifies 7 distinct explicit partitions of 5, proving the locked lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8fa662c25def2c1999f5cd06df8367f33d1127f12ed1b5f2b6c7c05bf226f612",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b101-mersenne-prime-m3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b101-mersenne-prime-m3",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "421d5ab64426d1e184eee7b75ef3c03c5b52b570410d3dd94a690cf92d3b0dbb",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b361-kn-harmonic-n3",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/kn/b361-kn-harmonic-n3",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "Proved the locked predicate at 3/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a7b5e00ab7a1bff06f416ffc2a1028d590c1c32daa8bfabafc046f0c50a87ce",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

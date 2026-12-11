@@ -1,0 +1,16 @@
+{
+  "slug": "b15-b4-sidon-upper-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/b4/b15-b4-sidon-upper-const",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Count disjoint signed pairs inside each four-element subset. The B4 condition makes their signed sums distinct in [−2N,2N], yielding the asymptotic coefficient 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1da82b4d45d622f54a52ecc2b4cddc14934258f692404f482867ad9836042c79",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

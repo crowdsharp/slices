@@ -1,0 +1,16 @@
+{
+  "slug": "b36-brun-titchmarsh-modulus-q6-prefix-200-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/br/b36-brun-titchmarsh-modulus-q6-prefix-200-ratio",
+  "value_exact": "92377453/250000000",
+  "value_display": "0.369509812",
+  "notes": "Use the prime arrival table and the decreasing function log(N/6)/N between arrivals.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3c92444f3c4f73aad004ba7c5f36d11508281d88e573a6f8f8ea45dad7934385",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

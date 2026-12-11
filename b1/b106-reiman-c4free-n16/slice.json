@@ -1,0 +1,16 @@
+{
+  "slug": "b106-reiman-c4free-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/re/b106-reiman-c4free-n16",
+  "value_exact": "141/4",
+  "value_display": "35.25 (141/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "885bc237cb1032723768c5eac86087e923c9ca83a66cb12d7ee66cd67d97b4f4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

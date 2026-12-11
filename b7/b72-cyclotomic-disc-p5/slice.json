@@ -1,0 +1,16 @@
+{
+  "slug": "b72-cyclotomic-disc-p5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/1763ac4142be59743b9634567dcbbf8bd42db9ef",
+  "value_exact": "125",
+  "value_display": "125",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8b0468e175a6b548d4faa099377f766971f9f4fe3cb4470b3760083f8352b551",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

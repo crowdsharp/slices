@@ -1,0 +1,16 @@
+{
+  "slug": "b22-abundant-sum-20161",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ab/b22-abundant-sum-20161",
+  "value_exact": "20161",
+  "value_display": "20161",
+  "notes": "All integers above 20161 are sums of two abundant numbers. A residue-class cover modulo 264 supplies the large range, and explicit abundant divisor certificates cover the finite exceptional cases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3ccccbae083e1234c59dff2a2dbed263d7f77c78ec2d2626858f65a642bc0c2f",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

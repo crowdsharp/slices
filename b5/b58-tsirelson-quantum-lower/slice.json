@@ -1,0 +1,16 @@
+{
+  "slug": "b58-tsirelson-quantum-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ts/b58-tsirelson-quantum-lower",
+  "value_exact": "2828427/1000000",
+  "value_display": "2.82843 (2828427/1000000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cca796c27ecfe817d3c8121423bad34562174628ffed655c82ed3d11ad11631c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

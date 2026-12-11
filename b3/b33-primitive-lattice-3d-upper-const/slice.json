@@ -1,0 +1,16 @@
+{
+  "slug": "b33-primitive-lattice-3d-upper-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b33-primitive-lattice-3d-upper-const",
+  "value_exact": "25/27",
+  "value_display": "0.92593 (25/27)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "407680ace06c42beca358083c1f8fe0be1097131e2b6b2737dfa9ba5ce954913",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b175-pentatope-n9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b175-pentatope-n9",
+  "value_exact": "495",
+  "value_display": "495",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "37df4eb5aeca8dfea4998f4f15df318055edcd9eb4240a75cbae83448fbfbb03",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

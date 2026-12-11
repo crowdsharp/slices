@@ -1,0 +1,16 @@
+{
+  "slug": "b28-cubic-small-n-le-1000",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cu/b28-cubic-small-n-le-1000",
+  "value_exact": "1024",
+  "value_display": "1024",
+  "notes": "Lean 4.36.0 proof of the locked predicate. Checked locally with trust level zero and fresh Lean kernel replay.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8df28f8d66fef6fd7c78fd64b640563549c9023b823501c89efc2c8346420001",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

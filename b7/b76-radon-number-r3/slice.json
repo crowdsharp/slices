@@ -1,0 +1,16 @@
+{
+  "slug": "b76-radon-number-r3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ra/b76-radon-number-r3",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aab664e55b6d6ca6a7b26036bdc99f99ef2916fabc8d4c9961d55a31a653a784",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

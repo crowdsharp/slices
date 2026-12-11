@@ -1,0 +1,16 @@
+{
+  "slug": "b30-twin-prime-count-le-1000",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tw/b30-twin-prime-count-le-1000",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4616641977275ec1c1a3803271f621f75b41a8d72b3b338245412e7b0edf4ad1",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

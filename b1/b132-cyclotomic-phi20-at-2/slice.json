@@ -1,0 +1,16 @@
+{
+  "slug": "b132-cyclotomic-phi20-at-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cy/b132-cyclotomic-phi20-at-2",
+  "value_exact": "205",
+  "value_display": "205",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d8fb05eee3f4ffb7499034a7747f173c7e3322694cafe3502ae2151255fbc51",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

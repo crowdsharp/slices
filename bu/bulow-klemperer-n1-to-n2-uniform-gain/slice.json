@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bu/bulow-klemperer-n1-to-n2-uniform-gain",
   "value_exact": "1/12",
   "value_display": "0.08333 (1/12)",
-  "notes": "None",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9bfa1b8dd7b3068a886195dc13da4331a5ff9b89840091af906b957dc5e00e12",
+  "proof_sha256": "1ae1b9d8a2a5229b59319aec7cbd8e381be1cf922718af285a6a92359d40fc3a",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.08333333333333333
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b24-normal-bailey-crandall-sqrt2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/no/b24-normal-bailey-crandall-sqrt2",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "The sum of binary digits is submultiplicative, by the carry bound for addition. Squaring the floor of sqrt(2)*2^N leaves N-1 leading ones above the lowest N+2 positions. The locked fractional prefix therefore contains at least sqrt(N)/3 ones for N >= 8.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e58c99406dca72f30a3d514a5c1317f8c4adab3b19d5d61181dea35287d5e0f7",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

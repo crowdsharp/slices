@@ -1,0 +1,16 @@
+{
+  "slug": "b41-four-consecutive-nonsquarefree-min-242",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/2602b7b4b1fbcc4c786c9642316eb15932d2789c",
+  "value_exact": "242",
+  "value_display": "242",
+  "notes": "Square divisors certify the run at 242. A separate kernel-checked theorem excludes all earlier positive starts.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7bb91984d564124cf27b9ccf279549563419b1c0dcf87ce991bdfb6c5c22e232",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

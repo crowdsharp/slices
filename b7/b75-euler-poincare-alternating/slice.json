@@ -1,0 +1,16 @@
+{
+  "slug": "b75-euler-poincare-alternating",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eu/b75-euler-poincare-alternating",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8adf44618df54d38cdd37866748d3c4dcf3aa7f521d54c27a35ca1af11aeea88",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

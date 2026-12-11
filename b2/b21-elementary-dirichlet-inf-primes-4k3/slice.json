@@ -1,0 +1,16 @@
+{
+  "slug": "b21-elementary-dirichlet-inf-primes-4k3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/a7b3554184410bb6e0ee7b7095030fb1cc26546f",
+  "value_exact": "4/3",
+  "value_display": "1.33333 (4/3)",
+  "notes": "The coefficient 4/3 is sharp at P=3. For P at least 5, use four times the product of primes congruent to 3 modulo 4, minus one, and compare that product with the full primorial using the omitted primes 2 and 5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "970401e02499fc809bdf1e6a8c9ed3e36ec8b77872f18c8945042deaaf84370f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

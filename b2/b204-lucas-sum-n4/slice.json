@@ -1,0 +1,16 @@
+{
+  "slug": "b204-lucas-sum-n4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lu/b204-lucas-sum-n4",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6cb6fe0e5e0d62ac404361ceb27c8e0e0f8f2da633ecfea7b5dcbb69e773d206",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

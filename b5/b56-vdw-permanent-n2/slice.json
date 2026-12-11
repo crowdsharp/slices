@@ -1,0 +1,16 @@
+{
+  "slug": "b56-vdw-permanent-n2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/vd/b56-vdw-permanent-n2",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0bcf8464dd65a9c8d2581c56503d915ce4793e4fb439c9bde2be0f76ec2d774f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

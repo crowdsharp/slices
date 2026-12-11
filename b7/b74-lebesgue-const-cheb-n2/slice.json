@@ -1,0 +1,16 @@
+{
+  "slug": "b74-lebesgue-const-cheb-n2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/le/b74-lebesgue-const-cheb-n2",
+  "value_exact": "14142135623731/10000000000000",
+  "value_display": "1.41421",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eda5a36716968963300a929ab3ae1dbfb2e11b1065f799fecd45330fdf249c18",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

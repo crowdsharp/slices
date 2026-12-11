@@ -1,0 +1,16 @@
+{
+  "slug": "b77-artin-wedderburn-m2-c",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ar/b77-artin-wedderburn-m2-c",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb5383dec81d4dd09a7aac5fdba733fdee905fd5e52cb930d9035cc7b2da82d4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

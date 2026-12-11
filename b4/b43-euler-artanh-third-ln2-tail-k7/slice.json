@@ -1,0 +1,16 @@
+{
+  "slug": "b43-euler-artanh-third-ln2-tail-k7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eu/b43-euler-artanh-third-ln2-tail-k7",
+  "value_exact": "126463/125000000000000",
+  "value_display": "1.0117e-09 (1011704/1000000000000000)",
+  "notes": "A rigorous longer artanh truncation bounds log two from above. Subtracting the locked eight-term prefix gives the rational tail cap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "845c4906f722ccf3e8645b667bea965ce9d9e01b12c7b0a8934717444e981bd5",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

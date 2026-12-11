@@ -1,0 +1,16 @@
+{
+  "slug": "b73-kirchhoff-k33-trees",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/0210731fb71b637f526e99a5e5762f3767e5fbe7",
+  "value_exact": "81",
+  "value_display": "81",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3d2efa56b2f5dc81e91cd5ed2a11ebbe3e131b47cc3080bd97631ab623557d0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

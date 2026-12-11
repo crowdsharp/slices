@@ -1,0 +1,16 @@
+{
+  "slug": "b70-coxeter-number-e6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/3b0e0eeb6fad343ce0cb1ba62dd524a46c9ad577",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "de7ba2243d162232f0e384445eff2eed1d980a387921039159f6a4088726f0f9",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b57-catalan-c6-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ca/b57-catalan-c6-exact",
+  "value_exact": "132",
+  "value_display": "132",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8be74159f1c359779640a07c033f6fa7e06a9432c7a3cca320a684e61d86d417",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

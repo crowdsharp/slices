@@ -1,0 +1,16 @@
+{
+  "slug": "b36-goldbach-comet-min-pairs-even-200-to-1000",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/df064443b30a722394f7b37fd8477b466e6f5bdb",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Sharp minimum of six for the 401 even numbers 200 through 1000. Six distinct witnesses per input are checked against a certified prime bit table, and 212 attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "634aa64b60778df9a6c6e688a21176c6f61a592b402c3a17b7515348aa3cc297",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b28-euler-gamma-harmonic-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eu/b28-euler-gamma-harmonic-lower",
+  "value_exact": "1/12",
+  "value_display": "0.08333 (1/12)",
+  "notes": "A logarithm derivative identity yields the lower telescoping term 1/(2n)−1/(12n²).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5057ed8d50fe5a4da9bae9af0ce975a05399c381ebef7de55c459137f82e117a",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

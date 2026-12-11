@@ -1,0 +1,16 @@
+{
+  "slug": "b208-rs-mds-rate-q11-d5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/rs/b208-rs-mds-rate-q11-d5",
+  "value_exact": "7/11",
+  "value_display": "0.63636 (7/11)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a1f0be358c05b1bc194580c4549a7e44ae9959d7868d1a2174f13a93c3f409b1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

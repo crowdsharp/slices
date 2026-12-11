@@ -1,0 +1,16 @@
+{
+  "slug": "b31-sidon-max-subset-le-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b31-sidon-max-subset-le-100",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Twelve explicit marks in [1,100] have pairwise distinct sorted pair sums. This improves the displayed 11-element baseline.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4affdd9b104e1d13d46a7405a19aa4aa5f87ae455a6f2de5a10cd1d410740281",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

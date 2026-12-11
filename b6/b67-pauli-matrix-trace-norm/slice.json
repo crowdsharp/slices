@@ -1,0 +1,16 @@
+{
+  "slug": "b67-pauli-matrix-trace-norm",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/84a2ffe72010b6bcb63ff0c9a352434daab6d97c",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bab699fea83c58c668541ea9f56a5c1a90b496c0c06d4bf616c9c8e7726fa146",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

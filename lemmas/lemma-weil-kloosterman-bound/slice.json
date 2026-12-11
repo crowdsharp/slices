@@ -5,12 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-weil-kloosterman-bound",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
   "notes": "Reuses the Apache-2.0 Kloosterman–Weil formalization by Charlie Dorsey in LeanPool. The standalone proof proves the exact exponential-sum normalization and passes Lean 4.36.0 --trust=0 with the three standard axioms.",
   "toolchain": "v4.36.0",
   "proof_sha256": "7b7dfc4af224946422406857e2f1877601092f35bc0225388eab7082fea8952d",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper"
+  "verified_by": "gatekeeper"
 }

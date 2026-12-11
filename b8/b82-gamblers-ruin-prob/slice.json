@@ -1,0 +1,16 @@
+{
+  "slug": "b82-gamblers-ruin-prob",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ga/b82-gamblers-ruin-prob",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bf9fbb19d66899b28f744103fd1224870f62384461ebadf4a494745fecb2819f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

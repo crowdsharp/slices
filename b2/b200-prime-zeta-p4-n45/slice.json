@@ -1,0 +1,16 @@
+{
+  "slug": "b200-prime-zeta-p4-n45",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b200-prime-zeta-p4-n45",
+  "value_exact": "2255513521373581085538172014330361136739436740651774755228047921/29295281436950907596527048817525520523394567015786723880360810000",
+  "value_display": "0.07699",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c316c8912022527d74d7b3ac01b88ede28b7f9d1f301734d78830c23452291ec",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b42-lemoine-max-minimal-q-odd-le-501",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/le/b42-lemoine-max-minimal-q-odd-le-501",
+  "value_exact": "31",
+  "value_display": "31",
+  "notes": "Every odd input from 7 through 501 has a representation using a prime q at most 31. Input 451 has no smaller q.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0eb8b61924d7f9ca75f4b99e46a82708ed3a62673a3d9d22b08d1f9861d98eef",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

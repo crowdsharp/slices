@@ -1,0 +1,16 @@
+{
+  "slug": "b184-lucas-l17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lu/b184-lucas-l17",
+  "value_exact": "3571",
+  "value_display": "3571",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3b862055ed0ac6e69f25d2c6425c902c63c913292b64d247303c079c3f5fb369",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

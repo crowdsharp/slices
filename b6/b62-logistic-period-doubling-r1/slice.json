@@ -1,0 +1,16 @@
+{
+  "slug": "b62-logistic-period-doubling-r1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lo/b62-logistic-period-doubling-r1",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c62953a6ade20ae38503525c082307f1d884f4250b6a2a8ce665c6290823c78",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

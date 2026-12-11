@@ -1,0 +1,16 @@
+{
+  "slug": "b74-givens-rotation-isometry",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gi/b74-givens-rotation-isometry",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "09661684952be963997941862b72fe85d0b120648bb3a131b416bf9299f1f361",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

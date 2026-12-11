@@ -1,0 +1,16 @@
+{
+  "slug": "b57-derangement-d5-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/de/b57-derangement-d5-exact",
+  "value_exact": "44",
+  "value_display": "44",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "018d1dfe2d9d1db91bf593b8697dae482434b13947ef398411087a31649cace1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b76-cross-polytope-vol-4d",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cr/b76-cross-polytope-vol-4d",
+  "value_exact": "2/3",
+  "value_display": "0.66667 (2/3)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ab2c6edaf689bd4f724a8afadb1ffdcd46747083b72f64688bfe164cdf4f510",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

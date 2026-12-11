@@ -1,0 +1,16 @@
+{
+  "slug": "b87-pcp-3bit-query-complexity",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pc/b87-pcp-3bit-query-complexity",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8253d695d7fbd0fa0c41504ca6b4e159d9947101622d4d941503b7a49adc5f4c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

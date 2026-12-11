@@ -1,0 +1,16 @@
+{
+  "slug": "b31-edp-c1-exact-12-discrepancy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ed/b31-edp-c1-exact-12-discrepancy",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Uses parity to show that bounded even prefixes must vanish, then derives a contradiction from ten short prefix equations.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a35927c860919d359f3ddb91e22e801306679e80774a7d248aee02d0c33d9b41",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

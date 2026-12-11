@@ -1,0 +1,16 @@
+{
+  "slug": "b104-eulerian-n10-k3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eu/b104-eulerian-n10-k3",
+  "value_exact": "455192",
+  "value_display": "455192",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d24e20f1e8a72c9141c7915b12134f5dd2936d43691be65c27de2d93283df1e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

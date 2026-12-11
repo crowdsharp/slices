@@ -1,0 +1,16 @@
+{
+  "slug": "b18-mertens-first-counterexample",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b18-mertens-first-counterexample",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The locked predicate permits n=1 with equality in |M(n)|≥√n. At this boundary M(1)=√1=1 and exp(0)=1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07326cbe9fa543f563df8977c04b44fb9d5c07f1c9bd65e62476732eafd22333",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

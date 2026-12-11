@@ -1,0 +1,16 @@
+{
+  "slug": "b72-dedekind-eta-weight-12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/f2237d890cb3518be7f6c5b5c4346f5357e0a3af",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c58cc1eb9c9c95beea7520a92f37c338630c05633cf95ce238b08b62cb36222",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

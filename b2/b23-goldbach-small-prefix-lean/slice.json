@@ -1,0 +1,16 @@
+{
+  "slug": "b23-goldbach-small-prefix-lean",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/8193ff80d133be550bddef71605d7c6dcdb5c272",
+  "value_exact": "1000000000",
+  "value_display": "1000000000",
+  "notes": "Every even integer from 4 through 1,000,000,000 is a sum of two primes. Bitset coverage, prime witnesses and the completeness of the small-divisor check are all replayed in the Lean kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e64beca8786aadc5c4c8be0dd5460dcb4fb5a098fc28e748fec85c690b2986aa",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

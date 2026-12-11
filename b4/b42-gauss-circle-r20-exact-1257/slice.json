@@ -1,0 +1,16 @@
+{
+  "slug": "b42-gauss-circle-r20-exact-1257",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b18faa99f92eea54c66d6a752d6f82060cdc09c4",
+  "value_exact": "1257",
+  "value_display": "1,257 lattice points",
+  "notes": "Split the locked integer grid into rows and kernel-evaluate its exact cardinality at radius 20.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2926395e8f7602645c5436d6295cae76b50ffb24259f6d46b0ff1326fd7fd3dc",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

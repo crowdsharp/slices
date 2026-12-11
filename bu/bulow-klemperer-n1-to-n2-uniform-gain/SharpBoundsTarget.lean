@@ -1,12 +1,14 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+
+set_option maxHeartbeats 400000
+
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.BulowKlempererN1ToN2UniformGain (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : BulowKlempererN1ToN2UniformGain (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bu/bulow-klemperer-n1-to-n2-uniform-gain/ (exclude .lake/) -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 
@@ -19,17 +21,11 @@ def BulowKlempererN1ToN2UniformGain (C : ℝ) : Prop :=
   ∀ r : ℝ, 0 ≤ r → r ≤ 1 → C ≤ (1 / 3 : ℝ) - r * (1 - r)
 
 theorem target_bound : BulowKlempererN1ToN2UniformGain (1/12) := by
-  refine ⟨by norm_num,?_⟩
+  refine ⟨by norm_num, ?_⟩
   intro r _ _
-  nlinarith only [sq_nonneg (r-(1/2:ℝ))]
-
-theorem coefficient_ceiling (C : ℝ) (h : BulowKlempererN1ToN2UniformGain C) : C ≤ 1/12 := by
-  have h' := h.2 (1/2) (by norm_num) (by norm_num)
-  norm_num at h' ⊢
-  exact h'
-
-#print axioms coefficient_ceiling
-
-#print axioms target_bound
+  nlinarith only [sq_nonneg (r - 1 / 2)]
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

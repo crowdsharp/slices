@@ -1,0 +1,16 @@
+{
+  "slug": "b62-sinc-peak-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b62-sinc-peak-bound",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4ca084c84937f1df1033f48e31271d46f85ed4a2dcf2d0f721dd049e93e6e51b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

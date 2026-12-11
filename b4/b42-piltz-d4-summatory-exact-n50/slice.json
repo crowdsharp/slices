@@ -1,0 +1,16 @@
+{
+  "slug": "b42-piltz-d4-summatory-exact-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pi/b42-piltz-d4-summatory-exact-n50",
+  "value_exact": "1248",
+  "value_display": "1248",
+  "notes": "Count the final factor by integer division and recurse over the admissible initial factors. A structural list computation gives the exact locked cardinality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "316ab0fe4978dd752179ae20e663b3d5f051faee134867fc0ac3842e04dc936d",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

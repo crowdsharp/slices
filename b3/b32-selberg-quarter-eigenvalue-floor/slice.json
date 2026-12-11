@@ -1,0 +1,16 @@
+{
+  "slug": "b32-selberg-quarter-eigenvalue-floor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/se/b32-selberg-quarter-eigenvalue-floor",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "16e95463ce7d3525fc849dabe8a2d0d07ae149889b62513258d23e168aa2eccd",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

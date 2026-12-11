@@ -1,0 +1,16 @@
+{
+  "slug": "b67-bose-einstein-positivity",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/fdcc4b34c4e36dd67c1b0368e4d9fbaddcf9b123",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49d8928d2311579174c53609fb66407741f3ea095e63ae5f956050489c845658",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

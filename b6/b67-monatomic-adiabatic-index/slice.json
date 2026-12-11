@@ -1,0 +1,16 @@
+{
+  "slug": "b67-monatomic-adiabatic-index",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/ed9d74d0d0d3eecf6d70ad35b8accd77d651b186",
+  "value_exact": "5/3",
+  "value_display": "1.66667 (5/3)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "74f52b5e39a1bd7e4162fd4e5d97d0e4ff597c860d671f3d1a462527846bd7c0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

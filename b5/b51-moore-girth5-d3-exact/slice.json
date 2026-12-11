@@ -1,0 +1,16 @@
+{
+  "slug": "b51-moore-girth5-d3-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b51-moore-girth5-d3-exact",
+  "value_exact": "10",
+  "value_display": "10",
+  "notes": "Use disjoint second-step neighborhoods and count the root, its neighbors, and the second layer.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b9704c737243ce999952dd370cb34991c623959ed1fc4954549f33d7050b9a14",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b177-second-zagreb-k5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/se/b177-second-zagreb-k5",
+  "value_exact": "160",
+  "value_display": "160",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0722bc64e6a07d0ff74a26c83aeed8ec14e654f9dc9304417ff3566faed197de",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

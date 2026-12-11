@@ -1,0 +1,16 @@
+{
+  "slug": "b73-sts15-kirkman-blocks",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/0f5856fd7939d9fd2a8f05da14056d5c7e239863",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "05ec5548f9268e22b0a8cf14539128230ed61c3be95ddb8cf5095706436677df",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

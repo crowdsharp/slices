@@ -1,0 +1,16 @@
+{
+  "slug": "b34-euler-gamma-harmonic-defect-monotone-bounds",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eu/b34-euler-gamma-harmonic-defect-monotone-bounds",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Take the first two positive terms of the logarithm odd series at 1/(2n+1), giving the strict midpoint bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ff78c634d5e1b8169c8f07f3892e03775587d5f2edf2566871b366c1bcacbb9e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

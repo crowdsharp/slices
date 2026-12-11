@@ -1,0 +1,16 @@
+{
+  "slug": "b41-lagrange-spectrum-m5-29-element",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/la/b41-lagrange-spectrum-m5-29-element",
+  "value_exact": "299/100",
+  "value_display": "2.99 (299/100)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7fc9d8d1fa17831652ffd1b44de8870557c57e791cda17a74decadf7470d00b6",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b21-sylvester-schur-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/a9de85759ea06898528b81180be5225525a0e9f8",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Certified the bounded prime intervals with packed witnesses and a common-divisor test against 360 factorial. Refactored from #2957. Lean 4.36.0 --trust=0 on Windows: 27.32 s; peak working set 1235.6 MiB. Lean 4.36 port of the Sylvester-Schur theorem from AllenGrahamHart/FormalConjectures-Bench, commit 482dacc4d9335240f26218cdc62032da3100392b (Erdos699Formalization). Converts the binomial coefficient certificate to a prime divisor of the required consecutive product. Replaces #2641. Direct arithmetic normalization of four closed power comparisons. Recursion and numerical evaluation limits are scoped to the two affected theorems. Locally built on Lean 4.36.0 with --trust=0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "18f4933d421e2c24c4ca4653ba7285e69c553342408efa6467dd83642eb2887c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

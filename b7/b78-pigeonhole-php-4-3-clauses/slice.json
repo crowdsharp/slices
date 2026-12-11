@@ -1,0 +1,16 @@
+{
+  "slug": "b78-pigeonhole-php-4-3-clauses",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pi/b78-pigeonhole-php-4-3-clauses",
+  "value_exact": "22",
+  "value_display": "22",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "77c697f49291ca7103f31c970ef74cd068ec094f63ef126441ab6a7a38cfb7bd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

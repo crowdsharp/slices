@@ -1,0 +1,16 @@
+{
+  "slug": "b164-vandermonde-sq-n15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/va/b164-vandermonde-sq-n15",
+  "value_exact": "155117520",
+  "value_display": "155117520",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8067bda1ca50c366d7c2fb8ed960bc8c2a4b5d6b9332e5ecbf9ee102fda5319b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b43-dirichlet-divisor-sum-200-exact-1098",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/f467f3dbea690c3027fff815909935c5de5d7563",
+  "value_exact": "1098",
+  "value_display": "D(200) = 1098",
+  "notes": "Kernel computation gives the exact natural floor sum 1098, proving the optimal real lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "968ec1e2400d9a536510164aa2e52157420090e60c3e8f559d63ba3e9ca84dbd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

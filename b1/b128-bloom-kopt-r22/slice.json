@@ -1,0 +1,16 @@
+{
+  "slug": "b128-bloom-kopt-r22",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bl/b128-bloom-kopt-r22",
+  "value_exact": "153/10",
+  "value_display": "15.3 (153/10)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0a24cfe2a195dc4ff76eece41c70c90ad164000b33144e5cfaa9c8e4e654552",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

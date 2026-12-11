@@ -1,0 +1,16 @@
+{
+  "slug": "b85-freedman-e8-signature",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fr/b85-freedman-e8-signature",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "02965aee47fb816ebd4c5a1b2d8443ab30d72b66499ffae2e7c2302bfbad39a5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

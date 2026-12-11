@@ -1,0 +1,16 @@
+{
+  "slug": "b73-bibd-fisher-replication",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/3f49260dc9c0f03247097532bf0e112b3fccca53",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8a462b5cb18381cdc22f43ccbbbc1ae14a20b333fe49e1370e5b19ee40d9732d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

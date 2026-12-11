@@ -1,0 +1,16 @@
+{
+  "slug": "b67-doppler-nonrelativistic-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b503b46a8095d04354d4fb40b63f0e842a2f2609",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9980698addfafbdb9cf627c6ef738b762e84cf5d56467bcbe1048fb049b8a12d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

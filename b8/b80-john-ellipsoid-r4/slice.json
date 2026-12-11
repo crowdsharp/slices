@@ -1,0 +1,16 @@
+{
+  "slug": "b80-john-ellipsoid-r4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/jo/b80-john-ellipsoid-r4",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b263f059d9779de25d3bea5a1a6b88cb1da923d190ed25bb8b8eca6ba1b9464",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

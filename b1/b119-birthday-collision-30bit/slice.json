@@ -1,0 +1,16 @@
+{
+  "slug": "b119-birthday-collision-30bit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bi/b119-birthday-collision-30bit",
+  "value_exact": "192907/5",
+  "value_display": "38581.4 (192907/5)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "76fbcb3354b41bc37d583314fd45a7a0f77dacec5c48014f0bc74b837e134eb9",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

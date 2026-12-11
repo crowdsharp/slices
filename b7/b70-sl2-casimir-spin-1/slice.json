@@ -1,0 +1,16 @@
+{
+  "slug": "b70-sl2-casimir-spin-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/6dbaac00aae9077890f79c70a652c2014745e3fd",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d9563f70be56de7289bea87ad3e5030163ddc1c808e35c90cfac306df3934822",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

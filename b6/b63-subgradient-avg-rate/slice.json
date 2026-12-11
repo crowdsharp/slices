@@ -1,0 +1,16 @@
+{
+  "slug": "b63-subgradient-avg-rate",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/su/b63-subgradient-avg-rate",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Use the exact square root identity and clear the nonzero denominators to get equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "31ef038924378dc9d49536ffe44e6613471dd2dcc8de6b138c64d62c3559123a",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

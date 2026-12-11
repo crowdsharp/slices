@@ -1,0 +1,16 @@
+{
+  "slug": "b76-4d-600cell-euler",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/4d/b76-4d-600cell-euler",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9f2950a8f57571853f0b9b99a8177626e411b6a6cd36a5cfa06d41b9087c64bb",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b125-moser-circle-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b125-moser-circle-n16",
+  "value_exact": "1941",
+  "value_display": "1941",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07c888d3c74bf6df8e64c10a3f64ebd8ea2078d634ba2699e809ce9661b636ab",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

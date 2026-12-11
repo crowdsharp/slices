@@ -1,0 +1,16 @@
+{
+  "slug": "b136-grid-edges-4x6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gr/b136-grid-edges-4x6",
+  "value_exact": "38",
+  "value_display": "38",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6b327358dec1e9c60a2c66e5ae396e772fe43c8aa6d2643caefbe28b67dcb850",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

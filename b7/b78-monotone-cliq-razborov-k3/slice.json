@@ -1,0 +1,16 @@
+{
+  "slug": "b78-monotone-cliq-razborov-k3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b78-monotone-cliq-razborov-k3",
+  "value_exact": "10",
+  "value_display": "10",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e9d89266643ba2ee58adc03831c2476cdd433314d7b044be8b28f616babd4fb2",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

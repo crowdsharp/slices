@@ -1,0 +1,16 @@
+{
+  "slug": "b29-gl2-ramanujan-tau-p11-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gl/b29-gl2-ramanujan-tau-p11-bound",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "17871c5fc9495f61876129ac7f199a414abca04e646eeefe45586859a07e6362",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

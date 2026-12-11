@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w8/w8-ngo-hitchin-lagrangian-ratio",
   "value_exact": "1/2",
   "value_display": "0.5 (1/2)",
   "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "e6a56c12dcb5abc388f038061edb589ce104eee0bb12f015db0ddb22283c6cdf",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.5
+  "verified_by": "gatekeeper"
 }

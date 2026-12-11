@@ -1,0 +1,16 @@
+{
+  "slug": "b50-poincare-path-n4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/po/b50-poincare-path-n4",
+  "value_exact": "292893/500000",
+  "value_display": "0.58579 (292893/500000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c2e800470560ea9145c0f692bcc8d12a55f72bf7ca2c176734751d2d99cf9933",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

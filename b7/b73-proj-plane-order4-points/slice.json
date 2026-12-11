@@ -1,0 +1,16 @@
+{
+  "slug": "b73-proj-plane-order4-points",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/fcf8299a53ca44df676d4c0a2f58f7589be7497c",
+  "value_exact": "21",
+  "value_display": "21",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "34d98f0db5935fe1fe202c15166d5f9f8d37885009337f9e3329c8c625ca17c5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

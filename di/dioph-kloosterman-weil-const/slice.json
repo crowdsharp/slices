@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/di/dioph-kloosterman-weil-const",
   "value_exact": "2",
   "value_display": "2",
   "notes": "Reuses the Apache-2.0 LeanPool Kloosterman–Weil formalization with an explicit unit and additive-character normalization. Verified on Lean 4.36.0 --trust=0 with standard axioms.",
   "toolchain": "v4.36.0",
   "proof_sha256": "be930bd5321f08ad1e6b9b66a90592d2a67c26b691cc2a5cd8586c3015b5ca0f",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "verified_by": "gatekeeper"
 }

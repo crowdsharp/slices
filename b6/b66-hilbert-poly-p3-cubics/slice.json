@@ -1,0 +1,16 @@
+{
+  "slug": "b66-hilbert-poly-p3-cubics",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/d14e636d7701678fd589628c961f1dcf667e1d12",
+  "value_exact": "20",
+  "value_display": "20",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8853ca895d8e85fbaf1e5e591a233b021a13846274b82e74d711928af95fa6f7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

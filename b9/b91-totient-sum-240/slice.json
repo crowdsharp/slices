@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-240",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-240",
+  "value_exact": "17544",
+  "value_display": "17544",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 17544 at 240.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "02e7414d068e76e2afd1702947cd8e4d84b6f3ffe49113dd6387198f5dc222a0",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

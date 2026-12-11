@@ -1,0 +1,16 @@
+{
+  "slug": "b22-big-omega-minus-omega-avg",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bi/b22-big-omega-minus-omega-avg",
+  "value_exact": "50027/100000000",
+  "value_display": "5.0027e-04 (50027/100000000)",
+  "notes": "Certified 0.77309833 ≤ the prime-power excess constant ≤ 0.77359860 by checked finite sums and a telescoping tail.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c7715eaf325fd42dce9bdd7183d0a4d7c5514163f78451889e485d121e95bb74",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

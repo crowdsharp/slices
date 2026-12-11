@@ -1,0 +1,16 @@
+{
+  "slug": "b172-farey-length-n20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fa/b172-farey-length-n20",
+  "value_exact": "129",
+  "value_display": "129",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8f88e740e664a1beda8694d490365d7bbf8ff8ca4dd855873e1a409c8300e413",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

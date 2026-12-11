@@ -1,0 +1,16 @@
+{
+  "slug": "b93-central-binom-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ce/b93-central-binom-10",
+  "value_exact": "184756",
+  "value_display": "184756",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "12b1b82b5567211a2c434bf1b3e78694c049991d5e77aed7bee621183b520bed",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

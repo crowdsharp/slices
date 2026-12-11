@@ -1,0 +1,16 @@
+{
+  "slug": "b87-max-coverage-1-minus-inv-e",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ma/b87-max-coverage-1-minus-inv-e",
+  "value_exact": "15803/25000",
+  "value_display": "0.63212 (15803/25000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "94dcbd3832f7e97875bdc5df1c7b8429e980cf351ab002e19e58ccf9e1ba32a7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

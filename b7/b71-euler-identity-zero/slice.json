@@ -1,0 +1,16 @@
+{
+  "slug": "b71-euler-identity-zero",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/75c6b412726d2e1ea59db7b70ed6f252a282a503",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c97b3b04bf1e8548a88c505763ef539dc568f18c54734bbc8590bc84bf4c8d6",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

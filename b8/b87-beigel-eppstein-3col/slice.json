@@ -1,0 +1,16 @@
+{
+  "slug": "b87-beigel-eppstein-3col",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/be/b87-beigel-eppstein-3col",
+  "value_exact": "13289/10000",
+  "value_display": "1.3289 (13289/10000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d33ef316e7d9c32af329766b333b962c184cfb3a2bd21024567263f859b2611f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

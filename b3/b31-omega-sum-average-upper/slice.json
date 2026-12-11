@@ -1,0 +1,16 @@
+{
+  "slug": "b31-omega-sum-average-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/om/b31-omega-sum-average-upper",
+  "value_exact": "5/3",
+  "value_display": "1.66667 (5/3)",
+  "notes": "Improves the first-moment bound to X(log log X + 5/3) by exact double counting and explicit discrete Abel summation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e5af174876f7d5de1b1a209bcaeedb5c968d6e2c0bf4de0247500ad02c5de4c",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

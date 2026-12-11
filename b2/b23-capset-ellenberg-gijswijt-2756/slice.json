@@ -1,0 +1,16 @@
+{
+  "slug": "b23-capset-ellenberg-gijswijt-2756",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ca/b23-capset-ellenberg-gijswijt-2756",
+  "value_exact": "1377552307/500000000",
+  "value_display": "2.75510 (2755104614/1000000000)",
+  "notes": "Verified on Lean 4.36.0 at --trust=0 with standard axioms only. Uses Gabriel Dahia’s Apache-2.0 LeanPool slice-rank development, tensor powers, and an exact rational certificate for the base 2.755104614.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b741f7bb4c5d8e2e6e0174bd1576630ce301a96ebe771755c6c4e9178d315f43",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

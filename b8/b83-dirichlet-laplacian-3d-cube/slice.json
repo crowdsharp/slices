@@ -1,0 +1,16 @@
+{
+  "slug": "b83-dirichlet-laplacian-3d-cube",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/di/b83-dirichlet-laplacian-3d-cube",
+  "value_exact": "1850550825204254741/62500000000000000",
+  "value_display": "29.608813203268075856",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "db58d1acfd017583c96a0811a3dc2570a3d1b83483ef4d517784938e799394cd",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

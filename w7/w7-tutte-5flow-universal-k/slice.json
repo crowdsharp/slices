@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w7/w7-tutte-5flow-universal-k",
   "value_exact": "6",
   "value_display": "6",
   "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "eb33c9776bee4f351ac733c49bc5a67fe0a79bcc601631461d0549aca9ab50c5",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 6.0
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b74-gauss-legendre-3pt-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ga/b74-gauss-legendre-3pt-exact",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Use symmetry to cancel odd powers and evaluate the even powers exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "96be3d848f44b1a0a9486e82d720a516cc338ab6ffbfd83eb3c5496e8069d3e1",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

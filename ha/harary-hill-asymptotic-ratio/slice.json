@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/harary-hill-asymptotic-ratio",
   "value_exact": "4297/5000",
   "value_display": "0.8594 (4297/5000)",
   "notes": "Proved the locked predicate at 4297/5000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "d5ce3cdb7bcdced69ea1390eefaa9a37791ab69def42c87a9dfd4aa821182fb4",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.8594
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b70-weyl-order-b3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/175b39385aaa02968631776342470c797c9b67d8",
+  "value_exact": "48",
+  "value_display": "48",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b714c73de57d8516ef5097f756ade498b730aab2683c8d55f623f6f190f0ef21",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

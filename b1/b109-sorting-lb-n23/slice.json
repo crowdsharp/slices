@@ -1,0 +1,16 @@
+{
+  "slug": "b109-sorting-lb-n23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/so/b109-sorting-lb-n23",
+  "value_exact": "75",
+  "value_display": "75",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c982c9a3ed05b2a9f7d75cdcc012467f2cb8a1a48d181a61f07a347f165e00d5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

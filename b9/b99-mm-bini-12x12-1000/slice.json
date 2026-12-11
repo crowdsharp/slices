@@ -1,0 +1,16 @@
+{
+  "slug": "b99-mm-bini-12x12-1000",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mm/b99-mm-bini-12x12-1000",
+  "value_exact": "283/100",
+  "value_display": "2.83 (283/100)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "23d9131623c98bc6b2073d3ad8d3f68055b03b4f3a320fc9275ac481e2aa13bf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

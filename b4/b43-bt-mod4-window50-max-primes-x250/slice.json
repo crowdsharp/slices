@@ -1,0 +1,16 @@
+{
+  "slug": "b43-bt-mod4-window50-max-primes-x250",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/5ad206671f7dd4fdd1d362671a1f116433e7314b",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Reuses the Stage 1 certified prime-count recurrence. A structural window audit verifies the sharp upper bound for all 251 cutoffs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "268c8e429b6723792bf8e6b776e12edebf0c0856eaf3b522c5518f0d808c982c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

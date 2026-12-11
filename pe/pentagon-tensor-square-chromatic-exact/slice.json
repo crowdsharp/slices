@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/pentagon-tensor-square-chromatic-exact",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "None",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f8678f1f7dc19d6bbec9f8ab87e72359be1e6d644bbf939a0ffeb0bcf04bd003",
+  "proof_sha256": "7b1e0c0f03b9af4d8e201436a0fc87b5b6adb1b590d0d9394694cfed20d053da",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 3.0
+  "verified_by": "gatekeeper"
 }

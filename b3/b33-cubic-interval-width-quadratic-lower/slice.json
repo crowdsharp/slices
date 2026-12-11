@@ -1,0 +1,16 @@
+{
+  "slug": "b33-cubic-interval-width-quadratic-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cu/b33-cubic-interval-width-quadratic-lower",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked predicate. Checked locally with trust level zero and fresh Lean kernel replay.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f1f269c476f4cecfe02d9d72ce33764ce3b0d35b26c83dd1b4e11a6dd6c6f7ca",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

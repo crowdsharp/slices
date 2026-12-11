@@ -1,0 +1,16 @@
+{
+  "slug": "b60-markov-chain-dobrushin-2state",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ma/b60-markov-chain-dobrushin-2state",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a99ce790217403f48c6db327054e69fdb36f40450289d963d86e511a6e5c5b6b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b87-schoning-4sat-32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b87-schoning-4sat-32",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "06d3db87fbb0455c6e5333b18327d61e4cacbd3e8d72b870ccf2732c1ba470f2",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

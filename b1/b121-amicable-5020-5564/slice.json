@@ -1,0 +1,16 @@
+{
+  "slug": "b121-amicable-5020-5564",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/am/b121-amicable-5020-5564",
+  "value_exact": "5030",
+  "value_display": "5030",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5d12b1b10eb1d1da335f54a021cd361f66eef37b853b67ffb9c68a7af11eada5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

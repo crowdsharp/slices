@@ -1,0 +1,16 @@
+{
+  "slug": "b67-landauer-erasure-limit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/c583b88a3f93de65a23263b98843ec8c1544d0cb",
+  "value_exact": "693147/1000000",
+  "value_display": "0.69315 (693147/1000000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7c378d0b75174141a86d1471e234a70123ee9aebace6b80b07c0c04133591066",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

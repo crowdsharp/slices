@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w8/w8-em-h2-stratum-dim",
   "value_exact": "4",
   "value_display": "4",
   "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "a37e123e78fca8b6a54327aa602229d7bc15cec764fa1d6250a0ac5e78134912",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b80-doubling-map-lyapunov",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/do/b80-doubling-map-lyapunov",
+  "value_exact": "34657/50000",
+  "value_display": "0.69314 (34657/50000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "22e19fe55d074d6f563861c99a1ab0470f65ea979f6e3ac87adeb029eb07c919",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

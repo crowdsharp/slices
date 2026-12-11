@@ -1,0 +1,16 @@
+{
+  "slug": "b89-s2p-symmetric-alternation",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/s2/b89-s2p-symmetric-alternation",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7fde918ac7ae63530f102cbc8dfbcae5f4b5e8b588305fac7f987a7c45d4aa08",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

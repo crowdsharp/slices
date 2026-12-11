@@ -1,0 +1,16 @@
+{
+  "slug": "b255-rm-dim-r2-m20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/rm/b255-rm-dim-r2-m20",
+  "value_exact": "211",
+  "value_display": "211",
+  "notes": "The locked binomial sum 1 + 20 + choose(20, 2) evaluates to 211.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "86cbf2e590af7c917a5833fcf738777aec5a627b99e675079eb9975b2e244bae",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

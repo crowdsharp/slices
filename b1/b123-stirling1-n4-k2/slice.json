@@ -1,0 +1,16 @@
+{
+  "slug": "b123-stirling1-n4-k2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/st/b123-stirling1-n4-k2",
+  "value_exact": "11",
+  "value_display": "11",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c44dfe15dd4d2d17e1fe2e596691bf0300a179b5287e3256d019a161ae4c6cfe",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b206-pentapartite-edges-n2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b206-pentapartite-edges-n2",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cfc9333d90e6f0577d2c2ead59ad4376782960dfe05532981f2186fb60b803fd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

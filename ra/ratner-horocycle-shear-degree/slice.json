@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ra/ratner-horocycle-shear-degree",
   "value_exact": "2",
   "value_display": "2",
   "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "481407ed65b2dadaa00223e425f2a6c92d0619459fa654d343678c597a7546eb",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "verified_by": "gatekeeper"
 }

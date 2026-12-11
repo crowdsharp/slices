@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w8/w8-nash-smooth-quad-coeff",
   "value_exact": "1/2",
   "value_display": "0.5 (1/2)",
   "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "c7c08a2f14949dd4590311d6b7a4d757ae544e1765bd5ead8068f802c10f1a13",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.5
+  "verified_by": "gatekeeper"
 }

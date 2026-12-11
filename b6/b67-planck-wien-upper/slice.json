@@ -1,0 +1,16 @@
+{
+  "slug": "b67-planck-wien-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/d788a22d3156525d3644b72fa2d2012929a2e884",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "37a7ce978b29064b2152e72ed252cccd6ff86f568f417854bca21356631560ad",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

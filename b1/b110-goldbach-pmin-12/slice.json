@@ -1,0 +1,16 @@
+{
+  "slug": "b110-goldbach-pmin-12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/go/b110-goldbach-pmin-12",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "731ff9ed338e37ae846f68eb086e53b98b1cdd7d4f098bbfbe89255c100caba1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

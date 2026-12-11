@@ -1,0 +1,16 @@
+{
+  "slug": "b117-fiedler-cycle-c6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fi/b117-fiedler-cycle-c6",
+  "value_exact": "999/1000",
+  "value_display": "0.999 (999/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0215c38b91a00b601010feecd842b08faae2388e8cb1ae6722259e0234a0d9de",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

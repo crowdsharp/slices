@@ -1,0 +1,16 @@
+{
+  "slug": "b67-fresnel-energy-conservation",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/70c23cf65c3bd8198b7a0c29660b9f555e7d3b24",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "474d1c31f396cf2e8953a706d00aea25be2b59248e47ca971f76ad019d612e21",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

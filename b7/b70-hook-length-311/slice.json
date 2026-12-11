@@ -1,0 +1,16 @@
+{
+  "slug": "b70-hook-length-311",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/d14c2dc1972a704fde98f480ee396f39da2dd10c",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d920bfad660b328b3bbaf0affd2e5de6f459b52e3128ba132d4499edd7fde1e6",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

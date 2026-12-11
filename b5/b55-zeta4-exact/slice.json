@@ -1,0 +1,16 @@
+{
+  "slug": "b55-zeta4-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ze/b55-zeta4-exact",
+  "value_exact": "270581/250000",
+  "value_display": "1.08232 (270581/250000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8e7076e785121729272d5f6e90c42ca07b2b7e6b93b7876b0c354e3d41b0395d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

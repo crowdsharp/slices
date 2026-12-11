@@ -1,0 +1,16 @@
+{
+  "slug": "b60-chebyshev-ineq-finite",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b60-chebyshev-ineq-finite",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4ab236e173ef34b617d2f34246f6a4bb6702636a0ebad025f6549098346efc0d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b127-wiener-star-s8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/wi/b127-wiener-star-s8",
+  "value_exact": "49",
+  "value_display": "49",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8928d17a18428b365d95164a5af7df2c233f96e262abcd2ce03e3aaab27ea175",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

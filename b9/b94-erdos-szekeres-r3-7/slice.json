@@ -1,0 +1,16 @@
+{
+  "slug": "b94-erdos-szekeres-r3-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/er/b94-erdos-szekeres-r3-7",
+  "value_exact": "28",
+  "value_display": "28",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3691dff767cfd67d9cd3c607afcb28bcdf49f8eb49fb60be831b2d1f5a582860",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

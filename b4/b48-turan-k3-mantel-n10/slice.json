@@ -1,0 +1,16 @@
+{
+  "slug": "b48-turan-k3-mantel-n10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tu/b48-turan-k3-mantel-n10",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "The graph induced by the locked Boolean adjacency is triangle-free. Mathlib’s Turán bound gives 25 undirected edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6f0ca2c825c2faadd52bc59e3dccb4eb671050c96f69c820e4d8ee750bd4ec5",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

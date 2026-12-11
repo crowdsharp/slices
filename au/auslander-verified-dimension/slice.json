@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/au/auslander-verified-dimension",
   "value_exact": "6",
   "value_display": "6",
   "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "1ca9970540affb2d3ee1ae8cf3cc97f9ada37c012e8ce9642e6112cc3b0a3ac6",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 6.0
+  "verified_by": "gatekeeper"
 }

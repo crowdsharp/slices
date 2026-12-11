@@ -1,0 +1,16 @@
+{
+  "slug": "b160-sigma2-n8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b160-sigma2-n8",
+  "value_exact": "85",
+  "value_display": "85",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a8983ebec00346c3f09fad608054a3fcd6bc641a2615cb7940f9864110f3fc8c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

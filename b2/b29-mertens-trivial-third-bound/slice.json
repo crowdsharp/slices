@@ -1,0 +1,16 @@
+{
+  "slug": "b29-mertens-trivial-third-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b29-mertens-trivial-third-bound",
+  "value_exact": "3/13",
+  "value_display": "0.23077 (3/13)",
+  "notes": "Cancel the terms with prime factors 2 and 3. A rank bound controls the remaining residues above 500, and an exact recurrence checks the smaller interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b5016cc458b41271b5aa180d58bac6f9667ec6af509ccddac9fbe98eda96a4bb",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

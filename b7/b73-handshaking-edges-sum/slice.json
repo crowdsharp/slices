@@ -1,0 +1,16 @@
+{
+  "slug": "b73-handshaking-edges-sum",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/827f48f9336c52f85caf40bdbd48fea627fb21ec",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "97c5a2e0ba817583906cc6fcb2e947b014b5661d89bb5d61711dfa68eeecbe5c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

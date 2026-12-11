@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-75",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-75",
+  "value_exact": "1736",
+  "value_display": "1736",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 1736 at 75.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d8579c58a18c4290c5b4ed2a9288f6d6410b33feac098771ee0ba3c848197921",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

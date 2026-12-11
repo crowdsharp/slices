@@ -1,0 +1,16 @@
+{
+  "slug": "b150-dedekind-psi-sum-n5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/de/b150-dedekind-psi-sum-n5",
+  "value_exact": "20",
+  "value_display": "20",
+  "notes": "Evaluates the locked product over prime factors and then the finite Dedekind psi sum, using exact natural arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8953e47afed484d68f354f68d4ea54eaa84503bd92aa27f27dc7690e658394bc",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

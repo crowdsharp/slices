@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bo/bourgain-slicing-cube-isotropic-const",
   "value_exact": "1/12",
   "value_display": "0.08333 (1/12)",
   "notes": "Proved the locked predicate at 1/12 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "5eaa646cb8458ac80829158cb658d73bc64c81c0b22ccd962294897d6d81867e",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.08333333333333333
+  "verified_by": "gatekeeper"
 }

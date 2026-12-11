@@ -1,0 +1,16 @@
+{
+  "slug": "b31-dirichlet-ap-mod4-first-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/9279059f26e7c4563d1bc9776caa6c038393e1c0",
+  "value_exact": "11",
+  "value_display": "11",
+  "notes": "Uses the Stage 2 window-prefix identity and structural certified counting to obtain exactly 11 and 13 primes in classes 1 and 3 respectively.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "38843e03abf4ab13814f40dc4902af8a86585310be662579fcb5d4b61c39ced5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

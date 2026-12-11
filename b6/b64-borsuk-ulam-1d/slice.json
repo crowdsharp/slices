@@ -1,0 +1,16 @@
+{
+  "slug": "b64-borsuk-ulam-1d",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bo/b64-borsuk-ulam-1d",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The opposite endpoint values bracket zero in one of the two orders, so the intermediate value theorem gives a zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa9305531304faeb86facc2ef404e9913b473dc0b237117424940ed65b41f315",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

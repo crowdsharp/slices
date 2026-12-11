@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ob/oberwolfach-verified-order-ceiling",
   "value_exact": "60",
   "value_display": "60",
   "notes": "Proved the locked predicate at 60 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "0891369e182061e831734f8944f30f738ca2b8051276d4409d47a0f04d287382",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 60.0
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b32-zeta-2-exact-pi2-over-6-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ze/b32-zeta-2-exact-pi2-over-6-width",
+  "value_exact": "1/1000",
+  "value_display": "0.001 (1/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bf585ace84c9488e45ebde6b99f4c7f1ce000e9998ca0708f2414cef54b67705",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

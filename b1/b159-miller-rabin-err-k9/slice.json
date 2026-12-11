@@ -1,0 +1,16 @@
+{
+  "slug": "b159-miller-rabin-err-k9",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mi/b159-miller-rabin-err-k9",
+  "value_exact": "1/262144",
+  "value_display": "3.8147e-06 (1/262144)",
+  "notes": "Proved the locked predicate at 1/262144 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5714a92b33c1f6a27bbbe8c3edd9182afb990e9817964b5d0bbdef6d420d8d87",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

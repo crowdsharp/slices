@@ -1,0 +1,16 @@
+{
+  "slug": "b43-erdos-szekeres-abelian-groups-sum-n100",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/5a42ad75f661348cc079f02aabb538b4badbde50",
+  "value_exact": "185",
+  "value_display": "185 (exact through order 100)",
+  "notes": "Exact kernel evaluation of the prime-power partition product summed over orders 1 through 100.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2daa1cbbbdaf5b834e20a92222e9def7fed7fec6c050a48b87431f5f2b5fb5cd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

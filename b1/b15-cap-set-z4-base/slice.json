@@ -1,0 +1,16 @@
+{
+  "slug": "b15-cap-set-z4-base",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ca/b15-cap-set-z4-base",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "792066b968f252ce7e93eca210cf60b65de8236f760c001638328e5e41e88e07",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

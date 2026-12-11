@@ -1,0 +1,16 @@
+{
+  "slug": "b124-schroder-s4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b124-schroder-s4",
+  "value_exact": "90",
+  "value_display": "90",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "afa38790dddbc6065f4478799c23a9c4f60585a638ee5d539104ee2428eff4db",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

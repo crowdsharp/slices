@@ -1,0 +1,16 @@
+{
+  "slug": "b63-frank-wolfe-rate-step",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fr/b63-frank-wolfe-rate-step",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The residual after the update is the nonnegative rational function 2/((k+1)(k+2)^2).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "185e73d6c7be7a916c29c5f6c3414041b1e5f1a028cc76406ad09a7758338a4c",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

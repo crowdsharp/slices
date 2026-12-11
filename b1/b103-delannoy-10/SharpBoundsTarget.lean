@@ -1,0 +1,32 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/de/b103-delannoy-10/ (exclude .lake/) -/
+
+
+namespace SharpBounds
+
+/-- Central Delannoy Number D(10, 10) ≥ C (Exact 8097453) (King-walk lattice paths from (0,0) to (10,10)). -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ((∑ k ∈ Finset.range 11, Nat.choose 10 k * Nat.choose (10 + k) k : ℕ) : ℝ)
+
+theorem target_bound : target_pred (8097453) := by
+  norm_num [target_pred, Finset.sum_range_succ, Finset.sum_range_zero,
+    Nat.choose_eq_descFactorial_div_factorial, Nat.descFactorial_succ, Nat.descFactorial_zero,
+    Nat.factorial_succ, Nat.factorial_zero]
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

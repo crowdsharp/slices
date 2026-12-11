@@ -1,0 +1,16 @@
+{
+  "slug": "b122-convergent-sqrt3-362-209",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b122-convergent-sqrt3-362-209",
+  "value_exact": "173/50",
+  "value_display": "3.46 (173/50)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "73d5544fafd4fd14ee3798dbfdc20192d24178c090c975a88916827aef8ffddf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

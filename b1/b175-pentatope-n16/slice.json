@@ -1,0 +1,16 @@
+{
+  "slug": "b175-pentatope-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b175-pentatope-n16",
+  "value_exact": "3876",
+  "value_display": "3876",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dfe0f30a583f195e48d0cb7f0e56e39ec469cc4ebbc9dda1e0823c76b7674ecd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

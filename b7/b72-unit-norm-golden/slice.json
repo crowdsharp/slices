@@ -1,0 +1,16 @@
+{
+  "slug": "b72-unit-norm-golden",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/4eac4c3e87194b236c86e11cac16add814b9ae76",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "525991c2608beabf5a0370a4d7dc179328d7788a8ff9a255f604d14ac35c8151",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

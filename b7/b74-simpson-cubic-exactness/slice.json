@@ -1,0 +1,16 @@
+{
+  "slug": "b74-simpson-cubic-exactness",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b74-simpson-cubic-exactness",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a44245e3510c83656b381ad3e123318d3eb74e249dd6ce11ed4ce188c7987d34",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

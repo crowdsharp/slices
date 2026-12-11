@@ -1,0 +1,16 @@
+{
+  "slug": "b98-huang-sensitivity-q14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hu/b98-huang-sensitivity-q14",
+  "value_exact": "3741/1000",
+  "value_display": "3.741 (3741/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "488c0a69d782ad6522ebd57c0648b99f8c75fe32b95d98087bd6ee71e19f7dc3",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

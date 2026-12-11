@@ -1,0 +1,16 @@
+{
+  "slug": "b87-karp-lipton-collapse-level",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ka/b87-karp-lipton-collapse-level",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dc5f7f6d8ea5b51111b07b6f3f1e1ab33120c93350b4fdb74968c0b11d733bb6",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b49-kissing-d6-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ki/b49-kissing-d6-lower",
+  "value_exact": "72",
+  "value_display": "72",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0afcc13d0ab18995f20bc48c60ae98e4f5d11aa44ebb948a74eb5b92505c43d0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

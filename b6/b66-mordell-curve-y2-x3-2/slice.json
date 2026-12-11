@@ -1,0 +1,16 @@
+{
+  "slug": "b66-mordell-curve-y2-x3-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/4ed9fa44d85b3abdf5a93d738a69cf49ea07be73",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "40106120fa6099d83afcb482e4335724cf2a9449c8419abe085263c92666aa23",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

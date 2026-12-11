@@ -1,0 +1,16 @@
+{
+  "slug": "b44-twin-goldbach-c2-euler-prefix-p53-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/7873c1e232a54f1b89215364d1fbeb81c35f2825",
+  "value_exact": "16213234917387714257/12235717237612216320",
+  "value_display": "1.32507",
+  "notes": "Exact rational value of the doubled Euler product over odd primes through 53. Lean verifies the prime list and the rational arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f70486dec8f60f086747286915ba34b51503738d0accc571a3738e86906368b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

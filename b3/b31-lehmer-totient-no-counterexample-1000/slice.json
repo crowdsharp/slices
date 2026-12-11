@@ -1,0 +1,16 @@
+{
+  "slug": "b31-lehmer-totient-no-counterexample-1000",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/8b0f2eeb79bb683334feba67f326a9cbc06e2e66",
+  "value_exact": "2767048456145813385454",
+  "value_display": "2767048456145813385454",
+  "notes": "Excludes composite Lehmer solutions through 2767048456145813385454. Uses the certified 14-factor lower bound, exact Euler ratios, and prime-factor congruence branches to bound the minimum possible product. Strengthens our earlier staged prefix.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3dcc8bd4fd8fabaae61a1a87a04dcb9d9b0386d4067122eb348b54bd3877ef7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

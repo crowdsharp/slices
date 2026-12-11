@@ -1,0 +1,16 @@
+{
+  "slug": "b49-hermite-gamma6-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/he/b49-hermite-gamma6-lower",
+  "value_exact": "64/3",
+  "value_display": "21.33333 (64/3)",
+  "notes": "Proved the locked predicate at 64/3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0bc4c846965a7af999e9eb2e2db44d57c58dde7c03ca13b11bfa211f1cd7de7d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b74-gauss-legendre-2pt-x4-err",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ga/b74-gauss-legendre-2pt-x4-err",
+  "value_exact": "1/135",
+  "value_display": "0.00741 (1/135)",
+  "notes": "Use symmetry to cancel odd powers and evaluate the even powers exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "852bbee4a73c97c6b41cc4e83aab0c2e180602ef88474bce2df9bef3bcf8f210",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

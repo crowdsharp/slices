@@ -1,0 +1,16 @@
+{
+  "slug": "b63-online-hedge-regret-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/on/b63-online-hedge-regret-const",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Compare the quadratic with exp(−x) using the nonnegative derivative of their difference.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9f8c816c43047c7420d3d37251fb904b6193a095be0dbd5ff7cfba2b07a7ab41",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

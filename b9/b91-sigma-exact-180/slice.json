@@ -1,0 +1,16 @@
+{
+  "slug": "b91-sigma-exact-180",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b91-sigma-exact-180",
+  "value_exact": "546",
+  "value_display": "546",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "281cf9c08d41ec19f8fc5a4c4a120359a65eff300881f5d1b6409738950af285",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

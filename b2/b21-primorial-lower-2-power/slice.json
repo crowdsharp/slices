@@ -1,0 +1,16 @@
+{
+  "slug": "b21-primorial-lower-2-power",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b21-primorial-lower-2-power",
+  "value_exact": "703/1000",
+  "value_display": "θ(x) > 703/1000 x for x ≥ 29",
+  "notes": "Certifies each integer cell up to the analytic cutoff 36288 using lower bounds for prime logarithms and the next right endpoint. For larger x the proof uses the elementary 0.9 times floor(x) donor from the CrowdSharp mertens-tail-sharp slice. The theorem is valid for all real x ≥ 29.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "57860ba22eec1a1418521d67893dd8935a96d1e985b8c7f607908d27aebafb71",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

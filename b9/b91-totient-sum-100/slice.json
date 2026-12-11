@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-100",
+  "value_exact": "3044",
+  "value_display": "3044",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 3044 at 100.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "98a455b69bec95d6d1a7c31cae95e60ace261f966056e4162f55e1f7f76ff856",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b77-cohen-macaulay-defect-zero",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b77-cohen-macaulay-defect-zero",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1f1a0c9c80e2c4e3e274f7e1af8e6dd8141906be2726da258eb84cf70a300624",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

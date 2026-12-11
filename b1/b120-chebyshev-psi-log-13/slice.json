@@ -1,0 +1,16 @@
+{
+  "slug": "b120-chebyshev-psi-log-13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b120-chebyshev-psi-log-13",
+  "value_exact": "1593/125",
+  "value_display": "12.744 (1593/125)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8f06c334db4e9dea439c58c7e12adbd7920c8c78dc4974ed26fec2aa1b8f28a4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

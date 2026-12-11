@@ -1,0 +1,16 @@
+{
+  "slug": "b139-balls-bins-load-2pow13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ba/b139-balls-bins-load-2pow13",
+  "value_exact": "4199/1000",
+  "value_display": "4.199 (4199/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "416ef65d61ba504aa6c976f802d0d9d0e4aff202a9cf4ff56ff673620a6d13c1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

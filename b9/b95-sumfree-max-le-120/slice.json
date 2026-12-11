@@ -1,0 +1,16 @@
+{
+  "slug": "b95-sumfree-max-le-120",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/su/b95-sumfree-max-le-120",
+  "value_exact": "60",
+  "value_display": "60",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49a3a433b719f2aba8adf9db971dddbd6448ecac526dd111c6a3bb17d4969498",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b114-vdw-perm-lb-n8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/vd/b114-vdw-perm-lb-n8",
+  "value_exact": "2403/1000000",
+  "value_display": "0.00240 (2403/1000000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ecbbeac25a19406ab3024e81d62064fd6f0f126b2e2993da8b93bd740d9637d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

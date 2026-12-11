@@ -1,0 +1,16 @@
+{
+  "slug": "b73-tutte-k3-trees",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b2917e1544a5f294d4eb12eb651b7a553680e004",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bd38f3a73a2135021319f9a07d4501aa92f4acec0c798bd1d84232c5f4bfcc6b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

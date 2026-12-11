@@ -1,0 +1,16 @@
+{
+  "slug": "b164-vandermonde-sq-rate-n19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/va/b164-vandermonde-sq-rate-n19",
+  "value_exact": "737701007/400000000",
+  "value_display": "1.84425 (737701007/400000000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5395380f0e29640a64319a78756e8f54459a86d6ec523e05c2f5307cc2be584b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

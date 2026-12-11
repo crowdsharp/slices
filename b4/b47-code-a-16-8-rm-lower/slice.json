@@ -1,0 +1,16 @@
+{
+  "slug": "b47-code-a-16-8-rm-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b47-code-a-16-8-rm-lower",
+  "value_exact": "32",
+  "value_display": "32",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d63ca7600c9cf8f9fb8f3553d2d24a793ff0ce6699cb289460a3e831443d94e4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

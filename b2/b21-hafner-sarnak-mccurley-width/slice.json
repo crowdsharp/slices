@@ -1,0 +1,16 @@
+{
+  "slug": "b21-hafner-sarnak-mccurley-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b21-hafner-sarnak-mccurley-width",
+  "value_exact": "1/1000",
+  "value_display": "0.001 (1/1000)",
+  "notes": "Proves convergence of the diagonal nested prime product and an effective tail bound at an arbitrary truncation. The outer squared loss is dominated by a telescoping reciprocal-square tail and the inner geometric losses are bounded uniformly over the retained primes. This establishes a rational bracket of width 1/1000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3b83f8055bc3334134518b84ecf65841b608171eaff7c2db04df78af5ff190f4",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

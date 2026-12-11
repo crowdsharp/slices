@@ -1,0 +1,16 @@
+{
+  "slug": "b19-lehmer-totient-omega-15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/904fd5903ab16b31c994d8a59943b70c34a8eebb",
+  "value_exact": "14",
+  "value_display": "14",
+  "notes": "Strengthens our staged bound 11 to 14 by excluding every sorted prime-factor list of lengths 11, 12, or 13 in the exact index-two equation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a3644b07be60d626494f1a2d6332258426082a89acb1962ef1cf64b9ff38d8f1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

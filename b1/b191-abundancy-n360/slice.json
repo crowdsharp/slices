@@ -1,0 +1,16 @@
+{
+  "slug": "b191-abundancy-n360",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ab/b191-abundancy-n360",
+  "value_exact": "13/4",
+  "value_display": "3.25 (13/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d4ba58c7d9d5d9dea99d72721ea2ac4298549ffd031eca1f872e0f84e20ef7cd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

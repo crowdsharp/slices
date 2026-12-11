@@ -1,0 +1,16 @@
+{
+  "slug": "b35-average-distinct-prime-factors-le-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/av/b35-average-distinct-prime-factors-le-100",
+  "value_exact": "171/100",
+  "value_display": "1.71 (171/100)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8935524c553313e9c5fbd98be698ca89b8ffe40d002b468ad2a08c1d24e5325d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

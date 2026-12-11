@@ -1,0 +1,16 @@
+{
+  "slug": "b136-torus-diam-4x4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b136-torus-diam-4x4",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8801ce1844955654c51ffb3ba8497fce838a00ceb177a9088bf7f14fd60cc723",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

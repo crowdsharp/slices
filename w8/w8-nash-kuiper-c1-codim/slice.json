@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w8/w8-nash-kuiper-c1-codim",
   "value_exact": "1",
   "value_display": "1",
   "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "3681d2e79931a25386d17791c303092a32ced18b513bcc6d6a99f174fa3e25b6",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.0
+  "verified_by": "gatekeeper"
 }

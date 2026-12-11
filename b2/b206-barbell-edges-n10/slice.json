@@ -1,0 +1,16 @@
+{
+  "slug": "b206-barbell-edges-n10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ba/b206-barbell-edges-n10",
+  "value_exact": "91",
+  "value_display": "91",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "631cf8bf69f560c3c38f94e0e55724a9f7e2ba0c74b2e23cdad52e26f565ca9d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

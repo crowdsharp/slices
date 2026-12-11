@@ -1,0 +1,16 @@
+{
+  "slug": "b18-primitive-abundant-density",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b18-primitive-abundant-density",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Proves zero upper natural density of the locked primitive nondeficient numbers. The finite divisor truncation is deficient for n > D! by passing to gcd(n,D!). Uses the near-threshold incidence estimate adapted from CrazyChao’s verified b12-abundant-number-density-width slice.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d296afc4aea9218d5aed4ef1db8b9df2a811bcaf0a6a60caf3dabe52953061a",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

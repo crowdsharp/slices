@@ -1,0 +1,16 @@
+{
+  "slug": "b101-carmichael-lambda-32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ca/b101-carmichael-lambda-32",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "64ef651aadfe365b7d4f8d9cfeb5bee01830ffb919a40a1ffbd795e55bba7280",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

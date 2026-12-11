@@ -1,0 +1,16 @@
+{
+  "slug": "b61-oppermann-verified-15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/op/b61-oppermann-verified-15",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3cead89f2feabfc63be588c67166ff8df9f40e7521fb4122a7be816e1ce002ca",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

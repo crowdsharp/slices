@@ -1,0 +1,16 @@
+{
+  "slug": "b133-half-pell-lucas-h5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b133-half-pell-lucas-h5",
+  "value_exact": "41",
+  "value_display": "41",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b54aa5a7b36786fd405ec114f12eb29b23591649a21ca381c49deac33b0dbb4f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

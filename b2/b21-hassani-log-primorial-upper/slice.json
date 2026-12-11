@@ -1,0 +1,16 @@
+{
+  "slug": "b21-hassani-log-primorial-upper",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b21-hassani-log-primorial-upper",
+  "value_exact": "337/400",
+  "value_display": "θ(x) > 337/400 x for x ≥ 101",
+  "notes": "Certifies each integer cell up to the analytic cutoff 36288 using lower bounds for prime logarithms and the next right endpoint. For larger x the proof uses the elementary 0.9 times floor(x) donor from the CrowdSharp mertens-tail-sharp slice. The theorem is valid for all real x ≥ 101.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "947a7505d29944c09171b9cad995fcf9fde11740cd2b7a6f1b7b5c79612305ea",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

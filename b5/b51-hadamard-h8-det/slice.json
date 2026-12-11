@@ -1,0 +1,16 @@
+{
+  "slug": "b51-hadamard-h8-det",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b51-hadamard-h8-det",
+  "value_exact": "4096",
+  "value_display": "4096",
+  "notes": "Proved the locked predicate at 4096 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ec304c58bd1a9128d7963ed9969eff920c873dd9e21f670a9c916cc0d1f2b683",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

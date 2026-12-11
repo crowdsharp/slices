@@ -1,0 +1,16 @@
+{
+  "slug": "b73-hadamard-design-11-5-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/3e2048ec1a91961d1b22a4e4a16fec7ed5995202",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "81e183989e62128795e3b3077ca3a2d750de480d1bdbcb5c9a22f0faba3dab1a",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

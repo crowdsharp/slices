@@ -1,0 +1,16 @@
+{
+  "slug": "b191-squarefree-q2-n80",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sq/b191-squarefree-q2-n80",
+  "value_exact": "50",
+  "value_display": "50",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "69e079227818fee4ed4924d298b61e39392e545588585590624bf3f9afb6b484",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

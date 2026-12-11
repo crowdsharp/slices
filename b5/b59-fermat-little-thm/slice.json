@@ -1,0 +1,16 @@
+{
+  "slug": "b59-fermat-little-thm",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fe/b59-fermat-little-thm",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "41b72c3a595b538bc9fbb0f4254d895ecf8c2a747c2b36bc461612c83a7ee286",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

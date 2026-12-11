@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w7/w7-petersen-cubic-min-bridges",
   "value_exact": "3",
   "value_display": "3",
   "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "6643ff98109d334575a3e09dffc9bd7d76acc65beeb102d74b715be91dad918e",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 3.0
+  "verified_by": "gatekeeper"
 }

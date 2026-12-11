@@ -1,0 +1,16 @@
+{
+  "slug": "b107-kneser-chi-n10-k2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/kn/b107-kneser-chi-n10-k2",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "517defdc8cc69f10d59e711095d10c59ce79d035a305084bc5575e6ed232a535",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

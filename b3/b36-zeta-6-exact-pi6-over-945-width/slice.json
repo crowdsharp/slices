@@ -1,0 +1,16 @@
+{
+  "slug": "b36-zeta-6-exact-pi6-over-945-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ze/b36-zeta-6-exact-pi6-over-945-width",
+  "value_exact": "1/1000",
+  "value_display": "0.001 (1/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f90e85daed2b1e32dcd697de620d79565b81233abb02ac1eb9f9919549ddcd73",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

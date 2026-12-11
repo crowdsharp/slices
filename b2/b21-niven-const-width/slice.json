@@ -1,0 +1,16 @@
+{
+  "slug": "b21-niven-const-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ni/b21-niven-const-width",
+  "value_exact": "77/125000",
+  "value_display": "6.16e-04 (616/1000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "73cbe216fdb767d2aea7ca923e5067bdba5db7a8ac984e447e0700198ebd45b8",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

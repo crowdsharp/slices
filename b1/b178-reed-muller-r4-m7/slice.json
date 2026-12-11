@@ -1,0 +1,16 @@
+{
+  "slug": "b178-reed-muller-r4-m7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/re/b178-reed-muller-r4-m7",
+  "value_exact": "99",
+  "value_display": "99",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c140dd5369548005059108c1c2fda59ad913fb289e20ae1d76fe85164feb45a9",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

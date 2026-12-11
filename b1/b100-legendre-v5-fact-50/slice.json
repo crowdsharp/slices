@@ -1,0 +1,16 @@
+{
+  "slug": "b100-legendre-v5-fact-50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/le/b100-legendre-v5-fact-50",
+  "value_exact": "11",
+  "value_display": "11",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "47e7896e0f4f11000b4c3e101fc74ed6f3dcf2565ec2fe84d3ee3f8844a87d52",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

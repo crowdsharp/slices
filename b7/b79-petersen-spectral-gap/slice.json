@@ -1,0 +1,16 @@
+{
+  "slug": "b79-petersen-spectral-gap",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b79-petersen-spectral-gap",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e320d85e19f8c1fc64081bf85bc9287e5b7a0f2eaa1d21d1e64e2a8a8de3b53e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

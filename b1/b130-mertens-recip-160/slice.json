@@ -1,0 +1,16 @@
+{
+  "slug": "b130-mertens-recip-160",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b130-mertens-recip-160",
+  "value_exact": "1899/1000",
+  "value_display": "1.899 (1899/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "70ebf0ffc6bdcb9f71b41e3f09906f70a9a9b523a4214d13d05a269f98041249",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

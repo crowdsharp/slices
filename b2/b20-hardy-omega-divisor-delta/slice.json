@@ -1,0 +1,16 @@
+{
+  "slug": "b20-hardy-omega-divisor-delta",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b20-hardy-omega-divisor-delta",
+  "value_exact": "1/4",
+  "value_display": "Hardy Ω(x^(1/4))",
+  "notes": "Same locally kernel-verified Hardy result with targeted Mathlib imports to reduce gatekeeper setup (7856 vs 18252 Lake jobs). Original Apache-2.0 proof by Sky / ChironTheCentaur, via the @senamakel flattened port in lefttosolve2/open-math-agents PR 2896. @crazychao ported it to 4.36.0 and derived the locked existential bound. License and notices included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd3d13691c8600a59e65fab4972211ed56e2c0ca80a4902c9a3baac90cd5a2a6",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

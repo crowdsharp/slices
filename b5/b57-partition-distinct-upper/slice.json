@@ -1,0 +1,16 @@
+{
+  "slug": "b57-partition-distinct-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b57-partition-distinct-upper",
+  "value_exact": "362759872847/200000000000",
+  "value_display": "1.81380",
+  "notes": "Euler-Glaisher identifies distinct and odd-part counts. A multiplicity bound and geometric summation over odd part sizes bound the log product by pi squared over 12t and yield the certified constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "684e2bfe23c7b4af501920ca0819fdc933d1ceec893a3e6d827520f36f864b1e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

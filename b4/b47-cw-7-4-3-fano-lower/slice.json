@@ -1,0 +1,16 @@
+{
+  "slug": "b47-cw-7-4-3-fano-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cw/b47-cw-7-4-3-fano-lower",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2ddee16f2673fc5f3ff3de588ca08a84bd2d3cd15b3fccaae07334bff7a2329f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

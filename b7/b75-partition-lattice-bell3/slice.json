@@ -1,0 +1,16 @@
+{
+  "slug": "b75-partition-lattice-bell3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b75-partition-lattice-bell3",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "60b1aa6c72d5b559e3a9203ed4c3aeb28ad705fbc71f2010121a7f7dc020ddaf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

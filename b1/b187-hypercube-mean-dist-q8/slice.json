@@ -1,0 +1,16 @@
+{
+  "slug": "b187-hypercube-mean-dist-q8",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hy/b187-hypercube-mean-dist-q8",
+  "value_exact": "1024/255",
+  "value_display": "4.01569 (1024/255)",
+  "notes": "Proved the locked predicate at 1024/255 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82e8a2dc2c8aa9d7282dd4c0f074cc65a6c4681f25558701bf2dc5ca19c8a6dd",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b75-coproduct-universal-card",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b75-coproduct-universal-card",
+  "value_exact": "243",
+  "value_display": "243",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "88e2a64214aa80f62f9fbf1f9aff890a960f0177a3ce0cb30c873b8121d4df12",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

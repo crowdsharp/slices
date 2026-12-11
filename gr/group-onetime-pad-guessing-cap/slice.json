@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gr/group-onetime-pad-guessing-cap",
   "value_exact": "1/2",
   "value_display": "0.5 (1/2)",
   "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "cfb26ab80a37aff27b1d10227581141ae17def73ca5c94b57e94e57174a1a8a4",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.5
+  "verified_by": "gatekeeper"
 }

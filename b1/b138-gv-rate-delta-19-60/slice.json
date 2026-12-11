@@ -1,0 +1,16 @@
+{
+  "slug": "b138-gv-rate-delta-19-60",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gv/b138-gv-rate-delta-19-60",
+  "value_exact": "99/1000",
+  "value_display": "0.099 (99/1000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9ffe0f6f7a6751c3afb922db05d8c9fcb8edf806e5fa270889a4e7701f80a2b0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

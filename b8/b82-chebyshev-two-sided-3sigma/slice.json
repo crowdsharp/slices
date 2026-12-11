@@ -1,0 +1,16 @@
+{
+  "slug": "b82-chebyshev-two-sided-3sigma",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b82-chebyshev-two-sided-3sigma",
+  "value_exact": "1/9",
+  "value_display": "0.11111 (1/9)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c37963697aca14a353ef51db8f0cf2f1e0710a43603f3706b918830bbd5c6861",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

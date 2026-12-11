@@ -1,0 +1,16 @@
+{
+  "slug": "b84-toffoli-t-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b84-toffoli-t-count",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7afc293688a457e82400e5f74a05818204c40565995734e407c297e518be7ef6",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

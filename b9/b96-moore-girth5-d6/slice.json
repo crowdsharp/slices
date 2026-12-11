@@ -1,0 +1,16 @@
+{
+  "slug": "b96-moore-girth5-d6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b96-moore-girth5-d6",
+  "value_exact": "36",
+  "value_display": "36",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fcb9bda562126144e2c0dc55c087f8669601a2b348041685b13535673ece6b5e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

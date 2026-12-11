@@ -1,0 +1,16 @@
+{
+  "slug": "b58-bhattacharyya-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bh/b58-bhattacharyya-upper",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c2449cbb61e3e9950b21823a3865f1bb15640eb98d0915cb7345968d48c553f1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

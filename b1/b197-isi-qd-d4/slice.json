@@ -1,0 +1,16 @@
+{
+  "slug": "b197-isi-qd-d4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/is/b197-isi-qd-d4",
+  "value_exact": "64",
+  "value_display": "64",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "797b6b2d9c063a214a25a1c5aae3b808004af201fa5c3260f3215a16f736e7c5",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

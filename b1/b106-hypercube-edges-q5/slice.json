@@ -1,0 +1,16 @@
+{
+  "slug": "b106-hypercube-edges-q5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hy/b106-hypercube-edges-q5",
+  "value_exact": "80",
+  "value_display": "80",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2e334212961d334d26cf45417d5551c4de975428c6f37a9a4286ec83a11a25fd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

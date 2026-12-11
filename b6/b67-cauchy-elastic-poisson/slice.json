@@ -1,0 +1,16 @@
+{
+  "slug": "b67-cauchy-elastic-poisson",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/51a0bcc993159828116d50ab520a09c17700e575",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d95258bc1da94b18427a5ae86edd0ad9d1ea8c0fa691a66ce55e227f93ad2ee",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

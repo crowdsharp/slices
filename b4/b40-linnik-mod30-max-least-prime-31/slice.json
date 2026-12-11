@@ -1,0 +1,16 @@
+{
+  "slug": "b40-linnik-mod30-max-least-prime-31",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/328f2d8723acaa9b2fd59d57c8f362783b9b0ee9",
+  "value_exact": "31",
+  "value_display": "31",
+  "notes": "Certifies a prime for each of the eight reduced classes modulo 30. The class 1 requires the witness 31.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e7817350c470337a4aa80997eea17d5ae80af7b3d226a42122ae46a1291170f1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

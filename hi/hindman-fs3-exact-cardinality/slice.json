@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hi/hindman-fs3-exact-cardinality",
   "value_exact": "7",
   "value_display": "7",
   "notes": "Proved the locked predicate at 7 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "adaa7921038458c5d5b415ed052bd8294a81485c1b30792f054fbc3c7628c95e",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 7.0
+  "verified_by": "gatekeeper"
 }

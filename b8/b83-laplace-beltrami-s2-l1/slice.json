@@ -1,0 +1,16 @@
+{
+  "slug": "b83-laplace-beltrami-s2-l1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/la/b83-laplace-beltrami-s2-l1",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "01965ef8c7f08e327a74032a15bb5c95ab619a1b066bb9beb611c113bbfa3b6a",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

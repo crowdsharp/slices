@@ -1,0 +1,16 @@
+{
+  "slug": "b84-hardy-paradox-max-prob",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b84-hardy-paradox-max-prob",
+  "value_exact": "1127/12500",
+  "value_display": "0.09016 (1127/12500)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a784957c2435b34a583ede28a264f2c69eb3ca709cc6fefdfe53a3f3f685878d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

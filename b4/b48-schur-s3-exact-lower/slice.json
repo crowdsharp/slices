@@ -1,0 +1,16 @@
+{
+  "slug": "b48-schur-s3-exact-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b48-schur-s3-exact-lower",
+  "value_exact": "13",
+  "value_display": "13",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c0df4be0883732d47ef5bed690363d2e49d607951a3dc2620d8c316b6a71710",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

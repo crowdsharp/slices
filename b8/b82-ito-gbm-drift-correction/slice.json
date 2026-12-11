@@ -1,0 +1,16 @@
+{
+  "slug": "b82-ito-gbm-drift-correction",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/it/b82-ito-gbm-drift-correction",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2c8b317b0b8f5feee1cc3aef333e6b41cc6934b36747b48c16f339195dc2ebdb",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

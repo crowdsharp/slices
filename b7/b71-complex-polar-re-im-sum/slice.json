@@ -1,0 +1,16 @@
+{
+  "slug": "b71-complex-polar-re-im-sum",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/67e4ae3d933fea40a3ab439bcadd5c852162a3f8",
+  "value_exact": "707107/500000",
+  "value_display": "1.41421 (707107/500000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "69088c5ae6232edb7851e6288896ff7f2bb6c65def019441919ad0095f8aa64b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

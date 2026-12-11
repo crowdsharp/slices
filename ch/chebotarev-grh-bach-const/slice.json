@@ -1,0 +1,16 @@
+{
+  "slug": "chebotarev-grh-bach-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/d31a5710b78cfd346320faa848a5e5091a1a2c7a",
+  "value_exact": "7/4",
+  "value_display": "1.75 (7/4)",
+  "notes": "Lean 4.36.0, --trust=0. Uses the LLS coset theorem for q ≥ 20000 and kernel-checked prime certificates below 20000. Only standard axioms. Upstream attribution and licenses are included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f886307b7db92f981d6d9f471120413359a4e451f8bd3055337b7dafd3c37ec8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

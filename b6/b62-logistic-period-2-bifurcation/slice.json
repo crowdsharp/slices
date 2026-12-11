@@ -1,0 +1,16 @@
+{
+  "slug": "b62-logistic-period-2-bifurcation",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lo/b62-logistic-period-2-bifurcation",
+  "value_exact": "3449489/1000000",
+  "value_display": "3.44949 (3449489/1000000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "521a3d9554fb245cbbf125bcc1953e9aaf190ee120bb05ab80006d866b6c9d22",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

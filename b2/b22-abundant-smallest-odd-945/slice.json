@@ -1,0 +1,16 @@
+{
+  "slug": "b22-abundant-smallest-odd-945",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ab/b22-abundant-smallest-odd-945",
+  "value_exact": "945",
+  "value_display": "945",
+  "notes": "Lean verifies 945 is abundant and confirms the divisor-sum inequality for each of the 472 smaller positive odd integers.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "74eebc0d35e661fe118707ba49f62e9a1daaf45cd2e738c263818f1305b89b4a",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

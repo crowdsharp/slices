@@ -1,0 +1,16 @@
+{
+  "slug": "b51-kneser-kg-5-2-chromatic",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/kn/b51-kneser-kg-5-2-chromatic",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Check a complete finite coloring search on the two-subsets. Each recorded constraint is a disjoint pair of vertices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "70093d9112da271e839b2ccd7fbcebb85e2197633684590bac161bafa30b46db",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

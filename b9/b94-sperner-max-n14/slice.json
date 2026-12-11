@@ -1,0 +1,16 @@
+{
+  "slug": "b94-sperner-max-n14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sp/b94-sperner-max-n14",
+  "value_exact": "3432",
+  "value_display": "3432",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b72d8730a13e79df0af5c4db5d1ed1d3f5d64db54b45d8a6d0ed4f2602bf9ebd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

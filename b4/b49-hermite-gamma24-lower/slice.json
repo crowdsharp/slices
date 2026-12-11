@@ -1,0 +1,16 @@
+{
+  "slug": "b49-hermite-gamma24-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/he/b49-hermite-gamma24-lower",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "The Leech lattice minimum-weight proof now uses three binary masks and structural row certificates; the quantitative lattice bound is unchanged. Lean 4.36 Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "075543ad75c25361d1b1bcdbb6931597f6b1690225f0d70a017e28ecdfc0539e",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

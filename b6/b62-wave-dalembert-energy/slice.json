@@ -1,0 +1,16 @@
+{
+  "slug": "b62-wave-dalembert-energy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/wa/b62-wave-dalembert-energy",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b8c3eda6995e8aed4f2c7453b4ec971f6c2863947fee6860085251d7bbcc2cec",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

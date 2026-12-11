@@ -1,0 +1,16 @@
+{
+  "slug": "b67-joule-heating-positivity",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/5c4d2bb4405d0075a51e162bbaabe754427f99c6",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a9285ddb8622fc6eeaf824a8e72bc1944956e117f4f78726baffdaab8c93fc4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

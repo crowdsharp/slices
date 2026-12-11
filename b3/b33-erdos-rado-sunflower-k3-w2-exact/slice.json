@@ -1,0 +1,16 @@
+{
+  "slug": "b33-erdos-rado-sunflower-k3-w2-exact",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/er/b33-erdos-rado-sunflower-k3-w2-exact",
+  "value_exact": "7",
+  "value_display": "7 (exact integer threshold)",
+  "notes": "Lean v4.36.0, --trust=0, standard axioms only. Two disjoint triangles witness failure at six. In a family of seven edges, a vertex of degree at least three gives a three-edge star. Otherwise each chosen edge removes at most three edges, so the greedy construction selects three pairwise disjoint edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ebb8e1a9c158689abdbacddce01be0585168e3b6d123b9e84a4adc782425eb9f",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

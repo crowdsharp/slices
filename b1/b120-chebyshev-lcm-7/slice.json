@@ -1,0 +1,16 @@
+{
+  "slug": "b120-chebyshev-lcm-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b120-chebyshev-lcm-7",
+  "value_exact": "420",
+  "value_display": "420",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e70a70a04d1bffb67d3ace93556ca4faa683be909e30a4006513ab6e8cd3e089",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

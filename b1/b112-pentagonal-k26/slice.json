@@ -1,0 +1,16 @@
+{
+  "slug": "b112-pentagonal-k26",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b112-pentagonal-k26",
+  "value_exact": "1001",
+  "value_display": "1001",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c70ba87699a09c069876cedcd71c9e7e4a9aaa520e62e44edba3acf9d220f065",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

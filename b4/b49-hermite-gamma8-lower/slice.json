@@ -1,0 +1,16 @@
+{
+  "slug": "b49-hermite-gamma8-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/he/b49-hermite-gamma8-lower",
+  "value_exact": "256",
+  "value_display": "256",
+  "notes": "Proved the locked predicate at 256 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bbaf0313cfb21aba8bd3085a2924eeed99c6b61b18ad389df44b19ba2a5307ae",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

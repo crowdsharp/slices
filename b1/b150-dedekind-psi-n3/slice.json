@@ -1,0 +1,16 @@
+{
+  "slug": "b150-dedekind-psi-n3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/de/b150-dedekind-psi-n3",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ce72252d5a9ef522a337f1bca452a69a673984391b67064ec7d487af6b65377d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

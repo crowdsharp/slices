@@ -1,0 +1,16 @@
+{
+  "slug": "b124-apery-zeta2-b3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ap/b124-apery-zeta2-b3",
+  "value_exact": "147",
+  "value_display": "147",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "235ee0df9b8920573666bd0ff83f24f67e5bf2164a475eedde3d62bf0b48288c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

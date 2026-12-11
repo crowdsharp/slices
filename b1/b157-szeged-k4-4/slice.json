@@ -1,0 +1,16 @@
+{
+  "slug": "b157-szeged-k4-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sz/b157-szeged-k4-4",
+  "value_exact": "256",
+  "value_display": "256",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "215cf1a8dc3987fae199094b9fc25d3d30ddd718c3797743bfcac9e9d3cce0f8",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

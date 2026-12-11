@@ -1,0 +1,16 @@
+{
+  "slug": "b43-mod6-prime-race-max-imbalance-x300",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/66932617eec6cf1d7f32ea6316e20a7e5ff5eef1",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Kernel-checked structural recursion verifies the discrepancy at each cutoff. The bound is attained at x=269.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e09f6775206fda070ad24da70c69d5faacb28a08f474950d59080516303d0307",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

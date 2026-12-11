@@ -1,0 +1,16 @@
+{
+  "slug": "b65-pcp-hastad-3sat-soundness",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pc/b65-pcp-hastad-3sat-soundness",
+  "value_exact": "7/8",
+  "value_display": "0.875 (7/8)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d191bf1576d34913628ca4a43e1aab1f110809f07d2d35419227bffcadc9a89",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b38-hamming-5smooth-count-le-1000-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b38-hamming-5smooth-count-le-1000-lower",
+  "value_exact": "86",
+  "value_display": "86",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ca2167d11b436acdd4d0f15e779768fdd51fb4ae1f86db4d9dee1d29d27fe519",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

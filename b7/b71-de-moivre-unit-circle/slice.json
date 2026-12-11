@@ -1,0 +1,16 @@
+{
+  "slug": "b71-de-moivre-unit-circle",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/e9384fbbb4d3ab318c206a97ecccfcf10ebf4fb5",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d09e8061bb92e37d2184663b9c24e89eb6bce6457381d48a3c924a5bad18d72",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

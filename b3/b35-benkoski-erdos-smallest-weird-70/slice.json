@@ -1,0 +1,16 @@
+{
+  "slug": "b35-benkoski-erdos-smallest-weird-70",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/be/b35-benkoski-erdos-smallest-weird-70",
+  "value_exact": "70",
+  "value_display": "70",
+  "notes": "Checks semiperfect witnesses for each abundant n<70 and uses the deficient small divisors to rule out a subset summing to the excess at 70.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa7c03baff5c80f8ffb53cd921a2ce15b4984da2a78bf27da1388777e7575636",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b66-weierstrass-disc-cm-i",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/643783d2ae7e3cbbfda4830a21cf65cbdb5fd6c5",
+  "value_exact": "64",
+  "value_display": "64",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4a74361f8addd92596815f3a92601e6bcfadad4970a80a2b30464281f0d64ef7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

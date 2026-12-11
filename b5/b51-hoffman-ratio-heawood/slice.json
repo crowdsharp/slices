@@ -1,0 +1,16 @@
+{
+  "slug": "b51-hoffman-ratio-heawood",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ho/b51-hoffman-ratio-heawood",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ad131d0ead258056f3580336fc5c82af2f15d13702a5952a5b05ab2a3619666",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

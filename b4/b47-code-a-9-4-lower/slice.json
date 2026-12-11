@@ -1,0 +1,16 @@
+{
+  "slug": "b47-code-a-9-4-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b47-code-a-9-4-lower",
+  "value_exact": "20",
+  "value_display": "20",
+  "notes": "An explicit 20-word binary code of length 9, with every pair's XOR weight certified at least 4 by structural kernel evaluation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "61771756e961b427a8598788fe894f5db72ce30612d982f144493b5163b953a4",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b81-polar-code-bhattacharyya",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/po/b81-polar-code-bhattacharyya",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6cbb4bf4878fe7373b3e840932de3806fe7a274dcef7427d0954a0fd08f8d39e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-15",
+  "value_exact": "72",
+  "value_display": "72",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 72 at 15.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aa0b207cf409b4f5c32921b3751c71963cde3c0e84d616da4c54f89202c96287",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

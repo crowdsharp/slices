@@ -1,0 +1,16 @@
+{
+  "slug": "b159-miller-rabin-bits-k16",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mi/b159-miller-rabin-bits-k16",
+  "value_exact": "32",
+  "value_display": "32",
+  "notes": "Proved the locked predicate at 32 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d86dd7e55ac536eb2a763005a43e8d7f9146d6826c73145a2baa486ba1e9c002",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

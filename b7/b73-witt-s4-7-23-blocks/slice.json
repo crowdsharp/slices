@@ -1,0 +1,16 @@
+{
+  "slug": "b73-witt-s4-7-23-blocks",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/0a406c5915ca8a31cb36a85ac043edfb9f1e5d5f",
+  "value_exact": "253",
+  "value_display": "253",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6c0326d3365fac74e6fc697b0cb31208ff5b881e1e7aa3fcf32e4bf5c801aef4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

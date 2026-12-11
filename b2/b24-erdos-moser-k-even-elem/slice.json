@@ -1,0 +1,16 @@
+{
+  "slug": "b24-erdos-moser-k-even-elem",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/er/b24-erdos-moser-k-even-elem",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0d8272c463b32a064231f8d3880d5c586ffa447cb69d40c27f778e328e32bfb3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

@@ -5,12 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-b82-kelly-log-optimality",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
   "notes": "Apply the logarithm tangent inequality to the two wealth ratios. The weighted ratios sum to one for all p strictly between zero and one.",
   "toolchain": "v4.36.0",
   "proof_sha256": "aa4d5c11e95ef5d7f57029508f55680d0a47133ea0c98cf67897cab68ee37934",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper"
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b29-sato-tate-6th-moment",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sa/b29-sato-tate-6th-moment",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Use the cosine-power recurrence on [0, π] after replacing sin² by 1 − cos².",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "817beb68033ba32fa48e29d6c3db80cb8ab03894ce06a354488c41022817e2c3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b37-short-window-60-primes-3mod4-floor-500",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/cce7d2c4417abb0ccd8228c2f106efb9b5707c98",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Reuses the certified sliding-window recursion from Stage 2. The kernel checks at least three primes congruent to 3 modulo 4 in every allowed inclusive window, with equality at k=284.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "249c3cca1a5a608a111b6c4d4805430e0cb17110a0180f8364d91a7f05815427",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b158-binary-entropy-7-32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bi/b158-binary-entropy-7-32",
+  "value_exact": "97/128",
+  "value_display": "0.75781 (97/128)",
+  "notes": "Certifies the entropy lower bound by an exact integer-power comparison and monotonicity of the logarithm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8d5c27f419be6bbab968b9db59438fbb6dce33d2353cd26d6ec70730769e6b05",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

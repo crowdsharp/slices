@@ -1,0 +1,16 @@
+{
+  "slug": "b82-bessel-transience-dim3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/be/b82-bessel-transience-dim3",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "27be435d9cba6410e8d420f0fe67c6826826d2c14b127e89dd0599a5d171c61c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b85-kunneth-betti-s2xs2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ku/b85-kunneth-betti-s2xs2",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cddaee86bfb52b8c1066e350d2e0eebb534ce8f8b511adf226c1903cf30c7eda",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

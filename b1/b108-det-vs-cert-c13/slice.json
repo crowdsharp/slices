@@ -1,0 +1,16 @@
+{
+  "slug": "b108-det-vs-cert-c13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/de/b108-det-vs-cert-c13",
+  "value_exact": "170",
+  "value_display": "170",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0b0a4c06a38e439dfd55e449c07d2801ac07896944499b0d07040cad7fab600",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

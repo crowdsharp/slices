@@ -1,0 +1,16 @@
+{
+  "slug": "b49-tammes-n4-exact",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ta/b49-tammes-n4-exact",
+  "value_exact": "-1/3",
+  "value_display": "-0.33333 (-1/3)",
+  "notes": "Proved the locked predicate at -1/3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a12dd9659b7a00d7b9120e79aa0f35372e95e31eae99e417ab12ee63d3514c78",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

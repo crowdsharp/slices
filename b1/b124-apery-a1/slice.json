@@ -1,0 +1,16 @@
+{
+  "slug": "b124-apery-a1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ap/b124-apery-a1",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "91c35c379c90b89f35298f73ad1547a031d37f7020ee875a0772340a21d5d901",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

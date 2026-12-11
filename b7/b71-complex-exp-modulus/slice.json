@@ -1,0 +1,16 @@
+{
+  "slug": "b71-complex-exp-modulus",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/8a6430bfebd93432c1839c5fb860763db9d3b8d9",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "43e88ba6c0ab9cefac98f201b0a4b74711b440adc10f1c704cf4225127184dc3",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

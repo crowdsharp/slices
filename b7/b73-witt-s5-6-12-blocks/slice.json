@@ -1,0 +1,16 @@
+{
+  "slug": "b73-witt-s5-6-12-blocks",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/a952e3e284fd5a199e7b95d4d0d7a74f8b3ac013",
+  "value_exact": "132",
+  "value_display": "132",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa36b9a17c5485a4c72873b24aff6e4da092916217af073ae37b4b145fd15198",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

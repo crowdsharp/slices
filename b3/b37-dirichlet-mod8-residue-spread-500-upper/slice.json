@@ -1,0 +1,16 @@
+{
+  "slug": "b37-dirichlet-mod8-residue-spread-500-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b3515667c4dedbaf32968bb785dbe2074c5cdbc1",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Structural trial division and kernel reduction certify counts 20, 25, 24, and 25 for residues 1, 3, 5, and 7 respectively.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9ebff24f256cc8d8c1b5457d01f550cf18307daf8e5d29e2c2813899cee3e276",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

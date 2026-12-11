@@ -1,0 +1,16 @@
+{
+  "slug": "b49-kissing-d24-exact-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ki/b49-kissing-d24-exact-lower",
+  "value_exact": "196560",
+  "value_display": "196560",
+  "notes": "Explicit extended binary Golay code and all three families of Leech lattice minimal vectors (1104 + 97152 + 98304). Integer parity and code distance give squared separation at least 32, followed by normalization. Lean v4.36.0 at --trust=0 with the three standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "85d187539173c8c8bc6dfc756a9e189586cc40254c27e8d3a97d95275015fcd3",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

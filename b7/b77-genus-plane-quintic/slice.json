@@ -1,0 +1,16 @@
+{
+  "slug": "b77-genus-plane-quintic",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/2759183b4b1afb1fd899b63209010907ef6f6511",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "144ca82d811ae7ecf5d83c7c56dfe719c83d43703a797fb08fabcc99974cf017",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

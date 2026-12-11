@@ -1,0 +1,16 @@
+{
+  "slug": "b160-sigma3-n5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b160-sigma3-n5",
+  "value_exact": "126",
+  "value_display": "126",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6dc63b887cdefdb3f5ed6ce7e781ad964ca3f4a9fdcc9205619dd603e4aa4e2f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

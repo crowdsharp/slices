@@ -1,0 +1,16 @@
+{
+  "slug": "b58-fano-binary-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fa/b58-fano-binary-error",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f44b9653869059bffdfdd1dd77f32aa9beadea99b3a1add8b516954b4f819753",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

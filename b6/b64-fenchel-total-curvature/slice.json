@@ -1,0 +1,16 @@
+{
+  "slug": "b64-fenchel-total-curvature",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fe/b64-fenchel-total-curvature",
+  "value_exact": "3141592653589793/500000000000000",
+  "value_display": "6.28319",
+  "notes": "Proved the locked predicate at 3141592653589793/500000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8960f40b30b5b3e2cf2dc3a3762004b62106303876dafb0874ca8b10c75a35bf",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

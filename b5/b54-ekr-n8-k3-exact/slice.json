@@ -1,0 +1,16 @@
+{
+  "slug": "b54-ekr-n8-k3-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ek/b54-ekr-n8-k3-exact",
+  "value_exact": "21",
+  "value_display": "21",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ec0f788a57186685b7bc3f68991968d6298bd9c98b1fe59a7b5f3680d9973bbb",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

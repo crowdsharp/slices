@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/wo/wolff-3d-hairbrush-kakeya-dimension",
   "value_exact": "5/2",
   "value_display": "2.5 (5/2)",
   "notes": "Proved the locked predicate at 5/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "81171ac739494451dd8d3670e7e4fa9237c1464f6b16b8e0e949c38a376ba2d8",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.5
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b60-efron-stein-two-indep",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ef/b60-efron-stein-two-indep",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67810f15b68505dac9ad9e3c5d8e47465fd67006dffc85ba237bbbe90276463e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

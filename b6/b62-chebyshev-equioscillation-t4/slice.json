@@ -1,0 +1,16 @@
+{
+  "slug": "b62-chebyshev-equioscillation-t4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b62-chebyshev-equioscillation-t4",
+  "value_exact": "1/8",
+  "value_display": "0.125 (1/8)",
+  "notes": "The lower bound follows from (x^2 - 1/2)^2 ≥ 0 and the upper bound from x^2(1 - x^2) ≥ 0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6a85d870e277ed2d26517055e2b7b64674f9f65dd12efa169e62c1d5beefb618",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b59-discriminant-cubic-real",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/di/b59-discriminant-cubic-real",
+  "value_exact": "27/4",
+  "value_display": "6.75 (27/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ac583f43e279b75c7eab87e99904a5cf5cec9592a7922648b38fbd8d31e3452",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

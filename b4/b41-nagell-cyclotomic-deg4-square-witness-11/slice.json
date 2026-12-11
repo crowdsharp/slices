@@ -1,0 +1,16 @@
+{
+  "slug": "b41-nagell-cyclotomic-deg4-square-witness-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/na/b41-nagell-cyclotomic-deg4-square-witness-11",
+  "value_exact": "11",
+  "value_display": "11",
+  "notes": "Substituting x=3 gives 121=11 squared. For y below 11, the fourth-power term rules out x at least four and a small exact check rules out x=2,3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "73e42eb73289c5601f84212858ccf50a09c7a44c6149342d2df807900fe10c31",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

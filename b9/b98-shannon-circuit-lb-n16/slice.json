@@ -1,0 +1,16 @@
+{
+  "slug": "b98-shannon-circuit-lb-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sh/b98-shannon-circuit-lb-n16",
+  "value_exact": "4096",
+  "value_display": "4096",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd45ca6a3a056f8d62d5d2121317c5d77301d35885f58185d61592a6c97e4e92",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

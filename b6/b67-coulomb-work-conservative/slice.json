@@ -1,0 +1,16 @@
+{
+  "slug": "b67-coulomb-work-conservative",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/6cfb29cd55cdf53e6a3d26ae68286045d31fe5ee",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "622d15f54a4461b0bd681f9a27d1589273d278cb51762bb44307e6259d994f3b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

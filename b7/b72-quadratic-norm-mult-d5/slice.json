@@ -1,0 +1,16 @@
+{
+  "slug": "b72-quadratic-norm-mult-d5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/c6455158b2e32ef7775272c3ba01634597513e24",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a708e8bcabff6038a387528d556e45adabcfb9805e25ff7b0dc32eda75a03c2",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

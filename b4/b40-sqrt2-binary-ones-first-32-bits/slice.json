@@ -1,0 +1,16 @@
+{
+  "slug": "b40-sqrt2-binary-ones-first-32-bits",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sq/b40-sqrt2-binary-ones-first-32-bits",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "The square inequalities force the fractional binary block to the exact integer 1779033703, whose 32 bits contain 16 ones.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "938250c8ad2a41914008cbfb1af9caff0b26d70fa5a12dbc918ce8158c41a496",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

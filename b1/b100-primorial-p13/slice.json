@@ -1,0 +1,16 @@
+{
+  "slug": "b100-primorial-p13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b100-primorial-p13",
+  "value_exact": "304250263527210",
+  "value_display": "304250263527210",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d05b043266140b5f0a7ab81d3af83de8d0d621bb7d7d95c84d266103f9510e7f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

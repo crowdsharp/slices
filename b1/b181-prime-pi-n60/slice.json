@@ -1,0 +1,16 @@
+{
+  "slug": "b181-prime-pi-n60",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b181-prime-pi-n60",
+  "value_exact": "17",
+  "value_display": "17",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a98fcef8671a9484bd2c71a38b4ee1e37e85acd2805bb25298eb3cfd4dfb2a31",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

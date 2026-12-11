@@ -1,0 +1,16 @@
+{
+  "slug": "b21-prime-zeta-p3-width",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b8effb3c05d709b116b0c0bce761ecbe236531d6",
+  "value_exact": "1/10000000000",
+  "value_display": "Prime zeta P(3) width ≤ 10⁻¹⁰",
+  "notes": "The lower endpoint sums the inverse prime cubes through 100000 in ℚ. Telescoping differences of inverse squares bound the remaining nonnegative tail by 1/N². The upper endpoint adds this rational bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f7f0a0fae4907bdb6f36fdcbec3c2ead74faaf00e1d6fee0a8b088d228446e2c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

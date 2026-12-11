@@ -1,0 +1,16 @@
+{
+  "slug": "b116-goodman-triangles-k10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/go/b116-goodman-triangles-k10",
+  "value_exact": "20",
+  "value_display": "20",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "039f92f4b987d3145cceb0bad30a6dddee648f5aac3d57069ac37a82468c16dd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

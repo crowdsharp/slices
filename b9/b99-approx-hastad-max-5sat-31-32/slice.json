@@ -1,0 +1,16 @@
+{
+  "slug": "b99-approx-hastad-max-5sat-31-32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ap/b99-approx-hastad-max-5sat-31-32",
+  "value_exact": "31/32",
+  "value_display": "0.96875 (31/32)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7d1c4de26f456364a27bde55449cf30d92115dbcd9342a2e8f4c8ff128b0ba96",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

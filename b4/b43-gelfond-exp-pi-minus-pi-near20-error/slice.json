@@ -1,0 +1,16 @@
+{
+  "slug": "b43-gelfond-exp-pi-minus-pi-near20-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ge/b43-gelfond-exp-pi-minus-pi-near20-error",
+  "value_exact": "900020811/1000000000000",
+  "value_display": "9.0002e-04 (900020811/1000000000000)",
+  "notes": "Uses explicit exponential and pi intervals to bound the signed error on both sides.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "306ef76128b33e88ceca28cd592082df48c61e30437576d92ee59b4a0c521e0b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b64-willmore-sphere-energy",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/wi/b64-willmore-sphere-energy",
+  "value_exact": "3141592653589793/250000000000000",
+  "value_display": "12.56637",
+  "notes": "Proved the locked predicate at 3141592653589793/250000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ad41b6d9d3123b6196a1d651abc212423863203034c1a3557559005b08fa34b6",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

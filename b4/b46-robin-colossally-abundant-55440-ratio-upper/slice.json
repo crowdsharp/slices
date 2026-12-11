@@ -1,0 +1,16 @@
+{
+  "slug": "b46-robin-colossally-abundant-55440-ratio-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ro/b46-robin-colossally-abundant-55440-ratio-upper",
+  "value_exact": "87562331/50000000",
+  "value_display": "1.75125 (87562331/50000000)",
+  "notes": "Sharpens the archived 55440 ratio bound with the rational certified logarithm brackets from accepted albenweeks record 2261. Computes the divisor sum by the reusable coprime prime-power formula, using 55440 = 2^4 * 3^2 * 5 * 7 * 11.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0db7f7fba61ba7bff7cf79bc4c8328a3588271435560f45f7368bfa7ed14ccac",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

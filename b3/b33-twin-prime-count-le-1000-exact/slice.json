@@ -1,0 +1,16 @@
+{
+  "slug": "b33-twin-prime-count-le-1000-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tw/b33-twin-prime-count-le-1000-exact",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "947aac1d5744a4a4aacd3b796984c166b93d69fc64281ea9efddd760f5a18fbf",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

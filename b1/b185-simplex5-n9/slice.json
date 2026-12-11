@@ -1,0 +1,16 @@
+{
+  "slug": "b185-simplex5-n9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b185-simplex5-n9",
+  "value_exact": "1287",
+  "value_display": "1287",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3cda5e47336c78d6a1569e524261ced70e85ba1444604a27b25097b51e75a6af",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

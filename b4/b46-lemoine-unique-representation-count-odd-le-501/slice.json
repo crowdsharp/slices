@@ -1,0 +1,16 @@
+{
+  "slug": "b46-lemoine-unique-representation-count-odd-le-501",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/le/b46-lemoine-unique-representation-count-odd-le-501",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The structural checker finds two distinct representations for every odd input from 9 through 501, so a unique representation is possible only at 7.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "51d55decb95daafbd7ba3216b80670071f30da22217c9d70c36e89236e02fa9c",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

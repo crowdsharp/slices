@@ -1,0 +1,16 @@
+{
+  "slug": "b128-jl-dim-eps02-2pow8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/jl/b128-jl-dim-eps02-2pow8",
+  "value_exact": "11091/10",
+  "value_display": "1109.1 (11091/10)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "58454934d3fc0537e758f26206ceecdfd687b6bd632b74932e84c66c6ae49057",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

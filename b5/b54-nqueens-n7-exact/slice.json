@@ -1,0 +1,16 @@
+{
+  "slug": "b54-nqueens-n7-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/nq/b54-nqueens-n7-exact",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Seven queens. A kernel-checked list of 40 distinct packed boards, with every pair of queen positions checked.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1fbf71e23fd9bcb34d3348a9e26dc58914bb008cb8ccbce9fb3d8859007fa4e0",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

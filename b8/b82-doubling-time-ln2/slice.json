@@ -1,0 +1,16 @@
+{
+  "slug": "b82-doubling-time-ln2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/do/b82-doubling-time-ln2",
+  "value_exact": "693147180559945311/1000000000000000000",
+  "value_display": "0.69315",
+  "notes": "Bound log 2 from above using 20 terms of the odd series and its rigorous remainder.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fceaadbfec300c1229bcb9fe1f865254b10494e74d774156f68c4879a5ef1e8d",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

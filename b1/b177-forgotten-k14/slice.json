@@ -1,0 +1,16 @@
+{
+  "slug": "b177-forgotten-k14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fo/b177-forgotten-k14",
+  "value_exact": "30758",
+  "value_display": "30758",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50a2085f3124ed98f00f88ef348ecf770b7628856584954692a05b84c5b42869",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

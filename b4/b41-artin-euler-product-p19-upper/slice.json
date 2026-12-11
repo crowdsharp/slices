@@ -1,0 +1,16 @@
+{
+  "slug": "b41-artin-euler-product-p19-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ar/b41-artin-euler-product-p19-upper",
+  "value_exact": "1163866139/3079544832",
+  "value_display": "0.37793 (1163866139/3079544832)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "70c3b6c290fe6bf1f588e2166d45e05b854db68d9b33fe117f63090fb4f4ad8c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

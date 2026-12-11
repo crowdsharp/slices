@@ -1,0 +1,16 @@
+{
+  "slug": "b255-rm-dim-r2-m10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/rm/b255-rm-dim-r2-m10",
+  "value_exact": "56",
+  "value_display": "56",
+  "notes": "The locked binomial sum 1 + 10 + choose(10, 2) evaluates to 56.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f844141b8ece5d5c49b759f78951917d3df5c201fd9ba296a0f6e10fc884fc30",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

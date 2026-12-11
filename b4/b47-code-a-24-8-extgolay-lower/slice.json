@@ -1,0 +1,16 @@
+{
+  "slug": "b47-code-a-24-8-extgolay-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b47-code-a-24-8-extgolay-lower",
+  "value_exact": "4096",
+  "value_display": "4096",
+  "notes": "Binary XOR-linear generator with 4096 messages. All nonzero messages have certified weight at least 8, giving the minimum-distance bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d9b1e645e946b5ab50295213a1939e75302f07c947d7531b5ed98b4c8e79e1fe",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

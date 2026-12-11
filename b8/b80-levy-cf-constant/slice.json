@@ -1,0 +1,16 @@
+{
+  "slug": "b80-levy-cf-constant",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/le/b80-levy-cf-constant",
+  "value_exact": "3708/3125",
+  "value_display": "1.18656 (3708/3125)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "22651d761274cb8b0bf0a8f37f5226590c2167ae5d806fa823c9b6cbbf0fef7d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

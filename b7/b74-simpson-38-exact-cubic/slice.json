@@ -1,0 +1,16 @@
+{
+  "slug": "b74-simpson-38-exact-cubic",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b74-simpson-38-exact-cubic",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Use symmetry to cancel odd powers and evaluate the even powers exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "201b450fe09a6994dd03edd2e3cbaa5cbbc0bc78106f50c00b90a01f9171cfa0",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

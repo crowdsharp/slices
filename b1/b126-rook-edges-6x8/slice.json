@@ -1,0 +1,16 @@
+{
+  "slug": "b126-rook-edges-6x8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ro/b126-rook-edges-6x8",
+  "value_exact": "288",
+  "value_display": "288",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "381dd91988ec5e3722f284932a610f9e606fc53ebe967cefe66de232e2812664",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

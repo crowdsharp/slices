@@ -1,0 +1,16 @@
+{
+  "slug": "b34-cm-elliptic-y2-x3-x-supersingular-mod4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cm/b34-cm-elliptic-y2-x3-x-supersingular-mod4",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b37fb1a419c6ffe7a601bfcad6f2169854f12f598ab6ae2080519c1e00a6a30",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

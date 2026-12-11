@@ -1,0 +1,16 @@
+{
+  "slug": "b62-discrete-wirtinger-c4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/di/b62-discrete-wirtinger-c4",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "The four-cycle energy minus twice the squared norm is -2(x0+x2)(x1+x3), nonnegative under the mean-zero condition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "54856689dad71982837f87141541818e8ee8e5eeb09794cc9232756547fb4163",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b33-primes-between-consecutive-cubes-n1-to-20",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b33-primes-between-consecutive-cubes-n1-to-20",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Exact minimum 4. For each n from 1 to 20, the proof checks four distinct prime witnesses in the closed cube interval, extending the witnesses of record #26099 (albenweeks). The interval [1,8] attains the minimum. Locally verified with Lean 4.36.0, --trust=0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "351f1376880f1501c5cee73aac81ea073678fd1830b439ce480bfc81dc8791ec",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

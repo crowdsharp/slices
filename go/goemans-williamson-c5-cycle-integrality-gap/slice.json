@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/go/goemans-williamson-c5-cycle-integrality-gap",
   "value_exact": "221114561800017/250000000000000",
   "value_display": "0.88446",
   "notes": "Proved the locked predicate at 221114561800017/250000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "fd886a5d84470b08348802459e1f05603747343dc33a904f9f1e07d9c0f202d4",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.884458247200068
+  "verified_by": "gatekeeper"
 }

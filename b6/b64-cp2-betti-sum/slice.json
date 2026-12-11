@@ -1,0 +1,16 @@
+{
+  "slug": "b64-cp2-betti-sum",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cp/b64-cp2-betti-sum",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "187b3a45a0e89ab46c0fa77181606aa1d1aff587e12ae84c7a548bbc0dbba4d5",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

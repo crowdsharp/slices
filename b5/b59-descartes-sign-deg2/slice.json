@@ -1,0 +1,16 @@
+{
+  "slug": "b59-descartes-sign-deg2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/de/b59-descartes-sign-deg2",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e853a94e473aaf25d8f41939cce8967a20d6961d974cb9d3a9b4c2cd86163415",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

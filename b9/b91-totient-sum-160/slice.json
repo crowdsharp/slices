@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-160",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-160",
+  "value_exact": "7806",
+  "value_display": "7806",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 7806 at 160.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e2c3d55d49c056dffc5a425f84416c4d35fc34ac462caeafcdc36aa0a857d649",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

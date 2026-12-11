@@ -1,0 +1,16 @@
+{
+  "slug": "b63-concave-utility-risk-aversion",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b63-concave-utility-risk-aversion",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Apply the logarithm tangent inequality to each amount divided by their positive average and add the two results.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1054965290e66e405a640ee773509627ca65a2d552d6669404fa34d53c6f6d23",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

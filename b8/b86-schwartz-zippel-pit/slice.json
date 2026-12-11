@@ -1,0 +1,16 @@
+{
+  "slug": "b86-schwartz-zippel-pit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b86-schwartz-zippel-pit",
+  "value_exact": "1/25",
+  "value_display": "0.04 (1/25)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d6f9db39402badde9a7b10adbcba826fb6e32457699b9c8f74107af0d51b0c5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

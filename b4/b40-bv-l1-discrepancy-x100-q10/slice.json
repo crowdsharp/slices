@@ -1,0 +1,16 @@
+{
+  "slug": "b40-bv-l1-discrepancy-x100-q10",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bv/b40-bv-l1-discrepancy-x100-q10",
+  "value_exact": "139/12",
+  "value_display": "11.58333 (139/12)",
+  "notes": "Proved the locked predicate at 139/12 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a3840a76ab367366245d26d033876b530e5c9a3467d9781cc6491083469fbe09",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

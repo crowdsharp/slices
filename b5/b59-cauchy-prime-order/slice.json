@@ -1,0 +1,16 @@
+{
+  "slug": "b59-cauchy-prime-order",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ca/b59-cauchy-prime-order",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "95c904cac48d2ff6da246042fd2166d4f097aaf1bd9c0ba1e11b61da6e47f389",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

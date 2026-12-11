@@ -1,0 +1,16 @@
+{
+  "slug": "b73-chromatic-poly-k4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/60417e68c97c2b879f4a6744926aae7490e3eeee",
+  "value_exact": "24",
+  "value_display": "24",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "35c969b6a1db6e506c026cccbf9ae19a531eae1d0994476255c7312765262243",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

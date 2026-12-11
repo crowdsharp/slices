@@ -1,0 +1,16 @@
+{
+  "slug": "b33-amicable-abundancy-product-lower",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/am/b33-amicable-abundancy-product-lower",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Substitute both sigma identities and clear the positive denominator. Strictness follows from the positive square of n minus m.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "879ecd782b9f4efca7225438901a3e52bf1be821b75e11d708316efd25fadad7",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

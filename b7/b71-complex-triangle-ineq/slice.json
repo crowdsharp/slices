@@ -1,0 +1,16 @@
+{
+  "slug": "b71-complex-triangle-ineq",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/dd43fe1e5e1a5e43b4e81571e8351a86af8903f9",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1e24634634738d0005a67df618443ac46d43f052d9e4a2fefb5e41077ea33e70",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b77-krull-dim-dedekind-z",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/452a432da19d52b3c3f72937c6a147bfb6d77f66",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da223922d7c8d6a410e318963598c3854e9b30e2cd7942c6c74ce35862e906cc",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

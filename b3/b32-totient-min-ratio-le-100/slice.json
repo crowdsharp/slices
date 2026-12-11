@@ -1,0 +1,16 @@
+{
+  "slug": "b32-totient-min-ratio-le-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b32-totient-min-ratio-le-100",
+  "value_exact": "4/15",
+  "value_display": "0.26667 (4/15)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5936cc2eeed3e0d5924cb86a9ec7b338f4be6c7ac260bd416a6f0b55b0ab04b1",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

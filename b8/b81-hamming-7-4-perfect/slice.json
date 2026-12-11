@@ -1,0 +1,16 @@
+{
+  "slug": "b81-hamming-7-4-perfect",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b81-hamming-7-4-perfect",
+  "value_exact": "128",
+  "value_display": "128",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ff48c9ff7dfc6e934ad2147a73d7fab6f20f3d43ec092116450699d8861c013",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

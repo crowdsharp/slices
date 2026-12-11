@@ -1,0 +1,16 @@
+{
+  "slug": "b78-ackermann-2-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ac/b78-ackermann-2-2",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5775f75c437d2668566b747446ad359eaccc8e0d6dd1e790b0e6f99d333482c0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

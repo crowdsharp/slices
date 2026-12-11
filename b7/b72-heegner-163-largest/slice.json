@@ -1,0 +1,16 @@
+{
+  "slug": "b72-heegner-163-largest",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/85c2a913588401a820bbc3909ccc3f71126ce608",
+  "value_exact": "163",
+  "value_display": "163",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2af12095945e5b5d17a1f39b5b981573716679646521af094455d42ecf6008fc",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

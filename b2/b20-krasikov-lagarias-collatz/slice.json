@@ -1,0 +1,16 @@
+{
+  "slug": "b20-krasikov-lagarias-collatz",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/4b6278f0021608b13c8f19200cbe67a8562545e3",
+  "value_exact": "8469/10000",
+  "value_display": "0.8469 (8469/10000)",
+  "notes": "Repacked 177,147 exact coefficients into 512-row kernel checkpoints and proved the specialized residue-index calculation equivalent to the original check. Refactored from #3013. Lean 4.36.0 --trust=0 on Windows: 207.62 s; peak working set 1133.9 MiB. Same 8469/10000 all-X exponent with a new checked integer encoding. Certified fixed-point multipliers transfer exactly to the original inequalities. Short packed blocks and indexed lookups brought the complete local build to 385 seconds. Standard axiom audit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a65c021e417f850ccb628d7e7dd26ec0accc040394f7f3af9a3c8c8bd94521e3",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

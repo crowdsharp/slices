@@ -1,0 +1,16 @@
+{
+  "slug": "b58-grover-one-step-amp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gr/b58-grover-one-step-amp",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "454a783c0c5bfbfca498c5196bc63d6009141dd4a94ac2a1a25e29caf75e4f3b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

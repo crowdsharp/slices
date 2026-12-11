@@ -1,0 +1,16 @@
+{
+  "slug": "b92-pell-fundamental-d5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b92-pell-fundamental-d5",
+  "value_exact": "9",
+  "value_display": "9",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5c121d31214742857908692d6a6a9e65e0defa86e024713c8d0f52dad44a3352",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

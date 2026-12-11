@@ -1,0 +1,16 @@
+{
+  "slug": "b153-central-trinomial-rate-n18",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ce/b153-central-trinomial-rate-n18",
+  "value_exact": "81/91",
+  "value_display": "0.89011 (81/91)",
+  "notes": "Computes the exact count and reduces the logarithmic bound to a certified integer-power comparison.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ab0466ac5c0c4381b4d4dc450a953832543158b973b27543583281203f4aacf",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

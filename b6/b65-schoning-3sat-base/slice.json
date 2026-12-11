@@ -1,0 +1,16 @@
+{
+  "slug": "b65-schoning-3sat-base",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b65-schoning-3sat-base",
+  "value_exact": "4/3",
+  "value_display": "1.33333 (4/3)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49cf9c9e9ea13cc63981385ae4060a2285e66de5bfbf41c70e474ddda800742f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

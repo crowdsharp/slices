@@ -1,0 +1,16 @@
+{
+  "slug": "b89-saks-zhou-bpl-32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sa/b89-saks-zhou-bpl-32",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b880b463a74b216e6dee04a5c6a83ae27ebfd82d9931e0e585a7c9443d139cfc",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

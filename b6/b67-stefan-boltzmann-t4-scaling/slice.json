@@ -1,0 +1,16 @@
+{
+  "slug": "b67-stefan-boltzmann-t4-scaling",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/72ea5d90d0cf84590ec42f50dab858cdf139abe2",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "592c032945ca4d0be7afb7ff1fb1cd0a762e115b39d91d4bbe4b4ccb91c479f1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

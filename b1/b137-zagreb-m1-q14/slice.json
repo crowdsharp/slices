@@ -1,0 +1,16 @@
+{
+  "slug": "b137-zagreb-m1-q14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/za/b137-zagreb-m1-q14",
+  "value_exact": "3211264",
+  "value_display": "3211264",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6a58196b976bc366a5efa040668ecf3d283f06b16bed7212359a455a2588bd4e",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

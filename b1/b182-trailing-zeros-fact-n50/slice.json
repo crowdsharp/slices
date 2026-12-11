@@ -1,0 +1,16 @@
+{
+  "slug": "b182-trailing-zeros-fact-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tr/b182-trailing-zeros-fact-n50",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d9aa2171b8a5c216e4b39dea5991aeec4271718ea96e23910a16809e136afcda",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

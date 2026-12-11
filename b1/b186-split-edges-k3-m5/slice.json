@@ -1,0 +1,16 @@
+{
+  "slug": "b186-split-edges-k3-m5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sp/b186-split-edges-k3-m5",
+  "value_exact": "18",
+  "value_display": "18",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "029818b2a14eabc8a47d7473bc8e05bb47efae131d20ead53c7182c73c79ad1b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b67-carnot-cop-refrigerator",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/2e49f00023db0b77e3e949342b3f62ce895f5d90",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9f8e765bd5b128832bddea4a879cc744f4d6ffb1b37e8da456b6a52cb1110db0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

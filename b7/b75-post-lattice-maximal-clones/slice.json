@@ -1,0 +1,16 @@
+{
+  "slug": "b75-post-lattice-maximal-clones",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/po/b75-post-lattice-maximal-clones",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4e17804b9683770ad73ab65ea754e829c1924ae3762e778cdeb2c24829090502",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

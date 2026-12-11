@@ -1,0 +1,16 @@
+{
+  "slug": "b53-farey-f10-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fa/b53-farey-f10-count",
+  "value_exact": "33",
+  "value_display": "33",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bb31de8ed08ba4154202aa728def0fed2142a9e3e9182d7ed52d4182f6097e82",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

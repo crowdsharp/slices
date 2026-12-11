@@ -1,0 +1,16 @@
+{
+  "slug": "b72-minkowski-bound-q-sqrt-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/72cc71c408087596965b5fd083c8648f95c260eb",
+  "value_exact": "559017/500000",
+  "value_display": "1.11803 (559017/500000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "74f8bf082810dcd3ca846c18a48b003e13116d4a846df33c3919481b7f72f9f0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

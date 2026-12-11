@@ -1,0 +1,16 @@
+{
+  "slug": "b51-paley13-lambda2-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b51-paley13-lambda2-exact",
+  "value_exact": "325693909433/250000000000",
+  "value_display": "1.302775637732",
+  "notes": "Check the adjacency and common-neighbor table of the Paley graph on residues modulo 13. Apply its square identity to bound the Rayleigh form.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "babe083a4dc27d73da3123d9e0b1d50ddc55303894847a0e33b93de78da0d494",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

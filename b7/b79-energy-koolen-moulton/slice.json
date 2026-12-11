@@ -1,0 +1,16 @@
+{
+  "slug": "b79-energy-koolen-moulton",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/en/b79-energy-koolen-moulton",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9476e2d968ef6a89c36ad8774f8c03b071453c361d5994bd00545e80593b2175",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b64-planar-min-degree-5",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pl/b64-planar-min-degree-5",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6a8731111c1277db66db8390769a2857c3a9962d10bf3db87d291f1cc8ee9e29",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

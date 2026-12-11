@@ -1,0 +1,16 @@
+{
+  "slug": "b70-trace-commutator-zero",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/07644a037c25e380661c058fdb074bbea926907b",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a429e1e3eb480f126e7a48577f24f2896c996c925d04148dbc99b17e00421c7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

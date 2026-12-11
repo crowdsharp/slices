@@ -1,0 +1,16 @@
+{
+  "slug": "b116-multipartite-r5-m2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mu/b116-multipartite-r5-m2",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "61f4bea142e528d70dac5f6ea476dacab2f4304d9e0ecc3476dc1b9bc9202630",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

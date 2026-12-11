@@ -1,0 +1,16 @@
+{
+  "slug": "b119-lll-factor-dim27",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ll/b119-lll-factor-dim27",
+  "value_exact": "8192",
+  "value_display": "8192",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9822bf5496ea8103ccfa9d94309ec3202774c6b1aa086e7ea45c24f7e02725fe",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

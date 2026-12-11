@@ -1,0 +1,16 @@
+{
+  "slug": "b44-sato-tate-10th-moment-catalan-42",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sa/b44-sato-tate-10th-moment-catalan-42",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Use the cosine-power recurrence on [0, π] after replacing sin² by 1 − cos².",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5254ed08d445a3662c70b766684c527c7f43d7d0cd9d25ae9dbdcd654fc08731",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b82-merton-optimal-share",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b82-merton-optimal-share",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ef21440885d4fb49dedb54b1fe910f6a0c93259b3b3dc1c2cbefd6224f853bf",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

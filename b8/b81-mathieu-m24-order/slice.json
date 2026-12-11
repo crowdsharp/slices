@@ -1,0 +1,16 @@
+{
+  "slug": "b81-mathieu-m24-order",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ma/b81-mathieu-m24-order",
+  "value_exact": "244823040",
+  "value_display": "244823040",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a42adf8759a1eb9da5fd9430f6c45520512c7cddda20a083c9bfe33f328607d7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b79-chromatic-poly-k4-5colors",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b79-chromatic-poly-k4-5colors",
+  "value_exact": "120",
+  "value_display": "120",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d5ef923a36ebca3a1660aed15d767a02cf09fc5adf5ae2aeb8ffe58481be9ff1",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

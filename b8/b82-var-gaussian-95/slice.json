@@ -1,0 +1,16 @@
+{
+  "slug": "b82-var-gaussian-95",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/va/b82-var-gaussian-95",
+  "value_exact": "16448536269/10000000000",
+  "value_display": "1.64485 (16448536269/10000000000)",
+  "notes": "Integrate a certified upper Taylor polynomial and normalize with a rational lower bound on sqrt(2π).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4781fc89c7aa10051517002a01ab1fbc227dc3a1a99e2b746aa678cfb7911e02",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

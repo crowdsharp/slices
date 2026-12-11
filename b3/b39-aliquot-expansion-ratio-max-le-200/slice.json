@@ -1,0 +1,16 @@
+{
+  "slug": "b39-aliquot-expansion-ratio-max-le-200",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/al/b39-aliquot-expansion-ratio-max-le-200",
+  "value_exact": "61/30",
+  "value_display": "2.03333 (61/30)",
+  "notes": "The paired-divisor scan from the minimum-pair proof verifies the integer inequality 30 s(n) ≤ 61 n throughout the finite interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f1773d9812b077c0fc6ed4095d2000c42115125b60ccb524255d4dc56001db9a",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

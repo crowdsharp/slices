@@ -1,0 +1,16 @@
+{
+  "slug": "b116-moore-diam3-d10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b116-moore-diam3-d10",
+  "value_exact": "911",
+  "value_display": "911",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "36b95b3e6c9cf65479d201debec6611111bbc1b6885b70a987d8651f80324a36",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

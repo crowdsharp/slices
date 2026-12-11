@@ -1,0 +1,16 @@
+{
+  "slug": "b64-gauss-bonnet-sphere",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ga/b64-gauss-bonnet-sphere",
+  "value_exact": "3141592653589793/250000000000000",
+  "value_display": "12.56637",
+  "notes": "Proved the locked predicate at 3141592653589793/250000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "99d0e669690d144a0b519263398ec7ec327cb6de1de69c5b9939973b62db7a7b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-120",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-120",
+  "value_exact": "4386",
+  "value_display": "4386",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 4386 at 120.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e1dd7861e14444a8ec09b30708a9ec79506bef2fe05eaa8573c7d13ddc1f7b02",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

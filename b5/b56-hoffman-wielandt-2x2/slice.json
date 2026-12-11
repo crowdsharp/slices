@@ -1,0 +1,16 @@
+{
+  "slug": "b56-hoffman-wielandt-2x2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ho/b56-hoffman-wielandt-2x2",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1074373796fbc3109383e2606b41d8c4055850b92b512282de6e3a35ee19392d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

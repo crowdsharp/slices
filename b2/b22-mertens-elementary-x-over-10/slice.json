@@ -1,0 +1,16 @@
+{
+  "slug": "b22-mertens-elementary-x-over-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b22-mertens-elementary-x-over-10",
+  "value_exact": "23/100",
+  "value_display": "0.23 (23/100)",
+  "notes": "Cancel the terms with prime factors 2 and 3. A rank bound controls the remaining residues above 500, and an exact recurrence checks the smaller interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "415b97a46aa6ea2f8634121eb976c3d004822c1af2cbb97fc2b126befbcf126a",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

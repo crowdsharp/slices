@@ -1,0 +1,16 @@
+{
+  "slug": "b191-abundancy-n240",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ab/b191-abundancy-n240",
+  "value_exact": "31/10",
+  "value_display": "3.1 (31/10)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e6f1fabb95bcd5ca510131ffb1e46874a18989e4a0a1f92214032bcd11a1a82",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

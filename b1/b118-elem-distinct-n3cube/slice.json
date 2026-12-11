@@ -1,0 +1,16 @@
+{
+  "slug": "b118-elem-distinct-n3cube",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/el/b118-elem-distinct-n3cube",
+  "value_exact": "9",
+  "value_display": "9",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f900735f8590f67fab631f237b90a97b42efeada08d6753924e417bb927ad348",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

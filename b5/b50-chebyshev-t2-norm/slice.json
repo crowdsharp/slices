@@ -1,0 +1,16 @@
+{
+  "slug": "b50-chebyshev-t2-norm",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b50-chebyshev-t2-norm",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9be5409dbb29e21bd7f0b68c29d3e4256f533e864f6dc95090c93d4f8162f332",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

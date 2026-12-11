@@ -1,0 +1,16 @@
+{
+  "slug": "b52-banach-mazur-l1-l2-d2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ba/b52-banach-mazur-l1-l2-d2",
+  "value_exact": "707107/500000",
+  "value_display": "1.41421 (707107/500000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "79333848751ac9567b69442cbfbd5fb88f77db5dcdb78b5659665cf8e0f0626d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

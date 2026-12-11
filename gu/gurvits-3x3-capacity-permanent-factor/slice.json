@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gu/gurvits-3x3-capacity-permanent-factor",
   "value_exact": "2/9",
   "value_display": "0.22222 (2/9)",
   "notes": "Proved the locked predicate at 2/9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "cc88cee5fddc1c4b52193c69d674cd32d38b1a501f51579ab967391b4a8b9333",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.2222222222222222
+  "verified_by": "gatekeeper"
 }

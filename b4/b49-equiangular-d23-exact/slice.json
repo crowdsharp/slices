@@ -1,0 +1,16 @@
+{
+  "slug": "b49-equiangular-d23-exact",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eq/b49-equiangular-d23-exact",
+  "value_exact": "276",
+  "value_display": "276",
+  "notes": "Replaced the cyclic correlation table proofs with one structurally recursive integer dot-product certificate per row of the 276-line configuration. New local build and axiom audit passed in 57.8 seconds.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "036e7a41fd9a74b04a23bbcb9a90fdc944e85d3e75e7483d751ea565c637f7c1",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

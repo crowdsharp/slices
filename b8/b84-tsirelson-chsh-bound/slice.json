@@ -1,0 +1,16 @@
+{
+  "slug": "b84-tsirelson-chsh-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ts/b84-tsirelson-chsh-bound",
+  "value_exact": "282843/100000",
+  "value_display": "2.82843 (282843/100000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d3425139e20be34ac19d80492c8e50b5cc37507cdaa2a5a82fd4bda93a01610",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

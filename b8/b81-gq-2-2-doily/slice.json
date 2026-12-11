@@ -1,0 +1,16 @@
+{
+  "slug": "b81-gq-2-2-doily",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gq/b81-gq-2-2-doily",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ca8df1af1dd71d458a1cfb5c17927f552da0a99a835607ab10494259bda14001",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

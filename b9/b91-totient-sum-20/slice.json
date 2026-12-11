@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-20",
+  "value_exact": "128",
+  "value_display": "128",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 128 at 20.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "834b54d9fa10e55f41906bd58682e4cbdd3da5fbef9d37164e1106e60d9e739d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

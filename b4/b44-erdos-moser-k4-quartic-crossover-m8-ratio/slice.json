@@ -1,0 +1,16 @@
+{
+  "slug": "b44-erdos-moser-k4-quartic-crossover-m8-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/er/b44-erdos-moser-k4-quartic-crossover-m8-ratio",
+  "value_exact": "1169/1024",
+  "value_display": "1.14160 (1169/1024)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cfbd13114938659cfd2538172cc2ccc482993b1416756dd16f6213d46b5962fe",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

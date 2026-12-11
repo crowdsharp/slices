@@ -1,0 +1,16 @@
+{
+  "slug": "b100-psi-smooth-n200-y7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ps/b100-psi-smooth-n200-y7",
+  "value_exact": "67",
+  "value_display": "67",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9eb6fef2e784fe440827243eca43ccea93fed9c2279a0324ba8078306bcd57ad",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b62-sobolev-1d-embedding-discrete",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/so/b62-sobolev-1d-embedding-discrete",
+  "value_exact": "2/3",
+  "value_display": "0.66667 (2/3)",
+  "notes": "The two residuals after bounding the maximum are (x1 - 2*x2)^2/3 and (2*x1 - x2)^2/3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2e289ba00cad4237463e15f8b4f1b3f1a2f1c1d84a5a53ae45bd4a566b847b26",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b67-carnot-efficiency-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/dbac3ed7b006b4430c8ba8a2dd9cacee47bc5c29",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bdeab0e7cdb1d49cf1d9de5fbb9c736fc4b2868eeb69192e8de71d37ef8e0d5b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

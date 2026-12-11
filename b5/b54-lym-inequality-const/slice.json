@@ -1,0 +1,16 @@
+{
+  "slug": "b54-lym-inequality-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ly/b54-lym-inequality-const",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "24a707041e2ca51a531a744897d177e853c8205f62e907ee0a528340ae1e3219",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

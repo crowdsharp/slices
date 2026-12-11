@@ -1,0 +1,16 @@
+{
+  "slug": "b135-binary-necklace-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bi/b135-binary-necklace-n16",
+  "value_exact": "4116",
+  "value_display": "4116",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4584bccc6e6528e184d6ddd238eb78340f87989d63c1cf794a34084dd7639872",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

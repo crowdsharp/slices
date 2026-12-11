@@ -1,0 +1,16 @@
+{
+  "slug": "b204-even-fib-sum-n24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ev/b204-even-fib-sum-n24",
+  "value_exact": "7778742048",
+  "value_display": "7778742048",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82ec528c3ec518f4e2e8e5c72aa7c988789a118c26e8d18e7ac9c5a9151d23a7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

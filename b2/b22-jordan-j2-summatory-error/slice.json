@@ -1,0 +1,16 @@
+{
+  "slug": "b22-jordan-j2-summatory-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/jo/b22-jordan-j2-summatory-error",
+  "value_exact": "47/48",
+  "value_display": "0.97917 (47/48)",
+  "notes": "Explicit 47/48 coefficient from the Möbius divisor convolution, the reciprocal L-series identity at 3, square-sum floor error, telescoping tails, and exact values on the three small floor intervals.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4a3ac82b375c9e0a37f09487cad18ac3b22c93c3579469f1e596635adb1da2bd",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

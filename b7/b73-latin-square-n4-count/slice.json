@@ -1,0 +1,16 @@
+{
+  "slug": "b73-latin-square-n4-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/92704de4ae253b25ba76c3ff5916895be9a3dae1",
+  "value_exact": "576",
+  "value_display": "576",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "199375012d5136412a4e9cebb7b733868f6e9e7c382148933b979adad38fa91c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b187-hypercube-mean-dist-q10",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hy/b187-hypercube-mean-dist-q10",
+  "value_exact": "5120/1023",
+  "value_display": "5.00489 (5120/1023)",
+  "notes": "Proved the locked predicate at 5120/1023 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cf243b743ccaad50225f35ddb14cd57bd6d3dd0259d7d08d191c0e5eca078f1d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b176-ladder-wiener-n11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/la/b176-ladder-wiener-n11",
+  "value_exact": "1001",
+  "value_display": "1001",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "892abe1113d2d0ef9c1173ae611642b0cd7a1522d96fa69b73cfbfa9ce829438",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

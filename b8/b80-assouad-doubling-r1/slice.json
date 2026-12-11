@@ -1,0 +1,16 @@
+{
+  "slug": "b80-assouad-doubling-r1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/as/b80-assouad-doubling-r1",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1b3617aa0335ff88ec3940a7a24c5a801fb3fb15be44bfbaea30427e63a2e33f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b75-heyting-3chain-card",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/he/b75-heyting-3chain-card",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e732ca6bad760564eaef1f1f9428294513ddcbf2ff092567c10134c72daf1a24",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

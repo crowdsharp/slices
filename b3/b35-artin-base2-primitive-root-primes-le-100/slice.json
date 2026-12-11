@@ -1,0 +1,16 @@
+{
+  "slug": "b35-artin-base2-primitive-root-primes-le-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ar/b35-artin-base2-primitive-root-primes-le-100",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "02e18cf6fd05984ab2a031c3c85e5be457eb4e6e3a362c0caec772ea8933d23f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

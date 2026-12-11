@@ -1,0 +1,16 @@
+{
+  "slug": "b31-dirichlet-ap-mod6-equidist-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/a111698b19537bca56c03bfca52ae8367888f36e",
+  "value_exact": "11",
+  "value_display": "11",
+  "notes": "Uses the Stage 2 window-prefix identity and structural certified counting to obtain exactly 11 and 12 primes in classes 1 and 5 respectively.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bb00e54f4efde2914f9b83085413d27a385198c04017fa8df017530413e410a8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

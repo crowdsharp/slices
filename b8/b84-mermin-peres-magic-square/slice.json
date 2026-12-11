@@ -1,0 +1,16 @@
+{
+  "slug": "b84-mermin-peres-magic-square",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b84-mermin-peres-magic-square",
+  "value_exact": "8/9",
+  "value_display": "0.88889 (8/9)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a18c33a4eb92dde2ae2d4724646c35c9d9597d0b2896295b7eb9a95472ae3c74",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b35-landau-n2-plus-1-primes-le-100",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/la/b35-landau-n2-plus-1-primes-le-100",
+  "value_exact": "19",
+  "value_display": "19",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "077712a81a100b83795f1560d27ee9ee244d65d9b31cf3fdaae8b730e614b03b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

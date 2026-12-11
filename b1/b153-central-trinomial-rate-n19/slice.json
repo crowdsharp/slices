@@ -1,0 +1,16 @@
+{
+  "slug": "b153-central-trinomial-rate-n19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ce/b153-central-trinomial-rate-n19",
+  "value_exact": "348/389",
+  "value_display": "0.89460 (348/389)",
+  "notes": "Computes the exact count and reduces the logarithmic bound to a certified integer-power comparison.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bba44a379e4df974f2a3482a7cd7deaa5ca2748b0574b55639dae9beab460095",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

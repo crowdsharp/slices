@@ -1,0 +1,16 @@
+{
+  "slug": "b36-goldbach-singular-series-euler-prefix-47-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/d0085ecc3cad785d6e4dd9c37f932e8a223e8d51",
+  "value_exact": "3041106216468949733/2294196982052290560",
+  "value_display": "1.32556",
+  "notes": "Exact rational value of the doubled Euler product over odd primes through 47. Lean verifies the prime list and the rational arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8cb5247688e6ce54c9eedf6c09cfa8a5854e0d21c9cf7d64de344898c82b4887",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

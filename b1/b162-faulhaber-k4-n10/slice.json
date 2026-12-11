@@ -1,0 +1,16 @@
+{
+  "slug": "b162-faulhaber-k4-n10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fa/b162-faulhaber-k4-n10",
+  "value_exact": "25333",
+  "value_display": "25333",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b830433d729efea2e63bdd7351f20f16d28e9f1aad781addc22601b9ef9a044e",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

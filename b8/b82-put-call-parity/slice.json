@@ -1,0 +1,16 @@
+{
+  "slug": "b82-put-call-parity",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pu/b82-put-call-parity",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8230275bb9df235217a6f843e51729dacc894651b0ea93c12d2bddd48041ea1f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

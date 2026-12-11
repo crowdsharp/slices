@@ -1,0 +1,16 @@
+{
+  "slug": "b80-besicovitch-r1-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/be/b80-besicovitch-r1-const",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d8f72a95855fd4f5df96ce96a08e2862df06e53749db1b4e15ba849180b357d9",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

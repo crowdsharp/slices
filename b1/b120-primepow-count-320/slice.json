@@ -1,0 +1,16 @@
+{
+  "slug": "b120-primepow-count-320",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pr/b120-primepow-count-320",
+  "value_exact": "82",
+  "value_display": "82",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b2ec5dc3b7a4e95e32b5107644d984701773eb301fb092ba99946cbc537839f3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

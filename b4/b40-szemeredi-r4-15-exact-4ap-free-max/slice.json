@@ -1,0 +1,16 @@
+{
+  "slug": "b40-szemeredi-r4-15-exact-4ap-free-max",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sz/b40-szemeredi-r4-15-exact-4ap-free-max",
+  "value_exact": "10",
+  "value_display": "10",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4a3598a600e46e689d53810c15c89e513eb1bf78dcca5515f38987947d91b019",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

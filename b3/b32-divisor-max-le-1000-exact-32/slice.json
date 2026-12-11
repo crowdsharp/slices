@@ -1,0 +1,16 @@
+{
+  "slug": "b32-divisor-max-le-1000-exact-32",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b63812859d78aae29f958a8abb4b4f014a3d7493",
+  "value_exact": "32",
+  "value_display": "32 (upper bound through 1000)",
+  "notes": "Replacement for timed-out record 2978. Small trial divisors certify prime factorizations, and the product of exponent-plus-one factors verifies each divisor count through 1000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "828ec21cdc516e1b4575ad2a7c5a39c3e46a29409e0b6efc77bed9edaa62b030",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

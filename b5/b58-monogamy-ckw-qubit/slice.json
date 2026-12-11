@@ -1,0 +1,16 @@
+{
+  "slug": "b58-monogamy-ckw-qubit",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b58-monogamy-ckw-qubit",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df970caa9675a8ed7bbf3eee2ec2eea09db632bc1af434cfa5287afcb5bcb954",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

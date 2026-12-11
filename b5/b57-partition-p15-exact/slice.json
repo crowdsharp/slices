@@ -1,0 +1,16 @@
+{
+  "slug": "b57-partition-p15-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b57-partition-p15-exact",
+  "value_exact": "176",
+  "value_display": "176",
+  "notes": "Lean verifies 176 distinct explicit partitions of 15, proving the locked lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7f9a2288ed75aa099637e6b3444b50dcf4f17ef29766aadb62273ac2945679a7",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

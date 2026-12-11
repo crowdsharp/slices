@@ -1,0 +1,16 @@
+{
+  "slug": "b74-cubic-hermite-error-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cu/b74-cubic-hermite-error-const",
+  "value_exact": "1/384",
+  "value_display": "0.00260 (1/384)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6278a18c2d674bc047c165cac55114d5c999d3fe817206cd8888d9b3956e6b55",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

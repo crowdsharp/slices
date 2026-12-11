@@ -1,0 +1,16 @@
+{
+  "slug": "b188-ext-hamming-rate-r7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ex/b188-ext-hamming-rate-r7",
+  "value_exact": "15/16",
+  "value_display": "0.9375 (15/16)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9903dffeae720ea02afa707fb3a37c4da7e495b0105f92624c1d1384e1f6f1fd",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

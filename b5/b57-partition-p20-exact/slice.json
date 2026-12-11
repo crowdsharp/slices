@@ -1,0 +1,16 @@
+{
+  "slug": "b57-partition-p20-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b57-partition-p20-exact",
+  "value_exact": "627",
+  "value_display": "627",
+  "notes": "Lean verifies 627 distinct explicit partitions of 20, proving the locked lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "45c63a3645afd8a963347bd1ab51a8053eb68b3ee2d7a21f78438d780c4026c7",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

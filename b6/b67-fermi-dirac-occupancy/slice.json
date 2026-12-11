@@ -1,0 +1,16 @@
+{
+  "slug": "b67-fermi-dirac-occupancy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/cf9483cdb4af1f71e56dbee5c129db0a946befb2",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8ab296ab3e7ee26defede116ab9a0c595a846dfe32385054d925a08e6b890b7a",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

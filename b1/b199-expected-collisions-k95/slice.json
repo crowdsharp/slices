@@ -1,0 +1,16 @@
+{
+  "slug": "b199-expected-collisions-k95",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ex/b199-expected-collisions-k95",
+  "value_exact": "893/200",
+  "value_display": "4.465 (893/200)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bdfe679da6e717e8d61a16bddd92722dbf23a4b69252d8854866e42642ed4444",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

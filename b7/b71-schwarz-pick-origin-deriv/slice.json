@@ -1,0 +1,16 @@
+{
+  "slug": "b71-schwarz-pick-origin-deriv",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/176e9f933cf59ebeb1cada833268dacfed77d97f",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5bad3eda2293a19840bb76e16b398844ad02c5bb918d8e72307c95d9ca454051",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

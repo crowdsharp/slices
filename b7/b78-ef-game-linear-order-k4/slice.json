@@ -1,0 +1,16 @@
+{
+  "slug": "b78-ef-game-linear-order-k4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ef/b78-ef-game-linear-order-k4",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "927610f03e915efecf9b32f4dded631ff2bbb54729a44562521ba884c6f03e45",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

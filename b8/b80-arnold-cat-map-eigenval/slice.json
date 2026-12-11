@@ -1,0 +1,16 @@
+{
+  "slug": "b80-arnold-cat-map-eigenval",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ar/b80-arnold-cat-map-eigenval",
+  "value_exact": "261803/100000",
+  "value_display": "2.61803 (261803/100000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "97c83fc5fa21f704ae41e5ee1691f01b739d605ef7d81668c8b12ec351afdf20",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

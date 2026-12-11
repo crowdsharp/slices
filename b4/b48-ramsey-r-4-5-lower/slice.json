@@ -1,0 +1,16 @@
+{
+  "slug": "b48-ramsey-r-4-5-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ra/b48-ramsey-r-4-5-lower",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f39b55e9ba3baf1e3ea9346f13f280381193fa13e29a55d1be3a0a8d3eaa05b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

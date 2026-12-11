@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-180",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-180",
+  "value_exact": "9880",
+  "value_display": "9880",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 9880 at 180.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c1d29e3abf3c6361e9619210a77aafdc3dda74717cb568e0c00e430551a4006b",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

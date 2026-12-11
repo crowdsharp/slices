@@ -1,0 +1,16 @@
+{
+  "slug": "b51-maxcut-gw-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ma/b51-maxcut-gw-ratio",
+  "value_exact": "43928360289/50000000000",
+  "value_display": "0.87856720578",
+  "notes": "Use concavity below π/2 and a certified supporting line above π/2. Bound the sine and cosine at the tangency point with the complex exponential series.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a131af1aaee850409686689534e31dc150c3acd1626cd1ef4a7c378d3a3829a7",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b168-simplex-ratio-r15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b168-simplex-ratio-r15",
+  "value_exact": "16384/32767",
+  "value_display": "0.50002 (16384/32767)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "58edfe61145a45ddc88ea5439d9334d9d97ae594b0c0a9219723ce4de04cae0a",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

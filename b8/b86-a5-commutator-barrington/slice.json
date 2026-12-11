@@ -1,0 +1,16 @@
+{
+  "slug": "b86-a5-commutator-barrington",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/a5/b86-a5-commutator-barrington",
+  "value_exact": "60",
+  "value_display": "60",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1c57c3022fdf07789870358182eb53cba0a7ce8368ee12d38beb01004fa4eca4",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b176-chromatic-k8-q10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b176-chromatic-k8-q10",
+  "value_exact": "1814400",
+  "value_display": "1814400",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "289374b8a616bf3ec3b209f320016395e00a6927672d44487a89b33c6f6e9f67",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

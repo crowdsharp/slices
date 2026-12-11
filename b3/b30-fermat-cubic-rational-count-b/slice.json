@@ -1,0 +1,16 @@
+{
+  "slug": "b30-fermat-cubic-rational-count-b",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/fe/b30-fermat-cubic-rational-count-b",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "For nonzero cube sums, the absolute pair sum divides the absolute cube sum. The sign and order bits give at most four representations per divisor. A verified subpower divisor bound gives the locked exponent 2 for every positive epsilon.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "963b920593a005b747cd385b2858ba3266e14174fb5a82aba2303a2e392ee953",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

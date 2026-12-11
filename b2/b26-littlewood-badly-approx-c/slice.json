@@ -1,0 +1,16 @@
+{
+  "slug": "b26-littlewood-badly-approx-c",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/li/b26-littlewood-badly-approx-c",
+  "value_exact": "62113/312500",
+  "value_display": "0.19876 (62113/312500)",
+  "notes": "Use Hurwitz denominators and choose n or 2n according to whether the second distance to an integer is at most 4/9. This proves the uniform constant 0.1987616.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0ab6c51dd03ee3ee4c3191be1e4cd69ed7d7c123b430e224420097d301d6d619",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

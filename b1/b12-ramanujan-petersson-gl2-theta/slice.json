@@ -1,0 +1,16 @@
+{
+  "slug": "b12-ramanujan-petersson-gl2-theta",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ra/b12-ramanujan-petersson-gl2-theta",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Reuses the Apache-2.0 LeanPool Kloosterman–Weil formalization with an explicit unit and additive-character normalization. Verified on Lean 4.36.0 --trust=0 with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ce624ddc8e1d21b0aeb6ff00f9f79f62037cf228d4b1e481174fb7fdfcf46b6",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

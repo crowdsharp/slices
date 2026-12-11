@@ -1,0 +1,16 @@
+{
+  "slug": "b52-jung-d4-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ju/b52-jung-d4-lower",
+  "value_exact": "126491/200000",
+  "value_display": "0.63245 (126491/200000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9043b4293e8c6433d8e484350326144fd64c414f044c486b7c52b5f82b3c056f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

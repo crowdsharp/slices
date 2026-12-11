@@ -1,0 +1,16 @@
+{
+  "slug": "b63-log-sum-exp-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lo/b63-log-sum-exp-lower",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The exponential sum dominates the larger exponential. Monotonicity of log gives the bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cb2fe7251e13dc3ee65fba02465ceb7318c38c478c65c37f032c079dec410e4c",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

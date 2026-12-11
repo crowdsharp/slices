@@ -1,0 +1,16 @@
+{
+  "slug": "b70-sl2-casimir-spin-half",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/b89513be6d050dbc915882744659d13d27c05267",
+  "value_exact": "3/4",
+  "value_display": "0.75 (3/4)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67b215b3cc7693f0d85a7a4dfe4a5d25fa7969079469f49df5e07ac67ba40816",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

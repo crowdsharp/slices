@@ -1,0 +1,16 @@
+{
+  "slug": "b39-turan-omega-variance-n500-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tu/b39-turan-omega-variance-n500-upper",
+  "value_exact": "58331149/200000000",
+  "value_display": "0.29166 (58331149/200000000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9af9312e3002375f1678aa449ca0cb790fcb004b7c73b325b12e066ad75152f3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

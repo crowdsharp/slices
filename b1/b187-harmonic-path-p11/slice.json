@@ -1,0 +1,16 @@
+{
+  "slug": "b187-harmonic-path-p11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b187-harmonic-path-p11",
+  "value_exact": "533333/100000",
+  "value_display": "5.33333 (533333/100000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a4cc9a0856a5008470998ce64f44474332dac77c0411e13f9acd2f43c0d2dff",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

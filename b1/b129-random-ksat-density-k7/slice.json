@@ -1,0 +1,16 @@
+{
+  "slug": "b129-random-ksat-density-k7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ra/b129-random-ksat-density-k7",
+  "value_exact": "8923/100",
+  "value_display": "89.23 (8923/100)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f1ab33e044d94692a3e3fe5d9a9127523f8adf27b9d0affe71d31434f3ddf33",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

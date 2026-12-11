@@ -1,0 +1,16 @@
+{
+  "slug": "b145-rook-6x6-k3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ro/b145-rook-6x6-k3",
+  "value_exact": "2400",
+  "value_display": "2400",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0da2ccbc9b556ee198edfa8a11e149dd514f8c87b76e21661702970b87aacd57",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

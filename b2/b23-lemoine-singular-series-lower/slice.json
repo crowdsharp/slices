@@ -1,0 +1,16 @@
+{
+  "slug": "b23-lemoine-singular-series-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/le/b23-lemoine-singular-series-lower",
+  "value_exact": "33008007/25000000",
+  "value_display": "1.32032 (33008007/25000000)",
+  "notes": "A directed-rounding prime product through 100001 gives a certified prefix. A modulo-six product comparison controls the remaining factors by a telescoping rational bound, and every extra prime-divisor factor is at least one. The finite checking method is adapted from the TwinJacobsthal release archive.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2ed66939dabbcda84d9777d7602463788e227e2dd11bbd0243b1b8f57375e887",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b89-maxflow-almost-linear",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ma/b89-maxflow-almost-linear",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ffde963a10c77a0432c89b1dfd0a2f1794d701cfce1805d348231a87a836c36",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

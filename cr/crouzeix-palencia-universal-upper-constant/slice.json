@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cr/crouzeix-palencia-universal-upper-constant",
   "value_exact": "48284271247461901/20000000000000000",
   "value_display": "2.41421",
   "notes": "Proved the locked predicate at 48284271247461901/20000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "8335c16332d9633862167b3350bde525862670dfea2be2ef6de33bb0364386b0",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.414213562373095
+  "verified_by": "gatekeeper"
 }

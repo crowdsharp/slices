@@ -1,0 +1,16 @@
+{
+  "slug": "b71-complex-i-pow4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/0c68672c11b5277f8e9d9ea26c7c3afc9f7fae88",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4e7f259e9b214a51dcbece52c778004fd1a401e68cae88e241984498c8316042",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

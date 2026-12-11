@@ -1,0 +1,16 @@
+{
+  "slug": "b58-chi2-ge-kl",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ch/b58-chi2-ge-kl",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "608c0da40f6834fc3ee00db9ba5cf8ca0036a3b9cb8cb0d58a51e1a0fe05f0f7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

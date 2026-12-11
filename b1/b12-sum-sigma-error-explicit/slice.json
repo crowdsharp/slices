@@ -1,0 +1,16 @@
+{
+  "slug": "b12-sum-sigma-error-explicit",
+  "item_kind": "constant",
+  "contributor": "CrazyChao",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/su/b12-sum-sigma-error-explicit",
+  "value_exact": "51225186094667591/100000000000000000",
+  "value_display": "0.51225186094667591",
+  "notes": "Sharpens the prior hyperbola and Basel tail argument with a 19-term positive series for log 2 at the limiting input n = 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b9a9ea67fbfbe121bba9c25d13d0d8b882087105a0e916912c9eb65b1286b57f",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

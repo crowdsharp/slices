@@ -1,0 +1,16 @@
+{
+  "slug": "b83-harnack-3d-r-half",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ha/b83-harnack-3d-r-half",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "38ff2ac163512ca4830d58b9b67ea382750a064c0b71d3ae9f7b79d0ff8cec08",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

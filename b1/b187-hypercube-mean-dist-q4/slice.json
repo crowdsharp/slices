@@ -1,0 +1,16 @@
+{
+  "slug": "b187-hypercube-mean-dist-q4",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hy/b187-hypercube-mean-dist-q4",
+  "value_exact": "32/15",
+  "value_display": "2.13333 (32/15)",
+  "notes": "Proved the locked predicate at 32/15 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "264b3aab965138ae2b798d7855fb52d76a412a1dad7ad1d24c65ce54c8e39534",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

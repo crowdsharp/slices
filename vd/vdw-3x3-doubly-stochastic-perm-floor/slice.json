@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/vd/vdw-3x3-doubly-stochastic-perm-floor",
   "value_exact": "2/9",
   "value_display": "0.22222 (2/9)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "None",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ac1dc088efbd0ccd772f4cb16f4b38d3212d27ba26d044c8fd5b7e80ea0cd27b",
+  "proof_sha256": "973ab15c6d8d55cb7a78a31f06e4011b96e5f0d4ed5364413d0f64d81597ad53",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.2222222222222222
+  "verified_by": "gatekeeper"
 }

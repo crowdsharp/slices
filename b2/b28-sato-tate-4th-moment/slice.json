@@ -1,0 +1,16 @@
+{
+  "slug": "b28-sato-tate-4th-moment",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sa/b28-sato-tate-4th-moment",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Use the cosine-power recurrence on [0, π] after replacing sin² by 1 − cos².",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a0694172ba752da326a78164ab3f9b3025e3b258f0de8746af897a5798a08359",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

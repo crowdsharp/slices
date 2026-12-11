@@ -1,0 +1,16 @@
+{
+  "slug": "b56-schur-product-psd-2x2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b56-schur-product-psd-2x2",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d7911d84080d6d0fd925c7fe1ade5f8dbbfd35057be4e0b3640fcbd5589e1d2",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

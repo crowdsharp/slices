@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-50",
+  "value_exact": "774",
+  "value_display": "774",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 774 at 50.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f431b9e2fd8b91f9ff2fff6cb2919b352d62180fb161e329d93aec6d4032ace",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

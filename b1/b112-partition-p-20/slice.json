@@ -1,0 +1,16 @@
+{
+  "slug": "b112-partition-p-20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b112-partition-p-20",
+  "value_exact": "627",
+  "value_display": "627",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3789bb2ebf991eee109c1fafb2b440019c5ca1d2a5a8ce4d0fc3c170a17513a",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

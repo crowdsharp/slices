@@ -1,0 +1,16 @@
+{
+  "slug": "b62-poisson-kernel-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/po/b62-poisson-kernel-lower",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a97f494388438f4289e21bfb132909db85d4c559a5be019192b55d733e4dd0d9",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

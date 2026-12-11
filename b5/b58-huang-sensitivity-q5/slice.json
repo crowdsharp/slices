@@ -1,0 +1,16 @@
+{
+  "slug": "b58-huang-sensitivity-q5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hu/b58-huang-sensitivity-q5",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Huang's block-recursive signed cube operator squares to nI. A positive eigenvector supported on the chosen vertices exists by dimension, and a maximal coordinate proves the degree bound 3 in Q_5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b1818356b51bba4853237c01228e0a4d22f6214dfbee738c4d330c551831a2d2",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

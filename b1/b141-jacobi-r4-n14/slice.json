@@ -1,0 +1,16 @@
+{
+  "slug": "b141-jacobi-r4-n14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ja/b141-jacobi-r4-n14",
+  "value_exact": "192",
+  "value_display": "192",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "898bbcd89a5b86305486270c907d1f695a2dbcd7b4a4d33333da94432f8bf3cd",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

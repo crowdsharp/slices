@@ -1,0 +1,16 @@
+{
+  "slug": "b51-mols-n9-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/mo/b51-mols-n9-exact",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "891919ddb05f2b3db067e2f54450c7d62c1ea664017c1e02f7e65635f52e0171",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b57-partition-p10-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b57-partition-p10-exact",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Lean verifies 42 distinct explicit partitions of 10, proving the locked lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8f6abecb00d25d4f5f4b67e166e1ec7de8a3b97db2871406e3e4532ade5d6413",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

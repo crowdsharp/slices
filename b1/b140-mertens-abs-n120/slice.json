@@ -1,0 +1,16 @@
+{
+  "slug": "b140-mertens-abs-n120",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/me/b140-mertens-abs-n120",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Checks the exact signed values in short finite intervals and adds them to obtain the Mertens bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48453e9052b1074a8637ebfb021667a297d8d4bbfd97e9a48e5dc352f5bd19d6",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b85-bott-periodicity-complex",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bo/b85-bott-periodicity-complex",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67b6af8fcef09a8f462c6909f0b9f538c548aec4fe8c8b44900779d04aace890",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,258 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ch/b32-chebyshev-bias-mod3-prefix-1000/ (exclude .lake/) -/
+
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Tauto
+
+open Classical
+
+namespace SharpBounds
+
+/-- Verified unbroken Chebyshev mod-3 bias prefix `[5, C]` where `π(x; 3, 2) ≥ π(x; 3, 1)`. -/
+def target_pred (C : ℝ) : Prop :=
+  5 ≤ C ∧ ∀ x : ℕ, 5 ≤ x → (x : ℝ) ≤ C →
+    ((Finset.Icc 1 x).filter (fun p => Nat.Prime p ∧ p % 3 = 1)).card ≤
+      ((Finset.Icc 1 x).filter (fun p => Nat.Prime p ∧ p % 3 = 2)).card
+
+private def trial (n : ℕ) : ℕ → Bool
+  | 0 => true
+  | k+1 => trial n k && decide (n%(k+2) ≠ 0)
+
+private theorem trial_correct (n k : ℕ) :
+    trial n k = true ↔ ∀ d, 2 ≤ d → d ≤ k+1 → ¬d ∣ n := by
+  induction k with
+  | zero => simp only [trial,true_iff]; intro d hd hdp; omega
+  | succ k ih =>
+    simp only [trial,Bool.and_eq_true,decide_eq_true_eq,ih,Nat.dvd_iff_mod_eq_zero]
+    constructor
+    · rintro ⟨h,ht⟩ d hmin hmax
+      by_cases he : d=k+2
+      · simpa only [he] using ht
+      · exact h d hmin (by omega)
+    · intro h
+      exact ⟨fun d hd hdp => h d hd (by omega),h (k+2) (by omega) (by omega)⟩
+
+private def primeTest (n : ℕ) : Bool :=
+  decide (2 ≤ n) && trial n (n.sqrt-1)
+
+private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
+  rw [Nat.prime_def_le_sqrt]
+  simp only [primeTest,Bool.and_eq_true,decide_eq_true_eq,trial_correct]
+  exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
+    fun h d hd hb => h d hd (by omega)⟩
+
+private def count (p : ℕ → Bool) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => count p n + if p n = true then 1 else 0
+
+private theorem count_range (p : ℕ → Bool) (n : ℕ) :
+    count p n = ((Finset.range n).filter (fun x => p x = true)).card := by
+  induction n with
+  | zero => simp [count]
+  | succ n ih =>
+    simpa only [count,ih,Finset.sum_boole,Nat.cast_id] using
+      (Finset.sum_range_succ (fun x => if p x = true then (1 : ℕ) else 0) n).symm
+
+private theorem count_Icc (p : ℕ → Bool) (lo hi : ℕ) (P : ℕ → Prop) [DecidablePred P]
+    (hP : ∀ n, p n = true ↔ lo ≤ n ∧ P n) :
+    (((Finset.Icc lo hi).filter P).card) = count p (hi+1) := by
+  rw [count_range]
+  congr 1
+  ext x
+  simp only [Finset.mem_filter,Finset.mem_range,Finset.mem_Icc,Nat.lt_succ_iff,hP]
+  tauto
+
+private def primeAt (lo : ℕ) (R : ℕ → Bool) (n : ℕ) : Bool :=
+  decide (lo≤n) && R n && primeTest n
+
+private theorem primeAt_correct (lo n : ℕ) (R : ℕ → Bool) :
+    primeAt lo R n = true ↔ lo ≤ n ∧ Nat.Prime n ∧ R n = true := by
+  simp only [primeAt,Bool.and_eq_true,decide_eq_true_eq,prime_correct]
+  tauto
+
+private theorem prime_count (lo hi : ℕ) (P : ℕ → Prop) [DecidablePred P]
+    (R : ℕ → Bool) (hR : ∀ x, R x = true ↔ P x) :
+    (((Finset.Icc lo hi).filter (fun x => Nat.Prime x ∧ P x)).card) =
+      count (primeAt lo R) (hi+1) := by
+  apply count_Icc
+  intro n
+  rw [primeAt_correct,hR]
+
+private def tally (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool) : ℕ → ℕ × ℕ × ℕ
+  | 0 => (0,0,0)
+  | n+1 =>
+    let (a,b,s) := tally A B live R n
+    let a' := a + if A n = true then 1 else 0
+    let b' := b + if B n = true then 1 else 0
+    (a', b', s + if live n && R a' b' then 1 else 0)
+
+private theorem tally_spec (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool) (n : ℕ) :
+    tally A B live R n =
+      (count A n,count B n,count (fun x => live x && R (count A (x+1)) (count B (x+1))) n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [tally,ih,count] <;> rfl
+
+private theorem race_count (lo hi : ℕ) (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool)
+    (Q : ℕ → Prop) [DecidablePred Q]
+    (hQ : ∀ x, (live x && R (count A (x+1)) (count B (x+1))) = true ↔ lo≤x ∧ Q x) :
+    ((Finset.Icc lo hi).filter Q).card = (tally A B live R (hi+1)).2.2 := by
+  rw [tally_spec]
+  exact count_Icc _ _ _ _ hQ
+
+private def race_step (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool) (x : ℕ)
+    (s : ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ :=
+  let (a,b,n) := s
+  let a' := a + if A x = true then 1 else 0
+  let b' := b + if B x = true then 1 else 0
+  (a',b',n + if live x && R a' b' then 1 else 0)
+
+private def tallyFrom (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool) (start : ℕ)
+    (state : ℕ × ℕ × ℕ) : ℕ → ℕ × ℕ × ℕ
+  | 0 => state
+  | n+1 => race_step A B live R (start+n) (tallyFrom A B live R start state n)
+
+private theorem tallyFrom_append (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool)
+    (i : ℕ) (s : ℕ × ℕ × ℕ) (m n : ℕ) :
+    tallyFrom A B live R i s (m+n) =
+      tallyFrom A B live R (i+m) (tallyFrom A B live R i s m) n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change race_step A B live R (i+(m+n)) (tallyFrom A B live R i s (m+n)) =
+      race_step A B live R (i+m+n) (tallyFrom A B live R (i+m) (tallyFrom A B live R i s m) n)
+    rw [ih,Nat.add_assoc]
+
+private theorem tallyFrom_zero (A B live : ℕ → Bool) (R : ℕ → ℕ → Bool) (n : ℕ) :
+    tallyFrom A B live R 0 (0,0,0) n = tally A B live R n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [tallyFrom,tally,race_step,zero_add,ih]
+
+private theorem all_false_of_count_zero (p : ℕ → Bool) (n : ℕ) (hz : count p n = 0) :
+    ∀ x < n, p x = false := by
+  induction n with
+  | zero => intro x hx; omega
+  | succ n ih =>
+    intro x hx
+    rw [count] at hz
+    by_cases h : x=n
+    · subst x
+      cases he : p n <;> simp_all
+    · exact ih (by omega) x (by omega)
+
+private def residue (r : ℕ) (n : ℕ) : Bool := decide (n%3=r)
+private abbrev A := primeAt 1 (residue 1)
+private abbrev B := primeAt 1 (residue 2)
+private def bad (a b : ℕ) : Bool := decide (b<a)
+private abbrev advance := tallyFrom A B (fun _ => true) bad
+
+private theorem residue_count (r N : ℕ) :
+    ((Finset.Icc 1 N).filter (fun p => Nat.Prime p ∧ p%3=r)).card =
+      count (primeAt 1 (residue r)) (N+1) :=
+  prime_count 1 N _ _ (fun _ => by simp only [residue,decide_eq_true_eq])
+
+section FiniteCertificate
+set_option maxRecDepth 4096
+set_option maxHeartbeats 400000
+
+private theorem block0 : advance 0 (0,0,0) 1000 = (80,87,0) := by decide +kernel
+
+private theorem through0 : advance 0 (0,0,0) 1000 = (80,87,0) := block0
+
+private theorem block1 : advance 1000 (80,87,0) 1000 = (148,154,0) := by decide +kernel
+
+private theorem through1 : advance 0 (0,0,0) 2000 = (148,154,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 1000 1000
+  simpa only [advance,zero_add,through0,block1] using h
+
+private theorem block2 : advance 2000 (148,154,0) 1000 = (207,222,0) := by decide +kernel
+
+private theorem through2 : advance 0 (0,0,0) 3000 = (207,222,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 2000 1000
+  simpa only [advance,zero_add,through1,block2] using h
+
+private theorem block3 : advance 3000 (207,222,0) 1000 = (271,278,0) := by decide +kernel
+
+private theorem through3 : advance 0 (0,0,0) 4000 = (271,278,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 3000 1000
+  simpa only [advance,zero_add,through2,block3] using h
+
+private theorem block4 : advance 4000 (271,278,0) 1000 = (330,338,0) := by decide +kernel
+
+private theorem through4 : advance 0 (0,0,0) 5000 = (330,338,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 4000 1000
+  simpa only [advance,zero_add,through3,block4] using h
+
+private theorem block5 : advance 5000 (330,338,0) 1000 = (384,398,0) := by decide +kernel
+
+private theorem through5 : advance 0 (0,0,0) 6000 = (384,398,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 5000 1000
+  simpa only [advance,zero_add,through4,block5] using h
+
+private theorem block6 : advance 6000 (384,398,0) 1000 = (444,455,0) := by decide +kernel
+
+private theorem through6 : advance 0 (0,0,0) 7000 = (444,455,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 6000 1000
+  simpa only [advance,zero_add,through5,block6] using h
+
+private theorem block7 : advance 7000 (444,455,0) 1000 = (495,511,0) := by decide +kernel
+
+private theorem through7 : advance 0 (0,0,0) 8000 = (495,511,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 7000 1000
+  simpa only [advance,zero_add,through6,block7] using h
+
+private theorem block8 : advance 8000 (495,511,0) 1000 = (552,564,0) := by decide +kernel
+
+private theorem through8 : advance 0 (0,0,0) 9000 = (552,564,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 8000 1000
+  simpa only [advance,zero_add,through7,block8] using h
+
+private theorem block9 : advance 9000 (552,564,0) 1000 = (611,617,0) := by decide +kernel
+
+private theorem through9 : advance 0 (0,0,0) 10000 = (611,617,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 9000 1000
+  simpa only [advance,zero_add,through8,block9] using h
+
+private theorem block10 : advance 10000 (611,617,0) 1 = (611,617,0) := by decide +kernel
+
+private theorem through10 : advance 0 (0,0,0) 10001 = (611,617,0) := by
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 10000 1
+  simpa only [advance,zero_add,through9,block10] using h
+
+end FiniteCertificate
+
+private theorem evaluated : tally A B (fun _ => true) bad 10001 = (611,617,0) := by
+  have h := through10
+  rwa [advance,tallyFrom_zero] at h
+
+private theorem prefix_of_tally (N a b : ℕ)
+    (h : tally A B (fun _ => true) bad N = (a,b,0)) :
+      ∀ x < N, count A (x+1) ≤ count B (x+1) := by
+  intro x hx
+  have h0 := congrArg (fun p : ℕ × ℕ × ℕ => p.2.2) h
+  rw [tally_spec] at h0
+  have h := all_false_of_count_zero _ _ h0 x hx
+  simp only [Bool.true_and,bad,decide_eq_false_iff_not] at h
+  exact le_of_not_gt h
+
+theorem target_bound : target_pred 10000 := by
+  refine ⟨by norm_num,?_⟩
+  intro x _ hx
+  have hx' : x < 10001 := by
+    have h : x ≤ 10000 := by exact_mod_cast hx
+    omega
+  rw [residue_count 1 x,residue_count 2 x]
+  exact prefix_of_tally 10001 611 617 evaluated x hx'
+
+#print axioms target_bound
+
+end SharpBounds

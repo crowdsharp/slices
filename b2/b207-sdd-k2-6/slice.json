@@ -1,0 +1,16 @@
+{
+  "slug": "b207-sdd-k2-6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sd/b207-sdd-k2-6",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d220bc853f60b20819556ecde2825e8c9d5492fd55e8d9674246dc109e72cdd",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b67-schwarzschild-gravitational-redshift",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/ec54adc198f370fb3d6aa2e88a3c28647a5d4f26",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "699d042c66ce32406fd833c9b9b0ff50738b0777e355fce78af6ee8d226120ba",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

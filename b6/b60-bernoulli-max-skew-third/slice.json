@@ -1,0 +1,16 @@
+{
+  "slug": "b60-bernoulli-max-skew-third",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/be/b60-bernoulli-max-skew-third",
+  "value_exact": "1/8",
+  "value_display": "0.125 (1/8)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b0b435687011004ab0f3694d10087f94f4331d41231c8aa8f97f2be7ec8f0cc",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

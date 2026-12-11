@@ -1,0 +1,16 @@
+{
+  "slug": "b18-hooley-quadratic-level",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ho/b18-hooley-quadratic-level",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Uses the exact per-residue interval formula and a pointwise logarithm bound to prove the locked level 1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e11fb84fc847f4c67d25b281bb349163a45da86eb8c9fc87a8053dd654a36571",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

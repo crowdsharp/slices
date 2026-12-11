@@ -1,0 +1,16 @@
+{
+  "slug": "b58-bloch-purity-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bl/b58-bloch-purity-bound",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "08441f1bb5bc58f160562363697a96254f856b3606f91bdf41f7c42dc54d14ac",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

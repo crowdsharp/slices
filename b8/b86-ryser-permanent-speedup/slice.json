@@ -1,0 +1,16 @@
+{
+  "slug": "b86-ryser-permanent-speedup",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ry/b86-ryser-permanent-speedup",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2834e9e94d5cfe91979d1df813b3b8cbdec6827445ded476f6249300452de57d",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

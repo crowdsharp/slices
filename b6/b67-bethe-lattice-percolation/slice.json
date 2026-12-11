@@ -1,0 +1,16 @@
+{
+  "slug": "b67-bethe-lattice-percolation",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/bc4daf25a355e8c3f5f4d16b20545a470da27ffd",
+  "value_exact": "1/3",
+  "value_display": "0.33333 (1/3)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5843dbbc9ed3eb05290107cc0657cef4fd4e3a1994549763220eb15eecd69259",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

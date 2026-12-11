@@ -1,0 +1,16 @@
+{
+  "slug": "b68-jensen-cubic-2pt",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/je/b68-jensen-cubic-2pt",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ffeb3a0fdb8f3bbdae386e1c16a638c6e1ffa37a470c59a90012d7c93af7142f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

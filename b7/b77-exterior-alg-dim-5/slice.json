@@ -1,0 +1,16 @@
+{
+  "slug": "b77-exterior-alg-dim-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ex/b77-exterior-alg-dim-5",
+  "value_exact": "32",
+  "value_display": "32",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6e2d921d3ee72725cf3cc20be99490e0d5988069a8a5ec338af9bff38aa7ed73",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

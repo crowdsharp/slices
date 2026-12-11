@@ -1,0 +1,16 @@
+{
+  "slug": "b58-von-neumann-qubit-max",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/vo/b58-von-neumann-qubit-max",
+  "value_exact": "173287/250000",
+  "value_display": "0.69315 (173287/250000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd419ace5eb026157abcc165f91e23913344a7080517d09155bb8a1087a9d170",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

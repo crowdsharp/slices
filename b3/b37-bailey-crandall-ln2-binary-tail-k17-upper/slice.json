@@ -1,0 +1,16 @@
+{
+  "slug": "b37-bailey-crandall-ln2-binary-tail-k17-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ba/b37-bailey-crandall-ln2-binary-tail-k17-upper",
+  "value_exact": "170459/200000000000",
+  "value_display": "8.523e-07 (852295/1000000000000)",
+  "notes": "The logarithm series bounds every finite prefix by log two. Subtract the exact first sixteen terms and apply a tighter certified upper enclosure.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0f3b07af7288c4804561db01b108bf320fd08c1119e351db60bec1a18024f225",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

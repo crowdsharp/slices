@@ -1,0 +1,16 @@
+{
+  "slug": "b72-minkowski-bound-q-sqrt-m3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/71ce2548dcc25c9fd91f51c60f4510bda83893fe",
+  "value_exact": "551329/500000",
+  "value_display": "1.10266 (551329/500000)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e01e5cf379253b5eb88e1674aca30438063d8d26b7dd0e2d84837abeaee9918",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

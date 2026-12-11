@@ -1,0 +1,16 @@
+{
+  "slug": "b58-bsc-capacity-p-quarter",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/bs/b58-bsc-capacity-p-quarter",
+  "value_exact": "9436093777/50000000000",
+  "value_display": "0.18872 (9436093777/50000000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "809d2b60e76b5efed962dc741c972a26674a710df6afb1183dab05bd71fb0d7b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

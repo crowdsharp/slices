@@ -1,0 +1,16 @@
+{
+  "slug": "b137-kirchhoff-cycle-c8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ki/b137-kirchhoff-cycle-c8",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5157347065125e082d182fc0e2a3d4531a058ce7c969f04c2a25e87eecf192a5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

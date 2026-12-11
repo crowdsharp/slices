@@ -1,0 +1,16 @@
+{
+  "slug": "b201-sigma6-n15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/si/b201-sigma6-n15",
+  "value_exact": "11406980",
+  "value_display": "11406980",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9fa01c22499feea9cb27e58d98bb46457475a56aa67cd57b061259ca1daa6c3c",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

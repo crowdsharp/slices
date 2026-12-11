@@ -1,0 +1,16 @@
+{
+  "slug": "b48-turan-k4-n12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tu/b48-turan-k4-n12",
+  "value_exact": "48",
+  "value_display": "48",
+  "notes": "The graph induced by the locked Boolean adjacency is K4-free. Mathlib’s Turán bound gives 48 undirected edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "391aabbef5859b1f0166b275d4da4e33147555e0f4a2fd07bb41865c71019d9d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

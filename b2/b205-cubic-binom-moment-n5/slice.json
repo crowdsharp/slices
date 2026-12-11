@@ -1,0 +1,16 @@
+{
+  "slug": "b205-cubic-binom-moment-n5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/cu/b205-cubic-binom-moment-n5",
+  "value_exact": "800",
+  "value_display": "800",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c815ac353f41b77a1ba5ca0b6be99c8249277bee3f63bed1738f76ee38d94636",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

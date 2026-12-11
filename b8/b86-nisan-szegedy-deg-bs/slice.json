@@ -1,0 +1,16 @@
+{
+  "slug": "b86-nisan-szegedy-deg-bs",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ni/b86-nisan-szegedy-deg-bs",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "76739990661cbbd2b8fe6a44b670994001f9e5085a508924d67e04e6de38e3d9",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

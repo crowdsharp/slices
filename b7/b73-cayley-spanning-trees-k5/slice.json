@@ -1,0 +1,16 @@
+{
+  "slug": "b73-cayley-spanning-trees-k5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/4e060cf692d6b3d28efef6f2038504d03289e320",
+  "value_exact": "125",
+  "value_display": "125",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c275b4970741b0ae87be60ecdee5f3ddabc4af3bf87eff15c95691116cf4cfa3",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

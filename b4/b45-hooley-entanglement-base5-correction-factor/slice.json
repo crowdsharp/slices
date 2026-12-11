@@ -1,0 +1,16 @@
+{
+  "slug": "b45-hooley-entanglement-base5-correction-factor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ho/b45-hooley-entanglement-base5-correction-factor",
+  "value_exact": "20/19",
+  "value_display": "1.05263 (20/19)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "14258f99b3880012f1a9f371cc350de874ebcda12decb89bb2b43715ce3806b8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

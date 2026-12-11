@@ -1,0 +1,16 @@
+{
+  "slug": "b66-edwards-curve-unit-circle",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/90bfa25648daf4bb7fc8e3ba63c6c4f7d908bdbb",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b5197e7c1f2260d4d4464daee20c464a0874019eb5e3905e44d3f3b01a554871",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

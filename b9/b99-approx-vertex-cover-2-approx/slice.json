@@ -1,0 +1,16 @@
+{
+  "slug": "b99-approx-vertex-cover-2-approx",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ap/b99-approx-vertex-cover-2-approx",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2aab4c128b519a7f90d1fb6c36fd193db17c6be7e387f6156fdf490f82ce47f7",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b75-pentagon-n5-card",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b75-pentagon-n5-card",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "77b847e0c4f4956a413b70cb2650fec193f3cb4e72c750b58c06e7f4cf4c4321",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b36-selberg-sieve-v20-reciprocal-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/se/b36-selberg-sieve-v20-reciprocal-upper",
+  "value_exact": "720/3067",
+  "value_display": "0.23476 (720/3067)",
+  "notes": "Check the full squarefree summation set, then compute each totient and the rational sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a1198c5c2a6249bb644513aa957597a73f21a7dda22704e28a86cddeacd4a140",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

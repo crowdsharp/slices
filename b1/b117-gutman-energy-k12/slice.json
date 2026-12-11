@@ -1,0 +1,16 @@
+{
+  "slug": "b117-gutman-energy-k12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gu/b117-gutman-energy-k12",
+  "value_exact": "21",
+  "value_display": "21",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3bd8fe1d5fa68dc708de55597a0eed66e9dc9d1b2197355be45bf99ee1dc50a2",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b91-totient-sum-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b91-totient-sum-10",
+  "value_exact": "32",
+  "value_display": "32",
+  "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 32 at 10.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1e521356a77ebfde4c5e9ace1108545dd03191c70ab3d4c2a3a68a20bb588ed3",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

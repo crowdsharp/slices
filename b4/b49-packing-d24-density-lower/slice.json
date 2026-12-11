@@ -1,0 +1,16 @@
+{
+  "slug": "b49-packing-d24-density-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pa/b49-packing-d24-density-lower",
+  "value_exact": "385914861/200000000000",
+  "value_display": "0.00193 (385914861/200000000000)",
+  "notes": "The Leech lattice minimum-weight proof now uses three binary masks and structural row certificates; the quantitative lattice bound is unchanged. Lean 4.36 Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2ff2c1ada6123db979609d77949ab985d943d6e3cb6e8358ac08727b6acdbada",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

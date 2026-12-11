@@ -1,0 +1,16 @@
+{
+  "slug": "b83-weyl-law-2d-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/we/b83-weyl-law-2d-const",
+  "value_exact": "12566370614359172953/1000000000000000000",
+  "value_display": "12.566370614359172953",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ce1df7e8c94d6ad5e00a5151c92a53249d1b6ff83bd7aa4ca666717c2096619a",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

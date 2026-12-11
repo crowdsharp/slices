@@ -5,13 +5,12 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w7/w7-ivrii-proved-period",
   "value_exact": "4",
   "value_display": "4",
   "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
   "toolchain": "v4.36.0",
   "proof_sha256": "ce8e74d56aad8ecec662508ed06cf603408f167a299a4961f5009b8452cfabfa",
   "recorded_date": "2026-12-10",
-  "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "verified_by": "gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "b63-ski-rental-rand-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sk/b63-ski-rental-rand-ratio",
+  "value_exact": "158197670686932643/100000000000000000",
+  "value_display": "1.58198",
+  "notes": "Use the pinned certified exponential bracket and clear the positive denominator to get a rational upper bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8843a31abe14276cf78a847b9d09534a57096e94a1776f5702a809d0fe7bff6e",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

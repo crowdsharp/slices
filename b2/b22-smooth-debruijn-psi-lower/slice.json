@@ -1,0 +1,16 @@
+{
+  "slug": "b22-smooth-debruijn-psi-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sm/b22-smooth-debruijn-psi-lower",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f053e8e69e2779cd9429349258641743ac4d777e404b79f781d5563b078d4fc2",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

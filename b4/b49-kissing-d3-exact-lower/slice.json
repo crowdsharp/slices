@@ -1,0 +1,16 @@
+{
+  "slug": "b49-kissing-d3-exact-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ki/b49-kissing-d3-exact-lower",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d661aaa5bbfd0cd35fff351f26074cc3d45a8a6f8e05ba19e68efe98b2c5a3f",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

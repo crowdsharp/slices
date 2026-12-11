@@ -1,0 +1,16 @@
+{
+  "slug": "b38-perfect-power-min-gap-30-to-1000-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/pe/b38-perfect-power-min-gap-30-to-1000-lower",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "The value cap bounds the base and exponent by 31 and 9. The sorted exact list verifies the gap three, attained by 125 and 128.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5d728f1001cbcd763b4310a05de6e91807680259a59d1a18dff331734ab5120b",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

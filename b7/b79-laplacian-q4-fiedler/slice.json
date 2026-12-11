@@ -1,0 +1,16 @@
+{
+  "slug": "b79-laplacian-q4-fiedler",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/la/b79-laplacian-q4-fiedler",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "01a75bdb0cbb363e3315de89f1feb6070eb3b3e1d755d2c48bef14e8f8824730",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

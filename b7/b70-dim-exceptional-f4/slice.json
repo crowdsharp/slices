@@ -1,0 +1,16 @@
+{
+  "slug": "b70-dim-exceptional-f4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/63b72347e4bfc613dc12e446f82b6b54509f975b",
+  "value_exact": "52",
+  "value_display": "52",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4f9e64ff707bb83e4f240f8ef00cb5dfe4592aaf5ec8e97bfa54a98969e3d80",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

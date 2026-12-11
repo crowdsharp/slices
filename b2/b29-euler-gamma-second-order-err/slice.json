@@ -1,0 +1,16 @@
+{
+  "slug": "b29-euler-gamma-second-order-err",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/eu/b29-euler-gamma-second-order-err",
+  "value_exact": "1/12",
+  "value_display": "0.08333 (1/12)",
+  "notes": "The upper and lower telescoping estimates place the second-order remainder in the required absolute bracket.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9abfad16019cb98efd239a510efc2ba46ffa02e6d8840a57110cf6fd15aa37cc",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

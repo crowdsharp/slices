@@ -1,0 +1,16 @@
+{
+  "slug": "b71-complex-re-le-norm",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/98ddf589b9354023e531298c6d0faf16030fed89",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6e927f6f0a85ee3a54f6804f15c5d2d292f03aa561de474aca1fcd188f9a7ee0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

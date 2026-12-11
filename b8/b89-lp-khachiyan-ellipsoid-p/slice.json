@@ -1,0 +1,16 @@
+{
+  "slug": "b89-lp-khachiyan-ellipsoid-p",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lp/b89-lp-khachiyan-ellipsoid-p",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "77e7a08d337d604a4d1e50ec03a285bff7527f14f197cb462cbd3b4b6fbed201",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b58-log-rank-identity-n4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lo/b58-log-rank-identity-n4",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "652a69a85e23abe9b0021ab3a3c0ff9c1e3c35b314ca50f1402abacf79ebe3ad",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

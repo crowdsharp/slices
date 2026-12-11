@@ -1,0 +1,16 @@
+{
+  "slug": "b29-totient-sum-main-coeff-width",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/to/b29-totient-sum-main-coeff-width",
+  "value_exact": "1/10000000000000000000",
+  "value_display": "1e-19 (1/10000000000000000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "965a1bf4c3f149aed121121e21707c630fca4cebc442568891dd4fad93c369bd",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

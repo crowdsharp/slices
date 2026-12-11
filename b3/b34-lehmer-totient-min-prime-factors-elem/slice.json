@@ -1,0 +1,16 @@
+{
+  "slug": "b34-lehmer-totient-min-prime-factors-elem",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/edf3b3893fac742bfd3e1eb300d7369396e6eb7b",
+  "value_exact": "14",
+  "value_display": "14",
+  "notes": "Strengthens our staged bound 11 to 14 using a kernel-checked exhaustive index-two search and wheel certificates.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cf844fc8a453872f2d1ff39508df389cd67c1514649bcd95cd453ede0635f990",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

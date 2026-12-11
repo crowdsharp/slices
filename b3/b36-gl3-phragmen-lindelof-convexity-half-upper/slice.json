@@ -1,0 +1,16 @@
+{
+  "slug": "b36-gl3-phragmen-lindelof-convexity-half-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/gl/b36-gl3-phragmen-lindelof-convexity-half-upper",
+  "value_exact": "19/25",
+  "value_display": "0.76 (19/25)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2aec921b16b62fbe73fb6f962d689a555fba2e49fcd11372450c54f4d75c0a61",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b104-syt-3x9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sy/b104-syt-3x9",
+  "value_exact": "414315330",
+  "value_display": "414315330",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7711ecbb3ef2642750b8370120e75ed02c5e9fae0e04f4f7f492f5475a525cbe",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b88-hilbert-1888-exact-3cases",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/hi/b88-hilbert-1888-exact-3cases",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67e97c768af48d8a6764eac152ecb002c2a0ff6a3332fe6a26dc63a16e75b0d8",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

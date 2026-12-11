@@ -1,0 +1,16 @@
+{
+  "slug": "b79-hoffman-singleton-vertices",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ho/b79-hoffman-singleton-vertices",
+  "value_exact": "50",
+  "value_display": "50",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "290cda3ef5587b7099fa35f156a0091d076086135728977de96f16580f6f5344",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

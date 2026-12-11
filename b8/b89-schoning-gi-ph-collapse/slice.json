@@ -1,0 +1,16 @@
+{
+  "slug": "b89-schoning-gi-ph-collapse",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b89-schoning-gi-ph-collapse",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8f208c6a7ab49705b7c503aa2d4d6619b7973200bb658b9bbe28ffae53ed3fe0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

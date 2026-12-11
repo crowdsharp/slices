@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w16-kn-harmonic-next",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w16-kn-harmonic-next",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Proves the locked arithmetic statement for the complete graph index formula.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f88f4cff1109a1a03b72d12249ddd05332dd16342250841082169e5b241dcc69",
+  "proof_sha256": "260143843ba33698ab7ecd0370c2cb0f7fb236cb17c122efc90e7d4d0bf93bab",
   "recorded_date": "2026-12-09",
-  "verified_by": "crowdsharp-gatekeeper"
+  "verified_by": "gatekeeper"
 }

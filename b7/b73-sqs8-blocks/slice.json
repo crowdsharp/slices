@@ -1,0 +1,16 @@
+{
+  "slug": "b73-sqs8-blocks",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/fce27e7d8e18885ce9798fbee985e0dd67135d35",
+  "value_exact": "14",
+  "value_display": "14",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7d8bc3b964408e4c8a86584c10e342d34905c6f2d64eed1ed7f28f4b6026bff5",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

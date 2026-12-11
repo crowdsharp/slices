@@ -1,0 +1,16 @@
+{
+  "slug": "b48-schur-s3-exact-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b48-schur-s3-exact-upper",
+  "value_exact": "13",
+  "value_display": "13",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "487767bac76640f8f37dce7b0188e19ffd5e2b5b7f2d5314ab2c9f3cc94c8fcc",
+  "recorded_date": "2026-12-10",
+  "verified_by": "gatekeeper"
+}

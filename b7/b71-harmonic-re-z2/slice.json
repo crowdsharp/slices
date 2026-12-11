@@ -1,0 +1,16 @@
+{
+  "slug": "b71-harmonic-re-z2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/commit/589c02b7bd31a4fa2078d5a02bca87c3b2b28a0b",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd31596810428d79280c79f76642fb3a48c3699e0787d88b63bf418a36ffa7ae",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

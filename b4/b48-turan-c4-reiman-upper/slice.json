@@ -1,0 +1,16 @@
+{
+  "slug": "b48-turan-c4-reiman-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/tu/b48-turan-c4-reiman-upper",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Count ordered cherries by pooling their distinct endpoints. Cauchy–Schwarz then bounds the sum of degrees by n√n+n, which implies the requested Reiman constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e7d16f6e7b24c134598e193e61aa9e385c3ed2b50996e1979218fc827d97bef8",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

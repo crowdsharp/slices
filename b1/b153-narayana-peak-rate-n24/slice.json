@@ -1,0 +1,16 @@
+{
+  "slug": "b153-narayana-peak-rate-n24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/na/b153-narayana-peak-rate-n24",
+  "value_exact": "1057/667",
+  "value_display": "1.58471 (1057/667)",
+  "notes": "Computes the exact count and reduces the logarithmic bound to a certified integer-power comparison.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "803533cae9010351a14945d07c2fbe97dd07f21f62a931be1d168b94f2d72f4d",
+  "recorded_date": "2026-12-09",
+  "verified_by": "gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "b109-schoning-ksat-base-k26",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/sc/b109-schoning-ksat-base-k26",
+  "value_exact": "25/13",
+  "value_display": "1.92308 (25/13)",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d6875c34d251889da55e5ae8b1dcc2aed293391f34285d55fc1205b5b8cc7df0",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

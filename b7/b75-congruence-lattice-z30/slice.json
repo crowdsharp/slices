@@ -1,0 +1,16 @@
+{
+  "slug": "b75-congruence-lattice-z30",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/co/b75-congruence-lattice-z30",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c8fc5bcd6e097e07c901ecce3718b438adddca324c9fe4be972e977d7598ab4b",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}

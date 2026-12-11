@@ -1,0 +1,16 @@
+{
+  "slug": "b102-taxicab-4104",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/crowdsharp/slices/tree/main/ta/b102-taxicab-4104",
+  "value_exact": "4104",
+  "value_display": "4104",
+  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b1e4c748bfd25ac0748e5d9542972dd6564c73f059c1478746aa3f017143ea82",
+  "recorded_date": "2026-12-08",
+  "verified_by": "gatekeeper"
+}
