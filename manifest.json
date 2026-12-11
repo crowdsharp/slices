@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:04:31Z",
-  "manifest_sha256": "fe91842d26b4105a8b2fbc57ac3716d37a541b0a134ac93e528593137e9178d6",
-  "slice_count": 12081,
+  "generated_at": "2026-12-11T23:05:58Z",
+  "manifest_sha256": "a5d769f96857777c0fa194ba4d45145f806d4617d2c7431a3ac2476fab4539a4",
+  "slice_count": 12084,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -241624,6 +241624,66 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 7/3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-omega-vs-divisors": {
+      "rel_dir": "om/b61-omega-vs-divisors",
+      "sha256": "885ec3bf640d73de32543b31bd28baa7f77cdf2fc04531fe7ae1b6a459024946",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 4.93,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-brun-titchmarsh-mv-constant": {
+      "rel_dir": "br/b61-brun-titchmarsh-mv-constant",
+      "sha256": "57bf256eb3e0a015e69449835d649481900b6128aebfc7ce12df3faf20143ea6",
+      "value_exact": "771442737411/1000000000000",
+      "value_float": 0.771442737411,
+      "value_display": "0.77144 (771442737411/1000000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 6.25,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 771442737411/1000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b22-totient-summatory-walfisz-error": {
+      "rel_dir": "to/b22-totient-summatory-walfisz-error",
+      "sha256": "52dbae079b13aac0d32beb6b67ee6e71c4d3e0df422d77112576852f1e0618fc",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 410,
+      "source_kb": 21.38,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
