@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T19:06:04Z",
-  "manifest_sha256": "92ce87cd2f25c5006aec47d5c6f7e59897343f2943fc14ef5fa23c5356609eff",
-  "slice_count": 11924,
+  "generated_at": "2026-12-11T19:11:13Z",
+  "manifest_sha256": "658ef1225211bddb4bbe0475cc049ed35ff410f2e895a716f3a428ae577a1986",
+  "slice_count": 11928,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238484,6 +238484,86 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "The cutoff products decrease and are bounded below by zero. Rational density around the infimum provides an interval of the submitted width. The locked predicate requires existence of rational endpoints, which are obtained by density."
+    },
+    "b48-ramsey-r-3-4-upper": {
+      "rel_dir": "ra/b48-ramsey-r-3-4-upper",
+      "sha256": "4211055f663389e55ad0e6390424faa5e042cad3c91310992dc7a15a5f3cf2c4",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 218,
+      "source_kb": 13.47,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The odd-order handshaking lemma gives an even degree at nine vertices. A large red neighborhood gives a red triangle or blue four-clique; otherwise the blue neighborhood has at least six vertices and the 3–3 bound applies."
+    },
+    "b48-ramsey-r-3-5-upper": {
+      "rel_dir": "ra/b48-ramsey-r-3-5-upper",
+      "sha256": "2b2433fdb013f3b12e2622c9569b5ea3ddaace75e9541163ef53bc9b8aebf964",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 221,
+      "source_kb": 13.47,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Includes the 3–4 upper bound using handshaking and applies the classical recurrence with the 2–5 bound on 14 vertices."
+    },
+    "b48-ramsey-r-4-4-upper": {
+      "rel_dir": "ra/b48-ramsey-r-4-4-upper",
+      "sha256": "e56985b15e08d7ee62a5922e39ea858cb61900ee416088efc1f13f61dc1d6519",
+      "value_exact": "18",
+      "value_float": 18.0,
+      "value_display": "18",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 221,
+      "source_kb": 13.48,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Includes the 3–4 upper bound using handshaking and applies the classical Ramsey recurrence in both colors on 18 vertices."
+    },
+    "b49-kissing-d12-lower": {
+      "rel_dir": "ki/b49-kissing-d12-lower",
+      "sha256": "681b468d5df3b47c2050d4e1c4194d79f91e511da801877b0ada30c46d805889",
+      "value_exact": "841",
+      "value_float": 841.0,
+      "value_display": "841",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1732,
+      "source_kb": 244.43,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Takhanov–Assylbekov–Yun (arXiv:2606.18984), decimal rows from k-nic/841_in_12D at eba37f0368f62828780d1f9d90315b367d2a612f, rescaled to integers. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0."
     }
   },
   "summit_slices": {
