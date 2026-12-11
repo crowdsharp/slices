@@ -1,0 +1,17 @@
+{
+  "slug": "w10-kalman-blue-3sensor-var-1-9-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "90/109",
+  "value_display": "0.82569 (90/109)",
+  "notes": "Proves the exact inverse-variance minimum 90/109 by completing the three weighted squares. Lean v4.36.0 trust-zero and standard axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bb4d4399de9b98ce62b60c0a0a8e72fa86252de97abc5e6ed9ef04006ec4871b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.8256880733944955
+}
