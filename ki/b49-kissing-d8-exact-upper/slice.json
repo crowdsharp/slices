@@ -1,0 +1,17 @@
+{
+  "slug": "b49-kissing-d8-exact-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "240",
+  "value_display": "240",
+  "notes": "Adapted from Alejandro Zarco's kissing-number-8 (Apache-2.0), source tree 2ada7108fbcd802e16f80225fd3b1000c1b12188, https://github.com/alejandrozarco/kissing-number-8. Adapted the certified bound to the locked coordinate predicate. Checked in Lean 4.36.0 with standard axioms. Apache-2.0 license included in the Lean file.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2d20a3e878d2b2307a3703ff01e5a32f2fe406d8349823d15a6814f39e671802",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 240.0
+}
