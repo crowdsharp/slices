@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:19:32Z",
-  "manifest_sha256": "58f36ca41aa469c0bcb670753415edd914aa97ce30d9b883c63ecd9174fd982d",
-  "slice_count": 12092,
+  "generated_at": "2026-12-11T23:21:40Z",
+  "manifest_sha256": "ae9121e32420e38df0f50d174eeacf3ff640d1eed65e715b498632a5dac7c3e0",
+  "slice_count": 12099,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -93827,7 +93827,7 @@
     },
     "b22-agoh-bernoulli-equivalence": {
       "rel_dir": "ag/b22-agoh-bernoulli-equivalence",
-      "sha256": "b8e960e39b1bb4be5c6c81bd101c2c914c2d1e03fdc9db99add03f9d2d332df0",
+      "sha256": "549ec8ee7e5c45cde0f535195a1657775ec9241c5a376264b9d74b5b516a2d5f",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -93837,13 +93837,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 172,
-      "source_kb": 10.81,
+      "line_count": 166,
+      "source_kb": 10.54,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Exact Giuga equivalence from periodic power sums modulo each prime. A nonzero prime-field sum forces both local divisibilities, rules out square prime factors, and the squarefree prime product reconstructs the congruence."
+      "notes": "Simplified reusable proof from 160 to 154 lines (6988 to 6769 bytes). Refactors CrowdSharp record #45948 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-aliquot-geom-mean-ratio": {
       "rel_dir": "al/b22-aliquot-geom-mean-ratio",
@@ -150866,24 +150866,24 @@
       "notes": "None"
     },
     "b39-dirichlet-divisor-dyadic-difference-n200-upper": {
-      "rel_dir": "b3/b39-dirichlet-divisor-dyadic-difference-n200-upper",
-      "sha256": "b8897688dae43e0da1e1e94117a074694d0c7bf9c423de4b6fc49171ec3b7c48",
-      "value_exact": "79517745/100000000",
-      "value_float": 0.79517745,
-      "value_display": "0.79517745 (all 10 ≤ N ≤ 200)",
+      "rel_dir": "di/b39-dirichlet-divisor-dyadic-difference-n200-upper",
+      "sha256": "833d99ee08dbf763fea26a273078061042b596063a61f054c5c050944fdf91bb",
+      "value_exact": "1242464757/1562500000",
+      "value_float": 0.79517744448,
+      "value_display": "0.795177444480",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 101,
-      "source_kb": 7.97,
+      "line_count": 183,
+      "source_kb": 11.78,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Rewrites both divisor sums as exact floor sums, checks both endpoints of a certified interval for log 2 with squared integer inequalities, and transfers them to the locked real bound."
+      "notes": "Simplified reusable proof from 175 to 172 lines (7826 to 7978 bytes). Refactors CrowdSharp record #47186 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-dusart-pn-second-term-coeff-n6-to-200": {
       "rel_dir": "du/b39-dusart-pn-second-term-coeff-n6-to-200",
@@ -151326,24 +151326,24 @@
       "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
     },
     "b39-ramanujan-divisor-square-sum-n200-upper": {
-      "rel_dir": "b3/b39-ramanujan-divisor-square-sum-n200-upper",
-      "sha256": "181a8d3d8d83e5a30b8d6980725334193d142608273fd55ffe965afdcf5d4b49",
-      "value_exact": "27747289347/100000000000",
-      "value_float": 0.27747289347,
-      "value_display": "0.27747 (27747289347/100000000000)",
+      "rel_dir": "ra/b39-ramanujan-divisor-square-sum-n200-upper",
+      "sha256": "1daf170cd0db6fc95f3be84ca0d8e3bc81bb0fab843d48834e3765f7d3ae9463",
+      "value_exact": "13873644661/50000000000",
+      "value_float": 0.27747289322,
+      "value_display": "0.277472893220",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 80,
-      "source_kb": 6.94,
+      "line_count": 164,
+      "source_kb": 10.48,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Adapts accepted albenweeks donor record 3038. Uses the exact finite divisor numerator and a tighter certified normalization."
+      "notes": "Simplified reusable proof from 159 to 153 lines (6875 to 6657 bytes). Refactors CrowdSharp record #47193 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-renyi-zero-excess-squarefree-density-n500": {
       "rel_dir": "b3/b39-renyi-zero-excess-squarefree-density-n500",
@@ -155307,7 +155307,7 @@
     },
     "b40-romanoff-odd-coverage-ratio-le-500": {
       "rel_dir": "ro/b40-romanoff-odd-coverage-ratio-le-500",
-      "sha256": "81ba7370b2ae72d3f6db8f121590bb9a5d8f0a74a9ba761c75702687897d4070",
+      "sha256": "6eaa5ae40a5c85a6cb98fae7a24be0f39d60a768718874d995f4faa00d53a86e",
       "value_exact": "121/124",
       "value_float": 0.9758064516129032,
       "value_display": "0.97581 (121/124)",
@@ -155317,13 +155317,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 175,
-      "source_kb": 10.48,
+      "line_count": 173,
+      "source_kb": 10.39,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proves exact coverage of 242 of the 248 odd integers in the locked range. Checked a structural trial-division certificate in 25-row chunks and verified with Lake and Lean 4.36 trust zero."
+      "notes": "Simplified reusable proof from 165 to 163 lines (6644 to 6581 bytes). Refactors CrowdSharp record #45989 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b40-selberg-lambda2-wheel30-sum-j100": {
       "rel_dir": "b4/b40-selberg-lambda2-wheel30-sum-j100",
@@ -160747,7 +160747,7 @@
     },
     "b46-crocker-polignac-uncovered-odd-count-le-999": {
       "rel_dir": "cr/b46-crocker-polignac-uncovered-odd-count-le-999",
-      "sha256": "476d0a4a214e94a73f67863518602f56f61ad27d2215fb44ff280ad3e4cc3ee1",
+      "sha256": "544eae296be5e672e7d851dad5173251bb922e6ca6e3cfffe4d09739cc18e949",
       "value_exact": "18",
       "value_float": 18.0,
       "value_display": "18",
@@ -160757,13 +160757,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 181,
-      "source_kb": 10.66,
+      "line_count": 179,
+      "source_kb": 10.57,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Exact uncovered odd count 18 from 3 through 999. Uses a structural 25-row kernel-reflexivity certificate with trial-division soundness. Lake build and Lean 4.36 trust-zero verification passed."
+      "notes": "Simplified reusable proof from 171 to 169 lines (6848 to 6785 bytes). Refactors CrowdSharp record #45990 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-cubic-subinterval-n3-plus-n2-prime-floor-n3-to-30": {
       "rel_dir": "cu/b46-cubic-subinterval-n3-plus-n2-prime-floor-n3-to-30",
@@ -241844,6 +241844,146 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-highly-composite-d60": {
+      "rel_dir": "hi/b61-highly-composite-d60",
+      "sha256": "d722f71fe9b9f7c3d20831d18303463f8c8b635514351c332265b49cc6b64641",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.61,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 12 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-sum-two-squares-density-100": {
+      "rel_dir": "su/b61-sum-two-squares-density-100",
+      "sha256": "0aab2cdb8d527b238abb2b00482b160fe9acb94e47f049800b90d5e96efabb48",
+      "value_exact": "43",
+      "value_float": 43.0,
+      "value_display": "43",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 92,
+      "source_kb": 9.24,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 43 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-brocard-four-primes-20": {
+      "rel_dir": "br/b61-brocard-four-primes-20",
+      "sha256": "3d52d67ffeb764fe9c149eab9847a10627305f7ffe7ffa9452be58fd91c10252",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 175,
+      "source_kb": 9.85,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-euclid-prime-product-lower": {
+      "rel_dir": "eu/b61-euclid-prime-product-lower",
+      "sha256": "97f69a338e2c418b52fe08b7d459211fcbc0b8e99741ada7f25fae4e2ae134af",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.44,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-waring-g3-nine-cubes-50": {
+      "rel_dir": "wa/b61-waring-g3-nine-cubes-50",
+      "sha256": "9174d3d9ed0af8f02ddfc927681fc0e2c5767f775261ad87c4d1a19abf13fa77",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 88,
+      "source_kb": 7.49,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-bonse-inequality-small": {
+      "rel_dir": "bo/b61-bonse-inequality-small",
+      "sha256": "1ebc89787b8517058820da3e53ef396e8cf5c4e57dcd8d0199100d054b023574",
+      "value_exact": "121/210",
+      "value_float": 0.5761904761904761,
+      "value_display": "0.57619 (121/210)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 211,
+      "source_kb": 11.57,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 121/210 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-linnik-constant-benchmark": {
+      "rel_dir": "li/b61-linnik-constant-benchmark",
+      "sha256": "d95721143573b9a3385e333ca43024ecd7ddcdf1de9418e76a2bdeca5a5bd7ab",
+      "value_exact": "31/20",
+      "value_float": 1.55,
+      "value_display": "1.55 (31/20)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 298,
+      "source_kb": 23.77,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 31/20 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
