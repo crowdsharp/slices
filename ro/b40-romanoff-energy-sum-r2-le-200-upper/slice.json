@@ -1,0 +1,17 @@
+{
+  "slug": "b40-romanoff-energy-sum-r2-le-200-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "853/200",
+  "value_display": "4.265 (853/200)",
+  "notes": "Exact finite second moment 853. Uses trial division through 32 with Nat.minFac soundness and kernel reflexivity on chunks of 20 rows. Lake build and Lean 4.36 trust zero passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5fe9e222a8ab5e81128e2b06018836911926147cccfd1dddeb076bf5edd97c1c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.265
+}
