@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:29:57Z",
-  "manifest_sha256": "784c2b871ea2d30105304e395d5a767827ee524b05e460ee6fdbb90e9fc8be30",
+  "generated_at": "2026-12-11T22:32:46Z",
+  "manifest_sha256": "b950c13c76dc5cb2f4231614ab881f52659443ee39fa49f42406a3eb26dcd285",
   "slice_count": 12029,
   "summit_slice_count": 2,
   "slices": {
@@ -99167,7 +99167,7 @@
     },
     "b24-catalan-cassels-divisibility": {
       "rel_dir": "ca/b24-catalan-cassels-divisibility",
-      "sha256": "ee1427e7cf2000daf17ec35dad1320d896365b6ab5467c7216135032309924b4",
+      "sha256": "8d99c724d93ea3344fdebbcb5b124234537df8e6fdf6f95e52b80d8a343f7945",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -99177,13 +99177,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2446,
-      "source_kb": 94.36,
+      "line_count": 2421,
+      "source_kb": 93.32,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Cassels divisibility q divides x and p divides y, transferred from integers to the exact natural-number lock. Adapted from cadamcat/catalan-lean4 at 7088db731e4c3e30f865ab0cb6d7c7b361571249, Apache-2.0, ported and kernel-checked in Lean 4.36."
+      "notes": "Simplified reusable proof from 2434 to 2409 lines (92526 to 91535 bytes). Refactors CrowdSharp record #32588 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-catalan-euler-32-23": {
       "rel_dir": "ca/b24-catalan-euler-32-23",
@@ -112767,7 +112767,7 @@
     },
     "b28-green-tao-k27-witness": {
       "rel_dir": "gr/b28-green-tao-k27-witness",
-      "sha256": "1b71f31eb573ec93407b07eacca0a20558e97314c138383a9cf2b7ced72fbba8",
+      "sha256": "a97d8d7b3d2c324da9ffe2f8140fcd934b385943a8cae6beb8f348fd9174e484",
       "value_exact": "27",
       "value_float": 27.0,
       "value_display": "27",
@@ -112777,13 +112777,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 3114,
-      "source_kb": 122.92,
+      "line_count": 3113,
+      "source_kb": 122.81,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Kernel-checked primality of all 27 terms of Rob Gahan’s PrimeGrid progression using Lucas certificates. The progression is credited to the 2019 PrimeGrid announcement (https://www.primegrid.com/download/AP27-81292139.pdf) and OEIS A327760."
+      "notes": "Simplified reusable proof from 3102 to 3101 lines (121773 to 121737 bytes). Refactors CrowdSharp record #32579 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b28-green-tao-k3-prime-ap-threshold": {
       "rel_dir": "gr/b28-green-tao-k3-prime-ap-threshold",
@@ -118687,7 +118687,7 @@
     },
     "b30-wolstenholme-prime-16843-witness": {
       "rel_dir": "wo/b30-wolstenholme-prime-16843-witness",
-      "sha256": "bd816231b8b808e3bf3fdf6437d77d944345af2e1e21eb87e63e686fe38b58fc",
+      "sha256": "2517ccd1b65b18819798a27ff80eab3fd5e610e0aae12f722c72a05ecb97d764",
       "value_exact": "16843",
       "value_float": 16843.0,
       "value_display": "16843",
@@ -118697,13 +118697,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2182,
-      "source_kb": 137.83,
+      "line_count": 2181,
+      "source_kb": 137.85,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 16843 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 2170 to 2169 lines (137155 to 137117 bytes). Refactors CrowdSharp record #32505 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b31-andrica-prefix-le-1000": {
       "rel_dir": "an/b31-andrica-prefix-le-1000",
@@ -151587,7 +151587,7 @@
     },
     "b39-weak-giuga-third-composite-1722-gap": {
       "rel_dir": "we/b39-weak-giuga-third-composite-1722-gap",
-      "sha256": "c300c6cc005227940892e204a51eaeccf0943d310611728632ed7ba9b3760ffc",
+      "sha256": "2f99987fe7bb67786f577071725da4347e972eeb3c7b4e9b4f71ff67f7227d2c",
       "value_exact": "1721",
       "value_float": 1721.0,
       "value_display": "1721",
@@ -151597,13 +151597,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2006,
-      "source_kb": 92.23,
+      "line_count": 1141,
+      "source_kb": 76.18,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "For each integer 859 through 1721, kernel checks either its primality or an explicit prime divisor that fails the required weak Giuga congruence. The certificate uses chunks of at most 32 entries."
+      "notes": "Simplified reusable proof from 1994 to 1129 lines (90371 to 73968 bytes). Refactors CrowdSharp record #45952 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-wigert-divisor-log-ratio-le-5000-upper": {
       "rel_dir": "b3/b39-wigert-divisor-log-ratio-le-5000-upper",
