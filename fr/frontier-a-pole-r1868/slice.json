@@ -1,0 +1,17 @@
+{
+  "slug": "frontier-a-pole-r1868",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3650",
+  "value_display": "3650",
+  "notes": "The exact locked reciprocal sum for r = 3650 is bounded by 1282606/1000000 + 2650/7900 < 162/100. Structural trial division certifies the finite prime count and scaled reciprocals, then prime counting gives the 7900 lower bound for every remaining denominator. Checked with Lean v4.36.0 and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2d25b8491a2e89431da84f5a8f27785440364a487a572b0d8590e97e9a25049f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3650.0
+}

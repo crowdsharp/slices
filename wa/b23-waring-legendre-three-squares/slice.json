@@ -1,0 +1,17 @@
+{
+  "slug": "b23-waring-legendre-three-squares",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "First kernel proof for the listed exact value. Squares modulo eight rule out residue seven, and divisibility of the sum by four forces all three variables even, allowing descent on a.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f42d2a0ad68077b863c0b719d969f916a38282ea748c147c9b22157d1f8b43c5",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
+}
