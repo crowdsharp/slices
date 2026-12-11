@@ -11,9 +11,6 @@ set_option Elab.async false
 
 namespace SharpBounds
 
-/- Airtight Mathlib-bound spec: Sylvester-Schur theorem threshold `k₀`.
-    For every `k ≥ k₀` and every `n ≥ k`, the product `∏_{j=1}^k (n + j)` has a prime divisor `p > k`
-    (exact threshold `k₀ = 1`, proved by Sylvester 1892 / Schur 1929 / Erdős 1934). -/
 /-- Airtight Mathlib-bound spec: Sylvester-Schur theorem threshold `k₀`.
     For every `k ≥ k₀` and every `n ≥ k`, the product `∏_{j=1}^k (n + j)` has a prime divisor `p > k`
     (exact threshold `k₀ = 1`, proved by Sylvester 1892 / Schur 1929 / Erdős 1934). -/
@@ -1885,6 +1882,5 @@ theorem target_bound : B21SylvesterSchurExactBound 1 := by
   have h := Finset.dvd_prod_of_mem (fun i => n+i) (Finset.mem_Icc.mpr (show 1 ≤ j-n ∧ j-n ≤ k by omega))
   simpa only [Nat.add_sub_of_le (by omega : n ≤ j)] using h
 end SharpBounds
-#print axioms SharpBounds.target_bound
-
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

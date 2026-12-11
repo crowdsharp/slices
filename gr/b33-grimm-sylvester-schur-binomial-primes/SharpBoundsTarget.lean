@@ -1886,7 +1886,6 @@ end SharpBounds
 
 namespace SharpBounds
 
-/- Sylvester–Schur Prime-Factor Threshold: ω(∏_{i=1}^k (n + i)) ≥ π(k) + 1 for All n ≥ k ≥ C (`For all n >= k >= C, exists prime p > k dividing prod_{i=1}^k (n + i)  (exact C = 1)`). -/
 /-- Sylvester–Schur Prime-Factor Threshold: ω(∏_{i=1}^k (n + i)) ≥ π(k) + 1 for All n ≥ k ≥ C (`For all n >= k >= C, exists prime p > k dividing prod_{i=1}^k (n + i)  (exact C = 1)`). -/
 def target_pred (C : ℝ) : Prop :=
   1 ≤ C ∧ ∀ (n k : ℕ), (C ≤ (k : ℝ)) → k ≤ n → ∃ p : ℕ, p.Prime ∧ k < p ∧ ∃ i ∈ Finset.Icc 1 k, p ∣ (n + i)
@@ -1899,6 +1898,5 @@ theorem target_bound : target_pred 1 := by
   obtain ⟨p,hp,hkp,hd⟩ := product_bound k n hk (by exact_mod_cast hk) hn
   exact ⟨p,hp,hkp,(hp.prime.dvd_finsetProd_iff _).mp hd⟩
 end SharpBounds
-#print axioms SharpBounds.target_bound
-
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
