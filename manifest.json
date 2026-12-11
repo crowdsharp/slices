@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T17:29:33Z",
-  "manifest_sha256": "620b45323cc5a6f0e38c77dc314ff9db78778fde2ba477a78d5f5918ea612e86",
-  "slice_count": 11897,
+  "generated_at": "2026-12-11T17:34:53Z",
+  "manifest_sha256": "a54b3cfa8531e11d85e30dc5a8050f3c9c362b457df909723e9f7828df38028c",
+  "slice_count": 11898,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -150406,24 +150406,24 @@
       "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
     },
     "b39-ramanujan-divisor-square-sum-n200-upper": {
-      "rel_dir": "b3/b39-ramanujan-divisor-square-sum-n200-upper",
-      "sha256": "181a8d3d8d83e5a30b8d6980725334193d142608273fd55ffe965afdcf5d4b49",
-      "value_exact": "27747289347/100000000000",
-      "value_float": 0.27747289347,
-      "value_display": "0.27747 (27747289347/100000000000)",
+      "rel_dir": "ra/b39-ramanujan-divisor-square-sum-n200-upper",
+      "sha256": "a2c563d9f0db3b99bc604e0a810caad7b412fa6eaa06f418a4e5b100a4a55e7d",
+      "value_exact": "13873644661/50000000000",
+      "value_float": 0.27747289322,
+      "value_display": "0.277472893220",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 80,
-      "source_kb": 6.94,
+      "line_count": 170,
+      "source_kb": 10.64,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Adapts accepted albenweeks donor record 3038. Uses the exact finite divisor numerator and a tighter certified normalization."
+      "notes": "Sharpened the accepted exact counting proof with a tighter kernel-certified rational logarithm enclosure."
     },
     "b39-renyi-zero-excess-squarefree-density-n500": {
       "rel_dir": "b3/b39-renyi-zero-excess-squarefree-density-n500",
@@ -160046,11 +160046,11 @@
       "notes": "Proved the locked predicate at 59 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b46-robin-colossally-abundant-55440-ratio-upper": {
-      "rel_dir": "b4/b46-robin-colossally-abundant-55440-ratio-upper",
-      "sha256": "0db7f7fba61ba7bff7cf79bc4c8328a3588271435560f45f7368bfa7ed14ccac",
-      "value_exact": "87562331/50000000",
-      "value_float": 1.75124662,
-      "value_display": "1.75125 (87562331/50000000)",
+      "rel_dir": "ro/b46-robin-colossally-abundant-55440-ratio-upper",
+      "sha256": "c009311d3140250b2dd520730fd73cc200460f756e598f2531db1ed1a66aa05f",
+      "value_exact": "218905814361/125000000000",
+      "value_float": 1.751246514888,
+      "value_display": "1.751246514888",
       "versions": [
         "v4.36.0"
       ],
@@ -160058,12 +160058,12 @@
       "file_count": 5,
       "lean_file_count": 2,
       "line_count": 188,
-      "source_kb": 11.98,
+      "source_kb": 11.94,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Sharpens the archived 55440 ratio bound with the rational certified logarithm brackets from accepted albenweeks record 2261. Computes the divisor sum by the reusable coprime prime-power formula, using 55440 = 2^4 * 3^2 * 5 * 7 * 11."
+      "notes": "Reused the exact coprime divisor-power calculation and tightened both nested logarithms with rational certificates. Adapted from accepted CrowdSharp record #32480 by ChubbyChaCha."
     },
     "b46-second-carmichael-number-1105-korselt-exact": {
       "rel_dir": "se/b46-second-carmichael-number-1105-korselt-exact",
@@ -237944,6 +237944,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b48-capset-n5-exact": {
+      "rel_dir": "ca/b48-capset-n5-exact",
+      "sha256": "dbe25f62bd281a0a7fb3b0b04d005a79aa96883ab72fcec172e71d309e74573a",
+      "value_exact": "45",
+      "value_float": 45.0,
+      "value_display": "45",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 159,
+      "source_kb": 8.75,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Locally kernel-checked distinctness and every pair completion for the published 45-point witness. Coordinate source: https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/cap-set/cap-set-5-lower-45.txt"
     }
   },
   "summit_slices": {
