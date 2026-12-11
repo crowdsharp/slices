@@ -5,7 +5,7 @@
    Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-bellman-ford-karp-mean-cycle`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-bellman-ford-karp-mean-cycle/ (exclude .lake/) -/
 
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
@@ -32,32 +32,31 @@ def target_conjecture : Prop :=
     (∀ t : Fin k, E (p t.castSucc) (p t.succ)) →
     mu ≤ (∑ t : Fin k, w (p t.castSucc) (p t.succ)) / (k : ℝ))
 
-private theorem potential_telescopes (k : ℕ) (z : Fin (k+1) → ℝ) :
-    (∑ i : Fin k, (z i.succ - z i.castSucc)) = z (Fin.last k) - z 0 := by
+private theorem potential_telescopes {k : ℕ} (f : Fin (k+1) → ℝ) :
+    (∑ t : Fin k, (f t.succ - f t.castSucc)) = f (Fin.last k) - f 0 := by
   rw [Finset.sum_sub_distrib]
-  have h := (Fin.sum_univ_succ z).symm.trans (Fin.sum_univ_castSucc z)
-  linarith only [h]
+  have h1 := Fin.sum_univ_succ f
+  have h2 := Fin.sum_univ_castSucc f
+  linarith
 
 theorem target_theorem : target_conjecture := by
   constructor
-  · intro n k E w π p h he
-    have ht := potential_telescopes k (π ∘ p)
-    simp only [Function.comp_apply] at ht
-    rw [← ht]
-    exact Finset.sum_le_sum (fun i _ => h _ _ (he i))
-  · intro n k E w π μ p hk hlast h he
-    have hsum := Finset.sum_le_sum (s := Finset.univ) (fun i _ => h _ _ (he i))
-    have ht := potential_telescopes k (π ∘ p)
-    change (∑ i : Fin k, (π (p i.succ) - π (p i.castSucc))) = _ at ht
-    simp only [Function.comp_apply, hlast, sub_self] at ht
+  · intro n k E w pi p hpi hE
+    have h := potential_telescopes (fun t => pi (p t))
+    rw [← h]
+    exact Finset.sum_le_sum fun t _ => hpi _ _ (hE t)
+  · intro n k E w pi mu p hk hloop hpi hE
+    apply (le_div_iff₀ (show 0 < (k:ℝ) by exact_mod_cast (show 0 < k by omega))).2
+    have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin k)))
+      (fun t _ => hpi _ _ (hE t))
+    have hzero := potential_telescopes (pi ∘ p)
+    change (∑ t : Fin k, (pi (p t.succ) - pi (p t.castSucc))) =
+      pi (p (Fin.last k)) - pi (p 0) at hzero
+    rw [hloop, sub_self, Finset.sum_sub_distrib] at hzero
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-      Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum ht
-    have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-    apply (le_div_iff₀ hk').2
-    rw [mul_comm]
-    linarith only [hsum, ht]
+      Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum
+    linarith
+
+#print axioms target_theorem
 
 end SharpBounds
-
-set_option pp.fullNames true in
-#print axioms SharpBounds.target_theorem

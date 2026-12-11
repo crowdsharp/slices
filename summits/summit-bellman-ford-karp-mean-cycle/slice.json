@@ -1,16 +1,16 @@
 {
   "slug": "summit-bellman-ford-karp-mean-cycle",
   "item_kind": "summit",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
+  "notes": "Telescopes vertex-potential differences along the given finite walk. For closed walks the potential sum vanishes, yielding the locked cycle-average inequality. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5d5315a164cc36189ac156c5b5fa1c5863d4fd893f6472f28fc968ed9dc0860d",
+  "proof_sha256": "49d317b3c5e135ea92924e5f051fdc5bfa05733b14baf093d010862c5930634b",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

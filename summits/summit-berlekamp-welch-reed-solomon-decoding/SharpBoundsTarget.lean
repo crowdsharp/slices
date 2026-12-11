@@ -6,7 +6,6 @@
 
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Card
 
 open scoped Classical
 
@@ -28,37 +27,35 @@ def target_conjecture : Prop :=
     Q = P * E
 
 theorem target_theorem : target_conjecture := by
+  intro n k e x y P E Q hk hdeg hx hp hE he hQ herrors hvalues
   classical
-  intro n k e x y P E Q hk hn hx hP hE hdegE hQ herrors heval
-  by_contra hne
-  let R := Q - P * E
-  have hR : R ≠ 0 := sub_ne_zero.mpr hne
-  have hpe : (P * E).natDegree < k + e :=
-    lt_of_le_of_lt Polynomial.natDegree_mul_le (by omega)
-  have hq : Q.natDegree < k + e := by
+  let A := Finset.univ.filter (fun i : Fin n => y i = P.eval (x i))
+  let B := Finset.univ.filter (fun i : Fin n => y i ≠ P.eval (x i))
+  have hcard : A.card + B.card = n := by
+    have h := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin n)))
+      (p := fun i => y i = P.eval (x i))
+    simpa only [Finset.card_univ, Fintype.card_fin, A, B] using h
+  have hb : B.card ≤ e := herrors
+  have hPE : (P*E).natDegree < k+e := by
+    have h := Polynomial.natDegree_mul_le (p := P) (q := E)
+    omega
+  have hQ' : Q.natDegree < k+e := by
     rcases hQ with rfl | h
     · simp
       omega
     · exact h
-  have hbound : R.natDegree < k + e :=
-    lt_of_le_of_lt (Polynomial.natDegree_sub_le ..) (max_lt hq hpe)
-  let good := Finset.univ.filter (fun i : Fin n => y i = P.eval (x i))
-  have hcount : good.card + (Finset.univ.filter (fun i : Fin n => y i ≠ P.eval (x i))).card = n := by
-    simpa [good] using Finset.card_filter_add_card_filter_not
-      (s := (Finset.univ : Finset (Fin n))) (p := fun i => y i = P.eval (x i))
-  have hsub : good.image x ⊆ R.roots.toFinset := by
-    intro z hz
-    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hz
-    have h := (Finset.mem_filter.mp hi).2
-    rw [Multiset.mem_toFinset, Polynomial.mem_roots hR, Polynomial.IsRoot.def]
-    simp [R, Polynomial.eval_sub, Polynomial.eval_mul, heval i, h]
-  have hsize : good.card ≤ R.natDegree := by
-    rw [← Finset.card_image_of_injective good hx]
-    exact (Finset.card_le_card hsub).trans
-      ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' R))
-  omega
+  have hsub := Polynomial.natDegree_sub_le Q (P*E)
+  have hQPE : Q-P*E = 0 := by
+    apply Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
+      (f := fun i : {i // i ∈ A} => x i.val) _
+      (fun a b h => Subtype.ext (hx h))
+    · intro i
+      have hi := (Finset.mem_filter.mp i.property).2
+      rw [Polynomial.eval_sub, Polynomial.eval_mul, hvalues, hi, sub_self]
+    · rw [Fintype.card_coe]
+      omega
+  exact sub_eq_zero.mp hQPE
+
+#print axioms target_theorem
 
 end SharpBounds
-
-set_option pp.fullNames true in
-#print axioms SharpBounds.target_theorem

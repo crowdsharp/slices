@@ -1,0 +1,16 @@
+{
+  "slug": "summit-gallai-milgram-directed-path-cover",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Formalizes the endpoint-preserving path-cover induction presented in MIT OCW 18.997 lecture 7 on Gallai-Milgram. Uses reversed lists internally and reindexes the resulting vertex-disjoint path partition to the exact Fin-indexed lock. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07fe8667fa1e703d68d81bd69daa87759c21fcc6340b2cb87d7f78f9efffab99",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
