@@ -1,0 +1,17 @@
+{
+  "slug": "b60-chernoff-multiplicative-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d9fc9e009d7e6f9b3dd2127676d6e92d0960c1fd742596ed1f8f31187f6867ba",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
