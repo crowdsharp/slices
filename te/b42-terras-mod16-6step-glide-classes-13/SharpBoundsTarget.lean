@@ -1,6 +1,5 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.NormNum
 namespace SharpBounds
 
@@ -24,156 +23,130 @@ theorem target_bound : target_pred 13 := by
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+0) 0 = 16*m+0 := rfl
       have z1 : orbit (16*m+0) 1 = 8*m+0 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨3, by decide, ?_⟩
       have z0 : orbit (16*m+1) 0 = 16*m+1 := rfl
       have z1 : orbit (16*m+1) 1 = 48*m+4 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       have z2 : orbit (16*m+1) 2 = 24*m+2 := by
-        rw [orbit_succ, z1]
-        unfold step
+        rw [orbit_succ, z1, step]
         split <;> omega
       have z3 : orbit (16*m+1) 3 = 12*m+1 := by
-        rw [orbit_succ, z2]
-        unfold step
+        rw [orbit_succ, z2, step]
         split <;> omega
       rw [z3]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+2) 0 = 16*m+2 := rfl
       have z1 : orbit (16*m+2) 1 = 8*m+1 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨6, by decide, ?_⟩
       have z0 : orbit (16*m+3) 0 = 16*m+3 := rfl
       have z1 : orbit (16*m+3) 1 = 48*m+10 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       have z2 : orbit (16*m+3) 2 = 24*m+5 := by
-        rw [orbit_succ, z1]
-        unfold step
+        rw [orbit_succ, z1, step]
         split <;> omega
       have z3 : orbit (16*m+3) 3 = 72*m+16 := by
-        rw [orbit_succ, z2]
-        unfold step
+        rw [orbit_succ, z2, step]
         split <;> omega
       have z4 : orbit (16*m+3) 4 = 36*m+8 := by
-        rw [orbit_succ, z3]
-        unfold step
+        rw [orbit_succ, z3, step]
         split <;> omega
       have z5 : orbit (16*m+3) 5 = 18*m+4 := by
-        rw [orbit_succ, z4]
-        unfold step
+        rw [orbit_succ, z4, step]
         split <;> omega
       have z6 : orbit (16*m+3) 6 = 9*m+2 := by
-        rw [orbit_succ, z5]
-        unfold step
+        rw [orbit_succ, z5, step]
         split <;> omega
       rw [z6]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+4) 0 = 16*m+4 := rfl
       have z1 : orbit (16*m+4) 1 = 8*m+2 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨3, by decide, ?_⟩
       have z0 : orbit (16*m+5) 0 = 16*m+5 := rfl
       have z1 : orbit (16*m+5) 1 = 48*m+16 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       have z2 : orbit (16*m+5) 2 = 24*m+8 := by
-        rw [orbit_succ, z1]
-        unfold step
+        rw [orbit_succ, z1, step]
         split <;> omega
       have z3 : orbit (16*m+5) 3 = 12*m+4 := by
-        rw [orbit_succ, z2]
-        unfold step
+        rw [orbit_succ, z2, step]
         split <;> omega
       rw [z3]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+6) 0 = 16*m+6 := rfl
       have z1 : orbit (16*m+6) 1 = 8*m+3 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+8) 0 = 16*m+8 := rfl
       have z1 : orbit (16*m+8) 1 = 8*m+4 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨3, by decide, ?_⟩
       have z0 : orbit (16*m+9) 0 = 16*m+9 := rfl
       have z1 : orbit (16*m+9) 1 = 48*m+28 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       have z2 : orbit (16*m+9) 2 = 24*m+14 := by
-        rw [orbit_succ, z1]
-        unfold step
+        rw [orbit_succ, z1, step]
         split <;> omega
       have z3 : orbit (16*m+9) 3 = 12*m+7 := by
-        rw [orbit_succ, z2]
-        unfold step
+        rw [orbit_succ, z2, step]
         split <;> omega
       rw [z3]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+10) 0 = 16*m+10 := rfl
       have z1 : orbit (16*m+10) 1 = 8*m+5 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+12) 0 = 16*m+12 := rfl
       have z1 : orbit (16*m+12) 1 = 8*m+6 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega
     · refine ⟨3, by decide, ?_⟩
       have z0 : orbit (16*m+13) 0 = 16*m+13 := rfl
       have z1 : orbit (16*m+13) 1 = 48*m+40 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       have z2 : orbit (16*m+13) 2 = 24*m+20 := by
-        rw [orbit_succ, z1]
-        unfold step
+        rw [orbit_succ, z1, step]
         split <;> omega
       have z3 : orbit (16*m+13) 3 = 12*m+10 := by
-        rw [orbit_succ, z2]
-        unfold step
+        rw [orbit_succ, z2, step]
         split <;> omega
       rw [z3]
       omega
     · refine ⟨1, by decide, ?_⟩
       have z0 : orbit (16*m+14) 0 = 16*m+14 := rfl
       have z1 : orbit (16*m+14) 1 = 8*m+7 := by
-        rw [orbit_succ, z0]
-        unfold step
+        rw [orbit_succ, z0, step]
         split <;> omega
       rw [z1]
       omega

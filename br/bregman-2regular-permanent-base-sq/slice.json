@@ -1,17 +1,17 @@
 {
   "slug": "bregman-2regular-permanent-base-sq",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "2",
   "value_display": "2",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 166 to 163 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ae4163b735cf828c204d9aa51e2466344702d21fee1714fb11c6266258d8d185",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "89c77222e8f7aa03cdeda50d895ef81e530938061758560fb90a10fc22a36168",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.0
 }

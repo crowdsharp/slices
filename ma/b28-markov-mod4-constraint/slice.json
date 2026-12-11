@@ -1,17 +1,17 @@
 {
   "slug": "b28-markov-mod4-constraint",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 174 to 173 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "926b53794f53f1ac7ad56a80318cc746522524dc28aa7b704aa8879aedf366fb",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "f329bb3aa7d5851a99f62cfba9fb5270280b59f4d3cb4fe166375c3de8c82a17",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

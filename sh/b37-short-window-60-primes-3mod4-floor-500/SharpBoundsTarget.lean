@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Linarith
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
@@ -5,7 +6,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/sh/b37-short-window-60-primes-3mod4-floor-500/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Order.Interval.Finset.Nat
 
 open Classical
@@ -20,46 +21,26 @@ def target_pred (C : ℝ) : Prop :=
 set_option maxRecDepth 8192
 set_option maxHeartbeats 300000
 
-private def noDivisor (n : ℕ) : ℕ → ℕ → Bool
-  | 0, _ => true
-  | k + 1, d =>
-    if n < d * d then true else (n % d != 0) && noDivisor n k (d + 1)
+private def smallFactorial : ℕ := 263130836933693530167218012160000000
+private theorem smallFactorial_value : (32 : ℕ).factorial = smallFactorial := by decide +kernel
 
-private theorem noDivisor_spec (n k d : ℕ) :
-    noDivisor n k d = true ↔ ∀ e, d ≤ e → e < d + k → e ≤ n.sqrt → ¬ e ∣ n := by
-  induction k generalizing d with
-  | zero => simp only [noDivisor, true_iff]; omega
-  | succ k ih =>
-    rw [noDivisor]
-    split
-    · rename_i hs
-      simp only [true_iff]
-      intro e hde _ hes
-      have := Nat.le_sqrt.mp hes
-      have := Nat.mul_le_mul hde hde
-      omega
-    · rename_i hs
-      have hds : d ≤ n.sqrt := Nat.le_sqrt.mpr (by omega)
-      simp only [Bool.and_eq_true, bne_iff_ne, ih, Nat.dvd_iff_mod_eq_zero]
-      constructor
-      · rintro ⟨last, rest⟩ e hde hek hes
-        by_cases h : e = d
-        · simpa only [h] using last
-        · exact rest e (by omega) (by omega) hes
-      · intro h
-        exact ⟨h d (by omega) (by omega) hds,
-          fun e hde hek hes => h e (by omega) (by omega) hes⟩
-
+-- The finite certificate uses fast coprimality tests for 32 < n < 33².
 private def primeTest (n : ℕ) : Bool :=
-  decide (2 ≤ n) && noDivisor n n 2
+  if 32 < n ∧ n < 1089 then decide (n.Coprime smallFactorial)
+  else decide (2 ≤ n ∧ n.minFac = n)
 
-private theorem primeTest_spec (n : ℕ) : primeTest n = true ↔ n.Prime := by
-  rw [primeTest, Bool.and_eq_true, decide_eq_true_eq, noDivisor_spec, Nat.prime_def_le_sqrt]
-  constructor
-  · rintro ⟨h, h'⟩
-    exact ⟨h, fun d hd hd' => h' d hd (by have := Nat.sqrt_le_self n; omega) hd'⟩
-  · rintro ⟨h, h'⟩
-    exact ⟨h, fun d hd _ hd' => h' d hd hd'⟩
+private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
+  by_cases hb : 32 < n ∧ n < 1089
+  · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
+      Nat.coprime_factorial_iff (by omega : n ≠ 1)]
+    constructor
+    · intro h
+      by_contra hnp
+      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 33 ≤ n.minFac by omega)]
+    · intro hp
+      simpa only [hp.minFac_eq] using hb.1
+  · simp only [primeTest, ite_eq_right hb, decide_eq_true_eq, Nat.prime_def_minFac]
 
 private def hit (lo m r p : ℕ) : ℕ :=
   if decide (lo ≤ p) && primeTest p && decide (p % m = r) then 1 else 0
@@ -89,7 +70,7 @@ private theorem count_succ (lo m r n : ℕ) :
         omega
     unfold count hit
     rw [← hins, Finset.filter_insert]
-    simp only [Bool.and_eq_true, decide_eq_true_eq, primeTest_spec, hlo, true_and]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, prime_correct, hlo, true_and]
     split
     · rw [Finset.card_insert_of_notMem (fun h => hmem (Finset.mem_filter.mp h).1)]
     · rw [Nat.add_zero]
@@ -172,12 +153,13 @@ theorem target_bound : target_pred 3 := by
   have hx : x ≤ 439 := by dsimp [x]; omega
   have hx₁ : x + 1 = k := by dsimp [x]; omega
   have hx₆₁ : x + 61 = k + 60 := by dsimp [x]; omega
-  have h : (windowAudit 4 3 61 (fun n => decide (3 ≤ n)) 439).2.2 = true := by rfl
+  have h : (windowAudit 4 3 61 (fun n => decide (3 ≤ n)) 439).2.2 = true := by decide +kernel
   have hc := (windowAudit_spec 4 3 61 (fun n => decide (3 ≤ n)) 439).2.2 h x hx
   have hc' : 3 ≤ windowCount 4 3 x 61 := of_decide_eq_true hc
   unfold windowCount at hc'
   rw [hx₁, hx₆₁] at hc'
   exact_mod_cast hc'
 
+set_option pp.fullNames true in
 #print axioms target_bound
 end SharpBounds

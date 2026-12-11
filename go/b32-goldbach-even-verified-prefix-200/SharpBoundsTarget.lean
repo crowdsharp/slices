@@ -18,125 +18,125 @@ set_option maxHeartbeats 400000 in
 private theorem statementBlock2 (k : ℕ) (hl : 2 ≤ k) (hr : k < 26) :
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = k+k := by
   interval_cases k
-  · exact ⟨2, 2, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 3, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 5, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 7, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 7, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 11, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 13, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 13, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 17, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 19, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 19, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 23, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 23, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 23, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 29, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 31, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 31, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 31, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 37, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 37, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 41, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 43, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 43, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 47, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 2, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 3, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 5, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 7, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 7, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 11, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 13, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 13, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 17, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 19, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 19, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 23, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 23, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 23, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 29, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 31, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 31, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 31, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 37, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 37, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 41, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 43, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 43, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 47, by norm_num, by norm_num, rfl⟩
 
 set_option maxHeartbeats 400000 in
 private theorem statementBlock26 (k : ℕ) (hl : 26 ≤ k) (hr : k < 50) :
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = k+k := by
   interval_cases k
-  · exact ⟨5, 47, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 47, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 53, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 53, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 53, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 59, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 61, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 61, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 61, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 67, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 67, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 71, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 73, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 73, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 73, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 79, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 79, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 83, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 83, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 83, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 89, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 89, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 89, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨19, 79, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 47, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 47, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 53, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 53, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 53, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 59, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 61, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 61, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 61, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 67, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 67, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 71, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 73, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 73, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 73, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 79, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 79, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 83, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 83, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 83, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 89, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 89, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 89, by norm_num, by norm_num, rfl⟩
+  · exact ⟨19, 79, by norm_num, by norm_num, rfl⟩
 
 set_option maxHeartbeats 400000 in
 private theorem statementBlock50 (k : ℕ) (hl : 50 ≤ k) (hr : k < 74) :
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = k+k := by
   interval_cases k
-  · exact ⟨3, 97, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 97, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 101, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 103, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 103, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 107, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 109, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 109, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 113, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 113, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 113, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨13, 109, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨11, 113, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨13, 113, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨19, 109, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 127, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 127, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 131, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 131, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 131, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 137, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 139, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 139, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 139, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 97, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 97, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 101, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 103, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 103, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 107, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 109, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 109, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 113, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 113, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 113, by norm_num, by norm_num, rfl⟩
+  · exact ⟨13, 109, by norm_num, by norm_num, rfl⟩
+  · exact ⟨11, 113, by norm_num, by norm_num, rfl⟩
+  · exact ⟨13, 113, by norm_num, by norm_num, rfl⟩
+  · exact ⟨19, 109, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 127, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 127, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 131, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 131, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 131, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 137, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 139, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 139, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 139, by norm_num, by norm_num, rfl⟩
 
 set_option maxHeartbeats 400000 in
 private theorem statementBlock74 (k : ℕ) (hl : 74 ≤ k) (hr : k < 98) :
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = k+k := by
   interval_cases k
-  · exact ⟨11, 137, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨11, 139, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 149, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 151, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 151, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 151, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 163, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 163, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 167, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 167, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 167, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 173, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 173, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 173, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 179, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 181, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 181, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨7, 181, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨11, 179, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨11, 181, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 191, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨11, 137, by norm_num, by norm_num, rfl⟩
+  · exact ⟨11, 139, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 149, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 151, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 151, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 151, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 157, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 157, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 157, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 163, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 163, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 167, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 167, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 167, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 173, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 173, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 173, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 179, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 181, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 181, by norm_num, by norm_num, rfl⟩
+  · exact ⟨7, 181, by norm_num, by norm_num, rfl⟩
+  · exact ⟨11, 179, by norm_num, by norm_num, rfl⟩
+  · exact ⟨11, 181, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 191, by norm_num, by norm_num, rfl⟩
 
 set_option maxHeartbeats 400000 in
 private theorem statementBlock98 (k : ℕ) (hl : 98 ≤ k) (hr : k < 101) :
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = k+k := by
   interval_cases k
-  · exact ⟨3, 193, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨5, 193, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨3, 197, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 193, by norm_num, by norm_num, rfl⟩
+  · exact ⟨5, 193, by norm_num, by norm_num, rfl⟩
+  · exact ⟨3, 197, by norm_num, by norm_num, rfl⟩
 
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)

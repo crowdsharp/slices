@@ -3,11 +3,9 @@
    Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b24-thabit-small-primes-witness/ (exclude .lake/) -/
 
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.ReduceModChar
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.NumberTheory.LucasPrimality
 namespace SharpBounds
 
@@ -48,20 +46,16 @@ private theorem certPrime_78643 : Nat.Prime 78643 := by
     rw [show (78643 : ℕ) - 1 = 2 ^ 1 * (3 ^ 2 * (17 ^ 1 * (257 ^ 1))) by norm_num] at hd
     simp only [hq.dvd_mul] at hd
     rcases hd with h0 | h1 | h2 | h3
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
       change (11 : ZMod 78643) ^ 39321 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_3 h1
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_3 h1
       change (11 : ZMod 78643) ^ 26214 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_17 h2
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_17 h2
       change (11 : ZMod 78643) ^ 4626 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_257 h3
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_257 h3
       change (11 : ZMod 78643) ^ 306 ≠ 1
       reduce_mod_char <;> decide
 
@@ -73,16 +67,13 @@ private theorem certPrime_786431 : Nat.Prime 786431 := by
     rw [show (786431 : ℕ) - 1 = 2 ^ 1 * (5 ^ 1 * (78643 ^ 1)) by norm_num] at hd
     simp only [hq.dvd_mul] at hd
     rcases hd with h0 | h1 | h2
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
       change (14 : ZMod 786431) ^ 393215 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h1
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h1
       change (14 : ZMod 786431) ^ 157286 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_78643 h2
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_78643 h2
       change (14 : ZMod 786431) ^ 10 ≠ 1
       reduce_mod_char <;> decide
 
@@ -96,20 +87,16 @@ private theorem certPrime_896341 : Nat.Prime 896341 := by
     rw [show (896341 : ℕ) - 1 = 2 ^ 2 * (3 ^ 1 * (5 ^ 1 * (14939 ^ 1))) by norm_num] at hd
     simp only [hq.dvd_mul] at hd
     rcases hd with h0 | h1 | h2 | h3
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
       change (2 : ZMod 896341) ^ 448170 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_3 h1
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_3 h1
       change (2 : ZMod 896341) ^ 298780 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h2
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h2
       change (2 : ZMod 896341) ^ 179268 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_14939 h3
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_14939 h3
       change (2 : ZMod 896341) ^ 60 ≠ 1
       reduce_mod_char <;> decide
 
@@ -121,20 +108,16 @@ private theorem certPrime_1030792151 : Nat.Prime 1030792151 := by
     rw [show (1030792151 : ℕ) - 1 = 2 ^ 1 * (5 ^ 2 * (23 ^ 1 * (896341 ^ 1))) by norm_num] at hd
     simp only [hq.dvd_mul] at hd
     rcases hd with h0 | h1 | h2 | h3
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
       change (7 : ZMod 1030792151) ^ 515396075 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h1
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h1
       change (7 : ZMod 1030792151) ^ 206158430 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_23 h2
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_23 h2
       change (7 : ZMod 1030792151) ^ 44817050 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_896341 h3
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_896341 h3
       change (7 : ZMod 1030792151) ^ 1150 ≠ 1
       reduce_mod_char <;> decide
 
@@ -146,16 +129,13 @@ private theorem certPrime_51539607551 : Nat.Prime 51539607551 := by
     rw [show (51539607551 : ℕ) - 1 = 2 ^ 1 * (5 ^ 2 * (1030792151 ^ 1)) by norm_num] at hd
     simp only [hq.dvd_mul] at hd
     rcases hd with h0 | h1 | h2
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_2 h0
       change (17 : ZMod 51539607551) ^ 25769803775 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h1
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_5 h1
       change (17 : ZMod 51539607551) ^ 10307921510 ≠ 1
       reduce_mod_char <;> decide
-    · have he := Nat.prime_eq_prime_of_dvd_pow hq certPrime_1030792151 h2
-      subst q
+    · obtain rfl := Nat.prime_eq_prime_of_dvd_pow hq certPrime_1030792151 h2
       change (17 : ZMod 51539607551) ^ 50 ≠ 1
       reduce_mod_char <;> decide
 

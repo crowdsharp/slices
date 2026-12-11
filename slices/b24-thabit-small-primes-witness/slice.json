@@ -1,10 +1,17 @@
 {
-  "contributor": "albenweeks",
-  "role": "solver",
+  "slug": "b24-thabit-small-primes-witness",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
   "value_exact": "10",
-  "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate.",
-  "recorded_date": "2026-12-04",
-  "value_float": 10.0,
+  "value_display": "10",
+  "notes": "Simplified reusable constant proof from 181 to 161 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2707870e7334c97713db72476b60ae88b13f9e6c28983b16de569db2b537d1bd"
+  "proof_sha256": "d723a03a46a21ad9076da59b4b9bc184ef6bc140ff384e14654c99a8f8ffd105",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.0
 }

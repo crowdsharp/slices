@@ -1,4 +1,3 @@
-import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Ring
@@ -159,8 +158,8 @@ theorem target_lemma : lemma_pick_right_triangle_diagonal_split_spec := by
   intro a b ha hb box I
   have h := box_split a b ha hb
   change 2 * I + (a.gcd b - 1) = box.card at h
-  have hc : box.card = (a - 1) * (b - 1) := by
-    exact (Finset.card_product _ _).trans (congrArg₂ (· * ·) (Nat.card_Ico _ _) (Nat.card_Ico _ _))
+  have hc : box.card = (a - 1) * (b - 1) :=
+    (Finset.card_product _ _).trans (congrArg₂ (· * ·) (Nat.card_Ico _ _) (Nat.card_Ico _ _))
   rw [hc] at h
   have hd : 0 < a.gcd b := Nat.gcd_pos_of_pos_left b ha
   have he : (a - 1) * (b - 1) + a + b = a * b + 1 := by

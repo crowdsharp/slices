@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Perm
 
 set_option maxHeartbeats 400000
@@ -142,9 +141,8 @@ private theorem pack_by_swap (n d₁ d₂ : ℕ) (hn : 2 * (d₁*d₂) < n)
     Finset.ssubset_iff_subset_ne.mpr ⟨hsubset, fun he => hvnew (he.symm ▸ hvold)⟩
   exact (Finset.card_lt_card hstrict).not_ge (hmin ρ (Finset.mem_univ _))
 
-theorem target_lemma : lemma_sauer_spencer_matching_packing_spec := by
-  intro n d hn G H _ _ hG hH
-  exact pack_by_swap n d 1 (by simpa only [Nat.mul_one] using hn) G H hG hH
+theorem target_lemma : lemma_sauer_spencer_matching_packing_spec :=
+  fun n d hn G H _ _ => pack_by_swap n d 1 (by simpa only [Nat.mul_one] using hn) G H
 
 end CrowdSharp.Lemmas
 

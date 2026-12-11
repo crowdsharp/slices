@@ -1,8 +1,5 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Push
 
 set_option maxHeartbeats 400000
 
@@ -113,7 +110,7 @@ private theorem permChoices {n : ℕ} (k : ℕ) (V : Finset (Fin n)) (S : Finset
       have h₂ : r^2 ≤ 2^(k-2) := hbranch b a hb ha (Ne.symm hi)
       have hs : (l+r)^2 ≤ 2*(l^2 + r^2) := by
         have h : ((l : ℤ)+(r : ℤ))^2 ≤ 2*((l : ℤ)^2 + (r : ℤ)^2) := by
-          nlinarith [sq_nonneg ((l : ℤ) - (r : ℤ))]
+          nlinarith only [sq_nonneg ((l : ℤ) - (r : ℤ))]
         exact_mod_cast h
       calc
         S.card^2 = (l+r)^2 := by rw [hsum]

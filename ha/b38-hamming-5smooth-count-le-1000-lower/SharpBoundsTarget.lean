@@ -1,10 +1,7 @@
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Simproc.Factors
 
 set_option maxHeartbeats 400000
@@ -94,39 +91,33 @@ private lemma test_iff_smooth (n : ℕ) (h₁ : 1 ≤ n) (h₂ : n ≤ 1000) :
 
 private def test (n : ℕ) : Bool := decide (30 ^ 10 % (n) = 0)
 
-set_option maxRecDepth 4096 in
+section
+set_option maxRecDepth 4096
+
 private lemma checkedChunk_0 : countChunk test 1 250 = 51 := rfl
 
-set_option maxRecDepth 4096 in
 private lemma checkedChunk_1 : countChunk test 251 250 = 16 := rfl
 
-set_option maxRecDepth 4096 in
 private lemma checkedChunk_2 : countChunk test 501 250 = 11 := rfl
 
-set_option maxRecDepth 4096 in
 private lemma checkedChunk_3 : countChunk test 751 250 = 8 := rfl
 
 attribute [local irreducible] countChunk
 
-set_option maxRecDepth 4096 in
 private lemma checkedTail_2 : countChunk test 501 500 = 19 := by
   have h := countChunk_add test 501 250 250
   simp only [Nat.reduceAdd] at h
   exact h.trans (congrArg₂ Nat.add checkedChunk_2 checkedChunk_3)
 
-set_option maxRecDepth 4096 in
 private lemma checkedTail_1 : countChunk test 251 750 = 35 := by
   have h := countChunk_add test 251 250 500
   simp only [Nat.reduceAdd] at h
   exact h.trans (congrArg₂ Nat.add checkedChunk_1 checkedTail_2)
 
-set_option maxRecDepth 4096 in
-private lemma checkedTail_0 : countChunk test 1 1000 = 86 := by
+private lemma certifiedCount : countChunk test 1 1000 = 86 := by
   have h := countChunk_add test 1 250 750
   simp only [Nat.reduceAdd] at h
   exact h.trans (congrArg₂ Nat.add checkedChunk_0 checkedTail_1)
-
-private lemma certifiedCount : countChunk test 1 1000 = 86 := checkedTail_0
 
 private lemma countSmooth : (((Finset.Icc 1 1000).filter
       (fun n => ∀ p ∈ (n).primeFactors, p ≤ 5)).card) = 86 := by
@@ -159,6 +150,8 @@ theorem target_bound : target_pred (86) := by
   unfold target_pred
   rw [countUsingPrimes]
   norm_num
+
+end
 
 end SharpBounds
 

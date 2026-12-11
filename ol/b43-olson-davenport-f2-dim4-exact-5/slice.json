@@ -1,0 +1,17 @@
+{
+  "slug": "b43-olson-davenport-f2-dim4-exact-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Five vectors in the four-dimensional ZMod 2 vector space are linearly dependent. Nonzero coefficients equal 1, so their support gives the exact nonempty subset in the locked predicate. Verified on Lean 4.36.0 trust-zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2748c2d1fe25bdc35f9ca94a806be2a10957bfdffbfb90641d4652e665c2c36d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.0
+}

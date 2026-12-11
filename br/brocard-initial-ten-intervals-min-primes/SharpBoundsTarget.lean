@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases
@@ -109,63 +108,43 @@ theorem target_bound : target_prop (5) := by
   have pList := smallPrime p pp hp (by omega)
   have qList := smallPrime q pq (by omega) hq
   rcases pList with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have up : q ≤ 5 := by
-      by_contra bad
-      exact gap 5 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 5 := le_of_not_gt fun hlt => gap 5 (by omega) hlt (by norm_num)
     have eq : q = 5 := by omega
     subst q
     exact_mod_cast brocard_3_5
-  · have up : q ≤ 7 := by
-      by_contra bad
-      exact gap 7 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 7 := le_of_not_gt fun hlt => gap 7 (by omega) hlt (by norm_num)
     have eq : q = 7 := by omega
     subst q
     exact_mod_cast brocard_5_7
-  · have up : q ≤ 11 := by
-      by_contra bad
-      exact gap 11 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 11 := le_of_not_gt fun hlt => gap 11 (by omega) hlt (by norm_num)
     have eq : q = 11 := by omega
     subst q
     exact_mod_cast brocard_7_11
-  · have up : q ≤ 13 := by
-      by_contra bad
-      exact gap 13 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 13 := le_of_not_gt fun hlt => gap 13 (by omega) hlt (by norm_num)
     have eq : q = 13 := by omega
     subst q
     exact_mod_cast brocard_11_13
-  · have up : q ≤ 17 := by
-      by_contra bad
-      exact gap 17 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 17 := le_of_not_gt fun hlt => gap 17 (by omega) hlt (by norm_num)
     have eq : q = 17 := by omega
     subst q
     exact_mod_cast brocard_13_17
-  · have up : q ≤ 19 := by
-      by_contra bad
-      exact gap 19 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 19 := le_of_not_gt fun hlt => gap 19 (by omega) hlt (by norm_num)
     have eq : q = 19 := by omega
     subst q
     exact_mod_cast brocard_17_19
-  · have up : q ≤ 23 := by
-      by_contra bad
-      exact gap 23 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 23 := le_of_not_gt fun hlt => gap 23 (by omega) hlt (by norm_num)
     have eq : q = 23 := by omega
     subst q
     exact_mod_cast brocard_19_23
-  · have up : q ≤ 29 := by
-      by_contra bad
-      exact gap 29 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 29 := le_of_not_gt fun hlt => gap 29 (by omega) hlt (by norm_num)
     have eq : q = 29 := by omega
     subst q
     exact_mod_cast brocard_23_29
-  · have up : q ≤ 31 := by
-      by_contra bad
-      exact gap 31 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 31 := le_of_not_gt fun hlt => gap 31 (by omega) hlt (by norm_num)
     have eq : q = 31 := by omega
     subst q
     exact_mod_cast brocard_29_31
-  · have up : q ≤ 37 := by
-      by_contra bad
-      exact gap 37 (by omega) (by omega) (by norm_num)
+  · have up : q ≤ 37 := le_of_not_gt fun hlt => gap 37 (by omega) hlt (by norm_num)
     have eq : q = 37 := by omega
     subst q
     exact_mod_cast brocard_31_37

@@ -1,0 +1,17 @@
+{
+  "slug": "b46-brun-twin-prime-reciprocal-prefix-le-5000-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15947355983/10000000000",
+  "value_display": "1.59474 (15947355983/10000000000)",
+  "notes": "Certified 126 explicit twin-prime pairs with primality proofs. Added exact rational lower bounds in seven-term blocks and used nonnegativity to pass to the full locked prefix. Lean 4.36.0 trust=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "03780015d0d08ee202b671fbef8cd838eed4aa26c1f172ccb4cc70783e09592a",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.5947355983
+}

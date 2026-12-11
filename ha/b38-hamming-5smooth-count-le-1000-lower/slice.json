@@ -1,17 +1,17 @@
 {
   "slug": "b38-hamming-5smooth-count-le-1000-lower",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "86",
   "value_display": "86",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 166 to 159 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ca2167d11b436acdd4d0f15e779768fdd51fb4ae1f86db4d9dee1d29d27fe519",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "6ea74466c79f71bf04c58137ba0b94a6ce8fbadb77c267de958ed45dda821c2c",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 86.0
 }

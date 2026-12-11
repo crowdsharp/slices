@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.List.Sublists
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -128,8 +127,7 @@ private def kernelCheck (s k : List (Fin 9)) : Bool :=
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 3200000 in
 private theorem kernelCertificate :
-    (cells.sublists.all fun s => s.sublists.any (kernelCheck s)) = true := by
-  rfl
+    (cells.sublists.all fun s => s.sublists.any (kernelCheck s)) = true := by decide +kernel
 
 private theorem gridKernels (S : Finset (Fin 9)) : ∃ K, IsKernel gridEdge S K := by
   let s := cells.filter fun a => decide (a ∈ S)

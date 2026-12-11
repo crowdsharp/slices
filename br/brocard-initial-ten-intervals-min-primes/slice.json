@@ -2,15 +2,16 @@
   "slug": "brocard-initial-ten-intervals-min-primes",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/br/brocard-initial-ten-intervals-min-primes",
+  "reference_url": "",
   "value_exact": "5",
   "value_display": "5",
-  "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 175 to 154 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "419bef58dd82762af5041fb6c1e2800e373ceb31fd446c5bc44c027beaf1b50a",
-  "recorded_date": "2026-12-10",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "47d89d3928ee981169531824c77dd0a6d7e5cc507040a61a6f064a9ee01c38b1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.0
 }

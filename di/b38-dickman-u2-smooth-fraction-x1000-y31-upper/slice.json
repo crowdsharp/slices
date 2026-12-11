@@ -1,17 +1,17 @@
 {
   "slug": "b38-dickman-u2-smooth-fraction-x1000-y31-upper",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "217/500",
   "value_display": "0.434 (434/1000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 166 to 159 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f64bf05446f08eb53e53c8caa05dc744fd952f7f4a20355ab2891502ea8f05e8",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "933bf2d5f5ec11f8970e2173f56c16f862f14fc17f9c28a504b9d0aeef0d26b1",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.434
 }
