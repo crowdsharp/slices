@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:34:39Z",
-  "manifest_sha256": "7e1a9abccc0f875107a4b36605e33e22fc0788b95ddf183e8d53475834cbd4ed",
-  "slice_count": 12110,
+  "generated_at": "2026-12-11T23:36:01Z",
+  "manifest_sha256": "ff6283c5ed5e1a1794af88521ea43d15c79b0051306b48ed4c77cc751afbee7a",
+  "slice_count": 12112,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -133246,8 +133246,8 @@
       "notes": "Exact integer disk count at radius 10 by kernel reduction of the locked filter."
     },
     "b35-gram-point-g0-rational-enclosure": {
-      "rel_dir": "b3/b35-gram-point-g0-rational-enclosure",
-      "sha256": "548a5d8a0570415468548aa50d117af74ed1413f8afe4364f730fa7b2ccaa266",
+      "rel_dir": "gr/b35-gram-point-g0-rational-enclosure",
+      "sha256": "0d2e32c0763daea063c73b5a4773697bc6f50b7afcc61dfe018cbe830f01d4b9",
       "value_exact": "1/1000000000",
       "value_float": 1e-09,
       "value_display": "1e-09 (1/1000000000)",
@@ -133257,13 +133257,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 140,
-      "source_kb": 10.03,
+      "line_count": 134,
+      "source_kb": 9.87,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 128 to 122 lines (6255 to 6051 bytes). Refactors CrowdSharp record #30941 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b35-hundredth-prime-p100-exact-541": {
       "rel_dir": "hu/b35-hundredth-prime-p100-exact-541",
@@ -137726,8 +137726,8 @@
       "notes": "Simplified reusable constant proof from 28178 to 26011 UTF-8 bytes"
     },
     "b36-hasse-congruent-curve-trace-sq-p97-upper": {
-      "rel_dir": "b3/b36-hasse-congruent-curve-trace-sq-p97-upper",
-      "sha256": "f438a06fce9d6f14ba4fd763ff20b74541861044036f68c670785ee739be30c7",
+      "rel_dir": "ha/b36-hasse-congruent-curve-trace-sq-p97-upper",
+      "sha256": "596a420a10e4c10504b440130ac1663386906369a7cb0613b0ba622ec52de121",
       "value_exact": "49/53",
       "value_float": 0.9245283018867925,
       "value_display": "0.92453 (49/53)",
@@ -137737,13 +137737,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 138,
-      "source_kb": 8.44,
+      "line_count": 97,
+      "source_kb": 7.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 126 to 85 lines (4622 to 3922 bytes). Refactors CrowdSharp record #30323 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-landau-reciprocal-totient-prefix-n200-upper": {
       "rel_dir": "b3/b36-landau-reciprocal-totient-prefix-n200-upper",
@@ -151546,8 +151546,8 @@
       "notes": "Four accelerated steps at each of the sixteen starts 1600+r, with the resulting comparison count checked by the Lean kernel."
     },
     "b39-totient-valence-peak-m-le-240-lower": {
-      "rel_dir": "b3/b39-totient-valence-peak-m-le-240-lower",
-      "sha256": "3c976df783093ec81337b0acffc838d2af5f7d65bd4a74fdba706c6cc5f585ec",
+      "rel_dir": "to/b39-totient-valence-peak-m-le-240-lower",
+      "sha256": "328c2fce10dda52fb2a2eaac39986e52c72d0ff4e28c89f7332ff6255907dd43",
       "value_exact": "31",
       "value_float": 31.0,
       "value_display": "31",
@@ -151557,13 +151557,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 140,
-      "source_kb": 8.97,
+      "line_count": 138,
+      "source_kb": 8.93,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 128 to 126 lines (5194 to 5117 bytes). Refactors CrowdSharp record #30846 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-turan-omega-variance-n500-upper": {
       "rel_dir": "b3/b39-turan-omega-variance-n500-upper",
@@ -158166,8 +158166,8 @@
       "notes": "Simplified reusable constant proof from 182 to 155 lines"
     },
     "b42-totient-multiplicity-v24-exact-10": {
-      "rel_dir": "b4/b42-totient-multiplicity-v24-exact-10",
-      "sha256": "97fa4ccf5405e427c858445a4eddf9eee436d9e97929554a322b8ed722adf924",
+      "rel_dir": "to/b42-totient-multiplicity-v24-exact-10",
+      "sha256": "3a6b26c81faf403454e1e7a66c7dd916eada9a97a86fd913a3e02dada679c353",
       "value_exact": "10",
       "value_float": 10.0,
       "value_display": "10",
@@ -158177,13 +158177,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 138,
-      "source_kb": 8.86,
+      "line_count": 136,
+      "source_kb": 8.83,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 126 to 124 lines (5085 to 5008 bytes). Refactors CrowdSharp record #30844 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-vinogradov-j2-2-exact-n10-190": {
       "rel_dir": "b4/b42-vinogradov-j2-2-exact-n10-190",
@@ -158847,7 +158847,7 @@
     },
     "b43-primes-between-cubes-min-multiplicity-n2-to-25": {
       "rel_dir": "pr/b43-primes-between-cubes-min-multiplicity-n2-to-25",
-      "sha256": "d37980494dcc766835c6eb83d07993748b49ecccb273404c17fadfe92a779866",
+      "sha256": "589e1ea0b17ff4fbddde98e074a762e54856a094c37b1b82c10302615a084ebb",
       "value_exact": "5",
       "value_float": 5.0,
       "value_display": "5",
@@ -158857,13 +158857,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 292,
-      "source_kb": 14.24,
+      "line_count": 218,
+      "source_kb": 12.57,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certificate with a fixed set of prime witnesses for each interval, proving the stated minimum without evaluating large Finsets."
+      "notes": "Simplified reusable proof from 280 to 206 lines (10579 to 8831 bytes). Refactors CrowdSharp record #32520 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b43-quartic-n4-plus1-squarefree-count-le-200": {
       "rel_dir": "qu/b43-quartic-n4-plus1-squarefree-count-le-200",
@@ -160767,7 +160767,7 @@
     },
     "b46-cubic-subinterval-n3-plus-n2-prime-floor-n3-to-30": {
       "rel_dir": "cu/b46-cubic-subinterval-n3-plus-n2-prime-floor-n3-to-30",
-      "sha256": "592392d55b89138794353f9ca43587ebaf8b77c7e44b3a06027c4d9c8b144cff",
+      "sha256": "91bc883325c64e567626407a5a17b317a181a8132bc0c931dd43c3795f4ba080",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -160777,13 +160777,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 332,
-      "source_kb": 14.79,
+      "line_count": 246,
+      "source_kb": 13.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certificate with a fixed set of prime witnesses for each interval, proving the stated minimum without evaluating large Finsets."
+      "notes": "Simplified reusable proof from 320 to 234 lines (11139 to 9615 bytes). Refactors CrowdSharp record #32519 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-eisenstein-split-primes-count-le-200-exact-21": {
       "rel_dir": "ei/b46-eisenstein-split-primes-count-le-200-exact-21",
@@ -161466,8 +161466,8 @@
       "notes": "Explicit 38 eligible distinct pairs certify the sharp lower count at 101."
     },
     "b46-totient-valence-v72-exact-multiplicity-17": {
-      "rel_dir": "b4/b46-totient-valence-v72-exact-multiplicity-17",
-      "sha256": "c323e907b4c11533ec1112d2710c022f22c4eeaa925569ede0924d979dee8c88",
+      "rel_dir": "to/b46-totient-valence-v72-exact-multiplicity-17",
+      "sha256": "0f68890c726b407e3d51126802f90f70c22b0cc1b85978c6900b35bcadc87ae0",
       "value_exact": "17",
       "value_float": 17.0,
       "value_display": "17",
@@ -161477,13 +161477,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 138,
-      "source_kb": 8.92,
+      "line_count": 136,
+      "source_kb": 8.87,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 126 to 124 lines (5126 to 5049 bytes). Refactors CrowdSharp record #30845 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-touchard-admissible-odd-classes-mod36-count-4": {
       "rel_dir": "to/b46-touchard-admissible-odd-classes-mod36-count-4",
@@ -242204,6 +242204,46 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b65-pcp-hastad-3lin-soundness": {
+      "rel_dir": "pc/b65-pcp-hastad-3lin-soundness",
+      "sha256": "35f5387f3b0911c612bac808ced3a6b9be8dbd2e0316f16dcd336c0742922c0e",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.15,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b21-firoozbakht-rh-crossover": {
+      "rel_dir": "fi/b21-firoozbakht-rh-crossover",
+      "sha256": "65ffa626654bb456c0d58b42b551b9ede6af3f91e8e7d281f0b5b31973ecaed3",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1.0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 69,
+      "source_kb": 6.73,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked implication holds because its global gap premise is false: the gap from 13 to 17 is 4, while the locked expression at 13 is strictly below 4. This receipt certifies the literal implication at the baseline."
     }
   },
   "summit_slices": {
