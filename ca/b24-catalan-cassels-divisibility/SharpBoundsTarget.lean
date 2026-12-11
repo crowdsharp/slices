@@ -1,35 +1,10 @@
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.NumberTheory.Multiplicity
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Algebra.BigOperators.ModEq
-import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.GCongr.Core
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.SplitIfs
 
 set_option maxHeartbeats 400000
 
@@ -1970,7 +1945,7 @@ lemma cassels_error_integral_nonzero (p q : ℕ) (hq : q.Prime)
     dsimp [c, D]
     push_cast
     rw [hB k, hpow]
-    field_simp [hq0] <;> ring
+    field_simp [hq0]
   have hcdiv : ∀ k, k < m → (q : ℤ) ∣ c k := by
     intro k hk
     have hEk : casselsDenExp q k < E := hmono hk
@@ -2105,7 +2080,7 @@ lemma cassels_scaled_error_small (p q : ℕ) (hp : p.Prime) (hq : q.Prime)
     _ = 1 / (q : ℚ) := by
       have he : p - 1 = (p - 2) + 1 := by have ht := hp.two_le; omega
       rw [he, pow_succ]
-      field_simp [hq0] <;> ring
+      field_simp [hq0]
     _ ≤ (1 : ℚ) / 3 := one_div_le_one_div_of_le (by norm_num) hq3
     _ < 1 := by norm_num
 

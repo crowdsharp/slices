@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.ReduceModChar
 

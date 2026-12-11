@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Order.Interval.Finset.Nat
