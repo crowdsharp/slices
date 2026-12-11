@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:47:59Z",
-  "manifest_sha256": "2d67563eba4dbefc31d539c7c26d9574b3b0aadf94e3f919b0809eb56fc351da",
+  "generated_at": "2026-12-11T23:51:27Z",
+  "manifest_sha256": "878ee1509f5a92727f963db84aab0ffe7b132173c47b82370f36de271dd708a3",
   "slice_count": 12126,
   "summit_slice_count": 2,
   "slices": {
@@ -141866,8 +141866,8 @@
       "notes": "Simplified reusable proof from 125 to 119 lines (5641 to 5438 bytes). Refactors CrowdSharp record #47214 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b37-bombieri-vinogradov-sum-x200-q14-upper": {
-      "rel_dir": "b3/b37-bombieri-vinogradov-sum-x200-q14-upper",
-      "sha256": "9022a9f845853b64e595a47442aaf7e69128a099f55f613e8776dff58dd7993a",
+      "rel_dir": "bo/b37-bombieri-vinogradov-sum-x200-q14-upper",
+      "sha256": "847c8b2c7ff8389e645a59322e50f2f0465b33692fe7b7553a6fc46f46d22406",
       "value_exact": "32341502321/100000000000",
       "value_float": 0.32341502321,
       "value_display": "0.32342 (32341502321/100000000000)",
@@ -141877,13 +141877,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 9.62,
+      "line_count": 117,
+      "source_kb": 9.26,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Sharpens the accepted finite discrepancy donor record #30219 with the same exact rational error numerator and a tighter normalization. The shared donor handles arbitrary samples and moduli."
+      "notes": "Simplified reusable proof from 113 to 105 lines (5676 to 5384 bytes). Refactors CrowdSharp record #32109 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b37-brocard-factorial-square-distance-n8-to-25": {
       "rel_dir": "br/b37-brocard-factorial-square-distance-n8-to-25",
@@ -158186,8 +158186,8 @@
       "notes": "Simplified reusable proof from 126 to 124 lines (5085 to 5008 bytes). Refactors CrowdSharp record #30844 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-vinogradov-j2-2-exact-n10-190": {
-      "rel_dir": "b4/b42-vinogradov-j2-2-exact-n10-190",
-      "sha256": "3fcaa695318460790b2c050229bd648126ad90b288883e08ab8d8053682b234d",
+      "rel_dir": "vi/b42-vinogradov-j2-2-exact-n10-190",
+      "sha256": "70630f65f7e57b246dcf4c561aea5a173444a661ab87b040084cd008cfb699e5",
       "value_exact": "190",
       "value_float": 190.0,
       "value_display": "190",
@@ -158197,13 +158197,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 13.22,
+      "line_count": 123,
+      "source_kb": 13.12,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 190 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 113 to 111 lines (9521 to 9405 bytes). Refactors CrowdSharp record #30829 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-vinogradov-j3-3-exact-n6-996": {
       "rel_dir": "b4/b42-vinogradov-j3-3-exact-n6-996",
@@ -161106,8 +161106,8 @@
       "notes": "The structural checker finds odd prime witnesses for all 246 inputs in the locked range."
     },
     "b46-lemoine-unique-representation-count-odd-le-501": {
-      "rel_dir": "b4/b46-lemoine-unique-representation-count-odd-le-501",
-      "sha256": "51d55decb95daafbd7ba3216b80670071f30da22217c9d70c36e89236e02fa9c",
+      "rel_dir": "le/b46-lemoine-unique-representation-count-odd-le-501",
+      "sha256": "858a40eb4520767b982207a819e1e50b428cd8aa369f655744d968650424b574",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -161117,13 +161117,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 126,
-      "source_kb": 9.23,
+      "line_count": 124,
+      "source_kb": 9.38,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "The structural checker finds two distinct representations for every odd input from 9 through 501, so a unique representation is possible only at 7."
+      "notes": "Simplified reusable proof from 114 to 112 lines (5364 to 5563 bytes). Refactors CrowdSharp record #30188 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-linnik-1modq-exponent-ratio-q3-to-30-upper": {
       "rel_dir": "b4/b46-linnik-1modq-exponent-ratio-q3-to-30-upper",
