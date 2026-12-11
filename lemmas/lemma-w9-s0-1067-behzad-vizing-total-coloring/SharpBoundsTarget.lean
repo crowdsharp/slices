@@ -4,9 +4,9 @@
    Required Export:  theorem target_lemma : w9_s0_1067_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w9-s0-1067-behzad-vizing-total-coloring`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w9-s0-1067-behzad-vizing-total-coloring/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fintype.Card
 
 open scoped Classical
 
@@ -21,11 +21,9 @@ def w9_s0_1067_spec : Prop :=
 
 theorem target_lemma : w9_s0_1067_spec := by
   intro n d
-  have hb := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin n))
-    (fun _ => (1 : ℝ)) (fun i => (32 : ℝ) * d i + 11)
-  simpa only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    nsmul_eq_mul, mul_one] using hb
-
-#print axioms target_lemma
+  simpa using Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) (Finset.univ : Finset (Fin n))
+    (fun _ => 1) (fun i => 32 * d i + 11)
 
 end CrowdSharp.Lemmas
+
+#print axioms CrowdSharp.Lemmas.target_lemma
