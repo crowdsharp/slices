@@ -1,16 +1,16 @@
 {
   "slug": "lemma-srg-lambda1-mu2-arithmetic-classification",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 116 to 112 lines (4576 to 4452 bytes). Refactors CrowdSharp record #2197 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1cbe4f04db39bcf27e6665447548c8f338f499914b2b0d6646009a104be1db4c",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "84de96873759859dcb7ee26e2ab403b1311ef59b1f5c56edcee150b9a727a1ec",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }
