@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T15:52:36Z",
-  "manifest_sha256": "1c217d5f102104ee78fab192d4dcaf04b90295c36fa89d34a9880a802d507aa1",
-  "slice_count": 11817,
+  "generated_at": "2026-12-11T16:15:11Z",
+  "manifest_sha256": "5bc08a220792cf3507ff628965c90fef9a7a0b6a20b06a0dac156fd05d77db95",
+  "slice_count": 11818,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -236344,6 +236344,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b82-jensen-option-convexity": {
+      "rel_dir": "je/b82-jensen-option-convexity",
+      "sha256": "5bde27eea3b94ca67d20c947ba398fa8fb7de7ccecc48f5a8a2d7dad30e35ce2",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 4.52,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
