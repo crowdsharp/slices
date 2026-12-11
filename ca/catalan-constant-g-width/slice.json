@@ -1,17 +1,17 @@
 {
   "slug": "catalan-constant-g-width",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/200000000000000",
   "value_display": "5e-15",
-  "notes": "Certifies the rational interval [0.915965594177217, 0.915965594177222] for the locked alternating series. Uses 48 Euler transformation steps, positive Gamma moments, and a kernel-checked rational difference table. Locally verified on Lean v4.36.0 with --trust=0 and only standard axioms.",
+  "notes": "Simplified reusable constant proof from 217 to 214 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6ba03f37b00a35f57938eaa21d771b51d96e3f4f735f815c2cc34a8b60446561",
-  "recorded_date": "2026-12-06",
+  "proof_sha256": "ef4105ff775902b5ea16cb9581fb608b3261062a7a04a2de03dd1c7782731690",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 5e-15
 }

@@ -1,11 +1,5 @@
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Ring
-import Mathlib.Basic.Real.Basic
 
 namespace SharpBounds
 

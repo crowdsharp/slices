@@ -1,12 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace SharpBounds
 
@@ -175,9 +172,8 @@ private theorem wheel_finite (S : Finset ℕ) {t W i j : ℕ} (ht : 3 ≤ t) (hj
     push_cast
     field_simp [show (t : ℝ) + r ≠ 0 by positivity]
     <;> ring
-  have hc' : A ^ j * (t + W + 1) ^ i ≤ B ^ j * (t + 1) ^ i := hc
   have hcR : ((A : ℝ) ^ j) * (((t + W + 1 : ℕ) : ℝ) ^ i) ≤
-      ((B : ℝ) ^ j) * (((t + 1 : ℕ) : ℝ) ^ i) := by exact_mod_cast hc'
+      ((B : ℝ) ^ j) * (((t + 1 : ℕ) : ℝ) ^ i) := by exact_mod_cast hc
   have hd' : 0 < B := Finset.prod_pos (fun r _ => by omega)
   have hd : 0 < (B : ℝ) := by exact_mod_cast hd'
   have hPj : P ^ j * R ^ i ≤ 1 := by

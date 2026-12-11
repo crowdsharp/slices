@@ -35,41 +35,41 @@ private theorem counted1 : 35 ≤ ((Finset.Ico 1 37).filter certifiedRepresentat
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
   have he : s.card = 35 := by decide
   rw [← he]
   exact Finset.card_le_card hs
@@ -83,41 +83,41 @@ private theorem counted37 : 35 ≤ ((Finset.Ico 37 73).filter certifiedRepresent
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨6, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
   have he : s.card = 35 := by decide
   rw [← he]
   exact Finset.card_le_card hs
@@ -131,32 +131,32 @@ private theorem counted73 : 26 ≤ ((Finset.Ico 73 100).filter certifiedRepresen
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
-    · exact ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨5, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨4, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨3, by decide, by decide, by norm_num⟩
+    · exact ⟨6, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
+    · exact ⟨2, by decide, by decide, by norm_num⟩
+    · exact ⟨1, by decide, by decide, by norm_num⟩
   have he : s.card = 26 := by decide
   rw [← he]
   exact Finset.card_le_card hs

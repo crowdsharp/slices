@@ -3,7 +3,8 @@
    Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit PR to:     https://github.com/crowdsharp/slices under slices/catalan-constant-g-width/ (or sharded slices/ca/catalan-constant-g-width/; exclude .lake/) -/
 
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.Analysis.PSeries
 
 namespace SharpBounds
 
@@ -114,9 +115,7 @@ private def alternatingMoment (k : ℕ) : ℝ :=
 private theorem alternatingMoment_bounds (k : ℕ) :
     0 ≤ alternatingMoment k ∧ alternatingMoment k ≤ 1 := by
   have hanti : Antitone (moment k) := antitone_nat_of_succ_le fun n => by
-    have h := moment_nonneg (k + 1) n
-    rw [moment_succ] at h
-    exact sub_nonneg.mp h
+    exact sub_nonneg.mp (by simpa only [moment_succ] using moment_nonneg (k+1) n)
   have ht := (moment_summable k).tendsto_alternating_series_tsum
   have hlo := hanti.alternating_series_le_tendsto ht 0
   have hhi := hanti.tendsto_le_alternating_series ht 0
@@ -134,9 +133,7 @@ private theorem alternatingMoment_succ (k : ℕ) :
   have hg : Summable g := ((summable_nat_add_iff 1).mpr (moment_summable k)).alternating
   have hshift : (∑' n : ℕ, f (n + 1)) = -(∑' n : ℕ, g n) := by
     rw [← tsum_neg]
-    apply tsum_congr
-    intro n
-    simp [f, g, pow_succ]
+    exact tsum_congr fun n => by simp [f, g, pow_succ]
   have hhead := hf.tsum_eq_zero_add
   rw [hshift, show f 0 = moment k 0 by simp [f]] at hhead
   have hstep : alternatingMoment (k + 1) = (∑' n : ℕ, f n) - (∑' n : ℕ, g n) := by
@@ -184,7 +181,7 @@ private def lower : ℚ := 915965594177217 / 1000000000000000
 private def upper : ℚ := 915965594177222 / 1000000000000000
 
 set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 3200000 in
 private theorem rational_certificate :
     lower ≤ estimate 48 initialRow ∧
       estimate 48 initialRow + (1 / 2) ^ 48 ≤ upper := by decide +kernel

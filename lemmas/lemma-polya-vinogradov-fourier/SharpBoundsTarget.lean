@@ -1,11 +1,5 @@
-import Mathlib.Analysis.Fourier.ZMod
 import Mathlib.NumberTheory.LSeries.Nonvanishing
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 
@@ -201,9 +195,8 @@ theorem target_lemma : polya_vinogradov_fourier_spec := by
       rw [← Finset.sum_mul, ← Finset.mul_sum, Finset.sum_add_distrib, hSym]
       field_simp [ne_of_gt hp]
       <;> ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left (by
-      rw [add_comm (Real.log (q:ℝ))]
-      exact pv_harmonic) (Real.sqrt_nonneg _)
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (by simpa only [add_comm (Real.log (q:ℝ))] using pv_harmonic) (Real.sqrt_nonneg _)
 
 end CrowdSharp.Lemmas
 
