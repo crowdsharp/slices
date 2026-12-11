@@ -1,13 +1,5 @@
 import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Data.Nat.Squarefree
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 
 open Classical
 

@@ -6,10 +6,8 @@
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Prod
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.IntervalCases
 
 open Classical
