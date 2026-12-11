@@ -1,0 +1,16 @@
+{
+  "slug": "summit-keusch-123-neighbor-sum-distinguishing",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapts the Apache-2.0 Open Math Agents formalization credited to mattdorman (PR 7602, commit 175e9dd05d442b72472eb5984b7aad25be4b8ba9) of the theorem by Ralph Keusch. The adapter proves the current CrowdSharp Boolean adjacency predicate directly. Verified with Lean 4.36.0, lake build, trust 0, and only standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b552ce791d6132e80c96f69d146f9f5844d8807ca080301601cd0eafa22e3235",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,20 +1,5 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.Interval.Finset.Basic
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

@@ -1,11 +1,8 @@
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Tauto
 
 open scoped Classical
 

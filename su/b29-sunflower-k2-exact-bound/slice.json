@@ -1,17 +1,17 @@
 {
   "slug": "b29-sunflower-k2-exact-bound",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/LeanPool/lean-pool/blob/2622fb7de35f9736108310277c36018a83d3b1e6/LeanPool/Vizing/Main.lean",
+  "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "A vertex of degree at least r gives a star; otherwise Vizing gives at most r color classes, one of which has a matching of size r once the edge count exceeds r^2. The edge-coloring formalization is by Juan Pablo Traverso Gianini, bundled from LeanPool (Apache-2.0).",
+  "notes": "Simplified reusable constant proof from 1534 to 1528 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4439908f2af2d4192f16a183442dccabaf2da7b4f6c7c30d063b2c8224399bb7",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "67aaa37fd48abdf6578989d57fa6dafd64754f2e5f9555b9c142bb7676c3bf80",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

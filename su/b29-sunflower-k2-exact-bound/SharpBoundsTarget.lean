@@ -1,15 +1,7 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Combinatorics.SimpleGraph.LineGraph
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Tactic.Choose
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Tauto
 
 /-! Vizing formalization by Juan Pablo Traverso Gianini, via LeanPool 2622fb7de35f9736108310277c36018a83d3b1e6 (Apache-2.0). This adaptation merges the source modules and adds the CrowdSharp statement and proof. -/
 /-
@@ -1398,6 +1390,7 @@ open scoped Sym2
 
 namespace SharpBounds
 
+/-- Base-case `w = 2` sunflower bound: any family `F` of 2-element sets with `|F| > C · r²` contains an `r`-sunflower. -/
 def target_pred (C : ℝ) : Prop :=
   0 < C ∧ ∀ (r : ℕ) (F : Finset (Finset ℕ)), 2 ≤ r →
     (∀ A ∈ F, A.card = 2) → C * (r : ℝ) ^ 2 < (F.card : ℝ) →
@@ -1530,5 +1523,6 @@ theorem target_bound : target_pred 1 := by
       obtain ⟨b, hb, hab⟩ := Finset.mem_image.mp hz'
       exact hdis ha (Subtype.ext hab ▸ hb)
 
+set_option pp.fullNames true in
 #print axioms target_bound
 end SharpBounds

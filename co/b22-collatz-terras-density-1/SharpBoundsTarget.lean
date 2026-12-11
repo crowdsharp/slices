@@ -1,7 +1,8 @@
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic
-import Mathlib
+import Mathlib.Data.Fintype.Lattice
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.Positivity
 /- Source: sharpe, module Collatz.Terras. Adapted as a single file; module scopes and private names adjusted.
 MIT License
 
@@ -52,10 +53,7 @@ theorem collatz_even (n : ℕ) (h : n % 2 = 0) : collatz n = n / 2 := by
 
 @[simp]
 theorem collatz_odd (n : ℕ) (h : n % 2 = 1) : collatz n = 3 * n + 1 := by
-  simp only [collatz]
-  split_ifs with h'
-  · omega
-  · rfl
+  simp [collatz, h]
 
 theorem collatz_iter_zero (n : ℕ) : collatz_iter 0 n = n := rfl
 
@@ -63,14 +61,10 @@ theorem collatz_iter_succ (t n : ℕ) :
   collatz_iter (t + 1) n = collatz_iter t (collatz n) := rfl
 
 @[simp]
-theorem v2_zero : v2 0 = 0 := by
-  unfold v2
-  simp
+theorem v2_zero : v2 0 = 0 := by simp [v2]
 
 @[simp]
-theorem v2_one : v2 1 = 0 := by
-  unfold v2
-  simp
+theorem v2_one : v2 1 = 0 := by simp [v2]
 
 theorem v2_odd (n : ℕ) (h : n % 2 = 1) (hn : n ≠ 0) : v2 n = 0 := by
   unfold v2
@@ -974,7 +968,7 @@ theorem modEq_of_parity (k : ℕ) : ∀ n m,
       have h3 : 3 * n ≡ 3 * m [MOD 2 ^ (k + 1)] :=
         Nat.ModEq.add_right_cancel' 1 hdouble
       have hco : Nat.Coprime (2 ^ (k + 1)) 3 :=
-        Nat.Coprime.pow_left (k + 1) (by norm_num)
+        Nat.Coprime.pow_left (k + 1) (by decide)
       exact Nat.ModEq.cancel_left_of_coprime hco h3
 
 theorem oddSteps_eq_sum (T : ℕ) : ∀ n,
@@ -1253,7 +1247,7 @@ namespace SharpBounds
 def B22CollatzTerrasDensity1Bound (c : ℝ) : Prop :=
   let T (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else 3 * n + 1
   ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
-    c - ε ≤ (((Finset.Icc 2 N).filter (fun n => by classical exact ∃ k : ℕ, (T^[k] n) < n)).card : ℝ) / (N : ℝ)
+    c - ε ≤ (((Finset.Icc 2 N).filter (fun n => ∃ k : ℕ, (T^[k] n) < n)).card : ℝ) / (N : ℝ)
 
 end SharpBounds
 

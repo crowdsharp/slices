@@ -1,17 +1,17 @@
 {
   "slug": "b21-grimm-elementary-small-k",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "11",
   "value_display": "11",
-  "notes": "For every starting point, each run of up to 11 composites admits distinct prime factors. Finite Hall witnesses handle small starts. Above 2520, choose primes whose valuations exceed their valuations in 2520. The corresponding prime powers are at least 11, certifying injectivity.",
+  "notes": "Simplified reusable constant proof from 1248 to 1246 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3aeaf05a66acc8ac78890c9427b75b1133851aa02597eeba363454729e5f5d82",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "90ac7ac18b2f0bee237d779fd00397d11e85912bd0f91ca09aee828566a8cb2d",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 11.0
 }
