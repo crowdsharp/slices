@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-type-ii-bilinear-large-sieve",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Applies weighted Cauchy–Schwarz to the two primitive-twist sums and uses the verified frenzyMath/FormalPantheon multiplicative large sieve twice. Exact locked bound, Lean 4.36.0 trust-zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cc42e54eb49b50e099a4dec5c25a1d12a9fc694fdb2b21732e91afb4aecc6b69",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

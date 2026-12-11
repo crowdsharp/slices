@@ -1,17 +1,17 @@
 {
   "slug": "b39-renyi-zero-excess-squarefree-density-n500",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "153/250",
-  "value_display": "153/250",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_display": "0.612 (153/250)",
+  "notes": "Simplified reusable constant proof from 193 to 178 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8f1ef1ccf023927691363496fa62e8e88565b49b0974713e8ba492086013b017",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "fb211caf05977defd8ce34ed00523cbd6c303a76bfdfc8a085621c969471a5d5",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.612
 }

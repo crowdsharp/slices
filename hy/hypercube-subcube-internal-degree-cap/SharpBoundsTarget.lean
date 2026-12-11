@@ -1,12 +1,4 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -146,7 +138,7 @@ private theorem energyJoinOrdered {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
   rw [ident] at hl
   have he : (a+b)*(2*(a/(a+b))*Real.log 2) = 2*a*Real.log 2 := by field_simp
   rw [he] at hl
-  linarith
+  linarith only [hl]
 
 private theorem energyJoin (a b : ℕ) :
     (a:ℝ)*Real.log a + (b:ℝ)*Real.log b + 2*(min a b:ℕ)*Real.log 2 ≤
@@ -180,14 +172,12 @@ private theorem energy {d : ℕ} (A : Finset (Cube d)) :
 private theorem cubeEdgeCap {d k : ℕ} (A : Finset (Cube d)) (hc : A.card ≤ 2^k) :
     edges A ≤ k*A.card := by
   by_cases hz : A.card = 0
-  · have h := Finset.card_eq_zero.mp hz
-    simp [h,edges]
+  · simp [Finset.card_eq_zero.mp hz, edges]
   have hl : Real.log (A.card:ℝ) ≤ k*Real.log 2 := by
     rw [← Real.log_pow]
     exact Real.log_le_log (by exact_mod_cast (Nat.pos_of_ne_zero hz)) (by exact_mod_cast hc)
-  have e := energy A
-  have hu := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) A.card)
-  have hb : (edges A:ℝ)*Real.log 2 ≤ ((k:ℝ)*A.card)*Real.log 2 := by nlinarith only [e,hu]
+  have hb := (energy A).trans (mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) A.card))
+  rw [← mul_assoc, mul_comm (A.card:ℝ) k] at hb
   exact_mod_cast (le_of_mul_le_mul_right hb (Real.log_pos (by norm_num : (1:ℝ) < 2)))
 theorem target_bound : HypercubeSubcubeInternalDegreeCapBound (1) := by
   intro d k A h

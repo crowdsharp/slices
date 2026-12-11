@@ -5,11 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ha/hadwiger-nelson-plane-upper-colors/ (exclude .lake/) -/
 
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 

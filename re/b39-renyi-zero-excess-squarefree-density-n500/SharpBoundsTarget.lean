@@ -16,125 +16,110 @@ namespace RenyiSquarefreeCertificate
 
 def f (i : ℕ) : ℕ := if Squarefree (i+1) then 1 else 0
 
-set_option maxHeartbeats 400000 in
+section
+set_option maxHeartbeats 400000
+
 theorem block0 : (∑ n ∈ Finset.range 25, f (0+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block25 : (∑ n ∈ Finset.range 25, f (25+n)) = 15 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block50 : (∑ n ∈ Finset.range 25, f (50+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block75 : (∑ n ∈ Finset.range 25, f (75+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block100 : (∑ n ∈ Finset.range 25, f (100+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block125 : (∑ n ∈ Finset.range 25, f (125+n)) = 15 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block150 : (∑ n ∈ Finset.range 25, f (150+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block175 : (∑ n ∈ Finset.range 25, f (175+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block200 : (∑ n ∈ Finset.range 25, f (200+n)) = 17 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block225 : (∑ n ∈ Finset.range 25, f (225+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block250 : (∑ n ∈ Finset.range 25, f (250+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block275 : (∑ n ∈ Finset.range 25, f (275+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block300 : (∑ n ∈ Finset.range 25, f (300+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block325 : (∑ n ∈ Finset.range 25, f (325+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block350 : (∑ n ∈ Finset.range 25, f (350+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block375 : (∑ n ∈ Finset.range 25, f (375+n)) = 16 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block400 : (∑ n ∈ Finset.range 25, f (400+n)) = 15 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block425 : (∑ n ∈ Finset.range 25, f (425+n)) = 17 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block450 : (∑ n ∈ Finset.range 25, f (450+n)) = 17 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
 
-set_option maxHeartbeats 400000 in
 theorem block475 : (∑ n ∈ Finset.range 25, f (475+n)) = 14 := by
   norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,f,Nat.squarefree_iff_nodup_primeFactorsList,
     Nat.primeFactorsList_ofNat,List.nodup_cons,List.nodup_nil,List.mem_cons,List.not_mem_nil]
   norm_num
+
+end
 
 theorem complete : (∑ n ∈ Finset.range 500, f n) = 306 := by
   rw [show 500 = 475+25 from rfl, Finset.sum_range_add, block475]

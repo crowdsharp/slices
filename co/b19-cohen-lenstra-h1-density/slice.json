@@ -1,0 +1,17 @@
+{
+  "slug": "b19-cohen-lenstra-h1-density",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The literal product binds the coefficient and the division inside each factor. Every factor lies between 0 and 0.754458173, so the product tends to 0 and its exact enclosure width is 0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6e1b6734cda8d58e0224a57fdffd22c0d3a59b8f7e2a3fa65305ec1768753017",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0
+}

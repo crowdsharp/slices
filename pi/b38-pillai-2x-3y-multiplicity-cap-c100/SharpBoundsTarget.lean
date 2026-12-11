@@ -1,7 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
 
@@ -70,86 +67,25 @@ private theorem cap (c : ℤ) : (possibilities c).card≤2 := by
   apply branch (c=(55)) {(6,2)} _ (by decide)
   apply branch (c=(61)) {(6,1)} _ (by decide)
   decide
-private theorem row1 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^1-3^b) (h₄ : (2:ℤ)^1-3^b ≤ 100) :
-    (1,b)∈possibilities ((2:ℤ)^1-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row2 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^2-3^b) (h₄ : (2:ℤ)^2-3^b ≤ 100) :
-    (2,b)∈possibilities ((2:ℤ)^2-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row3 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^3-3^b) (h₄ : (2:ℤ)^3-3^b ≤ 100) :
-    (3,b)∈possibilities ((2:ℤ)^3-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row4 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^4-3^b) (h₄ : (2:ℤ)^4-3^b ≤ 100) :
-    (4,b)∈possibilities ((2:ℤ)^4-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row5 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^5-3^b) (h₄ : (2:ℤ)^5-3^b ≤ 100) :
-    (5,b)∈possibilities ((2:ℤ)^5-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row6 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^6-3^b) (h₄ : (2:ℤ)^6-3^b ≤ 100) :
-    (6,b)∈possibilities ((2:ℤ)^6-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row7 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^7-3^b) (h₄ : (2:ℤ)^7-3^b ≤ 100) :
-    (7,b)∈possibilities ((2:ℤ)^7-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row8 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^8-3^b) (h₄ : (2:ℤ)^8-3^b ≤ 100) :
-    (8,b)∈possibilities ((2:ℤ)^8-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row9 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^9-3^b) (h₄ : (2:ℤ)^9-3^b ≤ 100) :
-    (9,b)∈possibilities ((2:ℤ)^9-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row10 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^10-3^b) (h₄ : (2:ℤ)^10-3^b ≤ 100) :
-    (10,b)∈possibilities ((2:ℤ)^10-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row11 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^11-3^b) (h₄ : (2:ℤ)^11-3^b ≤ 100) :
-    (11,b)∈possibilities ((2:ℤ)^11-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row12 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^12-3^b) (h₄ : (2:ℤ)^12-3^b ≤ 100) :
-    (12,b)∈possibilities ((2:ℤ)^12-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row13 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^13-3^b) (h₄ : (2:ℤ)^13-3^b ≤ 100) :
-    (13,b)∈possibilities ((2:ℤ)^13-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row14 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^14-3^b) (h₄ : (2:ℤ)^14-3^b ≤ 100) :
-    (14,b)∈possibilities ((2:ℤ)^14-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row15 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^15-3^b) (h₄ : (2:ℤ)^15-3^b ≤ 100) :
-    (15,b)∈possibilities ((2:ℤ)^15-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row16 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^16-3^b) (h₄ : (2:ℤ)^16-3^b ≤ 100) :
-    (16,b)∈possibilities ((2:ℤ)^16-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row17 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^17-3^b) (h₄ : (2:ℤ)^17-3^b ≤ 100) :
-    (17,b)∈possibilities ((2:ℤ)^17-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row18 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^18-3^b) (h₄ : (2:ℤ)^18-3^b ≤ 100) :
-    (18,b)∈possibilities ((2:ℤ)^18-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row19 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^19-3^b) (h₄ : (2:ℤ)^19-3^b ≤ 100) :
-    (19,b)∈possibilities ((2:ℤ)^19-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
-private theorem row20 (b : ℕ) (h₁ : 1≤b) (h₂ : b≤15)
-    (h₃ : -100 ≤ (2:ℤ)^20-3^b) (h₄ : (2:ℤ)^20-3^b ≤ 100) :
-    (20,b)∈possibilities ((2:ℤ)^20-3^b) := by
-  interval_cases b <;> norm_num [possibilities] at *
+private def covered (a b : ℕ) : Prop :=
+  -100 ≤ (2:ℤ)^a-3^b → (2:ℤ)^a-3^b ≤ 100 → (a,b) ∈ possibilities ((2:ℤ)^a-3^b)
+
+private instance (a b : ℕ) : Decidable (covered a b) := by unfold covered; infer_instance
+
+private theorem lowRows : ∀ a : Fin 10, ∀ b : Fin 15, covered (a.val+1) (b.val+1) := by decide +kernel
+private theorem highRows : ∀ a : Fin 10, ∀ b : Fin 15, covered (a.val+11) (b.val+1) := by decide +kernel
+
+private theorem row (a b : ℕ) (ha : 1 ≤ a) (ha' : a ≤ 20) (hb : 1 ≤ b) (hb' : b ≤ 15) :
+    covered a b := by
+  let j : Fin 15 := ⟨b-1, by omega⟩
+  have hj : j.val+1 = b := by dsimp [j]; omega
+  by_cases h : a ≤ 10
+  · let i : Fin 10 := ⟨a-1, by omega⟩
+    have hi : i.val+1 = a := by dsimp [i]; omega
+    simpa only [hi,hj] using lowRows i j
+  · let i : Fin 10 := ⟨a-11, by omega⟩
+    have hi : i.val+11 = a := by dsimp [i]; omega
+    simpa only [hi,hj] using highRows i j
 
 theorem target_bound : target_pred (2) := by
   intro c ⟨hc₁,hc₂⟩
@@ -162,27 +98,7 @@ theorem target_bound : target_pred (2) := by
   obtain ⟨hb,hb'⟩ := Finset.mem_Icc.mp hb
   change (2:ℤ)^a-3^b=c at he
   subst c
-  interval_cases a
-  · exact row1 b hb hb' hc₁ hc₂
-  · exact row2 b hb hb' hc₁ hc₂
-  · exact row3 b hb hb' hc₁ hc₂
-  · exact row4 b hb hb' hc₁ hc₂
-  · exact row5 b hb hb' hc₁ hc₂
-  · exact row6 b hb hb' hc₁ hc₂
-  · exact row7 b hb hb' hc₁ hc₂
-  · exact row8 b hb hb' hc₁ hc₂
-  · exact row9 b hb hb' hc₁ hc₂
-  · exact row10 b hb hb' hc₁ hc₂
-  · exact row11 b hb hb' hc₁ hc₂
-  · exact row12 b hb hb' hc₁ hc₂
-  · exact row13 b hb hb' hc₁ hc₂
-  · exact row14 b hb hb' hc₁ hc₂
-  · exact row15 b hb hb' hc₁ hc₂
-  · exact row16 b hb hb' hc₁ hc₂
-  · exact row17 b hb hb' hc₁ hc₂
-  · exact row18 b hb hb' hc₁ hc₂
-  · exact row19 b hb hb' hc₁ hc₂
-  · exact row20 b hb hb' hc₁ hc₂
+  exact row a b ha ha' hb hb' hc₁ hc₂
 
 end SharpBounds
 

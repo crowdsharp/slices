@@ -6,12 +6,6 @@
 
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 open Classical
 
@@ -45,13 +39,19 @@ private theorem count_table (N : ℕ) (hN : N ≤ 200) :
   · rintro ⟨⟨⟨hl, _⟩, hp⟩, hu⟩
     exact ⟨⟨hl, hu⟩, hp⟩
 
+private def certConstant : ℚ := 92377453/250000000
+
 private theorem row_bound (m k : ℕ) (hm : 0 < m) (hk : 0 < k)
-    (h : (m : ℝ) / 6 ≤ ∑ j ∈ Finset.range 24,
-      (0.369509812 * (m : ℝ) / (k : ℝ)) ^ j / (j.factorial : ℝ)) :
+    (h : (m : ℚ) / 6 ≤ ∑ j ∈ Finset.range 24,
+      (certConstant * (m : ℚ) / (k : ℚ)) ^ j / (j.factorial : ℚ)) :
     (k : ℝ) * Real.log ((m : ℝ) / 6) ≤ 0.369509812 * m := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-  have he := h.trans (Real.sum_le_exp_of_nonneg (by positivity : 0 ≤ 0.369509812 * (m : ℝ) / (k : ℝ)) 24)
+  have hReal := (Rat.cast_le (K := ℝ)).2 h
+  have hC : (certConstant : ℝ) = 0.369509812 := by norm_num [certConstant]
+  push_cast at hReal
+  rw [hC] at hReal
+  have he := hReal.trans (Real.sum_le_exp_of_nonneg (by positivity : 0 ≤ 0.369509812 * (m : ℝ) / (k : ℝ)) 24)
   have hl := Real.log_le_log (by positivity : (0 : ℝ) < m / 6) he
   rw [Real.log_exp] at hl
   simpa only [mul_comm (k : ℝ), div_mul_cancel₀ _ hk'.ne'] using mul_le_mul_of_nonneg_left hl hk'.le
@@ -62,82 +62,44 @@ private theorem certified_arrivals (m : ℕ) (hm : m = 20 ∨ 20 ≤ m ∧ m ∈
     simp only [primeTable, Finset.mem_insert, Finset.mem_singleton] at hm
     omega
   rcases hvals with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have hc : (primeTable.filter (· ≤ 20)).card = 3 := by decide
-    rw [hc]
-    apply row_bound 20 3 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 31)).card = 4 := by decide
-    rw [hc]
-    apply row_bound 31 4 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 37)).card = 5 := by decide
-    rw [hc]
-    apply row_bound 37 5 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 43)).card = 6 := by decide
-    rw [hc]
-    apply row_bound 43 6 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 61)).card = 7 := by decide
-    rw [hc]
-    apply row_bound 61 7 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 67)).card = 8 := by decide
-    rw [hc]
-    apply row_bound 67 8 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 73)).card = 9 := by decide
-    rw [hc]
-    apply row_bound 73 9 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 79)).card = 10 := by decide
-    rw [hc]
-    apply row_bound 79 10 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 97)).card = 11 := by decide
-    rw [hc]
-    apply row_bound 97 11 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 103)).card = 12 := by decide
-    rw [hc]
-    apply row_bound 103 12 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 109)).card = 13 := by decide
-    rw [hc]
-    apply row_bound 109 13 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 127)).card = 14 := by decide
-    rw [hc]
-    apply row_bound 127 14 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 139)).card = 15 := by decide
-    rw [hc]
-    apply row_bound 139 15 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 151)).card = 16 := by decide
-    rw [hc]
-    apply row_bound 151 16 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 157)).card = 17 := by decide
-    rw [hc]
-    apply row_bound 157 17 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 163)).card = 18 := by decide
-    rw [hc]
-    apply row_bound 163 18 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 181)).card = 19 := by decide
-    rw [hc]
-    apply row_bound 181 19 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 193)).card = 20 := by decide
-    rw [hc]
-    apply row_bound 193 20 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  · have hc : (primeTable.filter (· ≤ 199)).card = 21 := by decide
-    rw [hc]
-    apply row_bound 199 21 (by decide) (by decide)
-    norm_num [Finset.sum_range_succ, Nat.factorial]
+  · simpa only [show (primeTable.filter (· ≤ 20)).card = 3 by decide] using
+      row_bound 20 3 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 31)).card = 4 by decide] using
+      row_bound 31 4 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 37)).card = 5 by decide] using
+      row_bound 37 5 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 43)).card = 6 by decide] using
+      row_bound 43 6 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 61)).card = 7 by decide] using
+      row_bound 61 7 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 67)).card = 8 by decide] using
+      row_bound 67 8 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 73)).card = 9 by decide] using
+      row_bound 73 9 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 79)).card = 10 by decide] using
+      row_bound 79 10 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 97)).card = 11 by decide] using
+      row_bound 97 11 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 103)).card = 12 by decide] using
+      row_bound 103 12 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 109)).card = 13 by decide] using
+      row_bound 109 13 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 127)).card = 14 by decide] using
+      row_bound 127 14 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 139)).card = 15 by decide] using
+      row_bound 139 15 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 151)).card = 16 by decide] using
+      row_bound 151 16 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 157)).card = 17 by decide] using
+      row_bound 157 17 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 163)).card = 18 by decide] using
+      row_bound 163 18 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 181)).card = 19 by decide] using
+      row_bound 181 19 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 193)).card = 20 by decide] using
+      row_bound 193 20 (by decide) (by decide) (by decide +kernel)
+  · simpa only [show (primeTable.filter (· ≤ 199)).card = 21 by decide] using
+      row_bound 199 21 (by decide) (by decide) (by decide +kernel)
 
 theorem target_bound : target_pred 0.369509812 := by
   intro N hN
@@ -185,6 +147,7 @@ theorem target_bound : target_pred 0.369509812 := by
   apply (div_le_iff₀ hNp).1
   simpa only [mul_div_assoc] using hn.trans hrow
 
+set_option pp.fullNames true in
 #print axioms target_bound
 
 end SharpBounds
