@@ -1,8 +1,5 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.FactorisationProperties
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Basic.Real.Basic
 
@@ -630,123 +627,123 @@ theorem target_bound : target_pred (15) := by
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 1 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 1 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 1),
       show divisorTotal 1 1 = 1 from rfl]
-    exact record_1 m hm0 hm1
+    exact record_1 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 2 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 2 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 2),
       show divisorTotal 2 2 = 3 from rfl]
-    exact record_2 m hm0 hm1
+    exact record_2 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 4 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 4 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 4),
       show divisorTotal 4 4 = 7 from rfl]
-    exact record_4 m hm0 hm1
+    exact record_4 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 6 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 6 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 6),
       show divisorTotal 6 6 = 12 from rfl]
-    exact record_6 m hm0 hm1
+    exact record_6 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 12 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 12 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 12),
       show divisorTotal 12 12 = 28 from rfl]
-    exact record_12 m hm0 hm1
+    exact record_12 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 24 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 24 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 24),
       show divisorTotal 24 24 = 60 from rfl]
-    exact record_24 m hm0 hm1
+    exact record_24 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 36 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 36 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 36),
       show divisorTotal 36 36 = 91 from rfl]
-    exact record_36 m hm0 hm1
+    exact record_36 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 48 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 48 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 48),
       show divisorTotal 48 48 = 124 from rfl]
-    exact record_48 m hm0 hm1
+    exact record_48 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 60 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 60 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 60),
       show divisorTotal 60 60 = 168 from rfl]
-    exact record_60 m hm0 hm1
+    exact record_60 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 120 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 120 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 120),
       show divisorTotal 120 120 = 360 from rfl]
-    exact record_120 m hm0 hm1
+    exact record_120 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 180 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 180 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 180),
       show divisorTotal 180 180 = 546 from rfl]
-    exact record_180 m hm0 hm1
+    exact record_180 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 240 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 240 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 240),
       show divisorTotal 240 240 = 744 from rfl]
-    exact record_240 m hm0 hm1
+    exact record_240 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 360 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 360 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 360),
       show divisorTotal 360 360 = 1170 from rfl]
-    exact record_360 m hm0 hm1
+    exact record_360 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 720 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 720 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 720),
       show divisorTotal 720 720 = 2418 from rfl]
-    exact record_720 m hm0 hm1
+    exact record_720 m hm0 hm1'
   · rw [@Finset.mem_filter ℕ _ (fun _ => Classical.propDecidable _) _ _]
     refine ⟨by norm_num [mem_Icc], ?_⟩
     intro m hm
-    have hm0 := (mem_Icc.mp hm).1
-    have hm1 : m < 840 := by have h := (mem_Icc.mp hm).2; omega
+    obtain ⟨hm0, hm1⟩ := mem_Icc.mp hm
+    have hm1' : m < 840 := by omega
     rw [← divisorTotal_divisors hm0, ← divisorTotal_divisors (by decide : 0 < 840),
       show divisorTotal 840 840 = 2880 from rfl]
-    exact record_840 m hm0 hm1
+    exact record_840 m hm0 hm1'
 
 end SharpBounds
 
