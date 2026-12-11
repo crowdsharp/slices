@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T03:03:19Z",
-  "manifest_sha256": "c2d36dd14fd4fa64c10f289d71eb2244a2f965d59c9c6e959893f3a315258d99",
-  "slice_count": 10539,
+  "generated_at": "2026-12-11T03:11:49Z",
+  "manifest_sha256": "406f037f725a1143630500e3d73e029957da4e48e97a42cebec5a663b13ade21",
+  "slice_count": 10542,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -123127,7 +123127,7 @@
     },
     "b33-andrica-global-peak-p7-p11": {
       "rel_dir": "an/b33-andrica-global-peak-p7-p11",
-      "sha256": "b465fb09476ef9969534a13808b168d5c51cb69a9d1366013c0de440e3c7c8ea",
+      "sha256": "8e57c2ddc3c52b8aed94883b431fc75f2c27ab46d9812039143fceeffaa4f51a",
       "value_exact": "670874/1000000",
       "value_float": 0.670874,
       "value_display": "0.67087 (670874/1000000)",
@@ -123137,13 +123137,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 263,
-      "source_kb": 15.9,
+      "line_count": 255,
+      "source_kb": 15.1,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "None"
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Simplified reusable constant proof from 253 to 245 lines"
     },
     "b33-bunyakovsky-gcd-fixed-divisor-n2-n-41": {
       "rel_dir": "b3/b33-bunyakovsky-gcd-fixed-divisor-n2-n-41",
@@ -130807,7 +130807,7 @@
     },
     "b35-artin-base2-primitive-root-primes-le-100": {
       "rel_dir": "ar/b35-artin-base2-primitive-root-primes-le-100",
-      "sha256": "a9ab574455eac73df8cd86843ad58a3b115563bcf067aee1555897119e07e34a",
+      "sha256": "e8e0ff87c3d352dfe354a92282baf370ccbff76d0fc737c2563e0e2405cbd405",
       "value_exact": "12",
       "value_float": 12.0,
       "value_display": "12",
@@ -130817,13 +130817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 260,
-      "source_kb": 16.4,
+      "line_count": 228,
+      "source_kb": 15.4,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Simplified reusable constant proof from 250 to 218 lines"
     },
     "b35-average-distinct-prime-factors-le-100": {
       "rel_dir": "av/b35-average-distinct-prime-factors-le-100",
@@ -131104,6 +131104,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "ee5b38ce1",
       "notes": "Uses the finite Euler product for ζ(2), its value π²/6, and Mathlib's twenty-place upper bound on π to obtain a rational lower bound within 10⁻¹⁸ of 6/π²."
+    },
+    "b35-euler-zeta2-one-line-upper-1645": {
+      "rel_dir": "eu/b35-euler-zeta2-one-line-upper-1645",
+      "sha256": "8f0003754bfaa5c97ecf1d8847f9b669e868bb20ffa8bf7024a3cd3851b1560f",
+      "value_exact": "1644934066848226437/1000000000000000000",
+      "value_float": 1.6449340668482264,
+      "value_display": "1.64493",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Proved the locked predicate at 1644934066848226437/1000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b35-first-zeta-zero-gram-separation-gap": {
       "rel_dir": "b3/b35-first-zeta-zero-gram-separation-gap",
@@ -144105,6 +144125,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b38-zeta2-logarithmic-derivative-euler-97-lower": {
+      "rel_dir": "ze/b38-zeta2-logarithmic-derivative-euler-97-lower",
+      "sha256": "c615946bbe64d3b69580892e31f8d9fdf2dfc1c2b4f055f2a7e34d43507192e2",
+      "value_exact": "11201369/20000000",
+      "value_float": 0.56006845,
+      "value_display": "0.56007 (11201369/20000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 434,
+      "source_kb": 26.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Proved the locked predicate at 11201369/20000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b380-johnson-k4-edges-n10": {
       "rel_dir": "b3/b380-johnson-k4-edges-n10",
       "sha256": "9761803b8651bdadebee64440ef21f47d9915d77ba3ab95ab7b3319e1f37e299",
@@ -148227,7 +148267,7 @@
     },
     "b39-robin-ratio-post5040-window-10000-upper": {
       "rel_dir": "ro/b39-robin-ratio-post5040-window-10000-upper",
-      "sha256": "5ec4a654319cbbb6826beabec59f96a9290b8c3c6073da494a1cd45478fa3496",
+      "sha256": "6cb0f25be35fa393049c34a537a46b2366e77f2e4a2bf9c3d2436545c7319efa",
       "value_exact": "1739917/1000000",
       "value_float": 1.739917,
       "value_display": "1.739917",
@@ -148237,13 +148277,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 316,
-      "source_kb": 16.8,
+      "line_count": 314,
+      "source_kb": 16.6,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-07",
-      "git_commit": "de9aa11db",
-      "notes": "Split at 7560. Exact divisor-sum checks bound abundancy in both intervals. Rational logarithm certificates then prove the ceiling for every integer in the locked window. Uses the factorization checker from the CrowdSharp colossally abundant reduction donor."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Simplified reusable constant proof from 306 to 304 lines"
     },
     "b39-rubinstein-sarnak-mod4-log-weight-n1000": {
       "rel_dir": "b3/b39-rubinstein-sarnak-mod4-log-weight-n1000",
@@ -155664,6 +155704,26 @@
       "recorded_date": "2026-12-09",
       "git_commit": "0c4ccb8e0",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b45-bohr-landau-zeta-two-line-lower-pi2-15": {
+      "rel_dir": "bo/b45-bohr-landau-zeta-two-line-lower-pi2-15",
+      "sha256": "8d26cdc7cc95ef703f207273644ed5656fb1b2512f57d66320adadc1555dbfce",
+      "value_exact": "328986813369645287/500000000000000000",
+      "value_float": 0.6579736267392906,
+      "value_display": "0.65797",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Proved the locked predicate at 328986813369645287/500000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b45-catalan-odd-powers-min-gap-box50": {
       "rel_dir": "b4/b45-catalan-odd-powers-min-gap-box50",
@@ -198047,7 +198107,7 @@
     },
     "bregman-3regular-6x6-permanent-cap": {
       "rel_dir": "br/bregman-3regular-6x6-permanent-cap",
-      "sha256": "717adabc06e266b35f5aa656b46bbc838a990849a7bd61401a2ec898c430a374",
+      "sha256": "3d80d5307551b5065770d67e4233239fac4ca9ac47b9a82e920b5f7f7fc233cf",
       "value_exact": "36",
       "value_float": 36.0,
       "value_display": "36",
@@ -198057,13 +198117,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 262,
-      "source_kb": 16.8,
+      "line_count": 258,
+      "source_kb": 16.6,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2e9d52899",
+      "notes": "Simplified reusable constant proof from 252 to 248 lines"
     },
     "brenier-1d-monotone-rearrangement-gap": {
       "rel_dir": "br/brenier-1d-monotone-rearrangement-gap",
