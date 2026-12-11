@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:33:09Z",
-  "manifest_sha256": "33c0d2af3268363c5ce3c19b9fa0466f907b8a1226e34f7ba941f4de0fd46342",
-  "slice_count": 11854,
+  "generated_at": "2026-12-11T16:38:17Z",
+  "manifest_sha256": "6ef61013367e2fbeae0b45219fd2c2dc298e87a3a2fb4f9bf9bf143a67b77e9f",
+  "slice_count": 11855,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237084,6 +237084,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Formalizes the classical weighted Bombieri–Vinogradov level 1/2 for the exact real-cutoff lock. Reuses the verified weighted theorem underlying CrowdSharp record 31537. The endpoint transfer controls the real versus natural center by one per modulus, absorbs that discrepancy into the logarithmic saving, and covers the bounded initial range separately."
+    },
+    "b49-kissing-d8-exact-upper": {
+      "rel_dir": "ki/b49-kissing-d8-exact-upper",
+      "sha256": "2f807ab11f8b396a5672974af44ff6dd3394949f8ef4b6567f094b385033e2e1",
+      "value_exact": "240",
+      "value_float": 240.0,
+      "value_display": "240",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1340,
+      "source_kb": 62.4,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Adapted from Alejandro Zarco's kissing-number-8 (Apache-2.0), source tree 2ada7108fbcd802e16f80225fd3b1000c1b12188, https://github.com/alejandrozarco/kissing-number-8. Adapted the certified bound to the locked coordinate predicate. Checked in Lean 4.36.0 with standard axioms. Apache-2.0 license included in the Lean file."
     }
   },
   "summit_slices": {
