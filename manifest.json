@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:49:23Z",
-  "manifest_sha256": "12d2fa46760b01c8922552b8bbf22bac155b973ebec18cbcd433cd87a4471ee6",
-  "slice_count": 12053,
+  "generated_at": "2026-12-11T22:51:28Z",
+  "manifest_sha256": "32f30ff8ab4024799ca4847efa19d639d5773b4221741e04f64e38a1305fa14a",
+  "slice_count": 12064,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -241064,6 +241064,226 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 4/15 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b52-erdos-mordell-const": {
+      "rel_dir": "er/b52-erdos-mordell-const",
+      "sha256": "5cf71b050d1d1522709be00a73060cc79ae85736240ff2832dc58647ac3f4e1e",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 175,
+      "source_kb": 11.23,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b61-bertrand-postulate-ratio": {
+      "rel_dir": "be/b61-bertrand-postulate-ratio",
+      "sha256": "77b245b833922d3af34a77e755c91815a7d403a2d8f170c5fc39ec7763f05a8c",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.78,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b83-heat-kernel-1d-norm": {
+      "rel_dir": "he/b83-heat-kernel-1d-norm",
+      "sha256": "cc1e6eff04aa1008a940617e57d167e55545f6270014429112b9552e69a8f2f9",
+      "value_exact": "141047395886939/500000000000000",
+      "value_float": 0.282094791773878,
+      "value_display": "0.282094791773878",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-gagliardo-nirenberg-1d": {
+      "rel_dir": "ga/b83-gagliardo-nirenberg-1d",
+      "sha256": "3b4b9aecc9278c0946c6b5064eb326df94761d70db3628584caf15d86be053c0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.92,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-cfl-heat-2d": {
+      "rel_dir": "cf/b83-cfl-heat-2d",
+      "sha256": "3eaca765cb3ca2ea24e816205da8c10a8195855e203daac7726e30c10e484ab1",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "0.25 (1/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.17,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-cfl-advection-1d": {
+      "rel_dir": "cf/b83-cfl-advection-1d",
+      "sha256": "fbf08d83239124b1623dd5553c65912a491ed53be44ac6eff70a852f724cfb7e",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.17,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-green-laplace-3d": {
+      "rel_dir": "gr/b83-green-laplace-3d",
+      "sha256": "dea36034cb1e4416c0aadfe5112dc8f44a65956803196c7a8502d0b1897b1cb2",
+      "value_exact": "79577471545947/1000000000000000",
+      "value_float": 0.079577471545947,
+      "value_display": "0.079577471545947",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.26,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-green-laplace-2d": {
+      "rel_dir": "gr/b83-green-laplace-2d",
+      "sha256": "2947e7d7e51c2f21a228ee9e617d4e2e1ae2731238cf4aad27dcfbad18ec9761",
+      "value_exact": "31830988618379/200000000000000",
+      "value_float": 0.159154943091895,
+      "value_display": "0.159154943091895",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-cfl-heat-1d": {
+      "rel_dir": "cf/b83-cfl-heat-1d",
+      "sha256": "324fd01e7a49990895cc92293d7c81650ac7309dc6fb4ef8e5977365bea52368",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-heat-kernel-2d-norm": {
+      "rel_dir": "he/b83-heat-kernel-2d-norm",
+      "sha256": "f2e5654e7227e1a28322f7a88d9e9eb48e04ccb622b31bd7c4a1fa54bc99aa52",
+      "value_exact": "79577471545947/1000000000000000",
+      "value_float": 0.079577471545947,
+      "value_display": "0.079577471545947",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b83-rankine-hugoniot-burgers": {
+      "rel_dir": "ra/b83-rankine-hugoniot-burgers",
+      "sha256": "4be82be2f7f85d9aa79a36a57d50f105801c0da85d41ab0ef229fd09a3d3ac7b",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
