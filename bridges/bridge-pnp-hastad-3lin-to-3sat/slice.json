@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-pnp-hastad-3lin-to-3sat",
+  "item_kind": "bridge",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "30f487786826d59c24978e5a91d923bc015e9a4c49fca1d6f339577953c0a218",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

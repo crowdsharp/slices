@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-pnp-khrapchenko-to-parity-formula",
+  "item_kind": "bridge",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d1ba1e4a43813ad868d56d936cde543eac916d9c0064cc1ff438a176871123b9",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
