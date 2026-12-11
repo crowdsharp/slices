@@ -6,13 +6,6 @@
 
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
 
 namespace SharpBounds
 
@@ -174,8 +167,7 @@ theorem target_bound : target_pred (1/2) := by
     · rw [div_div]
       simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, one_div, upperErr, lowerErr] at hL hU ⊢
       exact hU
-    · simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, one_div, upperErr, lowerErr] at hN ⊢
-      exact hN
+    · simpa only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, one_div, upperErr, lowerErr] using hN
 
 #print axioms target_bound
 

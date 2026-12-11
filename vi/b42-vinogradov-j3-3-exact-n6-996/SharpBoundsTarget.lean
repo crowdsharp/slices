@@ -1,6 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.NormNum
 
@@ -29,6 +27,9 @@ private theorem sumBox (n : ℕ) (f : ℕ → ℕ) :
 
 private def fiber (u1 u2 u3 : ℕ) : ℕ :=
   prefixSum (fun ya => prefixSum (fun yb => prefixSum (fun yc => if u1 = ya + yb + yc ∧ u2 = ya ^ 2 + yb ^ 2 + yc ^ 2 ∧ u3 = ya ^ 3 + yb ^ 3 + yc ^ 3 then 1 else 0) 6) 6) 6
+
+private def tripleFiber (a b c : ℕ) : ℕ :=
+  fiber (a+b+c) (a^2+b^2+c^2) (a^3+b^3+c^3)
 
 private theorem joinRows (f : ℕ → ℕ) (v1 v2 v3 v4 v5 v6 : ℕ)
     (h1 : f 1 = v1) (h2 : f 2 = v2) (h3 : f 3 = v3) (h4 : f 4 = v4) (h5 : f 5 = v5) (h6 : f 6 = v6) : prefixSum f 6 = v1 + v2 + v3 + v4 + v5 + v6 := by
@@ -90,98 +91,98 @@ private theorem hits16_88_496 : fiber 16 88 496 = 3 := by rfl
 private theorem hits17_97_557 : fiber 17 97 557 = 3 := by rfl
 private theorem hits18_108_648 : fiber 18 108 648 = 1 := by rfl
 attribute [local irreducible] fiber
-private theorem row_1_1 : prefixSum (fun c => fiber (1 + 1 + c) (1 ^ 2 + 1 ^ 2 + c ^ 2) (1 ^ 3 + 1 ^ 3 + c ^ 3)) 6 = 16 := by
-  exact joinRows (fun c => fiber (1 + 1 + c) (1 ^ 2 + 1 ^ 2 + c ^ 2) (1 ^ 3 + 1 ^ 3 + c ^ 3)) 1 3 3 3 3 3 hits3_3_3 hits4_6_10 hits5_11_29 hits6_18_66 hits7_27_127 hits8_38_218
-private theorem row_1_2 : prefixSum (fun c => fiber (1 + 2 + c) (1 ^ 2 + 2 ^ 2 + c ^ 2) (1 ^ 3 + 2 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (1 + 2 + c) (1 ^ 2 + 2 ^ 2 + c ^ 2) (1 ^ 3 + 2 ^ 3 + c ^ 3)) 3 3 6 6 6 6 hits4_6_10 hits5_9_17 hits6_14_36 hits7_21_73 hits8_30_134 hits9_41_225
-private theorem row_1_3 : prefixSum (fun c => fiber (1 + 3 + c) (1 ^ 2 + 3 ^ 2 + c ^ 2) (1 ^ 3 + 3 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (1 + 3 + c) (1 ^ 2 + 3 ^ 2 + c ^ 2) (1 ^ 3 + 3 ^ 3 + c ^ 3)) 3 6 3 6 6 6 hits5_11_29 hits6_14_36 hits7_19_55 hits8_26_92 hits9_35_153 hits10_46_244
-private theorem row_1_4 : prefixSum (fun c => fiber (1 + 4 + c) (1 ^ 2 + 4 ^ 2 + c ^ 2) (1 ^ 3 + 4 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (1 + 4 + c) (1 ^ 2 + 4 ^ 2 + c ^ 2) (1 ^ 3 + 4 ^ 3 + c ^ 3)) 3 6 6 3 6 6 hits6_18_66 hits7_21_73 hits8_26_92 hits9_33_129 hits10_42_190 hits11_53_281
-private theorem row_1_5 : prefixSum (fun c => fiber (1 + 5 + c) (1 ^ 2 + 5 ^ 2 + c ^ 2) (1 ^ 3 + 5 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (1 + 5 + c) (1 ^ 2 + 5 ^ 2 + c ^ 2) (1 ^ 3 + 5 ^ 3 + c ^ 3)) 3 6 6 6 3 6 hits7_27_127 hits8_30_134 hits9_35_153 hits10_42_190 hits11_51_251 hits12_62_342
-private theorem row_1_6 : prefixSum (fun c => fiber (1 + 6 + c) (1 ^ 2 + 6 ^ 2 + c ^ 2) (1 ^ 3 + 6 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (1 + 6 + c) (1 ^ 2 + 6 ^ 2 + c ^ 2) (1 ^ 3 + 6 ^ 3 + c ^ 3)) 3 6 6 6 6 3 hits8_38_218 hits9_41_225 hits10_46_244 hits11_53_281 hits12_62_342 hits13_73_433
-private theorem row_2_1 : prefixSum (fun c => fiber (2 + 1 + c) (2 ^ 2 + 1 ^ 2 + c ^ 2) (2 ^ 3 + 1 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (2 + 1 + c) (2 ^ 2 + 1 ^ 2 + c ^ 2) (2 ^ 3 + 1 ^ 3 + c ^ 3)) 3 3 6 6 6 6 hits4_6_10 hits5_9_17 hits6_14_36 hits7_21_73 hits8_30_134 hits9_41_225
-private theorem row_2_2 : prefixSum (fun c => fiber (2 + 2 + c) (2 ^ 2 + 2 ^ 2 + c ^ 2) (2 ^ 3 + 2 ^ 3 + c ^ 3)) 6 = 16 := by
-  exact joinRows (fun c => fiber (2 + 2 + c) (2 ^ 2 + 2 ^ 2 + c ^ 2) (2 ^ 3 + 2 ^ 3 + c ^ 3)) 3 1 3 3 3 3 hits5_9_17 hits6_12_24 hits7_17_43 hits8_24_80 hits9_33_141 hits10_44_232
-private theorem row_2_3 : prefixSum (fun c => fiber (2 + 3 + c) (2 ^ 2 + 3 ^ 2 + c ^ 2) (2 ^ 3 + 3 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (2 + 3 + c) (2 ^ 2 + 3 ^ 2 + c ^ 2) (2 ^ 3 + 3 ^ 3 + c ^ 3)) 6 3 3 6 6 6 hits6_14_36 hits7_17_43 hits8_22_62 hits9_29_99 hits10_38_160 hits11_49_251
-private theorem row_2_4 : prefixSum (fun c => fiber (2 + 4 + c) (2 ^ 2 + 4 ^ 2 + c ^ 2) (2 ^ 3 + 4 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (2 + 4 + c) (2 ^ 2 + 4 ^ 2 + c ^ 2) (2 ^ 3 + 4 ^ 3 + c ^ 3)) 6 3 6 3 6 6 hits7_21_73 hits8_24_80 hits9_29_99 hits10_36_136 hits11_45_197 hits12_56_288
-private theorem row_2_5 : prefixSum (fun c => fiber (2 + 5 + c) (2 ^ 2 + 5 ^ 2 + c ^ 2) (2 ^ 3 + 5 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (2 + 5 + c) (2 ^ 2 + 5 ^ 2 + c ^ 2) (2 ^ 3 + 5 ^ 3 + c ^ 3)) 6 3 6 6 3 6 hits8_30_134 hits9_33_141 hits10_38_160 hits11_45_197 hits12_54_258 hits13_65_349
-private theorem row_2_6 : prefixSum (fun c => fiber (2 + 6 + c) (2 ^ 2 + 6 ^ 2 + c ^ 2) (2 ^ 3 + 6 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (2 + 6 + c) (2 ^ 2 + 6 ^ 2 + c ^ 2) (2 ^ 3 + 6 ^ 3 + c ^ 3)) 6 3 6 6 6 3 hits9_41_225 hits10_44_232 hits11_49_251 hits12_56_288 hits13_65_349 hits14_76_440
-private theorem row_3_1 : prefixSum (fun c => fiber (3 + 1 + c) (3 ^ 2 + 1 ^ 2 + c ^ 2) (3 ^ 3 + 1 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (3 + 1 + c) (3 ^ 2 + 1 ^ 2 + c ^ 2) (3 ^ 3 + 1 ^ 3 + c ^ 3)) 3 6 3 6 6 6 hits5_11_29 hits6_14_36 hits7_19_55 hits8_26_92 hits9_35_153 hits10_46_244
-private theorem row_3_2 : prefixSum (fun c => fiber (3 + 2 + c) (3 ^ 2 + 2 ^ 2 + c ^ 2) (3 ^ 3 + 2 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (3 + 2 + c) (3 ^ 2 + 2 ^ 2 + c ^ 2) (3 ^ 3 + 2 ^ 3 + c ^ 3)) 6 3 3 6 6 6 hits6_14_36 hits7_17_43 hits8_22_62 hits9_29_99 hits10_38_160 hits11_49_251
-private theorem row_3_3 : prefixSum (fun c => fiber (3 + 3 + c) (3 ^ 2 + 3 ^ 2 + c ^ 2) (3 ^ 3 + 3 ^ 3 + c ^ 3)) 6 = 16 := by
-  exact joinRows (fun c => fiber (3 + 3 + c) (3 ^ 2 + 3 ^ 2 + c ^ 2) (3 ^ 3 + 3 ^ 3 + c ^ 3)) 3 3 1 3 3 3 hits7_19_55 hits8_22_62 hits9_27_81 hits10_34_118 hits11_43_179 hits12_54_270
-private theorem row_3_4 : prefixSum (fun c => fiber (3 + 4 + c) (3 ^ 2 + 4 ^ 2 + c ^ 2) (3 ^ 3 + 4 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (3 + 4 + c) (3 ^ 2 + 4 ^ 2 + c ^ 2) (3 ^ 3 + 4 ^ 3 + c ^ 3)) 6 6 3 3 6 6 hits8_26_92 hits9_29_99 hits10_34_118 hits11_41_155 hits12_50_216 hits13_61_307
-private theorem row_3_5 : prefixSum (fun c => fiber (3 + 5 + c) (3 ^ 2 + 5 ^ 2 + c ^ 2) (3 ^ 3 + 5 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (3 + 5 + c) (3 ^ 2 + 5 ^ 2 + c ^ 2) (3 ^ 3 + 5 ^ 3 + c ^ 3)) 6 6 3 6 3 6 hits9_35_153 hits10_38_160 hits11_43_179 hits12_50_216 hits13_59_277 hits14_70_368
-private theorem row_3_6 : prefixSum (fun c => fiber (3 + 6 + c) (3 ^ 2 + 6 ^ 2 + c ^ 2) (3 ^ 3 + 6 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (3 + 6 + c) (3 ^ 2 + 6 ^ 2 + c ^ 2) (3 ^ 3 + 6 ^ 3 + c ^ 3)) 6 6 3 6 6 3 hits10_46_244 hits11_49_251 hits12_54_270 hits13_61_307 hits14_70_368 hits15_81_459
-private theorem row_4_1 : prefixSum (fun c => fiber (4 + 1 + c) (4 ^ 2 + 1 ^ 2 + c ^ 2) (4 ^ 3 + 1 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (4 + 1 + c) (4 ^ 2 + 1 ^ 2 + c ^ 2) (4 ^ 3 + 1 ^ 3 + c ^ 3)) 3 6 6 3 6 6 hits6_18_66 hits7_21_73 hits8_26_92 hits9_33_129 hits10_42_190 hits11_53_281
-private theorem row_4_2 : prefixSum (fun c => fiber (4 + 2 + c) (4 ^ 2 + 2 ^ 2 + c ^ 2) (4 ^ 3 + 2 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (4 + 2 + c) (4 ^ 2 + 2 ^ 2 + c ^ 2) (4 ^ 3 + 2 ^ 3 + c ^ 3)) 6 3 6 3 6 6 hits7_21_73 hits8_24_80 hits9_29_99 hits10_36_136 hits11_45_197 hits12_56_288
-private theorem row_4_3 : prefixSum (fun c => fiber (4 + 3 + c) (4 ^ 2 + 3 ^ 2 + c ^ 2) (4 ^ 3 + 3 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (4 + 3 + c) (4 ^ 2 + 3 ^ 2 + c ^ 2) (4 ^ 3 + 3 ^ 3 + c ^ 3)) 6 6 3 3 6 6 hits8_26_92 hits9_29_99 hits10_34_118 hits11_41_155 hits12_50_216 hits13_61_307
-private theorem row_4_4 : prefixSum (fun c => fiber (4 + 4 + c) (4 ^ 2 + 4 ^ 2 + c ^ 2) (4 ^ 3 + 4 ^ 3 + c ^ 3)) 6 = 16 := by
-  exact joinRows (fun c => fiber (4 + 4 + c) (4 ^ 2 + 4 ^ 2 + c ^ 2) (4 ^ 3 + 4 ^ 3 + c ^ 3)) 3 3 3 1 3 3 hits9_33_129 hits10_36_136 hits11_41_155 hits12_48_192 hits13_57_253 hits14_68_344
-private theorem row_4_5 : prefixSum (fun c => fiber (4 + 5 + c) (4 ^ 2 + 5 ^ 2 + c ^ 2) (4 ^ 3 + 5 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (4 + 5 + c) (4 ^ 2 + 5 ^ 2 + c ^ 2) (4 ^ 3 + 5 ^ 3 + c ^ 3)) 6 6 6 3 3 6 hits10_42_190 hits11_45_197 hits12_50_216 hits13_57_253 hits14_66_314 hits15_77_405
-private theorem row_4_6 : prefixSum (fun c => fiber (4 + 6 + c) (4 ^ 2 + 6 ^ 2 + c ^ 2) (4 ^ 3 + 6 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (4 + 6 + c) (4 ^ 2 + 6 ^ 2 + c ^ 2) (4 ^ 3 + 6 ^ 3 + c ^ 3)) 6 6 6 3 6 3 hits11_53_281 hits12_56_288 hits13_61_307 hits14_68_344 hits15_77_405 hits16_88_496
-private theorem row_5_1 : prefixSum (fun c => fiber (5 + 1 + c) (5 ^ 2 + 1 ^ 2 + c ^ 2) (5 ^ 3 + 1 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (5 + 1 + c) (5 ^ 2 + 1 ^ 2 + c ^ 2) (5 ^ 3 + 1 ^ 3 + c ^ 3)) 3 6 6 6 3 6 hits7_27_127 hits8_30_134 hits9_35_153 hits10_42_190 hits11_51_251 hits12_62_342
-private theorem row_5_2 : prefixSum (fun c => fiber (5 + 2 + c) (5 ^ 2 + 2 ^ 2 + c ^ 2) (5 ^ 3 + 2 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (5 + 2 + c) (5 ^ 2 + 2 ^ 2 + c ^ 2) (5 ^ 3 + 2 ^ 3 + c ^ 3)) 6 3 6 6 3 6 hits8_30_134 hits9_33_141 hits10_38_160 hits11_45_197 hits12_54_258 hits13_65_349
-private theorem row_5_3 : prefixSum (fun c => fiber (5 + 3 + c) (5 ^ 2 + 3 ^ 2 + c ^ 2) (5 ^ 3 + 3 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (5 + 3 + c) (5 ^ 2 + 3 ^ 2 + c ^ 2) (5 ^ 3 + 3 ^ 3 + c ^ 3)) 6 6 3 6 3 6 hits9_35_153 hits10_38_160 hits11_43_179 hits12_50_216 hits13_59_277 hits14_70_368
-private theorem row_5_4 : prefixSum (fun c => fiber (5 + 4 + c) (5 ^ 2 + 4 ^ 2 + c ^ 2) (5 ^ 3 + 4 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (5 + 4 + c) (5 ^ 2 + 4 ^ 2 + c ^ 2) (5 ^ 3 + 4 ^ 3 + c ^ 3)) 6 6 6 3 3 6 hits10_42_190 hits11_45_197 hits12_50_216 hits13_57_253 hits14_66_314 hits15_77_405
-private theorem row_5_5 : prefixSum (fun c => fiber (5 + 5 + c) (5 ^ 2 + 5 ^ 2 + c ^ 2) (5 ^ 3 + 5 ^ 3 + c ^ 3)) 6 = 16 := by
-  exact joinRows (fun c => fiber (5 + 5 + c) (5 ^ 2 + 5 ^ 2 + c ^ 2) (5 ^ 3 + 5 ^ 3 + c ^ 3)) 3 3 3 3 1 3 hits11_51_251 hits12_54_258 hits13_59_277 hits14_66_314 hits15_75_375 hits16_86_466
-private theorem row_5_6 : prefixSum (fun c => fiber (5 + 6 + c) (5 ^ 2 + 6 ^ 2 + c ^ 2) (5 ^ 3 + 6 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (5 + 6 + c) (5 ^ 2 + 6 ^ 2 + c ^ 2) (5 ^ 3 + 6 ^ 3 + c ^ 3)) 6 6 6 6 3 3 hits12_62_342 hits13_65_349 hits14_70_368 hits15_77_405 hits16_86_466 hits17_97_557
-private theorem row_6_1 : prefixSum (fun c => fiber (6 + 1 + c) (6 ^ 2 + 1 ^ 2 + c ^ 2) (6 ^ 3 + 1 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (6 + 1 + c) (6 ^ 2 + 1 ^ 2 + c ^ 2) (6 ^ 3 + 1 ^ 3 + c ^ 3)) 3 6 6 6 6 3 hits8_38_218 hits9_41_225 hits10_46_244 hits11_53_281 hits12_62_342 hits13_73_433
-private theorem row_6_2 : prefixSum (fun c => fiber (6 + 2 + c) (6 ^ 2 + 2 ^ 2 + c ^ 2) (6 ^ 3 + 2 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (6 + 2 + c) (6 ^ 2 + 2 ^ 2 + c ^ 2) (6 ^ 3 + 2 ^ 3 + c ^ 3)) 6 3 6 6 6 3 hits9_41_225 hits10_44_232 hits11_49_251 hits12_56_288 hits13_65_349 hits14_76_440
-private theorem row_6_3 : prefixSum (fun c => fiber (6 + 3 + c) (6 ^ 2 + 3 ^ 2 + c ^ 2) (6 ^ 3 + 3 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (6 + 3 + c) (6 ^ 2 + 3 ^ 2 + c ^ 2) (6 ^ 3 + 3 ^ 3 + c ^ 3)) 6 6 3 6 6 3 hits10_46_244 hits11_49_251 hits12_54_270 hits13_61_307 hits14_70_368 hits15_81_459
-private theorem row_6_4 : prefixSum (fun c => fiber (6 + 4 + c) (6 ^ 2 + 4 ^ 2 + c ^ 2) (6 ^ 3 + 4 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (6 + 4 + c) (6 ^ 2 + 4 ^ 2 + c ^ 2) (6 ^ 3 + 4 ^ 3 + c ^ 3)) 6 6 6 3 6 3 hits11_53_281 hits12_56_288 hits13_61_307 hits14_68_344 hits15_77_405 hits16_88_496
-private theorem row_6_5 : prefixSum (fun c => fiber (6 + 5 + c) (6 ^ 2 + 5 ^ 2 + c ^ 2) (6 ^ 3 + 5 ^ 3 + c ^ 3)) 6 = 30 := by
-  exact joinRows (fun c => fiber (6 + 5 + c) (6 ^ 2 + 5 ^ 2 + c ^ 2) (6 ^ 3 + 5 ^ 3 + c ^ 3)) 6 6 6 6 3 3 hits12_62_342 hits13_65_349 hits14_70_368 hits15_77_405 hits16_86_466 hits17_97_557
-private theorem row_6_6 : prefixSum (fun c => fiber (6 + 6 + c) (6 ^ 2 + 6 ^ 2 + c ^ 2) (6 ^ 3 + 6 ^ 3 + c ^ 3)) 6 = 16 := by
-  exact joinRows (fun c => fiber (6 + 6 + c) (6 ^ 2 + 6 ^ 2 + c ^ 2) (6 ^ 3 + 6 ^ 3 + c ^ 3)) 3 3 3 3 3 1 hits13_73_433 hits14_76_440 hits15_81_459 hits16_88_496 hits17_97_557 hits18_108_648
-private theorem row_1 : prefixSum (fun b => prefixSum (fun c => fiber (1 + b + c) (1 ^ 2 + b ^ 2 + c ^ 2) (1 ^ 3 + b ^ 3 + c ^ 3)) 6) 6 = 166 := by
-  exact joinRows (fun b => prefixSum (fun c => fiber (1 + b + c) (1 ^ 2 + b ^ 2 + c ^ 2) (1 ^ 3 + b ^ 3 + c ^ 3)) 6) 16 30 30 30 30 30 row_1_1 row_1_2 row_1_3 row_1_4 row_1_5 row_1_6
-private theorem row_2 : prefixSum (fun b => prefixSum (fun c => fiber (2 + b + c) (2 ^ 2 + b ^ 2 + c ^ 2) (2 ^ 3 + b ^ 3 + c ^ 3)) 6) 6 = 166 := by
-  exact joinRows (fun b => prefixSum (fun c => fiber (2 + b + c) (2 ^ 2 + b ^ 2 + c ^ 2) (2 ^ 3 + b ^ 3 + c ^ 3)) 6) 30 16 30 30 30 30 row_2_1 row_2_2 row_2_3 row_2_4 row_2_5 row_2_6
-private theorem row_3 : prefixSum (fun b => prefixSum (fun c => fiber (3 + b + c) (3 ^ 2 + b ^ 2 + c ^ 2) (3 ^ 3 + b ^ 3 + c ^ 3)) 6) 6 = 166 := by
-  exact joinRows (fun b => prefixSum (fun c => fiber (3 + b + c) (3 ^ 2 + b ^ 2 + c ^ 2) (3 ^ 3 + b ^ 3 + c ^ 3)) 6) 30 30 16 30 30 30 row_3_1 row_3_2 row_3_3 row_3_4 row_3_5 row_3_6
-private theorem row_4 : prefixSum (fun b => prefixSum (fun c => fiber (4 + b + c) (4 ^ 2 + b ^ 2 + c ^ 2) (4 ^ 3 + b ^ 3 + c ^ 3)) 6) 6 = 166 := by
-  exact joinRows (fun b => prefixSum (fun c => fiber (4 + b + c) (4 ^ 2 + b ^ 2 + c ^ 2) (4 ^ 3 + b ^ 3 + c ^ 3)) 6) 30 30 30 16 30 30 row_4_1 row_4_2 row_4_3 row_4_4 row_4_5 row_4_6
-private theorem row_5 : prefixSum (fun b => prefixSum (fun c => fiber (5 + b + c) (5 ^ 2 + b ^ 2 + c ^ 2) (5 ^ 3 + b ^ 3 + c ^ 3)) 6) 6 = 166 := by
-  exact joinRows (fun b => prefixSum (fun c => fiber (5 + b + c) (5 ^ 2 + b ^ 2 + c ^ 2) (5 ^ 3 + b ^ 3 + c ^ 3)) 6) 30 30 30 30 16 30 row_5_1 row_5_2 row_5_3 row_5_4 row_5_5 row_5_6
-private theorem row_6 : prefixSum (fun b => prefixSum (fun c => fiber (6 + b + c) (6 ^ 2 + b ^ 2 + c ^ 2) (6 ^ 3 + b ^ 3 + c ^ 3)) 6) 6 = 166 := by
-  exact joinRows (fun b => prefixSum (fun c => fiber (6 + b + c) (6 ^ 2 + b ^ 2 + c ^ 2) (6 ^ 3 + b ^ 3 + c ^ 3)) 6) 30 30 30 30 30 16 row_6_1 row_6_2 row_6_3 row_6_4 row_6_5 row_6_6
-private theorem row : prefixSum (fun a => prefixSum (fun b => prefixSum (fun c => fiber (a + b + c) (a ^ 2 + b ^ 2 + c ^ 2) (a ^ 3 + b ^ 3 + c ^ 3)) 6) 6) 6 = 996 := by
-  exact joinRows (fun a => prefixSum (fun b => prefixSum (fun c => fiber (a + b + c) (a ^ 2 + b ^ 2 + c ^ 2) (a ^ 3 + b ^ 3 + c ^ 3)) 6) 6) 166 166 166 166 166 166 row_1 row_2 row_3 row_4 row_5 row_6
+private theorem row_1_1 : prefixSum (tripleFiber 1 1) 6 = 16 := by
+  exact joinRows (tripleFiber 1 1) 1 3 3 3 3 3 hits3_3_3 hits4_6_10 hits5_11_29 hits6_18_66 hits7_27_127 hits8_38_218
+private theorem row_1_2 : prefixSum (tripleFiber 1 2) 6 = 30 := by
+  exact joinRows (tripleFiber 1 2) 3 3 6 6 6 6 hits4_6_10 hits5_9_17 hits6_14_36 hits7_21_73 hits8_30_134 hits9_41_225
+private theorem row_1_3 : prefixSum (tripleFiber 1 3) 6 = 30 := by
+  exact joinRows (tripleFiber 1 3) 3 6 3 6 6 6 hits5_11_29 hits6_14_36 hits7_19_55 hits8_26_92 hits9_35_153 hits10_46_244
+private theorem row_1_4 : prefixSum (tripleFiber 1 4) 6 = 30 := by
+  exact joinRows (tripleFiber 1 4) 3 6 6 3 6 6 hits6_18_66 hits7_21_73 hits8_26_92 hits9_33_129 hits10_42_190 hits11_53_281
+private theorem row_1_5 : prefixSum (tripleFiber 1 5) 6 = 30 := by
+  exact joinRows (tripleFiber 1 5) 3 6 6 6 3 6 hits7_27_127 hits8_30_134 hits9_35_153 hits10_42_190 hits11_51_251 hits12_62_342
+private theorem row_1_6 : prefixSum (tripleFiber 1 6) 6 = 30 := by
+  exact joinRows (tripleFiber 1 6) 3 6 6 6 6 3 hits8_38_218 hits9_41_225 hits10_46_244 hits11_53_281 hits12_62_342 hits13_73_433
+private theorem row_2_1 : prefixSum (tripleFiber 2 1) 6 = 30 := by
+  exact joinRows (tripleFiber 2 1) 3 3 6 6 6 6 hits4_6_10 hits5_9_17 hits6_14_36 hits7_21_73 hits8_30_134 hits9_41_225
+private theorem row_2_2 : prefixSum (tripleFiber 2 2) 6 = 16 := by
+  exact joinRows (tripleFiber 2 2) 3 1 3 3 3 3 hits5_9_17 hits6_12_24 hits7_17_43 hits8_24_80 hits9_33_141 hits10_44_232
+private theorem row_2_3 : prefixSum (tripleFiber 2 3) 6 = 30 := by
+  exact joinRows (tripleFiber 2 3) 6 3 3 6 6 6 hits6_14_36 hits7_17_43 hits8_22_62 hits9_29_99 hits10_38_160 hits11_49_251
+private theorem row_2_4 : prefixSum (tripleFiber 2 4) 6 = 30 := by
+  exact joinRows (tripleFiber 2 4) 6 3 6 3 6 6 hits7_21_73 hits8_24_80 hits9_29_99 hits10_36_136 hits11_45_197 hits12_56_288
+private theorem row_2_5 : prefixSum (tripleFiber 2 5) 6 = 30 := by
+  exact joinRows (tripleFiber 2 5) 6 3 6 6 3 6 hits8_30_134 hits9_33_141 hits10_38_160 hits11_45_197 hits12_54_258 hits13_65_349
+private theorem row_2_6 : prefixSum (tripleFiber 2 6) 6 = 30 := by
+  exact joinRows (tripleFiber 2 6) 6 3 6 6 6 3 hits9_41_225 hits10_44_232 hits11_49_251 hits12_56_288 hits13_65_349 hits14_76_440
+private theorem row_3_1 : prefixSum (tripleFiber 3 1) 6 = 30 := by
+  exact joinRows (tripleFiber 3 1) 3 6 3 6 6 6 hits5_11_29 hits6_14_36 hits7_19_55 hits8_26_92 hits9_35_153 hits10_46_244
+private theorem row_3_2 : prefixSum (tripleFiber 3 2) 6 = 30 := by
+  exact joinRows (tripleFiber 3 2) 6 3 3 6 6 6 hits6_14_36 hits7_17_43 hits8_22_62 hits9_29_99 hits10_38_160 hits11_49_251
+private theorem row_3_3 : prefixSum (tripleFiber 3 3) 6 = 16 := by
+  exact joinRows (tripleFiber 3 3) 3 3 1 3 3 3 hits7_19_55 hits8_22_62 hits9_27_81 hits10_34_118 hits11_43_179 hits12_54_270
+private theorem row_3_4 : prefixSum (tripleFiber 3 4) 6 = 30 := by
+  exact joinRows (tripleFiber 3 4) 6 6 3 3 6 6 hits8_26_92 hits9_29_99 hits10_34_118 hits11_41_155 hits12_50_216 hits13_61_307
+private theorem row_3_5 : prefixSum (tripleFiber 3 5) 6 = 30 := by
+  exact joinRows (tripleFiber 3 5) 6 6 3 6 3 6 hits9_35_153 hits10_38_160 hits11_43_179 hits12_50_216 hits13_59_277 hits14_70_368
+private theorem row_3_6 : prefixSum (tripleFiber 3 6) 6 = 30 := by
+  exact joinRows (tripleFiber 3 6) 6 6 3 6 6 3 hits10_46_244 hits11_49_251 hits12_54_270 hits13_61_307 hits14_70_368 hits15_81_459
+private theorem row_4_1 : prefixSum (tripleFiber 4 1) 6 = 30 := by
+  exact joinRows (tripleFiber 4 1) 3 6 6 3 6 6 hits6_18_66 hits7_21_73 hits8_26_92 hits9_33_129 hits10_42_190 hits11_53_281
+private theorem row_4_2 : prefixSum (tripleFiber 4 2) 6 = 30 := by
+  exact joinRows (tripleFiber 4 2) 6 3 6 3 6 6 hits7_21_73 hits8_24_80 hits9_29_99 hits10_36_136 hits11_45_197 hits12_56_288
+private theorem row_4_3 : prefixSum (tripleFiber 4 3) 6 = 30 := by
+  exact joinRows (tripleFiber 4 3) 6 6 3 3 6 6 hits8_26_92 hits9_29_99 hits10_34_118 hits11_41_155 hits12_50_216 hits13_61_307
+private theorem row_4_4 : prefixSum (tripleFiber 4 4) 6 = 16 := by
+  exact joinRows (tripleFiber 4 4) 3 3 3 1 3 3 hits9_33_129 hits10_36_136 hits11_41_155 hits12_48_192 hits13_57_253 hits14_68_344
+private theorem row_4_5 : prefixSum (tripleFiber 4 5) 6 = 30 := by
+  exact joinRows (tripleFiber 4 5) 6 6 6 3 3 6 hits10_42_190 hits11_45_197 hits12_50_216 hits13_57_253 hits14_66_314 hits15_77_405
+private theorem row_4_6 : prefixSum (tripleFiber 4 6) 6 = 30 := by
+  exact joinRows (tripleFiber 4 6) 6 6 6 3 6 3 hits11_53_281 hits12_56_288 hits13_61_307 hits14_68_344 hits15_77_405 hits16_88_496
+private theorem row_5_1 : prefixSum (tripleFiber 5 1) 6 = 30 := by
+  exact joinRows (tripleFiber 5 1) 3 6 6 6 3 6 hits7_27_127 hits8_30_134 hits9_35_153 hits10_42_190 hits11_51_251 hits12_62_342
+private theorem row_5_2 : prefixSum (tripleFiber 5 2) 6 = 30 := by
+  exact joinRows (tripleFiber 5 2) 6 3 6 6 3 6 hits8_30_134 hits9_33_141 hits10_38_160 hits11_45_197 hits12_54_258 hits13_65_349
+private theorem row_5_3 : prefixSum (tripleFiber 5 3) 6 = 30 := by
+  exact joinRows (tripleFiber 5 3) 6 6 3 6 3 6 hits9_35_153 hits10_38_160 hits11_43_179 hits12_50_216 hits13_59_277 hits14_70_368
+private theorem row_5_4 : prefixSum (tripleFiber 5 4) 6 = 30 := by
+  exact joinRows (tripleFiber 5 4) 6 6 6 3 3 6 hits10_42_190 hits11_45_197 hits12_50_216 hits13_57_253 hits14_66_314 hits15_77_405
+private theorem row_5_5 : prefixSum (tripleFiber 5 5) 6 = 16 := by
+  exact joinRows (tripleFiber 5 5) 3 3 3 3 1 3 hits11_51_251 hits12_54_258 hits13_59_277 hits14_66_314 hits15_75_375 hits16_86_466
+private theorem row_5_6 : prefixSum (tripleFiber 5 6) 6 = 30 := by
+  exact joinRows (tripleFiber 5 6) 6 6 6 6 3 3 hits12_62_342 hits13_65_349 hits14_70_368 hits15_77_405 hits16_86_466 hits17_97_557
+private theorem row_6_1 : prefixSum (tripleFiber 6 1) 6 = 30 := by
+  exact joinRows (tripleFiber 6 1) 3 6 6 6 6 3 hits8_38_218 hits9_41_225 hits10_46_244 hits11_53_281 hits12_62_342 hits13_73_433
+private theorem row_6_2 : prefixSum (tripleFiber 6 2) 6 = 30 := by
+  exact joinRows (tripleFiber 6 2) 6 3 6 6 6 3 hits9_41_225 hits10_44_232 hits11_49_251 hits12_56_288 hits13_65_349 hits14_76_440
+private theorem row_6_3 : prefixSum (tripleFiber 6 3) 6 = 30 := by
+  exact joinRows (tripleFiber 6 3) 6 6 3 6 6 3 hits10_46_244 hits11_49_251 hits12_54_270 hits13_61_307 hits14_70_368 hits15_81_459
+private theorem row_6_4 : prefixSum (tripleFiber 6 4) 6 = 30 := by
+  exact joinRows (tripleFiber 6 4) 6 6 6 3 6 3 hits11_53_281 hits12_56_288 hits13_61_307 hits14_68_344 hits15_77_405 hits16_88_496
+private theorem row_6_5 : prefixSum (tripleFiber 6 5) 6 = 30 := by
+  exact joinRows (tripleFiber 6 5) 6 6 6 6 3 3 hits12_62_342 hits13_65_349 hits14_70_368 hits15_77_405 hits16_86_466 hits17_97_557
+private theorem row_6_6 : prefixSum (tripleFiber 6 6) 6 = 16 := by
+  exact joinRows (tripleFiber 6 6) 3 3 3 3 3 1 hits13_73_433 hits14_76_440 hits15_81_459 hits16_88_496 hits17_97_557 hits18_108_648
+private theorem row_1 : prefixSum (fun b => prefixSum (tripleFiber 1 b) 6) 6 = 166 := by
+  exact joinRows (fun b => prefixSum (tripleFiber 1 b) 6) 16 30 30 30 30 30 row_1_1 row_1_2 row_1_3 row_1_4 row_1_5 row_1_6
+private theorem row_2 : prefixSum (fun b => prefixSum (tripleFiber 2 b) 6) 6 = 166 := by
+  exact joinRows (fun b => prefixSum (tripleFiber 2 b) 6) 30 16 30 30 30 30 row_2_1 row_2_2 row_2_3 row_2_4 row_2_5 row_2_6
+private theorem row_3 : prefixSum (fun b => prefixSum (tripleFiber 3 b) 6) 6 = 166 := by
+  exact joinRows (fun b => prefixSum (tripleFiber 3 b) 6) 30 30 16 30 30 30 row_3_1 row_3_2 row_3_3 row_3_4 row_3_5 row_3_6
+private theorem row_4 : prefixSum (fun b => prefixSum (tripleFiber 4 b) 6) 6 = 166 := by
+  exact joinRows (fun b => prefixSum (tripleFiber 4 b) 6) 30 30 30 16 30 30 row_4_1 row_4_2 row_4_3 row_4_4 row_4_5 row_4_6
+private theorem row_5 : prefixSum (fun b => prefixSum (tripleFiber 5 b) 6) 6 = 166 := by
+  exact joinRows (fun b => prefixSum (tripleFiber 5 b) 6) 30 30 30 30 16 30 row_5_1 row_5_2 row_5_3 row_5_4 row_5_5 row_5_6
+private theorem row_6 : prefixSum (fun b => prefixSum (tripleFiber 6 b) 6) 6 = 166 := by
+  exact joinRows (fun b => prefixSum (tripleFiber 6 b) 6) 30 30 30 30 30 16 row_6_1 row_6_2 row_6_3 row_6_4 row_6_5 row_6_6
+private theorem row : prefixSum (fun a => prefixSum (fun b => prefixSum (tripleFiber a b) 6) 6) 6 = 996 :=
+  joinRows (fun a => prefixSum (fun b => prefixSum (tripleFiber a b) 6) 6) 166 166 166 166 166 166 row_1 row_2 row_3 row_4 row_5 row_6
 
 theorem target_bound : target_pred (996) := by
   unfold target_pred
   simp only [Finset.card_filter, Finset.sum_product, sumBox]
   have h := row.le
-  unfold fiber at h
+  unfold tripleFiber fiber at h
   exact_mod_cast h
 end SharpBounds
 

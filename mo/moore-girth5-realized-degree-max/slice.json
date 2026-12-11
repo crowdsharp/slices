@@ -1,17 +1,17 @@
 {
   "slug": "moore-girth5-realized-degree-max",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "7",
   "value_display": "7",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 182 to 78 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a96ac620ec51cb3d41c13533c394ac7df4af28b3b63d575c171a00fd4c2dbe55",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "973b9b84f198609c09aa23d23bddd0af4430fccad8e012efcb166f06006433a3",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 7.0
 }

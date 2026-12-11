@@ -8,8 +8,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -141,14 +139,12 @@ private theorem variance {S U M : ℕ} (H : Fin S → Fin U → Fin M) (P : Fin 
     _ ≤ (1 / (S : ℝ)) * (((S : ℝ) - (S : ℝ)/M) * (∑ x : Fin U, (P x)^2)) :=
       mul_le_mul_of_nonneg_left (by linarith only [hr]) (by positivity)
     _ = _ := by
-      field_simp
-      <;> ring
+      rw [← mul_assoc, mul_sub, ← mul_div_assoc, div_mul_cancel₀ _ hsp.ne']
 
 theorem target_lemma : lemma_universal_hash_collision_variance_spec := by
   intro S U M H P hs hm hn hP hcoll
   have hsquares : 0 ≤ ∑ x : Fin U, (P x)^2 := Finset.sum_nonneg (fun x _ => sq_nonneg _)
-  have hmp : (0 : ℝ) < M := by exact_mod_cast (show 0 < M by omega)
-  have hb : 1 - (1 : ℝ) / M ≤ 1 := by linarith [div_nonneg (by norm_num : (0 : ℝ) ≤ 1) hmp.le]
+  have hb : 1 - (1 : ℝ) / M ≤ 1 := sub_le_self _ (by positivity)
   exact (variance H P hs hm hn hP hcoll).trans
     (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hb hsquares)
 

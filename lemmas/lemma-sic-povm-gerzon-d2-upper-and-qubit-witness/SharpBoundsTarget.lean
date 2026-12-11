@@ -1,14 +1,5 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
@@ -139,7 +130,7 @@ private theorem qubitSIC :
   · intro i
     fin_cases i <;>
       simp [v, Fin.sum_univ_succ, Complex.sq_norm, Complex.normSq_apply] <;>
-      ring_nf <;> nlinarith only [ha, hb, hc]
+      ring_nf <;> norm_num [ha, hb, hc]
   · intro i j hij
     fin_cases i <;> fin_cases j
     all_goals
@@ -148,12 +139,10 @@ private theorem qubitSIC :
       | simp [v, Fin.sum_univ_succ, Complex.sq_norm, Complex.normSq_apply, Complex.mul_re,
           Complex.mul_im, Complex.add_re, Complex.add_im, Complex.conj_re, Complex.conj_im]
         ring_nf
-        nlinarith only [ha, hb, hc, ha4, hb4, hc4, hab, hac, hbc]
+        norm_num [ha, hb, hc, ha4, hb4, hc4, hab, hac, hbc]
 
-theorem target_lemma : lemma_sic_povm_gerzon_d2_upper_and_qubit_witness_spec := by
-  refine ⟨?_, qubitSIC⟩
-  intro d N α v _ _ hα hunit hequi
-  exact complexGerzon d N α v hα hunit hequi
+theorem target_lemma : lemma_sic_povm_gerzon_d2_upper_and_qubit_witness_spec :=
+  ⟨fun d N α v _ _ => complexGerzon d N α v, qubitSIC⟩
 
 end CrowdSharp.Lemmas
 

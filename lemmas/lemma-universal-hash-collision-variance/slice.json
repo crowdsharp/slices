@@ -1,16 +1,16 @@
 {
   "slug": "lemma-universal-hash-collision-variance",
   "item_kind": "lemma",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Expand the collision second moment and apply the two-universal inequality to each off-diagonal pair.",
+  "notes": "Simplified reusable lemma proof from 157 to 153 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8647a34d30e2722e4b01eb36a8c9133d869dee7af7f83e60be45e568d2939b11",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "25f3f87fb9154d340ff4387b034b1acac799f1d00ab820ce685b3e9235b8fc5b",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

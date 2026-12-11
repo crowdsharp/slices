@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-siegel-walfisz-small-moduli",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Derives the exact progression-wise log-power bound from the frenzyMath/FormalPantheon analytic Bombieri–Vinogradov fixed-window estimate, restricts to q <= log(x)^B, and absorbs the finite initial range using the elementary Chebyshev bound. Verified on Lean 4.36.0 with trust=0 and only standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b6bad3c778eae6620b96c857e8f98337967ca4cfc4d84706096ec7c14c7a309e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
