@@ -1,0 +1,17 @@
+{
+  "slug": "b39-carmichael-3prime-count-le-100000-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Certified lower count from individually verified squarefree Korselt witnesses with explicit prime factorizations. For the three-prime count the factor set is also verified to have size three.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb1af360e3aac154c971effb859899dc017c203c25cb5f2cdac617e4ad0e209e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

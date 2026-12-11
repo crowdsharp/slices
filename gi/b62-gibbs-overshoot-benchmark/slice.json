@@ -1,0 +1,17 @@
+{
+  "slug": "b62-gibbs-overshoot-benchmark",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17897971/100000000",
+  "value_display": "0.17898 (17897971/100000000)",
+  "notes": "Certifies the exact locked expression (2/π)·si_pi−1 using the supplied sine integral bracket and Mathlib’s bound on π.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "912476ff9feaa3b6e1662f600cb167edfb83db0e54e83ca5da6644b3466fbf9f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.17897971
+}
