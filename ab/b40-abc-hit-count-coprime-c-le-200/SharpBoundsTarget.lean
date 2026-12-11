@@ -6,7 +6,6 @@
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.Nat.Sqrt
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum.Prime

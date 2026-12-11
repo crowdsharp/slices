@@ -1,10 +1,6 @@
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

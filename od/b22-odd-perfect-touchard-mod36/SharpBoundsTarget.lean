@@ -1,9 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 

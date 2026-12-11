@@ -2,15 +2,15 @@
   "slug": "summit-bounded-prime-gaps-246",
   "item_kind": "summit",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Exact unconditional H1 <= 246 summit. Credits AxiomMath/PrimeGapsLib for the enlarged-simplex sieve and certificate, and the reused CrowdSharp kernel-accepted Bombieri–Vinogradov proof 31537, Engelsma admissible ordered 50-tuple proofs 31527 and 2356, and prime-gap reduction 2363. The matching ladder proof passed as #32127. Lean 4.36.0 locally audited with trust=0 and only standard axioms.",
+  "notes": "Simplified reusable proof from 151325 to 151167 lines (42033514 to 42026687 bytes). Refactors CrowdSharp record #84 by albenweeks. Verified with Lean v4.36.0 at trust zero. Credits AxiomMath/PrimeGapsLib for the enlarged-simplex sieve and certificate, and CrowdSharp for the reused kernel-accepted Bombieri–Vinogradov and ordered-shift proofs.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b713f8ab6326940c4f99e466d57ccc585dacae9637762ed4a23fbde1edfa33b2",
+  "proof_sha256": "a3cd5bf340c310167375f5d8e8a917db1c037d055b99795811c3936fb8dbc143",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

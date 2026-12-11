@@ -4,13 +4,9 @@
    Required Export:  theorem target_bound : B23SophieGermainFirstCaseFltBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under so/b23-sophie-germain-first-case-flt/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Basic.Real.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.NumberTheory.FLT.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
 
 /- @donor: odd-prime-fermat-factor-extraction | Extract coprime odd powers from the pair sums of a primitive first-case Fermat triple. -/
 section CrowdSharpDonor

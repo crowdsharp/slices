@@ -1,17 +1,8 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FinCases
 
 namespace SharpBounds
 

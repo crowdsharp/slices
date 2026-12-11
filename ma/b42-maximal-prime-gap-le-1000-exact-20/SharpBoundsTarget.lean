@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime

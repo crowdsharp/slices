@@ -1,11 +1,6 @@
-import Mathlib.Algebra.BigOperators.Group.List.Lemmas
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.List.Nodup
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
 
 /- @donor: finite-prime-counting-by-trial-division | Certifies prime counts using a kernel-reducible list and bounded trial division. -/
 namespace FinitePrimeCount

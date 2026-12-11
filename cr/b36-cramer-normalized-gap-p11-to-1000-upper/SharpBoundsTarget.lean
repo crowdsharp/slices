@@ -1,12 +1,5 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.NormNum.Prime
 
 /- @donor: bounded-prime-gap-witness-search | Checks a bounded interval for a certified prime and transfers the witness to a consecutive-prime gap. -/
@@ -168,54 +161,48 @@ private theorem allStarts (p : ℕ) (hlo : 11 ≤ p) (hhi : p ≤ 1000) :
   by_cases h985 : p ≤ 985
   · exact FinitePrimeGap.for_every_start searchAt921 (by omega) h985
   exact FinitePrimeGap.for_every_start searchAt986 (by omega) hhi
+-- The shared logarithm-series proof follows CrowdSharp record #47439.
+private theorem logLower_of_series {p t r lower : ℝ} (k terms : ℕ)
+    (h0 : 0 ≤ t) (h1 : t < 1) (hRatio : (1 + t) / (1 - t) = r)
+    (hr : 0 < r) (hScale : p = 2 ^ k * r)
+    (hLower : lower ≤ (k : ℝ) * 0.6931471803 +
+      2 * ∑ i ∈ Finset.range terms, t ^ (2 * i + 1) / (2 * (i : ℝ) + 1)) :
+    lower ≤ Real.log p := by
+  have hSeries := Real.sum_range_le_log_div h0 h1 terms
+  rw [hRatio] at hSeries
+  have hTail : 2 * (∑ i ∈ Finset.range terms, t ^ (2 * i + 1) / (2 * (i : ℝ) + 1)) ≤ Real.log r := by
+    linarith only [hSeries]
+  have hTwo := mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le (Nat.cast_nonneg k)
+  rw [hScale, Real.log_mul (pow_ne_zero k (by norm_num)) hr.ne', Real.log_pow]
+  exact hLower.trans (add_le_add hTwo hTail)
+
 private theorem logLower11 : (2397895267 / 1000000000 : ℝ) ≤ Real.log 11 := by
-  have h := Real.sum_range_le_log_div (x := (3 / 19 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (3 / 19 : ℝ)) / (1 - (3 / 19 : ℝ)) = (11 : ℝ) / 2 ^ 3 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 3 / 19) (r := 11 / 2 ^ 3) 3 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem logLower13 : (2564949352 / 1000000000 : ℝ) ≤ Real.log 13 := by
-  have h := Real.sum_range_le_log_div (x := (5 / 21 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (5 / 21 : ℝ)) / (1 - (5 / 21 : ℝ)) = (13 : ℝ) / 2 ^ 3 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 5 / 21) (r := 13 / 2 ^ 3) 3 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem logLower23 : (3135494210 / 1000000000 : ℝ) ≤ Real.log 23 := by
-  have h := Real.sum_range_le_log_div (x := (7 / 39 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (7 / 39 : ℝ)) / (1 - (7 / 39 : ℝ)) = (23 : ℝ) / 2 ^ 4 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 7 / 39) (r := 23 / 2 ^ 4) 4 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem logLower89 : (4488636364 / 1000000000 : ℝ) ≤ Real.log 89 := by
-  have h := Real.sum_range_le_log_div (x := (25 / 153 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (25 / 153 : ℝ)) / (1 - (25 / 153 : ℝ)) = (89 : ℝ) / 2 ^ 6 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 25 / 153) (r := 89 / 2 ^ 6) 6 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem logLower113 : (4727387813 / 1000000000 : ℝ) ≤ Real.log 113 := by
-  have h := Real.sum_range_le_log_div (x := (49 / 177 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (49 / 177 : ℝ)) / (1 - (49 / 177 : ℝ)) = (113 : ℝ) / 2 ^ 6 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 49 / 177) (r := 113 / 2 ^ 6) 6 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem logLower523 : (6259581459 / 1000000000 : ℝ) ≤ Real.log 523 := by
-  have h := Real.sum_range_le_log_div (x := (11 / 1035 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (11 / 1035 : ℝ)) / (1 - (11 / 1035 : ℝ)) = (523 : ℝ) / 2 ^ 9 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 11 / 1035) (r := 523 / 2 ^ 9) 9 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem logLower887 : (6787844977 / 1000000000 : ℝ) ≤ Real.log 887 := by
-  have h := Real.sum_range_le_log_div (x := (375 / 1399 : ℝ)) (by norm_num) (by norm_num) 10
-  rw [show (1 + (375 / 1399 : ℝ)) / (1 - (375 / 1399 : ℝ)) = (887 : ℝ) / 2 ^ 9 by norm_num,
-    Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h, Real.log_two_gt_d9]
+  apply logLower_of_series (t := 375 / 1399) (r := 887 / 2 ^ 9) 9 10
+  all_goals norm_num [Finset.sum_range_succ]
 
 private theorem scaledLower {p a w : ℕ} {l : ℝ} (ha : a ≤ p) (ha0 : 0 < (a : ℝ))
     (hl : l ≤ Real.log a) (hl0 : 0 ≤ l)

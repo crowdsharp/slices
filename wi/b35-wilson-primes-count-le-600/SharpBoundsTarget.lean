@@ -1,10 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Data.Nat.Factorial.Basic
 
 namespace SharpBounds
 
@@ -15,156 +12,109 @@ def target_pred (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-set_option maxHeartbeats 1600000 in
-private theorem range2 : ∀ i : Fin 48, (Nat.Prime (2+i.val) ∧ ((2+i.val)^2) ∣ (Nat.factorial ((2+i.val)-1)+1)) ↔ ((2+i.val)=5 ∨ (2+i.val)=13 ∨ (2+i.val)=563) := by
-  decide +kernel
+/-- Reduce after each multiplication to keep the factorial computation bounded. -/
+private def factorialMod (m : ℕ) : ℕ → ℕ
+  | 0 => 1 % m
+  | n + 1 => ((n + 1) * factorialMod m n) % m
 
+private theorem factorialMod_eq (m n : ℕ) : factorialMod m n = Nat.factorial n % m := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [factorialMod, ih, Nat.factorial_succ, Nat.mul_mod_mod]
 
-set_option maxHeartbeats 1600000 in
-private theorem range50 : ∀ i : Fin 48, (Nat.Prime (50+i.val) ∧ ((50+i.val)^2) ∣ (Nat.factorial ((50+i.val)-1)+1)) ↔ ((50+i.val)=5 ∨ (50+i.val)=13 ∨ (50+i.val)=563) := by
-  decide +kernel
+private def checkWilson (p : ℕ) : Bool :=
+  decide (((factorialMod (p ^ 2) (p - 1) + 1) % (p ^ 2) = 0) ↔ p = 5 ∨ p = 13 ∨ p = 563)
 
+private def checkRange (start : ℕ) : ℕ → Bool
+  | 0 => true
+  | len + 1 => checkWilson start && checkRange (start + 1) len
 
-set_option maxHeartbeats 1600000 in
-private theorem range98 : ∀ i : Fin 48, (Nat.Prime (98+i.val) ∧ ((98+i.val)^2) ∣ (Nat.factorial ((98+i.val)-1)+1)) ↔ ((98+i.val)=5 ∨ (98+i.val)=13 ∨ (98+i.val)=563) := by
-  decide +kernel
+private theorem checkedRange {start len p : ℕ} (checked : checkRange start len = true)
+    (hlo : start ≤ p) (hhi : p < start + len) :
+    (p ^ 2) ∣ (Nat.factorial (p - 1) + 1) ↔ p = 5 ∨ p = 13 ∨ p = 563 := by
+  induction len generalizing start with
+  | zero => simp at hhi; omega
+  | succ len ih =>
+    have hs : checkWilson start = true ∧ checkRange (start + 1) len = true := by
+      simpa only [checkRange, Bool.and_eq_true] using checked
+    by_cases h : p = start
+    · subst p
+      simpa only [checkWilson, decide_eq_true_eq, factorialMod_eq, Nat.mod_add_mod,
+        Nat.dvd_iff_mod_eq_zero] using hs.1
+    · exact ih hs.2 (by omega) (by omega)
 
+section
 
-set_option maxHeartbeats 1600000 in
-private theorem range146 : ∀ i : Fin 48, (Nat.Prime (146+i.val) ∧ ((146+i.val)^2) ∣ (Nat.factorial ((146+i.val)-1)+1)) ↔ ((146+i.val)=5 ∨ (146+i.val)=13 ∨ (146+i.val)=563) := by
-  decide +kernel
+set_option maxRecDepth 12000
+set_option maxHeartbeats 400000
 
+private theorem check2 : checkRange 2 32 = true := rfl
+private theorem check34 : checkRange 34 32 = true := rfl
+private theorem check66 : checkRange 66 32 = true := rfl
+private theorem check98 : checkRange 98 32 = true := rfl
+private theorem check130 : checkRange 130 32 = true := rfl
+private theorem check162 : checkRange 162 32 = true := rfl
+private theorem check194 : checkRange 194 32 = true := rfl
+private theorem check226 : checkRange 226 32 = true := rfl
+private theorem check258 : checkRange 258 32 = true := rfl
+private theorem check290 : checkRange 290 32 = true := rfl
+private theorem check322 : checkRange 322 32 = true := rfl
+private theorem check354 : checkRange 354 32 = true := rfl
+private theorem check386 : checkRange 386 32 = true := rfl
+private theorem check418 : checkRange 418 32 = true := rfl
+private theorem check450 : checkRange 450 32 = true := rfl
+private theorem check482 : checkRange 482 32 = true := rfl
+private theorem check514 : checkRange 514 32 = true := rfl
+private theorem check546 : checkRange 546 32 = true := rfl
+private theorem check578 : checkRange 578 23 = true := rfl
 
-set_option maxHeartbeats 1600000 in
-private theorem range194 : ∀ i : Fin 48, (Nat.Prime (194+i.val) ∧ ((194+i.val)^2) ∣ (Nat.factorial ((194+i.val)-1)+1)) ↔ ((194+i.val)=5 ∨ (194+i.val)=13 ∨ (194+i.val)=563) := by
-  decide +kernel
+end
 
-
-set_option maxHeartbeats 1600000 in
-private theorem range242 : ∀ i : Fin 48, (Nat.Prime (242+i.val) ∧ ((242+i.val)^2) ∣ (Nat.factorial ((242+i.val)-1)+1)) ↔ ((242+i.val)=5 ∨ (242+i.val)=13 ∨ (242+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range290 : ∀ i : Fin 48, (Nat.Prime (290+i.val) ∧ ((290+i.val)^2) ∣ (Nat.factorial ((290+i.val)-1)+1)) ↔ ((290+i.val)=5 ∨ (290+i.val)=13 ∨ (290+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range338 : ∀ i : Fin 48, (Nat.Prime (338+i.val) ∧ ((338+i.val)^2) ∣ (Nat.factorial ((338+i.val)-1)+1)) ↔ ((338+i.val)=5 ∨ (338+i.val)=13 ∨ (338+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range386 : ∀ i : Fin 48, (Nat.Prime (386+i.val) ∧ ((386+i.val)^2) ∣ (Nat.factorial ((386+i.val)-1)+1)) ↔ ((386+i.val)=5 ∨ (386+i.val)=13 ∨ (386+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range434 : ∀ i : Fin 48, (Nat.Prime (434+i.val) ∧ ((434+i.val)^2) ∣ (Nat.factorial ((434+i.val)-1)+1)) ↔ ((434+i.val)=5 ∨ (434+i.val)=13 ∨ (434+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range482 : ∀ i : Fin 48, (Nat.Prime (482+i.val) ∧ ((482+i.val)^2) ∣ (Nat.factorial ((482+i.val)-1)+1)) ↔ ((482+i.val)=5 ∨ (482+i.val)=13 ∨ (482+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range530 : ∀ i : Fin 48, (Nat.Prime (530+i.val) ∧ ((530+i.val)^2) ∣ (Nat.factorial ((530+i.val)-1)+1)) ↔ ((530+i.val)=5 ∨ (530+i.val)=13 ∨ (530+i.val)=563) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range578 : ∀ i : Fin 23, (Nat.Prime (578+i.val) ∧ ((578+i.val)^2) ∣ (Nat.factorial ((578+i.val)-1)+1)) ↔ ((578+i.val)=5 ∨ (578+i.val)=13 ∨ (578+i.val)=563) := by
-  decide +kernel
-
-
-private theorem block2 (p : ℕ) (hl : 2 ≤ p) (hu : p ≤ 385) :
-    (Nat.Prime p ∧ (p^2) ∣ (Nat.factorial (p-1)+1)) ↔ (p=5 ∨ p=13 ∨ p=563) := by
-  by_cases h : p ≤ 49
-  · skip
-    have hh := range2 ⟨p-2, by omega⟩
-    change (Nat.Prime (2 + (p-2)) ∧ ((2 + (p-2))^2) ∣ (Nat.factorial ((2 + (p-2))-1)+1)) ↔ ((2 + (p-2))=5 ∨ (2 + (p-2))=13 ∨ (2 + (p-2))=563) at hh
-    have he : 2+(p-2)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 97
-  · skip
-    have hh := range50 ⟨p-50, by omega⟩
-    change (Nat.Prime (50 + (p-50)) ∧ ((50 + (p-50))^2) ∣ (Nat.factorial ((50 + (p-50))-1)+1)) ↔ ((50 + (p-50))=5 ∨ (50 + (p-50))=13 ∨ (50 + (p-50))=563) at hh
-    have he : 50+(p-50)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 145
-  · skip
-    have hh := range98 ⟨p-98, by omega⟩
-    change (Nat.Prime (98 + (p-98)) ∧ ((98 + (p-98))^2) ∣ (Nat.factorial ((98 + (p-98))-1)+1)) ↔ ((98 + (p-98))=5 ∨ (98 + (p-98))=13 ∨ (98 + (p-98))=563) at hh
-    have he : 98+(p-98)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 193
-  · skip
-    have hh := range146 ⟨p-146, by omega⟩
-    change (Nat.Prime (146 + (p-146)) ∧ ((146 + (p-146))^2) ∣ (Nat.factorial ((146 + (p-146))-1)+1)) ↔ ((146 + (p-146))=5 ∨ (146 + (p-146))=13 ∨ (146 + (p-146))=563) at hh
-    have he : 146+(p-146)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 241
-  · skip
-    have hh := range194 ⟨p-194, by omega⟩
-    change (Nat.Prime (194 + (p-194)) ∧ ((194 + (p-194))^2) ∣ (Nat.factorial ((194 + (p-194))-1)+1)) ↔ ((194 + (p-194))=5 ∨ (194 + (p-194))=13 ∨ (194 + (p-194))=563) at hh
-    have he : 194+(p-194)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 289
-  · skip
-    have hh := range242 ⟨p-242, by omega⟩
-    change (Nat.Prime (242 + (p-242)) ∧ ((242 + (p-242))^2) ∣ (Nat.factorial ((242 + (p-242))-1)+1)) ↔ ((242 + (p-242))=5 ∨ (242 + (p-242))=13 ∨ (242 + (p-242))=563) at hh
-    have he : 242+(p-242)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 337
-  · skip
-    have hh := range290 ⟨p-290, by omega⟩
-    change (Nat.Prime (290 + (p-290)) ∧ ((290 + (p-290))^2) ∣ (Nat.factorial ((290 + (p-290))-1)+1)) ↔ ((290 + (p-290))=5 ∨ (290 + (p-290))=13 ∨ (290 + (p-290))=563) at hh
-    have he : 290+(p-290)=p := by omega
-    simpa only [he] using hh
-  have hh := range338 ⟨p-338, by omega⟩
-  change (Nat.Prime (338 + (p-338)) ∧ ((338 + (p-338))^2) ∣ (Nat.factorial ((338 + (p-338))-1)+1)) ↔ ((338 + (p-338))=5 ∨ (338 + (p-338))=13 ∨ (338 + (p-338))=563) at hh
-  have he : 338+(p-338)=p := by omega
-  simpa only [he] using hh
-
-private theorem block386 (p : ℕ) (hl : 386 ≤ p) (hu : p ≤ 600) :
-    (Nat.Prime p ∧ (p^2) ∣ (Nat.factorial (p-1)+1)) ↔ (p=5 ∨ p=13 ∨ p=563) := by
-  by_cases h : p ≤ 433
-  · skip
-    have hh := range386 ⟨p-386, by omega⟩
-    change (Nat.Prime (386 + (p-386)) ∧ ((386 + (p-386))^2) ∣ (Nat.factorial ((386 + (p-386))-1)+1)) ↔ ((386 + (p-386))=5 ∨ (386 + (p-386))=13 ∨ (386 + (p-386))=563) at hh
-    have he : 386+(p-386)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 481
-  · skip
-    have hh := range434 ⟨p-434, by omega⟩
-    change (Nat.Prime (434 + (p-434)) ∧ ((434 + (p-434))^2) ∣ (Nat.factorial ((434 + (p-434))-1)+1)) ↔ ((434 + (p-434))=5 ∨ (434 + (p-434))=13 ∨ (434 + (p-434))=563) at hh
-    have he : 434+(p-434)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 529
-  · skip
-    have hh := range482 ⟨p-482, by omega⟩
-    change (Nat.Prime (482 + (p-482)) ∧ ((482 + (p-482))^2) ∣ (Nat.factorial ((482 + (p-482))-1)+1)) ↔ ((482 + (p-482))=5 ∨ (482 + (p-482))=13 ∨ (482 + (p-482))=563) at hh
-    have he : 482+(p-482)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 577
-  · skip
-    have hh := range530 ⟨p-530, by omega⟩
-    change (Nat.Prime (530 + (p-530)) ∧ ((530 + (p-530))^2) ∣ (Nat.factorial ((530 + (p-530))-1)+1)) ↔ ((530 + (p-530))=5 ∨ (530 + (p-530))=13 ∨ (530 + (p-530))=563) at hh
-    have he : 530+(p-530)=p := by omega
-    simpa only [he] using hh
-  have hh := range578 ⟨p-578, by omega⟩
-  change (Nat.Prime (578 + (p-578)) ∧ ((578 + (p-578))^2) ∣ (Nat.factorial ((578 + (p-578))-1)+1)) ↔ ((578 + (p-578))=5 ∨ (578 + (p-578))=13 ∨ (578 + (p-578))=563) at hh
-  have he : 578+(p-578)=p := by omega
-  simpa only [he] using hh
+private theorem residueAll (p : ℕ) (hl : 2 ≤ p) (hu : p ≤ 600) :
+    (p ^ 2) ∣ (Nat.factorial (p - 1) + 1) ↔ p = 5 ∨ p = 13 ∨ p = 563 := by
+  by_cases h2 : p < 34
+  · exact checkedRange check2 (by omega) h2
+  by_cases h34 : p < 66
+  · exact checkedRange check34 (by omega) h34
+  by_cases h66 : p < 98
+  · exact checkedRange check66 (by omega) h66
+  by_cases h98 : p < 130
+  · exact checkedRange check98 (by omega) h98
+  by_cases h130 : p < 162
+  · exact checkedRange check130 (by omega) h130
+  by_cases h162 : p < 194
+  · exact checkedRange check162 (by omega) h162
+  by_cases h194 : p < 226
+  · exact checkedRange check194 (by omega) h194
+  by_cases h226 : p < 258
+  · exact checkedRange check226 (by omega) h226
+  by_cases h258 : p < 290
+  · exact checkedRange check258 (by omega) h258
+  by_cases h290 : p < 322
+  · exact checkedRange check290 (by omega) h290
+  by_cases h322 : p < 354
+  · exact checkedRange check322 (by omega) h322
+  by_cases h354 : p < 386
+  · exact checkedRange check354 (by omega) h354
+  by_cases h386 : p < 418
+  · exact checkedRange check386 (by omega) h386
+  by_cases h418 : p < 450
+  · exact checkedRange check418 (by omega) h418
+  by_cases h450 : p < 482
+  · exact checkedRange check450 (by omega) h450
+  by_cases h482 : p < 514
+  · exact checkedRange check482 (by omega) h482
+  by_cases h514 : p < 546
+  · exact checkedRange check514 (by omega) h514
+  by_cases h546 : p < 578
+  · exact checkedRange check546 (by omega) h546
+  exact checkedRange check578 (by omega) (by omega)
 
 private theorem checkedAll (p : ℕ) (hl : 2 ≤ p) (hu : p ≤ 600) :
-    (Nat.Prime p ∧ (p^2) ∣ (Nat.factorial (p-1)+1)) ↔ (p=5 ∨ p=13 ∨ p=563) := by
-  by_cases h : p ≤ 385
-  · exact block2 p (by omega) h
-  exact block386 p (by omega) hu
+    (Nat.Prime p ∧ (p ^ 2) ∣ (Nat.factorial (p - 1) + 1)) ↔ p = 5 ∨ p = 13 ∨ p = 563 := by
+  rw [residueAll p hl hu]
+  refine ⟨And.right, fun h => ⟨?_, h⟩⟩
+  rcases h with rfl | rfl | rfl <;> norm_num
 
 theorem target_bound : target_pred (3 : ℝ) := by
   have hcard : (Finset.Icc 2 600 |>.filter
@@ -181,7 +131,10 @@ theorem target_bound : target_pred (3 : ℝ) := by
         simpa using (checkedAll p h₁ h₂).mp hpred
       · intro hp
         simp only [Finset.mem_insert,Finset.mem_singleton] at hp
-        rcases hp with rfl | rfl | rfl <;> decide +kernel
+        rcases hp with rfl | rfl | rfl
+        all_goals
+          exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr (by decide),
+            (checkedAll _ (by decide) (by decide)).mpr (by decide)⟩
     rw [he]
     decide +kernel
   norm_num [target_pred,hcard]

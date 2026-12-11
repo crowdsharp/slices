@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-maxdet-binary-dim",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1024,1",
+  "value_display": "(1024, 1)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4fce0f718ed6341b4e1d5026fab27ff521aaf80517fc0f3ccbfea2194aa4e285",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1024",
+  "y_exact": "1"
+}

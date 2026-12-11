@@ -313,38 +313,36 @@ private theorem noLargeSetContinuation (A : Finset ℕ)
     (hfree : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b ∧ b < c → a + c ≠ 2*b) :
     FiniteProgressionSearch.canComplete 2 13 5 (FiniteProgressionSearch.selectedPrefix A 5) 25 = false := by
   by_cases h1 : 1 ∈ A <;> by_cases h2 : 2 ∈ A <;> by_cases h3 : 3 ∈ A <;> by_cases h4 : 4 ∈ A <;> by_cases h5 : 5 ∈ A
-  · exact False.elim (hfree 1 h1 2 h2 3 h3 (by decide) (by decide))
-  · exact False.elim (hfree 1 h1 2 h2 3 h3 (by decide) (by decide))
-  · exact False.elim (hfree 1 h1 2 h2 3 h3 (by decide) (by decide))
-  · exact False.elim (hfree 1 h1 2 h2 3 h3 (by decide) (by decide))
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail4
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail5
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail6
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail7
-  · exact False.elim (hfree 1 h1 3 h3 5 h5 (by decide) (by decide))
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail9
-  · exact False.elim (hfree 1 h1 3 h3 5 h5 (by decide) (by decide))
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail11
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail12
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail13
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail14
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail15
-  · exact False.elim (hfree 2 h2 3 h3 4 h4 (by decide) (by decide))
-  · exact False.elim (hfree 2 h2 3 h3 4 h4 (by decide) (by decide))
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail18
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail19
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail20
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail21
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail22
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail23
-  · exact False.elim (hfree 3 h3 4 h4 5 h5 (by decide) (by decide))
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail25
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail26
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail27
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail28
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail29
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail30
-  · simpa [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5] using noTail31
+  all_goals
+    first
+    | exact False.elim (hfree 1 h1 2 h2 3 h3 (by decide) (by decide))
+    | exact False.elim (hfree 1 h1 3 h3 5 h5 (by decide) (by decide))
+    | exact False.elim (hfree 2 h2 3 h3 4 h4 (by decide) (by decide))
+    | exact False.elim (hfree 3 h3 4 h4 5 h5 (by decide) (by decide))
+    | simp only [FiniteProgressionSearch.selectedPrefix, h1, h2, h3, h4, h5, if_true, if_false]
+  · exact noTail4
+  · exact noTail5
+  · exact noTail6
+  · exact noTail7
+  · exact noTail9
+  · exact noTail11
+  · exact noTail12
+  · exact noTail13
+  · exact noTail14
+  · exact noTail15
+  · exact noTail18
+  · exact noTail19
+  · exact noTail20
+  · exact noTail21
+  · exact noTail22
+  · exact noTail23
+  · exact noTail25
+  · exact noTail26
+  · exact noTail27
+  · exact noTail28
+  · exact noTail29
+  · exact noTail30
+  · exact noTail31
 
 theorem target_bound : target_pred (2/5) := by
   intro A h

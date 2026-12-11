@@ -4,9 +4,7 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ca/b42-carmichael-count-le-10000-exact-7/ (exclude .lake/) -/
 
-import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.CarmichaelNumber
-import Mathlib.Tactic.NormNum.Prime
 
 open Classical
 
@@ -29,145 +27,67 @@ private theorem factors_as_interval {n : ℕ} (hn : 0 < n) :
 private theorem factor_dvd {n p : ℕ} (h : Nat.Prime p) (hd : p ∣ n) (hn : 0 < n) :
     p ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨h, hd, hn.ne'⟩
 
-private theorem data_561 :
-    ¬ Nat.Prime 561 ∧ Squarefree 561 ∧
-    (∀ p ∈ (561 : ℕ).primeFactors, (p - 1) ∣ (561 - 1)) := by
-  have hp3 : Nat.Prime 3 := by norm_num
-  have hp11 : Nat.Prime 11 := by norm_num
-  have hp17 : Nat.Prime 17 := by norm_num
-  have hfac : (561 : ℕ).primeFactors = {3, 11, 17} := by
-    rw [show (561 : ℕ) = 3 * 11 * 17 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp3.primeFactors, hp11.primeFactors, hp17.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (561 : ℕ) = 3 * 11 * 17 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp3.squarefree, hp11.squarefree, hp17.squarefree, true_and, and_true]
-    decide
+-- Shared Korselt certificate from CrowdSharp record #47437.
+private theorem tripleCertificate (a b c : ℕ) (ha : a.Prime) (hb : b.Prime) (hc : c.Prime)
+    (hab : a.Coprime b) (habc : (a * b).Coprime c) (hcomp : ¬ (a * b * c).Prime)
+    (hda : (a - 1) ∣ (a * b * c - 1)) (hdb : (b - 1) ∣ (a * b * c - 1))
+    (hdc : (c - 1) ∣ (a * b * c - 1)) :
+    ¬ (a * b * c).Prime ∧ Squarefree (a * b * c) ∧
+      ∀ p ∈ (a * b * c).primeFactors, (p - 1) ∣ (a * b * c - 1) := by
+  refine ⟨hcomp, ?_, ?_⟩
+  · exact (Nat.squarefree_mul habc).mpr
+      ⟨(Nat.squarefree_mul hab).mpr ⟨ha.squarefree, hb.squarefree⟩, hc.squarefree⟩
   · intro p hp
+    have hfac : (a * b * c).primeFactors = {a, b, c} := by
+      rw [Nat.primeFactors_mul (mul_ne_zero ha.ne_zero hb.ne_zero) hc.ne_zero,
+        Nat.primeFactors_mul ha.ne_zero hb.ne_zero]
+      ext q
+      simp [ha.primeFactors, hb.primeFactors, hc.primeFactors, or_assoc]
     rw [hfac] at hp
     simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    rcases hp with rfl | rfl | rfl <;> assumption
+
+private theorem data_561 :
+    ¬ Nat.Prime 561 ∧ Squarefree 561 ∧
+    (∀ p ∈ (561 : ℕ).primeFactors, (p - 1) ∣ (561 - 1)) :=
+  tripleCertificate 3 11 17 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem data_1105 :
     ¬ Nat.Prime 1105 ∧ Squarefree 1105 ∧
-    (∀ p ∈ (1105 : ℕ).primeFactors, (p - 1) ∣ (1105 - 1)) := by
-  have hp5 : Nat.Prime 5 := by norm_num
-  have hp13 : Nat.Prime 13 := by norm_num
-  have hp17 : Nat.Prime 17 := by norm_num
-  have hfac : (1105 : ℕ).primeFactors = {5, 13, 17} := by
-    rw [show (1105 : ℕ) = 5 * 13 * 17 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp5.primeFactors, hp13.primeFactors, hp17.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (1105 : ℕ) = 5 * 13 * 17 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp5.squarefree, hp13.squarefree, hp17.squarefree, true_and, and_true]
-    decide
-  · intro p hp
-    rw [hfac] at hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    (∀ p ∈ (1105 : ℕ).primeFactors, (p - 1) ∣ (1105 - 1)) :=
+  tripleCertificate 5 13 17 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem data_1729 :
     ¬ Nat.Prime 1729 ∧ Squarefree 1729 ∧
-    (∀ p ∈ (1729 : ℕ).primeFactors, (p - 1) ∣ (1729 - 1)) := by
-  have hp7 : Nat.Prime 7 := by norm_num
-  have hp13 : Nat.Prime 13 := by norm_num
-  have hp19 : Nat.Prime 19 := by norm_num
-  have hfac : (1729 : ℕ).primeFactors = {7, 13, 19} := by
-    rw [show (1729 : ℕ) = 7 * 13 * 19 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp7.primeFactors, hp13.primeFactors, hp19.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (1729 : ℕ) = 7 * 13 * 19 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp7.squarefree, hp13.squarefree, hp19.squarefree, true_and, and_true]
-    decide
-  · intro p hp
-    rw [hfac] at hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    (∀ p ∈ (1729 : ℕ).primeFactors, (p - 1) ∣ (1729 - 1)) :=
+  tripleCertificate 7 13 19 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem data_2465 :
     ¬ Nat.Prime 2465 ∧ Squarefree 2465 ∧
-    (∀ p ∈ (2465 : ℕ).primeFactors, (p - 1) ∣ (2465 - 1)) := by
-  have hp5 : Nat.Prime 5 := by norm_num
-  have hp17 : Nat.Prime 17 := by norm_num
-  have hp29 : Nat.Prime 29 := by norm_num
-  have hfac : (2465 : ℕ).primeFactors = {5, 17, 29} := by
-    rw [show (2465 : ℕ) = 5 * 17 * 29 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp5.primeFactors, hp17.primeFactors, hp29.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (2465 : ℕ) = 5 * 17 * 29 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp5.squarefree, hp17.squarefree, hp29.squarefree, true_and, and_true]
-    decide
-  · intro p hp
-    rw [hfac] at hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    (∀ p ∈ (2465 : ℕ).primeFactors, (p - 1) ∣ (2465 - 1)) :=
+  tripleCertificate 5 17 29 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem data_2821 :
     ¬ Nat.Prime 2821 ∧ Squarefree 2821 ∧
-    (∀ p ∈ (2821 : ℕ).primeFactors, (p - 1) ∣ (2821 - 1)) := by
-  have hp7 : Nat.Prime 7 := by norm_num
-  have hp13 : Nat.Prime 13 := by norm_num
-  have hp31 : Nat.Prime 31 := by norm_num
-  have hfac : (2821 : ℕ).primeFactors = {7, 13, 31} := by
-    rw [show (2821 : ℕ) = 7 * 13 * 31 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp7.primeFactors, hp13.primeFactors, hp31.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (2821 : ℕ) = 7 * 13 * 31 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp7.squarefree, hp13.squarefree, hp31.squarefree, true_and, and_true]
-    decide
-  · intro p hp
-    rw [hfac] at hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    (∀ p ∈ (2821 : ℕ).primeFactors, (p - 1) ∣ (2821 - 1)) :=
+  tripleCertificate 7 13 31 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem data_6601 :
     ¬ Nat.Prime 6601 ∧ Squarefree 6601 ∧
-    (∀ p ∈ (6601 : ℕ).primeFactors, (p - 1) ∣ (6601 - 1)) := by
-  have hp7 : Nat.Prime 7 := by norm_num
-  have hp23 : Nat.Prime 23 := by norm_num
-  have hp41 : Nat.Prime 41 := by norm_num
-  have hfac : (6601 : ℕ).primeFactors = {7, 23, 41} := by
-    rw [show (6601 : ℕ) = 7 * 23 * 41 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp7.primeFactors, hp23.primeFactors, hp41.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (6601 : ℕ) = 7 * 23 * 41 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp7.squarefree, hp23.squarefree, hp41.squarefree, true_and, and_true]
-    decide
-  · intro p hp
-    rw [hfac] at hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    (∀ p ∈ (6601 : ℕ).primeFactors, (p - 1) ∣ (6601 - 1)) :=
+  tripleCertificate 7 23 41 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 private theorem data_8911 :
     ¬ Nat.Prime 8911 ∧ Squarefree 8911 ∧
-    (∀ p ∈ (8911 : ℕ).primeFactors, (p - 1) ∣ (8911 - 1)) := by
-  have hp7 : Nat.Prime 7 := by norm_num
-  have hp19 : Nat.Prime 19 := by norm_num
-  have hp67 : Nat.Prime 67 := by norm_num
-  have hfac : (8911 : ℕ).primeFactors = {7, 19, 67} := by
-    rw [show (8911 : ℕ) = 7 * 19 * 67 by rfl]
-    repeat rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
-    ext p
-    simp [hp7.primeFactors, hp19.primeFactors, hp67.primeFactors, or_assoc]
-  refine ⟨by norm_num, ?_, ?_⟩
-  · rw [show (8911 : ℕ) = 7 * 19 * 67 by rfl]
-    simp only [Nat.squarefree_mul_iff, hp7.squarefree, hp19.squarefree, hp67.squarefree, true_and, and_true]
-    decide
-  · intro p hp
-    rw [hfac] at hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with h | h | h <;> subst p <;> norm_num
+    (∀ p ∈ (8911 : ℕ).primeFactors, (p - 1) ∣ (8911 - 1)) :=
+  tripleCertificate 7 19 67 (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 theorem target_bound : target_pred 7 := by
   let T : Finset ℕ := {561, 1105, 1729, 2465, 2821, 6601, 8911}

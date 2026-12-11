@@ -1,9 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.ReduceModChar
 
@@ -76,66 +72,22 @@ private theorem prime11 : Nat.Prime 11 := by norm_num
 private theorem prime39916801 : Nat.Prime 39916801 := by
   refine PrimeFactorCertificate.certify 39916801 26 [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 5, 5, 7, 11] rfl ?_ ?_ ?_
   · intro q hq
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact prime2
-    · exact prime2
-    · exact prime2
-    · exact prime2
-    · exact prime2
-    · exact prime2
-    · exact prime2
+    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl
     · exact prime2
     · exact prime3
-    · exact prime3
-    · exact prime3
-    · exact prime3
-    · exact prime5
     · exact prime5
     · exact prime7
     · exact prime11
   · change (26 : ZMod 39916801) ^ 39916800 = 1
     reduce_mod_char
   · intro q hq
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
+    simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl
     · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
       reduce_mod_char
       decide
     · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 7983360 ≠ 1
       reduce_mod_char
       decide
     · change (26 : ZMod 39916801) ^ 7983360 ≠ 1
