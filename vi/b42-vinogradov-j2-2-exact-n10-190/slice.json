@@ -1,17 +1,17 @@
 {
   "slug": "b42-vinogradov-j2-2-exact-n10-190",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "190",
   "value_display": "190",
-  "notes": "Proved the locked predicate at 190 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 113 to 111 lines (9521 to 9405 bytes). Refactors CrowdSharp record #30829 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "135472411b32731984dc77b6728a9d554cf6ac3c104c7f1350b493579224b917",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "55a07f2fe8c460ee6046df693fb082e5f05b4fce97b8777c6ca2dfb7da5ee1f9",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 190.0
 }

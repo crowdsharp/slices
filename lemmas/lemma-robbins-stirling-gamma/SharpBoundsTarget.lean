@@ -29,11 +29,8 @@ private theorem steps (m : ℕ) :
   have hx : 1 ≤ x := by dsimp [x]; exact_mod_cast Nat.le_add_left 1 m
   let r := (1 / (2*x+1)) ^ 2
   have hr : 0 < r := by dsimp [r]; positivity
-  have hr1 : r < 1 := by
-    have hh : 0 < 2*x+1 := by linarith
-    have ha : 1/(2*x+1) < 1 := (div_lt_one hh).2 (by linarith)
-    dsimp [r]
-    nlinarith [mul_pos (sub_pos.mpr ha) (by positivity : 0 < 1+1/(2*x+1))]
+  have hr1 : r < 1 :=
+    (sq_lt_one_iff₀ (by positivity)).mpr ((div_lt_one (by positivity)).mpr (by linarith))
   let v (j : ℕ) := 1 / (2 * ((j+1 : ℕ) : ℝ) + 1) * r^(j+1)
   have H : HasSum v (log (stirlingSeq (m+1)) - log (stirlingSeq (m+2))) :=
     log_stirlingSeq_sdiff_hasSum m
@@ -50,9 +47,8 @@ private theorem steps (m : ℕ) :
     dsimp [v]
     have hden : (3:ℝ) ≤ 2 * ((j+1 : ℕ) : ℝ) + 1 := by push_cast; linarith [Nat.cast_nonneg (α := ℝ) j]
     have hi := one_div_le_one_div_of_le (by norm_num : (0:ℝ) < 3) hden
-    calc
-      _ ≤ (1/3) * r^(j+1) := mul_le_mul_of_nonneg_right hi (by positivity)
-      _ = _ := by ring
+    simpa only [div_eq_mul_inv, one_mul, mul_comm] using
+      mul_le_mul_of_nonneg_right hi (pow_nonneg hr.le (j+1))
   have hlt : v 1 < r^(1+1)/3 := by
     dsimp [v]
     norm_num
@@ -91,10 +87,9 @@ theorem target_lemma : robbins_stirling_spec := by
   change log (√π) < log (stirlingSeq n) - 1/(12*(n:ℝ)+1) at lo
   change log (stirlingSeq n) - 1/(12*(n:ℝ)+0) < log (√π) at up
   rw [add_zero] at up
-  have pos := stirlingSeq'_pos m
   have l := Real.exp_lt_exp.mpr (show log (√π) + 1/(12*(n:ℝ)+1) < log (stirlingSeq n) by linarith)
   have u := Real.exp_lt_exp.mpr (show log (stirlingSeq n) < log (√π) + 1/(12*(n:ℝ)) by linarith)
-  have hs : 0 < stirlingSeq n := pos
+  have hs : 0 < stirlingSeq n := stirlingSeq'_pos m
   simp only [Real.exp_add, Real.exp_log (Real.sqrt_pos.mpr Real.pi_pos), Real.exp_log hs] at l u
   let D := Real.sqrt (2*(n:ℝ)) * ((n:ℝ)/Real.exp 1)^n
   have hn' : 0 < (n:ℝ) := by dsimp [n]; positivity

@@ -1,12 +1,4 @@
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Analysis.Real.Sqrt
 
 /- @donor: finite-progression-error-rationals | Transfers rational class-count variance and absolute-error envelopes to real bounds for arbitrary finite samples and moduli. -/
 section CrowdSharpDonor

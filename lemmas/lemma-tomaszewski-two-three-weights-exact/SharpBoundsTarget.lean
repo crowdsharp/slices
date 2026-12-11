@@ -1,11 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

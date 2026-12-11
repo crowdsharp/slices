@@ -7,7 +7,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
@@ -34,47 +33,47 @@ private def good (n lo hi q : ℕ) : Bool :=
 
 private theorem good_correct {n lo hi q : ℕ} (h : good n lo hi q = true) :
     lo ≤ q ∧ q ≤ hi ∧ 2*q+3 ≤ n ∧ q.Prime ∧ (n-2*q).Prime := by
-  obtain ⟨h₁, h₂⟩ := Bool.and_eq_true_iff.mp h
-  obtain ⟨h₃, h₄⟩ := Bool.and_eq_true_iff.mp h₁
-  obtain ⟨hl, hh, hn⟩ := of_decide_eq_true h₃
-  exact ⟨hl, hh, hn, isPrime_correct h₄, isPrime_correct h₂⟩
+  simp only [good, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at h
+  obtain ⟨hl, hh, hn, hq, hp⟩ := h
+  exact ⟨hl, hh, hn, isPrime_correct hq, isPrime_correct hp⟩
 
 private theorem twoWithin {n : ℕ} (S : Finset ℕ)
     (hcheck : 2 ≤ (candidates.filter (good n 2 79)).length)
     (hS : ∀ q, good n 2 79 q = true → q ∈ S) : 2 ≤ S.card := by
-  let L := candidates.filter (good n 2 79)
-  have hN : candidates.Nodup := by decide
-  have hC : L.toFinset.card = L.length := List.toFinset_card_of_nodup (hN.filter _)
-  have hL : L.toFinset ⊆ S := by
-    intro q hq
-    exact hS q (List.mem_filter.mp (List.mem_toFinset.mp hq)).2
-  exact hcheck.trans (hC ▸ Finset.card_le_card hL)
+  have hC := List.toFinset_card_of_nodup ((show candidates.Nodup by decide).filter (good n 2 79))
+  refine hcheck.trans (hC ▸ Finset.card_le_card ?_)
+  intro q hq
+  exact hS q (List.mem_filter.mp (List.mem_toFinset.mp hq)).2
 
-private def checked (m : ℕ) : Bool := decide (2 ≤ (candidates.filter (good (2*m+1) 2 79)).length)
+private def hasAtLeast (test : ℕ → Bool) : ℕ → List ℕ → Bool
+  | 0, _ => true
+  | _ + 1, [] => false
+  | n + 1, q :: qs =>
+    if test q then hasAtLeast test n qs else hasAtLeast test (n+1) qs
 
-set_option maxRecDepth 4096 in
-private theorem block0 : (List.range' 4 45).all checked = true := by
-  decide +kernel
+private theorem hasAtLeast_spec (test : ℕ → Bool) (n : ℕ) (xs : List ℕ) :
+    hasAtLeast test n xs = true ↔ n ≤ (xs.filter test).length := by
+  induction xs generalizing n with
+  | nil => cases n <;> simp [hasAtLeast]
+  | cons q qs ih =>
+    cases n with
+    | zero => simp [hasAtLeast]
+    | succ n => cases h : test q <;> simp [hasAtLeast, h, ih]
 
-set_option maxRecDepth 4096 in
-private theorem block1 : (List.range' 49 45).all checked = true := by
-  decide +kernel
+private def checked (m : ℕ) : Bool := hasAtLeast (good (2*m+1) 2 79) 2 candidates
 
-set_option maxRecDepth 4096 in
-private theorem block2 : (List.range' 94 45).all checked = true := by
-  decide +kernel
+section CountChecks
 
-set_option maxRecDepth 4096 in
-private theorem block3 : (List.range' 139 45).all checked = true := by
-  decide +kernel
+set_option maxRecDepth 4096
 
-set_option maxRecDepth 4096 in
-private theorem block4 : (List.range' 184 45).all checked = true := by
-  decide +kernel
+private theorem block0 : (List.range' 4 45).all checked = true := by decide +kernel
+private theorem block1 : (List.range' 49 45).all checked = true := by decide +kernel
+private theorem block2 : (List.range' 94 45).all checked = true := by decide +kernel
+private theorem block3 : (List.range' 139 45).all checked = true := by decide +kernel
+private theorem block4 : (List.range' 184 45).all checked = true := by decide +kernel
+private theorem block5 : (List.range' 229 22).all checked = true := by decide +kernel
 
-set_option maxRecDepth 4096 in
-private theorem block5 : (List.range' 229 22).all checked = true := by
-  decide +kernel
+end CountChecks
 
 private theorem checkRange (m : ℕ) (h₁ : 4 ≤ m) (h₂ : m ≤ 250) : checked m = true := by
   by_cases h0 : m < 49
@@ -97,9 +96,8 @@ theorem target_bound : target_pred 1 := by
     have ⟨hm', hcount⟩ := Finset.mem_filter.mp hm
     have ⟨h₁, h₂⟩ := Finset.mem_Icc.mp hm'
     by_contra hnot
-    have hne : m ≠ 3 := fun h => hnot (Finset.mem_singleton.mpr h)
-    have hm4 : 4 ≤ m := by omega
-    have ht := of_decide_eq_true (checkRange m hm4 h₂)
+    simp only [Finset.mem_singleton] at hnot
+    have ht := (hasAtLeast_spec (good (2*m+1) 2 79) 2 candidates).mp (checkRange m (by omega) h₂)
     have htwo : 2 ≤ ((Finset.Icc 2 m).filter (fun q => q.Prime ∧ 2*q < 2*m+1 ∧ (2*m+1-2*q).Prime)).card := by
       refine twoWithin _ ht ?_
       intro q hq
