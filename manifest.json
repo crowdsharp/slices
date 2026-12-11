@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:58:38Z",
-  "manifest_sha256": "b3c325cbede042957058eb5347cea055a9cfcde606a8ba43b2373528be8db6ae",
-  "slice_count": 10534,
+  "generated_at": "2026-12-11T03:03:19Z",
+  "manifest_sha256": "c2d36dd14fd4fa64c10f289d71eb2244a2f965d59c9c6e959893f3a315258d99",
+  "slice_count": 10539,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -93627,7 +93627,7 @@
     },
     "b22-abundant-smallest-odd-945": {
       "rel_dir": "ab/b22-abundant-smallest-odd-945",
-      "sha256": "74eebc0d35e661fe118707ba49f62e9a1daaf45cd2e738c263818f1305b89b4a",
+      "sha256": "999fba9582ebab69713b430a84e3ab8c99728a1009833d6ef5a929f9fc8e1b6e",
       "value_exact": "945",
       "value_float": 945.0,
       "value_display": "945",
@@ -93637,13 +93637,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 306,
-      "source_kb": 16.0,
+      "line_count": 250,
+      "source_kb": 15.0,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Lean verifies 945 is abundant and confirms the divisor-sum inequality for each of the 472 smaller positive odd integers."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Simplified reusable constant proof from 296 to 240 lines"
     },
     "b22-abundant-sum-20161": {
       "rel_dir": "ab/b22-abundant-sum-20161",
@@ -118185,6 +118185,26 @@
       "git_commit": "2b9812bfe",
       "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
+    "b31-zeta-real-s-gt-1-upper": {
+      "rel_dir": "ze/b31-zeta-real-s-gt-1-upper",
+      "sha256": "c9cb00b3af40a0bbebcd4826e114d97eb64b184af04e92365b43abf5b55cb240",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b314-fuss-cat-7-n1": {
       "rel_dir": "b3/b314-fuss-cat-7-n1",
       "sha256": "7de84db6242c6a7288a9c8266c2789de72e67d61bcd17197c9f3a0f2aef44b92",
@@ -131065,6 +131085,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b35-euler-inv-zeta2-one-line-lower": {
+      "rel_dir": "eu/b35-euler-inv-zeta2-one-line-lower",
+      "sha256": "9d021857027d40085ba462bc4ae0b39c319f2868c0d15e0c48e35a0e3464e127",
+      "value_exact": "151981775463506657/250000000000000000",
+      "value_float": 0.6079271018540267,
+      "value_display": "0.60793",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 79,
+      "source_kb": 7.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Uses the finite Euler product for ζ(2), its value π²/6, and Mathlib's twenty-place upper bound on π to obtain a rational lower bound within 10⁻¹⁸ of 6/π²."
+    },
     "b35-first-zeta-zero-gram-separation-gap": {
       "rel_dir": "b3/b35-first-zeta-zero-gram-separation-gap",
       "sha256": "6b3b13042577a2371192f969d01329b1d5dd280a7b134faabfff0f665d4cdd1f",
@@ -143665,6 +143705,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b38-kondratiev-deg4-cosine-kernel-pole-ratio": {
+      "rel_dir": "ko/b38-kondratiev-deg4-cosine-kernel-pole-ratio",
+      "sha256": "520cd39974fe750e1419dd10839c938554d767451e4acc6cc7605d588ae5280e",
+      "value_exact": "374989/649500",
+      "value_float": 0.5773502694380293,
+      "value_display": "0.57735 (374989/649500)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Proved the locked predicate at 374989/649500 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b38-landau-n2-plus-1-primes-count-100-lower": {
       "rel_dir": "b3/b38-landau-n2-plus-1-primes-count-100-lower",
       "sha256": "6c8f6ba2cf037c648c06927803abc1b43ab943fd0859a088dd4d8a1a14d73481",
@@ -153105,6 +153165,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b41-degree3-nonneg-trig-pole-ratio-26-9": {
+      "rel_dir": "de/b41-degree3-nonneg-trig-pole-ratio-26-9",
+      "sha256": "4875424b2a97a6e8ff7875e04cd9e074ca71b1f8221021c8a98a5e310fe690bd",
+      "value_exact": "26/9",
+      "value_float": 2.888888888888889,
+      "value_display": "2.88889 (26/9)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Proved the locked predicate at 26/9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b41-erdos-moser-min-int-gap-m4-to-20": {
       "rel_dir": "b4/b41-erdos-moser-min-int-gap-m4-to-20",
       "sha256": "c4bc3a9238fd607aadbfeeb54c29bc1e79e0770b047e974c5af43a8db1f349d7",
@@ -154687,7 +154767,7 @@
     },
     "b43-pellegrino-capset-f3-dim3-exact-9": {
       "rel_dir": "pe/b43-pellegrino-capset-f3-dim3-exact-9",
-      "sha256": "f5114a392630d48ba43962960ff7faee66396e1a52bd17b9b449d27a61a59b97",
+      "sha256": "281fc9c0f1097be21b7a3603c3153f05a34195dda253fae36da66729b22058b4",
       "value_exact": "9",
       "value_float": 9.0,
       "value_display": "9",
@@ -154697,13 +154777,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 301,
-      "source_kb": 16.1,
+      "line_count": 293,
+      "source_kb": 15.8,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
-      "git_commit": "aa1cd8281",
-      "notes": "The nine-point paraboloid is checked explicitly. The companion upper bound of nine reuses the hyperplane-moment lemmas used in the Stage 1 four-dimensional cap proof."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Simplified reusable constant proof from 291 to 283 lines"
     },
     "b43-prime-quadruplets-count-le-1000": {
       "rel_dir": "b4/b43-prime-quadruplets-count-le-1000",
@@ -155664,6 +155744,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b45-fejer-deg5-nonneg-trig-pole-ratio": {
+      "rel_dir": "fe/b45-fejer-deg5-nonneg-trig-pole-ratio",
+      "sha256": "a004b9744c8d89c16fedec14e3b57bcb40da0ee7ef96740cb0eac957c17dda46",
+      "value_exact": "1750505/1403796",
+      "value_float": 1.2469796181211514,
+      "value_display": "1.24698 (1750505/1403796)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 6.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ee5b38ce1",
+      "notes": "Proved the locked predicate at 1750505/1403796 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b45-five-consecutive-nonsquarefree-min-844": {
       "rel_dir": "b4/b45-five-consecutive-nonsquarefree-min-844",
