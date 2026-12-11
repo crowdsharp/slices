@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:42:35Z",
-  "manifest_sha256": "a7328ad3dd4a190689776e105e6fc5769bfc73e4c0dfce25db16c508ef0cbf9b",
-  "slice_count": 11999,
+  "generated_at": "2026-12-11T21:45:12Z",
+  "manifest_sha256": "2dfdb5c795c8d9edd02025997d2e03094365fa1b0e5c901c6f73f72d40a74396",
+  "slice_count": 12000,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -239984,6 +239984,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b37-roth-r3-n30-density-upper": {
+      "rel_dir": "ro/b37-roth-r3-n30-density-upper",
+      "sha256": "ed231888b0fe19ede0296b5797c7fa3636119b2bbe1ae2633177d0a28844707f",
+      "value_exact": "2/5",
+      "value_float": 0.4,
+      "value_display": "0.4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 386,
+      "source_kb": 20.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "A Lean-verified depth-first bounded progression search excludes every 13-element 3-AP-free subset of [1,30]."
     }
   },
   "summit_slices": {
