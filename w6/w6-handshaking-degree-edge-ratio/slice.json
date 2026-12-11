@@ -1,0 +1,17 @@
+{
+  "slug": "w6-handshaking-degree-edge-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Proves the exact locked numeric constant using Mathlib leaf imports. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "33072012997b0054baa676037b10e54eeabb1c069b6be8e22d702b39e61d9250",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

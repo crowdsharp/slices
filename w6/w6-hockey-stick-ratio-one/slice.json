@@ -1,0 +1,17 @@
+{
+  "slug": "w6-hockey-stick-ratio-one",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Proves the exact locked numeric constant using Mathlib leaf imports. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1e3e347e711a9571f3a17980512b46249a86be83f1108d94f2682459cf31447b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

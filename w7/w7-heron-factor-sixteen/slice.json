@@ -1,0 +1,17 @@
+{
+  "slug": "w7-heron-factor-sixteen",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16",
+  "value_display": "16",
+  "notes": "Proves the exact locked numeric constant with Lean 4.36 leaf imports. Lake and trust-zero axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c933997862c2ee98de54e67c19de988fbf13b5d4e9425a002676d2eced2d4ea8",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 16.0
+}
