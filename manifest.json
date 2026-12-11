@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:57:23Z",
-  "manifest_sha256": "8cab0c73f2859bdbbad204df7ee66ff5e5ac3b407b4f3b1625136043bc6f5ccd",
-  "slice_count": 12073,
+  "generated_at": "2026-12-11T23:01:09Z",
+  "manifest_sha256": "63eccfd316fbf2456e879e60e00bbb206148833fc40f253f7c665ad21dd26656",
+  "slice_count": 12075,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -137867,7 +137867,7 @@
     },
     "b36-odd-abundant-free-prefix-944-floor": {
       "rel_dir": "od/b36-odd-abundant-free-prefix-944-floor",
-      "sha256": "bd6310164aec6bedd39705a18989d32878fcd66c6bfda3a5e772770295b0f10f",
+      "sha256": "8f8438286f8d8ec157150e2db901b328284c8ba6f275653e4facf9b71983b998",
       "value_exact": "944",
       "value_float": 944.0,
       "value_display": "944",
@@ -137877,13 +137877,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 357,
-      "source_kb": 19.2,
+      "line_count": 355,
+      "source_kb": 19.19,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 944 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 345 to 343 lines (15690 to 15617 bytes). Refactors CrowdSharp record #45843 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-piltz-d3-leading-remainder-sup-n200": {
       "rel_dir": "b3/b36-piltz-d3-leading-remainder-sup-n200",
@@ -159047,7 +159047,7 @@
     },
     "b43-ternary-goldbach-min-prime-cap-odd-501": {
       "rel_dir": "te/b43-ternary-goldbach-min-prime-cap-odd-501",
-      "sha256": "a6cc4d4fcba53284403270e322e89b724c00d109b571d93a2bc2916042796283",
+      "sha256": "0cd54148617fc0f3dc4068627df7d56f1b0631d750177ccd950288f219f86de4",
       "value_exact": "3",
       "value_float": 3.0,
       "value_display": "3",
@@ -159057,13 +159057,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 378,
-      "source_kb": 24.99,
+      "line_count": 376,
+      "source_kb": 24.94,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Confirms a least-summand cap of 3 through 501: for each odd N, the explicit two-prime certificate for N-3 is kernel-checked in blocks of 16."
+      "notes": "Simplified reusable proof from 366 to 364 lines (21577 to 21506 bytes). Refactors CrowdSharp record #32530 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b43-van-der-corput-3ap-primes-count-le-100": {
       "rel_dir": "va/b43-van-der-corput-3ap-primes-count-le-100",
@@ -160227,7 +160227,7 @@
     },
     "b45-jurkat-richert-linear-sieve-f3-parity-ratio": {
       "rel_dir": "ju/b45-jurkat-richert-linear-sieve-f3-parity-ratio",
-      "sha256": "201e0c89214317de7938955b8395d06d489d13c8da17ff57230e524db4fb65b8",
+      "sha256": "db93f7c0da0db415fa75c4b75923c1c3a763c65a7aa88442dad5188121ab6314",
       "value_exact": "178107241799019799/150000000000000000",
       "value_float": 1.1873816119934653,
       "value_display": "1.187381611993465327",
@@ -160237,13 +160237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 385,
-      "source_kb": 20.39,
+      "line_count": 379,
+      "source_kb": 20.24,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Transfuses the certified upper endpoint for exp(Euler–Mascheroni gamma) and scales it by 2/3."
+      "notes": "Simplified reusable proof from 373 to 367 lines (16833 to 16612 bytes). Refactors CrowdSharp record #47285 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b45-ko-chao-square-power-gap-beyond-catalan": {
       "rel_dir": "ko/b45-ko-chao-square-power-gap-beyond-catalan",
@@ -239667,7 +239667,7 @@
     },
     "b24-normal-borel-measure-1": {
       "rel_dir": "no/b24-normal-borel-measure-1",
-      "sha256": "a2f21d042c74b89b27bcab8019be58ec3f22d00f811a6e08677dc9d47e97762d",
+      "sha256": "64f200e97f65808f8a736eb3b04efaa057d122cda7878095b9c6b973fe77aa93",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -239677,13 +239677,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 330,
-      "source_kb": 18.91,
+      "line_count": 326,
+      "source_kb": 18.83,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 318 to 314 lines (15415 to 15259 bytes). Refactors CrowdSharp record #47314 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b28-n2-plus-1-squarefree-density": {
       "rel_dir": "n2/b28-n2-plus-1-squarefree-density",
@@ -241464,6 +241464,46 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b47-mm-rank-2-2-2-lower": {
+      "rel_dir": "mm/b47-mm-rank-2-2-2-lower",
+      "sha256": "3ae9ac81730ca9463bbfe7940c966e5cd846ad55f40fa3422d3a60e636777a97",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 914,
+      "source_kb": 47.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Winograd’s lower bound, adapted from Thomas Dybdahl Ahle’s Apache-2.0 formalization at d3fece88a24d632dc4dd5f1c53102e68cac4e381. The CrowdSharp entrywise decomposition is converted to a trilinear trace decomposition and checked under Lean v4.36.0."
+    },
+    "b61-squarefree-density-100": {
+      "rel_dir": "sq/b61-squarefree-density-100",
+      "sha256": "1dd67228b8f47fd7dc3f0efce9031abc6c0f7d1a7fb00f9bfb8f749dae52f96b",
+      "value_exact": "61/100",
+      "value_float": 0.61,
+      "value_display": "0.61 (61/100)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 106,
+      "source_kb": 16.82,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 61/100 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
