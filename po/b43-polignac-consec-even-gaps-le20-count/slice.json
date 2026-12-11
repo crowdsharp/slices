@@ -1,0 +1,17 @@
+{
+  "slug": "b43-polignac-consec-even-gaps-le20-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Certifies seven distinct consecutive-prime gaps below 500. The witness pairs for gaps 2, 4, 6, 8, 10, 12, and 14 are (3,5), (7,11), (23,29), (89,97), (139,149), (199,211), and (113,127). The generic witness lemma can be used at other cutoffs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b4e2cf1e1501cec9f0e9811257105dede37f387640ae7e4a1741aa946bc818b3",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}
