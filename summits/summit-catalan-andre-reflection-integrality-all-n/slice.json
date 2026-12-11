@@ -1,0 +1,16 @@
+{
+  "slug": "summit-catalan-andre-reflection-integrality-all-n",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Uses Mathlib Nat.choose_succ_right_eq and the binomial absorption identity also certified by ChubbyChaCha on CrowdSharp. The witness is the exact binomial difference. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "172907fa966cade8cdd03bd7d16bf7dfa6394d7f4fb95a39901d95fccca7eda8",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

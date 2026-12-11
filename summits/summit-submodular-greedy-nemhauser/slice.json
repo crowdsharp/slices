@@ -1,0 +1,16 @@
+{
+  "slug": "summit-submodular-greedy-nemhauser",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Reuses the CrowdSharp marginal deficit, greedy step and exponential contraction proofs by ChubbyChaCha. Applies the recurrence to the full greedy sequence and exact target. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f021a0845e472f62e86cc47a8d7d68264fbba6034300ab7331c681491a5c0c07",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

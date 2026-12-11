@@ -1,0 +1,17 @@
+{
+  "slug": "b75-dedekind-m2",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Constructs 6 explicit distinct antichains. Lean checks each family separately, and the locked enumeration contains every certified family.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "72c83a4b176511b5de8095a985dc3487a68c4bdc6df82388861d2c726df4750e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

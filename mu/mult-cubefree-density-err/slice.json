@@ -1,0 +1,17 @@
+{
+  "slug": "mult-cubefree-density-err",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35/32",
+  "value_display": "1.09375 (35/32)",
+  "notes": "Pairs odd and even Möbius terms to cancel most floor error and majorizes the remaining tail by a telescoping inverse-square sequence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6ac128f0b354337ebf150439796ab64b4d8d2fe3b87f20a64957642a961a9a5",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.09375
+}

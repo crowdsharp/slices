@@ -1,0 +1,16 @@
+{
+  "slug": "summit-hockey-stick-rising-binomial-all-n-r",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the Pascal diagonal summation for all n and r by induction on n and the Mathlib binomial recurrence. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "65f5d949d77e843b1ec9062ef75a08fcaea29c6bd31867973dd271f2f5bed25f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

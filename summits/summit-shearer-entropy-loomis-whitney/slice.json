@@ -1,0 +1,16 @@
+{
+  "slug": "summit-shearer-entropy-loomis-whitney",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves discrete Loomis–Whitney in every locked dimension by first-coordinate slicing, an injection of slice projections into the projected set, and finite weighted AM-GM for the fiber sum. Includes a reusable finite-fiber inequality. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a20007bbf7878df872c260f4bcc53e516dd6b0448aa8b9bdcc02e8035830485",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

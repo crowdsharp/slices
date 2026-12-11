@@ -1,0 +1,17 @@
+{
+  "slug": "b22-squarefree-density-explicit-error",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15/16",
+  "value_display": "0.9375 (15/16)",
+  "notes": "Pairs each odd square-divisor Möbius term with its even counterpart, controls the paired rounding error by 3/4, and telescopes the tail.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d2bd66c97d7a140d10e4abf1a40f7e7631fbda4a4c66f33adbbef63b858efeb1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9375
+}
