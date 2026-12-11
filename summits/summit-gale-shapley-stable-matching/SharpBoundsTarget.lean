@@ -4,113 +4,114 @@
    Required Export:  theorem target_theorem : target_conjecture := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-gale-shapley-stable-matching`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-gale-shapley-stable-matching/ (exclude .lake/) -/
 
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Push
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Fintype.Prod
 
-/-
-Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Juan Pablo Traverso Gianini
--/
+/- @donor: finite-stable-matching | A maximal consistent proposal history yields a stable bijection for arbitrary finite rank tables. -/
+section CrowdSharpDonor
+namespace CrowdSharpMatching
 
+private def best {n : ℕ} (rank : Fin n → Fin n → ℕ)
+    (T : Finset (Fin n × Fin n)) (w u : Fin n) : Prop :=
+  (u,w) ∈ T ∧ ∀ a : Fin n, (a,w) ∈ T → rank w u ≤ rank w a
 
-
-
-
-/-!
-# Existence of stable matchings
-
-An inductive proof of the Gale–Shapley theorem. If no two men share the same favourite woman,
-matching every man to his favourite is stable. Otherwise two men `m₁ ≠ m₂` share the favourite
-`w`; if `w` prefers `m₁`, the pair `(m₂, w)` may be deleted: in a stable matching of the smaller
-instance, `w` is matched to someone at least as good as `m₁` (because `m₁` cannot prefer anybody
-to `w`), so the deleted pair is blocked.
--/
-
-
-
-namespace Galvin
-
-/-- `IsTop E r m w`: `w` is an acceptable partner of `m` of minimal rank. -/
-def IsTop {M W : Type*} (E : M → W → Prop) (rm : M → W → ℕ) (m : M) (w : W) : Prop :=
-  E m w ∧ ∀ w', E m w' → rm m w ≤ rm m w'
-
-/-- The stable matching property. -/
-def IsStable {M W : Type*} (E : M → W → Prop) (rm : M → W → ℕ) (rw : W → M → ℕ)
-    (μ : M → W → Prop) : Prop :=
-  (∀ m w, μ m w → E m w) ∧
-      (∀ m w w', μ m w → μ m w' → w = w') ∧ (∀ m m' w, μ m w → μ m' w → m = m') ∧
-      ∀ m w, E m w → ¬ μ m w →
-        (∃ w', μ m w' ∧ rm m w' < rm m w) ∨ (∃ m', μ m' w ∧ rw w m' < rw w m)
-
-theorem exists_isTop {M W : Type*} (E : M → W → Prop) (rm : M → W → ℕ) (m : M) (w : W)
-    (h : E m w) : ∃ w', IsTop E rm m w' := by
+theorem stable_exists {n : ℕ} (prefP prefR : Fin n → Fin n → ℕ)
+    (hR : ∀ w, Function.Injective (prefR w)) :
+    ∃ μ : Fin n → Fin n, Function.Bijective μ ∧
+      ¬ ∃ (u v u' : Fin n), μ u' = v ∧ prefP u v < prefP u (μ u) ∧ prefR v u < prefR v u' := by
   classical
-  have hex : ∃ k, ∃ w, E m w ∧ rm m w = k := ⟨_, w, h, rfl⟩
-  obtain ⟨w', hw', hk⟩ := Nat.find_spec hex
-  refine ⟨w', hw', fun v hv => ?_⟩
-  rw [hk]
-  exact Nat.find_min' hex ⟨v, hv, rfl⟩
+  let Hist := Finset (Fin n × Fin n)
+  let Holds : Hist → Fin n → Fin n → Prop := best prefR
+  let Prefix (T : Hist) : Prop :=
+    ∀ u v w : Fin n, (u,v) ∈ T → prefP u w < prefP u v → (u,w) ∈ T
+  let Unique (T : Hist) : Prop :=
+    ∀ u v w : Fin n, Holds T v u → Holds T w u → v = w
+  let valid : Finset Hist := Finset.univ.filter fun T => Prefix T ∧ Unique T
+  have hEmpty : (∅ : Hist) ∈ valid := by
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _, ?_, ?_⟩
+    · intro u v w h _
+      exact (Finset.notMem_empty _ h).elim
+    · intro u v w h _
+      exact (Finset.notMem_empty _ h.1).elim
+  obtain ⟨T,hT,hMax⟩ := Finset.exists_max_image valid Finset.card ⟨∅,hEmpty⟩
+  obtain ⟨hPref, hUniq⟩ := (Finset.mem_filter.mp hT).2
 
-theorem isStable_of_removal {M W : Type*} (E : M → W → Prop)
-    (rm : M → W → ℕ) (rw : W → M → ℕ)
-    {m₁ m₂ : M} {w : W} (h₁ : IsTop E rm m₁ w) (hlt : rw w m₁ < rw w m₂)
-    (μ : M → W → Prop)
-    (hμ : IsStable (fun m v => E m v ∧ ¬ (m = m₂ ∧ v = w)) rm rw μ) (hne : m₁ ≠ m₂) :
-    IsStable E rm rw μ := by
-  obtain ⟨hsub, hm, hw, hst⟩ := hμ
-  refine ⟨fun m v h => (hsub m v h).1, hm, hw, fun m v hE hnot => ?_⟩
-  by_cases hrem : m = m₂ ∧ v = w
-  · obtain ⟨rfl, rfl⟩ := hrem
-    right
-    by_cases hμ₁ : μ m₁ v
-    · exact ⟨m₁, hμ₁, hlt⟩
-    · rcases hst m₁ v ⟨h₁.1, fun h => hne h.1⟩ hμ₁ with ⟨w', hw', hr⟩ | ⟨m', hm', hr⟩
-      · exact absurd (h₁.2 w' (hsub _ _ hw').1) (not_le.mpr hr)
-      · exact ⟨m', hm', hr.trans hlt⟩
-  · exact hst m v ⟨hE, hrem⟩ hnot
+  have existsBest (w : Fin n) (h : ∃ u : Fin n, (u,w) ∈ T) : ∃ u, Holds T w u := by
+    let candidates := Finset.univ.filter fun u : Fin n => (u,w) ∈ T
+    obtain ⟨u,hu⟩ := h
+    have hNonempty : candidates.Nonempty := ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ _,hu⟩⟩
+    obtain ⟨a,ha,hBest⟩ := Finset.exists_min_image candidates (prefR w) hNonempty
+    refine ⟨a, (Finset.mem_filter.mp ha).2, ?_⟩
+    intro other hOther
+    exact hBest other (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hOther⟩)
 
-theorem exists_isStable {M W : Type*} [Finite M] [Finite W]
-    (rm : M → W → ℕ) (rw : W → M → ℕ) (hrm : ∀ m, Function.Injective (rm m))
-    (hrw : ∀ w, Function.Injective (rw w)) :
-    ∀ (n : ℕ) (E : M → W → Prop), {p : M × W | E p.1 p.2}.ncard = n →
-      ∃ μ, IsStable E rm rw μ := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-  intro E hn
-  by_cases hsh : ∃ m₁ m₂ w, m₁ ≠ m₂ ∧ IsTop E rm m₁ w ∧ IsTop E rm m₂ w
-  · obtain ⟨m₁, m₂, w, hne, h₁, h₂⟩ := hsh
-    have key : ∀ a b : M, a ≠ b → IsTop E rm a w → IsTop E rm b w → rw w a < rw w b →
-        ∃ μ, IsStable E rm rw μ := by
-      intro a b hab ha hb hlt
-      let E' : M → W → Prop := fun m v => E m v ∧ ¬ (m = b ∧ v = w)
-      have hlt' : {p : M × W | E' p.1 p.2}.ncard < n := by
-        rw [← hn]
-        apply Set.ncard_lt_ncard _ (Set.toFinite _)
-        refine ⟨fun p hp => hp.1, fun h => ?_⟩
-        have := h (show (b, w) ∈ {p : M × W | E p.1 p.2} from hb.1)
-        exact this.2 ⟨rfl, rfl⟩
-      obtain ⟨μ, hμ⟩ := ih _ hlt' E' rfl
-      exact ⟨μ, isStable_of_removal E rm rw ha hlt μ hμ hab⟩
-    rcases lt_or_gt_of_ne (fun h => hne (hrw w h)) with h | h
-    · exact key m₁ m₂ hne h₁ h₂ h
-    · exact key m₂ m₁ (Ne.symm hne) h₂ h₁ h
-  · push Not at hsh
-    refine ⟨IsTop E rm, fun m w h => h.1, fun m w w' h h' => ?_, fun m m' w h h' => ?_,
-      fun m w hE hnot => ?_⟩
-    · exact hrm m (le_antisymm (h.2 _ h'.1) (h'.2 _ h.1))
-    · by_contra hc
-      exact hsh m m' w hc h h'
-    · obtain ⟨w', hw'⟩ := exists_isTop E rm m w hE
-      left
-      refine ⟨w', hw', lt_of_le_of_ne (hw'.2 w hE) fun heq => ?_⟩
-      rw [hrm m heq] at hw'
-      exact hnot hw'
+  have everyProposerHeld (u : Fin n) : ∃ w, Holds T w u := by
+    by_contra! missing
+    have hAvailable : ∃ w : Fin n, (u,w) ∉ T := by
+      by_contra! allProposed
+      choose holder hHolder using fun w => existsBest w ⟨u, allProposed w⟩
+      have hInj : Function.Injective holder := by
+        intro v w h
+        exact hUniq (holder v) v w (hHolder v) (h.symm ▸ hHolder w)
+      obtain ⟨w,hw⟩ := Finite.surjective_of_injective hInj u
+      exact missing w (hw ▸ hHolder w)
+    let available := Finset.univ.filter fun w : Fin n => (u,w) ∉ T
+    obtain ⟨first, hFirst⟩ := hAvailable
+    have hSome : available.Nonempty := ⟨first, Finset.mem_filter.mpr ⟨Finset.mem_univ _,hFirst⟩⟩
+    obtain ⟨v,hv,hPreferred⟩ := Finset.exists_min_image available (prefP u) hSome
+    have hNew : (u,v) ∉ T := (Finset.mem_filter.mp hv).2
+    let larger : Hist := insert (u,v) T
+    have hLargerPref : Prefix larger := by
+      intro a b c hProposal hRank
+      rcases Finset.mem_insert.mp hProposal with he | hOld
+      · have ha : a = u := congrArg Prod.fst he
+        have hb : b = v := congrArg Prod.snd he
+        subst a
+        subst b
+        apply Finset.mem_insert_of_mem
+        by_contra hn
+        exact (not_le_of_gt hRank) (hPreferred c (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hn⟩))
+      · exact Finset.mem_insert_of_mem (hPref a b c hOld hRank)
+    have oldOrNew {a w : Fin n} (h : Holds larger w a) : Holds T w a ∨ (a = u ∧ w = v) := by
+      rcases Finset.mem_insert.mp h.1 with he | hOld
+      · exact Or.inr ⟨congrArg Prod.fst he, congrArg Prod.snd he⟩
+      · exact Or.inl ⟨hOld, fun b hb => h.2 b (Finset.mem_insert_of_mem hb)⟩
+    have hLargerUniq : Unique larger := by
+      intro a b c hb hc
+      rcases oldOrNew hb with hB | ⟨rfl,rfl⟩
+      · rcases oldOrNew hc with hC | ⟨rfl,rfl⟩
+        · exact hUniq a b c hB hC
+        · exact (missing b hB).elim
+      · rcases oldOrNew hc with hC | ⟨_,rfl⟩
+        · exact (missing c hC).elim
+        · rfl
+    have hValid : larger ∈ valid := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hLargerPref,hLargerUniq⟩
+    have hCard := hMax larger hValid
+    rw [show larger.card = T.card + 1 by exact Finset.card_insert_of_notMem hNew] at hCard
+    omega
 
-end Galvin
+  choose μ hHeld using everyProposerHeld
+  have hInjective : Function.Injective μ := by
+    intro u a h
+    have hu := hHeld u
+    have ha := hHeld a
+    rw [h] at hu
+    exact hR (μ a) (le_antisymm (hu.2 a ha.1) (ha.2 u hu.1))
+  refine ⟨μ, hInjective.bijective_of_finite, ?_⟩
+  rintro ⟨u,v,a,rfl,hProposer,hReceiver⟩
+  have hProposal := hPref u (μ u) (μ a) (hHeld u).1 hProposer
+  exact (not_le_of_gt hReceiver) ((hHeld a).2 u hProposal)
+
+example : ∃ μ : Fin 1 → Fin 1, Function.Bijective μ ∧
+    ¬ ∃ (u v u' : Fin 1), μ u' = v ∧ v.val < (μ u).val ∧ u.val < u'.val :=
+  stable_exists (fun _ v => v.val) (fun _ u => u.val) (fun _ _ _ h => Fin.ext h)
+
+end CrowdSharpMatching
+end CrowdSharpDonor
+/- @end_donor -/
 
 
 namespace SharpBounds
@@ -131,40 +132,10 @@ def target_conjecture : Prop :=
       ¬ ∃ (u v u' : Fin n), μ u' = v ∧ prefP u v < prefP u (μ u) ∧ prefR v u < prefR v u'
 
 theorem target_theorem : target_conjecture := by
-  classical
-  intro n prefP prefR hP hR
-  let E := fun (_ _ : Fin n) => True
-  obtain ⟨rel, hrel⟩ :=
-    Galvin.exists_isStable prefP prefR hP hR _ E rfl
-  obtain ⟨_, hleft, hright, hstable⟩ := hrel
-  have htotal (u : Fin n) : ∃ v : Fin n, rel u v := by
-    by_contra! hu
-    have hit (v : Fin n) : ∃ u' : Fin n, rel u' v := by
-      rcases hstable u v trivial (hu v) with ⟨v', hv', _⟩ | ⟨u', hu', _⟩
-      · exact (hu v' hv').elim
-      · exact ⟨u', hu'⟩
-    choose f hf using hit
-    have hinj : Function.Injective f := by
-      intro a b hab
-      exact hleft (f a) a b (hf a) (hab.symm ▸ hf b)
-    obtain ⟨v, hv⟩ := (Finite.injective_iff_surjective.mp hinj) u
-    exact hu v (hv ▸ hf v)
-  choose μ hμ using htotal
-  have hinj : Function.Injective μ := by
-    intro a b hab
-    exact hright a b (μ a) (hμ a) (hab.symm ▸ hμ b)
-  refine ⟨μ, ⟨hinj, Finite.injective_iff_surjective.mp hinj⟩, ?_⟩
-  rintro ⟨u, v, u', huv, hP', hR'⟩
-  have hnorel : ¬ rel u v := by
-    intro h
-    exact (ne_of_lt hP') (congrArg (prefP u) (hleft u v (μ u) h (hμ u)))
-  rcases hstable u v trivial hnorel with ⟨w, hw, hwlt⟩ | ⟨a, ha, halt⟩
-  · have heq := hleft u w (μ u) hw (hμ u)
-    rw [heq] at hwlt
-    exact (not_lt_of_ge hP'.le) hwlt
-  · have heq := hright a u' v ha (huv ▸ hμ u')
-    rw [heq] at halt
-    exact (not_lt_of_ge hR'.le) halt
+  intro n scoreP scoreR _ hR
+  exact CrowdSharpMatching.stable_exists scoreP scoreR hR
+
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_theorem

@@ -1,16 +1,16 @@
 {
   "slug": "summit-gale-shapley-stable-matching",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Adapts the Apache-2.0 Galvin.GaleShapley proof by Juan Pablo Traverso Gianini, as curated in LeanPool.ClassicalGraphColouring.Galvin.GaleShapley. Source project: https://github.com/jtraverso/galvin-dinitz/tree/0aa98fc17e1e96ec408f7bad3198ce37a08d26fc . Converts a stable relation on complete preference lists into a bijection using finiteness. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c224157bf0d7d235213e634383f49cad8d219ee936602575c73d2810dbf02807",
+  "proof_sha256": "5ff1c183c029bb5840e9248c16e0c5bf7eea70150b4bfaeae1416c58146e0192",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }
