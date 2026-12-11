@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T18:45:14Z",
-  "manifest_sha256": "3a05cc1aabcbd951818ed12d7de2565abf25263ba9cb9eb0087dd4f42bee33f7",
-  "slice_count": 11907,
+  "generated_at": "2026-12-11T18:47:35Z",
+  "manifest_sha256": "b2e0a9824d3a6c77736ca642a59371091f1afb7bb505a96608cab8dd44c69b01",
+  "slice_count": 11915,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238144,6 +238144,166 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1/100000000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b30-cohen-lenstra-c7-width": {
+      "rel_dir": "co/b30-cohen-lenstra-c7-width",
+      "sha256": "a92a29881dac2f8889872ef9e306afd46042ef03a170efcabdf5a3d5bc1a0e45",
+      "value_exact": "1/1000000000000000000000000",
+      "value_float": 1e-24,
+      "value_display": "1e-24",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 112,
+      "source_kb": 8.18,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1/1000000000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b44-congruent-number-7-minimal-hypotenuse-denom": {
+      "rel_dir": "co/b44-congruent-number-7-minimal-hypotenuse-denom",
+      "sha256": "bd0bab4236b96e3f606ee7f81f4fb4723bc8586f6a77636e12b39916fde2a6cf",
+      "value_exact": "60",
+      "value_float": 60.0,
+      "value_display": "60",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.26,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The rational triangle has numerators 175, 288 and 337 over denominator 60. This proves the denominator upper bound requested by the predicate."
+    },
+    "b40-congruent-curve-e5-integral-pts-box50": {
+      "rel_dir": "co/b40-congruent-curve-e5-integral-pts-box50",
+      "sha256": "31a34c3c228316c2c28803df6f0cfdbc65f47528cfeb022318b1a0cf62a29892",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.73,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Seven distinct integer points in the locked box are exhibited, including both signs of y at x = −4 and x = 45."
+    },
+    "b34-congruent-elliptic-torsion-order-4": {
+      "rel_dir": "co/b34-congruent-elliptic-torsion-order-4",
+      "sha256": "2118d38049fd7a3d4346e0a24861cc73bc867c4b54f8da8cfc43fa93e710e71d",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.85,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The three distinct roots in the locked finite set are 0, n and −n for each positive n. Adding the identity gives four."
+    },
+    "b37-tunnell-odd-squarefree-congruent-count-le-50": {
+      "rel_dir": "tu/b37-tunnell-odd-squarefree-congruent-count-le-50",
+      "sha256": "f762a36de1ade921114419ccb6d70d7af3513932646ffa7148df43ad94546137",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 99,
+      "source_kb": 9.71,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Twelve distinct odd squarefree integers in the locked interval satisfy its Tunnell count equality. The proof checks both boxed counts for each witness."
+    },
+    "b24-congruent-number-tunnell-criterion": {
+      "rel_dir": "co/b24-congruent-number-tunnell-criterion",
+      "sha256": "0e65dec288ea5e8399c636bee3e85ac34a8555cb7823d40f19eccbc5cd24af6f",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 69,
+      "source_kb": 6.68,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "For 5 and 7 both counts vanish by the modulo 8 obstruction. For 1 both finite counts are 2, so the doubling identity fails for that input."
+    },
+    "b24-congruent-number-elliptic-equiv": {
+      "rel_dir": "co/b24-congruent-number-elliptic-equiv",
+      "sha256": "d6151df46f22d5dc79394de941d9decf97e299a051a389eb43398eb1a26a0235",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 96,
+      "source_kb": 7.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The forward map uses x = n(a+c)/b and y = 2nx/b. The reverse map uses absolute values of (x²−n²)/y, 2nx/y and (x²+n²)/y. Lean checks all nonvanishing, positivity and equation conditions."
+    },
+    "b24-congruent-number-1-not-fermat": {
+      "rel_dir": "co/b24-congruent-number-1-not-fermat",
+      "sha256": "9879db3def02460c904df707f9ad01927d427ad8c3ed276b9890cee3bad23271",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 606,
+      "source_kb": 32.99,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Adapts the Apache-2.0 formalization by the contributors to yachi/lean-playground (https://github.com/yachi/lean-playground/blob/fa9f1abf44db835b54667120a3c545a7eb2c30e7/LeanPlayground/PerfectCuboid/FermatTriangle.lean). The standalone file preserves its license and connects the descent theorem to the locked goal."
     }
   },
   "summit_slices": {
