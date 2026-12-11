@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic.NormNum.Ineq
 
@@ -89,24 +88,18 @@ private theorem row12 : checkRow 12 = true := rfl
 private theorem row13 : checkRow 13 = true := rfl
 private theorem row14 : checkRow 14 = true := rfl
 
-private theorem allRows (a : ℕ) (ha : a < 15) : checkRow a = true := by
-  have hh : a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 ∨ a = 5 ∨ a = 6 ∨ a = 7 ∨ a = 8 ∨ a = 9 ∨ a = 10 ∨ a = 11 ∨ a = 12 ∨ a = 13 ∨ a = 14 := by omega
-  rcases hh with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact row0
-  · exact row1
-  · exact row2
-  · exact row3
-  · exact row4
-  · exact row5
-  · exact row6
-  · exact row7
-  · exact row8
-  · exact row9
-  · exact row10
-  · exact row11
-  · exact row12
-  · exact row13
-  · exact row14
+private theorem addRow {n : ℕ} (row : checkRow n = true) (prior : everyBelow checkRow n = true) :
+    everyBelow checkRow (n + 1) = true :=
+  Bool.and_eq_true_iff.mpr ⟨prior, row⟩
+
+private theorem checkedRows : everyBelow checkRow 15 = true :=
+  (rfl : everyBelow checkRow 0 = true)
+    |> addRow row0 |> addRow row1 |> addRow row2 |> addRow row3 |> addRow row4
+    |> addRow row5 |> addRow row6 |> addRow row7 |> addRow row8 |> addRow row9
+    |> addRow row10 |> addRow row11 |> addRow row12 |> addRow row13 |> addRow row14
+
+private theorem allRows (a : ℕ) (ha : a < 15) : checkRow a = true :=
+  everyBelow_spec checkedRows ha
 
 private theorem bealExcluded (a b c x y z : ℕ)
     (ha : 1 ≤ a) (ha' : a ≤ 15) (hb : 1 ≤ b) (hb' : b ≤ 15)

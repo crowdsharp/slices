@@ -93,26 +93,18 @@ private def matching (test : ℕ → Bool) (a k : ℕ) : List ℕ :=
 
 private theorem matching_spec (test : ℕ → Bool) (a k n : ℕ) :
     n ∈ matching test a k ↔ a ≤ n ∧ n < a + k ∧ test n = true := by
-  simp only [matching, List.mem_filter, List.mem_reverse, List.mem_range', one_mul]
-  constructor
-  · rintro ⟨⟨i, hi, rfl⟩, ht⟩
-    exact ⟨by omega, by omega, ht⟩
-  · rintro ⟨ha, hk, ht⟩
-    exact ⟨⟨n - a, by omega, by omega⟩, ht⟩
+  simp only [matching, List.mem_filter, List.mem_reverse, List.mem_range'_1, and_assoc]
 
 private theorem filter_matches {P : ℕ → Prop} [DecidablePred P] (test : ℕ → Bool)
     (a b k : ℕ) (he : a+k=b+1)
     (hs : ∀ n ∈ Finset.Icc a b, test n = true ↔ P n) :
     ((Finset.Icc a b).filter P) = (matching test a k).toFinset := by
   ext n
-  rw [Finset.mem_filter,List.mem_toFinset,matching_spec]
-  constructor
-  · rintro ⟨hn,hP⟩
-    have h := Finset.mem_Icc.mp hn
-    exact ⟨h.1,by omega,(hs n hn).2 hP⟩
-  · rintro ⟨hl,hu,hT⟩
-    have hn : n ∈ Finset.Icc a b := Finset.mem_Icc.mpr ⟨hl,by omega⟩
-    exact ⟨hn,(hs n hn).1 hT⟩
+  have hn : n ∈ Finset.Icc a b ↔ a ≤ n ∧ n < a + k := by
+    rw [Finset.mem_Icc, he]
+    omega
+  rw [Finset.mem_filter, List.mem_toFinset, matching_spec, ← and_assoc, ← hn]
+  exact and_congr_right fun hm => (hs n hm).symm
 
 private def dualLehmerCheck (n : ℕ) : Bool :=
   decide (StructuralTotient.scanDivisor n 2 63 ≠ n) &&

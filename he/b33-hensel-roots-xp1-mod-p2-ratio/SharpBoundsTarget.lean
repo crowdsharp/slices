@@ -1,13 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 

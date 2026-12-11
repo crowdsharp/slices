@@ -1,0 +1,17 @@
+{
+  "slug": "erdos-distinct-subset-sums",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19947/25000",
+  "value_display": "0.79788 (79788/100000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6157c5689ed18cda317be6fa24cb4ad195bf1cdf10d6f2f87209aacdbddc61e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.79788
+}

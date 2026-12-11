@@ -5,10 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ro/b37-romanoff-offdiag-collision-energy-x1024-upper/ (exclude .lake/) -/
 
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.List.Range
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 

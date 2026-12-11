@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.Factorial.Basic
 
 namespace SharpBounds
@@ -15,141 +13,120 @@ def target_pred (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-set_option maxHeartbeats 1600000 in
-private theorem range17 : ∀ i : Fin 48, Nat.Prime (17+i.val) → 1 ≤ ((Nat.factorial ((17+i.val) - 1) + 1) / (17+i.val)) % (17+i.val) := by
-  decide +kernel
+-- Modular factorial checker adapted from CrowdSharp record #47503.
+/-- Reduce after each multiplication to keep the factorial computation bounded. -/
+private def factorialMod (m : ℕ) : ℕ → ℕ
+  | 0 => 1 % m
+  | n + 1 => ((n + 1) * factorialMod m n) % m
 
+private theorem factorialMod_eq (m n : ℕ) : factorialMod m n = Nat.factorial n % m := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [factorialMod, ih, Nat.factorial_succ, Nat.mul_mod_mod]
 
-set_option maxHeartbeats 1600000 in
-private theorem range65 : ∀ i : Fin 48, Nat.Prime (65+i.val) → 1 ≤ ((Nat.factorial ((65+i.val) - 1) + 1) / (65+i.val)) % (65+i.val) := by
-  decide +kernel
+/-- The checker may skip composites, but never rejects a prime. -/
+private def passesTrialDivision (p : ℕ) : Bool :=
+  (List.range (min p 23)).all fun d => decide (d < 2 ∨ p % d ≠ 0)
 
+private theorem prime_passesTrialDivision {p : ℕ} (hp : p.Prime) : passesTrialDivision p = true := by
+  apply List.all_eq_true.mpr
+  intro d hd
+  apply decide_eq_true
+  by_cases h : d < 2
+  · exact Or.inl h
+  · refine Or.inr (fun hz => ?_)
+    have hlt := (List.mem_range.mp hd).trans_le (min_le_left p 23)
+    rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hz) with h₁ | h₂ <;> omega
 
-set_option maxHeartbeats 1600000 in
-private theorem range113 : ∀ i : Fin 48, Nat.Prime (113+i.val) → 1 ≤ ((Nat.factorial ((113+i.val) - 1) + 1) / (113+i.val)) % (113+i.val) := by
-  decide +kernel
+private def residueQuotient (p : ℕ) : ℕ :=
+  ((factorialMod (p ^ 2) (p - 1) + 1) % (p ^ 2)) / p
 
+private theorem residueQuotient_eq (p : ℕ) :
+    residueQuotient p = ((Nat.factorial (p - 1) + 1) / p) % p := by
+  rw [residueQuotient, factorialMod_eq, Nat.mod_add_mod, pow_two, Nat.mod_mul_right_div_self]
 
-set_option maxHeartbeats 1600000 in
-private theorem range161 : ∀ i : Fin 48, Nat.Prime (161+i.val) → 1 ≤ ((Nat.factorial ((161+i.val) - 1) + 1) / (161+i.val)) % (161+i.val) := by
-  decide +kernel
+private def checkRange (start : ℕ) : ℕ → Bool
+  | 0 => true
+  | len + 1 =>
+      (!passesTrialDivision start || decide (1 ≤ residueQuotient start)) &&
+        checkRange (start + 1) len
 
+private theorem checkedRange {start len p : ℕ} (checked : checkRange start len = true)
+    (hlo : start ≤ p) (hhi : p < start + len) (hp : p.Prime) :
+    1 ≤ ((Nat.factorial (p - 1) + 1) / p) % p := by
+  induction len generalizing start with
+  | zero => simp at hhi; omega
+  | succ len ih =>
+    have hs := Bool.and_eq_true_iff.mp checked
+    by_cases h : p = start
+    · subst p
+      simpa only [prime_passesTrialDivision hp, Bool.not_true, Bool.false_or,
+        decide_eq_true_eq, residueQuotient_eq] using hs.1
+    · exact ih hs.2 (by omega) (by omega)
 
-set_option maxHeartbeats 1600000 in
-private theorem range209 : ∀ i : Fin 48, Nat.Prime (209+i.val) → 1 ≤ ((Nat.factorial ((209+i.val) - 1) + 1) / (209+i.val)) % (209+i.val) := by
-  decide +kernel
+section
 
+set_option maxRecDepth 12000
+set_option maxHeartbeats 400000
 
-set_option maxHeartbeats 1600000 in
-private theorem range257 : ∀ i : Fin 48, Nat.Prime (257+i.val) → 1 ≤ ((Nat.factorial ((257+i.val) - 1) + 1) / (257+i.val)) % (257+i.val) := by
-  decide +kernel
+private theorem check17 : checkRange 17 32 = true := rfl
+private theorem check49 : checkRange 49 32 = true := rfl
+private theorem check81 : checkRange 81 32 = true := rfl
+private theorem check113 : checkRange 113 32 = true := rfl
+private theorem check145 : checkRange 145 32 = true := rfl
+private theorem check177 : checkRange 177 32 = true := rfl
+private theorem check209 : checkRange 209 32 = true := rfl
+private theorem check241 : checkRange 241 32 = true := rfl
+private theorem check273 : checkRange 273 32 = true := rfl
+private theorem check305 : checkRange 305 32 = true := rfl
+private theorem check337 : checkRange 337 32 = true := rfl
+private theorem check369 : checkRange 369 32 = true := rfl
+private theorem check401 : checkRange 401 32 = true := rfl
+private theorem check433 : checkRange 433 32 = true := rfl
+private theorem check465 : checkRange 465 32 = true := rfl
+private theorem check497 : checkRange 497 4 = true := rfl
 
+end
 
-set_option maxHeartbeats 1600000 in
-private theorem range305 : ∀ i : Fin 48, Nat.Prime (305+i.val) → 1 ≤ ((Nat.factorial ((305+i.val) - 1) + 1) / (305+i.val)) % (305+i.val) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range353 : ∀ i : Fin 48, Nat.Prime (353+i.val) → 1 ≤ ((Nat.factorial ((353+i.val) - 1) + 1) / (353+i.val)) % (353+i.val) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range401 : ∀ i : Fin 48, Nat.Prime (401+i.val) → 1 ≤ ((Nat.factorial ((401+i.val) - 1) + 1) / (401+i.val)) % (401+i.val) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range449 : ∀ i : Fin 48, Nat.Prime (449+i.val) → 1 ≤ ((Nat.factorial ((449+i.val) - 1) + 1) / (449+i.val)) % (449+i.val) := by
-  decide +kernel
-
-
-set_option maxHeartbeats 1600000 in
-private theorem range497 : ∀ i : Fin 4, Nat.Prime (497+i.val) → 1 ≤ ((Nat.factorial ((497+i.val) - 1) + 1) / (497+i.val)) % (497+i.val) := by
-  decide +kernel
-
-
-private theorem block17 (p : ℕ) (hl : 17 ≤ p) (hu : p ≤ 400) :
-    Nat.Prime p → 1 ≤ ((Nat.factorial (p - 1) + 1) / p) % p := by
-  by_cases h : p ≤ 64
-  · skip
-    have hh := range17 ⟨p-17, by omega⟩
-    change Nat.Prime (17 + (p-17)) → 1 ≤ ((Nat.factorial ((17 + (p-17)) - 1) + 1) / (17 + (p-17))) % (17 + (p-17)) at hh
-    have he : 17+(p-17)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 112
-  · skip
-    have hh := range65 ⟨p-65, by omega⟩
-    change Nat.Prime (65 + (p-65)) → 1 ≤ ((Nat.factorial ((65 + (p-65)) - 1) + 1) / (65 + (p-65))) % (65 + (p-65)) at hh
-    have he : 65+(p-65)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 160
-  · skip
-    have hh := range113 ⟨p-113, by omega⟩
-    change Nat.Prime (113 + (p-113)) → 1 ≤ ((Nat.factorial ((113 + (p-113)) - 1) + 1) / (113 + (p-113))) % (113 + (p-113)) at hh
-    have he : 113+(p-113)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 208
-  · skip
-    have hh := range161 ⟨p-161, by omega⟩
-    change Nat.Prime (161 + (p-161)) → 1 ≤ ((Nat.factorial ((161 + (p-161)) - 1) + 1) / (161 + (p-161))) % (161 + (p-161)) at hh
-    have he : 161+(p-161)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 256
-  · skip
-    have hh := range209 ⟨p-209, by omega⟩
-    change Nat.Prime (209 + (p-209)) → 1 ≤ ((Nat.factorial ((209 + (p-209)) - 1) + 1) / (209 + (p-209))) % (209 + (p-209)) at hh
-    have he : 209+(p-209)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 304
-  · skip
-    have hh := range257 ⟨p-257, by omega⟩
-    change Nat.Prime (257 + (p-257)) → 1 ≤ ((Nat.factorial ((257 + (p-257)) - 1) + 1) / (257 + (p-257))) % (257 + (p-257)) at hh
-    have he : 257+(p-257)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 352
-  · skip
-    have hh := range305 ⟨p-305, by omega⟩
-    change Nat.Prime (305 + (p-305)) → 1 ≤ ((Nat.factorial ((305 + (p-305)) - 1) + 1) / (305 + (p-305))) % (305 + (p-305)) at hh
-    have he : 305+(p-305)=p := by omega
-    simpa only [he] using hh
-  have hh := range353 ⟨p-353, by omega⟩
-  change Nat.Prime (353 + (p-353)) → 1 ≤ ((Nat.factorial ((353 + (p-353)) - 1) + 1) / (353 + (p-353))) % (353 + (p-353)) at hh
-  have he : 353+(p-353)=p := by omega
-  simpa only [he] using hh
-
-private theorem block401 (p : ℕ) (hl : 401 ≤ p) (hu : p ≤ 500) :
-    Nat.Prime p → 1 ≤ ((Nat.factorial (p - 1) + 1) / p) % p := by
-  by_cases h : p ≤ 448
-  · skip
-    have hh := range401 ⟨p-401, by omega⟩
-    change Nat.Prime (401 + (p-401)) → 1 ≤ ((Nat.factorial ((401 + (p-401)) - 1) + 1) / (401 + (p-401))) % (401 + (p-401)) at hh
-    have he : 401+(p-401)=p := by omega
-    simpa only [he] using hh
-  by_cases h : p ≤ 496
-  · skip
-    have hh := range449 ⟨p-449, by omega⟩
-    change Nat.Prime (449 + (p-449)) → 1 ≤ ((Nat.factorial ((449 + (p-449)) - 1) + 1) / (449 + (p-449))) % (449 + (p-449)) at hh
-    have he : 449+(p-449)=p := by omega
-    simpa only [he] using hh
-  have hh := range497 ⟨p-497, by omega⟩
-  change Nat.Prime (497 + (p-497)) → 1 ≤ ((Nat.factorial ((497 + (p-497)) - 1) + 1) / (497 + (p-497))) % (497 + (p-497)) at hh
-  have he : 497+(p-497)=p := by omega
-  simpa only [he] using hh
-
-private theorem checkedAll (p : ℕ) (hl : 17 ≤ p) (hu : p ≤ 500) :
-    Nat.Prime p → 1 ≤ ((Nat.factorial (p - 1) + 1) / p) % p := by
-  by_cases h : p ≤ 400
-  · exact block17 p (by omega) h
-  exact block401 p (by omega) hu
+private theorem checkedAll (p : ℕ) (hl : 17 ≤ p) (hu : p ≤ 500) (hp : p.Prime) :
+    1 ≤ ((Nat.factorial (p - 1) + 1) / p) % p := by
+  by_cases h17 : p < 49
+  · exact checkedRange check17 (by omega) h17 hp
+  by_cases h49 : p < 81
+  · exact checkedRange check49 (by omega) h49 hp
+  by_cases h81 : p < 113
+  · exact checkedRange check81 (by omega) h81 hp
+  by_cases h113 : p < 145
+  · exact checkedRange check113 (by omega) h113 hp
+  by_cases h145 : p < 177
+  · exact checkedRange check145 (by omega) h145 hp
+  by_cases h177 : p < 209
+  · exact checkedRange check177 (by omega) h177 hp
+  by_cases h209 : p < 241
+  · exact checkedRange check209 (by omega) h209 hp
+  by_cases h241 : p < 273
+  · exact checkedRange check241 (by omega) h241 hp
+  by_cases h273 : p < 305
+  · exact checkedRange check273 (by omega) h273 hp
+  by_cases h305 : p < 337
+  · exact checkedRange check305 (by omega) h305 hp
+  by_cases h337 : p < 369
+  · exact checkedRange check337 (by omega) h337 hp
+  by_cases h369 : p < 401
+  · exact checkedRange check369 (by omega) h369 hp
+  by_cases h401 : p < 433
+  · exact checkedRange check401 (by omega) h401 hp
+  by_cases h433 : p < 465
+  · exact checkedRange check433 (by omega) h433 hp
+  by_cases h465 : p < 497
+  · exact checkedRange check465 (by omega) h465 hp
+  exact checkedRange check497 (by omega) (by omega) hp
 
 theorem target_bound : target_pred (1 : ℝ) := by
   intro p hp hprime
-  obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp hp
-  have h := checkedAll p hl hu hprime
-  exact_mod_cast h
+  obtain ⟨hl, hu⟩ := Finset.mem_Icc.mp hp
+  exact_mod_cast checkedAll p hl hu hprime
+
 end SharpBounds
 
-set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
