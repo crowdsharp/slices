@@ -1,0 +1,17 @@
+{
+  "slug": "b78-bb4-busy-beaver",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "107",
+  "value_display": "107",
+  "notes": "The machine 1RB1LB_1LA0LC_1RZ1LD_1RD0RA is checked on the exact locked two-symbol tape for 107 steps. All transitions, the prior nonhalting state, and a written cell are certified in Lean.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d5feee87ceb27278438b5fba9d74754f05aa9c27ec889abb3b7828ce1bdce957",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 107.0
+}

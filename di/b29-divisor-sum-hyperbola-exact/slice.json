@@ -1,17 +1,17 @@
 {
   "slug": "b29-divisor-sum-hyperbola-exact",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4",
-  "value_display": "4 √x for all positive integers",
-  "notes": "The exact Dirichlet hyperbola identity follows by counting two transposed strips with their square overlap. Floor inequalities, harmonic enclosures and the logarithm tangent bound give the all-integer constant 4.",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Improves kernel-accepted record 2980 by CrazyChao from 4 to 2 for all positive integer cutoffs. The reusable lattice-counting identity and logarithm trapezoid estimate give a 1/(2s) harmonic remainder and logarithmic correction at most 2 at s = floor(sqrt N). The independent stronger literature benchmark is due to Berkane, Bordelles, and Ramare.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ad0836d662d07d99e48402648649ae4586d09ad3407c640ff94fbddaff0ffe9d",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "c060cfce329e5f12be846c6957d9c8d310471c51b7ea5f4f16ca9114acf5e879",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 2.0
 }

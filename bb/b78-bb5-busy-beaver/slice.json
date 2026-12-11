@@ -1,0 +1,17 @@
+{
+  "slug": "b78-bb5-busy-beaver",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "47176870",
+  "value_display": "47176870",
+  "notes": "Verifies the Marxen–Buntrock machine directly with three symbolic tape sweeps and 15 macro transitions following Buro’s analysis. Source credits and trajectory: https://wiki.bbchallenge.org/wiki/5-state_busy_beaver_winner.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a39a6e20bdc5aff9698ea5855b866fe075bf173d58fca8403d4f5d32345e7ab1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 47176870.0
+}
