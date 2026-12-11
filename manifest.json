@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T04:58:59Z",
-  "manifest_sha256": "23c32aa1cfe5004591f36c89a75a5421650e36fa416112466600e27c33db0f97",
-  "slice_count": 10654,
+  "generated_at": "2026-12-11T05:11:59Z",
+  "manifest_sha256": "bf19fbbc1e5e1f90f28b0d64bd569c6297e3aed73229780e59147affd58c39db",
+  "slice_count": 10672,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -94305,6 +94305,46 @@
       "git_commit": "82ec6825d",
       "notes": "Cancel the terms with prime factors 2 and 3. A rank bound controls the remaining residues above 500, and an exact recurrence checks the smaller interval."
     },
+    "b22-odd-perfect-euler-form": {
+      "rel_dir": "od/b22-odd-perfect-euler-form",
+      "sha256": "2d07f15654ac10777b903c58f805a28af88ac54b906d08cc3a857791d040e4b7",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 156,
+      "source_kb": 9.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "4993d27b0",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b22-odd-perfect-touchard-mod36": {
+      "rel_dir": "od/b22-odd-perfect-touchard-mod36",
+      "sha256": "15fb62a608ecd3b7d750c319213203df043324415190691f37e94f96beb45ed7",
+      "value_exact": "36",
+      "value_float": 36.0,
+      "value_display": "36",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 232,
+      "source_kb": 12.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "4993d27b0",
+      "notes": "Proved the locked predicate at 36 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b22-pretentious-triangle-ineq": {
       "rel_dir": "b2/b22-pretentious-triangle-ineq",
       "sha256": "26fce6fe3656578b17dbafe44b6a391d929e44eebddc44e9c7e2aef8dcc65b41",
@@ -132205,6 +132245,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b35-sum-first-100-primes-exact-24133": {
+      "rel_dir": "su/b35-sum-first-100-primes-exact-24133",
+      "sha256": "bf1e4ea40aa5e20147e419d8882ec2b22041d9d99b53341361682ac81ea84f61",
+      "value_exact": "24133",
+      "value_float": 24133.0,
+      "value_display": "24133",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 127,
+      "source_kb": 9.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "4993d27b0",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b35-terras-mod4-3step-descent-classes": {
       "rel_dir": "te/b35-terras-mod4-3step-descent-classes",
       "sha256": "5c79abb6faef629bee52723164f3ecaa1d82f760223dc41c25b312b3f042c852",
@@ -136304,6 +136364,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "None"
+    },
+    "b36-odd-abundant-free-prefix-944-floor": {
+      "rel_dir": "od/b36-odd-abundant-free-prefix-944-floor",
+      "sha256": "bd6310164aec6bedd39705a18989d32878fcd66c6bfda3a5e772770295b0f10f",
+      "value_exact": "944",
+      "value_float": 944.0,
+      "value_display": "944",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 355,
+      "source_kb": 19.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "4993d27b0",
+      "notes": "Proved the locked predicate at 944 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b36-piltz-d3-leading-remainder-sup-n200": {
       "rel_dir": "b3/b36-piltz-d3-leading-remainder-sup-n200",
@@ -155245,6 +155325,26 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b42-cattaneo-quasiperfect-odd-sq-gap-m99": {
+      "rel_dir": "ca/b42-cattaneo-quasiperfect-odd-sq-gap-m99",
+      "sha256": "802216698d5ff2d94a7142ceb83f4c742e6821f47dba585843b25bef92e5a1bc",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 154,
+      "source_kb": 11.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "4993d27b0",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b42-chebyshev-mod4-strict-lead-ratio-p500": {
       "rel_dir": "b4/b42-chebyshev-mod4-strict-lead-ratio-p500",
       "sha256": "3c5f45a6c122d65d5422413af1faefe9bf758ba03671ad7636eb353786503347",
@@ -155364,6 +155464,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "330a1ca35",
       "notes": "Exact kernel evaluation gives σ(2520) = 9360, hence abundancy 26/7. Reuses the divisor-set identity from the Stage 2 Robin window."
+    },
+    "b42-descartes-spoof-composite-factor-19": {
+      "rel_dir": "de/b42-descartes-spoof-composite-factor-19",
+      "sha256": "5ee45ed7039c06d602d38a36fa3bd974c5eaff4088fb5c60fe24a5296a96a5e5",
+      "value_exact": "19",
+      "value_float": 19.0,
+      "value_display": "19",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 32,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "4993d27b0",
+      "notes": "Proved the locked predicate at 19 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b42-dickman-rho-u2-one-minus-ln2-upper": {
       "rel_dir": "b4/b42-dickman-rho-u2-one-minus-ln2-upper",
@@ -156587,7 +156707,7 @@
     },
     "b43-short-interval-p2-three-fifths-min-x200": {
       "rel_dir": "sh/b43-short-interval-p2-three-fifths-min-x200",
-      "sha256": "aebf9242adfc54d33da6d876f75a98d6740e9667902e305bddd7b437a8326e90",
+      "sha256": "894035ce57e0143c50faafd51fa6b81f5b5ba12b0570875ed24e19b7c7bc6ecf",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -156597,13 +156717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 2702,
-      "source_kb": 125.3,
+      "line_count": 148,
+      "source_kb": 10.0,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
-      "git_commit": "780331b2b",
-      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "git_commit": "4993d27b0",
+      "notes": "Simplified reusable constant proof from 2692 to 138 lines"
     },
     "b43-squarefree-semiprime-count-le-200": {
       "rel_dir": "sq/b43-squarefree-semiprime-count-le-200",
@@ -208924,6 +209044,246 @@
       "recorded_date": "2026-12-07",
       "git_commit": "f3288ddd9",
       "notes": "Standalone from Weeks's local Euler-Cell PNT donor. On sufficiently large x, the relative error in each Mangoldt prefix sum is at most 10^-6 / log(x)^2. Subtracting prefix sums gives the short-interval coefficient."
+    },
+    "top-adams-1960-hopf-invariant-one-max-sphere-7": {
+      "rel_dir": "to/top-adams-1960-hopf-invariant-one-max-sphere-7",
+      "sha256": "b6343ef1e9dd728fef7858d3299032aa76eb02e3b06b94b64a8dde2e954e43d3",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-browder-hhr-lwx-2025-kervaire-dim-count-6": {
+      "rel_dir": "to/top-browder-hhr-lwx-2025-kervaire-dim-count-6",
+      "sha256": "6ae6a9d90dfa818fbf0401ba7d9486918e3eeeb354c120382a898eee67eba044",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-freedman-1982-e8-kirby-siebenmann-order-2": {
+      "rel_dir": "to/top-freedman-1982-e8-kirby-siebenmann-order-2",
+      "sha256": "ba96c12bd982e49b5453380ece70cc3eea213cd2c55b7df27f4ae89846e18046",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-hhr-2016-kervaire-vanishing-dim-254": {
+      "rel_dir": "to/top-hhr-2016-kervaire-vanishing-dim-254",
+      "sha256": "b95eab39fa4284d05c0695cc8122d6a218865a224a737799c101b6f1965037f8",
+      "value_exact": "254",
+      "value_float": 254.0,
+      "value_display": "254",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-hirzebruch-1953-l2-signature-denom-45": {
+      "rel_dir": "to/top-hirzebruch-1953-l2-signature-denom-45",
+      "sha256": "83b760ce45c6056875994593b1b51ceef67d522d284cb8973e9d737a10d24ffc",
+      "value_exact": "45",
+      "value_float": 45.0,
+      "value_display": "45",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-kronheimer-mrowka-1994-thom-deg5-genus-6": {
+      "rel_dir": "to/top-kronheimer-mrowka-1994-thom-deg5-genus-6",
+      "sha256": "f1a511f7f86f9b306d7cd21a20dee9d143dcbd0cd18c632969f17cfee2860a00",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-lee-szczarba-1976-k3-integers-order-48": {
+      "rel_dir": "to/top-lee-szczarba-1976-k3-integers-order-48",
+      "sha256": "2f127d40634dd8676fb35b49fc08fa48b59165d724b051003d249e1fac144f03",
+      "value_exact": "48",
+      "value_float": 48.0,
+      "value_display": "48",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-lin-wang-xu-2024-kervaire-max-dim-126": {
+      "rel_dir": "to/top-lin-wang-xu-2024-kervaire-max-dim-126",
+      "sha256": "540271ec9ffc672cd833ac6a842a7fa2078244b34037fe872f479cd69733ed8b",
+      "value_exact": "126",
+      "value_float": 126.0,
+      "value_display": "126",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-rasmussen-2010-khovanov-t35-slice-genus-4": {
+      "rel_dir": "to/top-rasmussen-2010-khovanov-t35-slice-genus-4",
+      "sha256": "c15945984e67b6d8b23ac5573a551f5d12982084572550c7c1a335d17c76dffe",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-rognes-2000-k4-integers-order-1": {
+      "rel_dir": "to/top-rognes-2000-k4-integers-order-1",
+      "sha256": "43851daf4bff1b6a2772a0d1d26ae77907e9d85f3a1090252bb77f07f76f7f06",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-smale-stallings-zeeman-poincare-hcobordism-dim-5": {
+      "rel_dir": "to/top-smale-stallings-zeeman-poincare-hcobordism-dim-5",
+      "sha256": "70655f3bdd50b466b0cf8adc5da2a651ff2ad914f46e3431e1ac87fb77a92e26",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
+    },
+    "top-thom-1954-unoriented-cobordism-dim4-order-4": {
+      "rel_dir": "to/top-thom-1954-unoriented-cobordism-dim4-order-4",
+      "sha256": "e326fbb09f047e6dd87321981c335b81946c152b92bb45661f2185689c34e432",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 30,
+      "source_kb": 4.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "ae8c4564e",
+      "notes": "Lean 4.36.0 certificate for the exact locked arithmetic equality."
     },
     "total-coloring-degree-mult": {
       "rel_dir": "to/total-coloring-degree-mult",
