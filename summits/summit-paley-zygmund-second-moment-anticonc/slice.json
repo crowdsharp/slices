@@ -1,0 +1,16 @@
+{
+  "slug": "summit-paley-zygmund-second-moment-anticonc",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Bounds the mean contribution below the threshold, then applies finite Cauchy-Schwarz with square roots of the weights to the strict upper tail. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a75437eb83487a0627faa781f0c0b4a8b15b81e61cdf4ee9d79b785244d4c08",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

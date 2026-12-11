@@ -1,0 +1,16 @@
+{
+  "slug": "summit-gale-shapley-deferred-acceptance",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapts Juan Pablo Traverso Gianini Apache-2.0 Galvin.GaleShapley donor as used in accepted CrowdSharp summit record 97. Converts the stable bijection to an Equiv.Perm and identifies its inverse with the matched proposer. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ca7c29e6521f536703e393d070ca9cb87d2ddfd79353b38ec0eff57b50a256c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

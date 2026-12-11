@@ -1,0 +1,16 @@
+{
+  "slug": "summit-hoffman-singleton-moore-girth5-bound",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Counts the root, neighbors, and other second neighbors. The multiplicity identity forces a square discriminant unless d=2, and its square root divides 15. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71344a41046ac629d011e700062bd8756f21c75a0394ef463ae3cd61e59973fa",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
