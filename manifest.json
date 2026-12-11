@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:32:24Z",
-  "manifest_sha256": "0f567b7cb4ec8893e5a37d9eaacb849a9d377f938d3445bc5aafba7c6feb7fa4",
-  "slice_count": 12107,
+  "generated_at": "2026-12-11T23:34:39Z",
+  "manifest_sha256": "7e1a9abccc0f875107a4b36605e33e22fc0788b95ddf183e8d53475834cbd4ed",
+  "slice_count": 12110,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -100087,7 +100087,7 @@
     },
     "b24-wall-sun-sun-fibonacci-mod-p2": {
       "rel_dir": "wa/b24-wall-sun-sun-fibonacci-mod-p2",
-      "sha256": "1c1f630829d06a9487512ac54b7f1cfbee82e9e41126696e93bb214fa44068b0",
+      "sha256": "6a497ff51313888803801245a8f019e074548a2cd7d41647f95f76fba2893e0a",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -100097,13 +100097,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 143,
-      "source_kb": 8.5,
+      "line_count": 136,
+      "source_kb": 8.33,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 131 to 124 lines (4745 to 4505 bytes). Refactors CrowdSharp record #32515 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-wieferich-1093-3511-witness": {
       "rel_dir": "slices/b24-wieferich-1093-3511-witness",
@@ -240707,7 +240707,7 @@
     },
     "b37-erdos-straus-verified-odd-primes-le-500": {
       "rel_dir": "er/b37-erdos-straus-verified-odd-primes-le-500",
-      "sha256": "d17cbc8cd741ab3664df35100be3bd83ac90d9d39667757dae7e15c3d83e208d",
+      "sha256": "d01ec31376a8b7a97de2c5416a5169093d35c1b22a2727fd94e03c1a9ada911f",
       "value_exact": "94",
       "value_float": 94.0,
       "value_display": "94",
@@ -240717,13 +240717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 153,
-      "source_kb": 24.33,
+      "line_count": 151,
+      "source_kb": 24.32,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "All 94 odd primes at most 500 have exact certified decompositions, with largest denominator at most 59414."
+      "notes": "Simplified reusable proof from 141 to 139 lines (20932 to 20862 bytes). Refactors CrowdSharp record #47386 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b78-sheffer-stroke-count": {
       "rel_dir": "sh/b78-sheffer-stroke-count",
@@ -242139,6 +242139,66 @@
       "lean_file_count": 2,
       "line_count": 75,
       "source_kb": 6.72,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b21-quadratic-class-const-width": {
+      "rel_dir": "qu/b21-quadratic-class-const-width",
+      "sha256": "0c55386cdc109dd4c6af9a2fe4350615fd92b928549a5ad0f6c152da180c04f5",
+      "value_exact": "1/1000000000000000000",
+      "value_float": 1e-18,
+      "value_display": "10^-18",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 79,
+      "source_kb": 7.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The exact live lock takes the inverse of the whole denominator p^2(p+1). Its finite products are decreasing and nonnegative, hence converge. Density of the rationals proves the specified existential enclosure for every positive width, specialized here to 10^-18. This proof does not compute decimal endpoints."
+    },
+    "b65-freivalds-error-bound": {
+      "rel_dir": "fr/b65-freivalds-error-bound",
+      "sha256": "c419864d600dce8dcffa86c8ce1241dcb1112440e513cd231c3e7912fd28b9c7",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.63,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b65-schwartz-zippel-deg2": {
+      "rel_dir": "sc/b65-schwartz-zippel-deg2",
+      "sha256": "6beafa90cb36a85123b76eccdeabbc90d054767aa554518af78799867071a72a",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.71,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
