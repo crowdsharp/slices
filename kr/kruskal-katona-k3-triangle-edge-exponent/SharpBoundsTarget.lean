@@ -7,14 +7,10 @@
 import Mathlib.Combinatorics.SetFamily.LYM
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Logic.Equiv.Fin.Basic
 

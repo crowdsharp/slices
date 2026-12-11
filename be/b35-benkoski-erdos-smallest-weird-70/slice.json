@@ -1,17 +1,17 @@
 {
   "slug": "b35-benkoski-erdos-smallest-weird-70",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "70",
   "value_display": "70",
-  "notes": "Checks semiperfect witnesses for each abundant n<70 and uses the deficient small divisors to rule out a subset summing to the excess at 70.",
+  "notes": "Simplified reusable constant proof from 211 to 207 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fa7c03baff5c80f8ffb53cd921a2ce15b4984da2a78bf27da1388777e7575636",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "8946ec30bd1f49d3cbdba2c267335b967de455e01a2735e4ce4699cd1e32c707",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 70.0
 }

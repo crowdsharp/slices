@@ -1,17 +1,17 @@
 {
   "slug": "b45-artin-base5-primitive-root-primes-le-200",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "20",
   "value_display": "20",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 246 to 210 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7f51aa40731b1072a9c9856d11e6491e6c6bea1288aebb921f0ced81327175e8",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "fe56bac1185aacef5f10eb42de36207be1a6dd82c1509dc7b35df5276a0e7d67",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 20.0
 }

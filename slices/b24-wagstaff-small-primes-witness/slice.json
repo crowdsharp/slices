@@ -1,10 +1,17 @@
 {
-  "contributor": "albenweeks",
-  "role": "solver",
+  "slug": "b24-wagstaff-small-primes-witness",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
   "value_exact": "10",
-  "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate.",
-  "recorded_date": "2026-12-04",
-  "value_float": 10.0,
+  "value_display": "10",
+  "notes": "Simplified reusable constant proof from 234 to 205 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e8cece667c891140b773f467d144c4c65304b998d545519f5134e47610f48a7a"
+  "proof_sha256": "ce98768f5659dbaca2c16228ae265b4e9adba05ef617aeddfc6fdf30fc3bacfa",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.0
 }

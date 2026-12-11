@@ -5,10 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ce/cereceda-delta-plus-two-linear-factor/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Logic.Function.Basic
 import Mathlib.Tactic.NormNum
 
 open scoped Classical

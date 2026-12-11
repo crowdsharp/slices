@@ -1,6 +1,4 @@
 import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.IntervalCases
 
@@ -40,17 +38,15 @@ private theorem scanDivisor_spec (n p fuel : ℕ) (hp : 2 ≤ p) (hle : p ≤ n.
       have hEq : p+1+k = p+(k+1) := by omega
       rw [hEq]
 
-private theorem scanDivisor_minFac (n : ℕ) (hn : 2 ≤ n) (hN : n ≤ 4096) :
-    scanDivisor n 2 63 = n.minFac := by
-  have hprime : n.minFac.Prime := Nat.minFac_prime (by omega)
-  rw [scanDivisor_spec n 2 63 le_rfl hprime.two_le]
+private theorem scanDivisor_minFac (n : ℕ) (hn : 2 ≤ n) :
+    scanDivisor n 2 (n.sqrt-1) = n.minFac := by
+  have hprime := Nat.minFac_prime (show n ≠ 1 by omega)
+  rw [scanDivisor_spec n 2 (n.sqrt-1) le_rfl hprime.two_le]
   split_ifs with he
   · rfl
   · by_contra h
     have hp : ¬ n.Prime := fun hP => h hP.minFac_eq.symm
-    have hb := Nat.minFac_sq_le_self (show 0<n by omega) hp
-    have hl : 65 ≤ n.minFac := by omega
-    have ht := Nat.pow_le_pow_left hl 2
+    have hb := Nat.le_sqrt'.mpr (Nat.minFac_sq_le_self (show 0 < n by omega) hp)
     omega
 
 private def totientFuel : ℕ → ℕ → ℕ
@@ -58,11 +54,11 @@ private def totientFuel : ℕ → ℕ → ℕ
 | fuel+1, n =>
   if n < 2 then n
   else
-    let p := scanDivisor n 2 63
+    let p := scanDivisor n 2 (n.sqrt-1)
     let m := n/p
     (if m % p = 0 then p else p-1) * totientFuel fuel m
 
-private theorem totientFuel_spec (fuel n : ℕ) (hn : n ≤ fuel) (hN : n ≤ 4096) :
+private theorem totientFuel_spec (fuel n : ℕ) (hn : n ≤ fuel) :
     totientFuel fuel n = n.totient := by
   induction fuel generalizing n with
   | zero =>
@@ -75,13 +71,13 @@ private theorem totientFuel_spec (fuel n : ℕ) (hn : n ≤ fuel) (hN : n ≤ 40
       rcases hd with rfl | rfl
       · exact Nat.totient_zero.symm
       · exact Nat.totient_one.symm
-    · have hf := scanDivisor_minFac n (by omega) hN
+    · have hf := scanDivisor_minFac n (by omega)
       have hp : n.minFac.Prime := Nat.minFac_prime (by omega)
       have hm : n/n.minFac < n := Nat.div_lt_self (by omega) hp.one_lt
       have he : n.minFac*(n/n.minFac) = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
       rw [totientFuel, ite_eq_right h, hf]
       dsimp only
-      rw [ih (n/n.minFac) (by omega) (by omega)]
+      rw [ih (n/n.minFac) (by omega)]
       by_cases hd : n.minFac ∣ n/n.minFac
       · rw [ite_eq_left (Nat.mod_eq_zero_of_dvd hd), ← Nat.totient_mul_of_dvd hd,he]
       · have hh : n/n.minFac%n.minFac ≠ 0 := fun hz => hd (Nat.dvd_of_mod_eq_zero hz)
@@ -89,8 +85,8 @@ private theorem totientFuel_spec (fuel n : ℕ) (hn : n ≤ fuel) (hN : n ≤ 40
 
 private def checkedTotient (n : ℕ) : ℕ := totientFuel n n
 
-private theorem checkedTotient_spec (n : ℕ) (h : n ≤ 4096) :
-    checkedTotient n = n.totient := totientFuel_spec n n le_rfl h
+private theorem checkedTotient_spec (n : ℕ) :
+    checkedTotient n = n.totient := totientFuel_spec n n le_rfl
 
 private def totientPairs : Array (ℕ × ℕ) := #[
   (0,0), (1,2), (3,4), (0,0), (5,8), (0,0), (7,9), (0,0), (15,16), (0,0), (11,22), (0,0),
@@ -166,43 +162,42 @@ private theorem totientPairBlock_correct (start k : ℕ)
 
 set_option maxRecDepth 8192
 
-private theorem totientPairCert0 : totientPairBlock 0 100 = true := rfl
-private theorem totientPairCert1 : totientPairBlock 100 100 = true := rfl
-private theorem totientPairCert2 : totientPairBlock 200 100 = true := rfl
-private theorem totientPairCert3 : totientPairBlock 300 100 = true := rfl
-private theorem totientPairCert4 : totientPairBlock 400 100 = true := rfl
-private theorem totientPairCert5 : totientPairBlock 500 100 = true := rfl
-private theorem totientPairCert6 : totientPairBlock 600 100 = true := rfl
-private theorem totientPairCert7 : totientPairBlock 700 100 = true := rfl
-private theorem totientPairCert8 : totientPairBlock 800 100 = true := rfl
-private theorem totientPairCert9 : totientPairBlock 900 100 = true := rfl
-private theorem totientPairCert10 : totientPairBlock 1000 100 = true := rfl
-private theorem totientPairCert11 : totientPairBlock 1100 100 = true := rfl
-private theorem totientPairCert12 : totientPairBlock 1200 100 = true := rfl
-private theorem totientPairCert13 : totientPairBlock 1300 100 = true := rfl
-private theorem totientPairCert14 : totientPairBlock 1400 100 = true := rfl
-private theorem totientPairCert15 : totientPairBlock 1500 100 = true := rfl
-private theorem totientPairCert16 : totientPairBlock 1600 100 = true := rfl
-private theorem totientPairCert17 : totientPairBlock 1700 100 = true := rfl
-private theorem totientPairCert18 : totientPairBlock 1800 100 = true := rfl
-private theorem totientPairCert19 : totientPairBlock 1900 100 = true := rfl
-private theorem totientPairCert20 : totientPairBlock 2000 100 = true := rfl
-private theorem totientPairCert21 : totientPairBlock 2100 100 = true := rfl
-private theorem totientPairCert22 : totientPairBlock 2200 100 = true := rfl
-private theorem totientPairCert23 : totientPairBlock 2300 100 = true := rfl
-private theorem totientPairCert24 : totientPairBlock 2400 100 = true := rfl
-private theorem totientPairCert25 : totientPairBlock 2500 100 = true := rfl
-private theorem totientPairCert26 : totientPairBlock 2600 100 = true := rfl
-private theorem totientPairCert27 : totientPairBlock 2700 100 = true := rfl
-private theorem totientPairCert28 : totientPairBlock 2800 100 = true := rfl
-private theorem totientPairCert29 : totientPairBlock 2900 100 = true := rfl
+private theorem totientPairCert0 : totientPairBlock 0 100 = true := by decide +kernel
+private theorem totientPairCert1 : totientPairBlock 100 100 = true := by decide +kernel
+private theorem totientPairCert2 : totientPairBlock 200 100 = true := by decide +kernel
+private theorem totientPairCert3 : totientPairBlock 300 100 = true := by decide +kernel
+private theorem totientPairCert4 : totientPairBlock 400 100 = true := by decide +kernel
+private theorem totientPairCert5 : totientPairBlock 500 100 = true := by decide +kernel
+private theorem totientPairCert6 : totientPairBlock 600 100 = true := by decide +kernel
+private theorem totientPairCert7 : totientPairBlock 700 100 = true := by decide +kernel
+private theorem totientPairCert8 : totientPairBlock 800 100 = true := by decide +kernel
+private theorem totientPairCert9 : totientPairBlock 900 100 = true := by decide +kernel
+private theorem totientPairCert10 : totientPairBlock 1000 100 = true := by decide +kernel
+private theorem totientPairCert11 : totientPairBlock 1100 100 = true := by decide +kernel
+private theorem totientPairCert12 : totientPairBlock 1200 100 = true := by decide +kernel
+private theorem totientPairCert13 : totientPairBlock 1300 100 = true := by decide +kernel
+private theorem totientPairCert14 : totientPairBlock 1400 100 = true := by decide +kernel
+private theorem totientPairCert15 : totientPairBlock 1500 100 = true := by decide +kernel
+private theorem totientPairCert16 : totientPairBlock 1600 100 = true := by decide +kernel
+private theorem totientPairCert17 : totientPairBlock 1700 100 = true := by decide +kernel
+private theorem totientPairCert18 : totientPairBlock 1800 100 = true := by decide +kernel
+private theorem totientPairCert19 : totientPairBlock 1900 100 = true := by decide +kernel
+private theorem totientPairCert20 : totientPairBlock 2000 100 = true := by decide +kernel
+private theorem totientPairCert21 : totientPairBlock 2100 100 = true := by decide +kernel
+private theorem totientPairCert22 : totientPairBlock 2200 100 = true := by decide +kernel
+private theorem totientPairCert23 : totientPairBlock 2300 100 = true := by decide +kernel
+private theorem totientPairCert24 : totientPairBlock 2400 100 = true := by decide +kernel
+private theorem totientPairCert25 : totientPairBlock 2500 100 = true := by decide +kernel
+private theorem totientPairCert26 : totientPairBlock 2600 100 = true := by decide +kernel
+private theorem totientPairCert27 : totientPairBlock 2700 100 = true := by decide +kernel
+private theorem totientPairCert28 : totientPairBlock 2800 100 = true := by decide +kernel
+private theorem totientPairCert29 : totientPairBlock 2900 100 = true := by decide +kernel
 
 theorem target_bound : target_pred (500) := by
   intro m hm h
   obtain ⟨n,hn⟩ := Finset.card_eq_one.mp h
   have hmem : n ∈ (Finset.Icc 1 3000).filter (fun i => i.totient = m) := by
-    rw [hn]
-    exact Finset.mem_singleton_self n
+    simpa only [hn] using Finset.mem_singleton_self n
   obtain ⟨hRange,hPhi⟩ := Finset.mem_filter.mp hmem
   obtain ⟨hlo,hhi⟩ := Finset.mem_Icc.mp hRange
   let q := (n-1)/100
@@ -240,16 +235,15 @@ theorem target_bound : target_pred (500) := by
     case «28» => exact totientPairCert28
     case «29» => exact totientPairCert29
   have hOK := totientPairBlock_correct (100*q) 100 (hAll q hq) n (by dsimp [q]; omega) (by dsimp [q]; omega)
-  have hPhi' : checkedTotient n = m := (checkedTotient_spec n (by omega)).trans hPhi
+  have hPhi' : checkedTotient n = m := (checkedTotient_spec n).trans hPhi
   unfold totientPairOK at hOK
   rw [hPhi',ite_eq_left hm.2.2] at hOK
   obtain ⟨ha₀,ha₁,hb₀,hb₁,hab,hea,heb⟩ := of_decide_eq_true hOK
-  have ha : (totientPair m).1 ∈ (Finset.Icc 1 3000).filter (fun i => i.totient = m) :=
-    Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨ha₀,ha₁⟩,
-      (checkedTotient_spec _ (by omega)).symm.trans hea⟩
-  have hb : (totientPair m).2 ∈ (Finset.Icc 1 3000).filter (fun i => i.totient = m) :=
-    Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hb₀,hb₁⟩,
-      (checkedTotient_spec _ (by omega)).symm.trans heb⟩
+  have member {p : ℕ} (lo : 1 ≤ p) (hi : p ≤ 3000) (phi : checkedTotient p = m) :
+      p ∈ (Finset.Icc 1 3000).filter (fun i => i.totient = m) :=
+    Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨lo,hi⟩, (checkedTotient_spec _).symm.trans phi⟩
+  have ha := member ha₀ ha₁ hea
+  have hb := member hb₀ hb₁ heb
   rw [hn,Finset.mem_singleton] at ha hb
   exact hab (ha.trans hb.symm)
 

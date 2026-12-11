@@ -1,14 +1,4 @@
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.LinearCombination
 
 namespace SharpBounds
 
@@ -232,8 +222,8 @@ theorem target_bound : B23WeylVanDerCorputBProcessBound (636619773 / 1000000000)
       push_cast
       ring
     rw [hn]
-    apply (boundWeights u t τ n τp τh bounds mono per step).trans
-    apply (halfAngleCap τ τp τh).trans
+    apply ((boundWeights u t τ n τp τh bounds mono per step).trans
+      (halfAngleCap τ τp τh)).trans
     dsimp [τ]
     rw [← div_div]
     exact div_le_div_of_nonneg_right num lp.le

@@ -1,10 +1,5 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 

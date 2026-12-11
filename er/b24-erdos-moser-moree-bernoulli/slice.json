@@ -1,17 +1,17 @@
 {
   "slug": "b24-erdos-moser-moree-bernoulli",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Reflection modulo m-1 forces an even exponent. A prime-power block congruence then rules out p-1 dividing k for every prime p dividing m.",
+  "notes": "Simplified reusable constant proof from 234 to 229 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "362fb5512099743ecad7a5e53484984dde900035c2c7d9e515ed76d256e4bb18",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "5afaa30f8deb3ef8e0c9963fa923c534d4d65c36e132cb9d7a7dd75447948595",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

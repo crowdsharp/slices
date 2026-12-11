@@ -1,17 +1,17 @@
 {
   "slug": "twin-prime-constant-c2-width",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/1000000",
   "value_display": "1e-06 (1/1000000)",
-  "notes": "Proves the locked existential rational enclosure at width 1/1000000 using the Euler product prefix at two million and an explicit telescoping reciprocal-square tail. The proof establishes the interval width without printing decimal endpoint values.",
+  "notes": "Simplified reusable constant proof from 230 to 221 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f2fdac8553bd2f4999bce73e8cafb83e73195a2622f2c633d9f8d06980726872",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "51d472e360b7968a3c14c325725b15f0ec0623e26b672c50ffb7c8c087918887",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1e-06
 }

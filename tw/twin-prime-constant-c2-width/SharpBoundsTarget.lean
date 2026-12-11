@@ -1,12 +1,4 @@
-import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 /- @donor: euler-product-telescoping-tail | Finite-prefix enclosures for monotone Euler products from a summable pointwise loss bound, with arbitrary scaling. -/
 section CrowdSharpDonor
@@ -41,9 +33,8 @@ private theorem segment_lower (f w : ℕ → ℝ) (N : ℕ) (hf : ∀ i, 0 ≤ f
     rw [← Nat.add_assoc]
     have hle : (∏ i ∈ Finset.range k, f (N + i)) ≤ 1 :=
       prefix_le_one _ (fun i => hf (N+i)) (fun i => h1 (N+i)) k
-    have hstep' := hstep (N + k) (Nat.le_add_right _ _)
     have hmul := mul_nonneg (sub_nonneg.mpr (h1 (N+k))) (sub_nonneg.mpr hle)
-    nlinarith only [ih, hstep', hmul]
+    nlinarith only [ih, hstep (N + k) (Nat.le_add_right _ _), hmul]
 
 theorem bounds (f w : ℕ → ℝ) (N : ℕ) (hf : ∀ i, 0 ≤ f i)
     (h1 : ∀ i, f i ≤ 1) (hw : ∀ i, N ≤ i → 0 ≤ w i)

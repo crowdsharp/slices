@@ -1,10 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

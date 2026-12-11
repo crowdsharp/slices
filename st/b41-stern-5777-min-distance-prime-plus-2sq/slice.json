@@ -1,17 +1,17 @@
 {
   "slug": "b41-stern-5777-min-distance-prime-plus-2sq",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "2",
   "value_display": "2",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 233 to 73 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "86beb4035ff2bea0bb4184725f21ca74ea097c38f1cebba9bfdec121687e3d22",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "10c46f022676d264d5c7472d92b0ac8b7518ac416ecf38deb82101dd28fdea02",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.0
 }

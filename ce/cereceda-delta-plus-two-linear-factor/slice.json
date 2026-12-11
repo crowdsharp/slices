@@ -1,17 +1,17 @@
 {
   "slug": "cereceda-delta-plus-two-linear-factor",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Process the target coloring one vertex at a time. Each conflicting neighbor has a spare color avoiding the target color, so at most Delta plus one recolorings are needed to fix each vertex.",
+  "notes": "Simplified reusable constant proof from 231 to 228 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6b5a1bc7be61b324a5df39701a785fce5ef49f81c401f4956ea74838bd378b26",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e598fcaccf32196287ecc9959c6019d5a07f95e1cc4616cef007d7eacde25f24",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

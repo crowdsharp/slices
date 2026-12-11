@@ -1,17 +1,17 @@
 {
   "slug": "b39-carmichael-totient-singleton-free-m500",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "500",
   "value_display": "500",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 259 to 253 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8ff998d75108623b7ffeff71755c8463411944bf818836f20120b8e101f1cd68",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "8fca4facbaac7ec4800269d6ae75d397adc053fac54c8eeb6af037199676dc9e",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 500.0
 }
