@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:07:11Z",
-  "manifest_sha256": "b2376255a0b1a78d6594e535cdf019f2d127315771b2afb12e37b3d76c844bd9",
-  "slice_count": 10499,
+  "generated_at": "2026-12-11T02:13:08Z",
+  "manifest_sha256": "398bacdae091c707526eb90b7d6f950ea98c96359d1d7a406b5a47f83e1c8822",
+  "slice_count": 10502,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -90507,7 +90507,7 @@
     },
     "b21-grimm-elementary-small-k": {
       "rel_dir": "gr/b21-grimm-elementary-small-k",
-      "sha256": "2e93656d0e5831c6c21a84a7b5c0910d8d40b942f8377c21a9ac6d65958246fa",
+      "sha256": "90ac7ac18b2f0bee237d779fd00397d11e85912bd0f91ca09aee828566a8cb2d",
       "value_exact": "11",
       "value_float": 11.0,
       "value_display": "11",
@@ -90517,13 +90517,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 1258,
-      "source_kb": 109.9,
+      "line_count": 1256,
+      "source_kb": 101.0,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
-      "git_commit": "0870dedad",
-      "notes": "For every starting point, each run of up to 11 composites admits distinct prime factors. Finite Hall witnesses handle small starts. Above 2520, choose primes whose valuations exceed their valuations in 2520. The corresponding prime powers are at least 11, certifying injectivity."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Simplified reusable constant proof from 1248 to 1246 lines"
     },
     "b21-hafner-sarnak-mccurley-width": {
       "rel_dir": "b2/b21-hafner-sarnak-mccurley-width",
@@ -93887,23 +93887,23 @@
     },
     "b22-collatz-terras-density-1": {
       "rel_dir": "co/b22-collatz-terras-density-1",
-      "sha256": "fa04198d422c07d1ffaaa6e341b906e4bcd8f72ce3c8b6e47e59ef111b6e3e54",
+      "sha256": "8d26355bf6b6d118e884a889bd694d57fc2e66384a47139e6ae79bc7a0939906",
       "value_exact": "1",
       "value_float": 1.0,
-      "value_display": "1/1",
+      "value_display": "1",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 1369,
-      "source_kb": 56.0,
+      "line_count": 1363,
+      "source_kb": 55.8,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
-      "git_commit": "ec0c9c2bd",
-      "notes": "Terras density 1 for the ordinary map. M. Sharpe's MIT-licensed Collatz.Terras finite binomial window estimate (github.com/msharpe248/collatz) is combined with a dyadic density argument and an accelerated-to-ordinary orbit bridge."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Simplified reusable constant proof from 1359 to 1353 lines"
     },
     "b22-dickman-rho-u2-exact": {
       "rel_dir": "b2/b22-dickman-rho-u2-exact",
@@ -116107,7 +116107,7 @@
     },
     "b29-sunflower-k2-exact-bound": {
       "rel_dir": "su/b29-sunflower-k2-exact-bound",
-      "sha256": "8beedf46fef771b7ec55439a7ed92eaab995eb2d5e772d13c3427489abc51ae6",
+      "sha256": "67aaa37fd48abdf6578989d57fa6dafd64754f2e5f9555b9c142bb7676c3bf80",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -116117,13 +116117,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 1544,
-      "source_kb": 67.7,
+      "line_count": 1538,
+      "source_kb": 67.2,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
-      "git_commit": "a174d903c",
-      "notes": "A vertex of degree at least r gives a star; otherwise Vizing gives at most r color classes, one of which has a matching of size r once the edge count exceeds r^2. The edge-coloring formalization is by Juan Pablo Traverso Gianini, bundled from LeanPool (Apache-2.0)."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Simplified reusable constant proof from 1534 to 1528 lines"
     },
     "b29-totient-even-all-n-ge-3": {
       "rel_dir": "b2/b29-totient-even-all-n-ge-3",
@@ -123144,6 +123144,26 @@
       "recorded_date": "2026-12-09",
       "git_commit": "82ec6825d",
       "notes": "Derives irrationality from irreducibility and degree, then specializes Mathlib’s Liouville separation theorem and clears the positive denominators."
+    },
+    "b33-nagell-ricci-cubic-squarefree-density-pos": {
+      "rel_dir": "na/b33-nagell-ricci-cubic-squarefree-density-pos",
+      "sha256": "c35badb137c23b64ba3318a51718cfe628a6c203afe8ef8482f0c2e5f45ae3fe",
+      "value_exact": "94",
+      "value_float": 94.0,
+      "value_display": "94",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 88,
+      "source_kb": 7.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b33-pillai-2a-3b-nontrivial-gap-5": {
       "rel_dir": "b3/b33-pillai-2a-3b-nontrivial-gap-5",
@@ -151325,6 +151345,26 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b40-cubic-n3-plus-2-squarefree-count-le-200": {
+      "rel_dir": "cu/b40-cubic-n3-plus-2-squarefree-count-le-200",
+      "sha256": "f7e4b29ff24fc8f1305a67e72deed407d76d90bb380ff95d73a854f565aeaff9",
+      "value_exact": "187",
+      "value_float": 187.0,
+      "value_display": "187",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 123,
+      "source_kb": 8.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b40-dirichlet-mod8-max-class-imbalance-x200": {
       "rel_dir": "b4/b40-dirichlet-mod8-max-class-imbalance-x200",
       "sha256": "561c70cdc76a8cac5a314ccb135345e0d175e4e27a0e5cde5ec9f676fff611c5",
@@ -155184,6 +155224,26 @@
       "recorded_date": "2026-12-09",
       "git_commit": "82ec6825d",
       "notes": "Applies the certified logarithm or exponential enclosure and checks the Padé rational error by exact arithmetic."
+    },
+    "b45-hooley-cubic-n3-plus-n-plus1-sqfree-200": {
+      "rel_dir": "ho/b45-hooley-cubic-n3-plus-n-plus1-sqfree-200",
+      "sha256": "70b20444119ad4b7cee32483b47bdbfbf81f2243b05dea97c299f4156d52a058",
+      "value_exact": "174",
+      "value_float": 174.0,
+      "value_display": "174",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 123,
+      "source_kb": 9.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b45-hooley-entanglement-base5-correction-factor": {
       "rel_dir": "b4/b45-hooley-entanglement-base5-correction-factor",
@@ -202067,7 +202127,7 @@
     },
     "large-sieve-montgomery-vaughan": {
       "rel_dir": "la/large-sieve-montgomery-vaughan",
-      "sha256": "32fc348ba3ac31fdc825c15ab4ec8e8a7ced2910b3444534e0df7cd0bd0df7eb",
+      "sha256": "fba8689b921584bd472ed404f848b4af899570807f315df778a50fde4fe580ad",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -202077,13 +202137,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 1566,
-      "source_kb": 67.7,
+      "line_count": 1550,
+      "source_kb": 67.1,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Simplified reusable constant proof from 1556 to 1540 lines"
     },
     "le-cam-affinity-plus-tv-squared-cap": {
       "rel_dir": "le/le-cam-affinity-plus-tv-squared-cap",
@@ -204747,7 +204807,7 @@
     },
     "ryser-r4-intersecting-transversal-cap": {
       "rel_dir": "ry/ryser-r4-intersecting-transversal-cap",
-      "sha256": "28f618d2741018167587b180f7375fe3bf4211b4249184393bd3d59302558c8d",
+      "sha256": "d7cff19e4a7eeece73d39d2cc8f2d3adf14df896bb1b456c98365a2bede9ce52",
       "value_exact": "3",
       "value_float": 3.0,
       "value_display": "3",
@@ -204757,13 +204817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 1181,
-      "source_kb": 56.1,
+      "line_count": 1178,
+      "source_kb": 55.9,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Simplified reusable constant proof from 1171 to 1168 lines"
     },
     "samuelson-n10-max-zscore-cap": {
       "rel_dir": "sa/samuelson-n10-max-zscore-cap",
@@ -205567,7 +205627,7 @@
     },
     "stieltjes-gamma1-width": {
       "rel_dir": "stieltjes-gamma1-width",
-      "sha256": "bf97ea652260ebd8158b50d7579450e2812667f9445994daa92b766d734af3ca",
+      "sha256": "29483c875600c1e62bb6cf85c9316fa5f31d14b5e96e15e16132455e77f99b91",
       "value_exact": "1/1000000",
       "value_float": 1e-06,
       "value_display": "0.000001 (1/1000000)",
@@ -205575,15 +205635,15 @@
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 5,
-      "lean_file_count": 3,
-      "line_count": 1577,
-      "source_kb": 76.1,
+      "file_count": 6,
+      "lean_file_count": 4,
+      "line_count": 2885,
+      "source_kb": 136.0,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-04",
-      "git_commit": "f15e62541",
-      "notes": ""
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "d875fa7bb",
+      "notes": "Simplified reusable constant proof from 1577 to 1575 lines"
     },
     "strong-convexity-to-pl-dominance-const": {
       "rel_dir": "st/strong-convexity-to-pl-dominance-const",
