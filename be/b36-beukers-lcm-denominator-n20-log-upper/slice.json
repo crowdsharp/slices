@@ -1,0 +1,17 @@
+{
+  "slug": "b36-beukers-lcm-denominator-n20-log-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "253495504139/250000000000",
+  "value_display": "1.01398 (253495504139/250000000000)",
+  "notes": "Checks all 20 least common multiples in Lean and uses a certified degree-15 exponential lower sum after scaling the logarithmic arguments by 32. The tight input is n=19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2e02476ab7499a5ad903e7fb8e718320e19e6bd8ff13808948ecb7a51f5501da",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.013982016556
+}

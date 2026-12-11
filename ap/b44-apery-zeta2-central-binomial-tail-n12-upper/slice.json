@@ -1,0 +1,17 @@
+{
+  "slug": "b44-apery-zeta2-central-binomial-tail-n12-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "439908501/200000000000000000",
+  "value_display": "2.1995e-09",
+  "notes": "The first 12 central-binomial terms are summed exactly as rationals and subtracted from the certified squared upper bracket for pi.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3ba23068e4f582d8393360eed107a166aacaafa5158878812a58c256f12965df",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.199542505e-09
+}
