@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T19:15:13Z",
-  "manifest_sha256": "658ef1225211bddb4bbe0475cc049ed35ff410f2e895a716f3a428ae577a1986",
-  "slice_count": 11928,
+  "generated_at": "2026-12-11T19:17:07Z",
+  "manifest_sha256": "d8cc9bffe277bdf12318244d7aa9a7818f962d910c5a5a69038f15c31089166e",
+  "slice_count": 11931,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238564,6 +238564,66 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Takhanov–Assylbekov–Yun (arXiv:2606.18984), decimal rows from k-nic/841_in_12D at eba37f0368f62828780d1f9d90315b367d2a612f, rescaled to integers. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0."
+    },
+    "b58-hellinger-tv-upper": {
+      "rel_dir": "he/b58-hellinger-tv-upper",
+      "sha256": "e35b9bbb9a0cc230a4096116aabc9b6339a891aad87aafca21977c8b8230dfbd",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 67,
+      "source_kb": 6.48,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Uses the square-root factorization of each absolute difference followed by finite Cauchy–Schwarz. The two squared sums reduce to 2−2L and 2+2L, giving the exact bound."
+    },
+    "b58-log-sum-inequality": {
+      "rel_dir": "lo/b58-log-sum-inequality",
+      "sha256": "e1e2d916472f43416cf9b7a43c1640506209134b0534ebdd424170d9d0a0834f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 68,
+      "source_kb": 6.49,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Applies log t ≤ t−1 to the normalized ratios and sums the weighted inequalities. The sum on the affine side cancels exactly."
+    },
+    "b58-binary-entropy-concavity-bound": {
+      "rel_dir": "bi/b58-binary-entropy-concavity-bound",
+      "sha256": "9308529ecbf6118d41b9b997f3e8b45ba9066fe7b4cb02d6d2f43a5509a6e140",
+      "value_exact": "108304247/156250000",
+      "value_float": 0.6931471808,
+      "value_display": "0.6931471808",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 162,
+      "source_kb": 10.46,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The squared entropy divided by p(1−p) is monotone up to one half. The sign follows from convexity of p log p − (1−p) log(1−p) on that half interval. Symmetry and the certified upper bound for log 2 give the submitted rational."
     }
   },
   "summit_slices": {
