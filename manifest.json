@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:38:17Z",
-  "manifest_sha256": "6ef61013367e2fbeae0b45219fd2c2dc298e87a3a2fb4f9bf9bf143a67b77e9f",
-  "slice_count": 11855,
+  "generated_at": "2026-12-11T16:43:24Z",
+  "manifest_sha256": "f62400075850843befd0fc2fa321d1d10d094ad922fa99774bb566a95e01c2b2",
+  "slice_count": 11856,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -237104,6 +237104,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Adapted from Alejandro Zarco's kissing-number-8 (Apache-2.0), source tree 2ada7108fbcd802e16f80225fd3b1000c1b12188, https://github.com/alejandrozarco/kissing-number-8. Adapted the certified bound to the locked coordinate predicate. Checked in Lean 4.36.0 with standard axioms. Apache-2.0 license included in the Lean file."
+    },
+    "b49-kissing-d9-lower": {
+      "rel_dir": "ki/b49-kissing-d9-lower",
+      "sha256": "f1bcc84577fe3383eb0a9a1d847a0df7f753ee66d927824393f102489f2f2e38",
+      "value_exact": "306",
+      "value_float": 306.0,
+      "value_display": "306",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 634,
+      "source_kb": 26.94,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Leech–Sloane's dimension-nine construction, coordinate order from spherical-codes.org/data/9/306. The standalone proof explicitly checks exact integer Gram inequalities, then proves the locked real unit-vector bound by normalization in Lean 4.36.0."
     }
   },
   "summit_slices": {
