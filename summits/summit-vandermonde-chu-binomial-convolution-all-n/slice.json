@@ -1,0 +1,16 @@
+{
+  "slug": "summit-vandermonde-chu-binomial-convolution-all-n",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Uses Mathlib Nat.sum_range_choose_sq and the finite Cauchy-Schwarz proof in the CrowdSharp component by ChubbyChaCha. Verifies the central binomial identity and bound for all n. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0ea7b43fe8aaffa5393bca5e4a0e057955b9c5a252ff1361b63e72a6ea2d7ea",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
