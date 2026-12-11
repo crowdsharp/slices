@@ -1,12 +1,5 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Data.List.Nodup
 import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.Positivity.Basic
 
 /- @donor: finite-prime-counting-by-trial-division | Certifies prime counts using a kernel-reducible list and bounded trial division. -/
 namespace FinitePrimeCount

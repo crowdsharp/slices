@@ -1,20 +1,4 @@
-import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

@@ -2,15 +2,15 @@
   "slug": "lemma-van-der-corput-b-process",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Adapts Jason Hickey and Claude, Apache-2.0 jyh/salt at 69cd91fffcf3e0e4ab683769ed2babb1be52384c (Kusmin and VdCorput2). Splits at lambda=1/16 to sharpen the discrete bound to 4hL sqrt(lambda)+8/sqrt(lambda); midpoint convexity and one appended value transfer continuous second-derivative bounds to the finite sum. Lean 4.36.0 trust=0; standard axioms only.",
+  "notes": "Simplified reusable proof from 910 to 894 lines (46237 to 45617 bytes). Refactors CrowdSharp record #2926 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "78e95d1fac47cc3973a6ba5e85657f9ec447358c580a42da6846f10df9fe7cbc",
+  "proof_sha256": "672752868cf84537b46fff8494516b92c55fc925b3550a4fa9da363a17d0aea0",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

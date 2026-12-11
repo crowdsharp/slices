@@ -1,11 +1,6 @@
-import Mathlib.NumberTheory.PythagoreanTriples
 import Mathlib.NumberTheory.FLT.Four
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Basic.Real.Basic
 
 set_option maxHeartbeats 400000
 

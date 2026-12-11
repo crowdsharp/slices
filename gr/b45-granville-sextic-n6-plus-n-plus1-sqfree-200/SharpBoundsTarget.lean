@@ -1,5 +1,4 @@
 import Mathlib.Data.Nat.Squarefree
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.LucasPrimality
 import Mathlib.Tactic.NormNum.Prime
