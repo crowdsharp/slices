@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-hardy-p-constant",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10,10000000000/3486784401",
+  "value_display": "(10, 10000000000/3486784401)",
+  "notes": "Finite discrete Hardy inequality at p=10 with exact constant (10/9)^10. Adapted and credited in the submission from Lovely Arora's Apache-2.0 formalization of Elliott's proof. Verified on Lean 4.36.0 at trust 0 with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "76f3ac9d51822fbc81510a8b23375101e48e168d707886126c3dc6e4c4917ad9",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "10",
+  "y_exact": "10000000000/3486784401"
+}
