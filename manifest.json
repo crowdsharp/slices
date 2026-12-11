@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:13:08Z",
-  "manifest_sha256": "398bacdae091c707526eb90b7d6f950ea98c96359d1d7a406b5a47f83e1c8822",
-  "slice_count": 10502,
+  "generated_at": "2026-12-11T02:17:26Z",
+  "manifest_sha256": "7e8150ffe817909c3a4e6fd04110520820fc8731881f138285f60def4a337a05",
+  "slice_count": 10508,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -83065,6 +83065,26 @@
       "git_commit": "ceeef4a50",
       "notes": "Strong induction proves 6 times the number of excluded integers through N is at most N. Split the exclusions into multiples of four coming from N/4 and the residue class 7 mod 8. This implies the locked density lower bound."
     },
+    "b20-wieferich-g3-exact-9": {
+      "rel_dir": "wi/b20-wieferich-g3-exact-9",
+      "sha256": "193bcc76b0ca3725f248d39359bfcabe6cafe351bfd52ec65d9946ec14b9a00e",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 4434,
+      "source_kb": 253.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Wieferich–Kempner, using the Nathanson proof structure documented by Jamie Chen (https://isa-afp.org/entries/Wieferich_Kempner.html). The three-square input is from the Apache-2.0 Lean proof by Jacopo Traverso and Francesco Gianini (https://github.com/jtraverso/three-squares-gauss-legendre/tree/783ec66b0db2ff2acf75cc2cd22a9e69737411b5). The packed finite table is verified in small kernel-reduced list blocks."
+    },
     "b200-prime-zeta-p4-n10": {
       "rel_dir": "b2/b200-prime-zeta-p4-n10",
       "sha256": "cdabd9c69e07f9160423e5b19879576e633e6b26b1ee502665d3a5e009dd2d20",
@@ -118025,6 +118045,26 @@
       "git_commit": "82ec6825d",
       "notes": "Twelve explicit marks in [1,100] have pairwise distinct sorted pair sums. This improves the displayed 11-element baseline."
     },
+    "b31-sqfree-n3-plus-2-count-50": {
+      "rel_dir": "sq/b31-sqfree-n3-plus-2-count-50",
+      "sha256": "aa7219a3b6be465ee7d2c7d47583c6a9c1ffd73df78bb050425fa24b6b3754c6",
+      "value_exact": "47",
+      "value_float": 47.0,
+      "value_display": "47",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 74,
+      "source_kb": 6.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b314-fuss-cat-7-n1": {
       "rel_dir": "b3/b314-fuss-cat-7-n1",
       "sha256": "7de84db6242c6a7288a9c8266c2789de72e67d61bcd17197c9f3a0f2aef44b92",
@@ -139265,6 +139305,26 @@
       "git_commit": "82ec6825d",
       "notes": "Structural trial division and kernel reduction certify counts 20, 25, 24, and 25 for residues 1, 3, 5, and 7 respectively."
     },
+    "b37-estermann-n2-plus-1-euler-prefix-p29-upper": {
+      "rel_dir": "es/b37-estermann-n2-plus-1-euler-prefix-p29-upper",
+      "sha256": "fac857364ddeb541c1d1df55fa80a95e9aab60c65120f19f188009ffc4277e8e",
+      "value_exact": "924885913/1026882025",
+      "value_float": 0.9006739727477457,
+      "value_display": "0.90067 (924885913/1026882025)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b37-fourier-euler-e-factorial-tail-k13-upper": {
       "rel_dir": "b3/b37-fourier-euler-e-factorial-tail-k13-upper",
       "sha256": "5f2df64ba9988fe43bf59da4e3e427916ab990ab1654b9224f5473a5728c2e4a",
@@ -139324,6 +139384,26 @@
       "recorded_date": "2026-12-09",
       "git_commit": "82ec6825d",
       "notes": "Proved the locked predicate at 94715265431/500000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b37-hooley-cubic-n3-plus-2-sqfree-fraction-200": {
+      "rel_dir": "ho/b37-hooley-cubic-n3-plus-2-sqfree-fraction-200",
+      "sha256": "95c5caa70baf73c13242b3ef3b7b8aac4b693c3afa2f96b8a924dc436173bad2",
+      "value_exact": "187/200",
+      "value_float": 0.935,
+      "value_display": "0.935 (187/200)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 9.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b37-lagrange-spectrum-second-constant-sqrt8-upper": {
       "rel_dir": "b3/b37-lagrange-spectrum-second-constant-sqrt8-upper",
@@ -151565,6 +151645,26 @@
       "git_commit": "82ec6825d",
       "notes": "Applies the certified logarithm or exponential enclosure and checks the Padé rational error by exact arithmetic."
     },
+    "b40-quartic-n4-plus-1-local-sqfree-p41": {
+      "rel_dir": "qu/b40-quartic-n4-plus-1-local-sqfree-p41",
+      "sha256": "395cc79a9c97fd7be55fbb6fd32e62d004a4af3bf62edd5c75c1297429602941",
+      "value_exact": "477945/485809",
+      "value_float": 0.9838125683138846,
+      "value_display": "0.98381 (477945/485809)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 99,
+      "source_kb": 8.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b40-selberg-lambda2-wheel30-sum-j100": {
       "rel_dir": "b4/b40-selberg-lambda2-wheel30-sum-j100",
       "sha256": "8f9127014e91f0c27656eb1c8aa887b0cc646ee3d693028686d514061ed7cc4d",
@@ -154245,6 +154345,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b43-quartic-n4-plus1-squarefree-count-le-200": {
+      "rel_dir": "qu/b43-quartic-n4-plus1-squarefree-count-le-200",
+      "sha256": "4c7ba1103ee8b9cfd1fd58801b124ad46c862ae17c42d27ee4d0bf02212c9319",
+      "value_exact": "196",
+      "value_float": 196.0,
+      "value_display": "196",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 133,
+      "source_kb": 9.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b43-riesel-509203-covering-size-6": {
       "rel_dir": "b4/b43-riesel-509203-covering-size-6",
       "sha256": "1b3923024bd22d84476c3a90d406c1e46d31fd1170d29e7e782fe29d7176c8b7",
@@ -156127,7 +156247,7 @@
     },
     "b46-voronoi-divisor-remainder-cube-root-n200-upper": {
       "rel_dir": "vo/b46-voronoi-divisor-remainder-cube-root-n200-upper",
-      "sha256": "1b6b822b6317110513c78181a2a6f081459c9b83a270a3383022f68d8852d503",
+      "sha256": "85daad6222fe6de013a15f54d4442c9bc4d3c53e074ae2b75a03146e5aadee42",
       "value_exact": "181842255/100000000",
       "value_float": 1.81842255,
       "value_display": "1.81842255 (all integers from 1 through 200)",
@@ -156137,13 +156257,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 857,
-      "source_kb": 39.8,
+      "line_count": 846,
+      "source_kb": 39.3,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-07",
-      "git_commit": "cb63999aa",
-      "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "951e3d095",
+      "notes": "Simplified reusable constant proof from 847 to 836 lines"
     },
     "b46-weak-giuga-third-composite-1722-exact": {
       "rel_dir": "we/b46-weak-giuga-third-composite-1722-exact",
