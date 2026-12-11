@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:52:47Z",
-  "manifest_sha256": "7c2881b13012aabefc5a5c758ce700a144afa990c4aa916b2ede53c08640ff40",
-  "slice_count": 12131,
+  "generated_at": "2026-12-11T23:57:16Z",
+  "manifest_sha256": "c76ac3beec91bf2ba368314c6122cb1ae00d43a9018f23db59dd04a326a7d479",
+  "slice_count": 12138,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -116826,8 +116826,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b29-gauss-sum-quadratic-exact-1": {
-      "rel_dir": "b2/b29-gauss-sum-quadratic-exact-1",
-      "sha256": "7e207da09332f9a4d9269c0f853f278183e1c5de3d82245d8692d9d45431a88a",
+      "rel_dir": "ga/b29-gauss-sum-quadratic-exact-1",
+      "sha256": "93f6d58803abf812c24b6e8e97b015060351a6aedb8a97a944909e84a966dcbf",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -116837,13 +116837,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 8.6,
+      "line_count": 119,
+      "source_kb": 8.4,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 113 to 107 lines (4798 to 4577 bytes). Refactors CrowdSharp record #31541 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b29-gl2-ramanujan-tau-p11-bound": {
       "rel_dir": "b2/b29-gl2-ramanujan-tau-p11-bound",
@@ -125327,7 +125327,7 @@
     },
     "b33-wieferich-quotient-2p-period-lb": {
       "rel_dir": "wi/b33-wieferich-quotient-2p-period-lb",
-      "sha256": "040ac3c4f36164f261f3a63a59bad347e7bda8a6adcff73a1115c5914324a02e",
+      "sha256": "25485b90e80fb1a5b1fe0ecd3e0dfb690d4d12b1cd993a6b3c0f9f007e5afdb5",
       "value_exact": "3",
       "value_float": 3.0,
       "value_display": "3",
@@ -125337,13 +125337,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 8.79,
+      "line_count": 108,
+      "source_kb": 8.19,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 113 to 96 lines (5041 to 4360 bytes). Refactors CrowdSharp record #32497 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b330-binom-mom6-n10": {
       "rel_dir": "b3/b330-binom-mom6-n10",
@@ -151506,8 +151506,8 @@
       "notes": "Finite prime and offset certificates give 5p ≥ 7k for every admissible k,n. Equality is attained at k=n=5."
     },
     "b39-tao-logarithmic-chowla-2point-n200-upper": {
-      "rel_dir": "b3/b39-tao-logarithmic-chowla-2point-n200-upper",
-      "sha256": "f151652e88fd0ee64e40f9feb565b34a155c30977567d76cc60f405e432f4d39",
+      "rel_dir": "ta/b39-tao-logarithmic-chowla-2point-n200-upper",
+      "sha256": "3ddc2f9fa38e9834cc7625652d20dbaaf3754bc93e525c8c64a8e05cc3a5275d",
       "value_exact": "148408/894581",
       "value_float": 0.16589666000060363,
       "value_display": "0.16590 (148408/894581)",
@@ -151517,13 +151517,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 123,
-      "source_kb": 14.05,
+      "line_count": 124,
+      "source_kb": 12.05,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Simplified reusable proof from 111 to 112 lines (10313 to 8260 bytes). Refactors CrowdSharp record #25864 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-terras-mod16-4step-contracting-classes": {
       "rel_dir": "te/b39-terras-mod16-4step-contracting-classes",
@@ -154947,7 +154947,7 @@
     },
     "b40-cubic-n3-plus-2-squarefree-count-le-200": {
       "rel_dir": "cu/b40-cubic-n3-plus-2-squarefree-count-le-200",
-      "sha256": "f7e4b29ff24fc8f1305a67e72deed407d76d90bb380ff95d73a854f565aeaff9",
+      "sha256": "6f3f5fcb42c45465a673c06a0e9605de6455d80bd07b5cf84aebecbdc28d1686",
       "value_exact": "187",
       "value_float": 187.0,
       "value_display": "187",
@@ -154957,13 +154957,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 8.93,
+      "line_count": 116,
+      "source_kb": 8.95,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 113 to 104 lines (5195 to 5126 bytes). Refactors CrowdSharp record #32324 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b40-dirichlet-mod8-max-class-imbalance-x200": {
       "rel_dir": "b4/b40-dirichlet-mod8-max-class-imbalance-x200",
@@ -160007,7 +160007,7 @@
     },
     "b45-cunningham-interior-bisafe-primes-le-2000": {
       "rel_dir": "cu/b45-cunningham-interior-bisafe-primes-le-2000",
-      "sha256": "2361d2c9fe5e8b2501a5502b29339c2e732c4968db55699ed511ba60721769b7",
+      "sha256": "b4c663661305be34d71abde5144db83199ceb5d4e56fec54026075d69e088dd8",
       "value_exact": "9",
       "value_float": 9.0,
       "value_display": "9",
@@ -160017,13 +160017,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 9.04,
+      "line_count": 123,
+      "source_kb": 9.06,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 113 to 111 lines (5314 to 5242 bytes). Refactors CrowdSharp record #45869 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b45-cyclotomic-phi6-n2-minus-n-plus1-primes-le-200": {
       "rel_dir": "b4/b45-cyclotomic-phi6-n2-minus-n-plus1-primes-le-200",
@@ -160187,7 +160187,7 @@
     },
     "b45-hooley-cubic-n3-plus-n-plus1-sqfree-200": {
       "rel_dir": "ho/b45-hooley-cubic-n3-plus-n-plus1-sqfree-200",
-      "sha256": "70b20444119ad4b7cee32483b47bdbfbf81f2243b05dea97c299f4156d52a058",
+      "sha256": "1b36c3da67e8c527fe462df40096f8afbe4db39380d95776cded05518ab780fd",
       "value_exact": "174",
       "value_float": 174.0,
       "value_display": "174",
@@ -160197,13 +160197,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 9.07,
+      "line_count": 116,
+      "source_kb": 9.09,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 113 to 104 lines (5337 to 5268 bytes). Refactors CrowdSharp record #32323 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b45-hooley-entanglement-base5-correction-factor": {
       "rel_dir": "b4/b45-hooley-entanglement-base5-correction-factor",
@@ -210267,7 +210267,7 @@
     },
     "kahn-kalai-first-moment-lower-ratio": {
       "rel_dir": "ka/kahn-kalai-first-moment-lower-ratio",
-      "sha256": "be77a70551457fd324b725ec9d0b7b7de474127ace81130ee844914855e515b5",
+      "sha256": "9556a3a5c41d3e940a29cda558f40e186b2e33ea3420b0fa00ef0ab863cc7456",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -210277,13 +210277,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 119,
-      "source_kb": 8.58,
+      "line_count": 118,
+      "source_kb": 8.63,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 107 to 106 lines (4855 to 4818 bytes). Refactors CrowdSharp record #30625 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "kahn-kalai-singleton-4element-threshold-gap": {
       "rel_dir": "ka/kahn-kalai-singleton-4element-threshold-gap",
@@ -240287,7 +240287,7 @@
     },
     "b44-van-der-waerden-w3-3-chvatal-exact-27": {
       "rel_dir": "va/b44-van-der-waerden-w3-3-chvatal-exact-27",
-      "sha256": "f94f34bf892a861c16ccab7b038cbe5afce28e0206289b39b36a2ebea20427e2",
+      "sha256": "288fc7c9c0c233df27312c7bbbd2dea73f6c33f74a11855ad8a0e86344ee1866",
       "value_exact": "27",
       "value_float": 27.0,
       "value_display": "27",
@@ -240297,13 +240297,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 289,
-      "source_kb": 14.08,
+      "line_count": 279,
+      "source_kb": 14.71,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verifies the 27-point upper bound by normalizing the first color and checking the admissible four-point prefixes with an exact finite continuation search."
+      "notes": "Simplified reusable proof from 277 to 267 lines (10392 to 10929 bytes). Refactors CrowdSharp record #47329 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero. Replaces timed-out golfing record #47481 with a structural linear scan of the earlier colors."
     },
     "b67-noether-angular-momentum": {
       "rel_dir": "no/b67-noether-angular-momentum",
@@ -242624,6 +242624,146 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 38273277231/62500000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "weeks-b7p2-bt-deg6-shift": {
+      "rel_dir": "we/weeks-b7p2-bt-deg6-shift",
+      "sha256": "f46f5490b31da8badb4b98bb6fe8f17faa994e3988a215e4bc0139f2aad1fffe",
+      "value_exact": "2208/625",
+      "value_float": 3.5328,
+      "value_display": "3.5328 (2208/625)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.11,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact rational proof of the locked scalar condition under Lean 4.36.0."
+    },
+    "b43-hardy-ramanujan-taxicab-1729-upper": {
+      "rel_dir": "ha/b43-hardy-ramanujan-taxicab-1729-upper",
+      "sha256": "4d100c0324c1226ecfb6ca1f4e34b29e9bc5bffcb46a018b2a2f39779a672a85",
+      "value_exact": "1729",
+      "value_float": 1729.0,
+      "value_display": "1729",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 36,
+      "source_kb": 5.17,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The representations 1³+12³ and 9³+10³ both give 1729."
+    },
+    "b40-euler-k3-plato-smallest-rhs-6": {
+      "rel_dir": "eu/b40-euler-k3-plato-smallest-rhs-6",
+      "sha256": "3a3a661832cc54936183b4dd9faedc098832be33f3668989fafaf8587fd2ff31",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 36,
+      "source_kb": 5.12,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Checks Plato’s identity 3³+4³+5³=6³ for three distinct positive summands."
+    },
+    "b19-lps-k5-counterexample": {
+      "rel_dir": "lp/b19-lps-k5-counterexample",
+      "sha256": "fbb0120c5c5121fa0b5cf5c6a4d7b67021e6014bba916a897aa51295265086fa",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.44,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified the published nontrivial 5-th power example at the published value, using 27, 84, 110, 133, and right-hand base 144."
+    },
+    "b19-elkies-k4-counterexample": {
+      "rel_dir": "el/b19-elkies-k4-counterexample",
+      "sha256": "3aa82085bd375ab4d7ec5ea0f0a60e8533809cc3b6bdad3fb53e8d915577779c",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified the published nontrivial 4-th power example at the published value, using 95800, 217519, 414560, and right-hand base 422481."
+    },
+    "b34-euler-quartic-mod16-min-summands": {
+      "rel_dir": "eu/b34-euler-quartic-mod16-min-summands",
+      "sha256": "16d0756635096b6edc8a0dee78c54758fbaec03b25b23c5396efdf44f458ec53",
+      "value_exact": "15",
+      "value_float": 15.0,
+      "value_display": "15",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 60,
+      "source_kb": 6.06,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Each fourth power contributes residue 0 or 1 modulo 16. Fewer than 15 summands cannot attain residue 15, attained by fifteen ones."
+    },
+    "b40-euler-fourth-powers-mod16-residue-count": {
+      "rel_dir": "eu/b40-euler-fourth-powers-mod16-residue-count",
+      "sha256": "51f52fc0829a3bf45e96d87545bc872a172def5c820f924989b786d7cc28f4c5",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 88,
+      "source_kb": 7.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The exact finite image has four residues, 0, 1, 2, and 3."
     }
   },
   "summit_slices": {
