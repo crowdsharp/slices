@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:45:48Z",
-  "manifest_sha256": "7e4cd5346ca254c3e90bff83743cacf360adfc8e1030ae2f76d8eb258641cd42",
-  "slice_count": 12118,
+  "generated_at": "2026-12-11T23:47:27Z",
+  "manifest_sha256": "a6247cb38aa948b9bb0a2d70dcf273d0e4fb281c49d969ab3d0f9069fe18bd51",
+  "slice_count": 12126,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -133607,7 +133607,7 @@
     },
     "b35-sum-first-100-primes-exact-24133": {
       "rel_dir": "su/b35-sum-first-100-primes-exact-24133",
-      "sha256": "bf1e4ea40aa5e20147e419d8882ec2b22041d9d99b53341361682ac81ea84f61",
+      "sha256": "fa0cba4a9caebe3efcb389574ca6b4c385ca192e83ead990339ae51110861759",
       "value_exact": "24133",
       "value_float": 24133.0,
       "value_display": "24133",
@@ -133617,13 +133617,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 129,
-      "source_kb": 9.13,
+      "line_count": 119,
+      "source_kb": 8.38,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 117 to 107 lines (5407 to 4545 bytes). Refactors CrowdSharp record #45819 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b35-terras-mod4-3step-descent-classes": {
       "rel_dir": "te/b35-terras-mod4-3step-descent-classes",
@@ -150946,9 +150946,9 @@
       "notes": "Explicit full star centered at 1. Kernel checks verify all 21 triples and every pairwise intersection."
     },
     "b39-gauss-3d-sphere-lattice-error-r1-to-12-upper": {
-      "rel_dir": "b3/b39-gauss-3d-sphere-lattice-error-r1-to-12-upper",
-      "sha256": "f01038e517aed858c271dbc5718095eafe67dd6e6c137391ffc954b012a2b409",
-      "value_exact": "843362938564082704616/300000000000000000000",
+      "rel_dir": "ga/b39-gauss-3d-sphere-lattice-error-r1-to-12-upper",
+      "sha256": "a7e3a8629c3c0cf544eb9d51f755b3e2a894411c34650394624f07fdfb78e2f7",
+      "value_exact": "105420367320510338077/37500000000000000000",
       "value_float": 2.811209795213609,
       "value_display": "2.811209795213609… (upper enclosure)",
       "versions": [
@@ -150957,13 +150957,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 133,
-      "source_kb": 7.74,
+      "line_count": 105,
+      "source_kb": 7.93,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Exact 3D ball counts by integer planes and rows for all 12 radii. The maximum is 7 − 4π/3 at radius one. The 20-decimal lower enclosure for π gives the exact rational upper bound."
+      "notes": "Simplified reusable proof from 121 to 93 lines (3736 to 3992 bytes). Refactors CrowdSharp record #4580 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-gauss-circle-linear-remainder-r1-to-30-upper": {
       "rel_dir": "b3/b39-gauss-circle-linear-remainder-r1-to-30-upper",
@@ -242364,6 +242364,166 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-nqueens-n4-exact": {
+      "rel_dir": "nq/b54-nqueens-n4-exact",
+      "sha256": "a4988244be5aa62948e1c0771749a0555751b2178dcc90a2146bfe49658e7054",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.41,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-nqueens-n6-exact": {
+      "rel_dir": "nq/b54-nqueens-n6-exact",
+      "sha256": "1308bf907c0f0e278f630e48f68fc1def89459e782c6e4773436f104628865ee",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.46,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-tictactoe-3x3-draw": {
+      "rel_dir": "ti/b54-tictactoe-3x3-draw",
+      "sha256": "5aa7c5c631c5924fddb20ec46ec24b742d639fb642ce59f17fcf0d1bb708a2c8",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.55,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-nqueens-n5-exact": {
+      "rel_dir": "nq/b54-nqueens-n5-exact",
+      "sha256": "8d45b69a3a70baf7497b81a3d0d3befbf27bc201151916498f2a9d1d28b41e3e",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 51,
+      "source_kb": 5.57,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-wythoff-slope-phi": {
+      "rel_dir": "wy/b54-wythoff-slope-phi",
+      "sha256": "d52b1dfb5051ee07236793b98d8bae88d3fbaa7a9196de41c4ec710c46c5c416",
+      "value_exact": "1618033/1000000",
+      "value_float": 1.618033,
+      "value_display": "1.618033",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.87,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-nim-boutons-xor-3": {
+      "rel_dir": "ni/b54-nim-boutons-xor-3",
+      "sha256": "81bcc8399d93002350dd8a2af8dd078b432977aae94d1467c32f73178ad3cb95",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 64,
+      "source_kb": 6.17,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-caratheodory-d3-exact": {
+      "rel_dir": "ca/b52-caratheodory-d3-exact",
+      "sha256": "9a607392c8d0878a4e12c0b5a57cbc56bd4cb9c73f02ea4955137698e95b76c8",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 78,
+      "source_kb": 6.96,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b52-caratheodory-d2-exact": {
+      "rel_dir": "ca/b52-caratheodory-d2-exact",
+      "sha256": "cc5f989002ae14f05032828dded1f6daf98386c1021f7f6a1d4a67761b406246",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 78,
+      "source_kb": 6.96,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
