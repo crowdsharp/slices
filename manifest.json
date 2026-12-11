@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:10:25Z",
-  "manifest_sha256": "16eccf5e1b20ae72d033dd37b1bca146e194261c81a8823a4d854a1badccede9",
-  "slice_count": 12020,
+  "generated_at": "2026-12-11T22:15:42Z",
+  "manifest_sha256": "9bd3cbd14e971fc4b615abf6419f87c3b4ef2e85fc6b77f4c1d200479d537b2d",
+  "slice_count": 12022,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240399,6 +240399,46 @@
       "lean_file_count": 2,
       "line_count": 61,
       "source_kb": 5.96,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b79-rsk-involutions-s4": {
+      "rel_dir": "rs/b79-rsk-involutions-s4",
+      "sha256": "6a2f2c7f73014d1c9ba9369a16d181f2ffac7fc3bd7c470ed95ad1fbb3e6d032",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.15,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b79-derangements-d4": {
+      "rel_dir": "de/b79-derangements-d4",
+      "sha256": "93702a973f6e1ddbacc2fd82c474d6947849a2bb658334adf298ea00882ff5d4",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.17,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
