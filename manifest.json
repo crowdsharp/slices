@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:31:24Z",
-  "manifest_sha256": "4e32850885f6f3b6c38378095bbe7d14b40920f5ceb42971a287549015792832",
+  "generated_at": "2026-12-11T23:32:24Z",
+  "manifest_sha256": "0f567b7cb4ec8893e5a37d9eaacb849a9d377f938d3445bc5aafba7c6feb7fa4",
   "slice_count": 12107,
   "summit_slice_count": 2,
   "slices": {
@@ -146986,8 +146986,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b38-taeisinger-harmonic-integer-distance-n32-floor": {
-      "rel_dir": "b3/b38-taeisinger-harmonic-integer-distance-n32-floor",
-      "sha256": "867497987827e9ac19b201a25efcba200654dcdc6a1869a52875287f2c4ed1df",
+      "rel_dir": "ta/b38-taeisinger-harmonic-integer-distance-n32-floor",
+      "sha256": "41c0deba9900ebbf28d9ac1c692ddb2856a5962bfa42a8f1254883c0f058c73d",
       "value_exact": "11675421053/2329089562800",
       "value_float": 0.005012869079608929,
       "value_display": "0.00501 (11675421053/2329089562800)",
@@ -146997,13 +146997,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 142,
-      "source_kb": 11.43,
+      "line_count": 120,
+      "source_kb": 10.58,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Exactly evaluate each harmonic sum from 2 through 32 and compare it with the two neighboring integers. Equality is attained at n = 30 and m = 4."
+      "notes": "Simplified reusable proof from 130 to 108 lines (7559 to 6717 bytes). Refactors CrowdSharp record #31080 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-thabit-first-kind-primes-count-n20-lower": {
       "rel_dir": "b3/b38-thabit-first-kind-primes-count-n20-lower",
