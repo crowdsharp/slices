@@ -1,0 +1,17 @@
+{
+  "slug": "w8-hockey-stick-ratio",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Proves the exact locked constant C = 1. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2d99d3f687c2658a3b0cd0e3d3862c7d0a26602f43a139f00d32c9515672a910",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

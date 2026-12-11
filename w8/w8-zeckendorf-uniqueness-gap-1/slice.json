@@ -1,0 +1,17 @@
+{
+  "slug": "w8-zeckendorf-uniqueness-gap-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Proves the exact locked constant C = 1. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7e5832dc4077b885b8798fcac99d9715261458faba0a50479abfd5a360d649c0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

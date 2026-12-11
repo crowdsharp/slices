@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w8-hockey-stick-binomial-sum",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact locked summit statement using Mathlib leaf imports. Lake and Lean 4.36 trust-zero checks passed. Reuses the Pascal recurrence proof from accepted CrowdSharp summit record 253.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c631af63f044c85eb44904fac108ad73ae3989feae7bc5b66487547c3a3b56dc",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

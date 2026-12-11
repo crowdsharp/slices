@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w8-lucas-fibonacci-cassini-identity",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact locked summit statement using Mathlib leaf imports. Lake and Lean 4.36 trust-zero checks passed. Reuses the determinant recurrence from accepted CrowdSharp summit record 251.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ab3988e51b2c143a2fcc2c8061ed85c69956e432d5ff6a6c9b7b8481aae99f1e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
