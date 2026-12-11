@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T03:59:48Z",
-  "manifest_sha256": "1585a1b789afc0a5b732ed0269121a1149553f6f05c3a71c0b2a70ae9116b9b1",
-  "slice_count": 10574,
+  "generated_at": "2026-12-11T04:05:40Z",
+  "manifest_sha256": "22a241eaba2d0dc19ffa5e5a87cb7b5d24cc31a2f4a968bc1772d9c200614989",
+  "slice_count": 10589,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -120825,6 +120825,46 @@
       "git_commit": "82ec6825d",
       "notes": "Evaluate an exact Möbius recurrence, proved equal to the locked finite sum."
     },
+    "b32-quadratic-l1-chi3-exact-pi3sqrt3": {
+      "rel_dir": "qu/b32-quadratic-l1-chi3-exact-pi3sqrt3",
+      "sha256": "f006cc4a9e2deb345188af2b07b75784df96ed1da7ac8408787784d52a09cdcc",
+      "value_exact": "1/1000000000",
+      "value_float": 1e-09,
+      "value_display": "1e-09 (1/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 63,
+      "source_kb": 6.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
+    },
+    "b32-quadratic-l1-chi4-exact-pi4": {
+      "rel_dir": "qu/b32-quadratic-l1-chi4-exact-pi4",
+      "sha256": "7694d15e8adef694a5c1ff7f16267e1ec8d2c947f39fedb7121d6e42d77e3da4",
+      "value_exact": "1/1000000000",
+      "value_float": 1e-09,
+      "value_display": "1e-09 (1/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 62,
+      "source_kb": 6.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
+    },
     "b32-real-quadratic-min-disc-5": {
       "rel_dir": "b3/b32-real-quadratic-min-disc-5",
       "sha256": "e966c87082b4df5de45b36c5a5baf71ab535a4853660a7ef04b24fe634ffd07a",
@@ -135885,6 +135925,26 @@
       "git_commit": "82ec6825d",
       "notes": "The proper-divisor sums are 284 and 220 by complementary divisor pairing. The ratio is exact."
     },
+    "b36-quadratic-l1-chi8-silver-unit-width": {
+      "rel_dir": "qu/b36-quadratic-l1-chi8-silver-unit-width",
+      "sha256": "6ba21624e0fc79bff811d073ebb127e9305df70335364fbcbf7b324fa4e32b35",
+      "value_exact": "1/1000000000",
+      "value_float": 1e-09,
+      "value_display": "1e-09 (1/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 62,
+      "source_kb": 6.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
+    },
     "b36-ramanujan-tau-small-primes-deligne-sq-ratio": {
       "rel_dir": "b3/b36-ramanujan-tau-small-primes-deligne-sq-ratio",
       "sha256": "a9c0b2dcc3f9f02fadf74cc5ca51c284161e2ce159d2312f67bb0f18a8be64c5",
@@ -140244,6 +140304,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "82ec6825d",
       "notes": "Reuses the certified sliding-window recursion from Stage 2. The kernel checks at least three primes congruent to 3 modulo 4 in every allowed inclusive window, with equality at k=284."
+    },
+    "b37-ternary-goldbach-singular-euler-29-lower": {
+      "rel_dir": "te/b37-ternary-goldbach-singular-euler-29-lower",
+      "sha256": "bb62061aa35dce418a25c250a7d3e277aa3b6abd65cb74d70290f4a750f755bd",
+      "value_exact": "11503189/10000000",
+      "value_float": 1.1503189,
+      "value_display": "1.15032 (11503189/10000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Exact rational Euler product over the nine primes 3 through 29."
     },
     "b37-twin-prime-pairs-count-le-1000-lower": {
       "rel_dir": "b3/b37-twin-prime-pairs-count-le-1000-lower",
@@ -148645,6 +148725,46 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b39-primes-in-subcubic-slice-n3-plus-n2-floor": {
+      "rel_dir": "pr/b39-primes-in-subcubic-slice-n3-plus-n2-floor",
+      "sha256": "c0f56b0cad3c30c06fbcd92dc3eeb0ca1ac628afd22d9bef37e537f735b3239a",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 260,
+      "source_kb": 13.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certificate with a fixed set of prime witnesses for each interval, proving the stated minimum without evaluating large Finsets."
+    },
+    "b39-quadratic-l1-chi12-unit-width": {
+      "rel_dir": "qu/b39-quadratic-l1-chi12-unit-width",
+      "sha256": "598b30e54868fdb387ab5f76e8147a93037e3fe5654d4ffc1a1206afee035ccd",
+      "value_exact": "1/1000000000",
+      "value_float": 1e-09,
+      "value_display": "1e-09 (1/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 62,
+      "source_kb": 6.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
+    },
     "b39-ramanujan-divisor-square-sum-n200-upper": {
       "rel_dir": "b3/b39-ramanujan-divisor-square-sum-n200-upper",
       "sha256": "181a8d3d8d83e5a30b8d6980725334193d142608273fd55ffe965afdcf5d4b49",
@@ -152365,6 +152485,26 @@
       "git_commit": "82ec6825d",
       "notes": "Certifies a prime for each of the eight reduced classes modulo 30. The class 1 requires the witness 31."
     },
+    "b40-major-arc-singular-series-odd-min-q5": {
+      "rel_dir": "ma/b40-major-arc-singular-series-odd-min-q5",
+      "sha256": "cb3bf39913d13b3f4d3e22b6aec2cce2dfa0c5517dc22be869169c70598265c2",
+      "value_exact": "45/64",
+      "value_float": 0.703125,
+      "value_display": "0.70312 (45/64)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Exact rational factor check in the four divisibility cases for 3 and 5."
+    },
     "b40-mv-large-sieve-q10-n100-factor": {
       "rel_dir": "b4/b40-mv-large-sieve-q10-n100-factor",
       "sha256": "2e9f49ce70b77c90bc33360116df40f3fd5c35db981e5722f5b9f236ec1db891",
@@ -154705,6 +154845,26 @@
       "git_commit": "82ec6825d",
       "notes": "Proved the locked predicate at 1309016994374947/500000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
+    "b42-maximal-prime-gap-le-1000-exact-20": {
+      "rel_dir": "ma/b42-maximal-prime-gap-le-1000-exact-20",
+      "sha256": "8fa2fde3cc1b34768f2d718742414290ba4bd308af5b92efc3c90a7c9a6263c0",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 185,
+      "source_kb": 11.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b42-norm-minus1-unit-primes-mod4-le-100": {
       "rel_dir": "no/b42-norm-minus1-unit-primes-mod4-le-100",
       "sha256": "f83503be3100b1571319b4da78e2d45e3f8b3f255981a8e7fe2d383c942ebeeb",
@@ -155245,6 +155405,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b43-gaussian-split-primes-count-le-200": {
+      "rel_dir": "ga/b43-gaussian-split-primes-count-le-200",
+      "sha256": "87772687a16f81be9c9820ed96414d5d05954feafc9c15884e3d1fc3f8092d27",
+      "value_exact": "21",
+      "value_float": 21.0,
+      "value_display": "21",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b43-gelfond-exp-pi-minus-pi-near20-error": {
       "rel_dir": "b4/b43-gelfond-exp-pi-minus-pi-near20-error",
       "sha256": "306ef76128b33e88ceca28cd592082df48c61e30437576d92ee59b4a0c521e0b",
@@ -155325,6 +155505,26 @@
       "git_commit": "82ec6825d",
       "notes": "Checks explicit prime or semiprime factorizations of the listed values."
     },
+    "b43-jacobsthal-wheel30-exact-6": {
+      "rel_dir": "ja/b43-jacobsthal-wheel30-exact-6",
+      "sha256": "5426f191c8caf9e2ba3c3cc9b91e7ce8af94061033d808752c6c9a948856ecb7",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Verified wheel gap upper bound 6, using periodicity and every residue modulo 30."
+    },
     "b43-mod6-prime-race-max-imbalance-x300": {
       "rel_dir": "b4/b43-mod6-prime-race-max-imbalance-x300",
       "sha256": "a095b4a25f80baaa475ab639887dca1dfc337dabcc092d8fbfb139d205687848",
@@ -155404,6 +155604,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b43-primes-between-cubes-min-multiplicity-n2-to-25": {
+      "rel_dir": "pr/b43-primes-between-cubes-min-multiplicity-n2-to-25",
+      "sha256": "d37980494dcc766835c6eb83d07993748b49ecccb273404c17fadfe92a779866",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 290,
+      "source_kb": 14.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certificate with a fixed set of prime witnesses for each interval, proving the stated minimum without evaluating large Finsets."
     },
     "b43-quartic-n4-plus1-squarefree-count-le-200": {
       "rel_dir": "qu/b43-quartic-n4-plus1-squarefree-count-le-200",
@@ -156805,6 +157025,26 @@
       "git_commit": "d71dec2a2",
       "notes": "Proved the locked predicate at 3511 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
+    "b45-wilson-quotient-nonzero-min-p17-to-500": {
+      "rel_dir": "wi/b45-wilson-quotient-nonzero-min-p17-to-500",
+      "sha256": "606d92a8b47632966c2300859680129d97419efd554f6a3454e3bd0ff26b6c65",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 165,
+      "source_kb": 10.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b45-yokoi-first-prime-discriminant-class-gt1-229": {
       "rel_dir": "yo/b45-yokoi-first-prime-discriminant-class-gt1-229",
       "sha256": "332b6908a3d6548961212e22c1112e406361a854386b51c257e5c6c6f12106fe",
@@ -156924,6 +157164,46 @@
       "recorded_date": "2026-12-07",
       "git_commit": "76748f625",
       "notes": "The trajectory of 97 first reaches 1 at step 118. The source additionally proves every start from 1 through 100 reaches 1 within 118 steps."
+    },
+    "b46-cubic-subinterval-n3-plus-n2-prime-floor-n3-to-30": {
+      "rel_dir": "cu/b46-cubic-subinterval-n3-plus-n2-prime-floor-n3-to-30",
+      "sha256": "592392d55b89138794353f9ca43587ebaf8b77c7e44b3a06027c4d9c8b144cff",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 330,
+      "source_kb": 14.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Certificate with a fixed set of prime witnesses for each interval, proving the stated minimum without evaluating large Finsets."
+    },
+    "b46-eisenstein-split-primes-count-le-200-exact-21": {
+      "rel_dir": "ei/b46-eisenstein-split-primes-count-le-200-exact-21",
+      "sha256": "89cce7973c8f2d2ff4ee66d1e1460abf8c750999d3a8d245e1e4046fa9be4ba3",
+      "value_exact": "21",
+      "value_float": 21.0,
+      "value_display": "21",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b46-erdos-distinct-covering-system-recip-sum-4-3": {
       "rel_dir": "b4/b46-erdos-distinct-covering-system-recip-sum-4-3",
@@ -157464,6 +157744,26 @@
       "recorded_date": "2026-12-07",
       "git_commit": "d91ff9270",
       "notes": "Kernel evaluation of every allowed (m,k), with equality at (3,5)."
+    },
+    "b46-ternary-goldbach-ordered-triples-101-exact-38": {
+      "rel_dir": "te/b46-ternary-goldbach-ordered-triples-101-exact-38",
+      "sha256": "7020dc2724438964e606a8762cc44c05ed5517913737c631d7266061f4ba8038",
+      "value_exact": "38",
+      "value_float": 38.0,
+      "value_display": "38",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 58,
+      "source_kb": 6.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Explicit 38 eligible distinct pairs certify the sharp lower count at 101."
     },
     "b46-totient-valence-v72-exact-multiplicity-17": {
       "rel_dir": "b4/b46-totient-valence-v72-exact-multiplicity-17",
@@ -201407,7 +201707,7 @@
     },
     "furstenberg-2a-3b-nonlacunary-ratio-cap": {
       "rel_dir": "fu/furstenberg-2a-3b-nonlacunary-ratio-cap",
-      "sha256": "e956d2c9cd1001f2f38733afdb168fba3c181aff071e391fcb9c35dfed0b6bb0",
+      "sha256": "189b949dae3fe9a8b134f05b73e8825a4cd568a553e52a66a1d8bc9dde574a6b",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -201417,13 +201717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 170,
-      "source_kb": 11.7,
+      "line_count": 145,
+      "source_kb": 10.7,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "243cdae4b",
+      "notes": "Simplified reusable constant proof from 160 to 135 lines"
     },
     "fw-all-k-rate-numerator": {
       "rel_dir": "fw/fw-all-k-rate-numerator",
