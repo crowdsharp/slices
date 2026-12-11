@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:54:44Z",
-  "manifest_sha256": "e53b3d30c02b8b0f90d3d6e8d01d5dccc9ddc887df4afa4ca196fd5245506284",
-  "slice_count": 12004,
+  "generated_at": "2026-12-11T21:57:35Z",
+  "manifest_sha256": "559c29ed7d9c75516ee3d5f55f3be340ecf194db66b0a815941340c3e923cbba",
+  "slice_count": 12007,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240084,6 +240084,66 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b41-rabinowitsch-heegner-max-prime-163": {
+      "rel_dir": "ra/b41-rabinowitsch-heegner-max-prime-163",
+      "sha256": "f4bf7a2b45ca6045a0b8784818388e44a8a135cc3d4a9bcfd53709344281c6a3",
+      "value_exact": "163",
+      "value_float": 163.0,
+      "value_display": "163",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.48,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The finite Rabinowitsch certificate proves that n²+n+41 is prime at each of the 40 required inputs from 0 through 39."
+    },
+    "b58-tsirelson-quantum-upper": {
+      "rel_dir": "ts/b58-tsirelson-quantum-upper",
+      "sha256": "bc1d3dadc18d161a4e03d513742440f9cb88ae1437b4541c069afafbdf99bcba",
+      "value_exact": "282842712474619009761/100000000000000000000",
+      "value_float": 2.8284271247461903,
+      "value_display": "2.82843",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 6.17,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 282842712474619009761/100000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b58-maassen-uffink-qubit": {
+      "rel_dir": "ma/b58-maassen-uffink-qubit",
+      "sha256": "ed2fa28def858e9b8f6902268120cffab8d0d0ae61b053bb5328371c5c21065d",
+      "value_exact": "69314718055994530941/100000000000000000000",
+      "value_float": 0.6931471805599453,
+      "value_display": "0.69315",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 192,
+      "source_kb": 11.99,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 69314718055994530941/100000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
