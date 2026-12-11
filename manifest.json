@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T16:15:11Z",
-  "manifest_sha256": "5bc08a220792cf3507ff628965c90fef9a7a0b6a20b06a0dac156fd05d77db95",
-  "slice_count": 11818,
+  "generated_at": "2026-12-11T16:20:26Z",
+  "manifest_sha256": "fd9827383448ef0411a4cc53628c0a2d320e82281f15d68ef320277a9249184c",
+  "slice_count": 11848,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -236364,6 +236364,606 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b66-lll-lovasz-factor-2d": {
+      "rel_dir": "ll/b66-lll-lovasz-factor-2d",
+      "sha256": "31ceeff0e4df1b8a4f7b5e11317990a1a2a747b54316eeee27c953d1b8aa3ee3",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.31,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b66-pythagorean-param-circle": {
+      "rel_dir": "py/b66-pythagorean-param-circle",
+      "sha256": "1e685a107c714a48722ea5a444be5dfa4d5460c9afee58b2967a5ace5d928456",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.08,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b66-hilbert-poly-p2-quadrics": {
+      "rel_dir": "hi/b66-hilbert-poly-p2-quadrics",
+      "sha256": "b66a88f80f7ea8f599917499cd053d42c73123dabe1695b54032807fcb2b90aa",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.11,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b23-singmaster-lind-fibonacci-inf6": {
+      "rel_dir": "si/b23-singmaster-lind-fibonacci-inf6",
+      "sha256": "054854620f8e43c859e372918e0e08177b270aee80926ba08fb6281a60436d6c",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 110,
+      "source_kb": 7.91,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Lind–Singmaster neighboring binomial equalities, using a directly verified affine recurrence to generate six distinct representations above every threshold. Source: https://www.fq.math.ca/Scanned/13-4/singmaster.pdf"
+    },
+    "b66-gram-schmidt-orthogonality": {
+      "rel_dir": "gr/b66-gram-schmidt-orthogonality",
+      "sha256": "9a56dc7e81d950c2c250458bbc83cb3eadebaebf8777bab9048c8fd152b304b0",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.13,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b66-elliptic-torsion-mazur-max": {
+      "rel_dir": "el/b66-elliptic-torsion-mazur-max",
+      "sha256": "21f723455db6083ffc152d09ff8e5c499322c915f08946b9ceff773e18faae26",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 132,
+      "source_kb": 9.02,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "An explicit rational point of order 12, verified from the affine addition formulas. The model and point are from Lozano-Robledo, Elliptic Curves, https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2022/12/amstext35.pdf#page=461."
+    },
+    "b32-singmaster-1540-mult6": {
+      "rel_dir": "si/b32-singmaster-1540-mult6",
+      "sha256": "ed3407a00308c0c41b546d5aa640d63a6abb735addd3b3efae08251ddcb7120c",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "w11-rennie-additive-spread-5-12": {
+      "rel_dir": "w1/w11-rennie-additive-spread-5-12",
+      "sha256": "a4d547dced620f67d4b1bad67f3335e9688a72ab0976cf54985684b713a274aa",
+      "value_exact": "17",
+      "value_float": 17.0,
+      "value_display": "17",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "b34-pascal-row-monotone-multiplicity-cap": {
+      "rel_dir": "pa/b34-pascal-row-monotone-multiplicity-cap",
+      "sha256": "2b5f8afb066706b8d5962aac5be6194769cefc1a281a8d41d8dfc1b34f8dfea7",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 85,
+      "source_kb": 6.72,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "w11-rennie-additive-spread-9-17": {
+      "rel_dir": "w1/w11-rennie-additive-spread-9-17",
+      "sha256": "b7f1a000a6042d182a28f093526287e34564cf0241568801a9a33fb2b27946e2",
+      "value_exact": "26",
+      "value_float": 26.0,
+      "value_display": "26",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "b41-singmaster-first-mult6-120-upper": {
+      "rel_dir": "si/b41-singmaster-first-mult6-120-upper",
+      "sha256": "f47d4fee97dbfcfd99f3e6ed14bef9b2d3e03a52b1d1ef6e821d9f86929e5e86",
+      "value_exact": "120",
+      "value_float": 120.0,
+      "value_display": "120",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 6.85,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 120 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "w11-rennie-additive-spread-9-13": {
+      "rel_dir": "w1/w11-rennie-additive-spread-9-13",
+      "sha256": "87ee8647407436f150bd6a0c48822ed6d4191a761aba2792eaaf43dac2bcfe3e",
+      "value_exact": "22",
+      "value_float": 22.0,
+      "value_display": "22",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-4-25": {
+      "rel_dir": "w1/w11-rennie-additive-spread-4-25",
+      "sha256": "d989cdba4a65e2cf194a87b84ae889b538ed9b34bda17f64bb2c838054e3cc6b",
+      "value_exact": "29",
+      "value_float": 29.0,
+      "value_display": "29",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-6-19": {
+      "rel_dir": "w1/w11-rennie-additive-spread-6-19",
+      "sha256": "380079afcfc21f4f3352ea3839a36db3f4c81d5d908cf2eaa712b28f120a2e23",
+      "value_exact": "25",
+      "value_float": 25.0,
+      "value_display": "25",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-1-20": {
+      "rel_dir": "w1/w11-rennie-additive-spread-1-20",
+      "sha256": "ddf7faf169153183e77064ae4d0201db6f9420f820ca7d3acb35ab72e2380e52",
+      "value_exact": "21",
+      "value_float": 21.0,
+      "value_display": "21",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-4-29": {
+      "rel_dir": "w1/w11-rennie-additive-spread-4-29",
+      "sha256": "77b528163040bca7c76cfb09bfb6221892bbf5e09074e95f145ace06b4cde01f",
+      "value_exact": "33",
+      "value_float": 33.0,
+      "value_display": "33",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-6-29": {
+      "rel_dir": "w1/w11-rennie-additive-spread-6-29",
+      "sha256": "00cbc97ac0e8d944da297e2eafbfd309e3fc4e6565d6c0d125350cf06ed64f1c",
+      "value_exact": "35",
+      "value_float": 35.0,
+      "value_display": "35",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-1-31": {
+      "rel_dir": "w1/w11-rennie-additive-spread-1-31",
+      "sha256": "b08fd2dbaf9e87a974e21508ac8e4f13ff601c2e284baea525624fe0a4fd6742",
+      "value_exact": "32",
+      "value_float": 32.0,
+      "value_display": "32",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-5-29": {
+      "rel_dir": "w1/w11-rennie-additive-spread-5-29",
+      "sha256": "4fba5b3fcb2ad603b86ef76a003170c7ea61a0fec5e7fa44b082707d9d0542f0",
+      "value_exact": "34",
+      "value_float": 34.0,
+      "value_display": "34",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-10-13": {
+      "rel_dir": "w1/w11-rennie-additive-spread-10-13",
+      "sha256": "5fb4716746f7ccb087ac50d3a3dfaf418440b7c56a578bf41c105088c2ef2792",
+      "value_exact": "23",
+      "value_float": 23.0,
+      "value_display": "23",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-6-25": {
+      "rel_dir": "w1/w11-rennie-additive-spread-6-25",
+      "sha256": "c838f917ee5cff1fb492963c2838579a6d89b63698881db65a80c62d82a7b666",
+      "value_exact": "31",
+      "value_float": 31.0,
+      "value_display": "31",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-9-23": {
+      "rel_dir": "w1/w11-rennie-additive-spread-9-23",
+      "sha256": "255b21cfafe23a1bf37a359efc9a652f57fdda9ab05d548f3c0bf71f46d5d919",
+      "value_exact": "32",
+      "value_float": 32.0,
+      "value_display": "32",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-14-15": {
+      "rel_dir": "w1/w11-rennie-additive-spread-14-15",
+      "sha256": "b57d9a6d13d257bd4675363660b6d45d90eb9a8382dfc7bffdfdcaa8bd77a1e4",
+      "value_exact": "29",
+      "value_float": 29.0,
+      "value_display": "29",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-10-21": {
+      "rel_dir": "w1/w11-rennie-additive-spread-10-21",
+      "sha256": "e5b9caf86b990487bcd62d6c4b5c2748b031dffcfbf6c09b82d138b5c20c0e82",
+      "value_exact": "31",
+      "value_float": 31.0,
+      "value_display": "31",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-13-17": {
+      "rel_dir": "w1/w11-rennie-additive-spread-13-17",
+      "sha256": "1673bfd9783a6f50b9455ba767622902deddc90c455e14c3473b16fe48f40c1b",
+      "value_exact": "30",
+      "value_float": 30.0,
+      "value_display": "30",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w11-rennie-additive-spread-12-23": {
+      "rel_dir": "w1/w11-rennie-additive-spread-12-23",
+      "sha256": "2517090ae5df2fdd9d54cf1006bfe86b32311668249d550b0f9c5b70016266bd",
+      "value_exact": "35",
+      "value_float": 35.0,
+      "value_display": "35",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w9-popoviciu-interval-var-3-to-11": {
+      "rel_dir": "w9/w9-popoviciu-interval-var-3-to-11",
+      "sha256": "cb183fe30fbd099a7b409d9b763fbf8c6ad6778c4d03f33eef2c35a526ba7a41",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 82,
+      "source_kb": 6.95,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "w12-cassels-reverse-cauchy-5-31": {
+      "rel_dir": "w1/w12-cassels-reverse-cauchy-5-31",
+      "sha256": "610ee2c401bf839f7e822a91f3df05636542547c2e6273bbce136366b009cc9a",
+      "value_exact": "324/155",
+      "value_float": 2.0903225806451613,
+      "value_display": "2.09032 (324/155)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 85,
+      "source_kb": 7.44,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact interval bound checked with Lean 4.36.0 --trust=0."
+    },
+    "b44-singmaster-7140-pascal-multiplicity-6": {
+      "rel_dir": "si/b44-singmaster-7140-pascal-multiplicity-6",
+      "sha256": "e04aabc6a448e6a74131e2c2663f21a975044b3eb9dde2c835a7aa3805b26f49",
+      "value_exact": "7140",
+      "value_float": 7140.0,
+      "value_display": "7140",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 83,
+      "source_kb": 7.11,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 7140 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b43-polignac-consec-even-gaps-le20-count": {
+      "rel_dir": "po/b43-polignac-consec-even-gaps-le20-count",
+      "sha256": "b4e2cf1e1501cec9f0e9811257105dede37f387640ae7e4a1741aa946bc818b3",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 108,
+      "source_kb": 8.73,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Certifies seven distinct consecutive-prime gaps below 500. The witness pairs for gaps 2, 4, 6, 8, 10, 12, and 14 are (3,5), (7,11), (23,29), (89,97), (139,149), (199,211), and (113,127). The generic witness lemma can be used at other cutoffs."
     }
   },
   "summit_slices": {
