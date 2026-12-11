@@ -1,6 +1,4 @@
 import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.NormNum.Ineq
