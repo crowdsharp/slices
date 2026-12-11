@@ -1,0 +1,16 @@
+{
+  "slug": "summit-count-min-misra-gries-streaming",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Counts non-target collisions by changing the order of summation and turns the resulting total-mass bound into the stated majority guarantee. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "69b3868358860480f5b761b1a6a4389484364540479cf605722672c474dd9f2c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
