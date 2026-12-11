@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:46:22Z",
-  "manifest_sha256": "d2289646ccc1d74fbb9f22bb219c68835a7954decf297dfa1606eb84e48d3bce",
+  "generated_at": "2026-12-11T22:47:33Z",
+  "manifest_sha256": "776c3afe82d06777fc754b3391b73d05578d3a6b3f892eb6611255e49acc3b79",
   "slice_count": 12053,
   "summit_slice_count": 2,
   "slices": {
@@ -99247,7 +99247,7 @@
     },
     "b24-congruent-number-1-not-fermat": {
       "rel_dir": "co/b24-congruent-number-1-not-fermat",
-      "sha256": "9879db3def02460c904df707f9ad01927d427ad8c3ed276b9890cee3bad23271",
+      "sha256": "7344ea99f2872aac1b2d9c0d2c3e60386afdac6030137eb0843b730f9556bad6",
       "value_exact": "0",
       "value_float": 0.0,
       "value_display": "0",
@@ -99257,13 +99257,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 606,
-      "source_kb": 32.99,
+      "line_count": 602,
+      "source_kb": 32.79,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Adapts the Apache-2.0 formalization by the contributors to yachi/lean-playground (https://github.com/yachi/lean-playground/blob/fa9f1abf44db835b54667120a3c545a7eb2c30e7/LeanPlayground/PerfectCuboid/FermatTriangle.lean). The standalone file preserves its license and connects the descent theorem to the locked goal."
+      "notes": "Simplified reusable proof from 594 to 590 lines (29602 to 29549 bytes). Refactors CrowdSharp record #47229 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-congruent-number-5-6-7-witness": {
       "rel_dir": "slices/b24-congruent-number-5-6-7-witness",
@@ -137427,7 +137427,7 @@
     },
     "b36-carmichael-korselt-count-100000-lower": {
       "rel_dir": "ca/b36-carmichael-korselt-count-100000-lower",
-      "sha256": "056498a3e37bbcb393b2a8e11c8b14662902bd365d2f269e122126f981fc9019",
+      "sha256": "97969748bfc929f4f4ce1892f09cf67393f5fb63e75de438d44aa250d94c3f2a",
       "value_exact": "16",
       "value_float": 16.0,
       "value_display": "16",
@@ -137437,13 +137437,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 398,
-      "source_kb": 23.1,
+      "line_count": 238,
+      "source_kb": 16.76,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certified lower count from individually verified squarefree Korselt witnesses with explicit prime factorizations. For the three-prime count the factor set is also verified to have size three."
+      "notes": "Simplified reusable proof from 386 to 226 lines (19592 to 13124 bytes). Refactors CrowdSharp record #45909 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-chebyshev-mod4-strict-lead-fraction-p1000": {
       "rel_dir": "b3/b36-chebyshev-mod4-strict-lead-fraction-p1000",
@@ -146247,7 +146247,7 @@
     },
     "b38-bhaskara-negative-pell-d61-log-floor": {
       "rel_dir": "bh/b38-bhaskara-negative-pell-d61-log-floor",
-      "sha256": "637a3771c1d049569b9e7d03be31f45fcc35699db7d5955b1ad23436aa76c546",
+      "sha256": "efc23e897e479d3214d6fb0d7fcb4524c635d1c761b767e512eaf624606a615c",
       "value_exact": "2574877/250000",
       "value_float": 10.299508,
       "value_display": "10.29951 (2574877/250000)",
@@ -146257,13 +146257,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 401,
-      "source_kb": 20.92,
+      "line_count": 397,
+      "source_kb": 20.83,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 2574877/250000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 389 to 385 lines (17395 to 17250 bytes). Refactors CrowdSharp record #32445 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-cunningham-second-kind-chain-len5-p1531": {
       "rel_dir": "cu/b38-cunningham-second-kind-chain-len5-p1531",
