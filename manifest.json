@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:06:54Z",
-  "manifest_sha256": "a5d769f96857777c0fa194ba4d45145f806d4617d2c7431a3ac2476fab4539a4",
-  "slice_count": 12084,
+  "generated_at": "2026-12-11T23:12:04Z",
+  "manifest_sha256": "a6801c4bb1c28d8a75717c94414e4f3a105b67b24666c374c82bc410813eed4b",
+  "slice_count": 12085,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -241684,6 +241684,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b71-beta-half-half-pi": {
+      "rel_dir": "be/b71-beta-half-half-pi",
+      "sha256": "b1b04e440893857d78ea9edc5fb4116c8dd6aff2074c7e3b85096f0a53b65b5e",
+      "value_exact": "157079632679489661923/50000000000000000000",
+      "value_float": 3.141592653589793,
+      "value_display": "3.14159265358979323846",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.33,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked Gamma quotient is exactly π. Mathlib certifies the submitted 20-decimal rational lower bound."
     }
   },
   "summit_slices": {
