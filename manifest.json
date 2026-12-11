@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:17:26Z",
-  "manifest_sha256": "7e8150ffe817909c3a4e6fd04110520820fc8731881f138285f60def4a337a05",
-  "slice_count": 10508,
+  "generated_at": "2026-12-11T02:20:50Z",
+  "manifest_sha256": "cd6cc59777182735a8751ab336892472450545d1fe5b87576401b3616ac7401a",
+  "slice_count": 10509,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -155647,7 +155647,7 @@
     },
     "b46-alaoglu-erdos-superabundant-count-le-1000": {
       "rel_dir": "al/b46-alaoglu-erdos-superabundant-count-le-1000",
-      "sha256": "d37affcec5faa3dab405571f01106d9891a349598c15a194f62e6d050224a511",
+      "sha256": "e91c445b0faaf00db0957130ab68e47db0d653436c6966c551159d664f01e749",
       "value_exact": "15",
       "value_float": 15.0,
       "value_display": "15",
@@ -155657,13 +155657,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 764,
-      "source_kb": 34.5,
+      "line_count": 761,
+      "source_kb": 34.0,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Certifies all fifteen displayed prefix ratio records through 1000 by exact integral comparisons, checking each inter-record interval once and chaining the strict ratios."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "f08dad5af",
+      "notes": "Simplified reusable constant proof from 754 to 751 lines"
     },
     "b46-bellard-binary-pi-3term-tail-error": {
       "rel_dir": "b4/b46-bellard-binary-pi-3term-tail-error",
@@ -185365,6 +185365,26 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b87-williams-sat-timespace": {
+      "rel_dir": "wi/b87-williams-sat-timespace",
+      "sha256": "b3f322f6503db80054c7b97cd41ccaba93f2674505cf279db5be89d2c877a83e",
+      "value_exact": "18019377/10000000",
+      "value_float": 1.8019377,
+      "value_display": "1.80194 (18019377/10000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 79,
+      "source_kb": 6.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "f08dad5af",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b88-ac0-frege-php-depth-exp": {
       "rel_dir": "ac/b88-ac0-frege-php-depth-exp",
       "sha256": "02bb6fc147e1ae94044436a25a4b5283f5bcd3a39c7cb1faeb59af259e6ad725",
@@ -199467,7 +199487,7 @@
     },
     "euler-mascheroni-gamma-width": {
       "rel_dir": "euler-mascheroni-gamma-width",
-      "sha256": "037bf5d20995917158e59cde15fa6cc9c153557992bf7b1dceccdd0437630093",
+      "sha256": "573b7254d7c1e91128342ca39d81de61046a3f0d3756790abc505f77ea1c3da8",
       "value_exact": "15/10^15",
       "value_float": 1.5e-14,
       "value_display": "0 (15/10^15)",
@@ -199475,15 +199495,15 @@
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 8,
-      "lean_file_count": 6,
-      "line_count": 813,
-      "source_kb": 37.5,
+      "file_count": 9,
+      "lean_file_count": 7,
+      "line_count": 1570,
+      "source_kb": 69.6,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-04",
-      "git_commit": "4b755b856",
-      "notes": ""
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "f08dad5af",
+      "notes": "Simplified reusable constant proof from 813 to 808 lines"
     },
     "euler-pentagonal-first-four-offsets-sum": {
       "rel_dir": "eu/euler-pentagonal-first-four-offsets-sum",
