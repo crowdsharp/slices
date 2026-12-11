@@ -1,17 +1,17 @@
 {
   "slug": "b39-gauss-3d-sphere-lattice-error-r1-to-12-upper",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "105420367320510338077/37500000000000000000",
   "value_display": "2.811209795213609… (upper enclosure)",
-  "notes": "Exact 3D ball counts by integer planes and rows for all 12 radii. The maximum is 7 − 4π/3 at radius one. The 20-decimal lower enclosure for π gives the exact rational upper bound.",
+  "notes": "Simplified reusable proof from 121 to 93 lines (3736 to 3992 bytes). Refactors CrowdSharp record #4580 by CrazyChao. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f01038e517aed858c271dbc5718095eafe67dd6e6c137391ffc954b012a2b409",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "a7e3a8629c3c0cf544eb9d51f755b3e2a894411c34650394624f07fdfb78e2f7",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.811209795213609
 }

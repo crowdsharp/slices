@@ -1,40 +1,49 @@
-import Mathlib.Algebra.BigOperators.Group.List.Lemmas
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.List.Nodup
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
 
 /- @donor: finite-prime-counting-by-trial-division | Certifies prime counts using a kernel-reducible list and bounded trial division. -/
 namespace FinitePrimeCount
 
+private def noDivisor (n : ℕ) : ℕ → ℕ → Bool
+  | 0, _ => true
+  | k + 1, d =>
+    if n < d * d then true else (n % d != 0) && noDivisor n k (d + 1)
+
+private theorem noDivisor_spec (n k d : ℕ) :
+    noDivisor n k d = true ↔ ∀ e, d ≤ e → e < d + k → e ≤ n.sqrt → ¬ e ∣ n := by
+  induction k generalizing d with
+  | zero => simp only [noDivisor, true_iff]; omega
+  | succ k ih =>
+    rw [noDivisor]
+    split
+    · rename_i hs
+      simp only [true_iff]
+      intro e hde _ hes
+      have := Nat.le_sqrt.mp hes
+      have := Nat.mul_le_mul hde hde
+      omega
+    · rename_i hs
+      have hds : d ≤ n.sqrt := Nat.le_sqrt.mpr (by omega)
+      simp only [Bool.and_eq_true, bne_iff_ne, ih, Nat.dvd_iff_mod_eq_zero]
+      constructor
+      · rintro ⟨last, rest⟩ e hde hek hes
+        by_cases h : e = d
+        · simpa only [h] using last
+        · exact rest e (by omega) (by omega) hes
+      · intro h
+        exact ⟨h d (by omega) (by omega) hds,
+          fun e hde hek hes => h e (by omega) (by omega) hes⟩
+
 def primeTest (r p : ℕ) : Bool :=
-  decide (2 ≤ p) && (List.range (min r p)).all (fun d => decide (d < 2 ∨ p % d ≠ 0))
+  decide (2 ≤ p) && noDivisor p (r - 2) 2
 
 theorem primeTest_iff {r p : ℕ} (hpr : p < r * r) : primeTest r p = true ↔ Nat.Prime p := by
-  constructor
-  · intro h
-    obtain ⟨hp, hd⟩ := Bool.and_eq_true_iff.mp h
-    have hmin : 2 ≤ p := of_decide_eq_true hp
-    refine Nat.prime_def_le_sqrt.mpr ⟨hmin, ?_⟩
-    intro d hd2 hdp hdiv
-    have hrange : d < min r p := lt_min (lt_of_le_of_lt hdp (Nat.sqrt_lt.mpr hpr))
-      (lt_of_le_of_lt hdp (Nat.sqrt_lt_self (by omega)))
-    have htest := List.all_eq_true.mp hd d (List.mem_range.mpr hrange)
-    rcases of_decide_eq_true htest with hsmall | hmod
-    · exact (Nat.not_lt_of_ge hd2) hsmall
-    · exact hmod (Nat.mod_eq_zero_of_dvd hdiv)
-  · intro hprime
-    refine Bool.and_eq_true_iff.mpr ⟨decide_eq_true hprime.two_le, List.all_eq_true.mpr ?_⟩
-    intro d hd
-    have hdp := (lt_min_iff.mp (List.mem_range.mp hd)).2
-    by_cases h₂ : d < 2
-    · exact decide_eq_true (Or.inl h₂)
-    · exact decide_eq_true (Or.inr (fun hmod =>
-        (Nat.prime_def_lt'.mp hprime).2 d (Nat.le_of_not_gt h₂) hdp
-          (Nat.dvd_of_mod_eq_zero hmod)))
+  rw [primeTest, Bool.and_eq_true, decide_eq_true_eq, noDivisor_spec, Nat.prime_def_le_sqrt]
+  refine and_congr_right fun _ => ?_
+  have hs := Nat.sqrt_lt.mpr hpr
+  exact ⟨fun h d hd hsd => h d hd (by omega) hsd,
+    fun h d hd _ hsd => h d hd hsd⟩
 
 def values (r n : ℕ) : List ℕ := (List.range (n + 1)).filter (primeTest r)
 
@@ -73,25 +82,6 @@ def target_pred (C : ℝ) : Prop :=
   (((Finset.Icc 2 541).filter Nat.Prime).sum (fun p => (p : ℝ))) = C
 
 set_option maxRecDepth 4096
-
-private theorem countIcc (p : ℕ) :
-    ((Finset.Icc 2 p).filter Nat.Prime).card = Nat.primeCounting p := by
-  rw [← Nat.primesLE_card_eq_primeCounting]
-  congr 1
-  ext t
-  rw [Finset.mem_filter, Finset.mem_Icc, Nat.mem_primesLE]
-  exact ⟨fun ⟨⟨_, ht⟩, hp⟩ => ⟨ht, hp⟩, fun ⟨ht, hp⟩ => ⟨⟨hp.two_le, ht⟩, hp⟩⟩
-
-private theorem primeLeOfCount {p q : ℕ} (hp : p.Prime)
-    (hc : Nat.primeCounting p ≤ Nat.primeCounting q) : p ≤ q := by
-  by_contra! hqp
-  have hin : p ∈ Nat.primesLE p := Nat.mem_primesLE.mpr ⟨le_rfl, hp⟩
-  have hout : p ∉ Nat.primesLE q := fun h => (not_le_of_gt hqp) (Nat.mem_primesLE.mp h).1
-  have hsub : Nat.primesLE q ⊂ Nat.primesLE p :=
-    Finset.ssubset_iff_subset_ne.mpr ⟨Nat.primesLE_mono hqp.le, fun h => hout (h.symm ▸ hin)⟩
-  have hcard := Finset.card_lt_card hsub
-  rw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hcard
-  omega
 
 private theorem sumIcc (p : ℕ) (hp : p < 24 * 24) :
     (((Finset.Icc 2 p).filter Nat.Prime).sum id) = (FinitePrimeCount.values 24 p).sum := by
