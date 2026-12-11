@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

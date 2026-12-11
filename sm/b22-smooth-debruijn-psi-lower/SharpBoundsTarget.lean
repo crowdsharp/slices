@@ -1,5 +1,3 @@
-import Mathlib.Algebra.BigOperators.Ring.Multiset
-import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Sym.Card
 import Mathlib.NumberTheory.PrimeCounting

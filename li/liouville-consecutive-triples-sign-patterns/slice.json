@@ -1,16 +1,17 @@
 {
   "slug": "liouville-consecutive-triples-sign-patterns",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/li/liouville-consecutive-triples-sign-patterns",
+  "reference_url": "",
   "value_exact": "8",
   "value_display": "8",
-  "notes": "Proved the locked predicate at 8 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 132 to 45 lines (6834 to 2359 bytes). Refactors CrowdSharp record #31631 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "203439f1bcfc96b84960564e1f898514f5c3fafa4981518e160596d5066735c0",
-  "recorded_date": "2026-12-10",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "e71dcaf70ee66791dc08fe64c9afd3883c3adbb815c9cae335a4a1aecb156a3a",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
 }
