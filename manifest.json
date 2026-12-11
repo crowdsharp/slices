@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:45:12Z",
-  "manifest_sha256": "2dfdb5c795c8d9edd02025997d2e03094365fa1b0e5c901c6f73f72d40a74396",
-  "slice_count": 12000,
+  "generated_at": "2026-12-11T21:47:00Z",
+  "manifest_sha256": "07759bb78b3df4906c7c2b381dc775fd8b1d49d0c95a8bc60f4669d5b699c1d9",
+  "slice_count": 12002,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240004,6 +240004,46 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "A Lean-verified depth-first bounded progression search excludes every 13-element 3-AP-free subset of [1,30]."
+    },
+    "b76-platonic-solids-count": {
+      "rel_dir": "pl/b76-platonic-solids-count",
+      "sha256": "fa5d0a1fa4ecadc71973d77037272574ca696d2e46ac927e79b701b55812201d",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 51,
+      "source_kb": 5.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b76-unit-ball-vol-6d": {
+      "rel_dir": "un/b76-unit-ball-vol-6d",
+      "sha256": "272357ec0770cc812de9ca1dd8615b992ac69334ad54080c8b5b78e5edf2487c",
+      "value_exact": "5167712780049969/1000000000000000",
+      "value_float": 5.167712780049969,
+      "value_display": "5.167712780049969",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.48,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
