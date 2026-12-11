@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:02:57Z",
-  "manifest_sha256": "15e5aea74d05645326c4f361d0846a2be4a9a90a6d62af6c2bff09874143c17b",
-  "slice_count": 12013,
+  "generated_at": "2026-12-11T22:07:55Z",
+  "manifest_sha256": "59bfb77714520cf6266ccba0d7f54d9b5bb5fcb85bd54131d68a2694f56eb18d",
+  "slice_count": 12015,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240264,6 +240264,46 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Combines Mathlib’s Pépin sufficiency theorem with Euler’s criterion and quadratic reciprocity to prove necessity for every n≥1."
+    },
+    "b89-kannan-sigma2-circuit-lb": {
+      "rel_dir": "ka/b89-kannan-sigma2-circuit-lb",
+      "sha256": "a9333dae5afec729f564c6e8011a39b44abc906086c370cf6d46c6e805f744fd",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.29,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b44-van-der-waerden-w3-3-chvatal-exact-27": {
+      "rel_dir": "va/b44-van-der-waerden-w3-3-chvatal-exact-27",
+      "sha256": "f94f34bf892a861c16ccab7b038cbe5afce28e0206289b39b36a2ebea20427e2",
+      "value_exact": "27",
+      "value_float": 27.0,
+      "value_display": "27",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 289,
+      "source_kb": 14.08,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verifies the 27-point upper bound by normalizing the first color and checking the admissible four-point prefixes with an exact finite continuation search."
     }
   },
   "summit_slices": {
