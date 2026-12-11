@@ -1,0 +1,17 @@
+{
+  "slug": "b78-bb2-busy-beaver",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "The machine 1RB1LB_1LA1RZ is checked on the exact locked two-symbol tape for 6 steps. All transitions, the prior nonhalting state, and a written cell are certified in Lean.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "55b11baec6d1fc42f0309d694db2f1bada782ececc6640c56205c580dc57ee27",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

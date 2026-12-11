@@ -1,0 +1,17 @@
+{
+  "slug": "opt-nesterov-nemirovski-1994-ipm-barrier-exp-1-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Verified the exact locked numerical predicate as stated in Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d26caec3316fdeb54c11b8cf96d145e816428f818ccf3f3482e4282dae290f8b",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
