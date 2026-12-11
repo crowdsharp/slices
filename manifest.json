@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:21:38Z",
-  "manifest_sha256": "c08d2e89c14dd1530e4dd3c807c7b92a06e8defdee1be79dc7a5cc27ba4b9100",
-  "slice_count": 11978,
+  "generated_at": "2026-12-11T21:27:10Z",
+  "manifest_sha256": "26402bf85ab0e496a98fc074239adb3b9851932c3a5eaa6dd257a13e3e60483e",
+  "slice_count": 11992,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -118227,23 +118227,23 @@
     },
     "b30-giuga-no-2prime-counterexample": {
       "rel_dir": "gi/b30-giuga-no-2prime-counterexample",
-      "sha256": "1b8565629153993ef6f9e168c81660733c1ea2e8003fb3045b3b68192e93636e",
-      "value_exact": "27",
-      "value_float": 27.0,
-      "value_display": "27",
+      "sha256": "ff452cd8d516b6dbd58e4817bb65c55c824828f0a2f9c96d19ade3af5b5e3385",
+      "value_exact": "200",
+      "value_float": 200.0,
+      "value_display": "200",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 382,
-      "source_kb": 20.11,
+      "line_count": 1735,
+      "source_kb": 85.95,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "The locked strong condition forces at least 27 factors by the reciprocal deficit and a mod-3 restriction."
+      "notes": "Reuses the certified five-prime split and integer-rounded reciprocal caps. The added reduction excludes n = 2 and n = 3 using primality."
     },
     "b30-giuga-weak-4prime-858": {
       "rel_dir": "gi/b30-giuga-weak-4prime-858",
@@ -124867,23 +124867,23 @@
     },
     "b33-giuga-strong-min-prime-factors-elem": {
       "rel_dir": "gi/b33-giuga-strong-min-prime-factors-elem",
-      "sha256": "1af5821dea35291d9eb84337609c7659cb27a227c7e6ca193b746f0184f7d62f",
-      "value_exact": "27",
-      "value_float": 27.0,
-      "value_display": "27",
+      "sha256": "ec516e25cdd7e702e4d54281e897d2c38670ec86097ed507e63a57e620970922",
+      "value_exact": "200",
+      "value_float": 200.0,
+      "value_display": "200",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 382,
-      "source_kb": 20.37,
+      "line_count": 1729,
+      "source_kb": 85.83,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "An odd strong Giuga candidate has at least 27 prime factors. If 3 divides the candidate, all other factors are 2 modulo 3; otherwise every factor is at least 5. Each case has an exact reciprocal bound below one for at most 26 factors."
+      "notes": "Splits on divisibility by 3, 5, 7, 11, and 13. A prime divisor excludes other factors congruent to 1 modulo it, and certified integer-rounded reciprocal caps rule out 199 factors in every case."
     },
     "b33-giuga-weak-smallest-composite-30": {
       "rel_dir": "gi/b33-giuga-weak-smallest-composite-30",
@@ -141926,24 +141926,24 @@
       "notes": "Explicit Brown pair n=7, m=71."
     },
     "b37-brun-constant-partial-sum-le-1000-lower": {
-      "rel_dir": "b3/b37-brun-constant-partial-sum-le-1000-lower",
-      "sha256": "73e368a8137a9ac2f0fe87dc714e01c2a5f0319fb632f86ec536c2ac24d767e6",
-      "value_exact": "1518032463559/1000000000000",
-      "value_float": 1.518032463559,
-      "value_display": "1.51803",
+      "rel_dir": "br/b37-brun-constant-partial-sum-le-1000-lower",
+      "sha256": "77fdbd01833057b35cb583d0cbc04b26c70395f363cb205a1d0d6ec722bedf35",
+      "value_exact": "289727844677230951674328324519671053099749060227664564158027470697817134185697406678243338281801455859479887855358576654475913061114067421999675884313670407772/190857476129236656474568798111487404644877300851671758298731841876722162936763618260858518623939482283450421978932728735524913023500376921453969050177757338655",
+      "value_float": 1.518032463559591,
+      "value_display": "1.518032463559590988534",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 162,
-      "source_kb": 10.36,
+      "line_count": 117,
+      "source_kb": 9.49,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Checks the complete list of 35 twin-prime starts through 998 and sums their reciprocals exactly."
     },
     "b37-cantor-base3-3ap-free-n80-lower": {
       "rel_dir": "b3/b37-cantor-base3-3ap-free-n80-lower",
@@ -160226,24 +160226,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b45-jurkat-richert-linear-sieve-f3-parity-ratio": {
-      "rel_dir": "b4/b45-jurkat-richert-linear-sieve-f3-parity-ratio",
-      "sha256": "4d177b886fc02ecfd6c487371765a4bf08ecd1d9744b2ddb941be6194fe59d76",
-      "value_exact": "1191/1000",
-      "value_float": 1.191,
-      "value_display": "1.191 (1191/1000)",
+      "rel_dir": "ju/b45-jurkat-richert-linear-sieve-f3-parity-ratio",
+      "sha256": "201e0c89214317de7938955b8395d06d489d13c8da17ff57230e524db4fb65b8",
+      "value_exact": "178107241799019799/150000000000000000",
+      "value_float": 1.1873816119934653,
+      "value_display": "1.187381611993465327",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 53,
-      "source_kb": 6.03,
+      "line_count": 385,
+      "source_kb": 20.39,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Evaluate the 192nd harmonic upper bound for Euler's constant and use a certified exponential remainder."
+      "notes": "Transfuses the certified upper endpoint for exp(Euler–Mascheroni gamma) and scales it by 2/3."
     },
     "b45-ko-chao-square-power-gap-beyond-catalan": {
       "rel_dir": "ko/b45-ko-chao-square-power-gap-beyond-catalan",
@@ -160667,23 +160667,23 @@
     },
     "b46-brun-twin-prime-reciprocal-prefix-le-5000-lower": {
       "rel_dir": "br/b46-brun-twin-prime-reciprocal-prefix-le-5000-lower",
-      "sha256": "03780015d0d08ee202b671fbef8cd838eed4aa26c1f172ccb4cc70783e09592a",
-      "value_exact": "15947355983/10000000000",
-      "value_float": 1.5947355983,
-      "value_display": "1.59474 (15947355983/10000000000)",
+      "sha256": "d1f4c55426a01a605b730dfb134796a11988ab945cfe6cc1f00f48cb0b5b7d68",
+      "value_exact": "31867901336547222662133040384444576952929240740169622622296053057981345870525318336826257081540708225693329917343733657320690884004432705450656703363127557340559241379585746071729568007852745674664156567337312406372978715634049404528508021459798502866014804703917777193853209447130260141756218463171483579606609828087974585412140450192632030539460864810062725995615565710272416953275349944611186869968524749435301993047802556704148672075065934951108010635766165006754400327977853226488354158089050994905878655003488046557875378263646901333259733129242109791875060626396187203013311249541834524093481448320955114273620220194249304651440279024735099589943352395039687607598691228523738884541053671448992247177848167131105265700055331512062066406162798601583322304550019953515811678244/19983188007113948229675065206374331459950467195503685397150742371089009085016844922231803057361315185326782005783521278770828682435199095733155263543429396502474644885961291647687163579946602845041238888804225229548225684416770601696615116948074850656337531321839610795121328596391882624699605392251569703251549586730010189871570841970985063007586903204618788843024988584689286633538981281974003003048854322927105461259680036123203305946837864197826956436104840822536106610255756628389927454550529123654032934276885887869127841981878946142639569474927539495434527133826694742067613435274695381097948259763767715572963110019644539760313723236082524597459031169940931992562434264823870124414688422432907772262425309584005213780007391513667274018978631871855185908451334889264763750985",
+      "value_float": 1.5947356010063238,
+      "value_display": "1.594735601006323723550",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 380,
-      "source_kb": 25.17,
+      "line_count": 117,
+      "source_kb": 13.07,
       "has_target_lean": true,
-      "contributor": "albenweeks",
+      "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certified 126 explicit twin-prime pairs with primality proofs. Added exact rational lower bounds in seven-term blocks and used nonnegativity to pass to the full locked prefix. Lean 4.36.0 trust=0."
+      "notes": "Checks the complete list of 126 twin-prime starts through 5000 and sums their reciprocals exactly."
     },
     "b46-chebyshev-mod5-nonresidue-lead-primes-le-1000": {
       "rel_dir": "b4/b46-chebyshev-mod5-nonresidue-lead-primes-le-1000",
@@ -204727,23 +204727,23 @@
     },
     "boolean-sensitivity-over-degree-exponent": {
       "rel_dir": "bo/boolean-sensitivity-over-degree-exponent",
-      "sha256": "2c8551d5d44e023e94ecff1d061aae74aa9fa5a331ea1cd06e37a82d44e0e457",
-      "value_exact": "203866219/125000000",
-      "value_float": 1.630929752,
-      "value_display": "1.63093 (1630929752/1000000000)",
+      "sha256": "88841e07657f98d024e3c369a80ce9ee6d2cb4ce7ffaab567b25998966899440",
+      "value_exact": "1630929753571457437/1000000000000000000",
+      "value_float": 1.6309297535714575,
+      "value_display": "1.630929753571457437",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 71,
-      "source_kb": 7.0,
+      "line_count": 100,
+      "source_kb": 8.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Reuses the verified Kushilevitz 6-bit witness. Mathlib odd Taylor-series bounds at 1/3 and 1/2 and exact rational arithmetic certify a sharper lower bound within 1e-18 of log(6)/log(3)."
     },
     "borel-rigidity-verified-dimension": {
       "rel_dir": "bo/borel-rigidity-verified-dimension",
@@ -216007,10 +216007,10 @@
     },
     "twin-prime-constant-c2-width": {
       "rel_dir": "tw/twin-prime-constant-c2-width",
-      "sha256": "51d472e360b7968a3c14c325725b15f0ec0623e26b672c50ffb7c8c087918887",
-      "value_exact": "1/1000000",
-      "value_float": 1e-06,
-      "value_display": "1e-06 (1/1000000)",
+      "sha256": "251bb383eef2ab4ee73f85dc6806850a4f62ed44148dc68fc975261d09043b3d",
+      "value_exact": "1/1000000000000000000000000",
+      "value_float": 1e-24,
+      "value_display": "1e-24",
       "versions": [
         "v4.36.0"
       ],
@@ -216018,12 +216018,12 @@
       "file_count": 5,
       "lean_file_count": 2,
       "line_count": 233,
-      "source_kb": 14.3,
+      "source_kb": 14.46,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Simplified reusable constant proof from 230 to 221 lines"
+      "notes": "Reuses the symbolic monotone Euler-product tail enclosure. Proves existence of rational endpoints of width at most 1e-24 without computing numerical endpoints."
     },
     "two-choices-n2-max-load-expectation": {
       "rel_dir": "tw/two-choices-n2-max-load-expectation",
@@ -239564,6 +239564,286 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Certifies the exact locked upper bound by exhaustive finite Boolean coloring verification, then restricts an arbitrary coloring to the first ten natural indices."
+    },
+    "b44-hall-cube-square-gap-x6-to-200-min": {
+      "rel_dir": "ha/b44-hall-cube-square-gap-x6-to-200-min",
+      "sha256": "e23afa2fd5c46c0015108cac99e8825d38a5d60aa7d521c66ef52c1c78110498",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 78,
+      "source_kb": 7.13,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Checks the nearest three square candidates for each cube and uses monotonicity for all other squares. The value 7 is attained at x = 32 and y = 181."
+    },
+    "b40-brun-partial-sum-le-500-lower": {
+      "rel_dir": "br/b40-brun-partial-sum-le-500-lower",
+      "sha256": "c482e5b8cdca6a81371a53bb954c4a46c7d8a4047fedc9d864773311aa50a887",
+      "value_exact": "745661938698866486743066050804856829362497845146578469797128792986463855914571274159246397543436/501770817656007098371310378945804156789300918144622266265055082643941829732671775643772641420065",
+      "value_float": 1.486060792020912,
+      "value_display": "1.486060792020912",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 117,
+      "source_kb": 9.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Certifies the exact finite reciprocal sum over all 24 twin-prime starts through 500, using a checked finite list and exact rational arithmetic."
+    },
+    "b44-abc-szpiro-high-quality-6-5-hits-le-500": {
+      "rel_dir": "ab/b44-abc-szpiro-high-quality-6-5-hits-le-500",
+      "sha256": "0ccb5328e49d954a0e2c2d565397f76af5c8f3cb7c8ee582d0245f8296986584",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 149,
+      "source_kb": 11.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Provides six distinct coprime pairs with c at most 500 and checks each exact sixth/fifth power inequality."
+    },
+    "b37-lehmer-dual-totient-divisibility-count-1000": {
+      "rel_dir": "le/b37-lehmer-dual-totient-divisibility-count-1000",
+      "sha256": "254e6e950f3104e00c0286579725c010234617193b35a07a2832da599ce1efe6",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 159,
+      "source_kb": 10.03,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "A verified structural totient computation checks all composite n from 4 to 1000. The exact qualifying list is 15 and 255."
+    },
+    "b40-abc-hit-count-coprime-c-le-200": {
+      "rel_dir": "ab/b40-abc-hit-count-coprime-c-le-200",
+      "sha256": "389dd28d193e00ab484c8c11c9f8af46003fe4c42289f8ffa933a2863c0fce2c",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 209,
+      "source_kb": 14.73,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Provides eight distinct coprime abc hits and verifies each radical through its factorization."
+    },
+    "b24-normal-borel-measure-1": {
+      "rel_dir": "no/b24-normal-borel-measure-1",
+      "sha256": "a2f21d042c74b89b27bcab8019be58ec3f22d00f811a6e08677dc9d47e97762d",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 330,
+      "source_kb": 18.91,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b28-n2-plus-1-squarefree-density": {
+      "rel_dir": "n2/b28-n2-plus-1-squarefree-density",
+      "sha256": "0b06f8b7f021b68c80bf55185fb842cc4d387a01c0606b45dbb4e52488691c37",
+      "value_exact": "1/1000000",
+      "value_float": 1e-06,
+      "value_display": "1e-06 (1/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 429,
+      "source_kb": 23.31,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Certifies that the natural density exists using periodic finite sieves and the vanishing prime-counting ratio. The locked rational endpoints are existential, with width at most 1/1000000."
+    },
+    "b44-lang-trotter-11a1-supersingular-count-p300": {
+      "rel_dir": "la/b44-lang-trotter-11a1-supersingular-count-p300",
+      "sha256": "84310de7642525202982522b950164427eccb3bdeb695bb6f1c89a81f6664b58",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 406,
+      "source_kb": 21.16,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b47-code-a-17-6-open-upper": {
+      "rel_dir": "co/b47-code-a-17-6-open-upper",
+      "sha256": "d4765ed8cfebdb411f64438c8574addf63e4357a2a0ad338f538660f8d7b7b0f",
+      "value_exact": "340",
+      "value_float": 340.0,
+      "value_display": "340",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 337,
+      "source_kb": 17.51,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "First Lean slice at the literature bound 340. Uses a 341-word odd subcode, four Delsarte character sums and the far-distance inequality disclosed at https://aeb.win.tue.nl/codes/lpdetail.html. Standard axioms only."
+    },
+    "b42-beal-coprime-zero-hits-base15-exp6": {
+      "rel_dir": "be/b42-beal-coprime-zero-hits-base15-exp6",
+      "sha256": "b1374d0c6045b2a31969148cc9a6488af57e6893fde0a657173c6f248b00cd07",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 178,
+      "source_kb": 48.85,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b37-lang-trotter-supersingular-scaled-ratio-500": {
+      "rel_dir": "la/b37-lang-trotter-supersingular-scaled-ratio-500",
+      "sha256": "491c5724063c9cc0c909f25c842174e93b302282262ec2f79d5dc799ce9b6edc",
+      "value_exact": "1389629/1000000",
+      "value_float": 1.389629,
+      "value_display": "1.38963 (1389629/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 529,
+      "source_kb": 26.43,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1389629/1000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b30-beal-no-counterexample-base-20": {
+      "rel_dir": "be/b30-beal-no-counterexample-base-20",
+      "sha256": "d8c971fc38f928479ea213e3e62c5d97c15d1bbaf152161d7a6c3149f05e5fa7",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 178,
+      "source_kb": 144.16,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b24-sqfree-poly-est-n2-plus-1": {
+      "rel_dir": "sq/b24-sqfree-poly-est-n2-plus-1",
+      "sha256": "dbb6496b1888170ecbe26b97fa683ec68ab3710c506dcb5d74c7bf2d97230eff",
+      "value_exact": "447411/500000",
+      "value_float": 0.894822,
+      "value_display": "0.89482 (447411/500000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 626,
+      "source_kb": 30.11,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 447411/500000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b57-ramanujan-cong-5": {
+      "rel_dir": "ra/b57-ramanujan-cong-5",
+      "sha256": "18ea7764a56b21f781b5c2cd808d585f7d767ed52a4566075421e91c03ae1113",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 7748,
+      "source_kb": 296.03,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Ports the Apache-2.0 q-series proof at e8c905a0f6b3e7ddcb32fefeea79f7bf51ef3b10 and identifies its indexed partition count with Mathlib's locked count."
     }
   },
   "summit_slices": {
