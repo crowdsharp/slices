@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-piltz-d4-to-d5",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Proves the exact locked scalar range of 1/(2-u) by positivity of the denominator and cross-multiplication. This submission certifies the stated scalar inequality. Lean 4.36 trust-zero check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8408ee0b7ef4277b256597e33b606610a6f6c2eeaeb12be797f095c3f7ce1d4c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

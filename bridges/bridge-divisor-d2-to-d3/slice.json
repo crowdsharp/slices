@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-divisor-d2-to-d3",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Proves the exact locked scalar range of 1/(2-u) by positivity of the denominator and cross-multiplication. This submission certifies the stated scalar inequality. Lean 4.36 trust-zero check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "222e169f27e291a35bf71b1c06a032daccfebe45990fe4f3c7b6e3cc30b90d5c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
