@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w8-bezout-gcd-linear-combination",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves the exact locked summit statement using Mathlib leaf imports. Lake and Lean 4.36 trust-zero checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fe67dbec5ef06659954869835e94a38c4ba08d0e8705d8610add0824e26e96bd",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
