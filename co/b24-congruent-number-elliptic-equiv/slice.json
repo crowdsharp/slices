@@ -1,0 +1,17 @@
+{
+  "slug": "b24-congruent-number-elliptic-equiv",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The forward map uses x = n(a+c)/b and y = 2nx/b. The reverse map uses absolute values of (x²−n²)/y, 2nx/y and (x²+n²)/y. Lean checks all nonvanishing, positivity and equation conditions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d6151df46f22d5dc79394de941d9decf97e299a051a389eb43398eb1a26a0235",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

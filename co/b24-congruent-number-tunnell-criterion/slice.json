@@ -1,0 +1,17 @@
+{
+  "slug": "b24-congruent-number-tunnell-criterion",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "For 5 and 7 both counts vanish by the modulo 8 obstruction. For 1 both finite counts are 2, so the doubling identity fails for that input.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0e65dec288ea5e8399c636bee3e85ac34a8555cb7823d40f19eccbc5cd24af6f",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}
