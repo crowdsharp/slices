@@ -1,0 +1,17 @@
+{
+  "slug": "b86-strassen-omega-log2-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8321/2964",
+  "value_display": "2.80735 (8321/2964)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8bc7c578ff15a8f5f36af2c0a03e8f6c9f9942e6255e091c1471e789c2be2000",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.8073549257759782
+}
