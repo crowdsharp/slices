@@ -41,84 +41,72 @@ theorem target_bound : target_pred (12) := by
       (h : x ∈ s ∧ Q x) : x ∈ @Finset.filter ℕ Q inst s :=
     (@Finset.mem_filter ℕ Q inst s x).mpr h
   have h3 : orderOf (2:ZMod 3) = 2 := by
-    change orderOf (2:ZMod 3) = 2
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 2) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl <;> decide
   have h5 : orderOf (2:ZMod 5) = 4 := by
-    change orderOf (2:ZMod 5) = 4
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 4) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h11 : orderOf (2:ZMod 11) = 10 := by
-    change orderOf (2:ZMod 11) = 10
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 10) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h13 : orderOf (2:ZMod 13) = 12 := by
-    change orderOf (2:ZMod 13) = 12
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 12) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h19 : orderOf (2:ZMod 19) = 18 := by
-    change orderOf (2:ZMod 19) = 18
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 18) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h29 : orderOf (2:ZMod 29) = 28 := by
-    change orderOf (2:ZMod 29) = 28
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 28) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h37 : orderOf (2:ZMod 37) = 36 := by
-    change orderOf (2:ZMod 37) = 36
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 36) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl <;> decide
   have h53 : orderOf (2:ZMod 53) = 52 := by
-    change orderOf (2:ZMod 53) = 52
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 52) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h59 : orderOf (2:ZMod 59) = 58 := by
-    change orderOf (2:ZMod 59) = 58
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 58) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> decide
   have h61 : orderOf (2:ZMod 61) = 60 := by
-    change orderOf (2:ZMod 61) = 60
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 60) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl <;> decide
   have h67 : orderOf (2:ZMod 67) = 66 := by
-    change orderOf (2:ZMod 67) = 66
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 66) (by norm_num) hq).2 hq'
     simp only [Nat.primeFactorsList_ofNat, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl <;> decide
   have h83 : orderOf (2:ZMod 83) = 82 := by
-    change orderOf (2:ZMod 83) = 82
     refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_
     intro q hq hq'
     have hm := (Nat.mem_primeFactorsList_iff_dvd (n := 82) (by norm_num) hq).2 hq'
@@ -129,30 +117,18 @@ theorem target_bound : target_pred (12) := by
     intro p hp
     simp only [S,Finset.mem_insert,Finset.mem_singleton] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h3⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h5⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h11⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h13⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h19⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h29⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h37⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h53⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h59⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h61⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h67⟩
-    · refine filterIntro ?_
-      exact ⟨by norm_num [Finset.mem_Icc],by norm_num,h83⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h3⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h5⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h11⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h13⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h19⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h29⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h37⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h53⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h59⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h61⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h67⟩
+    · exact filterIntro ⟨by norm_num [Finset.mem_Icc],by norm_num,h83⟩
   have h := Finset.card_le_card hS
   rw [show S.card = 12 by decide] at h
   exact_mod_cast h

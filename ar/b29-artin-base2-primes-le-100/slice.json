@@ -1,17 +1,17 @@
 {
   "slug": "b29-artin-base2-primes-le-100",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "12",
   "value_display": "12",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 163 to 139 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6fc0fb9bb9f4812eb264de60d229290c065ec2ecb0afeb0a15635997dc93430f",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "fb284c53ac49d86dbd5a6dbed0fcb4ed0de4de3e57a1f1a308258b06f4e1073e",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 12.0
 }

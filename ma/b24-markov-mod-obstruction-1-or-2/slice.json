@@ -1,17 +1,17 @@
 {
   "slug": "b24-markov-mod-obstruction-1-or-2",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "4",
   "value_display": "4",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 164 to 162 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7b0f9c8b822f514f9f221ab2b022d8e0a02e9928ff700b40b42f942d2aebf83e",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "a3a14ac9b5d55faa1c0be104cf7c451c7261bf5d9cdcb95ce62ee056903e2eb4",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 4.0
 }

@@ -1,12 +1,6 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000
@@ -102,15 +96,16 @@ private theorem divisor_cube (n : ℕ) (hn : n≠0) : (n.divisors.card:ℝ)^3 �
     · have hs : p=2∨p=3∨p=5∨p=7 := by
         simpa only [small,Finset.mem_insert,Finset.mem_singleton] using hp
       rcases hs with rfl|rfl|rfl|rfl <;> decide
+  have absent {p : ℕ} (h : p ∉ n.primeFactors) : a p = 0 := by
+    apply Finsupp.notMem_support_iff.mp
+    change p ∉ n.factorization.support
+    simpa only [Nat.support_factorization] using h
   have hD : (n.divisors.card:ℝ)^3 = ∏ p ∈ S, ((a p:ℝ)+1)^3 := by
     rw [Nat.card_divisors hn,Nat.cast_prod,← Finset.prod_pow]
     simp only [Nat.cast_add,Nat.cast_one]
     apply Finset.prod_subset Finset.subset_union_left
     intro p _ h
-    rw [show a p=0 from by
-      change n.factorization p=0
-      apply Finsupp.notMem_support_iff.mp
-      simpa only [Nat.support_factorization] using h]
+    rw [absent h]
     norm_num
   have hN : (n:ℝ) = ∏ p ∈ S, (p:ℝ)^a p := by
     have hh := congrArg (fun k : ℕ => (k:ℝ)) (Nat.prod_primeFactors_pow_factorization hn)
@@ -118,10 +113,7 @@ private theorem divisor_cube (n : ℕ) (hn : n≠0) : (n.divisors.card:ℝ)^3 �
     rw [hh]
     apply Finset.prod_subset Finset.subset_union_left
     intro p _ h
-    rw [show a p=0 from by
-      change n.factorization p=0
-      apply Finsupp.notMem_support_iff.mp
-      simpa only [Nat.support_factorization] using h,pow_zero]
+    rw [absent h, pow_zero]
   have hK : (∏ p ∈ S, cubeFactor p) = 1536/35 := by
     have he : (∏ p ∈ small,cubeFactor p) = ∏ p ∈ S,cubeFactor p := by
       apply Finset.prod_subset Finset.subset_union_right

@@ -4,10 +4,8 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/cu/b39-cubic-root-prime-gap-max-le-1000/ (exclude .lake/) -/
 
-import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
 namespace SharpBounds
@@ -16,32 +14,26 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   ∀ p q : ℕ, 2 ≤ p ∧ p < q ∧ q ≤ 1000 ∧ Nat.Prime p ∧ Nat.Prime q ∧ (∀ m : ℕ, p < m ∧ m < q → ¬ Nat.Prime m) → ∀ rp rq : ℝ, 0 < rp ∧ 0 < rq ∧ rp ^ 3 = (p : ℝ) ∧ rq ^ 3 = (q : ℝ) → rq - rp ≤ C
 
-private def trial (n : ℕ) : ℕ → Bool
-  | 0 => true
-  | k+1 => decide (n%(k+2) ≠ 0) && trial n k
+private def smallFactorial : ℕ := 263130836933693530167218012160000000
+private theorem smallFactorial_value : (32 : ℕ).factorial = smallFactorial := by decide +kernel
 
-private theorem trial_correct (n k : ℕ) :
-    trial n k = true ↔ ∀ d, 2 ≤ d → d ≤ k+1 → ¬d ∣ n := by
-  induction k with
-  | zero => simp only [trial,true_iff]; intro d hd hdp; omega
-  | succ k ih =>
-    simp only [trial,Bool.and_eq_true,decide_eq_true_eq,ih,Nat.dvd_iff_mod_eq_zero]
-    constructor
-    · rintro ⟨ht,h⟩ d hmin hmax
-      by_cases he : d=k+2
-      · simpa only [he] using ht
-      · exact h d hmin (by omega)
-    · intro h
-      exact ⟨h (k+2) (by omega) (by omega),fun d hd hdp => h d hd (by omega)⟩
-
+-- The finite certificate uses fast coprimality tests for 32 < n < 33².
 private def primeTest (n : ℕ) : Bool :=
-  decide (2 ≤ n) && trial n (n.sqrt-1)
+  if 32 < n ∧ n < 1089 then decide (n.Coprime smallFactorial)
+  else decide (2 ≤ n ∧ n.minFac = n)
 
 private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
-  rw [Nat.prime_def_le_sqrt]
-  simp only [primeTest,Bool.and_eq_true,decide_eq_true_eq,trial_correct]
-  exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
-    fun h d hd hb => h d hd (by omega)⟩
+  by_cases hb : 32 < n ∧ n < 1089
+  · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
+      Nat.coprime_factorial_iff (by omega : n ≠ 1)]
+    constructor
+    · intro h
+      by_contra hnp
+      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 33 ≤ n.minFac by omega)]
+    · intro hp
+      simpa only [hp.minFac_eq] using hb.1
+  · simp only [primeTest, ite_eq_right hb, decide_eq_true_eq, Nat.prime_def_minFac]
 
 private def nextPrime (p : ℕ) : ℕ → ℕ
   | 0 => 0

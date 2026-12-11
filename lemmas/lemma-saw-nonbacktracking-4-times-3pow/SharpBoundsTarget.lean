@@ -3,12 +3,7 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_saw_nonbacktracking_4_times_3pow/ -/
 
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Group.Prod
 import Mathlib.Data.Fintype.BigOperators
 
 open scoped Classical
@@ -87,21 +82,13 @@ private theorem walks_lower (n : ℕ) : 2^n ≤ (walks n).card := by
     exact positiveDir_inj (congrFun (congrArg Subtype.val hh) i)
   simpa [Fintype.card_fun] using Fintype.card_le_of_injective e he
 
-private def pack (a b : Fin 4) (h : b ≠ a) : Fin 3 :=
-  ⟨if b.val < a.val then b.val else b.val-1, by
-    have hne : b.val ≠ a.val := fun e => h (Fin.ext e)
-    have ha := a.isLt
-    have hb := b.isLt
-    split <;> omega⟩
+private noncomputable def pack (a b : Fin 4) (h : b ≠ a) : Fin 3 :=
+  (Fin.exists_succAbove_eq h).choose
 
 private theorem pack_inj (a b c : Fin 4) (hb : b ≠ a) (hc : c ≠ a)
-    (h : pack a b hb = pack a c hc) : b = c := by
-  have hbn : b.val ≠ a.val := fun e => hb (Fin.ext e)
-  have hcn : c.val ≠ a.val := fun e => hc (Fin.ext e)
-  have he := congrArg Fin.val h
-  simp only [pack] at he
-  apply Fin.ext
-  split_ifs at he <;> omega
+    (h : pack a b hb = pack a c hc) : b = c :=
+  (Fin.exists_succAbove_eq hb).choose_spec.symm.trans
+    ((congrArg a.succAbove h).trans (Fin.exists_succAbove_eq hc).choose_spec)
 
 private theorem no_reverse (n : ℕ) (w : walks (n+1)) (i : Fin n) :
     w.val i.succ ≠ opposite (w.val i.castSucc) := by
@@ -114,8 +101,7 @@ private theorem no_reverse (n : ℕ) (w : walks (n+1)) (i : Fin n) :
       sawPosL w.val i.val
     rw [h, opposite_step, add_assoc, add_neg_cancel, add_zero]
   have he := hinj (a₁ := ⟨i.val+2,by omega⟩) (a₂ := ⟨i.val,by omega⟩) hs
-  have he' := congrArg Fin.val he
-  change i.val+2=i.val at he'
+  have he' : i.val + 2 = i.val := congrArg Fin.val he
   omega
 
 private theorem walks_upper (n : ℕ) : (walks (n+1)).card ≤ 4*3^n := by

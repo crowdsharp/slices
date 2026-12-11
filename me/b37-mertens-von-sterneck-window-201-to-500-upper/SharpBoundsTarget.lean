@@ -5,9 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/me/b37-mertens-von-sterneck-window-201-to-500-upper/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Positivity
 
@@ -152,9 +149,9 @@ theorem target_bound : target_pred (0.4937419312 : ℝ) := by
       (-1 : ℝ)^(((Finset.Icc 2 k).filter (fun p => Nat.Prime p ∧ p ∣ k)).card)) = (prefixM n : ℝ) := by
     exact_mod_cast wheelPrefix n (by omega)
   rw [he]
-  norm_num at hh ⊢
-  exact hh
+  convert hh using 1 <;> norm_num
 
+set_option pp.fullNames true in
 #print axioms target_bound
 
 end SharpBounds

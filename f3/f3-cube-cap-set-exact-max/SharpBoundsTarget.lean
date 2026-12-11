@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
 open scoped Classical
@@ -104,8 +101,7 @@ private theorem capSearch_sound (A : Finset ℕ)
         · refine ih _ _ h.2 ?_ ?_ (hrest.filter _) ?_
           · intro a ha
             rcases List.mem_cons.mp ha with rfl | ha
-            · exact hv
-            · exact sel a ha
+            exacts [hv, sel a ha]
           · intro a ha hc
             have hm := (List.mem_filter.mp hc).1
             rcases List.mem_cons.mp ha with rfl | ha
@@ -132,8 +128,7 @@ private theorem capSearch_sound (A : Finset ℕ)
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 3200000 in
-private theorem cubeSearch : capSearch 27 [] (List.range 27) = true := by
-  rfl
+private theorem cubeSearch : capSearch 27 [] (List.range 27) = true := by decide +kernel
 
 theorem target_bound : target_prop (9) := by
   refine ⟨?_, le_rfl⟩

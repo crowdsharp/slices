@@ -52,8 +52,7 @@ theorem target_bound : B24MarkovModObstruction1Or2Bound (4) := by
       by_cases h1 : a = 1
       · subst a
         nlinarith only [h,hc,show 1 < b^2 from pow_lt_pow_left₀ hc (by decide) (by decide)]
-      · have hmul : 0 ≤ (3*a-3)*b^2 := mul_nonneg (by omega) (sq_nonneg b)
-        have hn : 0 < (3*a-3)*b^2 := mul_pos (by omega) (sq_pos_of_pos hb)
+      · have hn : 0 < (3*a-3)*b^2 := mul_pos (by omega) (sq_pos_of_pos hb)
         nlinarith only [h,haB,hn]
     have hr : c*r = a^2+b^2 := by dsimp only [r]; nlinarith only [h]
     have hr0 : 0 < r := by
@@ -155,8 +154,7 @@ theorem target_bound : B24MarkovModObstruction1Or2Bound (4) := by
     · have hs := (ZMod.natCast_eq_natCast_iff' c 2 4).mp h2
       obtain ⟨k,hk⟩ := ho
       omega
-  intro a b c ha hb hc he ho
-  exact conclusion a b c ha hb hc he ho
+  exact conclusion
 
 end SharpBounds
 
