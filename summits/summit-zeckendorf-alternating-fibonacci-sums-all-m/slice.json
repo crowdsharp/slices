@@ -1,0 +1,16 @@
+{
+  "slug": "summit-zeckendorf-alternating-fibonacci-sums-all-m",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Proves both locked parity-index Fibonacci sums by induction and the exact two-step Fibonacci recurrence. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "618a30089f65eb5e7e8f78d8e55b1242729a5344f9850f8badfce464100271e1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
