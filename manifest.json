@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:18:21Z",
-  "manifest_sha256": "8f123bcc97abad86cd1f77bee9d29126fc3724738ed538bc013f2cc0532cf9ea",
-  "slice_count": 12026,
+  "generated_at": "2026-12-11T22:20:55Z",
+  "manifest_sha256": "05080a9a33ce43016cd29ff58ba4429f4074a68d02fda6e58fab88545ef7ef4a",
+  "slice_count": 12027,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240524,6 +240524,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "First formalization of Mordell's six-residue reduction. Five divisor identities close the remaining classes after the explicit modulo-24 reduction."
+    },
+    "b44-sierpinski-five-over-p-odd-primes-le-200": {
+      "rel_dir": "si/b44-sierpinski-five-over-p-odd-primes-le-200",
+      "sha256": "bac25f832069e173160083b78f2137b0fcae94e8d7cddca39cc62eb0b141ecc1",
+      "value_exact": "45",
+      "value_float": 45.0,
+      "value_display": "45",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 106,
+      "source_kb": 14.81,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Exact integer identities certify all 45 odd primes at most 200, using sorted denominators at most 8000."
     }
   },
   "summit_slices": {
