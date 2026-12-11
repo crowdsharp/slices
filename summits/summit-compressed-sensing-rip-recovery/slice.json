@@ -1,0 +1,16 @@
+{
+  "slug": "summit-compressed-sensing-rip-recovery",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Derives a uniform nullspace coordinate bound from the Gram matrix and uses strict L1 dominance outside the support to prove sparse uniqueness. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0b0317aeea55a61e388644bef3710bc114436d9c8a9f72580a9809ed99f0765a",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
