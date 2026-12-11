@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:16:49Z",
-  "manifest_sha256": "ec1aa7d9222a2a5bb487e24ee0a27467e7dd172eacfad2466a3fbc7548ad3239",
-  "slice_count": 12025,
+  "generated_at": "2026-12-11T22:18:04Z",
+  "manifest_sha256": "8f123bcc97abad86cd1f77bee9d29126fc3724738ed538bc013f2cc0532cf9ea",
+  "slice_count": 12026,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240504,6 +240504,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Five symbolic formulas cover all but one residue modulo 24. Finite integer certificates cover every remaining input through 10000."
+    },
+    "b23-erdos-straus-mordell-mod840": {
+      "rel_dir": "er/b23-erdos-straus-mordell-mod840",
+      "sha256": "42b689dffbedc375c013fa892b905fdec3e7119f70692b1e99fea4ffb8432a68",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 192,
+      "source_kb": 12.06,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "First formalization of Mordell's six-residue reduction. Five divisor identities close the remaining classes after the explicit modulo-24 reduction."
     }
   },
   "summit_slices": {
