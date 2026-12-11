@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-addc-basis-counting-sqrt-2n",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Compares k(k+1) to (k+1)^2 and uses the strict gap in 2(N+1). Exact locked statement, verified with Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a5799530a1450ab903490deee1cecb7f1148bf8e3b066d78221a75767a9979c",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

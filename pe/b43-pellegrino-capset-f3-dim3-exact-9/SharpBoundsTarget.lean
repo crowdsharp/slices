@@ -1,14 +1,7 @@
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
 
 namespace SharpBounds
 
@@ -34,8 +27,7 @@ private theorem dot_single {n : ℕ} (u : Cube n) (i : Fin n) (y : F) :
   · simp
   · intro j _ hj
     simp [Pi.single_eq_of_ne hj]
-  · intro h
-    exact (h (Finset.mem_univ i)).elim
+  · exact fun h => (h (Finset.mem_univ i)).elim
 
 private theorem dot_symm {n : ℕ} (u v : Cube n) : dot u v = dot v u := by
   simp only [dot_apply, mul_comm]

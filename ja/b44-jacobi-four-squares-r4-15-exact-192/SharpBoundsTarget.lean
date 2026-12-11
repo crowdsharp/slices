@@ -7,9 +7,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Int.Interval
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Lattice.Lemmas
 
 namespace SharpBounds
 
@@ -231,25 +228,12 @@ private def coordinateCheck (v : Quad) : Bool :=
       (-4 ≤ v.2.2.1 ∧ v.2.2.1 ≤ 4) ∧ (-4 ≤ v.2.2.2 ∧ v.2.2.2 ≤ 4) ∧
       v.1^2+v.2.1^2+v.2.2.1^2+v.2.2.2^2 = 15)
 
-private theorem checked0 : block0.all coordinateCheck = true := by decide +kernel
-private theorem checked1 : block1.all coordinateCheck = true := by decide +kernel
-private theorem checked2 : block2.all coordinateCheck = true := by decide +kernel
-private theorem checked3 : block3.all coordinateCheck = true := by decide +kernel
-private theorem checked4 : block4.all coordinateCheck = true := by decide +kernel
-private theorem checked5 : block5.all coordinateCheck = true := by decide +kernel
-private theorem checked6 : block6.all coordinateCheck = true := by decide +kernel
-private theorem checked7 : block7.all coordinateCheck = true := by decide +kernel
-private theorem checked8 : block8.all coordinateCheck = true := by decide +kernel
-private theorem checked9 : block9.all coordinateCheck = true := by decide +kernel
-private theorem checked10 : block10.all coordinateCheck = true := by decide +kernel
-private theorem checked11 : block11.all coordinateCheck = true := by decide +kernel
 
 private theorem listed_properties (v : Quad) (hv : v ∈ solutions) :
     (-4 ≤ v.1 ∧ v.1 ≤ 4) ∧ (-4 ≤ v.2.1 ∧ v.2.1 ≤ 4) ∧
       (-4 ≤ v.2.2.1 ∧ v.2.2.1 ≤ 4) ∧ (-4 ≤ v.2.2.2 ∧ v.2.2.2 ≤ 4) ∧
       v.1^2+v.2.1^2+v.2.2.1^2+v.2.2.2^2 = 15 := by
-  have h : solutions.all coordinateCheck = true := by
-    simp only [solutions,List.all_append,checked0,checked1,checked2,checked3,checked4,checked5,checked6,checked7,checked8,checked9,checked10,checked11,Bool.and_self]
+  have h : solutions.all coordinateCheck = true := by decide +kernel
   exact of_decide_eq_true (List.all_eq_true.mp h v hv)
 
 private theorem included : ∀ v ∈ solutions.toFinset,

@@ -7,10 +7,10 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.Linarith
 
 open Classical
 
@@ -40,14 +40,30 @@ private theorem trial_correct (n k : ℕ) :
     · intro h
       exact ⟨fun d hd hdp => h d hd (by omega),h (k+2) (by omega) (by omega)⟩
 
+-- For n < 164², any composite n has a prime factor at most 163.
+private def smallFactorial : ℕ := 2004401576545302577599591653441552787812849977066285969791842909503537700391898214353410600501293996807267197132074467682448564494675371562796423038301229264886150247730010662205704969956173185881152129393638460096840367667292791327201696065980922331136000000000000000000000000000000000000000
+
+private theorem smallFactorial_value : (163 : ℕ).factorial = smallFactorial := by decide +kernel
+
 private def primeTest (n : ℕ) : Bool :=
-  decide (2 ≤ n) && trial n (n.sqrt-1)
+  if 163 < n ∧ n < 26896 then decide (n.Coprime smallFactorial)
+  else decide (2 ≤ n) && trial n (n.sqrt-1)
 
 private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
-  rw [Nat.prime_def_le_sqrt]
-  simp only [primeTest,Bool.and_eq_true,decide_eq_true_eq,trial_correct]
-  exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
-    fun h d hd hb => h d hd (by omega)⟩
+  by_cases hb : 163 < n ∧ n < 26896
+  · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
+      Nat.coprime_factorial_iff (by omega : n ≠ 1)]
+    constructor
+    · intro h
+      by_contra hnp
+      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 164 ≤ n.minFac by omega)]
+    · intro hp
+      simpa only [hp.minFac_eq] using hb.1
+  · rw [primeTest, ite_eq_right hb, Nat.prime_def_le_sqrt]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, trial_correct]
+    exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
+      fun h d hd hb => h d hd (by omega)⟩
 
 private def count (p : ℕ → Bool) : ℕ → ℕ
   | 0 => 0
@@ -160,169 +176,148 @@ private theorem residue_count (r N : ℕ) :
       count (primeAt 1 (residue r)) (N+1) :=
   prime_count 1 N _ _ (fun _ => by simp only [residue,decide_eq_true_eq])
 
+private theorem advance_prefix (n k total : ℕ) (before after : ℕ × ℕ × ℕ)
+    (hTotal : n+k = total) (hPrefix : advance 0 (0,0,0) n = before)
+    (hBlock : advance n before k = after) : advance 0 (0,0,0) total = after := by
+  rw [← hTotal]
+  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) n k
+  simpa only [advance, zero_add, hPrefix, hBlock] using h
+
 section FiniteCertificate
 set_option maxRecDepth 4096
 set_option maxHeartbeats 400000
 
-private theorem block0 : advance 0 (0,0,0) 1000 = (80,87,0) := by decide +kernel
-
-private theorem through0 : advance 0 (0,0,0) 1000 = (80,87,0) := block0
+private theorem through0 : advance 0 (0,0,0) 1000 = (80,87,0) := by decide +kernel
 
 private theorem block1 : advance 1000 (80,87,0) 1000 = (147,155,0) := by decide +kernel
 
-private theorem through1 : advance 0 (0,0,0) 2000 = (147,155,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 1000 1000
-  simpa only [advance,zero_add,through0,block1] using h
+private theorem through1 : advance 0 (0,0,0) 2000 = (147,155,0) :=
+  advance_prefix 1000 1000 2000 (80,87,0) (147,155,0) rfl through0 block1
 
 private theorem block2 : advance 2000 (147,155,0) 1000 = (211,218,0) := by decide +kernel
 
-private theorem through2 : advance 0 (0,0,0) 3000 = (211,218,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 2000 1000
-  simpa only [advance,zero_add,through1,block2] using h
+private theorem through2 : advance 0 (0,0,0) 3000 = (211,218,0) :=
+  advance_prefix 2000 1000 3000 (147,155,0) (211,218,0) rfl through1 block2
 
 private theorem block3 : advance 3000 (211,218,0) 1000 = (269,280,0) := by decide +kernel
 
-private theorem through3 : advance 0 (0,0,0) 4000 = (269,280,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 3000 1000
-  simpa only [advance,zero_add,through2,block3] using h
+private theorem through3 : advance 0 (0,0,0) 4000 = (269,280,0) :=
+  advance_prefix 3000 1000 4000 (211,218,0) (269,280,0) rfl through2 block3
 
 private theorem block4 : advance 4000 (269,280,0) 1000 = (329,339,0) := by decide +kernel
 
-private theorem through4 : advance 0 (0,0,0) 5000 = (329,339,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 4000 1000
-  simpa only [advance,zero_add,through3,block4] using h
+private theorem through4 : advance 0 (0,0,0) 5000 = (329,339,0) :=
+  advance_prefix 4000 1000 5000 (269,280,0) (329,339,0) rfl through3 block4
 
 private theorem block5 : advance 5000 (329,339,0) 1000 = (383,399,0) := by decide +kernel
 
-private theorem through5 : advance 0 (0,0,0) 6000 = (383,399,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 5000 1000
-  simpa only [advance,zero_add,through4,block5] using h
+private theorem through5 : advance 0 (0,0,0) 6000 = (383,399,0) :=
+  advance_prefix 5000 1000 6000 (329,339,0) (383,399,0) rfl through4 block5
 
 private theorem block6 : advance 6000 (383,399,0) 1000 = (442,457,0) := by decide +kernel
 
-private theorem through6 : advance 0 (0,0,0) 7000 = (442,457,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 6000 1000
-  simpa only [advance,zero_add,through5,block6] using h
+private theorem through6 : advance 0 (0,0,0) 7000 = (442,457,0) :=
+  advance_prefix 6000 1000 7000 (383,399,0) (442,457,0) rfl through5 block6
 
 private theorem block7 : advance 7000 (442,457,0) 1000 = (499,507,0) := by decide +kernel
 
-private theorem through7 : advance 0 (0,0,0) 8000 = (499,507,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 7000 1000
-  simpa only [advance,zero_add,through6,block7] using h
+private theorem through7 : advance 0 (0,0,0) 8000 = (499,507,0) :=
+  advance_prefix 7000 1000 8000 (442,457,0) (499,507,0) rfl through6 block7
 
 private theorem block8 : advance 8000 (499,507,0) 1000 = (554,562,0) := by decide +kernel
 
-private theorem through8 : advance 0 (0,0,0) 9000 = (554,562,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 8000 1000
-  simpa only [advance,zero_add,through7,block8] using h
+private theorem through8 : advance 0 (0,0,0) 9000 = (554,562,0) :=
+  advance_prefix 8000 1000 9000 (499,507,0) (554,562,0) rfl through7 block8
 
 private theorem block9 : advance 9000 (554,562,0) 1000 = (609,619,0) := by decide +kernel
 
-private theorem through9 : advance 0 (0,0,0) 10000 = (609,619,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 9000 1000
-  simpa only [advance,zero_add,through8,block9] using h
+private theorem through9 : advance 0 (0,0,0) 10000 = (609,619,0) :=
+  advance_prefix 9000 1000 10000 (554,562,0) (609,619,0) rfl through8 block9
 
 private theorem block10 : advance 10000 (609,619,0) 1000 = (659,675,0) := by decide +kernel
 
-private theorem through10 : advance 0 (0,0,0) 11000 = (659,675,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 10000 1000
-  simpa only [advance,zero_add,through9,block10] using h
+private theorem through10 : advance 0 (0,0,0) 11000 = (659,675,0) :=
+  advance_prefix 10000 1000 11000 (609,619,0) (659,675,0) rfl through9 block10
 
 private theorem block11 : advance 11000 (659,675,0) 1000 = (707,730,0) := by decide +kernel
 
-private theorem through11 : advance 0 (0,0,0) 12000 = (707,730,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 11000 1000
-  simpa only [advance,zero_add,through10,block11] using h
+private theorem through11 : advance 0 (0,0,0) 12000 = (707,730,0) :=
+  advance_prefix 11000 1000 12000 (659,675,0) (707,730,0) rfl through10 block11
 
 private theorem block12 : advance 12000 (707,730,0) 1000 = (766,780,0) := by decide +kernel
 
-private theorem through12 : advance 0 (0,0,0) 13000 = (766,780,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 12000 1000
-  simpa only [advance,zero_add,through11,block12] using h
+private theorem through12 : advance 0 (0,0,0) 13000 = (766,780,0) :=
+  advance_prefix 12000 1000 13000 (707,730,0) (766,780,0) rfl through11 block12
 
 private theorem block13 : advance 13000 (766,780,0) 1000 = (818,833,0) := by decide +kernel
 
-private theorem through13 : advance 0 (0,0,0) 14000 = (818,833,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 13000 1000
-  simpa only [advance,zero_add,through12,block13] using h
+private theorem through13 : advance 0 (0,0,0) 14000 = (818,833,0) :=
+  advance_prefix 13000 1000 14000 (766,780,0) (818,833,0) rfl through12 block13
 
 private theorem block14 : advance 14000 (818,833,0) 1000 = (866,887,0) := by decide +kernel
 
-private theorem through14 : advance 0 (0,0,0) 15000 = (866,887,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 14000 1000
-  simpa only [advance,zero_add,through13,block14] using h
+private theorem through14 : advance 0 (0,0,0) 15000 = (866,887,0) :=
+  advance_prefix 14000 1000 15000 (818,833,0) (866,887,0) rfl through13 block14
 
 private theorem block15 : advance 15000 (866,887,0) 1000 = (920,941,0) := by decide +kernel
 
-private theorem through15 : advance 0 (0,0,0) 16000 = (920,941,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 15000 1000
-  simpa only [advance,zero_add,through14,block15] using h
+private theorem through15 : advance 0 (0,0,0) 16000 = (920,941,0) :=
+  advance_prefix 15000 1000 16000 (866,887,0) (920,941,0) rfl through14 block15
 
 private theorem block16 : advance 16000 (920,941,0) 1000 = (967,992,0) := by decide +kernel
 
-private theorem through16 : advance 0 (0,0,0) 17000 = (967,992,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 16000 1000
-  simpa only [advance,zero_add,through15,block16] using h
+private theorem through16 : advance 0 (0,0,0) 17000 = (967,992,0) :=
+  advance_prefix 16000 1000 17000 (920,941,0) (967,992,0) rfl through15 block16
 
 private theorem block17 : advance 17000 (967,992,0) 1000 = (1017,1046,0) := by decide +kernel
 
-private theorem through17 : advance 0 (0,0,0) 18000 = (1017,1046,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 17000 1000
-  simpa only [advance,zero_add,through16,block17] using h
+private theorem through17 : advance 0 (0,0,0) 18000 = (1017,1046,0) :=
+  advance_prefix 17000 1000 18000 (967,992,0) (1017,1046,0) rfl through16 block17
 
 private theorem block18 : advance 18000 (1017,1046,0) 1000 = (1068,1089,0) := by decide +kernel
 
-private theorem through18 : advance 0 (0,0,0) 19000 = (1068,1089,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 18000 1000
-  simpa only [advance,zero_add,through17,block18] using h
+private theorem through18 : advance 0 (0,0,0) 19000 = (1068,1089,0) :=
+  advance_prefix 18000 1000 19000 (1017,1046,0) (1068,1089,0) rfl through17 block18
 
 private theorem block19 : advance 19000 (1068,1089,0) 1000 = (1125,1136,0) := by decide +kernel
 
-private theorem through19 : advance 0 (0,0,0) 20000 = (1125,1136,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 19000 1000
-  simpa only [advance,zero_add,through18,block19] using h
+private theorem through19 : advance 0 (0,0,0) 20000 = (1125,1136,0) :=
+  advance_prefix 19000 1000 20000 (1068,1089,0) (1125,1136,0) rfl through18 block19
 
 private theorem block20 : advance 20000 (1125,1136,0) 1000 = (1172,1187,0) := by decide +kernel
 
-private theorem through20 : advance 0 (0,0,0) 21000 = (1172,1187,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 20000 1000
-  simpa only [advance,zero_add,through19,block20] using h
+private theorem through20 : advance 0 (0,0,0) 21000 = (1172,1187,0) :=
+  advance_prefix 20000 1000 21000 (1125,1136,0) (1172,1187,0) rfl through19 block20
 
 private theorem block21 : advance 21000 (1172,1187,0) 1000 = (1223,1240,0) := by decide +kernel
 
-private theorem through21 : advance 0 (0,0,0) 22000 = (1223,1240,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 21000 1000
-  simpa only [advance,zero_add,through20,block21] using h
+private theorem through21 : advance 0 (0,0,0) 22000 = (1223,1240,0) :=
+  advance_prefix 21000 1000 22000 (1172,1187,0) (1223,1240,0) rfl through20 block21
 
 private theorem block22 : advance 22000 (1223,1240,0) 1000 = (1272,1291,0) := by decide +kernel
 
-private theorem through22 : advance 0 (0,0,0) 23000 = (1272,1291,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 22000 1000
-  simpa only [advance,zero_add,through21,block22] using h
+private theorem through22 : advance 0 (0,0,0) 23000 = (1272,1291,0) :=
+  advance_prefix 22000 1000 23000 (1223,1240,0) (1272,1291,0) rfl through21 block22
 
 private theorem block23 : advance 23000 (1272,1291,0) 1000 = (1327,1340,0) := by decide +kernel
 
-private theorem through23 : advance 0 (0,0,0) 24000 = (1327,1340,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 23000 1000
-  simpa only [advance,zero_add,through22,block23] using h
+private theorem through23 : advance 0 (0,0,0) 24000 = (1327,1340,0) :=
+  advance_prefix 23000 1000 24000 (1272,1291,0) (1327,1340,0) rfl through22 block23
 
 private theorem block24 : advance 24000 (1327,1340,0) 1000 = (1372,1389,0) := by decide +kernel
 
-private theorem through24 : advance 0 (0,0,0) 25000 = (1372,1389,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 24000 1000
-  simpa only [advance,zero_add,through23,block24] using h
+private theorem through24 : advance 0 (0,0,0) 25000 = (1372,1389,0) :=
+  advance_prefix 24000 1000 25000 (1327,1340,0) (1372,1389,0) rfl through23 block24
 
 private theorem block25 : advance 25000 (1372,1389,0) 1000 = (1423,1436,0) := by decide +kernel
 
-private theorem through25 : advance 0 (0,0,0) 26000 = (1423,1436,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 25000 1000
-  simpa only [advance,zero_add,through24,block25] using h
+private theorem through25 : advance 0 (0,0,0) 26000 = (1423,1436,0) :=
+  advance_prefix 25000 1000 26000 (1372,1389,0) (1423,1436,0) rfl through24 block25
 
 private theorem block26 : advance 26000 (1423,1436,0) 861 = (1472,1472,0) := by decide +kernel
 
-private theorem through26 : advance 0 (0,0,0) 26861 = (1472,1472,0) := by
-  have h := tallyFrom_append A B (fun _ => true) bad 0 (0,0,0) 26000 861
-  simpa only [advance,zero_add,through25,block26] using h
+private theorem through26 : advance 0 (0,0,0) 26861 = (1472,1472,0) :=
+  advance_prefix 26000 861 26861 (1423,1436,0) (1472,1472,0) rfl through25 block26
 
 end FiniteCertificate
 
@@ -349,6 +344,7 @@ theorem target_bound : target_pred 26860 := by
   rw [residue_count 1 x,residue_count 3 x]
   exact prefix_of_tally 26861 1472 1472 evaluated x hx'
 
+set_option pp.fullNames true in
 #print axioms target_bound
 
 end SharpBounds

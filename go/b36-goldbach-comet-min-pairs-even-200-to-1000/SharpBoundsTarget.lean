@@ -1,6 +1,5 @@
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Nat.Sqrt
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Real.Basic
@@ -275,7 +274,6 @@ theorem target_bound : target_pred (6) := by
           · exact block484 m (by omega) (by omega)
           · exact block500 m (by omega) (by omega)
 
-set_option profiler true in
 theorem minimum_attained : ((Finset.Icc 2 106).filter (fun p => Nat.Prime p ∧ Nat.Prime (212-p))).card = 6 := by decide +kernel
 
 end SharpBounds

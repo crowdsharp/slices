@@ -1,0 +1,17 @@
+{
+  "slug": "b35-euler-inv-zeta2-one-line-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "151981775463506657/250000000000000000",
+  "value_display": "0.60793",
+  "notes": "Uses the finite Euler product for ζ(2), its value π²/6, and Mathlib's twenty-place upper bound on π to obtain a rational lower bound within 10⁻¹⁸ of 6/π².",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "921e42fead3ca449a6f6706a3273e7384deb1a71feb85428ded7c36ef156dbde",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6079271018540267
+}

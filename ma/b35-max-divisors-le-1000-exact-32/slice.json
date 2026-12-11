@@ -1,17 +1,17 @@
 {
   "slug": "b35-max-divisors-le-1000-exact-32",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "32",
   "value_display": "32",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 292 to 276 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "839a11c2359e1388aabdb62a507c517e3a26b8877fa68708c103c4f8d7f0d075",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "c5cd6fb797fe641d2eb6c08ca997d141f721825f34d97823f3ef4af7c5011ee7",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 32.0
 }

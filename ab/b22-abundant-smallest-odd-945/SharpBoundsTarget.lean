@@ -1,8 +1,5 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.FactorisationProperties
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Basic.Real.Basic
 
@@ -157,127 +154,74 @@ private theorem odd_prefix_448 : ∀ r : Fin 16, divisorTotal (2*(448 + r.val)+1
 private theorem odd_prefix_464 : ∀ r : Fin 8, divisorTotal (2*(464 + r.val)+1) (2*(464 + r.val)+1) ≤ 2*(2*(464 + r.val)+1) := by
   decide +kernel
 
+private abbrev oddBound (k : ℕ) : Prop := divisorTotal (2*k+1) (2*k+1) ≤ 2*(2*k+1)
+
+private theorem apply_block {base width j : ℕ}
+    (block : ∀ r : Fin width, oddBound (base + r.val)) (lo : base ≤ j) (hi : j < base + width) :
+    oddBound j := by
+  simpa only [show base + (j-base) = j by omega] using block ⟨j-base, by omega⟩
+
 private theorem odd_prefix (j : ℕ) (hj0 : 0 ≤ j) (hj1 : j < 472) :
     divisorTotal (2*j+1) (2*j+1) ≤ 2*(2*j+1) := by
   by_cases h16 : j < 16
-  · have h := odd_prefix_0 ⟨j-0, by omega⟩
-    have he : 0 + (j-0) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 0) (j := j) odd_prefix_0 (by omega) (by omega)
   by_cases h32 : j < 32
-  · have h := odd_prefix_16 ⟨j-16, by omega⟩
-    have he : 16 + (j-16) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 16) (j := j) odd_prefix_16 (by omega) (by omega)
   by_cases h48 : j < 48
-  · have h := odd_prefix_32 ⟨j-32, by omega⟩
-    have he : 32 + (j-32) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 32) (j := j) odd_prefix_32 (by omega) (by omega)
   by_cases h64 : j < 64
-  · have h := odd_prefix_48 ⟨j-48, by omega⟩
-    have he : 48 + (j-48) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 48) (j := j) odd_prefix_48 (by omega) (by omega)
   by_cases h80 : j < 80
-  · have h := odd_prefix_64 ⟨j-64, by omega⟩
-    have he : 64 + (j-64) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 64) (j := j) odd_prefix_64 (by omega) (by omega)
   by_cases h96 : j < 96
-  · have h := odd_prefix_80 ⟨j-80, by omega⟩
-    have he : 80 + (j-80) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 80) (j := j) odd_prefix_80 (by omega) (by omega)
   by_cases h112 : j < 112
-  · have h := odd_prefix_96 ⟨j-96, by omega⟩
-    have he : 96 + (j-96) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 96) (j := j) odd_prefix_96 (by omega) (by omega)
   by_cases h128 : j < 128
-  · have h := odd_prefix_112 ⟨j-112, by omega⟩
-    have he : 112 + (j-112) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 112) (j := j) odd_prefix_112 (by omega) (by omega)
   by_cases h144 : j < 144
-  · have h := odd_prefix_128 ⟨j-128, by omega⟩
-    have he : 128 + (j-128) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 128) (j := j) odd_prefix_128 (by omega) (by omega)
   by_cases h160 : j < 160
-  · have h := odd_prefix_144 ⟨j-144, by omega⟩
-    have he : 144 + (j-144) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 144) (j := j) odd_prefix_144 (by omega) (by omega)
   by_cases h176 : j < 176
-  · have h := odd_prefix_160 ⟨j-160, by omega⟩
-    have he : 160 + (j-160) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 160) (j := j) odd_prefix_160 (by omega) (by omega)
   by_cases h192 : j < 192
-  · have h := odd_prefix_176 ⟨j-176, by omega⟩
-    have he : 176 + (j-176) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 176) (j := j) odd_prefix_176 (by omega) (by omega)
   by_cases h208 : j < 208
-  · have h := odd_prefix_192 ⟨j-192, by omega⟩
-    have he : 192 + (j-192) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 192) (j := j) odd_prefix_192 (by omega) (by omega)
   by_cases h224 : j < 224
-  · have h := odd_prefix_208 ⟨j-208, by omega⟩
-    have he : 208 + (j-208) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 208) (j := j) odd_prefix_208 (by omega) (by omega)
   by_cases h240 : j < 240
-  · have h := odd_prefix_224 ⟨j-224, by omega⟩
-    have he : 224 + (j-224) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 224) (j := j) odd_prefix_224 (by omega) (by omega)
   by_cases h256 : j < 256
-  · have h := odd_prefix_240 ⟨j-240, by omega⟩
-    have he : 240 + (j-240) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 240) (j := j) odd_prefix_240 (by omega) (by omega)
   by_cases h272 : j < 272
-  · have h := odd_prefix_256 ⟨j-256, by omega⟩
-    have he : 256 + (j-256) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 256) (j := j) odd_prefix_256 (by omega) (by omega)
   by_cases h288 : j < 288
-  · have h := odd_prefix_272 ⟨j-272, by omega⟩
-    have he : 272 + (j-272) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 272) (j := j) odd_prefix_272 (by omega) (by omega)
   by_cases h304 : j < 304
-  · have h := odd_prefix_288 ⟨j-288, by omega⟩
-    have he : 288 + (j-288) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 288) (j := j) odd_prefix_288 (by omega) (by omega)
   by_cases h320 : j < 320
-  · have h := odd_prefix_304 ⟨j-304, by omega⟩
-    have he : 304 + (j-304) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 304) (j := j) odd_prefix_304 (by omega) (by omega)
   by_cases h336 : j < 336
-  · have h := odd_prefix_320 ⟨j-320, by omega⟩
-    have he : 320 + (j-320) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 320) (j := j) odd_prefix_320 (by omega) (by omega)
   by_cases h352 : j < 352
-  · have h := odd_prefix_336 ⟨j-336, by omega⟩
-    have he : 336 + (j-336) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 336) (j := j) odd_prefix_336 (by omega) (by omega)
   by_cases h368 : j < 368
-  · have h := odd_prefix_352 ⟨j-352, by omega⟩
-    have he : 352 + (j-352) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 352) (j := j) odd_prefix_352 (by omega) (by omega)
   by_cases h384 : j < 384
-  · have h := odd_prefix_368 ⟨j-368, by omega⟩
-    have he : 368 + (j-368) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 368) (j := j) odd_prefix_368 (by omega) (by omega)
   by_cases h400 : j < 400
-  · have h := odd_prefix_384 ⟨j-384, by omega⟩
-    have he : 384 + (j-384) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 384) (j := j) odd_prefix_384 (by omega) (by omega)
   by_cases h416 : j < 416
-  · have h := odd_prefix_400 ⟨j-400, by omega⟩
-    have he : 400 + (j-400) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 400) (j := j) odd_prefix_400 (by omega) (by omega)
   by_cases h432 : j < 432
-  · have h := odd_prefix_416 ⟨j-416, by omega⟩
-    have he : 416 + (j-416) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 416) (j := j) odd_prefix_416 (by omega) (by omega)
   by_cases h448 : j < 448
-  · have h := odd_prefix_432 ⟨j-432, by omega⟩
-    have he : 432 + (j-432) = j := by omega
-    simpa only [he] using h
+  · exact apply_block (base := 432) (j := j) odd_prefix_432 (by omega) (by omega)
   by_cases h464 : j < 464
-  · have h := odd_prefix_448 ⟨j-448, by omega⟩
-    have he : 448 + (j-448) = j := by omega
-    simpa only [he] using h
-  have h := odd_prefix_464 ⟨j-464, by omega⟩
-  have he : 464 + (j-464) = j := by omega
-  simpa only [he] using h
+  · exact apply_block (base := 448) (j := j) odd_prefix_448 (by omega) (by omega)
+  exact apply_block (base := 464) (j := j) odd_prefix_464 (by omega) (by omega)
 
 theorem target_bound : B22AbundantSmallestOdd945Bound (945) := by
   refine ⟨945,by norm_num [Nat.odd_iff],?_,?_,by norm_num⟩
