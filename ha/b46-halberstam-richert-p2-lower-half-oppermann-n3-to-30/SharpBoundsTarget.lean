@@ -1,8 +1,9 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Factors
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.IntervalCases
@@ -18,363 +19,78 @@ def target_pred (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-private theorem explicitFilterMember (s : Finset ℕ) (P : ℕ → Prop)
-    (d : DecidablePred P) (n : ℕ) (h : n ∈ s ∧ P n) : n ∈ @Finset.filter ℕ P d s :=
-  (@Finset.mem_filter ℕ P d s n).mpr h
+private def smallFactorial : ℕ := 1551118753287382280224243016469303211063259720016986112000000000000
+set_option maxRecDepth 4096 in
+private theorem smallFactorial_value : (51 : ℕ).factorial = smallFactorial := by decide +kernel
 
-set_option maxHeartbeats 800000 in
+-- The finite certificate uses fast coprimality tests for 51 < n < 52².
+private def primeTest (n : ℕ) : Bool :=
+  if 51 < n ∧ n < 2704 then decide (n.Coprime smallFactorial)
+  else decide (2 ≤ n ∧ n.minFac = n)
+
+private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
+  by_cases hb : 51 < n ∧ n < 2704
+  · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
+      Nat.coprime_factorial_iff (by omega : n ≠ 1)]
+    constructor
+    · intro h
+      by_contra hnp
+      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 52 ≤ n.minFac by omega)]
+    · intro hp
+      simpa only [hp.minFac_eq] using hb.1
+  · simp only [primeTest, ite_eq_right hb, decide_eq_true_eq, Nat.prime_def_minFac]
+
+private def p2Test (m : ℕ) : Bool :=
+  primeTest m || (primeTest m.minFac && primeTest (m / m.minFac))
+
+private def p2 (m : ℕ) : Prop :=
+  m.Prime ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, p.Prime ∧ q.Prime ∧ p * q = m
+
+private theorem p2_sound (m : ℕ) (h : p2Test m = true) : p2 m := by
+  simp only [p2Test, Bool.or_eq_true, Bool.and_eq_true, prime_correct] at h
+  rcases h with hp | ⟨hp, hq⟩
+  · exact Or.inl hp
+  · have hdiv := Nat.minFac_dvd m
+    have hm := Nat.mul_div_cancel' hdiv
+    have hmpos : 0 < m := hm ▸ Nat.mul_pos hp.pos hq.pos
+    have hqdiv : m / m.minFac ∣ m := ⟨m.minFac, by rw [Nat.mul_comm]; exact hm.symm⟩
+    exact Or.inr ⟨m.minFac, Finset.mem_Icc.mpr ⟨hp.two_le, Nat.le_of_dvd hmpos hdiv⟩,
+      m / m.minFac, Finset.mem_Icc.mpr ⟨Nat.minFac_le_of_dvd hq.two_le hqdiv, Nat.le_of_dvd hmpos hqdiv⟩,
+      hp, hq, hm⟩
+
+private def hits (lo hi : ℕ) : List ℕ :=
+  (List.range' lo (hi + 1 - lo)).filter p2Test
+
+private theorem card_of_hits (lo hi k : ℕ) (P : ℕ → Prop) (d : DecidablePred P)
+    (hP : ∀ m, p2 m → P m) (hk : k ≤ (hits lo hi).length) :
+    k ≤ (@Finset.filter ℕ P d (Finset.Icc lo hi)).card := by
+  letI : DecidablePred P := d
+  have hn : (List.range' lo (hi + 1 - lo)).Nodup := List.nodup_range'
+  have hsubset : (hits lo hi).toFinset ⊆ (Finset.Icc lo hi).filter P := by
+    intro m hm
+    obtain ⟨hRange, hTest⟩ := List.mem_filter.mp (List.mem_toFinset.mp hm)
+    obtain ⟨i, hi, rfl⟩ := List.mem_range'.mp hRange
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, hP _ (p2_sound _ hTest)⟩
+  have hcard : (hits lo hi).toFinset.card = (hits lo hi).length :=
+    List.toFinset_card_of_nodup (hn.filter p2Test)
+  rw [← hcard] at hk
+  exact hk.trans (Finset.card_le_card hsubset)
+
+private def windowOK (n : ℕ) : Bool := decide (1 ≤ (hits (n ^ 2 + 1) (n ^ 2 + n - 1)).length)
+
+set_option maxRecDepth 4096 in
+private theorem windowsOK : (List.range' 2 29).all windowOK = true := by decide +kernel
+
 theorem target_bound : target_pred (1 : ℝ) := by
   intro n hn
-  obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp hn
-  interval_cases n
-  · let F : Finset ℕ := {5}
-    have hsub : F ⊆ (Finset.Icc 5 5).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {10}
-    have hsub : F ⊆ (Finset.Icc 10 11).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 5, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {17}
-    have hsub : F ⊆ (Finset.Icc 17 19).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {26}
-    have hsub : F ⊆ (Finset.Icc 26 29).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 13, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {37}
-    have hsub : F ⊆ (Finset.Icc 37 41).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {51}
-    have hsub : F ⊆ (Finset.Icc 50 55).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨3, by norm_num, 17, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {65}
-    have hsub : F ⊆ (Finset.Icc 65 71).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨5, by norm_num, 13, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {82}
-    have hsub : F ⊆ (Finset.Icc 82 89).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 41, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {101}
-    have hsub : F ⊆ (Finset.Icc 101 109).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {122}
-    have hsub : F ⊆ (Finset.Icc 122 131).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 61, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {145}
-    have hsub : F ⊆ (Finset.Icc 145 155).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨5, by norm_num, 29, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {173}
-    have hsub : F ⊆ (Finset.Icc 170 181).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {197}
-    have hsub : F ⊆ (Finset.Icc 197 209).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {226}
-    have hsub : F ⊆ (Finset.Icc 226 239).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 113, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {257}
-    have hsub : F ⊆ (Finset.Icc 257 271).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {291}
-    have hsub : F ⊆ (Finset.Icc 290 305).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨3, by norm_num, 97, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {326}
-    have hsub : F ⊆ (Finset.Icc 325 341).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 163, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {362}
-    have hsub : F ⊆ (Finset.Icc 362 379).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 181, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {401}
-    have hsub : F ⊆ (Finset.Icc 401 419).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {443}
-    have hsub : F ⊆ (Finset.Icc 442 461).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {485}
-    have hsub : F ⊆ (Finset.Icc 485 505).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨5, by norm_num, 97, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {533}
-    have hsub : F ⊆ (Finset.Icc 530 551).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨13, by norm_num, 41, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {577}
-    have hsub : F ⊆ (Finset.Icc 577 599).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {626}
-    have hsub : F ⊆ (Finset.Icc 626 649).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 313, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {677}
-    have hsub : F ⊆ (Finset.Icc 677 701).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inl (by norm_num)
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {731}
-    have hsub : F ⊆ (Finset.Icc 730 755).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨17, by norm_num, 43, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {785}
-    have hsub : F ⊆ (Finset.Icc 785 811).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨5, by norm_num, 157, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {842}
-    have hsub : F ⊆ (Finset.Icc 842 869).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨2, by norm_num, 421, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
-  · let F : Finset ℕ := {901}
-    have hsub : F ⊆ (Finset.Icc 901 929).filter (fun m => Nat.Prime m ∨ ∃ p ∈ Finset.Icc 2 m, ∃ q ∈ Finset.Icc p m, Nat.Prime p ∧ Nat.Prime q ∧ p*q=m) := by
-      intro m hm
-      have he := Finset.mem_singleton.mp hm
-      subst m
-      apply explicitFilterMember
-      refine ⟨by norm_num, ?_⟩
-      exact Or.inr ⟨17, by norm_num, 53, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    have h := Finset.card_le_card hsub
-    have hc : F.card = 1 := by decide
-    rw [hc] at h
-    exact (Nat.cast_le (α := ℝ)).2 h
+  obtain ⟨hl, hu⟩ := Finset.mem_Icc.mp hn
+  have hmem : n ∈ List.range' 2 29 := List.mem_range'.mpr ⟨n - 2, by omega, by omega⟩
+  have h := of_decide_eq_true (List.all_eq_true.mp windowsOK n hmem)
+  apply (Nat.cast_le (α := ℝ)).2
+  refine card_of_hits _ _ _ _ _ ?_ h
+  exact fun _ h => h
+
 end SharpBounds
 
 set_option pp.fullNames true in
