@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-sphere-packing-hermite",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "64,1957/1000",
+  "value_display": "(64, 1957/1000)",
+  "notes": "The rank-64 even-coordinate-sum integer lattice has determinant 2 and every nonzero vector has even positive squared length. The exact rational Hermite lower bound 1957/1000 follows from 4(1957/1000)^64 ≤ 2^64.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c5423a39b0a20bc2df2f5b545bd272d774ad4a2d3b4781d041ec195d562ad7f0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "64",
+  "y_exact": "1957/1000"
+}
