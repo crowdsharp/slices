@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:45:39Z",
-  "manifest_sha256": "6a199543628e96c0f02b40d128505a1d0b5af09348be445f55eaa16002f371df",
+  "generated_at": "2026-12-11T22:46:22Z",
+  "manifest_sha256": "d2289646ccc1d74fbb9f22bb219c68835a7954decf297dfa1606eb84e48d3bce",
   "slice_count": 12053,
   "summit_slice_count": 2,
   "slices": {
@@ -155507,7 +155507,7 @@
     },
     "b40-ternary-goldbach-min-reps-odd-9-to-99": {
       "rel_dir": "te/b40-ternary-goldbach-min-reps-odd-9-to-99",
-      "sha256": "5066d0e67ca488dc2d8a0f6958c81325259aaa3adca4a31f331be68440cdd141",
+      "sha256": "88fabfc6f3082869717b0d593ac84338dda453d03c3652e9f4c4839ce9f60e41",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -155517,13 +155517,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 452,
-      "source_kb": 22.22,
+      "line_count": 450,
+      "source_kb": 22.18,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Two explicit distinct eligible prime triples for every odd integer from 9 through 99. All witnesses and interval cases checked in Lean."
+      "notes": "Simplified reusable proof from 440 to 438 lines (18746 to 18679 bytes). Refactors CrowdSharp record #32568 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b40-tunnell-odd-ternary-n5-zero-count": {
       "rel_dir": "tu/b40-tunnell-odd-ternary-n5-zero-count",
@@ -239687,7 +239687,7 @@
     },
     "b28-n2-plus-1-squarefree-density": {
       "rel_dir": "n2/b28-n2-plus-1-squarefree-density",
-      "sha256": "0b06f8b7f021b68c80bf55185fb842cc4d387a01c0606b45dbb4e52488691c37",
+      "sha256": "5e3d1dcdc86b1aec9e79e8ec4cdb7c59f5997ff5c96b7f1fc364556d0514a84e",
       "value_exact": "1/1000000",
       "value_float": 1e-06,
       "value_display": "1e-06 (1/1000000)",
@@ -239697,13 +239697,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 429,
-      "source_kb": 23.31,
+      "line_count": 421,
+      "source_kb": 22.99,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certifies that the natural density exists using periodic finite sieves and the vanishing prime-counting ratio. The locked rational endpoints are existential, with width at most 1/1000000."
+      "notes": "Simplified reusable proof from 417 to 409 lines (19799 to 19494 bytes). Refactors CrowdSharp record #47320 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b44-lang-trotter-11a1-supersingular-count-p300": {
       "rel_dir": "la/b44-lang-trotter-11a1-supersingular-count-p300",
@@ -239767,7 +239767,7 @@
     },
     "b37-lang-trotter-supersingular-scaled-ratio-500": {
       "rel_dir": "la/b37-lang-trotter-supersingular-scaled-ratio-500",
-      "sha256": "491c5724063c9cc0c909f25c842174e93b302282262ec2f79d5dc799ce9b6edc",
+      "sha256": "25934084d633a3d6a394dd44cad3a18333a40569ce0098d65d4432eb11ddc25d",
       "value_exact": "1389629/1000000",
       "value_float": 1.389629,
       "value_display": "1.38963 (1389629/1000000)",
@@ -239777,13 +239777,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 529,
-      "source_kb": 26.43,
+      "line_count": 519,
+      "source_kb": 26.1,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 1389629/1000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 517 to 507 lines (23034 to 22645 bytes). Refactors CrowdSharp record #47311 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b30-beal-no-counterexample-base-20": {
       "rel_dir": "be/b30-beal-no-counterexample-base-20",
