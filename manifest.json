@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:53:34Z",
-  "manifest_sha256": "2192c9c569218bedd6aaa6370bf5d912f3c52e6e5c63cfa04060864fdd27c1a0",
-  "slice_count": 12065,
+  "generated_at": "2026-12-11T22:57:23Z",
+  "manifest_sha256": "8cab0c73f2859bdbbad204df7ee66ff5e5ac3b407b4f3b1625136043bc6f5ccd",
+  "slice_count": 12073,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -241299,6 +241299,166 @@
       "lean_file_count": 2,
       "line_count": 99,
       "source_kb": 7.59,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b61-central-binom-lower-chebyshev": {
+      "rel_dir": "ce/b61-central-binom-lower-chebyshev",
+      "sha256": "bac7890ef888c9c9ff3502e461eef90bc7575091984a2bfa595b273678aed82f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.18,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-central-binom-upper-chebyshev": {
+      "rel_dir": "ce/b61-central-binom-upper-chebyshev",
+      "sha256": "8fc8df4cc8a386177186492e05d5e52d0fc24805ddd52b477c5733c1dabe5dbe",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 69,
+      "source_kb": 6.09,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-chebyshev-theta-upper-small": {
+      "rel_dir": "ch/b61-chebyshev-theta-upper-small",
+      "sha256": "3f5e8bc35fde9cb81ec39e92b485afe6faa829b871ae1baabfe7825b518a5764",
+      "value_exact": "56401331/62500000",
+      "value_float": 0.902421296,
+      "value_display": "0.90242 (56401331/62500000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 502,
+      "source_kb": 30.17,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 56401331/62500000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-chebyshev-binomial-log4": {
+      "rel_dir": "ch/b61-chebyshev-binomial-log4",
+      "sha256": "5ce68039dd0eba499017cfd6a3a0c191d2a66733b9a863c16131a7744d9177a2",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 4.99,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b61-divisor-bound-sqrt": {
+      "rel_dir": "di/b61-divisor-bound-sqrt",
+      "sha256": "ddffabd275ca96aabafe41d22ef3662a8e5571c1d473370c890629ea78ae9937",
+      "value_exact": "866025403784438647/500000000000000000",
+      "value_float": 1.7320508075688772,
+      "value_display": "1.73205",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 105,
+      "source_kb": 8.13,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 866025403784438647/500000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b68-jensen-recip-2pt": {
+      "rel_dir": "je/b68-jensen-recip-2pt",
+      "sha256": "248bb44d752ccfd5781b480017a35313a3a7a87ccfa7242c607aa10d519d6d60",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.34,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b68-jensen-exp-2pt": {
+      "rel_dir": "je/b68-jensen-exp-2pt",
+      "sha256": "7098133faf5f204819980cfcbe80865dc2a3530ddd78d70820c4eff9e2f77ad3",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b68-carleman-2term": {
+      "rel_dir": "ca/b68-carleman-2term",
+      "sha256": "045f694578eee1c8e9d01f4edbf4e9749a7a198a4f6d2f5e0fde70a9a2701bae",
+      "value_exact": "1207106781187/1000000000000",
+      "value_float": 1.207106781187,
+      "value_display": "1.207106781187",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.58,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
