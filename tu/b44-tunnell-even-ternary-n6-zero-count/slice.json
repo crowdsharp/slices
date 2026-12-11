@@ -1,0 +1,17 @@
+{
+  "slug": "b44-tunnell-even-ternary-n6-zero-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The verified count in the locked integer box is zero. For each possible x and y, the equation is impossible modulo 8 regardless of z.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "98d64ede080e5983017eef314ca9602e9753def51b00262c0d61d7e5efc17066",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-huang-cube-degree",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1000000,1000",
+  "value_display": "(1000000, 1000)",
+  "notes": "Dimension 1000000 with degree at least 1000. The signed cube operator gives the square-root bound, and the exact-size subset argument extends it to every set above half the cube.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0d10044d5f225e6a92cb288a0280e9a8dbe69d42fae9d8aec3c45fc2818aaf13",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1000000",
+  "y_exact": "1000"
+}

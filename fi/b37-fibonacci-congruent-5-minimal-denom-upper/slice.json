@@ -1,0 +1,17 @@
+{
+  "slug": "b37-fibonacci-congruent-5-minimal-denom-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "The witness uses numerators 9, 40 and 41 over denominator 6. Lean certifies the right-triangle and area equations and the denominator upper bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a9096a7e7218dd11911e66727c5f890845115ef28969c16163c7ce07d029472",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

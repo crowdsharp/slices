@@ -1,0 +1,17 @@
+{
+  "slug": "b40-tunnell-odd-ternary-n5-zero-count",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "The verified count in the locked integer box is zero. For each possible x and y, the equation is impossible modulo 8 regardless of z.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "76641d04968c1d76cb583c04a10fe8710efcb921ac81a5a6508bec4126cda48d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.0
+}
