@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:54:44Z",
-  "manifest_sha256": "6798e11064f16fbdf42e130dfed828a96aa37ea990e156ca7f0fe786efcb648a",
-  "slice_count": 10533,
+  "generated_at": "2026-12-11T02:58:38Z",
+  "manifest_sha256": "b3c325cbede042957058eb5347cea055a9cfcde606a8ba43b2373528be8db6ae",
+  "slice_count": 10534,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -118165,6 +118165,26 @@
       "git_commit": "951e3d095",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b31-zeta-341-trig-min-zero": {
+      "rel_dir": "ze/b31-zeta-341-trig-min-zero",
+      "sha256": "6836a275636a20eb6df998b3d629374eecc17b7a29061379cbeb842baff3bb0a",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2b9812bfe",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b314-fuss-cat-7-n1": {
       "rel_dir": "b3/b314-fuss-cat-7-n1",
       "sha256": "7de84db6242c6a7288a9c8266c2789de72e67d61bcd17197c9f3a0f2aef44b92",
@@ -135247,7 +135267,7 @@
     },
     "b36-grimm-composite-block-prime-supply-ratio-500": {
       "rel_dir": "gr/b36-grimm-composite-block-prime-supply-ratio-500",
-      "sha256": "8b17301a72015bc2bc445fbd64d1a00b556948e86fa59b59b56b076697c84367",
+      "sha256": "17866c4c0d5838576ce3decf6a28e66bde6f840cb61431eabe7d9a52ae5efcf2",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -135257,13 +135277,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 382,
-      "source_kb": 31.4,
+      "line_count": 384,
+      "source_kb": 29.2,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
-      "git_commit": "1362c142a",
-      "notes": "Distinct prime assignments on maximal composite runs give a cardinality lower bound on their prime supply, reusing the verified 114..126 assignment."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2b9812bfe",
+      "notes": "Simplified reusable constant proof from 28178 to 26011 UTF-8 bytes"
     },
     "b36-hasse-congruent-curve-trace-sq-p97-upper": {
       "rel_dir": "b3/b36-hasse-congruent-curve-trace-sq-p97-upper",
