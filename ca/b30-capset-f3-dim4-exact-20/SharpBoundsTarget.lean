@@ -1,14 +1,7 @@
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
 
 namespace SharpBounds
 

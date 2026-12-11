@@ -535,131 +535,53 @@ private theorem interval10 (x : ℕ) (lo : 97 ≤ x) (hi : x ≤ 400) : 10 ≤ N
     all_goals exact ⟨by omega,by omega,by norm_num⟩
   omega
 
+private theorem ratio_of_counts {n R p R₀ P₀ : ℕ}
+    (hR₀ : 2 ≤ R₀) (hP₀ : Nat.primeCounting P₀ < 2 * n)
+    (count : Nat.primeCounting p = 2 * n)
+    (minimal : ∀ r : ℕ, 2 ≤ r ∧ r < R →
+      ∃ x ∈ Finset.Icc r 400, Nat.primeCounting x - Nat.primeCounting (x / 2) < n)
+    (interval : ∀ x : ℕ, R₀ ≤ x → x ≤ 400 →
+      n ≤ Nat.primeCounting x - Nat.primeCounting (x / 2))
+    (ratio : 7 * R₀ ≤ 11 * (P₀ + 1)) : (R : ℝ) ≤ (11 / 7) * (p : ℝ) := by
+  have hR : R ≤ R₀ := by
+    by_contra! h
+    obtain ⟨x, hx, hbad⟩ := minimal R₀ ⟨hR₀, h⟩
+    exact (not_lt_of_ge (interval x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
+  have hp : P₀ + 1 ≤ p := by
+    by_contra! h
+    have hpc := Nat.monotone_primeCounting (show p ≤ P₀ by omega)
+    omega
+  have hR' : (R : ℝ) ≤ (R₀ : ℝ) := by exact_mod_cast hR
+  have hp' : (P₀ : ℝ) + 1 ≤ (p : ℝ) := by exact_mod_cast hp
+  have ratio' : 7 * (R₀ : ℝ) ≤ 11 * ((P₀ : ℝ) + 1) := by exact_mod_cast ratio
+  linarith only [hR', hp', ratio']
+
 theorem target_bound : target_pred (11/7) := by
   intro n R p hn
   obtain ⟨lo,hi,hR,hp,prime,count,good,minimal⟩ := hn
   simp only [countFromTwo] at count minimal
   interval_cases n
-  · have hr : R ≤ 2 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 2 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval1 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 3 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 2 by omega)
-      have hval : Nat.primeCounting 2 = 1 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 2 := by exact_mod_cast hr
-    have h2 : (3:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 11 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 11 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval2 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 7 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 6 by omega)
-      have hval : Nat.primeCounting 6 = 3 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 11 := by exact_mod_cast hr
-    have h2 : (7:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 17 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 17 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval3 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 13 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 12 by omega)
-      have hval : Nat.primeCounting 12 = 5 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 17 := by exact_mod_cast hr
-    have h2 : (13:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 29 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 29 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval4 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 19 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 18 by omega)
-      have hval : Nat.primeCounting 18 = 7 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 29 := by exact_mod_cast hr
-    have h2 : (19:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 41 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 41 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval5 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 29 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 28 by omega)
-      have hval : Nat.primeCounting 28 = 9 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 41 := by exact_mod_cast hr
-    have h2 : (29:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 47 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 47 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval6 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 37 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 36 by omega)
-      have hval : Nat.primeCounting 36 = 11 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 47 := by exact_mod_cast hr
-    have h2 : (37:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 59 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 59 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval7 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 43 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 42 by omega)
-      have hval : Nat.primeCounting 42 = 13 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 59 := by exact_mod_cast hr
-    have h2 : (43:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 67 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 67 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval8 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 53 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 52 by omega)
-      have hval : Nat.primeCounting 52 = 15 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 67 := by exact_mod_cast hr
-    have h2 : (53:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 71 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 71 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval9 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 61 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 60 by omega)
-      have hval : Nat.primeCounting 60 = 17 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 71 := by exact_mod_cast hr
-    have h2 : (61:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
-  · have hr : R ≤ 97 := by
-      by_contra! h
-      obtain ⟨x,hx,hbad⟩ := minimal 97 ⟨by decide,h⟩
-      exact (Nat.not_lt_of_ge (interval10 x (Finset.mem_Icc.mp hx).1 (Finset.mem_Icc.mp hx).2)) hbad
-    have hp0 : 71 ≤ p := by
-      by_contra! small
-      have hc := Nat.monotone_primeCounting (show p ≤ 70 by omega)
-      have hval : Nat.primeCounting 70 = 19 := by decide
-      omega
-    have h1 : (R:ℝ) ≤ 97 := by exact_mod_cast hr
-    have h2 : (71:ℝ) ≤ p := by exact_mod_cast hp0
-    linarith
+  · exact ratio_of_counts (R₀ := 2) (P₀ := 2) (by decide) (by decide) count minimal
+      interval1 (by decide)
+  · exact ratio_of_counts (R₀ := 11) (P₀ := 6) (by decide) (by decide) count minimal
+      interval2 (by decide)
+  · exact ratio_of_counts (R₀ := 17) (P₀ := 12) (by decide) (by decide) count minimal
+      interval3 (by decide)
+  · exact ratio_of_counts (R₀ := 29) (P₀ := 18) (by decide) (by decide) count minimal
+      interval4 (by decide)
+  · exact ratio_of_counts (R₀ := 41) (P₀ := 28) (by decide) (by decide) count minimal
+      interval5 (by decide)
+  · exact ratio_of_counts (R₀ := 47) (P₀ := 36) (by decide) (by decide) count minimal
+      interval6 (by decide)
+  · exact ratio_of_counts (R₀ := 59) (P₀ := 42) (by decide) (by decide) count minimal
+      interval7 (by decide)
+  · exact ratio_of_counts (R₀ := 67) (P₀ := 52) (by decide) (by decide) count minimal
+      interval8 (by decide)
+  · exact ratio_of_counts (R₀ := 71) (P₀ := 60) (by decide) (by decide) count minimal
+      interval9 (by decide)
+  · exact ratio_of_counts (R₀ := 97) (P₀ := 70) (by decide) (by decide) count minimal
+      interval10 (by decide)
+
 end SharpBounds
 
 set_option pp.fullNames true in

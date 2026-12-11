@@ -1,17 +1,17 @@
 {
   "slug": "b45-stormer-3smooth-consecutive-pairs-count-4",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "4",
   "value_display": "4",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 476 to 473 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bceed3b4f822f2330c018b950c7b316a04df58b3fadeef2ff866217dbbfd6117",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "6c35ffe72cbe5aadc0f7926bbc533e1eb05358f5460d2bac27598e07042c109f",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 4.0
 }

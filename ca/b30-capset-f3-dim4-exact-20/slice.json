@@ -1,17 +1,17 @@
 {
   "slug": "b30-capset-f3-dim4-exact-20",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://lsgm.uni-leipzig.de/lsgm/Bibliothek/Davis_Maclagan-CardGameSet.pdf#page=10",
+  "reference_url": "",
   "value_exact": "20",
   "value_display": "20",
-  "notes": "Lean formalization of the Davis–Maclagan hyperplane-moment argument, including the finite arithmetic, lower-dimensional cap bounds, and the antipodal parity contradiction.",
+  "notes": "Simplified reusable constant proof from 530 to 523 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "607d310e5c6f411e7b4c508d06e9dadb9e4b695fe7797d33954312203f6985c4",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "e16ee6b0532fa292864fe477a8e8ec3e9b2c9c865162264628ed645aabd252fe",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 20.0
 }
