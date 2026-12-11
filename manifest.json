@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:32:46Z",
-  "manifest_sha256": "b950c13c76dc5cb2f4231614ab881f52659443ee39fa49f42406a3eb26dcd285",
-  "slice_count": 12029,
+  "generated_at": "2026-12-11T22:38:13Z",
+  "manifest_sha256": "961bce9a06c95762e4274b7dd5f3d6dc06141ebd5ab29deb3e0a5bab16f061eb",
+  "slice_count": 12040,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -128847,7 +128847,7 @@
     },
     "b34-fermat-area-1-noncongruent-min-whole": {
       "rel_dir": "fe/b34-fermat-area-1-noncongruent-min-whole",
-      "sha256": "b37086163355fcc6e126149fa5653a9cfb3e91fdc9bf32a0c8d993cf35c8ec79",
+      "sha256": "a48a4aba3f6b89a877519fcc3c6beae48378e311cb5a245fc09ce14f239e688f",
       "value_exact": "5",
       "value_float": 5.0,
       "value_display": "5",
@@ -128857,13 +128857,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 991,
-      "source_kb": 52.89,
+      "line_count": 986,
+      "source_kb": 52.54,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "The proof excludes areas 1, 2 and 3, excludes 4 by squarefreeness, and constructs the area-five triangle. The included Apache-2.0 Fermat and Genocchi descents are adapted from yachi/lean-playground commit fa9f1abf44db835b54667120a3c545a7eb2c30e7. Area two reduces to Mathlib's a^4+b^4≠c² theorem after clearing rational denominators."
+      "notes": "Simplified reusable proof from 979 to 974 lines (49956 to 49766 bytes). Refactors CrowdSharp record #47230 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b34-fermat-christmas-3mod4-obstruction": {
       "rel_dir": "fe/b34-fermat-christmas-3mod4-obstruction",
@@ -158067,7 +158067,7 @@
     },
     "b42-rosser-nth-prime-upper-margin-n6-to-100": {
       "rel_dir": "ro/b42-rosser-nth-prime-upper-margin-n6-to-100",
-      "sha256": "7168852b6bc2c578d862573e4bae104c93dbc70f30e743ee3efc5cd0ea995278",
+      "sha256": "a2be369e4680733d78a3f0a2be162d118ecbf5f263f7c43b80288b54b86a5f9c",
       "value_exact": "249949/200000",
       "value_float": 1.249745,
       "value_display": "1.24975 (1249745/1000000)",
@@ -158077,13 +158077,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 687,
-      "source_kb": 39.61,
+      "line_count": 680,
+      "source_kb": 39.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 675 to 668 lines (36580 to 36316 bytes). Refactors CrowdSharp record #45807 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-second-weird-number-836-upper": {
       "rel_dir": "b4/b42-second-weird-number-836-upper",
@@ -160707,7 +160707,7 @@
     },
     "b46-cipolla-three-term-nth-prime-error-n20-to-200": {
       "rel_dir": "ci/b46-cipolla-three-term-nth-prime-error-n20-to-200",
-      "sha256": "43bbcb60fe8ba1e9d6c8e96b493fa8f4b5be71432f9ba58418835d5024f4db2f",
+      "sha256": "d5aedd325ec441bb6e6c0922260d0bd516f49da34c8e3ebe28e7903d6676aa29",
       "value_exact": "677477/500000",
       "value_float": 1.354954,
       "value_display": "1.35495 (1354954/1000000)",
@@ -160717,13 +160717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2560,
-      "source_kb": 143.88,
+      "line_count": 2553,
+      "source_kb": 143.71,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 2548 to 2541 lines (143340 to 143076 bytes). Refactors CrowdSharp record #45834 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-collatz-max-stopping-time-le-100-n97-118": {
       "rel_dir": "co/b46-collatz-max-stopping-time-le-100-n97-118",
@@ -239887,7 +239887,7 @@
     },
     "b45-granville-sextic-n6-plus-n-plus1-sqfree-200": {
       "rel_dir": "gr/b45-granville-sextic-n6-plus-n-plus1-sqfree-200",
-      "sha256": "ecdc86a21ff6f263ead720f69d411ffd8c9d83d92c508cc2acecbc84791a4e38",
+      "sha256": "b6802afcd7aa34dd6aa48c141ef3e609d6ba0fecdab95ab7594faf3f6e74854c",
       "value_exact": "170",
       "value_float": 170.0,
       "value_display": "170",
@@ -239897,13 +239897,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 9749,
-      "source_kb": 556.0,
+      "line_count": 9748,
+      "source_kb": 555.99,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Certifies 170 explicit squarefree values by factorizations into distinct proven primes. Large factors use modular Lucas certificates."
+      "notes": "Simplified reusable proof from 9737 to 9736 lines (565331 to 565289 bytes). Refactors CrowdSharp record #47323 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b57-ramanujan-cong-7": {
       "rel_dir": "ra/b57-ramanujan-cong-7",
@@ -240584,6 +240584,226 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-kkl-influence-n4": {
+      "rel_dir": "kk/b50-kkl-influence-n4",
+      "sha256": "05ad9cfb25440d1a3c35ba43afe0a92f4720e58fa80e9258491fdb0f29086076",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 281,
+      "source_kb": 15.96,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-grothendieck-kr-lower-chsh": {
+      "rel_dir": "gr/b50-grothendieck-kr-lower-chsh",
+      "sha256": "9d563eeefc25d05d2a3bf7a447603cef0cec846adb658b21fe6608c256338e51",
+      "value_exact": "1414213/1000000",
+      "value_float": 1.414213,
+      "value_display": "1.414213",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 70,
+      "source_kb": 6.42,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-khintchine-b4-exact": {
+      "rel_dir": "kh/b50-khintchine-b4-exact",
+      "sha256": "50890a959718a6b1d63bf54ce8d019d448afad22694a8b5c35c1c80688bb08d0",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 122,
+      "source_kb": 8.69,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-parseval-boolean-cube": {
+      "rel_dir": "pa/b50-parseval-boolean-cube",
+      "sha256": "5439a3c3cace900f925069a7189015ff04fdca3b97f4137a7d4f3457047316bd",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 145,
+      "source_kb": 9.36,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-khintchine-b6-exact": {
+      "rel_dir": "kh/b50-khintchine-b6-exact",
+      "sha256": "97d29bd19e747bf7a3fb2bf5fea22506c85413d8bc6151bf931b54ce2a59ce98",
+      "value_exact": "15",
+      "value_float": 15.0,
+      "value_display": "15",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 153,
+      "source_kb": 10.14,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-khintchine-b8-exact": {
+      "rel_dir": "kh/b50-khintchine-b8-exact",
+      "sha256": "aa067af2b658f9bab74ae139bee604e2d0adb414a88002b93bfe95922f7dcd83",
+      "value_exact": "105",
+      "value_float": 105.0,
+      "value_display": "105",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 188,
+      "source_kb": 11.93,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b37-erdos-straus-verified-odd-primes-le-500": {
+      "rel_dir": "er/b37-erdos-straus-verified-odd-primes-le-500",
+      "sha256": "d17cbc8cd741ab3664df35100be3bd83ac90d9d39667757dae7e15c3d83e208d",
+      "value_exact": "94",
+      "value_float": 94.0,
+      "value_display": "94",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 153,
+      "source_kb": 24.33,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "All 94 odd primes at most 500 have exact certified decompositions, with largest denominator at most 59414."
+    },
+    "b78-sheffer-stroke-count": {
+      "rel_dir": "sh/b78-sheffer-stroke-count",
+      "sha256": "09486154fb5b1994abc555a95ea954a7962faa9d41b33cf73f1e68006a09f1b6",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.28,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The locked truth-table condition determines exactly NAND and NOR."
+    },
+    "b50-kahane-khintchine-rademacher-l2-l1": {
+      "rel_dir": "ka/b50-kahane-khintchine-rademacher-l2-l1",
+      "sha256": "e87cc138ef495887cdf02004aa7523fede528f9f9efad4be2c2b4021e568933e",
+      "value_exact": "707107/500000",
+      "value_float": 1.414214,
+      "value_display": "1.414214",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 433,
+      "source_kb": 23.27,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-khintchine-a1-haagerup": {
+      "rel_dir": "kh/b50-khintchine-a1-haagerup",
+      "sha256": "753b39527a2dd5ce8923f1377a80628d9fba686c231f4bc8a9f443a623e32ef5",
+      "value_exact": "353553/500000",
+      "value_float": 0.707106,
+      "value_display": "0.707106",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 434,
+      "source_kb": 23.35,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-littlewood-43-const": {
+      "rel_dir": "li/b50-littlewood-43-const",
+      "sha256": "125aee005c48f91a1f93248d5a8e35fa45ced556ec02e7623363c38893298ff4",
+      "value_exact": "707107/500000",
+      "value_float": 1.414214,
+      "value_display": "1.414214",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 592,
+      "source_kb": 31.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
