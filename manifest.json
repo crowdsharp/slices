@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:45:47Z",
-  "manifest_sha256": "dc5b6588e3031d0863bf59d705df6fc678dfbd9890024ec0cc262fb75443b2e9",
-  "slice_count": 10521,
+  "generated_at": "2026-12-11T02:50:36Z",
+  "manifest_sha256": "8256205baa34aa1c4b477a537fe087e8dc6df251a217be8ad02e1f42edcb323e",
+  "slice_count": 10525,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -117525,6 +117525,26 @@
       "git_commit": "82ec6825d",
       "notes": "Explicit distinct equal-totient witnesses for every positive n through 2048, verified in 32 small kernel certificates."
     },
+    "b31-catalan-g-first-5-terms-lower": {
+      "rel_dir": "ca/b31-catalan-g-first-5-terms-lower",
+      "sha256": "3283ab2bc2c6be00832ed9af6034bfb6b6be8468fea6611d5ed6003d97eeb4fe",
+      "value_exact": "457981/500000",
+      "value_float": 0.915962,
+      "value_display": "0.91596 (457981/500000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 53,
+      "source_kb": 5.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "36c0a4216",
+      "notes": "Proved the locked predicate at 457981/500000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b31-dirichlet-ap-mod4-first-10": {
       "rel_dir": "b3/b31-dirichlet-ap-mod4-first-10",
       "sha256": "38843e03abf4ab13814f40dc4902af8a86585310be662579fcb5d4b61c39ced5",
@@ -151605,6 +151625,26 @@
       "git_commit": "82ec6825d",
       "notes": "Checks distinct explicit prime factorizations for 179 certified squarefree values."
     },
+    "b40-landau-ramanujan-euler-sq-p11-lower": {
+      "rel_dir": "la/b40-landau-ramanujan-euler-sq-p11-lower",
+      "sha256": "5434b43c52103b48b859772689987e57a714863c35cf564656cb90b1103307ff",
+      "value_exact": "5929/10240",
+      "value_float": 0.57900390625,
+      "value_display": "0.57900 (5929/10240)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 4.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "36c0a4216",
+      "notes": "Proved the locked predicate at 5929/10240 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b40-landau-totient-reciprocal-sum-q50": {
       "rel_dir": "b4/b40-landau-totient-reciprocal-sum-q50",
       "sha256": "5135267e60ca937504dff25253fa24dd1cdfb74ecfa50b0108faaa920cff94d8",
@@ -154325,6 +154365,26 @@
       "git_commit": "82ec6825d",
       "notes": "A rigorous longer artanh truncation bounds log two from above. Subtracting the locked eight-term prefix gives the rational tail cap."
     },
+    "b43-fermat-two-square-primes-count-le-100": {
+      "rel_dir": "fe/b43-fermat-two-square-primes-count-le-100",
+      "sha256": "243182b47160a8e0f390e4e27037e91dd02f422023061c8f0f90d74e6a63f241",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 6.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "36c0a4216",
+      "notes": "Proved the locked predicate at 12 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b43-gabcke-phi0-midpoint-value-upper": {
       "rel_dir": "b4/b43-gabcke-phi0-midpoint-value-upper",
       "sha256": "c76f0a861962d668f75682bf19a78d707e5cb03016d78e0bc86f988ae6657dd8",
@@ -156004,6 +156064,26 @@
       "recorded_date": "2026-12-09",
       "git_commit": "82ec6825d",
       "notes": "A list of distinct primes with explicit witnessing roots verifies the bound."
+    },
+    "b46-fermat-two-squares-primes-count-le-500-exact-45": {
+      "rel_dir": "fe/b46-fermat-two-squares-primes-count-le-500-exact-45",
+      "sha256": "a2ffbf83068111dbb7d74300acf44d14eafe70d8de114827d06ed0c93e72d26b",
+      "value_exact": "45",
+      "value_float": 45.0,
+      "value_display": "45",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 98,
+      "source_kb": 8.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "36c0a4216",
+      "notes": "Proved the locked predicate at 45 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b46-gao-short-zero-sum-eta-f3-dim2-exact-7": {
       "rel_dir": "b4/b46-gao-short-zero-sum-eta-f3-dim2-exact-7",
@@ -196967,7 +197047,7 @@
     },
     "bellman-unit-strip-escape-length-cap": {
       "rel_dir": "be/bellman-unit-strip-escape-length-cap",
-      "sha256": "ba6d0c79424572b8b575d58e8da11c500bf7e871e04a1926f959ab02049b08a2",
+      "sha256": "bd979dcea07bae481d4293b893e2ec339de51a5eb8b839b5c8542c97e0ded0d1",
       "value_exact": "11391461193/5000000000",
       "value_float": 2.2782922386,
       "value_display": "2.27829 (11391461193/5000000000)",
@@ -196977,13 +197057,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 404,
-      "source_kb": 43.6,
+      "line_count": 403,
+      "source_kb": 40.7,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 11391461193/5000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "36c0a4216",
+      "notes": "Simplified reusable constant proof from 394 to 393 lines"
     },
     "benjamini-hochberg-independence-fdr-factor": {
       "rel_dir": "be/benjamini-hochberg-independence-fdr-factor",
@@ -200487,7 +200567,7 @@
     },
     "gardam-hantzsche-wendt-unit-support-cap": {
       "rel_dir": "ga/gardam-hantzsche-wendt-unit-support-cap",
-      "sha256": "5dcbcc776b40a1ece4a618eb4b525f482cdaebb0cb6d2be5bfbf4e8daa5bf604",
+      "sha256": "74adc647091beee85366d751a67131bc0aa93e3c05e3fa08116c2d245901073b",
       "value_exact": "21",
       "value_float": 21.0,
       "value_display": "21",
@@ -200497,13 +200577,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 463,
-      "source_kb": 18.0,
+      "line_count": 466,
+      "source_kb": 17.8,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 21 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "36c0a4216",
+      "notes": "Simplified reusable constant proof from 14442 to 14293 UTF-8 bytes"
     },
     "gauss-legendre-2pt-max-exact-degree": {
       "rel_dir": "ga/gauss-legendre-2pt-max-exact-degree",
