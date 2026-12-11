@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T21:39:05Z",
-  "manifest_sha256": "d30de10d8eff052ea3106442d331099fcb1de1a924d9c56f12632093c64b201f",
-  "slice_count": 11998,
+  "generated_at": "2026-12-11T21:39:44Z",
+  "manifest_sha256": "a7328ad3dd4a190689776e105e6fc5769bfc73e4c0dfce25db16c508ef0cbf9b",
+  "slice_count": 11999,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -239964,6 +239964,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 5370904001/2000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b80-moran-equation-cantor": {
+      "rel_dir": "mo/b80-moran-equation-cantor",
+      "sha256": "fb58a182f9f2d94c5510a48c653b4be4a7bee7cb44bfb75d11d9356bb5e7031f",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 4.97,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
