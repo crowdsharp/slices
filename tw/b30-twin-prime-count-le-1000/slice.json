@@ -1,17 +1,17 @@
 {
   "slug": "b30-twin-prime-count-le-1000",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "35",
   "value_display": "35",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 150 to 88 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4616641977275ec1c1a3803271f621f75b41a8d72b3b338245412e7b0edf4ad1",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "6153a1c90f719a39ea2af56add2c41b0c8f66c8db2b75ec115f3757d47afcac4",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 35.0
 }

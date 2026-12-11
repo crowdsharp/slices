@@ -4,10 +4,8 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_dobrushin_tv_contraction/ -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -32,18 +30,8 @@ theorem target_lemma : lemma_dobrushin_tv_contraction_spec := by
   let w : ℝ := ∑ i : Fin n, a i
   have ha (i : Fin n) : 0 ≤ a i := le_max_right _ _
   have hb (i : Fin n) : 0 ≤ b i := le_max_right _ _
-  have hd (i : Fin n) : d i = a i - b i := by
-    dsimp [a,b]
-    by_cases h : 0 ≤ d i
-    · rw [max_eq_left h, max_eq_right (by linarith : -d i ≤ 0), sub_zero]
-    · rw [max_eq_right (by linarith : d i ≤ 0), max_eq_left (by linarith : 0 ≤ -d i)]
-      ring
-  have hadd (i : Fin n) : |d i| = a i + b i := by
-    dsimp [a,b]
-    by_cases h : 0 ≤ d i
-    · rw [max_eq_left h, max_eq_right (by linarith : -d i ≤ 0), add_zero, abs_of_nonneg h]
-    · have hh : d i ≤ 0 := by linarith
-      rw [max_eq_right hh, max_eq_left (by linarith : 0 ≤ -d i), zero_add, abs_of_nonpos hh]
+  have hd (i : Fin n) : d i = a i - b i := (max_zero_sub_eq_self (d i)).symm
+  have hadd (i : Fin n) : |d i| = a i + b i := (max_zero_add_max_neg_zero_eq_abs_self (d i)).symm
   have hzero : (∑ i : Fin n, d i) = 0 := by
     simp only [d, Finset.sum_sub_distrib, hm, sub_self]
   have hwb : (∑ i : Fin n, b i) = w := by

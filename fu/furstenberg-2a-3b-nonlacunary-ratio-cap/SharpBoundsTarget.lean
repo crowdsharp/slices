@@ -1,11 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 
 set_option maxHeartbeats 400000
@@ -58,8 +51,7 @@ theorem target_bound : Furstenberg2a3bNonlacunaryRatioCapBound (1) := by
       simpa only [abs_mul, abs_of_pos hu, abs_of_pos hv, Nat.cast_natAbs, Int.cast_abs,
         mul_comm u] using congrArg abs he
     have hlog : Real.log ((2 : ℝ)^b.natAbs) = Real.log ((3 : ℝ)^a.natAbs) := by
-      rw [Real.log_pow, Real.log_pow]
-      exact he'
+      simpa only [Real.log_pow] using he'
     have hreal : (2 : ℝ)^b.natAbs = (3 : ℝ)^a.natAbs :=
       Real.log_injOn_pos (show (0 : ℝ) < (2 : ℝ)^b.natAbs by positivity)
         (show (0 : ℝ) < (3 : ℝ)^a.natAbs by positivity) hlog
@@ -69,31 +61,14 @@ theorem target_bound : Furstenberg2a3bNonlacunaryRatioCapBound (1) := by
       exact hreal
     have hb₀ : 1 ≤ b.natAbs := Nat.pos_of_ne_zero (fun h => hb (Int.natAbs_eq_zero.mp h))
     exact powers_two_ne_three b.natAbs a.natAbs (Or.inl hb₀) hnat
-  let S : AddSubgroup ℝ :=
-    { carrier := {x | ∃ a b : ℤ, (a : ℝ) * u + (b : ℝ) * v = x}
-      zero_mem' := ⟨0,0,by simp only [Int.cast_zero, zero_mul, add_zero]⟩
-      add_mem' := by
-        rintro x y ⟨a,b,rfl⟩ ⟨c,d,rfl⟩
-        refine ⟨a+c,b+d,?_⟩
-        push_cast
-        ring
-      neg_mem' := by
-        rintro x ⟨a,b,rfl⟩
-        refine ⟨-a,-b,?_⟩
-        push_cast
-        ring }
-  have hsub : AddSubgroup.closure ({u,v} : Set ℝ) ≤ S := by
-    rw [AddSubgroup.closure_le]
-    intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-    rcases hx with rfl | rfl
-    · exact ⟨1,0,by simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero]⟩
-    · exact ⟨0,1,by simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, zero_add]⟩
-  have hdense := (dense_addSubgroupClosure_pair_iff.mpr hi).mono (show (AddSubgroup.closure ({u,v} : Set ℝ) : Set ℝ) ⊆ S from hsub)
+  have hdense := dense_addSubgroupClosure_pair_iff.mpr hi
   let η := min (Real.log (1+ε)) (min (u/2) (v/2))
   have hη : 0 < η := lt_min (Real.log_pos (by linarith only [hε]))
     (lt_min (by linarith only [hu]) (by linarith only [hv]))
-  obtain ⟨z, ⟨a,b,hab⟩, hz₀, hzη⟩ := hdense.exists_between hη
+  obtain ⟨z, hz, hz₀, hzη⟩ := hdense.exists_between hη
+  obtain ⟨a, b, hsum⟩ := AddSubgroup.mem_closure_pair.mp hz
+  have hab : (a : ℝ) * u + (b : ℝ) * v = z := by
+    simpa only [zsmul_eq_mul] using hsum
   have hzu : z < u/2 := hzη.trans_le ((min_le_right _ _).trans (min_le_left _ _))
   have hzv : z < v/2 := hzη.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   have hze : z < Real.log (1+ε) := hzη.trans_le (min_le_left _ _)

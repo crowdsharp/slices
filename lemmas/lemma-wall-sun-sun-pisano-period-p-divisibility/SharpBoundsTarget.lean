@@ -4,14 +4,8 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_wall_sun_sun_pisano_period_p_divisibility/ -/
 
 import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
-import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
 
 open scoped Classical
 
@@ -77,14 +71,12 @@ theorem target_lemma : lemma_wall_sun_sun_pisano_period_p_divisibility_spec := b
   have hsn : s ≠ 0 := fun h => hf (by simpa [h] using hs.symm)
   let a : K := (1+s)/2
   let b : K := (1-s)/2
-  have ha : a^2 = a+1 := by
-    dsimp [a]
+  have hroot (t : K) (htsq : t ^ 2 = 5) : ((1 + t) / 2) ^ 2 = (1 + t) / 2 + 1 := by
     field_simp [ht]
-    linear_combination hs
-  have hb : b^2 = b+1 := by
-    dsimp [b]
-    field_simp [ht]
-    linear_combination hs
+    linear_combination htsq
+  have ha : a ^ 2 = a + 1 := hroot s hs
+  have hb : b ^ 2 = b + 1 := by
+    simpa only [b, sub_eq_add_neg] using hroot (-s) (by simpa only [neg_sq] using hs)
   have hab : a-b = s := by dsimp [a,b]; field_simp [ht]; ring
   have hprod : a*b = -1 := by
     dsimp [a,b]
@@ -108,7 +100,7 @@ theorem target_lemma : lemma_wall_sun_sun_pisano_period_p_divisibility_spec := b
       ring
   have heul : ((legendreSym p 5 : ℤ) : K) = (5 : K)^(p/2) := by
     have h := congrArg ι (legendreSym.eq_pow p 5)
-    change ι ((legendreSym p 5 : ℤ) : ZMod p) = ι (((5 : ℤ) : ZMod p)^(p/2)) at h
+    change ι ((legendreSym p 5 : ℤ) : ZMod p) = ι (((5 : ℤ) : ZMod p) ^ (p / 2)) at h
     simp only [map_intCast, map_pow] at h
     simpa only [Int.cast_ofNat] using h
   have ho : p % 2 = 1 := (Nat.Prime.mod_two_eq_one_iff_ne_two hp).2 h2
@@ -119,10 +111,8 @@ theorem target_lemma : lemma_wall_sun_sun_pisano_period_p_divisibility_spec := b
       _ = (s^2)^(p/2)*s := by rw [pow_succ, pow_mul]
       _ = _ := by rw [hs, heul]
   have htwoPow : (2 : K)^p = 2 := by
-    have h := congrArg ι (ZMod.pow_card ((2 : ℕ) : ZMod p))
-    change ι (((2 : ℕ) : ZMod p)^p) = ι ((2 : ℕ) : ZMod p) at h
-    simp only [map_natCast, map_pow] at h
-    exact h
+    simpa only [map_pow, map_ofNat, map_natCast, Nat.cast_ofNat] using
+      congrArg ι (ZMod.pow_card (2 : ZMod p))
   have key (n : ℕ) (he : a^n = b^n) : p ∣ Nat.fib n := by
     have hz : (Nat.fib n : K) = 0 := by
       apply (mul_eq_zero.1 _).resolve_left hsn

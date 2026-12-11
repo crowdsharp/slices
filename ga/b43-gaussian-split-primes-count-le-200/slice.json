@@ -1,0 +1,17 @@
+{
+  "slug": "b43-gaussian-split-primes-count-le-200",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21",
+  "value_display": "21",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "87772687a16f81be9c9820ed96414d5d05954feafc9c15884e3d1fc3f8092d27",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 21.0
+}

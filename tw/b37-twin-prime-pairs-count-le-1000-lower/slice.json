@@ -1,17 +1,17 @@
 {
   "slug": "b37-twin-prime-pairs-count-le-1000-lower",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "35",
   "value_display": "35",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 150 to 88 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "12ff32e63fdd16ec869edbb7b22d8a077de98de5f6433dee46fa48297a7f5412",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "11b5791922bcd68e79f47679764cc0cb08c6ceb19315e0545559b0b5bbb7ad99",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 35.0
 }
