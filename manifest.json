@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:50:36Z",
-  "manifest_sha256": "8256205baa34aa1c4b477a537fe087e8dc6df251a217be8ad02e1f42edcb323e",
-  "slice_count": 10525,
+  "generated_at": "2026-12-11T02:54:44Z",
+  "manifest_sha256": "6798e11064f16fbdf42e130dfed828a96aa37ea990e156ca7f0fe786efcb648a",
+  "slice_count": 10533,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -116185,6 +116185,26 @@
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
+    "b29-two-squares-prime-density-half": {
+      "rel_dir": "tw/b29-two-squares-prime-density-half",
+      "sha256": "8166eafdcf14c5474296d6db71b68b8c622036d515c76d312a8414513623e39e",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 79,
+      "source_kb": 7.0,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Exact density lower bound from Mathlib’s prime number theorem in arithmetic progressions and Fermat’s two-square theorem. Audited with Lean 4.36.0 and standard axioms only."
+    },
     "b290-sum-sigma3-n10": {
       "rel_dir": "b2/b290-sum-sigma3-n10",
       "sha256": "f5e570c817b9b847176d5ef54a3cfe21225de3f99195669de55b4a0f28c9ccd8",
@@ -117464,6 +117484,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "Proved the locked predicate at 11 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b31-brahmagupta-two-squares-count-100": {
+      "rel_dir": "br/b31-brahmagupta-two-squares-count-100",
+      "sha256": "43b0a0b5feffb72d3204881b7793b35420dcd3b99479e7027612f2a57965b67a",
+      "value_exact": "43",
+      "value_float": 43.0,
+      "value_display": "43",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 95,
+      "source_kb": 8.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 43 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b31-brocard-mod7-exclusion": {
       "rel_dir": "br/b31-brocard-mod7-exclusion",
@@ -126905,6 +126945,26 @@
       "git_commit": "82ec6825d",
       "notes": "Take the first two positive terms of the logarithm odd series at 1/(2n+1), giving the strict midpoint bound."
     },
+    "b34-fermat-christmas-3mod4-obstruction": {
+      "rel_dir": "fe/b34-fermat-christmas-3mod4-obstruction",
+      "sha256": "bcff493e25fcc84cb969b9266b8cfd79e8c2ec384da9f7edff1adb159bf1e0f7",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.4,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b34-friedlander-iwaniec-eh-failure-at-1": {
       "rel_dir": "b3/b34-friedlander-iwaniec-eh-failure-at-1",
       "sha256": "8491804f43f773b9d3a2e8fbf242b873bca62985c30286f17d81e01f6e95a7d7",
@@ -127264,6 +127324,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "82ec6825d",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b34-sums-two-squares-count-le-100": {
+      "rel_dir": "su/b34-sums-two-squares-count-le-100",
+      "sha256": "be61f3493b9cbf6e496b82db822e1ad320c77f3dd7e3cfb829ec95bc43dd3252",
+      "value_exact": "43",
+      "value_float": 43.0,
+      "value_display": "43",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 192,
+      "source_kb": 11.8,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 43 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b34-vacca-binary-euler-gamma-series-start": {
       "rel_dir": "b3/b34-vacca-binary-euler-gamma-series-start",
@@ -139425,6 +139505,26 @@
       "git_commit": "82ec6825d",
       "notes": "Checks the first four terms exactly and bounds the remainder by a telescoping factorial inequality."
     },
+    "b37-gauss-circle-lattice-density-r20-lower": {
+      "rel_dir": "ga/b37-gauss-circle-lattice-density-r20-lower",
+      "sha256": "42d12d6ed833bc3df9d89934565cd660588464f066de515956a241d4f4253850",
+      "value_exact": "1257/400",
+      "value_float": 3.1425,
+      "value_display": "3.1425 (1257/400)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 118,
+      "source_kb": 7.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 1257/400 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b37-gelfond-constant-epi-rational-width": {
       "rel_dir": "b3/b37-gelfond-constant-epi-rational-width",
       "sha256": "6fb80360fa615fc700e5ef9049bcf6dcbf11e1d23a64ddff4b945cad7a2a6c28",
@@ -139504,6 +139604,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b37-landau-ramanujan-scaled-count-n500-upper": {
+      "rel_dir": "la/b37-landau-ramanujan-scaled-count-n500-upper",
+      "sha256": "470d098ba7e7549285fd820c047faf2936e0b2c168b910b5b6cca00379102ff9",
+      "value_exact": "882511/1000000",
+      "value_float": 0.882511,
+      "value_display": "0.88251 (882511/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 245,
+      "source_kb": 13.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 882511/1000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b37-lehmer-totient-5prime-index-cap": {
       "rel_dir": "b3/b37-lehmer-totient-5prime-index-cap",
@@ -143327,7 +143447,7 @@
     },
     "b38-artin-base2-primitive-root-primes-500-lower": {
       "rel_dir": "ar/b38-artin-base2-primitive-root-primes-500-lower",
-      "sha256": "d02f97b878f45467a9f44f62ccd85b6637cf370ee1f49150e190ade47a37e439",
+      "sha256": "cb0ce15bae5c903cc01e30cc38f6c050ad71f2ec2528cafacbde554657971329",
       "value_exact": "38",
       "value_float": 38.0,
       "value_display": "38",
@@ -143337,13 +143457,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 418,
-      "source_kb": 26.7,
+      "line_count": 346,
+      "source_kb": 22.3,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Simplified reusable constant proof from 408 to 336 lines"
     },
     "b38-artin-constant-euler-prefix-p29-upper": {
       "rel_dir": "ar/b38-artin-constant-euler-prefix-p29-upper",
@@ -151925,6 +152045,26 @@
       "git_commit": "82ec6825d",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
+    "b40-sums-two-squares-count-b200": {
+      "rel_dir": "su/b40-sums-two-squares-count-b200",
+      "sha256": "5b5bdb512c90f9e95694b2b6583a1440d869a4ce944210ecde730cb70b10919b",
+      "value_exact": "79",
+      "value_float": 79.0,
+      "value_display": "79",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 131,
+      "source_kb": 11.0,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 79 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b40-szemeredi-r4-15-exact-4ap-free-max": {
       "rel_dir": "b4/b40-szemeredi-r4-15-exact-4ap-free-max",
       "sha256": "0f57e25d3e282e249e9acc2139a5390c7052cfbd476196608b70367020c9ba8c",
@@ -154224,6 +154364,26 @@
       "recorded_date": "2026-12-08",
       "git_commit": "0c4ccb8e0",
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+    },
+    "b43-bambah-chowla-two-sq-max-gap-le-500": {
+      "rel_dir": "ba/b43-bambah-chowla-two-sq-max-gap-le-500",
+      "sha256": "1151069d6097746cd5d00c9987b7f9327265539f76e36bfb803db769ea172a69",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 197,
+      "source_kb": 13.4,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Proved the locked predicate at 9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b43-bruns-quadruplet-b4-prefix-1000": {
       "rel_dir": "b4/b43-bruns-quadruplet-b4-prefix-1000",
@@ -200547,7 +200707,7 @@
     },
     "galvin-bipartite-list-chromatic-ratio": {
       "rel_dir": "ga/galvin-bipartite-list-chromatic-ratio",
-      "sha256": "c14b0e43cbd15c6589beb30f45d0f71a8ff507ca9cb9832e787d398132d88530",
+      "sha256": "21ba5fc4f370bc9b3318519168f3557e72eeb9b7aeafc2a37dfd15fac3289ed3",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -200557,13 +200717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 384,
-      "source_kb": 21.2,
+      "line_count": 381,
+      "source_kb": 21.1,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "recorded_date": "2026-12-11",
+      "git_commit": "8b0acbb91",
+      "notes": "Simplified reusable constant proof from 374 to 371 lines"
     },
     "gardam-hantzsche-wendt-unit-support-cap": {
       "rel_dir": "ga/gardam-hantzsche-wendt-unit-support-cap",
