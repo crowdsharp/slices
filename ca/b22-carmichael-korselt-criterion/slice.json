@@ -1,0 +1,17 @@
+{
+  "slug": "b22-carmichael-korselt-criterion",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Kernel proof of the exact listed Korselt equivalence. The forward direction restricts the ZMod power identity to units and applies the Mathlib Korselt theorem. The reverse direction proves the identity modulo every prime divisor and combines the congruences using squarefreeness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8d8190b89345917989a3e7c75476666a3faa11c08f347c657195a5bb7491941d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
