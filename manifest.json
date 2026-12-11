@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:37:11Z",
-  "manifest_sha256": "88e147ef23db27ddf468e8d6cb8afcf66babf08c2340a3efa140bee4540d2dc5",
-  "slice_count": 10517,
+  "generated_at": "2026-12-11T02:45:47Z",
+  "manifest_sha256": "dc5b6588e3031d0863bf59d705df6fc678dfbd9890024ec0cc262fb75443b2e9",
+  "slice_count": 10521,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -20007,7 +20007,7 @@
     },
     "b12-abundant-number-density-width": {
       "rel_dir": "ab/b12-abundant-number-density-width",
-      "sha256": "dd36a0a3cc2df8ce168e4f07b0c9355d371ee517c54986b5fa3d8db0e3d0d968",
+      "sha256": "378f212b06fd54b8bdbfacc6da1024b56061e64d30ed043f27c1ae284fe5783f",
       "value_exact": "1/1000000000000",
       "value_float": 1e-12,
       "value_display": "0.000000000001",
@@ -20017,13 +20017,13 @@
       "toolchain": "v4.36.0",
       "file_count": 4,
       "lean_file_count": 2,
-      "line_count": 466,
-      "source_kb": 23.7,
+      "line_count": 462,
+      "source_kb": 23.3,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
-      "git_commit": "0c4ccb8e0",
-      "notes": "Proved existence of the abundant-number density by finite divisor truncation, a prime-divisor second moment and an injective deletion argument near ratio 2. Rational density gives every positive existential interval width. This does not compute explicit endpoints."
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "3ca460336",
+      "notes": "Simplified reusable constant proof from 456 to 452 lines"
     },
     "b12-jordan-totient-error-explicit": {
       "rel_dir": "b1/b12-jordan-totient-error-explicit",
@@ -118045,6 +118045,26 @@
       "git_commit": "780331b2b",
       "notes": "Proved the locked predicate at 34 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
+    "b31-semiprimes-between-squares-prefix": {
+      "rel_dir": "se/b31-semiprimes-between-squares-prefix",
+      "sha256": "4290016761d6d1292621cc7a6503ab49358fc2c9dfaf05edeeaa4b0219a17fd8",
+      "value_exact": "500",
+      "value_float": 500.0,
+      "value_display": "500",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 1679,
+      "source_kb": 83.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "3ca460336",
+      "notes": "Proved the locked predicate at 500 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b31-sidon-max-subset-le-100": {
       "rel_dir": "b3/b31-sidon-max-subset-le-100",
       "sha256": "4affdd9b104e1d13d46a7405a19aa4aa5f87ae455a6f2de5a10cd1d410740281",
@@ -139485,6 +139505,26 @@
       "git_commit": "82ec6825d",
       "notes": "Finite-set product comparison shows the maximum occurs at the five smallest odd primes."
     },
+    "b37-maximal-p2-almost-prime-gap-le-1000-upper": {
+      "rel_dir": "ma/b37-maximal-p2-almost-prime-gap-le-1000-upper",
+      "sha256": "321942ba3ce0e6b27c346341633bbc8d70c09676a7c58dae1f3c0cfee0702332",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 485,
+      "source_kb": 28.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "3ca460336",
+      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
     "b37-mertens-von-sterneck-window-201-to-500-upper": {
       "rel_dir": "b3/b37-mertens-von-sterneck-window-201-to-500-upper",
       "sha256": "cb1c3fcedf5ac3361efec77a88649e210167a89bdd6f9893a73b19003ca2ddc1",
@@ -151764,6 +151804,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "2643f8b97",
       "notes": "Proved the locked predicate at 13457686265057351533/9932834949506399700 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b40-short-interval-p2-legendre-window-n50": {
+      "rel_dir": "sh/b40-short-interval-p2-legendre-window-n50",
+      "sha256": "d8b911f9727acb542d2989f84ada01375a6a2caea644da92952e98be1c7e16be",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 680,
+      "source_kb": 33.9,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "3ca460336",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b40-sl3z-primitive-lattice-vectors-box3": {
       "rel_dir": "b4/b40-sl3z-primitive-lattice-vectors-box3",
@@ -198384,6 +198444,26 @@
       "recorded_date": "2026-12-10",
       "git_commit": "0c4ccb8e0",
       "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "chu-vandermonde-central-binomial-n5": {
+      "rel_dir": "ch/chu-vandermonde-central-binomial-n5",
+      "sha256": "3460eb959ffe0db3a423ce5879a5810c2101cf0f8f5630c023658c0a6104b38d",
+      "value_exact": "252",
+      "value_float": 252.0,
+      "value_display": "252",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 32,
+      "source_kb": 4.6,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "3ca460336",
+      "notes": "Proved the locked predicate at 252 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "chung-erdos-second-moment-positivity-factor": {
       "rel_dir": "ch/chung-erdos-second-moment-positivity-factor",
