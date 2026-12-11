@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:07:55Z",
-  "manifest_sha256": "59bfb77714520cf6266ccba0d7f54d9b5bb5fcb85bd54131d68a2694f56eb18d",
-  "slice_count": 12015,
+  "generated_at": "2026-12-11T22:09:27Z",
+  "manifest_sha256": "16eccf5e1b20ae72d033dd37b1bca146e194261c81a8823a4d854a1badccede9",
+  "slice_count": 12020,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -240304,6 +240304,106 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verifies the 27-point upper bound by normalizing the first color and checking the admissible four-point prefixes with an exact finite continuation search."
+    },
+    "b67-noether-angular-momentum": {
+      "rel_dir": "no/b67-noether-angular-momentum",
+      "sha256": "b4bc8c3a1ba9f93e00a056d76df2a9b5321ad54b9c802160545fb2654db8b6f6",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 4.94,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b67-inverse-square-flux-conservation": {
+      "rel_dir": "in/b67-inverse-square-flux-conservation",
+      "sha256": "d99899662de652853a82eda324e572c5c140a82255e5e915e92096c910508ab2",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.18,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b67-snell-law-critical-angle": {
+      "rel_dir": "sn/b67-snell-law-critical-angle",
+      "sha256": "9d3b8f8eda5f427044beb409241b3e0ab402c8361553ccfa5aad2027e17f2079",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b67-potts-2d-q3-tc": {
+      "rel_dir": "po/b67-potts-2d-q3-tc",
+      "sha256": "b460a68bec2dcebed7bbcc93bc00e57aa4c16ba72d9a090fd9ebb812bae47088",
+      "value_exact": "248743/250000",
+      "value_float": 0.994972,
+      "value_display": "0.99497 (248743/250000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 61,
+      "source_kb": 5.94,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b67-onsager-2d-ising-tc": {
+      "rel_dir": "on/b67-onsager-2d-ising-tc",
+      "sha256": "3155d87e65add1f2036b136a708c44b873d87988402f4745d4eb46fcc01f2814",
+      "value_exact": "453837/200000",
+      "value_float": 2.269185,
+      "value_display": "2.26918 (453837/200000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 61,
+      "source_kb": 5.96,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
