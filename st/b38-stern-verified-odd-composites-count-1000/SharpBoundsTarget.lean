@@ -19,6 +19,12 @@ open Classical
 
 private def certifiedRepresentation (n : ℕ) : Prop := n % 2 = 1 ∧ ¬ Nat.Prime n ∧ ∃ b ∈ Finset.Icc 1 23, 2 * b ^ 2 < n ∧ Nat.Prime (n - 2 * b ^ 2)
 
+private theorem certified_of_witness {n : ℕ} (b : ℕ)
+    (ho : n % 2 = 1) (hc : ¬ Nat.Prime n) (hb : 1 ≤ b ∧ b ≤ 23)
+    (hlt : 2 * b ^ 2 < n) (hp : Nat.Prime (n - 2 * b ^ 2)) : certifiedRepresentation n :=
+  ⟨ho, hc, b, Finset.mem_Icc.mpr hb, hlt, hp⟩
+
+
 private theorem cardCombine (a b c : ℕ) (hab : a ≤ b) (hbc : b ≤ c) :
     ((Finset.Ico a c).filter certifiedRepresentation).card =
       ((Finset.Ico a b).filter certifiedRepresentation).card + ((Finset.Ico b c).filter certifiedRepresentation).card := by
@@ -35,17 +41,16 @@ private theorem counted9 : 8 ≤ ((Finset.Ico 9 45).filter certifiedRepresentati
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 8 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted45 : 10 ≤ ((Finset.Ico 45 81).filter certifiedRepresentation).card := by
@@ -56,19 +61,18 @@ private theorem counted45 : 10 ≤ ((Finset.Ico 45 81).filter certifiedRepresent
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
   have he : s.card = 10 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted81 : 10 ≤ ((Finset.Ico 81 117).filter certifiedRepresentation).card := by
@@ -79,19 +83,18 @@ private theorem counted81 : 10 ≤ ((Finset.Ico 81 117).filter certifiedRepresen
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 10 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted117 : 12 ≤ ((Finset.Ico 117 153).filter certifiedRepresentation).card := by
@@ -102,21 +105,20 @@ private theorem counted117 : 12 ≤ ((Finset.Ico 117 153).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted153 : 12 ≤ ((Finset.Ico 153 189).filter certifiedRepresentation).card := by
@@ -127,21 +129,20 @@ private theorem counted153 : 12 ≤ ((Finset.Ico 153 189).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted189 : 12 ≤ ((Finset.Ico 189 225).filter certifiedRepresentation).card := by
@@ -152,21 +153,20 @@ private theorem counted189 : 12 ≤ ((Finset.Ico 189 225).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted225 : 11 ≤ ((Finset.Ico 225 261).filter certifiedRepresentation).card := by
@@ -177,20 +177,19 @@ private theorem counted225 : 11 ≤ ((Finset.Ico 225 261).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 11 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted261 : 11 ≤ ((Finset.Ico 261 297).filter certifiedRepresentation).card := by
@@ -201,20 +200,19 @@ private theorem counted261 : 11 ≤ ((Finset.Ico 261 297).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨8, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 8 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 11 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted297 : 13 ≤ ((Finset.Ico 297 333).filter certifiedRepresentation).card := by
@@ -225,22 +223,21 @@ private theorem counted297 : 13 ≤ ((Finset.Ico 297 333).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨7, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 7 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted333 : 12 ≤ ((Finset.Ico 333 369).filter certifiedRepresentation).card := by
@@ -251,21 +248,20 @@ private theorem counted333 : 12 ≤ ((Finset.Ico 333 369).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted369 : 12 ≤ ((Finset.Ico 369 405).filter certifiedRepresentation).card := by
@@ -276,21 +272,20 @@ private theorem counted369 : 12 ≤ ((Finset.Ico 369 405).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨10, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 10 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted405 : 12 ≤ ((Finset.Ico 405 441).filter certifiedRepresentation).card := by
@@ -301,21 +296,20 @@ private theorem counted405 : 12 ≤ ((Finset.Ico 405 441).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted441 : 12 ≤ ((Finset.Ico 441 477).filter certifiedRepresentation).card := by
@@ -326,21 +320,20 @@ private theorem counted441 : 12 ≤ ((Finset.Ico 441 477).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted477 : 12 ≤ ((Finset.Ico 477 513).filter certifiedRepresentation).card := by
@@ -351,21 +344,20 @@ private theorem counted477 : 12 ≤ ((Finset.Ico 477 513).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨7, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 7 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted513 : 14 ≤ ((Finset.Ico 513 549).filter certifiedRepresentation).card := by
@@ -376,23 +368,22 @@ private theorem counted513 : 14 ≤ ((Finset.Ico 513 549).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
   have he : s.card = 14 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted549 : 13 ≤ ((Finset.Ico 549 585).filter certifiedRepresentation).card := by
@@ -403,22 +394,21 @@ private theorem counted549 : 13 ≤ ((Finset.Ico 549 585).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨7, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨8, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 7 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 8 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted585 : 10 ≤ ((Finset.Ico 585 621).filter certifiedRepresentation).card := by
@@ -429,19 +419,18 @@ private theorem counted585 : 10 ≤ ((Finset.Ico 585 621).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 10 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted621 : 13 ≤ ((Finset.Ico 621 657).filter certifiedRepresentation).card := by
@@ -452,22 +441,21 @@ private theorem counted621 : 13 ≤ ((Finset.Ico 621 657).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted657 : 12 ≤ ((Finset.Ico 657 693).filter certifiedRepresentation).card := by
@@ -478,21 +466,20 @@ private theorem counted657 : 12 ≤ ((Finset.Ico 657 693).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨10, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 10 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted693 : 14 ≤ ((Finset.Ico 693 729).filter certifiedRepresentation).card := by
@@ -503,23 +490,22 @@ private theorem counted693 : 14 ≤ ((Finset.Ico 693 729).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨12, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 12 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
   have he : s.card = 14 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted729 : 12 ≤ ((Finset.Ico 729 765).filter certifiedRepresentation).card := by
@@ -530,21 +516,20 @@ private theorem counted729 : 12 ≤ ((Finset.Ico 729 765).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted765 : 14 ≤ ((Finset.Ico 765 801).filter certifiedRepresentation).card := by
@@ -555,23 +540,22 @@ private theorem counted765 : 14 ≤ ((Finset.Ico 765 801).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨12, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨18, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 12 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 18 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 14 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted801 : 12 ≤ ((Finset.Ico 801 837).filter certifiedRepresentation).card := by
@@ -582,21 +566,20 @@ private theorem counted801 : 12 ≤ ((Finset.Ico 801 837).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
   have he : s.card = 12 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted837 : 13 ≤ ((Finset.Ico 837 873).filter certifiedRepresentation).card := by
@@ -607,22 +590,21 @@ private theorem counted837 : 13 ≤ ((Finset.Ico 837 873).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨7, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨12, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 7 <;> norm_num
+    · apply certified_of_witness 12 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted873 : 13 ≤ ((Finset.Ico 873 909).filter certifiedRepresentation).card := by
@@ -633,22 +615,21 @@ private theorem counted873 : 13 ≤ ((Finset.Ico 873 909).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨8, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 8 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted909 : 13 ≤ ((Finset.Ico 909 945).filter certifiedRepresentation).card := by
@@ -659,22 +640,21 @@ private theorem counted909 : 13 ≤ ((Finset.Ico 909 945).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨15, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨9, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨6, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 15 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 9 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 6 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted945 : 13 ≤ ((Finset.Ico 945 981).filter certifiedRepresentation).card := by
@@ -685,22 +665,21 @@ private theorem counted945 : 13 ≤ ((Finset.Ico 945 981).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨4, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨14, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨2, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 4 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 14 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 2 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 13 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 set_option maxHeartbeats 400000 in
 private theorem counted981 : 7 ≤ ((Finset.Ico 981 1001).filter certifiedRepresentation).card := by
@@ -711,16 +690,15 @@ private theorem counted981 : 7 ≤ ((Finset.Ico 981 1001).filter certifiedRepres
     rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       refine Finset.mem_filter.mpr ⟨by norm_num [Finset.mem_Ico], ?_⟩ <;>
       unfold certifiedRepresentation
-    · exact ⟨by norm_num, by norm_num, ⟨7, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨5, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨3, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
-    · exact ⟨by norm_num, by norm_num, ⟨1, by norm_num [Finset.mem_Icc], by norm_num, by norm_num⟩⟩
+    · apply certified_of_witness 7 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 5 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
+    · apply certified_of_witness 3 <;> norm_num
+    · apply certified_of_witness 1 <;> norm_num
   have he : s.card = 7 := by decide
-  rw [← he]
-  exact Finset.card_le_card hs
+  simpa only [he] using Finset.card_le_card hs
 
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)

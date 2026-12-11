@@ -3,18 +3,7 @@
    Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit PR to:     https://github.com/crowdsharp/slices under slices/b46-voronoi-divisor-remainder-cube-root-n200-upper/ (or sharded slices/vo/b46-voronoi-divisor-remainder-cube-root-n200-upper/; exclude .lake/) -/
 
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 -- From the CrowdSharp Euler–Mascheroni enclosure, ChebyshevLogCertificate.lean.
 section
@@ -22,7 +11,7 @@ section
 /-! Fixed-point logarithm certificates from EulerCellRH. The evaluator uses
 integer intervals and the soundness proof encloses the Mathlib real logarithm. -/
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalLean
 
@@ -156,11 +145,11 @@ def sharpLogPosNat (n : ℕ) : Option NIV := do
     let lr ← logSmallRatio r
     pure (NIV.add (NIV.add (NIV.mul (NIV.ofNat e) sharpLogTwo) sharpLogEightFifths) lr)
 
-set_option maxHeartbeats 16000000 in
+set_option maxHeartbeats 3200000 in
 theorem sharpLogFiveFourths_checked :
     (NIV.frac 5 4 >>= logSmallRatio) = some sharpLogFiveFourths := by decide +kernel
 
-set_option maxHeartbeats 16000000 in
+set_option maxHeartbeats 3200000 in
 theorem sharpLogThirtyTwoTwentyFifths_checked :
     (NIV.frac 32 25 >>= logSmallRatio) = some sharpLogThirtyTwoTwentyFifths := by decide +kernel
 
@@ -549,7 +538,7 @@ end
 -- From the CrowdSharp Euler–Mascheroni enclosure, JacobsthalFormal/EulerGammaCertificatesV233.lean.
 section
 set_option autoImplicit false
-set_option maxHeartbeats 16000000
+set_option maxHeartbeats 3200000
 namespace JacobsthalFormal
 open JacobsthalLean
 
@@ -731,7 +720,7 @@ section
 namespace BrunTitchmarsh
 open JacobsthalFormal JacobsthalLean
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 3200000
 
 theorem gammaH8192_sound47 : Encloses gammaH8192Iv (harmonic 8192 : ℝ) := by
   have h0 : Encloses (NIV.ofNat 0) (harmonic 0 : ℝ) := by simpa using encloses_ofNat 0
@@ -798,7 +787,7 @@ private def check (n : ℕ) : Bool :=
     decide (upperGap n (total n) v ^ 3 ≤ limit ∧ lowerGap n (total n) v ^ 3 ≤ limit)
 
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 3200000 in
 private theorem checks : (List.range 200).all (fun i => check (i+1)) = true := by
   decide +kernel
 

@@ -1,17 +1,17 @@
 {
   "slug": "b46-voronoi-divisor-remainder-cube-root-n200-upper",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "36368451/20000000",
   "value_display": "1.81842255 (all integers from 1 through 200)",
-  "notes": "Uses the CrowdSharp certified Euler constant enclosure and logarithm intervals. Kernel-checked integer cubic inequalities cover both signs of the divisor remainder at each N.",
+  "notes": "Simplified reusable constant proof from 847 to 836 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1b6b822b6317110513c78181a2a6f081459c9b83a270a3383022f68d8852d503",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "85daad6222fe6de013a15f54d4442c9bc4d3c53e074ae2b75a03146e5aadee42",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.81842255
 }
