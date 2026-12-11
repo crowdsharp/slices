@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T17:34:53Z",
-  "manifest_sha256": "a54b3cfa8531e11d85e30dc5a8050f3c9c362b457df909723e9f7828df38028c",
-  "slice_count": 11898,
+  "generated_at": "2026-12-11T17:38:36Z",
+  "manifest_sha256": "27f98c690519a78ea10c32332a3a1eea5f6662fc0f81f0ca4732f77dedb7c091",
+  "slice_count": 11899,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -74007,23 +74007,23 @@
     },
     "b19-lpw-exp-gamma-width": {
       "rel_dir": "lp/b19-lpw-exp-gamma-width",
-      "sha256": "34a40b1cae05bb204398f73ef26aec8e5f1abf4f616e5c162978b317423c2c69",
-      "value_exact": "7/250000000000000",
-      "value_float": 2.8e-14,
-      "value_display": "2.8e-14 (explicit rational endpoints)",
+      "sha256": "e487ffd3848a33a846c459f64a6e3c88ed269bea7f12fcce2ca16cf1dd06851b",
+      "value_exact": "3/500000000000000000",
+      "value_float": 6e-18,
+      "value_display": "6e-18",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 809,
-      "source_kb": 37.67,
+      "line_count": 384,
+      "source_kb": 20.57,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Simplified reusable constant proof from 798 to 797 lines"
+      "notes": "Tightened the accepted accelerated Euler squeeze by certifying the harmonic blocks at scale 10^23 and using the shared rational logarithm enclosure."
     },
     "b19-overholt-brocard-abc-eps": {
       "rel_dir": "ov/b19-overholt-brocard-abc-eps",
@@ -137126,24 +137126,24 @@
       "notes": "Proved the locked predicate at 944 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b36-piltz-d3-leading-remainder-sup-n200": {
-      "rel_dir": "b3/b36-piltz-d3-leading-remainder-sup-n200",
-      "sha256": "ddb862ae4e0e126a4de448a7d67d955605c476faff589083a8cc0e8c680f7a32",
-      "value_exact": "19962/15625",
-      "value_float": 1.277568,
-      "value_display": "1.27757 (19962/15625)",
+      "rel_dir": "pi/b36-piltz-d3-leading-remainder-sup-n200",
+      "sha256": "ff75d33c424eb642c0378a269cb7a047aee989c933180fe736414d5406e9684c",
+      "value_exact": "12775679/10000000",
+      "value_float": 1.2775679,
+      "value_display": "1.2775679",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 273,
-      "source_kb": 15.35,
+      "line_count": 267,
+      "source_kb": 15.5,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Recursive tuple counts and rigorously bounded dyadic Taylor approximations to the logarithms certify each of the 200 cases. The rational coefficient is 1.277568."
+      "notes": "Tightened the structural 200-case rational certificate with the accepted ternary tuple count and logarithm enclosures."
     },
     "b36-postage-stamp-order2-basis-n60-size-upper": {
       "rel_dir": "b3/b36-postage-stamp-order2-basis-n60-size-upper",
@@ -160267,23 +160267,23 @@
     },
     "b46-voronoi-divisor-remainder-cube-root-n200-upper": {
       "rel_dir": "vo/b46-voronoi-divisor-remainder-cube-root-n200-upper",
-      "sha256": "85daad6222fe6de013a15f54d4442c9bc4d3c53e074ae2b75a03146e5aadee42",
-      "value_exact": "36368451/20000000",
-      "value_float": 1.81842255,
-      "value_display": "1.81842255 (all integers from 1 through 200)",
+      "sha256": "2baea94bf2c6665a4613905bd319b0c9d4d063fd680f92e9d5ed068b4f8d8281",
+      "value_exact": "1818422548319/1000000000000",
+      "value_float": 1.818422548319,
+      "value_display": "1.818422548319",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 848,
-      "source_kb": 39.33,
+      "line_count": 859,
+      "source_kb": 40.69,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Simplified reusable constant proof from 847 to 836 lines"
+      "notes": "Tightened the cubic rational certificate, reusing the accepted Euler constant enclosure and a quotient-list representation of the summatory divisor count."
     },
     "b46-weak-giuga-third-composite-1722-exact": {
       "rel_dir": "we/b46-weak-giuga-third-composite-1722-exact",
@@ -205287,23 +205287,23 @@
     },
     "euler-mascheroni-gamma-width": {
       "rel_dir": "euler-mascheroni-gamma-width",
-      "sha256": "573b7254d7c1e91128342ca39d81de61046a3f0d3756790abc505f77ea1c3da8",
-      "value_exact": "3/200000000000000",
-      "value_float": 1.5e-14,
-      "value_display": "0 (15/10^15)",
+      "sha256": "0508e8f7f0682dd7a7c4ea018f6d64b08cab65911d78f6768f4b552b011d11fb",
+      "value_exact": "3/1000000000000000000",
+      "value_float": 3e-18,
+      "value_display": "3e-18",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 11,
       "lean_file_count": 7,
-      "line_count": 1577,
-      "source_kb": 70.08,
+      "line_count": 1126,
+      "source_kb": 52.62,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Simplified reusable constant proof from 813 to 808 lines"
+      "notes": "Tightened the accepted accelerated Euler squeeze by certifying the harmonic blocks at scale 10^23 and using the shared rational logarithm enclosure."
     },
     "euler-pentagonal-first-four-offsets-sum": {
       "rel_dir": "eu/euler-pentagonal-first-four-offsets-sum",
@@ -237964,6 +237964,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Locally kernel-checked distinctness and every pair completion for the published 45-point witness. Coordinate source: https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/cap-set/cap-set-5-lower-45.txt"
+    },
+    "b48-capset-upper-base": {
+      "rel_dir": "ca/b48-capset-upper-base",
+      "sha256": "dd04cd6e15ec7e227ede829885a2815fd7e4ebacb54a9ccbdee7b6ba614a156d",
+      "value_exact": "1377552307/500000000",
+      "value_float": 2.755104614,
+      "value_display": "2.75510 (2755104614/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 611,
+      "source_kb": 31.72,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Reuse of the locally verified slice-rank and numeric base certificates from b23-capset-ellenberg-gijswijt-2756, with the separate locked eventual bound and its exact no-three-distinct condition."
     }
   },
   "summit_slices": {
