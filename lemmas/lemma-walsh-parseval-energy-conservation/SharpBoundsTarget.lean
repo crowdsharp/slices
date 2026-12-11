@@ -4,12 +4,7 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_walsh_parseval_energy_conservation/ -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Ring.Commute
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -41,7 +36,7 @@ private theorem sign_prod {ι : Type} (s : Finset ι) (p : ι → Bool) :
       (s.filter fun i => p i).card % 2 = 1 by omega) with h|h <;> simp [h]
 
 private theorem sum_bool_pair (f : Bool → ℝ) : ∑ i : Bool, f i = f true+f false := by
-  rw [Fintype.univ_bool,Finset.sum_insert (by decide),Finset.sum_singleton]
+  simp only [Fintype.univ_bool, Finset.sum_pair (by decide : true ≠ false)]
 
 private theorem local_sum (a b : Bool) :
     (∑ r : Bool, sign ((a != b) && r)) = if a=b then 2 else 0 := by
@@ -57,12 +52,10 @@ private theorem sign_ortho {n : ℕ} (x y : Fin n → Bool) :
   · subst y
     simp [Fintype.card_fin]
   · rw [ite_eq_right h]
-    have hd : ∃ i, x i ≠ y i := by
+    obtain ⟨i, hi⟩ : ∃ i, x i ≠ y i := by
       by_contra! hc
       exact h (funext hc)
-    obtain ⟨i,hi⟩ := hd
-    apply Finset.prod_eq_zero (Finset.mem_univ i)
-    simp [hi]
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
 private noncomputable def char {n : ℕ} (x r : Fin n → Bool) : ℝ :=
   ∏ i : Fin n, sign (x i && r i)

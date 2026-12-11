@@ -1,17 +1,17 @@
 {
   "slug": "b31-rohribach-basis-order2-small-n100",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "17",
   "value_display": "17",
-  "notes": "A symmetric 17-element basis has an explicit certified two-term representation for every integer from 0 through 100.",
+  "notes": "Simplified reusable constant proof from 145 to 38 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "afa2ce7b3ec50e0e3388f95efd134fb573f7ec2a521c51cc68ce8face2b5c474",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "7e327313a97c7452c943617800bf092f1460ced65bf5ed3c93d8cb4f6b094958",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 17.0
 }

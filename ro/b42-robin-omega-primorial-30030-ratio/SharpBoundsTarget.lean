@@ -1,12 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000
 
@@ -60,9 +54,7 @@ private theorem logN : (10309952160975/1000000000000:ℝ) ≤ Real.log (30030/1)
     Real.log (30030/1) ≤ (10309952160980/1000000000000:ℝ) := by
   rw [show (30030/1:ℝ) = 2^14*(15015/8192) by norm_num,
     Real.log_mul (by positivity) (by norm_num),Real.log_pow]
-  constructor
-  · linarith only [logN_scaled.1,log_two_bounds.1]
-  · linarith only [logN_scaled.2,log_two_bounds.2]
+  constructor <;> linarith only [logN_scaled.1, logN_scaled.2, log_two_bounds.1, log_two_bounds.2]
 
 private theorem logLower_scaled : (253668116277/1000000000000:ℝ) ≤ Real.log (412398086439/320000000000) ∧
     Real.log (412398086439/320000000000) ≤ (253668116278/1000000000000:ℝ) := by
@@ -73,9 +65,7 @@ private theorem logLower : (2333109657955/1000000000000:ℝ) ≤ Real.log (41239
     Real.log (412398086439/40000000000) ≤ (2333109657960/1000000000000:ℝ) := by
   rw [show (412398086439/40000000000:ℝ) = 2^3*(412398086439/320000000000) by norm_num,
     Real.log_mul (by positivity) (by norm_num),Real.log_pow]
-  constructor
-  · linarith only [logLower_scaled.1,log_two_bounds.1]
-  · linarith only [logLower_scaled.2,log_two_bounds.2]
+  constructor <;> linarith only [logLower_scaled.1, logLower_scaled.2, log_two_bounds.1, log_two_bounds.2]
 
 private theorem logUpper_scaled : (253668116278/1000000000000:ℝ) ≤ Real.log (515497608049/400000000000) ∧
     Real.log (515497608049/400000000000) ≤ (253668116279/1000000000000:ℝ) := by
@@ -86,9 +76,7 @@ private theorem logUpper : (2333109657955/1000000000000:ℝ) ≤ Real.log (51549
     Real.log (515497608049/50000000000) ≤ (2333109657960/1000000000000:ℝ) := by
   rw [show (515497608049/50000000000:ℝ) = 2^3*(515497608049/400000000000) by norm_num,
     Real.log_mul (by positivity) (by norm_num),Real.log_pow]
-  constructor
-  · linarith only [logUpper_scaled.1,log_two_bounds.1]
-  · linarith only [logUpper_scaled.2,log_two_bounds.2]
+  constructor <;> linarith only [logUpper_scaled.1, logUpper_scaled.2, log_two_bounds.1, log_two_bounds.2]
 
 private theorem log_n : (10309952160975/1000000000000:ℝ) ≤ Real.log 30030 ∧ Real.log 30030 ≤ (10309952160980/1000000000000:ℝ) := by
   simpa only [div_one] using logN

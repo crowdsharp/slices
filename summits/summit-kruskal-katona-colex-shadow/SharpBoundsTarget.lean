@@ -32,9 +32,7 @@ namespace SharpBounds
 
 theorem target_theorem : target_conjecture := by
   intro n m k F hk hkm hmn hF hcard
-  have hsized : (F : Set (Finset (Fin n))).Sized k := hF
-  have hbound := Finset.kruskal_katona_lovasz_form hk hkm hmn hsized hcard
-  change Nat.choose m (k - 1) ≤ (Finset.shadow F).card at hbound
+  have hbound := Finset.kruskal_katona_lovasz_form hk hkm hmn hF hcard
   refine hbound.trans (Finset.card_le_card ?_)
   intro B hB
   obtain ⟨A, hA, hsub, hcards⟩ := Finset.mem_shadow_iff_exists_mem_card_add_one.mp hB

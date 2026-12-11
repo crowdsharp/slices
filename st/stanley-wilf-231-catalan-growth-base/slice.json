@@ -1,17 +1,17 @@
 {
   "slug": "stanley-wilf-231-catalan-growth-base",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "4",
   "value_display": "4",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 129 to 121 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "073c63713b5b966a9928a0cbb08bfdbce783f0bf6a4ce8e1cd7e57dcab1b5bd2",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "540d9c1c99c9f98d4ac8da92480932a0651287bf5aba7fe58214ea0f976b40e5",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 4.0
 }

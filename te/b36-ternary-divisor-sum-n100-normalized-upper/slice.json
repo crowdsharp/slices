@@ -1,17 +1,17 @@
 {
   "slug": "b36-ternary-divisor-sum-n100-normalized-upper",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "34680975803/50000000000",
   "value_display": "0.69362 (69361951606/100000000000)",
-  "notes": "Adapts accepted albenweeks donor record 30310. Uses the exact finite divisor numerator and a tighter certified normalization.",
+  "notes": "Simplified reusable constant proof from 142 to 133 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a288f17df92fe318a5231f2721c15bd5bf884dbfa3d4957ce6120f8eece40d7e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "ccea6f2deb2517f1da236767af6cabd5378eb520173259b9d80b403b4f0567fa",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.69361951606
 }

@@ -6,15 +6,6 @@
 
 import Mathlib.NumberTheory.SumFourSquares
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -23,8 +14,7 @@ def target_pred (C : ℝ) : Prop :=
   (∃ s : ℕ, (s : ℝ) ≤ C ∧ ∀ n : ℕ, ∃ f : Fin s → ℚ, (n : ℚ) = Finset.univ.sum (fun i => (f i) ^ 2)) ∧ (∀ s : ℕ, (s : ℝ) < C → ¬ (∀ n : ℕ, ∃ f : Fin s → ℚ, (n : ℚ) = Finset.univ.sum (fun i => (f i) ^ 2)))
 
 private theorem square_mod_four (a : ℕ) : a^2%4 = a%2 := by
-  have h : a%4%2 = a%2 := Nat.mod_mod_of_dvd a (by decide)
-  rw [Nat.pow_mod, ← h]
+  rw [Nat.pow_mod, ← Nat.mod_mod_of_dvd a (by decide : 2 ∣ 4)]
   have hb := Nat.mod_lt a (by decide : 0 < 4)
   interval_cases a%4 <;> norm_num
 
@@ -34,8 +24,7 @@ private theorem square_mod_eight (a : ℕ) : a^2%8 = 0 ∨ a^2%8 = 1 ∨ a^2%8 =
   interval_cases a%8 <;> norm_num
 
 private theorem odd_square_mod_eight (a : ℕ) (ha : a%2 ≠ 0) : a^2%8 = 1 := by
-  have h : a%8%2 = a%2 := Nat.mod_mod_of_dvd a (by decide)
-  rw [← h] at ha
+  rw [← Nat.mod_mod_of_dvd a (by decide : 2 ∣ 8)] at ha
   rw [Nat.pow_mod]
   have hb := Nat.mod_lt a (by decide : 0 < 8)
   interval_cases a%8 <;> norm_num at ha <;> norm_num

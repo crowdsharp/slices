@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 
@@ -74,9 +70,7 @@ private theorem edTwoRadii (P : Finset (ℝ × ℝ)) (p q : ℝ × ℝ) (hpq : p
     · dsimp only [d,e,c,w]
       unfold edDist at hh
       nlinarith only [hh.1,hh.2]
-    · dsimp only [w]
-      unfold edDist at hh
-      nlinarith only [hh.1]
+    · simpa only [w, edDist, ← neg_sub p.1 x.1, ← neg_sub p.2 x.2, neg_sq] using hh.1
   have hwinj : Function.Injective w := by
     intro u v hh
     exact Prod.ext (sub_left_inj.mp (congrArg Prod.fst hh)) (sub_left_inj.mp (congrArg Prod.snd hh))
@@ -119,12 +113,8 @@ theorem target_lemma : lemma_erdos_distinct_distances_sqrt_circle_pigeonhole_spe
       _ = ∑ z ∈ D ×ˢ D, (U.filter (fun x => f x = z)).card := Finset.card_eq_sum_card_fiberwise hm
       _ ≤ ∑ _z ∈ D ×ˢ D, (2:ℕ) := by
         apply Finset.sum_le_sum
-        intro z _
-        apply le_trans (Finset.card_le_card (t := U.filter (fun x => edDist p x = z.1 ∧ edDist q x = z.2)) _)
-          (edTwoRadii U p q hpq z.1 z.2)
-        intro x hx
-        obtain ⟨hxu,he⟩ := Finset.mem_filter.mp hx
-        exact Finset.mem_filter.mpr ⟨hxu, congrArg Prod.fst he, congrArg Prod.snd he⟩
+        rintro ⟨r, s⟩ _
+        simpa only [f, Prod.mk.injEq] using edTwoRadii U p q hpq r s
       _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul,Finset.card_product]; rfl
   have hUC : U.card = n-1-1 := by
     dsimp only [U]

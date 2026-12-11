@@ -1,11 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Linarith
 
 /- @donor: power-logarithm-normalization | Normalizes exact positive-data bounds by powers of log using symbolic powers of 2 and 5. -/
 section CrowdSharpDonor
@@ -122,9 +115,7 @@ private theorem locked_card (N : ℕ) :
     ((box N 2).filter (fun a => a.1*a.2.1*a.2.2 ≤ N)).card = countTuples 2 N := by
   have he : (box N 2).filter (fun a => a.1*a.2.1*a.2.2 ≤ N) =
       (box N 2).filter (fun a => productTuple 2 a ≤ N) := by
-    apply Finset.filter_congr
-    intro a _
-    simp [productTuple,Nat.mul_assoc]
+    exact Finset.filter_congr (fun a _ => by simp [productTuple, Nat.mul_assoc])
   rw [he,tuple_card 2 N N le_rfl]
 
 theorem target_bound : target_pred (69361951606/100000000000) := by

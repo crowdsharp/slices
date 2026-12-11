@@ -1,9 +1,5 @@
 import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Prod
 
 set_option maxHeartbeats 400000
 
@@ -113,10 +109,8 @@ theorem target_lemma : lemma_reiman_k22_cherry_cauchy_upper_bound_spec := by
     exact hs
   have hl := hcauchy.trans (Nat.mul_le_mul_left n hsq)
   change E*(E-n) ≤ n^2*(n-1)
-  rw [Nat.mul_sub]
-  rw [Nat.mul_add, ← Nat.mul_assoc, ← pow_two] at hl
-  rw [pow_two] at hl
-  rw [Nat.mul_comm E n]
+  rw [Nat.mul_sub, Nat.mul_comm E n]
+  rw [Nat.mul_add, ← Nat.mul_assoc, ← pow_two, pow_two] at hl
   omega
 
 end CrowdSharp.Lemmas

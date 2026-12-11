@@ -1,16 +1,16 @@
 {
   "slug": "summit-galvin-dinitz-list-edge-coloring",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Reuses ChubbyChaCha's accepted CrowdSharp kernel-list-coloring proof (constant record 31749, galvin-bipartite-list-chromatic-ratio) and specializes the ratio at 1. Provides the theorem in the exact locked namespace with the standard summit export. Verified on Lean 4.36.0 with only standard axioms.",
+  "notes": "Simplified reusable summit proof from 426 to 422 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "67c5627232d1c5766613ae370ee5a2d5394f591690750cd548cad9fc86e317f4",
+  "proof_sha256": "302a4bb370fd5bbde0f9c32a39e0fa3446c3e40cce0f33cb85509865f29a5163",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

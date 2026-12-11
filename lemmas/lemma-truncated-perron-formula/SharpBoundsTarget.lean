@@ -1,10 +1,6 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /- Contour and kernel evaluation adapted from FormalPantheon RestrictedDigits, commit 5b7e1288f08bcfbd31470851660f51ed9d931462. -/
 
@@ -57,15 +53,9 @@ private lemma integral_inv_line_im_eq_zero (sigma T : Real) (hsigma : 0 < sigma)
   have hneg : (∫ t in -T..T, g (-t)) = -(∫ t in -T..T, g t) := by
     simp_rw [hodd]
     exact intervalIntegral.integral_neg
-  have hz : (∫ t in -T..T, g t) = 0 := by
-    linarith
-  calc
-    (∫ t in -T..T,
-      (1 : Complex) / ((sigma : Complex) + Complex.I * t)).im =
-        (∫ t in -T..T, f t).im := by rfl
-    _ = ∫ t in -T..T, (f t).im := himap.symm
-    _ = ∫ t in -T..T, g t := by rfl
-    _ = 0 := hz
+  have hz : (∫ t in -T..T, g t) = 0 := by linarith only [hsame, hneg]
+  exact himap.symm.trans hz
+
 
 /-- At `y = 1`, the finite kernel is the arctangent ratio. -/
 theorem perronKernel_one_eq_arctan_ratio {sigma T : Real} (hsigma : 0 < sigma) :

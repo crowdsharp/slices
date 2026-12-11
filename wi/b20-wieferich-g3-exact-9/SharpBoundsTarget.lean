@@ -1,25 +1,9 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.ZMod.Units
-import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
 
 /-
 The three-squares theorem is adapted from the Apache-2.0 proof by Jacopo Traverso
@@ -3889,266 +3873,142 @@ private theorem block125 (i : ℕ) (hi : i < 128) :
     (by decide +kernel) i hi
 
 
+private theorem blockCoverage (q : ℕ) (hq : q ≤ 125) (i : ℕ) (hi : i < 128) :
+    ∃ w, digitsSum (budget (128 * q + i)) w = 128 * q + i := by
+  interval_cases q
+  · exact block0 i hi
+  · exact block1 i hi
+  · exact block2 i hi
+  · exact block3 i hi
+  · exact block4 i hi
+  · exact block5 i hi
+  · exact block6 i hi
+  · exact block7 i hi
+  · exact block8 i hi
+  · exact block9 i hi
+  · exact block10 i hi
+  · exact block11 i hi
+  · exact block12 i hi
+  · exact block13 i hi
+  · exact block14 i hi
+  · exact block15 i hi
+  · exact block16 i hi
+  · exact block17 i hi
+  · exact block18 i hi
+  · exact block19 i hi
+  · exact block20 i hi
+  · exact block21 i hi
+  · exact block22 i hi
+  · exact block23 i hi
+  · exact block24 i hi
+  · exact block25 i hi
+  · exact block26 i hi
+  · exact block27 i hi
+  · exact block28 i hi
+  · exact block29 i hi
+  · exact block30 i hi
+  · exact block31 i hi
+  · exact block32 i hi
+  · exact block33 i hi
+  · exact block34 i hi
+  · exact block35 i hi
+  · exact block36 i hi
+  · exact block37 i hi
+  · exact block38 i hi
+  · exact block39 i hi
+  · exact block40 i hi
+  · exact block41 i hi
+  · exact block42 i hi
+  · exact block43 i hi
+  · exact block44 i hi
+  · exact block45 i hi
+  · exact block46 i hi
+  · exact block47 i hi
+  · exact block48 i hi
+  · exact block49 i hi
+  · exact block50 i hi
+  · exact block51 i hi
+  · exact block52 i hi
+  · exact block53 i hi
+  · exact block54 i hi
+  · exact block55 i hi
+  · exact block56 i hi
+  · exact block57 i hi
+  · exact block58 i hi
+  · exact block59 i hi
+  · exact block60 i hi
+  · exact block61 i hi
+  · exact block62 i hi
+  · exact block63 i hi
+  · exact block64 i hi
+  · exact block65 i hi
+  · exact block66 i hi
+  · exact block67 i hi
+  · exact block68 i hi
+  · exact block69 i hi
+  · exact block70 i hi
+  · exact block71 i hi
+  · exact block72 i hi
+  · exact block73 i hi
+  · exact block74 i hi
+  · exact block75 i hi
+  · exact block76 i hi
+  · exact block77 i hi
+  · exact block78 i hi
+  · exact block79 i hi
+  · exact block80 i hi
+  · exact block81 i hi
+  · exact block82 i hi
+  · exact block83 i hi
+  · exact block84 i hi
+  · exact block85 i hi
+  · exact block86 i hi
+  · exact block87 i hi
+  · exact block88 i hi
+  · exact block89 i hi
+  · exact block90 i hi
+  · exact block91 i hi
+  · exact block92 i hi
+  · exact block93 i hi
+  · exact block94 i hi
+  · exact block95 i hi
+  · exact block96 i hi
+  · exact block97 i hi
+  · exact block98 i hi
+  · exact block99 i hi
+  · exact block100 i hi
+  · exact block101 i hi
+  · exact block102 i hi
+  · exact block103 i hi
+  · exact block104 i hi
+  · exact block105 i hi
+  · exact block106 i hi
+  · exact block107 i hi
+  · exact block108 i hi
+  · exact block109 i hi
+  · exact block110 i hi
+  · exact block111 i hi
+  · exact block112 i hi
+  · exact block113 i hi
+  · exact block114 i hi
+  · exact block115 i hi
+  · exact block116 i hi
+  · exact block117 i hi
+  · exact block118 i hi
+  · exact block119 i hi
+  · exact block120 i hi
+  · exact block121 i hi
+  · exact block122 i hi
+  · exact block123 i hi
+  · exact block124 i hi
+  · exact block125 i hi
+
 theorem smallCubeRep (n : ℕ) (hn : n ≤ 16000) :
     ∃ xs : Fin (budget n) → ℕ, (∑ i, xs i ^ 3) = n := by
-  have hq : n/128 ≤ 125 := by omega
-  have hr : n%128 < 128 := Nat.mod_lt _ (by decide)
-  obtain ⟨w, hw⟩ : ∃ w, digitsSum (budget n) w = n := by
-    interval_cases he : n/128
-
-    · have hn' : 0+n%128=n := by omega
-      simpa only [hn'] using block0 (n%128) hr
-    · have hn' : 128+n%128=n := by omega
-      simpa only [hn'] using block1 (n%128) hr
-    · have hn' : 256+n%128=n := by omega
-      simpa only [hn'] using block2 (n%128) hr
-    · have hn' : 384+n%128=n := by omega
-      simpa only [hn'] using block3 (n%128) hr
-    · have hn' : 512+n%128=n := by omega
-      simpa only [hn'] using block4 (n%128) hr
-    · have hn' : 640+n%128=n := by omega
-      simpa only [hn'] using block5 (n%128) hr
-    · have hn' : 768+n%128=n := by omega
-      simpa only [hn'] using block6 (n%128) hr
-    · have hn' : 896+n%128=n := by omega
-      simpa only [hn'] using block7 (n%128) hr
-    · have hn' : 1024+n%128=n := by omega
-      simpa only [hn'] using block8 (n%128) hr
-    · have hn' : 1152+n%128=n := by omega
-      simpa only [hn'] using block9 (n%128) hr
-    · have hn' : 1280+n%128=n := by omega
-      simpa only [hn'] using block10 (n%128) hr
-    · have hn' : 1408+n%128=n := by omega
-      simpa only [hn'] using block11 (n%128) hr
-    · have hn' : 1536+n%128=n := by omega
-      simpa only [hn'] using block12 (n%128) hr
-    · have hn' : 1664+n%128=n := by omega
-      simpa only [hn'] using block13 (n%128) hr
-    · have hn' : 1792+n%128=n := by omega
-      simpa only [hn'] using block14 (n%128) hr
-    · have hn' : 1920+n%128=n := by omega
-      simpa only [hn'] using block15 (n%128) hr
-    · have hn' : 2048+n%128=n := by omega
-      simpa only [hn'] using block16 (n%128) hr
-    · have hn' : 2176+n%128=n := by omega
-      simpa only [hn'] using block17 (n%128) hr
-    · have hn' : 2304+n%128=n := by omega
-      simpa only [hn'] using block18 (n%128) hr
-    · have hn' : 2432+n%128=n := by omega
-      simpa only [hn'] using block19 (n%128) hr
-    · have hn' : 2560+n%128=n := by omega
-      simpa only [hn'] using block20 (n%128) hr
-    · have hn' : 2688+n%128=n := by omega
-      simpa only [hn'] using block21 (n%128) hr
-    · have hn' : 2816+n%128=n := by omega
-      simpa only [hn'] using block22 (n%128) hr
-    · have hn' : 2944+n%128=n := by omega
-      simpa only [hn'] using block23 (n%128) hr
-    · have hn' : 3072+n%128=n := by omega
-      simpa only [hn'] using block24 (n%128) hr
-    · have hn' : 3200+n%128=n := by omega
-      simpa only [hn'] using block25 (n%128) hr
-    · have hn' : 3328+n%128=n := by omega
-      simpa only [hn'] using block26 (n%128) hr
-    · have hn' : 3456+n%128=n := by omega
-      simpa only [hn'] using block27 (n%128) hr
-    · have hn' : 3584+n%128=n := by omega
-      simpa only [hn'] using block28 (n%128) hr
-    · have hn' : 3712+n%128=n := by omega
-      simpa only [hn'] using block29 (n%128) hr
-    · have hn' : 3840+n%128=n := by omega
-      simpa only [hn'] using block30 (n%128) hr
-    · have hn' : 3968+n%128=n := by omega
-      simpa only [hn'] using block31 (n%128) hr
-    · have hn' : 4096+n%128=n := by omega
-      simpa only [hn'] using block32 (n%128) hr
-    · have hn' : 4224+n%128=n := by omega
-      simpa only [hn'] using block33 (n%128) hr
-    · have hn' : 4352+n%128=n := by omega
-      simpa only [hn'] using block34 (n%128) hr
-    · have hn' : 4480+n%128=n := by omega
-      simpa only [hn'] using block35 (n%128) hr
-    · have hn' : 4608+n%128=n := by omega
-      simpa only [hn'] using block36 (n%128) hr
-    · have hn' : 4736+n%128=n := by omega
-      simpa only [hn'] using block37 (n%128) hr
-    · have hn' : 4864+n%128=n := by omega
-      simpa only [hn'] using block38 (n%128) hr
-    · have hn' : 4992+n%128=n := by omega
-      simpa only [hn'] using block39 (n%128) hr
-    · have hn' : 5120+n%128=n := by omega
-      simpa only [hn'] using block40 (n%128) hr
-    · have hn' : 5248+n%128=n := by omega
-      simpa only [hn'] using block41 (n%128) hr
-    · have hn' : 5376+n%128=n := by omega
-      simpa only [hn'] using block42 (n%128) hr
-    · have hn' : 5504+n%128=n := by omega
-      simpa only [hn'] using block43 (n%128) hr
-    · have hn' : 5632+n%128=n := by omega
-      simpa only [hn'] using block44 (n%128) hr
-    · have hn' : 5760+n%128=n := by omega
-      simpa only [hn'] using block45 (n%128) hr
-    · have hn' : 5888+n%128=n := by omega
-      simpa only [hn'] using block46 (n%128) hr
-    · have hn' : 6016+n%128=n := by omega
-      simpa only [hn'] using block47 (n%128) hr
-    · have hn' : 6144+n%128=n := by omega
-      simpa only [hn'] using block48 (n%128) hr
-    · have hn' : 6272+n%128=n := by omega
-      simpa only [hn'] using block49 (n%128) hr
-    · have hn' : 6400+n%128=n := by omega
-      simpa only [hn'] using block50 (n%128) hr
-    · have hn' : 6528+n%128=n := by omega
-      simpa only [hn'] using block51 (n%128) hr
-    · have hn' : 6656+n%128=n := by omega
-      simpa only [hn'] using block52 (n%128) hr
-    · have hn' : 6784+n%128=n := by omega
-      simpa only [hn'] using block53 (n%128) hr
-    · have hn' : 6912+n%128=n := by omega
-      simpa only [hn'] using block54 (n%128) hr
-    · have hn' : 7040+n%128=n := by omega
-      simpa only [hn'] using block55 (n%128) hr
-    · have hn' : 7168+n%128=n := by omega
-      simpa only [hn'] using block56 (n%128) hr
-    · have hn' : 7296+n%128=n := by omega
-      simpa only [hn'] using block57 (n%128) hr
-    · have hn' : 7424+n%128=n := by omega
-      simpa only [hn'] using block58 (n%128) hr
-    · have hn' : 7552+n%128=n := by omega
-      simpa only [hn'] using block59 (n%128) hr
-    · have hn' : 7680+n%128=n := by omega
-      simpa only [hn'] using block60 (n%128) hr
-    · have hn' : 7808+n%128=n := by omega
-      simpa only [hn'] using block61 (n%128) hr
-    · have hn' : 7936+n%128=n := by omega
-      simpa only [hn'] using block62 (n%128) hr
-    · have hn' : 8064+n%128=n := by omega
-      simpa only [hn'] using block63 (n%128) hr
-    · have hn' : 8192+n%128=n := by omega
-      simpa only [hn'] using block64 (n%128) hr
-    · have hn' : 8320+n%128=n := by omega
-      simpa only [hn'] using block65 (n%128) hr
-    · have hn' : 8448+n%128=n := by omega
-      simpa only [hn'] using block66 (n%128) hr
-    · have hn' : 8576+n%128=n := by omega
-      simpa only [hn'] using block67 (n%128) hr
-    · have hn' : 8704+n%128=n := by omega
-      simpa only [hn'] using block68 (n%128) hr
-    · have hn' : 8832+n%128=n := by omega
-      simpa only [hn'] using block69 (n%128) hr
-    · have hn' : 8960+n%128=n := by omega
-      simpa only [hn'] using block70 (n%128) hr
-    · have hn' : 9088+n%128=n := by omega
-      simpa only [hn'] using block71 (n%128) hr
-    · have hn' : 9216+n%128=n := by omega
-      simpa only [hn'] using block72 (n%128) hr
-    · have hn' : 9344+n%128=n := by omega
-      simpa only [hn'] using block73 (n%128) hr
-    · have hn' : 9472+n%128=n := by omega
-      simpa only [hn'] using block74 (n%128) hr
-    · have hn' : 9600+n%128=n := by omega
-      simpa only [hn'] using block75 (n%128) hr
-    · have hn' : 9728+n%128=n := by omega
-      simpa only [hn'] using block76 (n%128) hr
-    · have hn' : 9856+n%128=n := by omega
-      simpa only [hn'] using block77 (n%128) hr
-    · have hn' : 9984+n%128=n := by omega
-      simpa only [hn'] using block78 (n%128) hr
-    · have hn' : 10112+n%128=n := by omega
-      simpa only [hn'] using block79 (n%128) hr
-    · have hn' : 10240+n%128=n := by omega
-      simpa only [hn'] using block80 (n%128) hr
-    · have hn' : 10368+n%128=n := by omega
-      simpa only [hn'] using block81 (n%128) hr
-    · have hn' : 10496+n%128=n := by omega
-      simpa only [hn'] using block82 (n%128) hr
-    · have hn' : 10624+n%128=n := by omega
-      simpa only [hn'] using block83 (n%128) hr
-    · have hn' : 10752+n%128=n := by omega
-      simpa only [hn'] using block84 (n%128) hr
-    · have hn' : 10880+n%128=n := by omega
-      simpa only [hn'] using block85 (n%128) hr
-    · have hn' : 11008+n%128=n := by omega
-      simpa only [hn'] using block86 (n%128) hr
-    · have hn' : 11136+n%128=n := by omega
-      simpa only [hn'] using block87 (n%128) hr
-    · have hn' : 11264+n%128=n := by omega
-      simpa only [hn'] using block88 (n%128) hr
-    · have hn' : 11392+n%128=n := by omega
-      simpa only [hn'] using block89 (n%128) hr
-    · have hn' : 11520+n%128=n := by omega
-      simpa only [hn'] using block90 (n%128) hr
-    · have hn' : 11648+n%128=n := by omega
-      simpa only [hn'] using block91 (n%128) hr
-    · have hn' : 11776+n%128=n := by omega
-      simpa only [hn'] using block92 (n%128) hr
-    · have hn' : 11904+n%128=n := by omega
-      simpa only [hn'] using block93 (n%128) hr
-    · have hn' : 12032+n%128=n := by omega
-      simpa only [hn'] using block94 (n%128) hr
-    · have hn' : 12160+n%128=n := by omega
-      simpa only [hn'] using block95 (n%128) hr
-    · have hn' : 12288+n%128=n := by omega
-      simpa only [hn'] using block96 (n%128) hr
-    · have hn' : 12416+n%128=n := by omega
-      simpa only [hn'] using block97 (n%128) hr
-    · have hn' : 12544+n%128=n := by omega
-      simpa only [hn'] using block98 (n%128) hr
-    · have hn' : 12672+n%128=n := by omega
-      simpa only [hn'] using block99 (n%128) hr
-    · have hn' : 12800+n%128=n := by omega
-      simpa only [hn'] using block100 (n%128) hr
-    · have hn' : 12928+n%128=n := by omega
-      simpa only [hn'] using block101 (n%128) hr
-    · have hn' : 13056+n%128=n := by omega
-      simpa only [hn'] using block102 (n%128) hr
-    · have hn' : 13184+n%128=n := by omega
-      simpa only [hn'] using block103 (n%128) hr
-    · have hn' : 13312+n%128=n := by omega
-      simpa only [hn'] using block104 (n%128) hr
-    · have hn' : 13440+n%128=n := by omega
-      simpa only [hn'] using block105 (n%128) hr
-    · have hn' : 13568+n%128=n := by omega
-      simpa only [hn'] using block106 (n%128) hr
-    · have hn' : 13696+n%128=n := by omega
-      simpa only [hn'] using block107 (n%128) hr
-    · have hn' : 13824+n%128=n := by omega
-      simpa only [hn'] using block108 (n%128) hr
-    · have hn' : 13952+n%128=n := by omega
-      simpa only [hn'] using block109 (n%128) hr
-    · have hn' : 14080+n%128=n := by omega
-      simpa only [hn'] using block110 (n%128) hr
-    · have hn' : 14208+n%128=n := by omega
-      simpa only [hn'] using block111 (n%128) hr
-    · have hn' : 14336+n%128=n := by omega
-      simpa only [hn'] using block112 (n%128) hr
-    · have hn' : 14464+n%128=n := by omega
-      simpa only [hn'] using block113 (n%128) hr
-    · have hn' : 14592+n%128=n := by omega
-      simpa only [hn'] using block114 (n%128) hr
-    · have hn' : 14720+n%128=n := by omega
-      simpa only [hn'] using block115 (n%128) hr
-    · have hn' : 14848+n%128=n := by omega
-      simpa only [hn'] using block116 (n%128) hr
-    · have hn' : 14976+n%128=n := by omega
-      simpa only [hn'] using block117 (n%128) hr
-    · have hn' : 15104+n%128=n := by omega
-      simpa only [hn'] using block118 (n%128) hr
-    · have hn' : 15232+n%128=n := by omega
-      simpa only [hn'] using block119 (n%128) hr
-    · have hn' : 15360+n%128=n := by omega
-      simpa only [hn'] using block120 (n%128) hr
-    · have hn' : 15488+n%128=n := by omega
-      simpa only [hn'] using block121 (n%128) hr
-    · have hn' : 15616+n%128=n := by omega
-      simpa only [hn'] using block122 (n%128) hr
-    · have hn' : 15744+n%128=n := by omega
-      simpa only [hn'] using block123 (n%128) hr
-    · have hn' : 15872+n%128=n := by omega
-      simpa only [hn'] using block124 (n%128) hr
-    · have hn' : 16000+n%128=n := by omega
-      simpa only [hn'] using block125 (n%128) hr
-
+  have hq : n / 128 ≤ 125 := by omega
+  have hr : n % 128 < 128 := Nat.mod_lt _ (by decide)
+  obtain ⟨w, hw⟩ := blockCoverage (n / 128) hq (n % 128) hr
+  rw [Nat.div_add_mod n 128] at hw
   exact ⟨fun i => rootAt w i, (digitsSum_eq _ _).trans hw⟩
 
 end CrowdSharpCubeCertificate

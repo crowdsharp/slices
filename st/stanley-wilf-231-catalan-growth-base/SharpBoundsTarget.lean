@@ -2,9 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Order.Hom.Set
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
 
 set_option maxHeartbeats 400000
 
@@ -76,13 +74,7 @@ private theorem decreasing_eq_on_of_image_eq {n : ℕ} (S : Finset (Fin n))
 
 private theorem image_complement {n : ℕ} (σ : Equiv.Perm (Fin n)) (S : Finset (Fin n)) :
     (Finset.univ \ S).image σ = Finset.univ \ S.image σ := by
-  ext y
-  simp only [Finset.mem_image, Finset.mem_sdiff, Finset.mem_univ, true_and]
-  constructor
-  · rintro ⟨x, hx, he⟩ ⟨z, hz, hz'⟩
-    exact hx (σ.injective (he.trans hz'.symm) ▸ hz)
-  · intro hy
-    refine ⟨σ.symm y, fun hy' => hy ⟨σ.symm y, hy', σ.apply_symm_apply y⟩, σ.apply_symm_apply y⟩
+  rw [Finset.image_sdiff _ _ σ.injective, Finset.image_univ_equiv]
 
 private theorem avoids_three_card_le (n : ℕ) :
     (Finset.univ.filter (fun σ : Equiv.Perm (Fin n) =>

@@ -1,0 +1,17 @@
+{
+  "slug": "b24-catalan-cassels-divisibility",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Cassels divisibility q divides x and p divides y, transferred from integers to the exact natural-number lock. Adapted from cadamcat/catalan-lean4 at 7088db731e4c3e30f865ab0cb6d7c7b361571249, Apache-2.0, ported and kernel-checked in Lean 4.36.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "176e63d540d75e5bd161be5eb3e23e9385150cf7f0a2c7a28f84b465fa0999d8",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

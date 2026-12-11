@@ -1,17 +1,17 @@
 {
   "slug": "b38-perfect-power-min-gap-30-to-1000-lower",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "The value cap bounds the base and exponent by 31 and 9. The sorted exact list verifies the gap three, attained by 125 and 128.",
+  "notes": "Simplified reusable constant proof from 145 to 143 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5d728f1001cbcd763b4310a05de6e91807680259a59d1a18dff331734ab5120b",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "9568bf401d8949287f990d204718b80803a08b2f07dfabf7d1e027e37fedd554",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

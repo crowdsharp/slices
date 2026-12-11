@@ -1,17 +1,17 @@
 {
   "slug": "b39-nicolas-primorial-omega-ratio-2310-lower",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "6607640719/5000000000",
   "value_display": "1.32153 (13215281438/10000000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 144 to 132 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "68226a44a281d8b9cb72a2a113614a5de5b6f085d8494c775c35ec4b1c624df7",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "7834e3ac5ff1c2bb14689fae002acf40b1c3561289d7d03916861a84535fb88e",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.3215281438
 }

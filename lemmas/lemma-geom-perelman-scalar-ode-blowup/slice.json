@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-geom-perelman-scalar-ode-blowup",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Preserves SharpBounds.lemma_statement as written and proves its original target_lemma. Also exports the required CrowdSharp.Lemmas.target_lemma as a theorem of the same predicate. Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82e7dcedab7734959c56399ea4345c43f9420e8d35c83e6ead8b46caa6f9c687",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

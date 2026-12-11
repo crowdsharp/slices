@@ -1,16 +1,16 @@
 {
   "slug": "summit-kruskal-katona-colex-shadow",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Applies Mathlib's Kruskal–Katona Lovasz-form theorem with one shadow step, then embeds the ordinary shadow into the exact locked filtered powerset. Verified on Lean 4.36.0 with only standard axioms.",
+  "notes": "Simplified reusable summit proof from 48 to 46 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ecb00cf8cb9041df8692f48e8b16cbcdc12d65ed3e24f5dbece1a7a99b260097",
+  "proof_sha256": "f7ab2104ff3d5ddc8c8398dd8c7a361f404abac9a46d4f32b872292fa482adc5",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

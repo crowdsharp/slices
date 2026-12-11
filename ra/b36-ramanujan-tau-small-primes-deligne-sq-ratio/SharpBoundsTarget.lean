@@ -4,12 +4,9 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ra/b36-ramanujan-tau-small-primes-deligne-sq-ratio/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.List.GetD
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 
@@ -101,42 +98,23 @@ private theorem row7 : row 12 7 = [1,-24,252,-1472,4830,-6048,-16744,84480,-1136
   decide +kernel
 end Coefficients
 
-private theorem coeff2 :
-    (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff 2 = -24 := by
-  change (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff (1+1) = -24
-  rw [Polynomial.coeff_X_mul,← row_correct 12 7 1 (by decide),row7]
-  decide +kernel
-
-private theorem coeff3 :
-    (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff 3 = 252 := by
-  change (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff (2+1) = 252
-  rw [Polynomial.coeff_X_mul,← row_correct 12 7 2 (by decide),row7]
-  decide +kernel
-
-private theorem coeff5 :
-    (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff 5 = 4830 := by
-  change (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff (4+1) = 4830
-  rw [Polynomial.coeff_X_mul,← row_correct 12 7 4 (by decide),row7]
-  decide +kernel
-
-private theorem coeff7 :
-    (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff 7 = -16744 := by
-  change (Polynomial.X * (∏ m ∈ Finset.Icc 1 7,(1-Polynomial.X^m : Polynomial ℤ)^24)).coeff (6+1) = -16744
-  rw [Polynomial.coeff_X_mul,← row_correct 12 7 6 (by decide),row7]
-  decide +kernel
+private theorem shiftedCoeff (i : ℕ) (hi : i ≤ 12) :
+    (Polynomial.X * (∏ m ∈ Finset.Icc 1 7, (1 - Polynomial.X ^ m : Polynomial ℤ) ^ 24)).coeff (i + 1) =
+      (row 12 7).getD i 0 := by
+  rw [Polynomial.coeff_X_mul, row_correct 12 7 i hi]
 
 theorem target_bound : target_pred (233289/1953125) := by
   intro p hp
-  simp only [Finset.mem_insert,Finset.mem_singleton] at hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
   rcases hp with rfl | rfl | rfl | rfl
-  · rw [coeff2]
-    norm_num
-  · rw [coeff3]
-    norm_num
-  · rw [coeff5]
-    norm_num
-  · rw [coeff7]
-    norm_num
+  · rw [shiftedCoeff 1 (by decide), row7]
+    norm_num [List.getD]
+  · rw [shiftedCoeff 2 (by decide), row7]
+    norm_num [List.getD]
+  · rw [shiftedCoeff 4 (by decide), row7]
+    norm_num [List.getD]
+  · rw [shiftedCoeff 6 (by decide), row7]
+    norm_num [List.getD]
 
 #print axioms target_bound
 

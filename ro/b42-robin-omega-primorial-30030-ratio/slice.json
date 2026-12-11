@@ -1,17 +1,17 @@
 {
   "slug": "b42-robin-omega-primorial-30030-ratio",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "848613173/625000000",
   "value_display": "1.35778 (13577810768/10000000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 147 to 135 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a15d6c8e3c9b2561b64f7e2f9f10ef57e976ce13cff669031a07e258e4746b2e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0e92139b762aef69652b0f72da1d5bd19670ea6af1faf463e04d4ff60288bcb7",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.3577810768
 }

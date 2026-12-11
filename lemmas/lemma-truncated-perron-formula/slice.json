@@ -1,16 +1,16 @@
 {
   "slug": "lemma-truncated-perron-formula",
   "item_kind": "lemma",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Adapts the Apache-2.0 FormalPantheon RestrictedDigits contour lemmas (frenzymath/FormalPantheon, commit 5b7e1288f08bcfbd31470851660f51ed9d931462, after Montgomery and Vaughan). Extends both contour branches to all positive bases off one, proves the complementary near bound, and matches the exact locked normalization. Lean 4.36.0 trust 0 and standard axioms.",
+  "notes": "Simplified reusable lemma proof from 1605 to 1595 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ed8812384755f01b9050b72babaf263857d51e3681ad1ce517a30d6e976e9f43",
+  "proof_sha256": "748931844b6181d9fd3902e8c7247d74526d2d27fb41dca7bf10a60ad51fb1bf",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

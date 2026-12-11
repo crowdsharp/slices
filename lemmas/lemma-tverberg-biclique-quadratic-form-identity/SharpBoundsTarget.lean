@@ -5,10 +5,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Option
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 open scoped Classical
@@ -29,10 +26,7 @@ def lemma_tverberg_biclique_quadratic_form_identity_spec : Prop :=
 private theorem sum_indicator {ι : Type} [Fintype ι] [DecidableEq ι]
     (s : Finset ι) (f : ι → ℝ) :
     (∑ a : ι, if a ∈ s then f a else 0) = ∑ a ∈ s, f a := by
-  rw [← Finset.sum_filter]
-  congr 1
-  ext a
-  simp
+  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
 
 private theorem cross_sum {n : ℕ} (a b : Finset (Fin n)) (x : Fin n → ℝ) :
     (∑ u : Fin n, ∑ v : Fin n, if u∈a ∧ v∈b then x u*x v else 0) =

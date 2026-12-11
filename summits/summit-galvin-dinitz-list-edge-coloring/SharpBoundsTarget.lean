@@ -1,11 +1,9 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Basic
 
 set_option maxHeartbeats 400000
@@ -349,8 +347,7 @@ private theorem latinDegree {n : ℕ} (a : Fin n × Fin n) :
   have hrow : row.card ≤ (Finset.Ico (latinRank a + 1) n).card := by
     apply Finset.card_le_card_of_injOn latinRank
     · intro b hb
-      have hr := (Finset.mem_filter.mp hb).2.2
-      exact Finset.mem_Ico.mpr ⟨hr, valid b⟩
+      exact Finset.mem_Ico.mpr ⟨(Finset.mem_filter.mp hb).2.2, valid b⟩
     · intro b hb c hc he
       have hb' := (Finset.mem_filter.mp hb).2.1
       have hc' := (Finset.mem_filter.mp hc).2.1
@@ -369,8 +366,7 @@ private theorem latinDegree {n : ℕ} (a : Fin n × Fin n) :
   have hparts := Finset.card_union_le row col
   have ha := valid a
   rw [he]
-  rw [Nat.card_Ico] at hrow
-  rw [Finset.card_range] at hcol
+  simp only [Nat.card_Ico, Finset.card_range] at hrow hcol
   omega
 
 theorem target_bound : target_pred (1) := by
@@ -409,10 +405,9 @@ namespace SharpBounds.Summits
 
 theorem target_theorem : target_conjecture := by
   intro n hn L hL
-  refine GalvinDonor.SharpBounds.target_bound.2 n hn L ?_
-  intro i j
-  rw [one_mul]
-  exact_mod_cast hL i j
+  exact GalvinDonor.SharpBounds.target_bound.2 n hn L (fun i j => by
+    rw [one_mul]
+    exact_mod_cast hL i j)
 
 end SharpBounds.Summits
 
@@ -423,4 +418,5 @@ theorem target_theorem : Summits.target_conjecture :=
 
 end SharpBounds
 
+#print axioms SharpBounds.Summits.target_theorem
 #print axioms SharpBounds.target_theorem

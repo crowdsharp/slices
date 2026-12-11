@@ -1,28 +1,10 @@
 import Mathlib.NumberTheory.PythagoreanTriples
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.NumberTheory.Pell
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
 import Mathlib.NumberTheory.PellMatiyasevic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.GCongr.Core
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.SplitIfs
 
 set_option maxHeartbeats 400000
 
@@ -2272,8 +2254,7 @@ private theorem eulerNat (x y : ℕ) (hx : 1 ≤ x) (hy : 1 ≤ y)
 theorem target_bound : target_pred 3 := by
   refine ⟨⟨2, by decide, 3, by decide, by norm_num, by decide⟩, ?_⟩
   intro x y hx hy hxy
-  rw [(eulerNat x y hx hy hxy).1]
-  norm_num
+  exact_mod_cast (eulerNat x y hx hy hxy).1.le
 
 end SharpBounds
 

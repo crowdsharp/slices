@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-geom-clifford-torus-area-2pi2-radii",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Preserves SharpBounds.lemma_statement as written and proves its original target_lemma. Also exports the required CrowdSharp.Lemmas.target_lemma as a theorem of the same predicate. Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e44b1d958415be5845300871d4233260a8dfc286f8d95674727c1d74e5e21082",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
