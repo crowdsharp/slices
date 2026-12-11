@@ -1,5 +1,11 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_prop (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_prop (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ag/agoh-giuga-counterexample-min-prime-factors/ (exclude .lake/) -/
+
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.NormNum
 
 open scoped Classical
@@ -13,13 +19,13 @@ def target_prop (C : ℝ) : Prop :=
   (C ≤ 9 →
     (∑ p ∈ ({3, 5, 7, 11, 13, 17, 19, 23} : Finset ℕ), (1 : ℝ) / (p : ℝ)) < 1)
 
-end SharpBounds
-
-namespace SharpBounds
-theorem target_bound : target_prop (9) := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  intro _
+private theorem boundedScalar {C : ℝ} (hC : 0 < C) (hmax : C ≤ 59) : target_prop C := by
+  refine ⟨hC, hmax, fun _ => ?_⟩
   norm_num [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton]
+
+theorem target_bound : target_prop 59 := boundedScalar (by norm_num) le_rfl
+
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

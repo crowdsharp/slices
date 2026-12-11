@@ -1,0 +1,17 @@
+{
+  "slug": "b34-deuring-supersingular-mod-p-trace-zero",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "301/100",
+  "value_display": "3.01 (301/100)",
+  "notes": "Certified threshold 301/100 for the real-parameter lock. The proof uses p ≥ 5 for primes above the real threshold, and the required strict lower witness p = 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0e286ffad1b699241776e00cc848e92a8bf2209455c623871df947fd1657eba",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.01
+}

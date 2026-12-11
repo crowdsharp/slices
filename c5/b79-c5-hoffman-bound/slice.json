@@ -1,0 +1,17 @@
+{
+  "slug": "b79-c5-hoffman-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "223606797749979/100000000000000",
+  "value_display": "2.23607",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cbc43a1c6de7d4f8ec83b886e51614b8b0f66d23c492984eb8815144cd6f46d0",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.23606797749979
+}
