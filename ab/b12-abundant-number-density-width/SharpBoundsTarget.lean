@@ -2,12 +2,7 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.NumberTheory.SumPrimeReciprocals
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.NormNum
 
 public section
 open Classical
@@ -453,4 +448,5 @@ theorem target_bound : B12AbundantNumberDensityWidthBound (1/1000000000000) :=
 
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
