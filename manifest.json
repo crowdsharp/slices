@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T19:17:07Z",
-  "manifest_sha256": "d8cc9bffe277bdf12318244d7aa9a7818f962d910c5a5a69038f15c31089166e",
-  "slice_count": 11931,
+  "generated_at": "2026-12-11T19:21:23Z",
+  "manifest_sha256": "49335f638d88b987736beec3fc2e6ed834e17ac06b851da2224ca185f1e5a7af",
+  "slice_count": 11932,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -238624,6 +238624,26 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "The squared entropy divided by p(1−p) is monotone up to one half. The sign follows from convexity of p log p − (1−p) log(1−p) on that half interval. Symmetry and the certified upper bound for log 2 give the submitted rational."
+    },
+    "b58-binary-entropy-lower-4p": {
+      "rel_dir": "bi/b58-binary-entropy-lower-4p",
+      "sha256": "1e7a829e17f02b4b184af0d3d8bef812accd04e95246a7a2d06125e0b1fa6b55",
+      "value_exact": "6931471803/10000000000",
+      "value_float": 0.6931471803,
+      "value_display": "0.6931471803",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 173,
+      "source_kb": 10.66,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "The entropy divided by p(1−p) is antitone up to one half. The sign follows from concavity of p² log p − (1−p)² log(1−p) on that half interval. Symmetry and the certified lower bound for log 2 give the submitted rational."
     }
   },
   "summit_slices": {
