@@ -1,11 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 open scoped Classical
@@ -122,32 +116,37 @@ private theorem geoBlock72 : ∀ b : Fin 8, geo (72+b.val) := by decide +kernel
 private theorem geoBlock80 : ∀ b : Fin 8, geo (80+b.val) := by decide +kernel
 private theorem geoBlock88 : ∀ b : Fin 8, geo (88+b.val) := by decide +kernel
 private theorem geoBlock96 : ∀ b : Fin 2, geo (96+b.val) := by decide +kernel
+private theorem inBlock {valid : ℕ → Prop} {base width i : ℕ}
+    (block : ∀ b : Fin width, valid (base + b.val)) (hlo : base ≤ i) (hhi : i < base + width) :
+    valid i := by
+  simpa only [show base + (i-base) = i by omega] using block ⟨i-base, by omega⟩
+
 private theorem geoAll (i : ℕ) (hi : i < 98) : geo i := by
   by_cases h0 : i < 8
-  · have h := geoBlock0 ⟨i-0,by omega⟩; simpa only [show 0 + (i-0) = i by omega] using h
+  · exact inBlock geoBlock0 (by omega) (by omega)
   by_cases h8 : i < 16
-  · have h := geoBlock8 ⟨i-8,by omega⟩; simpa only [show 8 + (i-8) = i by omega] using h
+  · exact inBlock geoBlock8 (by omega) (by omega)
   by_cases h16 : i < 24
-  · have h := geoBlock16 ⟨i-16,by omega⟩; simpa only [show 16 + (i-16) = i by omega] using h
+  · exact inBlock geoBlock16 (by omega) (by omega)
   by_cases h24 : i < 32
-  · have h := geoBlock24 ⟨i-24,by omega⟩; simpa only [show 24 + (i-24) = i by omega] using h
+  · exact inBlock geoBlock24 (by omega) (by omega)
   by_cases h32 : i < 40
-  · have h := geoBlock32 ⟨i-32,by omega⟩; simpa only [show 32 + (i-32) = i by omega] using h
+  · exact inBlock geoBlock32 (by omega) (by omega)
   by_cases h40 : i < 48
-  · have h := geoBlock40 ⟨i-40,by omega⟩; simpa only [show 40 + (i-40) = i by omega] using h
+  · exact inBlock geoBlock40 (by omega) (by omega)
   by_cases h48 : i < 56
-  · have h := geoBlock48 ⟨i-48,by omega⟩; simpa only [show 48 + (i-48) = i by omega] using h
+  · exact inBlock geoBlock48 (by omega) (by omega)
   by_cases h56 : i < 64
-  · have h := geoBlock56 ⟨i-56,by omega⟩; simpa only [show 56 + (i-56) = i by omega] using h
+  · exact inBlock geoBlock56 (by omega) (by omega)
   by_cases h64 : i < 72
-  · have h := geoBlock64 ⟨i-64,by omega⟩; simpa only [show 64 + (i-64) = i by omega] using h
+  · exact inBlock geoBlock64 (by omega) (by omega)
   by_cases h72 : i < 80
-  · have h := geoBlock72 ⟨i-72,by omega⟩; simpa only [show 72 + (i-72) = i by omega] using h
+  · exact inBlock geoBlock72 (by omega) (by omega)
   by_cases h80 : i < 88
-  · have h := geoBlock80 ⟨i-80,by omega⟩; simpa only [show 80 + (i-80) = i by omega] using h
+  · exact inBlock geoBlock80 (by omega) (by omega)
   by_cases h88 : i < 96
-  · have h := geoBlock88 ⟨i-88,by omega⟩; simpa only [show 88 + (i-88) = i by omega] using h
-  have h := geoBlock96 ⟨i-96,by omega⟩; simpa only [show 96 + (i-96) = i by omega] using h
+  · exact inBlock geoBlock88 (by omega) (by omega)
+  exact inBlock geoBlock96 (by omega) (by omega)
 private theorem stepOKBlock0 : ∀ b : Fin 8, stepOK (0+b.val) := by decide +kernel
 private theorem stepOKBlock8 : ∀ b : Fin 8, stepOK (8+b.val) := by decide +kernel
 private theorem stepOKBlock16 : ∀ b : Fin 8, stepOK (16+b.val) := by decide +kernel
@@ -175,54 +174,54 @@ private theorem stepOKBlock184 : ∀ b : Fin 8, stepOK (184+b.val) := by decide 
 private theorem stepOKBlock192 : ∀ b : Fin 2, stepOK (192+b.val) := by decide +kernel
 private theorem stepOKAll (i : ℕ) (hi : i < 194) : stepOK i := by
   by_cases h0 : i < 8
-  · have h := stepOKBlock0 ⟨i-0,by omega⟩; simpa only [show 0 + (i-0) = i by omega] using h
+  · exact inBlock stepOKBlock0 (by omega) (by omega)
   by_cases h8 : i < 16
-  · have h := stepOKBlock8 ⟨i-8,by omega⟩; simpa only [show 8 + (i-8) = i by omega] using h
+  · exact inBlock stepOKBlock8 (by omega) (by omega)
   by_cases h16 : i < 24
-  · have h := stepOKBlock16 ⟨i-16,by omega⟩; simpa only [show 16 + (i-16) = i by omega] using h
+  · exact inBlock stepOKBlock16 (by omega) (by omega)
   by_cases h24 : i < 32
-  · have h := stepOKBlock24 ⟨i-24,by omega⟩; simpa only [show 24 + (i-24) = i by omega] using h
+  · exact inBlock stepOKBlock24 (by omega) (by omega)
   by_cases h32 : i < 40
-  · have h := stepOKBlock32 ⟨i-32,by omega⟩; simpa only [show 32 + (i-32) = i by omega] using h
+  · exact inBlock stepOKBlock32 (by omega) (by omega)
   by_cases h40 : i < 48
-  · have h := stepOKBlock40 ⟨i-40,by omega⟩; simpa only [show 40 + (i-40) = i by omega] using h
+  · exact inBlock stepOKBlock40 (by omega) (by omega)
   by_cases h48 : i < 56
-  · have h := stepOKBlock48 ⟨i-48,by omega⟩; simpa only [show 48 + (i-48) = i by omega] using h
+  · exact inBlock stepOKBlock48 (by omega) (by omega)
   by_cases h56 : i < 64
-  · have h := stepOKBlock56 ⟨i-56,by omega⟩; simpa only [show 56 + (i-56) = i by omega] using h
+  · exact inBlock stepOKBlock56 (by omega) (by omega)
   by_cases h64 : i < 72
-  · have h := stepOKBlock64 ⟨i-64,by omega⟩; simpa only [show 64 + (i-64) = i by omega] using h
+  · exact inBlock stepOKBlock64 (by omega) (by omega)
   by_cases h72 : i < 80
-  · have h := stepOKBlock72 ⟨i-72,by omega⟩; simpa only [show 72 + (i-72) = i by omega] using h
+  · exact inBlock stepOKBlock72 (by omega) (by omega)
   by_cases h80 : i < 88
-  · have h := stepOKBlock80 ⟨i-80,by omega⟩; simpa only [show 80 + (i-80) = i by omega] using h
+  · exact inBlock stepOKBlock80 (by omega) (by omega)
   by_cases h88 : i < 96
-  · have h := stepOKBlock88 ⟨i-88,by omega⟩; simpa only [show 88 + (i-88) = i by omega] using h
+  · exact inBlock stepOKBlock88 (by omega) (by omega)
   by_cases h96 : i < 104
-  · have h := stepOKBlock96 ⟨i-96,by omega⟩; simpa only [show 96 + (i-96) = i by omega] using h
+  · exact inBlock stepOKBlock96 (by omega) (by omega)
   by_cases h104 : i < 112
-  · have h := stepOKBlock104 ⟨i-104,by omega⟩; simpa only [show 104 + (i-104) = i by omega] using h
+  · exact inBlock stepOKBlock104 (by omega) (by omega)
   by_cases h112 : i < 120
-  · have h := stepOKBlock112 ⟨i-112,by omega⟩; simpa only [show 112 + (i-112) = i by omega] using h
+  · exact inBlock stepOKBlock112 (by omega) (by omega)
   by_cases h120 : i < 128
-  · have h := stepOKBlock120 ⟨i-120,by omega⟩; simpa only [show 120 + (i-120) = i by omega] using h
+  · exact inBlock stepOKBlock120 (by omega) (by omega)
   by_cases h128 : i < 136
-  · have h := stepOKBlock128 ⟨i-128,by omega⟩; simpa only [show 128 + (i-128) = i by omega] using h
+  · exact inBlock stepOKBlock128 (by omega) (by omega)
   by_cases h136 : i < 144
-  · have h := stepOKBlock136 ⟨i-136,by omega⟩; simpa only [show 136 + (i-136) = i by omega] using h
+  · exact inBlock stepOKBlock136 (by omega) (by omega)
   by_cases h144 : i < 152
-  · have h := stepOKBlock144 ⟨i-144,by omega⟩; simpa only [show 144 + (i-144) = i by omega] using h
+  · exact inBlock stepOKBlock144 (by omega) (by omega)
   by_cases h152 : i < 160
-  · have h := stepOKBlock152 ⟨i-152,by omega⟩; simpa only [show 152 + (i-152) = i by omega] using h
+  · exact inBlock stepOKBlock152 (by omega) (by omega)
   by_cases h160 : i < 168
-  · have h := stepOKBlock160 ⟨i-160,by omega⟩; simpa only [show 160 + (i-160) = i by omega] using h
+  · exact inBlock stepOKBlock160 (by omega) (by omega)
   by_cases h168 : i < 176
-  · have h := stepOKBlock168 ⟨i-168,by omega⟩; simpa only [show 168 + (i-168) = i by omega] using h
+  · exact inBlock stepOKBlock168 (by omega) (by omega)
   by_cases h176 : i < 184
-  · have h := stepOKBlock176 ⟨i-176,by omega⟩; simpa only [show 176 + (i-176) = i by omega] using h
+  · exact inBlock stepOKBlock176 (by omega) (by omega)
   by_cases h184 : i < 192
-  · have h := stepOKBlock184 ⟨i-184,by omega⟩; simpa only [show 184 + (i-184) = i by omega] using h
-  have h := stepOKBlock192 ⟨i-192,by omega⟩; simpa only [show 192 + (i-192) = i by omega] using h
+  · exact inBlock stepOKBlock184 (by omega) (by omega)
+  exact inBlock stepOKBlock192 (by omega) (by omega)
 private theorem symOKBlock0 : ∀ b : Fin 8, symOK (0+b.val) := by decide +kernel
 private theorem symOKBlock8 : ∀ b : Fin 8, symOK (8+b.val) := by decide +kernel
 private theorem symOKBlock16 : ∀ b : Fin 8, symOK (16+b.val) := by decide +kernel
@@ -250,54 +249,54 @@ private theorem symOKBlock184 : ∀ b : Fin 8, symOK (184+b.val) := by decide +k
 private theorem symOKBlock192 : ∀ b : Fin 3, symOK (192+b.val) := by decide +kernel
 private theorem symOKAll (i : ℕ) (hi : i < 195) : symOK i := by
   by_cases h0 : i < 8
-  · have h := symOKBlock0 ⟨i-0,by omega⟩; simpa only [show 0 + (i-0) = i by omega] using h
+  · exact inBlock symOKBlock0 (by omega) (by omega)
   by_cases h8 : i < 16
-  · have h := symOKBlock8 ⟨i-8,by omega⟩; simpa only [show 8 + (i-8) = i by omega] using h
+  · exact inBlock symOKBlock8 (by omega) (by omega)
   by_cases h16 : i < 24
-  · have h := symOKBlock16 ⟨i-16,by omega⟩; simpa only [show 16 + (i-16) = i by omega] using h
+  · exact inBlock symOKBlock16 (by omega) (by omega)
   by_cases h24 : i < 32
-  · have h := symOKBlock24 ⟨i-24,by omega⟩; simpa only [show 24 + (i-24) = i by omega] using h
+  · exact inBlock symOKBlock24 (by omega) (by omega)
   by_cases h32 : i < 40
-  · have h := symOKBlock32 ⟨i-32,by omega⟩; simpa only [show 32 + (i-32) = i by omega] using h
+  · exact inBlock symOKBlock32 (by omega) (by omega)
   by_cases h40 : i < 48
-  · have h := symOKBlock40 ⟨i-40,by omega⟩; simpa only [show 40 + (i-40) = i by omega] using h
+  · exact inBlock symOKBlock40 (by omega) (by omega)
   by_cases h48 : i < 56
-  · have h := symOKBlock48 ⟨i-48,by omega⟩; simpa only [show 48 + (i-48) = i by omega] using h
+  · exact inBlock symOKBlock48 (by omega) (by omega)
   by_cases h56 : i < 64
-  · have h := symOKBlock56 ⟨i-56,by omega⟩; simpa only [show 56 + (i-56) = i by omega] using h
+  · exact inBlock symOKBlock56 (by omega) (by omega)
   by_cases h64 : i < 72
-  · have h := symOKBlock64 ⟨i-64,by omega⟩; simpa only [show 64 + (i-64) = i by omega] using h
+  · exact inBlock symOKBlock64 (by omega) (by omega)
   by_cases h72 : i < 80
-  · have h := symOKBlock72 ⟨i-72,by omega⟩; simpa only [show 72 + (i-72) = i by omega] using h
+  · exact inBlock symOKBlock72 (by omega) (by omega)
   by_cases h80 : i < 88
-  · have h := symOKBlock80 ⟨i-80,by omega⟩; simpa only [show 80 + (i-80) = i by omega] using h
+  · exact inBlock symOKBlock80 (by omega) (by omega)
   by_cases h88 : i < 96
-  · have h := symOKBlock88 ⟨i-88,by omega⟩; simpa only [show 88 + (i-88) = i by omega] using h
+  · exact inBlock symOKBlock88 (by omega) (by omega)
   by_cases h96 : i < 104
-  · have h := symOKBlock96 ⟨i-96,by omega⟩; simpa only [show 96 + (i-96) = i by omega] using h
+  · exact inBlock symOKBlock96 (by omega) (by omega)
   by_cases h104 : i < 112
-  · have h := symOKBlock104 ⟨i-104,by omega⟩; simpa only [show 104 + (i-104) = i by omega] using h
+  · exact inBlock symOKBlock104 (by omega) (by omega)
   by_cases h112 : i < 120
-  · have h := symOKBlock112 ⟨i-112,by omega⟩; simpa only [show 112 + (i-112) = i by omega] using h
+  · exact inBlock symOKBlock112 (by omega) (by omega)
   by_cases h120 : i < 128
-  · have h := symOKBlock120 ⟨i-120,by omega⟩; simpa only [show 120 + (i-120) = i by omega] using h
+  · exact inBlock symOKBlock120 (by omega) (by omega)
   by_cases h128 : i < 136
-  · have h := symOKBlock128 ⟨i-128,by omega⟩; simpa only [show 128 + (i-128) = i by omega] using h
+  · exact inBlock symOKBlock128 (by omega) (by omega)
   by_cases h136 : i < 144
-  · have h := symOKBlock136 ⟨i-136,by omega⟩; simpa only [show 136 + (i-136) = i by omega] using h
+  · exact inBlock symOKBlock136 (by omega) (by omega)
   by_cases h144 : i < 152
-  · have h := symOKBlock144 ⟨i-144,by omega⟩; simpa only [show 144 + (i-144) = i by omega] using h
+  · exact inBlock symOKBlock144 (by omega) (by omega)
   by_cases h152 : i < 160
-  · have h := symOKBlock152 ⟨i-152,by omega⟩; simpa only [show 152 + (i-152) = i by omega] using h
+  · exact inBlock symOKBlock152 (by omega) (by omega)
   by_cases h160 : i < 168
-  · have h := symOKBlock160 ⟨i-160,by omega⟩; simpa only [show 160 + (i-160) = i by omega] using h
+  · exact inBlock symOKBlock160 (by omega) (by omega)
   by_cases h168 : i < 176
-  · have h := symOKBlock168 ⟨i-168,by omega⟩; simpa only [show 168 + (i-168) = i by omega] using h
+  · exact inBlock symOKBlock168 (by omega) (by omega)
   by_cases h176 : i < 184
-  · have h := symOKBlock176 ⟨i-176,by omega⟩; simpa only [show 176 + (i-176) = i by omega] using h
+  · exact inBlock symOKBlock176 (by omega) (by omega)
   by_cases h184 : i < 192
-  · have h := symOKBlock184 ⟨i-184,by omega⟩; simpa only [show 184 + (i-184) = i by omega] using h
-  have h := symOKBlock192 ⟨i-192,by omega⟩; simpa only [show 192 + (i-192) = i by omega] using h
+  · exact inBlock symOKBlock184 (by omega) (by omega)
+  exact inBlock symOKBlock192 (by omega) (by omega)
 
 private theorem wedge {a b x y u v dx dy : ℝ} (hunit : a^2+b^2=1)
     (hx : x^2+y^2=1) (hu : u^2+v^2=1) (hd : 0<x*v-y*u)

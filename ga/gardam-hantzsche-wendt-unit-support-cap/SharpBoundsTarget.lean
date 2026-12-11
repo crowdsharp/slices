@@ -2,7 +2,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Group.MinimalAxioms
 import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.SplitIfs
 
 open scoped Classical
 
@@ -395,7 +394,8 @@ private def route (tests : List (Lattice → Bool)) (xs : List Lattice) : List L
   | p::ps =>
     match xs with
     | [] => []
-    | _::_ => route ps (xs.filter p) ++ route ps (xs.filter fun u => !p u)
+    | [a] => [a]
+    | _::_::_ => route ps (xs.filter p) ++ route ps (xs.filter fun u => !p u)
 
 private theorem routePerm (ps : List (Lattice → Bool)) (xs : List Lattice) : (route ps xs).Perm xs := by
   induction ps generalizing xs with
@@ -404,13 +404,16 @@ private theorem routePerm (ps : List (Lattice → Bool)) (xs : List Lattice) : (
     cases xs with
     | nil => exact List.Perm.refl _
     | cons a xs =>
-      exact ((ih _).append (ih _)).trans (List.filter_append_perm p (a::xs))
+      cases xs with
+      | nil => exact List.Perm.refl _
+      | cons b xs =>
+        exact ((ih _).append (ih _)).trans (List.filter_append_perm p (a::b::xs))
 
 private def bitKey (f : Lattice → ℤ) (n : ℕ) (a : Lattice) : Bool :=
   (f a+8).toNat.testBit n
 
-private def testsL : List (Lattice → Bool) := [
-bitKey Lattice.x 3, bitKey Lattice.x 2, bitKey Lattice.x 1, bitKey Lattice.x 0, bitKey Lattice.y 3, bitKey Lattice.y 2, bitKey Lattice.y 1, bitKey Lattice.y 0, bitKey Lattice.z 3, bitKey Lattice.z 2, bitKey Lattice.z 1, bitKey Lattice.z 0]
+private def testsL : List (Lattice → Bool) :=
+  [Lattice.x, Lattice.y, Lattice.z].flatMap fun field => [3, 2, 1, 0].map (bitKey field)
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1600000 in
@@ -430,18 +433,18 @@ private theorem parityL (h : Lattice) : valuesL.count h % 2=if h=1 then 1 else 0
     omega
 
 theorem target_bound : GardamHantzscheWendtUnitSupportBound (21) := by
-  refine ⟨by norm_num, Lattice, inferInstance, inferInstance, freeL, leftL.toFinset, rightL.toFinset, ?_, ?_, ?_⟩
-  · have hn : leftL.Nodup := by decide
-    rw [List.toFinset_card_of_nodup hn]
+  have hleft : leftL.Nodup := by decide
+  refine ⟨by norm_num, Lattice, inferInstance, inferInstance, freeL, leftL.toFinset,
+    rightL.toFinset, ?_, ?_, ?_⟩
+  · rw [List.toFinset_card_of_nodup hleft]
     decide
-  · have hn : leftL.Nodup := by decide
-    rw [List.toFinset_card_of_nodup hn]
+  · rw [List.toFinset_card_of_nodup hleft]
     norm_num [leftL]
   · intro h
     have hp : leftL.toFinset.product rightL.toFinset=(leftL.product rightL).toFinset := by
       ext ⟨a,b⟩
       simp [List.mem_product]
-    have hnd : (leftL.product rightL).Nodup := List.Nodup.product (show leftL.Nodup by decide) (show rightL.Nodup by decide)
+    have hnd : (leftL.product rightL).Nodup := List.Nodup.product hleft (by decide)
     rw [hp, hnd.card_eq_countP]
     have eqCount : valuesL.count h=(leftL.product rightL).countP (fun p => decide (p.1*p.2=h)) := by
       rw [List.count_eq_countP,valuesL,List.countP_map]

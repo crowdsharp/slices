@@ -1,17 +1,17 @@
 {
   "slug": "b32-stern-second-exception-5993",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "2",
   "value_display": "2",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 393 to 70 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "acf962d89187a404c4799cbb332288b795c935217ae5ae65104f1f585d3fdaf1",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "8ddaafe587c08026bfee367778d6a7ab1cdc4d1af746844e3d0c95f2f8b4ac38",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.0
 }

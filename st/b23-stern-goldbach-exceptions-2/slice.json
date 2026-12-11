@@ -1,17 +1,17 @@
 {
   "slug": "b23-stern-goldbach-exceptions-2",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "2",
   "value_display": "2",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 394 to 71 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f606badcb026138155968162b0c11bd203ac3386540f51212dd276cdce26dc17",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "aa92896d9fd7ba714876b0e99352dbf50d8b22e510c9dea06eb11efb40a9aac5",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.0
 }
