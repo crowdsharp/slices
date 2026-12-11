@@ -1,0 +1,16 @@
+{
+  "slug": "summit-kelly-log-optimal-portfolio-kkt",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Uses the one-sided derivative condition along the segment from the optimum to each portfolio vertex. The converse follows by summing the tangent-line upper bound for the logarithm. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "21d8c8add1233343c65d2635cd0500af9b6a105a5f40c3bc5d38bc73499e52d5",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
