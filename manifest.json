@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T22:38:13Z",
-  "manifest_sha256": "961bce9a06c95762e4274b7dd5f3d6dc06141ebd5ab29deb3e0a5bab16f061eb",
-  "slice_count": 12040,
+  "generated_at": "2026-12-11T22:44:34Z",
+  "manifest_sha256": "c22e5d45150d185ce03b42d068010d0cce7c3fd01226700ee17711a9d9ff9aa1",
+  "slice_count": 12045,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -93967,7 +93967,7 @@
     },
     "b22-carmichael-smallest-561": {
       "rel_dir": "ca/b22-carmichael-smallest-561",
-      "sha256": "7aab9b7d1e73de6969bd68504027d6310c371c649d01a5f463469bb008388f2c",
+      "sha256": "704de693ddc255a7cad760f6f049bf5b1b1ffc37b154b2c238a49c6e4558b9c2",
       "value_exact": "561",
       "value_float": 561.0,
       "value_display": "561",
@@ -93977,13 +93977,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 751,
-      "source_kb": 54.71,
+      "line_count": 192,
+      "source_kb": 13.11,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Kernel-checked exact Korselt witness; where the lock requires minimality, each smaller candidate is excluded by a prime, a repeated prime factor, or a Korselt divisibility counterexample."
+      "notes": "Simplified reusable proof from 739 to 180 lines (51975 to 9292 bytes). Refactors CrowdSharp record #45967 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero. Reuses the finite trial-division soundness pattern from the accepted CrowdSharp cubic prime supply proof."
     },
     "b22-carmichael-totient-divisibility-4": {
       "rel_dir": "slices/b22-carmichael-totient-divisibility-4",
@@ -116747,7 +116747,7 @@
     },
     "b29-divisor-sum-hyperbola-exact": {
       "rel_dir": "di/b29-divisor-sum-hyperbola-exact",
-      "sha256": "5a4808bfbc57ea1875a8a483c8d5923aba2a6fba482639d5bfbf177652d08ff6",
+      "sha256": "41a0724d2cfad4e20dd222d4fcd1547563250a82f92a4a256b7849ee70fe1263",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -116757,13 +116757,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 639,
-      "source_kb": 31.25,
+      "line_count": 630,
+      "source_kb": 30.58,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Improves the kernel-accepted constant 4 by CrazyChao (record 2980) to 1 for all positive integer cutoffs. The proof combines the exact Dirichlet hyperbola identity, a two-sided harmonic correction, and explicit complementary floor remainders. The bundled donor gives parametric harmonic, logarithmic, and natural-division remainder inequalities. The independent stronger published bound is due to Berkane, Bordelles and Ramare."
+      "notes": "Simplified reusable proof from 627 to 618 lines (27711 to 27296 bytes). Refactors CrowdSharp record #47031 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b29-erdos-688-mertens-sum-log-e": {
       "rel_dir": "er/b29-erdos-688-mertens-sum-log-e",
@@ -118227,7 +118227,7 @@
     },
     "b30-giuga-no-2prime-counterexample": {
       "rel_dir": "gi/b30-giuga-no-2prime-counterexample",
-      "sha256": "ff452cd8d516b6dbd58e4817bb65c55c824828f0a2f9c96d19ade3af5b5e3385",
+      "sha256": "64bac7a18de6d1be9a2970b15b0b395fe98867a3dc751930453578b877cad5d4",
       "value_exact": "200",
       "value_float": 200.0,
       "value_display": "200",
@@ -118237,13 +118237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1735,
-      "source_kb": 85.95,
+      "line_count": 1517,
+      "source_kb": 76.42,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Reuses the certified five-prime split and integer-rounded reciprocal caps. The added reduction excludes n = 2 and n = 3 using primality."
+      "notes": "Simplified reusable proof from 1723 to 1505 lines (84003 to 74224 bytes). Refactors CrowdSharp record #47308 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b30-giuga-weak-4prime-858": {
       "rel_dir": "gi/b30-giuga-weak-4prime-858",
@@ -133007,7 +133007,7 @@
     },
     "b35-cullen-composite-run-n2-to-140": {
       "rel_dir": "cu/b35-cullen-composite-run-n2-to-140",
-      "sha256": "13edb6406713e48dcf7204bbe9d6f5b2255fc3bcfc592c3320cd9d999dca4c32",
+      "sha256": "422d8d736bc0ba4d652a604d0d5147abe296abae413822ced334cbe1af3ba5b1",
       "value_exact": "141",
       "value_float": 141.0,
       "value_display": "141",
@@ -133017,13 +133017,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1331,
-      "source_kb": 47.76,
+      "line_count": 1054,
+      "source_kb": 38.87,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 1319 to 1042 lines (44972 to 35773 bytes). Refactors CrowdSharp record #47141 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b35-cyclotomic-degree-le-4-max-conductor": {
       "rel_dir": "cy/b35-cyclotomic-degree-le-4-max-conductor",
@@ -142007,7 +142007,7 @@
     },
     "b37-cubic-pnt-prime-supply-ratio-n10-to-30": {
       "rel_dir": "cu/b37-cubic-pnt-prime-supply-ratio-n10-to-30",
-      "sha256": "623e35529d8667987461829851a291005e59aa9ce7d58b16c27b0d9a847051a8",
+      "sha256": "465feaf24f472c4e0daf1da09de7023dc918b2a3f63e76a8a90a7618c4b49d31",
       "value_exact": "11895021/12500000",
       "value_float": 0.95160168,
       "value_display": "0.95160168",
@@ -142017,13 +142017,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1211,
-      "source_kb": 58.46,
+      "line_count": 644,
+      "source_kb": 41.02,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Lean v4.36.0 --trust=0. Certified 21 prime-count lower bounds by structural trial division and exact rational exponential comparisons."
+      "notes": "Simplified reusable proof from 1199 to 632 lines (55826 to 37941 bytes). Refactors CrowdSharp record #45947 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b37-dirichlet-mod8-residue-spread-500-upper": {
       "rel_dir": "b3/b37-dirichlet-mod8-residue-spread-500-upper",
@@ -150887,7 +150887,7 @@
     },
     "b39-dusart-pn-second-term-coeff-n6-to-200": {
       "rel_dir": "du/b39-dusart-pn-second-term-coeff-n6-to-200",
-      "sha256": "8f3f174fed7134b9df746321e3c632fa1c11994f2f76a73fd78cec52e61b0a31",
+      "sha256": "7e2edafd6bf7f41882ef709d62d10a5af272c4f731f924c731db3d4a2c15e4a6",
       "value_exact": "725011/1000000",
       "value_float": 0.725011,
       "value_display": "0.72501 (725011/1000000)",
@@ -150897,13 +150897,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1235,
-      "source_kb": 69.85,
+      "line_count": 1228,
+      "source_kb": 69.69,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 1223 to 1216 lines (67550 to 67286 bytes). Refactors CrowdSharp record #45808 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-erdos-distinct-covering-5moduli-sum-upper": {
       "rel_dir": "b3/b39-erdos-distinct-covering-5moduli-sum-upper",
@@ -157607,7 +157607,7 @@
     },
     "b42-dusart-nth-prime-lower-margin-n100": {
       "rel_dir": "du/b42-dusart-nth-prime-lower-margin-n100",
-      "sha256": "d7d13e7310b4d812dead3ba6a02593bca01110447081eddc624e492d056aadaa",
+      "sha256": "d8ef72eedd9ab48cfa494ade77558708285fd73bd4a1b987461d5d91e836a71b",
       "value_exact": "829657/200000",
       "value_float": 4.148285,
       "value_display": "4.14828 (4148285/1000000)",
@@ -157617,13 +157617,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1359,
-      "source_kb": 74.79,
+      "line_count": 1352,
+      "source_kb": 74.62,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 1347 to 1340 lines (72608 to 72344 bytes). Refactors CrowdSharp record #45830 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-euler-lucky-n2-plus-n-plus41-primes-le-100": {
       "rel_dir": "b4/b42-euler-lucky-n2-plus-n-plus41-primes-le-100",
@@ -240804,6 +240804,106 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b81-bsc-capacity-p14": {
+      "rel_dir": "bs/b81-bsc-capacity-p14",
+      "sha256": "f396abeb4fbe1a3146d351e81bb12470c4fe5b27abba0cc867048d0fdac6fb6b",
+      "value_exact": "18872187553/100000000000",
+      "value_float": 0.18872187553,
+      "value_display": "0.18872187553",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 104,
+      "source_kb": 7.84,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-pedoe-neuberg-const": {
+      "rel_dir": "pe/b52-pedoe-neuberg-const",
+      "sha256": "38a34fa7102e9dcec8bcfcf55a04406c5699a5b296c68951b59234091161aa30",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 58,
+      "source_kb": 5.63,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-isoperim-quad-exact": {
+      "rel_dir": "is/b52-isoperim-quad-exact",
+      "sha256": "6e776ec8f5e3e8145d0eebe718b0a46b33b34733361a6be273d9d5baa960fc01",
+      "value_exact": "1/16",
+      "value_float": 0.0625,
+      "value_display": "0.0625 (1/16)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 71,
+      "source_kb": 6.22,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-isoperim-triangle-exact": {
+      "rel_dir": "is/b52-isoperim-triangle-exact",
+      "sha256": "e00829078d079010de5db1240809ae990a725e395a78edc21bc48a9d150ab817",
+      "value_exact": "48113/1000000",
+      "value_float": 0.048113,
+      "value_display": "0.048113",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.52,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b23-sophie-germain-first-case-flt": {
+      "rel_dir": "so/b23-sophie-germain-first-case-flt",
+      "sha256": "1824ae5ee27a620310e824965fb084d55cccd4da56372252a260334ec0005824",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 280,
+      "source_kb": 16.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "",
+      "notes": "Formalizes Sophie Germain's classical auxiliary-prime proof. Power extraction uses the odd geometric cofactor and the reduction modulo 2p+1 forces a contradictory p-th power residue."
     }
   },
   "summit_slices": {
