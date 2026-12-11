@@ -4,9 +4,7 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_condorcet_two_juror_pivotal_step/ -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Intervals
@@ -32,23 +30,15 @@ private noncomputable def tail (p : ℝ) (n l : ℕ) : ℝ :=
 
 private theorem tail_left (p : ℝ) (n l : ℕ) (hl : l ≤ n) :
     tail p n l = mass p n l + tail p n (l+1) := by
-  have he : Finset.Icc l n = insert l (Finset.Icc (l+1) n) := by
-    ext k
-    simp only [Finset.mem_Icc,Finset.mem_insert]
-    omega
   unfold tail
-  rw [he,Finset.sum_insert]
-  simp
+  have hl' : l < n + 1 := Nat.lt_succ_of_le hl
+  rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_eq_sum_Ico_succ_bot hl',
+    Finset.Ico_add_one_right_eq_Icc]
 
 private theorem tail_right (p : ℝ) (n l : ℕ) (hl : l ≤ n+1) :
     (∑ k ∈ Finset.Icc l (n+1), mass p n k) = tail p n l := by
-  have he : Finset.Icc l (n+1) = insert (n+1) (Finset.Icc l n) := by
-    ext k
-    simp only [Finset.mem_Icc,Finset.mem_insert]
-    omega
-  rw [he,Finset.sum_insert]
-  · simp [mass,tail]
-  · simp
+  rw [Finset.sum_Icc_succ_top hl]
+  simp [mass, tail]
 
 private theorem sum_shift (f : ℕ → ℝ) (l n : ℕ) :
     (∑ k ∈ Finset.Icc (l+1) (n+1), f k) =

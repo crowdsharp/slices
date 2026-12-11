@@ -5,7 +5,6 @@
 
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
 
 namespace CrowdSharp.Lemmas
 

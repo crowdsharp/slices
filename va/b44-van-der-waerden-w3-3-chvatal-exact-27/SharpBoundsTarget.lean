@@ -6,7 +6,6 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
@@ -38,19 +37,80 @@ private theorem colorPrefix_index (c : ℕ → Fin 3) (k i : ℕ) (hi : i < k) :
       rw [ih i (by omega)]
       congr 1 <;> omega
 
+private def scanLegal (x : Fin 3) : ℕ → List (Fin 3) → List (Fin 3) → Bool
+  | 0, _, _ => true
+  | fuel + 1, near, far =>
+    decide ((near[0]?).getD 0 ≠ x ∨ (far[1]?).getD 0 ≠ x) &&
+      scanLegal x fuel near.tail far.tail.tail
+
+private theorem scanLegal_eq (x : Fin 3) (fuel : ℕ) (near far : List (Fin 3)) :
+    scanLegal x fuel near far = (List.range fuel).all (fun i =>
+      decide ((near[i]?).getD 0 ≠ x ∨ (far[2*i+1]?).getD 0 ≠ x)) := by
+  induction fuel generalizing near far with
+  | zero => rfl
+  | succ fuel ih =>
+    simp only [scanLegal, ih, List.range_succ_eq_map, List.all_cons, List.all_map,
+      List.getElem?_tail, Nat.add_assoc, Nat.reduceAdd]
+    rfl
+
 private def legalColor (xs : List (Fin 3)) (x : Fin 3) : Bool :=
-  (List.range (xs.length/2)).all fun i =>
-    decide ((xs[i]?).getD 0 ≠ x ∨ (xs[2*i+1]?).getD 0 ≠ x)
+  scanLegal x (xs.length / 2) xs xs
+
+private theorem legalColor_eq (xs : List (Fin 3)) (x : Fin 3) :
+    legalColor xs x = (List.range (xs.length / 2)).all (fun i =>
+      decide ((xs[i]?).getD 0 ≠ x ∨ (xs[2*i+1]?).getD 0 ≠ x)) :=
+  scanLegal_eq x (xs.length / 2) xs xs
 
 private def hasCompletion : ℕ → List (Fin 3) → Bool
   | 0, _ => true
   | fuel+1, xs => ([0, 1, 2] : List (Fin 3)).any fun x =>
     legalColor xs x && hasCompletion fuel (x::xs)
 
+/-- Interchange the two nonzero colors while keeping the normalized first color. -/
+private def swapColor (x : Fin 3) : Fin 3 :=
+  if x = 1 then 2 else if x = 2 then 1 else 0
+
+private theorem swapColor_involutive : Function.Involutive swapColor := by
+  intro x
+  fin_cases x <;> decide
+
+private theorem swappedIndex (xs : List (Fin 3)) (i : ℕ) :
+    ((xs.map swapColor)[i]?).getD 0 = swapColor ((xs[i]?).getD 0) := by
+  rw [List.getElem?_map]
+  cases xs[i]? <;> rfl
+
+private theorem legalColor_swap (xs : List (Fin 3)) (x : Fin 3) :
+    legalColor (xs.map swapColor) (swapColor x) = legalColor xs x := by
+  simp only [legalColor_eq, List.length_map, swappedIndex]
+  apply List.all_congr rfl
+  intro i
+  apply Bool.eq_iff_iff.mpr
+  have hne (a b : Fin 3) : swapColor a ≠ swapColor b ↔ a ≠ b :=
+    ⟨fun h e => h (congrArg swapColor e), fun h e => h (swapColor_involutive.injective e)⟩
+  simp only [decide_eq_true_eq, hne]
+
+private theorem completion_swap (fuel : ℕ) (xs : List (Fin 3)) :
+    hasCompletion fuel (xs.map swapColor) = hasCompletion fuel xs := by
+  induction fuel generalizing xs with
+  | zero => rfl
+  | succ fuel ih =>
+    have h (x : Fin 3) :
+        (legalColor (xs.map swapColor) (swapColor x) &&
+          hasCompletion fuel (swapColor x :: xs.map swapColor)) =
+        (legalColor xs x && hasCompletion fuel (x :: xs)) := by
+      rw [legalColor_swap, ← List.map_cons, ih]
+    have h0 := h 0
+    have h1 := h 1
+    have h2 := h 2
+    simp only [show swapColor 0 = 0 by decide, show swapColor 1 = 2 by decide,
+      show swapColor 2 = 1 by decide] at h0 h1 h2
+    simp only [hasCompletion, List.any_cons, List.any_nil, Bool.false_or, h0, h1, h2, Bool.or_comm]
+
 private theorem legalChosenColor (c : ℕ → Fin 3) (N k : ℕ) (hk : k+1 ≤ N)
     (hno : ∀ a d : ℕ, 1 ≤ a → 1 ≤ d → a+2*d ≤ N →
       c a = c (a+d) → c (a+d) = c (a+2*d) → False) :
     legalColor (colorPrefix c k) (c (k+1)) = true := by
+  rw [legalColor_eq]
   apply List.all_eq_true.mpr
   intro i hi
   have hi' := List.mem_range.mp hi
@@ -81,115 +141,45 @@ private theorem completionFromAvoidance (c : ℕ → Fin 3) (N k fuel : ℕ)
     refine ⟨c (k+1), hcol, Bool.and_eq_true_iff.mpr ⟨legalChosenColor c N k (by omega) hno, ?_⟩⟩
     exact ih (k+1) (by omega)
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
+section
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 1000000
+
 private theorem noColorTail3 : hasCompletion 23 [0,1,0,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail4 : hasCompletion 23 [1,1,0,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail5 : hasCompletion 23 [2,1,0,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail6 : hasCompletion 23 [0,2,0,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail7 : hasCompletion 23 [1,2,0,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail8 : hasCompletion 23 [2,2,0,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail9 : hasCompletion 23 [0,0,1,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail10 : hasCompletion 23 [1,0,1,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail11 : hasCompletion 23 [2,0,1,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail12 : hasCompletion 23 [0,1,1,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail14 : hasCompletion 23 [2,1,1,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail15 : hasCompletion 23 [0,2,1,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail16 : hasCompletion 23 [1,2,1,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail17 : hasCompletion 23 [2,2,1,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail18 : hasCompletion 23 [0,0,2,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail19 : hasCompletion 23 [1,0,2,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail20 : hasCompletion 23 [2,0,2,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail21 : hasCompletion 23 [0,1,2,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail22 : hasCompletion 23 [1,1,2,0] = false := by
   decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail23 : hasCompletion 23 [2,1,2,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
-private theorem noColorTail24 : hasCompletion 23 [0,2,2,0] = false := by
-  decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1000000 in
 private theorem noColorTail25 : hasCompletion 23 [1,2,2,0] = false := by
   decide +kernel
+
+end
 
 private theorem noInitialColor (x y z : Fin 3)
     (hfirst : ¬ ((0 : Fin 3) = x ∧ x = y)) (hsecond : ¬ (x = y ∧ y = z)) :
@@ -200,26 +190,26 @@ private theorem noInitialColor (x y z : Fin 3)
   · exact False.elim (hfirst (by decide))
   · exact noColorTail3
   · exact noColorTail4
-  · exact noColorTail5
-  · exact noColorTail6
+  · exact (completion_swap 23 [1,2,0,0]).trans noColorTail7
+  · exact (completion_swap 23 [0,1,0,0]).trans noColorTail3
   · exact noColorTail7
-  · exact noColorTail8
+  · exact (completion_swap 23 [1,1,0,0]).trans noColorTail4
   · exact noColorTail9
   · exact noColorTail10
-  · exact noColorTail11
+  · exact (completion_swap 23 [1,0,2,0]).trans noColorTail19
   · exact noColorTail12
   · exact False.elim (hsecond (by decide))
-  · exact noColorTail14
-  · exact noColorTail15
+  · exact (completion_swap 23 [1,2,2,0]).trans noColorTail25
+  · exact (completion_swap 23 [0,1,2,0]).trans noColorTail21
   · exact noColorTail16
-  · exact noColorTail17
-  · exact noColorTail18
+  · exact (completion_swap 23 [1,1,2,0]).trans noColorTail22
+  · exact (completion_swap 23 [0,0,1,0]).trans noColorTail9
   · exact noColorTail19
-  · exact noColorTail20
+  · exact (completion_swap 23 [1,0,1,0]).trans noColorTail10
   · exact noColorTail21
   · exact noColorTail22
-  · exact noColorTail23
-  · exact noColorTail24
+  · exact (completion_swap 23 [1,2,1,0]).trans noColorTail16
+  · exact (completion_swap 23 [0,1,1,0]).trans noColorTail12
   · exact noColorTail25
   · exact False.elim (hsecond (by decide))
 

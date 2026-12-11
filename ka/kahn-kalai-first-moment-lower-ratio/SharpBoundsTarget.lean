@@ -2,7 +2,6 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Fintype.Powerset
 
 set_option maxHeartbeats 400000
 

@@ -1,16 +1,6 @@
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 
@@ -29,13 +19,6 @@ private theorem squareZeroPow {R : Type*} [CommRing R] (a b : R) (hb : b^2 = 0) 
     rw [pow_succ (a+b), ih, pow_succ a (n+1), pow_succ a n]
     simp only [Nat.cast_succ]
     linear_combination ((n:R)+1)*a^n*hb
-
-private theorem natPowRoot (p x e : ℕ) (hx : 1 ≤ x)
-    (h : p^2 ∣ x^e-1) : (x : ZMod (p^2))^e = 1 := by
-  have hh : 1 ≤ x^e := Nat.pow_pos (by omega)
-  have hc := Nat.modEq_of_dvd' hh h
-  have hz := (ZMod.natCast_eq_natCast_iff 1 (x^e) (p^2)).2 hc
-  exact (by simpa only [Nat.cast_one,Nat.cast_pow] using hz.symm)
 
 private theorem powRootDvd (p x e : ℕ) (hx : 1 ≤ x)
     (h : (x : ZMod (p^2))^e = 1) : p^2 ∣ x^e-1 := by
