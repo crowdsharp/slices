@@ -1,0 +1,17 @@
+{
+  "slug": "w11-prophet-bounded-cap-ratio-13-6",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13/20",
+  "value_display": "0.65 (13/20)",
+  "notes": "Exact rational bound checked with Lean 4.36.0 --trust=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ae04ba2351fbe3c1a8d03ce0f1b897e713a6001c6d89044d05d69e5b0fa48fb8",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.65
+}

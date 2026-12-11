@@ -1,0 +1,17 @@
+{
+  "slug": "w10-kalman-blue-3sensor-var-2-3-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30/31",
+  "value_display": "0.96774 (30/31)",
+  "notes": "Proves the exact minimum variance by completing three weighted squares. Exact constant 30/31. The pinned Lean trust-zero and axiom checks passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "19056567af60515afe8ae407f3a86b3c12aec14ab926ceccd66e6fb724d592bd",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.967741935483871
+}
