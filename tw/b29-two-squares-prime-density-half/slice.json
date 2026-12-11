@@ -1,0 +1,17 @@
+{
+  "slug": "b29-two-squares-prime-density-half",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Exact density lower bound from Mathlib’s prime number theorem in arithmetic progressions and Fermat’s two-square theorem. Audited with Lean 4.36.0 and standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c717f26754d305ab1e60991c12fa0d8d5311cab3e1f5d27beb9a7b8a76c84d97",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

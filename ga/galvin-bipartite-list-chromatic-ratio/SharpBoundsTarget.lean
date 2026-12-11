@@ -4,7 +4,6 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 
 open scoped Classical
@@ -318,8 +317,7 @@ private theorem latinDegree {n : ℕ} (a : Fin n × Fin n) :
   have hrow : row.card ≤ (Finset.Ico (latinRank a + 1) n).card := by
     apply Finset.card_le_card_of_injOn latinRank
     · intro b hb
-      have hr := (Finset.mem_filter.mp hb).2.2
-      exact Finset.mem_Ico.mpr ⟨hr, valid b⟩
+      exact Finset.mem_Ico.mpr ⟨(Finset.mem_filter.mp hb).2.2, valid b⟩
     · intro b hb c hc he
       have hb' := (Finset.mem_filter.mp hb).2.1
       have hc' := (Finset.mem_filter.mp hc).2.1
@@ -338,8 +336,7 @@ private theorem latinDegree {n : ℕ} (a : Fin n × Fin n) :
   have hparts := Finset.card_union_le row col
   have ha := valid a
   rw [he]
-  rw [Nat.card_Ico] at hrow
-  rw [Finset.card_range] at hcol
+  simp only [Nat.card_Ico, Finset.card_range] at hrow hcol
   omega
 
 theorem target_bound : target_pred (1) := by

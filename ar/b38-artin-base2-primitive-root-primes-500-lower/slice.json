@@ -1,17 +1,17 @@
 {
   "slug": "b38-artin-base2-primitive-root-primes-500-lower",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "38",
   "value_display": "38",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "notes": "Simplified reusable constant proof from 408 to 336 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a926a786d43a21cd841002e3246a6471d39f096520240a3fb65b77879ba16b5d",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "cb0ce15bae5c903cc01e30cc38f6c050ad71f2ec2528cafacbde554657971329",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 38.0
 }

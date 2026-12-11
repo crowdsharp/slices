@@ -1,11 +1,5 @@
 import Mathlib.NumberTheory.LSeries.Dirichlet
-import Mathlib.Analysis.PSeries
 import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum.Basic
 
 set_option maxHeartbeats 400000
 
@@ -396,8 +390,7 @@ private theorem jordan_all (x : ℝ) (hx : 1 ≤ x) :
 
 theorem target_bound : B22JordanJ2SummatoryErrorBound (47/48) := by
   intro x hx
-  have h := jordan_all x hx
-  simpa only [jordan,zeta3,recipPow,Nat.cast_add,Nat.cast_one] using h
+  simpa only [jordan,zeta3,recipPow,Nat.cast_add,Nat.cast_one] using jordan_all x hx
 
 end SharpBounds
 
