@@ -1,0 +1,17 @@
+{
+  "slug": "b39-weak-giuga-third-composite-1722-gap",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1721",
+  "value_display": "1721",
+  "notes": "For each integer 859 through 1721, kernel checks either its primality or an explicit prime divisor that fails the required weak Giuga congruence. The certificate uses chunks of at most 32 entries.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "177d84cf44d921cbdd178017bcbf2127a65f149e5f117aa713f1b70d0f24c39d",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1721.0
+}

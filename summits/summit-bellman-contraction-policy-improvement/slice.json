@@ -1,0 +1,16 @@
+{
+  "slug": "summit-bellman-contraction-policy-improvement",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Compares the greedy and optimal actions using expectation bounds on the value approximation error, then solves the contraction inequality at a maximizer of the policy loss. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ab4a6a1670689145d96406f51728ad11ded64cd29f8602b6adfc0f7026ef4346",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

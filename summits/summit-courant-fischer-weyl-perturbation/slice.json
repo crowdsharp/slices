@@ -1,0 +1,16 @@
+{
+  "slug": "summit-courant-fischer-weyl-perturbation",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Compares the two extremizing unit vectors to obtain the perturbation bound. Symmetry lets the row-sum bound control both halves of the quadratic form through the inequality 2|x_i x_j| <= x_i^2+x_j^2. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d4bf2080bdfb308b7fcf1f8eb9f4fd9d8ed926d058499abd1d6ff621604bd3f1",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}

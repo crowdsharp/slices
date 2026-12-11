@@ -1,0 +1,16 @@
+{
+  "slug": "summit-chevalley-warning-low-degree-roots",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Applies Mathlib char_dvd_card_solutions_of_fintype_sum_lt over ZMod p and identifies the solution subtype with the locked filtered grid. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4573b9b38358a7d32b5d8d9259870df4cfdadc6f26f2477f52ed63537154daf",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
