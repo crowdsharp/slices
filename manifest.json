@@ -1,8 +1,8 @@
 {
   "version": "8.21.16",
-  "generated_at": "2026-12-11T02:04:17Z",
-  "manifest_sha256": "e61c57c3f1fd87484a6b9b2b6181bbd46990bd7fe280b3ad606a0ea5e433bcd5",
-  "slice_count": 10498,
+  "generated_at": "2026-12-11T02:07:11Z",
+  "manifest_sha256": "b2376255a0b1a78d6594e535cdf019f2d127315771b2afb12e37b3d76c844bd9",
+  "slice_count": 10499,
   "summit_slice_count": 1,
   "slices": {
     "abc-effective-baker-exp": {
@@ -135385,6 +135385,26 @@
       "git_commit": "82ec6825d",
       "notes": "Adapts accepted albenweeks donor record 30310. Uses the exact finite divisor numerator and a tighter certified normalization."
     },
+    "b36-weak-giuga-second-composite-858-gap": {
+      "rel_dir": "we/b36-weak-giuga-second-composite-858-gap",
+      "sha256": "e9b5b6b8ed6d6d131bdcc2ef1c395c3a660537229d689b4f1a800f13e7e12d80",
+      "value_exact": "857",
+      "value_float": 857.0,
+      "value_display": "857",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 4,
+      "lean_file_count": 2,
+      "line_count": 181,
+      "source_kb": 12.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2cc920a94",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
     "b36-zeta-6-exact-pi6-over-945-width": {
       "rel_dir": "b3/b36-zeta-6-exact-pi6-over-945-width",
       "sha256": "c1925fb8b2fedf1f47896f25a4ae0cb2673f893aea781827ef97b5da1c591896",
@@ -197827,23 +197847,23 @@
     },
     "chebyshev-psi-theta": {
       "rel_dir": "chebyshev-psi-theta",
-      "sha256": "7ea835c9f94a60b451f0d15f650e4fb22fdd31d4bd416e761a126836b186a9b8",
-      "value_exact": "77/50",
-      "value_float": 1.54,
-      "value_display": "1.54 (77/50)",
+      "sha256": "37e8bf251562428a93fceb4a3baa346851765f0a9b00233743890d0f9db814e3",
+      "value_exact": "1426193289214/1000000000000",
+      "value_float": 1.426193289214,
+      "value_display": "1.426193289214 (exact to 10^-12; x=361 tight)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
-      "file_count": 11,
-      "lean_file_count": 9,
-      "line_count": 4559,
-      "source_kb": 237.2,
+      "file_count": 12,
+      "lean_file_count": 10,
+      "line_count": 6264,
+      "source_kb": 323.2,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-05",
-      "git_commit": "f15e62541",
-      "notes": ""
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-11",
+      "git_commit": "2cc920a94",
+      "notes": "Simplified reusable constant proof from 2207 to 2199 lines"
     },
     "chebyshev-quarter-error-sample-factor": {
       "rel_dir": "ch/chebyshev-quarter-error-sample-factor",
