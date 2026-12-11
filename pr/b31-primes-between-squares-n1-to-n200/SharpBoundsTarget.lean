@@ -1,5 +1,6 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Data.Nat.Prime.Factorial
 
 namespace SharpBounds
 
@@ -8,38 +9,34 @@ def target_pred (C : ℝ) : Prop :=
   1 ≤ C ∧ ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ C → ∃ p : ℕ, Nat.Prime p ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2
 
 /-- Trial division by all integers from 2 through the supplied bound. -/
-private def trial (p : ℕ) : ℕ → Bool
-  | 0 => true
-  | 1 => true
-  | k + 2 => (p % (k + 2) != 0) && trial p (k + 1)
+private def smallFactorial : ℕ := 347728979313260536328304591754560471199225065564351457034247483155161041206635254347320985033950225364432243311021394545295001702070069013264153113260937941358711864044716186861040899557497361427588282356254968425012480396855239725120562512065555822121708786443620799246550959187232026838081415178588172535280020786313470076859739980965720873849904291373826841584712798618430387338042329771801724767691095019545758986942732515033551529595009876999279553931070378592917099002397061907147143424113252117585950817850896618433994140232823316432187410356341262386332496954319973130407342567282027398579382543048456876800862349928140411905431276197435674603281842530744177527365885721629512253872386613118821540847897493107398381956081763695236422795880296204301770808809477147632428639299038833046264585834888158847387737841843413664892833586209196366979775748895821826924040057845140287522238675082137570315954526727437094904914796782641000740777897919134093393530422760955140211387173650047358347353379234387609261306673773281412893026941927424000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+private theorem smallFactorial_value : (512 : ℕ).factorial = smallFactorial := by decide +kernel
 
-private theorem trial_sound (p k : ℕ) (h : trial p k = true) :
-    ∀ d, 2 ≤ d → d ≤ k → ¬d ∣ p := by
-  induction k with
-  | zero => omega
-  | succ k ih =>
-    cases k with
-    | zero => omega
-    | succ j =>
-      obtain ⟨last, rest⟩ := Bool.and_eq_true_iff.mp h
-      intro d hd hdk
-      by_cases eq : d = j + 2
-      · subst d
-        intro dvd
-        have hz := Nat.mod_eq_zero_of_dvd dvd
-        simp [hz] at last
-      · exact ih rest d hd (by omega)
+-- The finite certificate uses fast coprimality tests for 512 < n < 513².
+private def primeTest (n : ℕ) : Bool :=
+  if 512 < n ∧ n < 263169 then decide (n.Coprime smallFactorial)
+  else decide (2 ≤ n ∧ n.minFac = n)
+
+private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
+  by_cases hb : 512 < n ∧ n < 263169
+  · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
+      Nat.coprime_factorial_iff (by omega : n ≠ 1)]
+    constructor
+    · intro h
+      by_contra hnp
+      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 513 ≤ n.minFac by omega)]
+    · intro hp
+      simpa only [hp.minFac_eq] using hb.1
+  · simp only [primeTest, ite_eq_right hb, decide_eq_true_eq, Nat.prime_def_minFac]
 
 private def works (n p : ℕ) : Bool :=
-  decide (2 ≤ p ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2) && trial p n
+  decide (n ^ 2 < p ∧ p < (n + 1) ^ 2) && primeTest p
 
 private theorem works_sound {n p : ℕ} (h : works n p = true) :
     Nat.Prime p ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2 := by
-  obtain ⟨bounds, divisors⟩ := Bool.and_eq_true_iff.mp h
-  obtain ⟨hp, hlow, hhigh⟩ := of_decide_eq_true bounds
-  refine ⟨Nat.prime_def_le_sqrt.mpr ⟨hp, ?_⟩, hlow, hhigh⟩
-  intro d hd hds
-  exact trial_sound p n divisors d hd (hds.trans (Nat.lt_succ_iff.mp (Nat.sqrt_lt'.mpr hhigh)))
+  obtain ⟨bounds, prime⟩ := Bool.and_eq_true_iff.mp h
+  exact ⟨(prime_correct p).mp prime, of_decide_eq_true bounds⟩
 
 private def check : ℕ → List ℕ → Bool
   | _, [] => true
@@ -76,10 +73,10 @@ section Certificates
 set_option maxRecDepth 4096
 
 private theorem block1 : Covered 1 17 :=
-  checked 1 [2, 5, 11, 17, 29, 37, 53, 67, 83, 101, 127, 149, 173, 197, 227, 257] (by rfl)
+  checked 1 [2, 5, 11, 17, 29, 37, 53, 67, 83, 101, 127, 149, 173, 197, 227, 257] (by decide +kernel)
 
 private theorem block17 : Covered 17 33 :=
-  checked 17 [293, 331, 367, 401, 443, 487, 541, 577, 631, 677, 733, 787, 853, 907, 967, 1031] (by rfl)
+  checked 17 [293, 331, 367, 401, 443, 487, 541, 577, 631, 677, 733, 787, 853, 907, 967, 1031] (by decide +kernel)
 
 private theorem block33 : Covered 33 49 :=
   checked 33 [1091, 1163, 1229, 1297, 1373, 1447, 1523, 1601, 1693, 1777, 1861, 1949, 2027, 2129, 2213, 2309] (by rfl)

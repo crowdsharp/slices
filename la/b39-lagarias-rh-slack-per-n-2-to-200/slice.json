@@ -1,17 +1,17 @@
 {
   "slug": "b39-lagarias-rh-slack-per-n-2-to-200",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "26819771/1000000000",
   "value_display": "0.026819771",
-  "notes": "Kernel-checked lower bound for the normalized margin at every n from 2 through 200, using the Lagarias block certificate and divisor-set bridge. The tight case is n=12.",
+  "notes": "Simplified reusable constant proof from 11682 to 10725 UTF-8 bytes",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e23976259de278df1553fd4febf170f355272df0d077b6793b8b2c9e93f0eea6",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "ace566a3e99bb2e24f0064cfdeaf20ad62ea0d08fbebc1cd190df8f048174b57",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.026819771
 }

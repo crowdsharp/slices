@@ -4,13 +4,8 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit OR PR to https://github.com/crowdsharp/slices under slices/ga/b39-gauss-circle-linear-remainder-r1-to-30-upper/ (exclude .lake/) -/
 
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 open Classical
 
@@ -33,127 +28,67 @@ private theorem disk_rows (r : ℕ) : disk r =
       if x^2+y^2 ≤ (r : ℤ)^2 then 1 else 0 := by
   rw [disk, Finset.card_filter, Finset.sum_product]
 
-private theorem count_1 : disk 1 = 5 := by
-  rw [disk_rows]
-  decide
+private theorem count_1 : disk 1 = 5 := (disk_rows 1).trans (by decide)
 
-private theorem count_2 : disk 2 = 13 := by
-  rw [disk_rows]
-  decide
+private theorem count_2 : disk 2 = 13 := (disk_rows 2).trans (by decide)
 
-private theorem count_3 : disk 3 = 29 := by
-  rw [disk_rows]
-  decide
+private theorem count_3 : disk 3 = 29 := (disk_rows 3).trans (by decide)
 
-private theorem count_4 : disk 4 = 49 := by
-  rw [disk_rows]
-  decide
+private theorem count_4 : disk 4 = 49 := (disk_rows 4).trans (by decide)
 
-private theorem count_5 : disk 5 = 81 := by
-  rw [disk_rows]
-  decide
+private theorem count_5 : disk 5 = 81 := (disk_rows 5).trans (by decide)
 
-private theorem count_6 : disk 6 = 113 := by
-  rw [disk_rows]
-  decide
+private theorem count_6 : disk 6 = 113 := (disk_rows 6).trans (by decide)
 
-private theorem count_7 : disk 7 = 149 := by
-  rw [disk_rows]
-  decide
+private theorem count_7 : disk 7 = 149 := (disk_rows 7).trans (by decide)
 
-private theorem count_8 : disk 8 = 197 := by
-  rw [disk_rows]
-  decide
+private theorem count_8 : disk 8 = 197 := (disk_rows 8).trans (by decide)
 
-private theorem count_9 : disk 9 = 253 := by
-  rw [disk_rows]
-  decide
+private theorem count_9 : disk 9 = 253 := (disk_rows 9).trans (by decide)
 
-private theorem count_10 : disk 10 = 317 := by
-  rw [disk_rows]
-  decide
+private theorem count_10 : disk 10 = 317 := (disk_rows 10).trans (by decide)
 
-private theorem count_11 : disk 11 = 377 := by
-  rw [disk_rows]
-  decide
+private theorem count_11 : disk 11 = 377 := (disk_rows 11).trans (by decide)
 
-private theorem count_12 : disk 12 = 441 := by
-  rw [disk_rows]
-  decide
+private theorem count_12 : disk 12 = 441 := (disk_rows 12).trans (by decide)
 
-private theorem count_13 : disk 13 = 529 := by
-  rw [disk_rows]
-  decide
+private theorem count_13 : disk 13 = 529 := (disk_rows 13).trans (by decide)
 
-private theorem count_14 : disk 14 = 613 := by
-  rw [disk_rows]
-  decide
+private theorem count_14 : disk 14 = 613 := (disk_rows 14).trans (by decide)
 
-private theorem count_15 : disk 15 = 709 := by
-  rw [disk_rows]
-  decide
+private theorem count_15 : disk 15 = 709 := (disk_rows 15).trans (by decide)
 
-private theorem count_16 : disk 16 = 797 := by
-  rw [disk_rows]
-  decide
+private theorem count_16 : disk 16 = 797 := (disk_rows 16).trans (by decide)
 
-private theorem count_17 : disk 17 = 901 := by
-  rw [disk_rows]
-  decide
+private theorem count_17 : disk 17 = 901 := (disk_rows 17).trans (by decide)
 
-private theorem count_18 : disk 18 = 1009 := by
-  rw [disk_rows]
-  decide
+private theorem count_18 : disk 18 = 1009 := (disk_rows 18).trans (by decide)
 
-private theorem count_19 : disk 19 = 1129 := by
-  rw [disk_rows]
-  decide
+private theorem count_19 : disk 19 = 1129 := (disk_rows 19).trans (by decide)
 
-private theorem count_20 : disk 20 = 1257 := by
-  rw [disk_rows]
-  decide
+private theorem count_20 : disk 20 = 1257 := (disk_rows 20).trans (by decide)
 
-private theorem count_21 : disk 21 = 1373 := by
-  rw [disk_rows]
-  decide
+private theorem count_21 : disk 21 = 1373 := (disk_rows 21).trans (by decide)
 
-private theorem count_22 : disk 22 = 1517 := by
-  rw [disk_rows]
-  decide
+private theorem count_22 : disk 22 = 1517 := (disk_rows 22).trans (by decide)
 
-private theorem count_23 : disk 23 = 1653 := by
-  rw [disk_rows]
-  decide
+private theorem count_23 : disk 23 = 1653 := (disk_rows 23).trans (by decide)
 
-private theorem count_24 : disk 24 = 1793 := by
-  rw [disk_rows]
-  decide
+private theorem count_24 : disk 24 = 1793 := (disk_rows 24).trans (by decide)
 
-private theorem count_25 : disk 25 = 1961 := by
-  rw [disk_rows]
-  decide
+private theorem count_25 : disk 25 = 1961 := (disk_rows 25).trans (by decide)
 
-private theorem count_26 : disk 26 = 2121 := by
-  rw [disk_rows]
-  decide
+private theorem count_26 : disk 26 = 2121 := (disk_rows 26).trans (by decide)
 
-private theorem count_27 : disk 27 = 2289 := by
-  rw [disk_rows]
-  decide
+private theorem count_27 : disk 27 = 2289 := (disk_rows 27).trans (by decide)
 
-private theorem count_28 : disk 28 = 2453 := by
-  rw [disk_rows]
-  decide
+private theorem count_28 : disk 28 = 2453 := (disk_rows 28).trans (by decide)
 
 set_option maxRecDepth 4000 in
-private theorem count_29 : disk 29 = 2629 := by
-  rw [disk_rows]
-  decide
+private theorem count_29 : disk 29 = 2629 := (disk_rows 29).trans (by decide)
 
 set_option maxRecDepth 4000 in
-private theorem count_30 : disk 30 = 2821 := by
-  rw [disk_rows]
-  decide
+private theorem count_30 : disk 30 = 2821 := (disk_rows 30).trans (by decide)
 
 theorem target_bound : target_pred (185840734641020676154/100000000000000000000) := by
   intro r ⟨hr,hr'⟩

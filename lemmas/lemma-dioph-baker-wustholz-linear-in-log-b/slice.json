@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-dioph-baker-wustholz-linear-in-log-b",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Closed the exact arithmetic checkpoint L < L^2 for all L >= 2 using nonnegativity of L(L-2). Verified with Lean 4.36.0 trust=0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "637a11897f6a3836afb6eede355219844b8eeddbbe84a0c85d3e00eada7f1a80",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
