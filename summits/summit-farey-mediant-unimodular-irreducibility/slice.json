@@ -1,0 +1,16 @@
+{
+  "slug": "summit-farey-mediant-unimodular-irreducibility",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Derives both mediant determinants by ring arithmetic and proves irreducibility because the gcd divides the integer determinant one. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "99ce2b6fecf6f0aa8c6ec2b850fc4d1024664a16634211a039639e3d5cdecea9",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper"
+}
