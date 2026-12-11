@@ -1,6 +1,4 @@
 import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.NormNum.Ineq
@@ -119,18 +117,16 @@ theorem target_bound : target_pred (13) := by
   unfold target_pred
   let S : Finset ℕ := {7,13,17,19,25,31,34,37,38,43,45,47,49}
   have hS : S.card = 13 := by decide
-  have hzero (k : ℕ) (hk : k ∈ S) : countTotient (2*k) 600 = 0 := by
-    simp only [S,Finset.mem_insert, Finset.mem_singleton] at hk
-    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+  have hcert (k : ℕ) (hk : k ∈ S) : k ∈ Finset.Icc 1 50 ∧ countTotient (2*k) 600 = 0 := by
+    simp only [S, Finset.mem_insert, Finset.mem_singleton] at hk
+    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨by decide, rfl⟩
   have hsub : S ⊆ (Finset.Icc 1 50).filter (fun k =>
       ∀ n ∈ Finset.Icc 1 600, n.totient ≠ 2*k) := by
     intro k hk
-    have hr : k ∈ Finset.Icc 1 50 := by
-      simp only [S,Finset.mem_insert,Finset.mem_singleton] at hk
-      rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-    refine Finset.mem_filter.mpr ⟨hr,?_⟩
+    obtain ⟨hr, hcount⟩ := hcert k hk
+    refine Finset.mem_filter.mpr ⟨hr, ?_⟩
     intro n hn he
-    have hcount := hzero k hk
     rw [countTotient_spec _ _ (by decide),Finset.card_eq_zero] at hcount
     have hmem : n ∈ (Finset.Icc 1 600).filter (fun i => i.totient = 2*k) := Finset.mem_filter.mpr ⟨hn,he⟩
     rw [hcount] at hmem

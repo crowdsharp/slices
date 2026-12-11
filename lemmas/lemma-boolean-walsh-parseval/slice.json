@@ -1,16 +1,16 @@
 {
   "slug": "lemma-boolean-walsh-parseval",
   "item_kind": "lemma",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable lemma proof from 132 to 99 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "09b7dfd8cd49856a8a423c22824ae1a2e08e21d1c482266427e1963ab9937eeb",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "fc2b0a7ed8a664113a08e0e4d09350633abd1fc6eeb667185d03a424618a8ff6",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,17 +1,17 @@
 {
   "slug": "b42-even-nontotient-count-le-100-exact-13",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "13",
   "value_display": "13",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 145 to 141 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "00da8346155a6f7347002b6e0461c0c07dbc55d7af11187ed1a068acbf1eedda",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "9f3add3fd80cc5d2106a22643a2bb1b52a719b7b8013a0c735a8cd792b05c378",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 13.0
 }

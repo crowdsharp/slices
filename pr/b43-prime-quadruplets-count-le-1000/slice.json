@@ -1,17 +1,17 @@
 {
   "slug": "b43-prime-quadruplets-count-le-1000",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "5",
   "value_display": "5",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable constant proof from 150 to 90 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a136a4cbbb887298b2b27835b15458440e381047403710938347a826e8834046",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "b023424f73c32864303c8596c94533229a329f681191e3c6ffb1c9dd7934a03b",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 5.0
 }

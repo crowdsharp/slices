@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/me/b37-mertens-zero-crossings-count-le-500-lower/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 
@@ -129,7 +127,6 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1500000 in
 theorem target_bound : target_pred 51 := by
   have h : zeros 500 = 51 := by decide +kernel
-  have he : ((Finset.Icc 1 500).filter (fun k => prefixM k = 0)).card = 51 := (zeros_card 500).symm.trans h
   unfold target_pred
   have hs : (Finset.Icc 1 500).filter (fun k => (∑ j ∈ (Finset.Icc 1 k).filter Squarefree,
       (-1 : ℤ)^(((Finset.Icc 2 j).filter (fun p => Nat.Prime p ∧ p ∣ j)).card)) = 0) =
@@ -138,7 +135,7 @@ theorem target_bound : target_pred 51 := by
     intro k hk
     have hkle := (Finset.mem_Icc.mp hk).2
     rw [wheelPrefix k (by omega)]
-  rw [hs, he]
+  rw [hs, ← zeros_card, h]
   norm_num
 
 #print axioms target_bound

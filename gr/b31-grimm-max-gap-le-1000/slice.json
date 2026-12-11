@@ -1,17 +1,17 @@
 {
   "slug": "b31-grimm-max-gap-le-1000",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "20",
   "value_display": "20",
-  "notes": "A finite chain of verified primes supplies the upper bound 20 on consecutive prime gaps with right endpoint at most 1000.",
+  "notes": "Simplified reusable constant proof from 148 to 49 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "034ba7c3702fab456e60ae760852caf105997641da507fb5a0d65db5778ab417",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "10a8df2a8b5def3d2a10e7037734854bab6c535cb068b79a50fa7508428f25f7",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 20.0
 }

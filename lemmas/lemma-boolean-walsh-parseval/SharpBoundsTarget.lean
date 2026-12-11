@@ -1,11 +1,7 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -40,49 +36,20 @@ private theorem walshOrthogonal {n : ℕ} (x y : Fin n → Bool) :
     (∑ S : Finset (Fin n), walsh S x * walsh S y) = if y = x then (2 : ℝ) ^ n else 0 := by
   classical
   let p (i : Fin n) := bitSign (x i) * bitSign (y i)
-  let F (S : Finset (Fin n)) := ∏ i ∈ S, p i
-  have hF (S : Finset (Fin n)) : walsh S x * walsh S y = F S := by
-    simp only [walsh, F, p, Finset.prod_mul_distrib]
-  simp only [hF]
-  by_cases hxy : y = x
+  have hF (S : Finset (Fin n)) : walsh S x * walsh S y = ∏ i ∈ S, p i := by
+    simp only [walsh, p, Finset.prod_mul_distrib]
+  have hprod : (∑ S : Finset (Fin n), ∏ i ∈ S, p i) = ∏ i, (p i + 1) := by
+    simpa only [Finset.powerset_univ] using (Finset.prod_add_one (f := p) Finset.univ).symm
+  have hbit (a b : Bool) : bitSign a * bitSign b + 1 = if a = b then 2 else 0 := by
+    cases a <;> cases b <;> norm_num [bitSign]
+  simp only [hF, hprod]
+  split_ifs with hxy
   · subst y
-    rw [ite_eq_left rfl]
-    have hOne (S : Finset (Fin n)) : F S = 1 := by
-      apply Finset.prod_eq_one
-      intro i _
-      change bitSign (x i) * bitSign (x i) = 1
-      cases x i <;> norm_num [bitSign]
-    simp only [hOne, Finset.sum_const, Finset.card_univ, Fintype.card_finset,
-      Fintype.card_fin, nsmul_eq_mul, mul_one, Nat.cast_pow, Nat.cast_ofNat]
-  rw [ite_eq_right hxy]
-  have hi : ∃ i : Fin n, x i ≠ y i := by
-    by_contra h
-    apply hxy
-    funext i
-    by_contra hi
-    exact h ⟨i, Ne.symm hi⟩
-  obtain ⟨i, hi⟩ := hi
-  have hsign : p i = -1 := by
-    dsimp [p]
-    cases hx : x i <;> cases hy : y i <;> simp_all [bitSign]
-  let flip (S : Finset (Fin n)) := if i ∈ S then S.erase i else insert i S
-  have hinv : Function.Involutive flip := by
-    intro S
-    by_cases h : i ∈ S
-    · simp only [flip, ite_eq_left h, ite_eq_right (Finset.notMem_erase i S), Finset.insert_erase h]
-    · simp only [flip, ite_eq_right h, ite_eq_left (Finset.mem_insert_self i S), Finset.erase_insert h]
-  let e : Finset (Fin n) ≃ Finset (Fin n) := ⟨flip, flip, hinv, hinv⟩
-  have hflip (S : Finset (Fin n)) : F (flip S) = - F S := by
-    by_cases h : i ∈ S
-    · have hp := Finset.mul_prod_erase S p h
-      rw [hsign, neg_one_mul] at hp
-      change -(F (S.erase i)) = F S at hp
-      rw [show flip S = S.erase i from ite_eq_left h, ← hp, neg_neg]
-    · simp only [flip, ite_eq_right h, F, Finset.prod_insert h, hsign, neg_one_mul]
-  have hs := Equiv.sum_comp e F
-  change (∑ S : Finset (Fin n), F (flip S)) = ∑ S : Finset (Fin n), F S at hs
-  simp only [hflip, Finset.sum_neg_distrib] at hs
-  linarith only [hs]
+    simp only [p, hbit, ite_true, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  · obtain ⟨i, hi⟩ : ∃ i, x i ≠ y i := by
+      by_contra! h
+      exact hxy (funext fun i => (h i).symm)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp only [p, hbit, ite_eq_right hi])
 
 private theorem walshParseval (n : ℕ) (f : (Fin n → Bool) → ℝ) :
     (∑ S : Finset (Fin n), (((1 : ℝ) / (2 : ℝ) ^ n) *

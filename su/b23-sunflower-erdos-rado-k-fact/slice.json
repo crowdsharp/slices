@@ -1,17 +1,17 @@
 {
   "slug": "b23-sunflower-erdos-rado-k-fact",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://doi.org/10.1112/plms/s3-10.1.85",
+  "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Uses the verified Stage 2 classical factorial induction, with a real-cast and conclusion adapter to the locked benchmark.",
+  "notes": "Simplified reusable constant proof from 148 to 140 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9079d289035052d74940a02d76767ef178479ad159075f5703f21d3d7f912953",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "4a4b7b4c506be2932b444e540944b4ad35e7160656245071443852fb1b5ef987",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

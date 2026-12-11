@@ -1,17 +1,17 @@
 {
   "slug": "b45-catalan-odd-powers-min-gap-box50",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "All distinct powers in the box are spaced by at least three in an exact sorted certificate, attained by 125 and 128.",
+  "notes": "Simplified reusable constant proof from 147 to 145 lines",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6f61cc60c9ad72d33bda30fc256aa85e5507ccca860ec08fe67d7d013e97e55e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "bbe2d81176b2d28b4708a8274f87df749e1574d2d4a7dd7389ac308988b8af86",
+  "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

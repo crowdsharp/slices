@@ -7,7 +7,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Finset.Interval
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
@@ -58,9 +57,9 @@ private def rowIndex : Array ℕ := #[
   214, 240, 61, 120, 173, 215, 241
 ]
 
-private def rowBase (i : ℕ) : ℕ := (i-0) / 5 + 2
+private def rowBase (i : ℕ) : ℕ := i / 5 + 2
 
-private def rowExp (i : ℕ) : ℕ := 2 * ((i-0) % 5) + 3
+private def rowExp (i : ℕ) : ℕ := 2 * (i % 5) + 3
 
 private def rowSpec (i : ℕ) : Prop :=
   let value := rowBase i ^ rowExp i
@@ -98,12 +97,11 @@ private theorem separated (i j : ℕ) (hij : i < j) (hj : j < catalog.size) :
     by_cases he : i=j
     · subst i
       exact hstep
-    · have h := ih (by omega) (by omega)
-      omega
+    · exact (ih (by omega) (by omega)).trans (by omega)
 
 private theorem catalog_mem (b e : ℕ) (hb : 2 ≤ b ∧ b ≤ 50) (he : 3 ≤ e ∧ e ≤ 11) (modE : e % 2 = 1) :
     ∃ j : ℕ, j < catalog.size ∧ catalog[j]! = b^e := by
-  let i := 0 + (b-2)*5 + (e-3)/2
+  let i := (b-2)*5 + (e-3)/2
   have hi : i < 245 := by dsimp [i]; omega
   have h₁ : rowBase i=b := by unfold rowBase; dsimp [i]; omega
   have h₂ : rowExp i=e := by unfold rowExp; dsimp [i]; omega

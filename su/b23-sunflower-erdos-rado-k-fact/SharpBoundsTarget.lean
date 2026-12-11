@@ -1,9 +1,7 @@
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -49,14 +47,8 @@ theorem finite (w k : ℕ) (hk : 2 ≤ k) (F : Finset (Finset ℕ))
         have hnew : insert A M ∈ D := by
           refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, ?_⟩
           · exact Finset.insert_subset hA hMF
-          · intro B hB C hC hBC
-            rcases Finset.mem_insert.mp hB with rfl | hb
-            · rcases Finset.mem_insert.mp hC with rfl | hc
-              · exact (hBC rfl).elim
-              · exact hdis C hc
-            · rcases Finset.mem_insert.mp hC with rfl | hc
-              · exact (hdis B hb).symm
-              · exact hd hb hc hBC
+          · rw [Finset.coe_insert]
+            exact hd.insert fun B hB _ => ⟨hdis B hB, (hdis B hB).symm⟩
         have := hmax _ hnew
         rw [Finset.card_insert_of_notMem ha] at this
         omega

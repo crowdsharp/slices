@@ -1,0 +1,17 @@
+{
+  "slug": "b43-ternary-goldbach-min-prime-cap-odd-501",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Confirms a least-summand cap of 3 through 501: for each odd N, the explicit two-prime certificate for N-3 is kernel-checked in blocks of 16.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cc14035091f05a53f723055623dc7592ac02c14f17045910f4ce720da041fad9",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}
