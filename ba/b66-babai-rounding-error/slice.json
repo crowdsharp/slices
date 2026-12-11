@@ -1,0 +1,17 @@
+{
+  "slug": "b66-babai-rounding-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b317386dd71c49b5e23a419265e29f5242e92264d81c5e03e23579d2612a276e",
+  "recorded_date": "2026-12-11",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
