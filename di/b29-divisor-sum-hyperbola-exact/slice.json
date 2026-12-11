@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "Improves kernel-accepted record 2980 by CrazyChao from 4 to 2 for all positive integer cutoffs. The reusable lattice-counting identity and logarithm trapezoid estimate give a 1/(2s) harmonic remainder and logarithmic correction at most 2 at s = floor(sqrt N). The independent stronger literature benchmark is due to Berkane, Bordelles, and Ramare.",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Improves the kernel-accepted constant 4 by CrazyChao (record 2980) to 1 for all positive integer cutoffs. The proof combines the exact Dirichlet hyperbola identity, a two-sided harmonic correction, and explicit complementary floor remainders. The bundled donor gives parametric harmonic, logarithmic, and natural-division remainder inequalities. The independent stronger published bound is due to Berkane, Bordelles and Ramare.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c060cfce329e5f12be846c6957d9c8d310471c51b7ea5f4f16ca9114acf5e879",
+  "proof_sha256": "5a4808bfbc57ea1875a8a483c8d5923aba2a6fba482639d5bfbf177652d08ff6",
   "recorded_date": "2026-12-11",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 1.0
 }
