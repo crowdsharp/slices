@@ -1,0 +1,17 @@
+{
+  "slug": "b50-hoeffding-lemma-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/8",
+  "value_display": "0.125 (1/8)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "402677cab5f6e77b314db01867583bc66827185bbbf777509627b0f751bfb33d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.125
+}

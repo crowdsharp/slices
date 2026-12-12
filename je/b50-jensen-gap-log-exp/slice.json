@@ -1,0 +1,17 @@
+{
+  "slug": "b50-jensen-gap-log-exp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/8",
+  "value_display": "0.125 (1/8)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "43c17c5aaaa52d230fca9c9944b640a380cd9c80ada0c430f3265ff4a81cc5cd",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.125
+}
