@@ -1,0 +1,17 @@
+{
+  "slug": "b54-turan-hyper-k43-density-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/9",
+  "value_display": "0.55556 (5/9)",
+  "notes": "The three-part construction uses all transversal triples and all triples with two vertices in one part and one in the next part cyclically. Its exact count is m cubed plus 3 m choose(m,2), and the finite part signatures exclude a complete 4-set.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e157e9f4faaa9bc8bc465e809ff96f26104ecacb01ee5d3191a1a77f2fcb07c4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5555555555555556
+}

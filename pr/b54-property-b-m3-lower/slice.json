@@ -1,0 +1,17 @@
+{
+  "slug": "b54-property-b-m3-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "The six-edge two-colorability bound follows by merging a pair that belongs to no common edge, then counting balanced colorings on six vertices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e9de3358d77b3c67c760723c46f393791ebd53b8ee079aa219268424a0b30e0a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}

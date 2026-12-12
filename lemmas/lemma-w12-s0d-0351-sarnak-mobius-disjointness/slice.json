@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0351-sarnak-mobius-disjointness",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 65 lines (3266 to 3047 bytes). Refactors CrowdSharp record #5198 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "87ec4ce731e56d187ec377e3a750c71f7d780000d6b290c576bc70dacb6dcde9",
+  "proof_sha256": "b0af834a8e33848b882b8988a6de31c3ea07cad6e78e644067a39207b6537f9c",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
