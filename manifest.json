@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T04:03:57Z",
-  "manifest_sha256": "bfd56323d3638fdacc671c91a9e3983f6ed2bdfc7d3cb4c8ca6fc94451c0102a",
-  "slice_count": 12371,
+  "generated_at": "2026-12-12T04:07:21Z",
+  "manifest_sha256": "f68c6ae91c5bbc67595c98dab5f97066aef202ec1fc1b3bf72b3ea254012af54",
+  "slice_count": 12375,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -244827,7 +244827,7 @@
     },
     "b23-ternary-goldbach-singular-lower": {
       "rel_dir": "te/b23-ternary-goldbach-singular-lower",
-      "sha256": "2e3871552b74d2ff6ff777d21e9c5a17c046f62fd57581bd4b2abd8c82d08aee",
+      "sha256": "2b8bc1caa179ff4ba16703175081fa63872bae58c6af1fb45f4db8facad77410",
       "value_exact": "132032129/100000000",
       "value_float": 1.32032129,
       "value_display": "1.32032 (132032129/100000000)",
@@ -244837,13 +244837,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2513,
-      "source_kb": 387.3,
+      "line_count": 2272,
+      "source_kb": 377.31,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Unconditional lower bound for the exact mixed Euler-product limit. A certified integer-rounded prefix through 144000 and a mod-6 telescoping tail bound give 1.32032129. Lean proves both limits directly by monotone convergence."
+      "notes": "Simplified reusable proof from 2501 to 2260 lines (392456 to 382280 bytes). Refactors CrowdSharp record #47823 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b68-schatten-tr-frob-2x2": {
       "rel_dir": "sc/b68-schatten-tr-frob-2x2",
@@ -247424,6 +247424,86 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b18-skewes-number-ceiling": {
+      "rel_dir": "sk/b18-skewes-number-ceiling",
+      "sha256": "2edacb4979d6ac2d08ec04b515379a56f16a9d15677cfcddb65a017330187872",
+      "value_exact": "108304247/156250000",
+      "value_float": 0.6931471808,
+      "value_display": "0.69315 (108304247/156250000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.59,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The exact locked offset-integral predicate is equivalent to log 2 <= C. Its integral starts at 2, so the witness x=2 already satisfies the strict inequality. This certifies only the published locked predicate; the classical Skewes crossover uses the principal-value logarithmic integral."
+    },
+    "chebyshev-psi-upper-all-x": {
+      "rel_dir": "ch/chebyshev-psi-upper-all-x",
+      "sha256": "a42b47ed27b64b36c7deb02318294d6aab6fb039858d4d4911f12f3fa3add9d4",
+      "value_exact": "1038820579/1000000000",
+      "value_float": 1.038820579,
+      "value_display": "1.03882 (1038820579/1000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 2291,
+      "source_kb": 107.38,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "All x > 0 at C=1.038820579. Tightened the kernel-checked finite and recurrence thresholds in jcobosmeta/lean-matveev-theorem (pinned source credited in the file), and increased the arithmetic precision at n=113. Lean 4.36.0 with standard axioms."
+    },
+    "b28-davenport-heilbronn-3torsion": {
+      "rel_dir": "da/b28-davenport-heilbronn-3torsion",
+      "sha256": "7bfdb59fe7e8da4016283c9780fe1477f7c4f5f4043a4e5cce9007d74145cd4c",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 51,
+      "source_kb": 5.41,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The exact predicate reduces to nonnegativity of the squarefree count and the explicit inequality 2 <= 2 + epsilon. This proves the locked arithmetic statement."
+    },
+    "b19-davenport-heilbronn-3tors": {
+      "rel_dir": "da/b19-davenport-heilbronn-3tors",
+      "sha256": "703c085e233c4355c17817dd14558b7430d355634b0f260743ad93428e30ccba",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 60,
+      "source_kb": 5.95,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The locked predicate allows the nonempty sample {3} for all cutoffs X at least 3. Its displayed arithmetic expression equals 1, which is also the explicit lower constraint on the submitted constant."
     }
   },
   "summit_slices": {
