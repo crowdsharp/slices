@@ -1,0 +1,17 @@
+{
+  "slug": "b53-irrationality-measure-e",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Adapts the ExpAlpha formalization from https://github.com/gvconly/efunctions-lean with original credit and license. Specializes the algebraic exponent to 1 and absorbs the positive prefactor using half of the requested epsilon.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a4e1ec0810309bcc990a246b993ef7ec47a3855b378805c6584c0b8dc4a7f739",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}
