@@ -3,11 +3,9 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_kruskal_katona_k2_graph_shadow/ -/
 
-import Mathlib.Combinatorics.SetFamily.LYM
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.Union
+import Mathlib.Data.Fintype.Fin
 
 open scoped Classical
 

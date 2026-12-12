@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0447-w5-burnside-ternary-necklaces",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 70 to 70 lines (3441 to 3390 bytes). Refactors CrowdSharp record #4530 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e8839dbec40e1230ba37e0627eab7135468b18820c42ca6b4dbead8c9469cd47",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "32f3caea3238fcb2ff67b7239c9b02b3eae4398b4a3743a9f26323f1d298ef2c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

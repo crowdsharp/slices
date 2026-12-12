@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0158-w2-mersenne-fermat-primality",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 70 lines (3456 to 3386 bytes). Refactors CrowdSharp record #4366 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5e45f418906156ad37e739282155cc11c70f5c20de7de70220610c4433dc1bcf",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "94330ec75b73e3eae1c9042d0b0414d7e558db1cc1f27e355624f1b3cfe1547d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

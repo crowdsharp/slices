@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0030-w8-huh-adiprasito-katz-matroid",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 70 to 70 lines (3458 to 3387 bytes). Refactors CrowdSharp record #4473 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ac594de04e51544c2e5dbdd0489143c239a033390fbb5d5c5709ddc877c11439",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d2054accd16ebfaed968b7dd9add74f878ab7eb9d482f5a0dcf98a5c6d686154",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

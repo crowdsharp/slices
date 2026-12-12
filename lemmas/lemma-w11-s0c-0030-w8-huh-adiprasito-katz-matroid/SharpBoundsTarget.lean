@@ -5,9 +5,8 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w11-s0c-0030-w8-huh-adiprasito-katz-matroid`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w11-s0c-0030-w8-huh-adiprasito-katz-matroid/ (exclude .lake/) -/
 
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /-!
   CrowdSharp Wildcard Donor `affine-weight-finite-cauchy` (verified_donor, reused 3x)
@@ -60,9 +59,10 @@ def w11_s0c_0030_spec : Prop :=
 
 theorem target_lemma : w11_s0c_0030_spec := by
   intro r c M
-  have h := crowdsharp_weighted_cauchy_affine Finset.univ (fun _ : Fin r × Fin c => 0)
-    (fun i => 31 * M i.1 i.2 + 2) 0 1 (by norm_num) (by norm_num) (by intros; norm_num)
-  simpa [Fintype.sum_prod_type, mul_comm, mul_left_comm, mul_assoc] using h
+  simpa only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
+    Fintype.card_fin, Nat.cast_mul, nsmul_eq_mul, mul_one, Fintype.sum_prod_type] using
+    (Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) Finset.univ (fun _ : Fin r × Fin c => 1)
+      (fun i => 31 * M i.1 i.2 + 2))
 
 end CrowdSharp.Lemmas
 

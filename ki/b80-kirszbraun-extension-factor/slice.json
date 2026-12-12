@@ -1,0 +1,17 @@
+{
+  "slug": "b80-kirszbraun-extension-factor",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Lossless Kirszbraun extension. The finite ball intersection follows by maximizing a quadratic objective over simplex weights, comparing their weighted distance variances, and varying toward each vertex. Compactness gives the one-point extension for arbitrary subsets, and Zorn's lemma completes the extension.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ecfe1762b03f7785695e8784f2c671cba431b7c55a6494bfe4c4b5147ddbec5",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

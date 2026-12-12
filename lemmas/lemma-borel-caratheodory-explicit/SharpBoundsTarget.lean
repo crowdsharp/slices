@@ -4,13 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/lemma-borel-caratheodory-explicit/ -/
 
 import Mathlib.Analysis.Complex.BorelCaratheodory
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 namespace CrowdSharp.Lemmas
 
@@ -38,10 +31,9 @@ theorem target_lemma : borel_caratheodory_spec := by
     · simpa only [Complex.norm_exp, Real.exp_le_exp] using hb
     · intro w hw
       simpa only [Complex.norm_exp, Real.exp_le_exp] using (hM w (Metric.frontier_ball_subset_sphere hw))
-  have hz' : ‖z‖ ≤ r := by simpa [Metric.mem_closedBall, dist_zero_right] using hz
-  have hzR : z ∈ Metric.ball (0 : ℂ) R := by simpa [Metric.mem_ball, dist_zero_right] using hz'.trans_lt hrr
+  have hz' : ‖z‖ ≤ r := mem_closedBall_zero_iff.mp hz
+  have hzR : z ∈ Metric.ball (0 : ℂ) R := mem_ball_zero_iff.mpr (hz'.trans_lt hrr)
   have hd : 0 < R - r := sub_pos.mpr hrr
-  have hdz : 0 < R - ‖z‖ := sub_pos.mpr (hz'.trans_lt hrr)
   have hcoef : 0 < 2 * r / (R - r) := by positivity
   apply le_of_forall_pos_le_add
   intro ε hε
@@ -50,17 +42,16 @@ theorem target_lemma : borel_caratheodory_spec := by
   have hfm : Set.MapsTo f (Metric.ball 0 R) {w | w.re ≤ m} :=
     fun w hw => (hfr w hw).trans ((le_max_left _ _).trans (le_add_of_nonneg_right (div_nonneg hε.le hcoef.le)))
   have hmain := Complex.borelCaratheodory hm (hf.mono Metric.ball_subset_closedBall) hfm hR hzR
-  have hc1 : 2 * m * ‖z‖ / (R - ‖z‖) ≤ 2 * m * r / (R - r) := by
-    calc
-      _ ≤ 2 * m * r / (R - ‖z‖) :=
-        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hz' (by positivity)) hdz.le
-      _ ≤ _ := div_le_div_of_nonneg_left (by positivity) hd (by linarith)
-  have hc2 : ‖f 0‖ * (R + ‖z‖) / (R - ‖z‖) ≤ ‖f 0‖ * (R + r) / (R - r) := by
-    gcongr
+  have hdenom : R - r ≤ R - ‖z‖ := sub_le_sub_left hz' R
+  have hc1 : 2 * m * ‖z‖ / (R - ‖z‖) ≤ 2 * m * r / (R - r) :=
+    div_le_div₀ (by positivity) (mul_le_mul_of_nonneg_left hz' (by positivity)) hd hdenom
+  have hc2 : ‖f 0‖ * (R + ‖z‖) / (R - ‖z‖) ≤ ‖f 0‖ * (R + r) / (R - r) :=
+    div_le_div₀ (by positivity)
+      (mul_le_mul_of_nonneg_left (add_le_add le_rfl hz') (norm_nonneg _)) hd hdenom
   have ha : 2 * m * r / (R - r) = (2 * r / (R - r)) * max M 0 + ε := by
-    dsimp [m]
-    field_simp
-    <;> ring
+    calc
+      _ = (max M 0 + ε / (2 * r / (R - r))) * (2 * r / (R - r)) := by dsimp [m]; ring
+      _ = _ := by rw [add_mul, div_mul_cancel₀ _ hcoef.ne', mul_comm (max M 0)]
   have hh := add_le_add hc1 hc2
   rw [ha] at hh
   calc

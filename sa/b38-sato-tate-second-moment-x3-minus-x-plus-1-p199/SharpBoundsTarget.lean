@@ -8,6 +8,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.ModEq
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 
@@ -17,79 +18,79 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   ((((Finset.Icc 5 199).filter Nat.Prime).sum (fun p => (((((Finset.range p ×ˢ Finset.range p).filter (fun xy => (xy.2 ^ 2 + xy.1) % p = (xy.1 ^ 3 + 1) % p)).card : ℝ) - (p : ℝ)) ^ 2) / (p : ℝ)))) ≤ C * ((((Finset.Icc 5 199).filter Nat.Prime).card : ℕ) : ℝ)
 
+private def pointCount (p : ℕ) : ℕ :=
+  let squares := (List.range p).map (fun y => y^2 % p)
+  ((List.range p).map (fun x =>
+    let rhs := (x^3 + 1 - x) % p
+    (squares.map (fun z => if z = rhs then 1 else 0)).sum)).sum
+
 private theorem sum_range_list (p : ℕ) (f : ℕ → ℕ) :
     (∑ x ∈ Finset.range p, f x) = ((List.range p).map f).sum := rfl
-
-private def listCount (p : ℕ) (P : ℕ → ℕ → Prop) [DecidableRel P] : ℕ :=
-  ((List.range p).map (fun x => ((List.range p).map (fun y => if P x y then 1 else 0)).sum)).sum
-
-private theorem card_product_filter (p : ℕ) (P : ℕ → ℕ → Prop) [DecidableRel P] :
-    (((Finset.range p ×ˢ Finset.range p).filter (fun xy => P xy.1 xy.2)).card) =
-      listCount p P := by
-  refine (Finset.sum_boole (R := ℕ) (fun xy : ℕ × ℕ => P xy.1 xy.2) _).symm.trans ?_
-  simp only [Finset.sum_product, sum_range_list, listCount]
-
-private def pointCount (p : ℕ) : ℕ := listCount p (fun x y => (y ^ 2 + x) % p = (x ^ 3 + 1) % p)
 
 private theorem pointCount_eq (p : ℕ) :
     pointCount p =
       ((Finset.range p ×ˢ Finset.range p).filter
         (fun pt => (pt.2 ^ 2 + pt.1) % p = (pt.1 ^ 3 + 1) % p)).card := by
-  exact (card_product_filter p _).symm
+  rw [Finset.card_filter, Finset.sum_product]
+  simp only [pointCount, List.map_map, Function.comp_def, ← sum_range_list]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+  have hsub : (x^3+1-x) + x = x^3+1 :=
+    Nat.sub_add_cancel ((Nat.le_self_pow (by decide : 3 ≠ 0) x).trans (Nat.le_succ _))
+  apply if_congr
+  · change (y^2 ≡ x^3+1-x [MOD p]) ↔ (y^2+x ≡ x^3+1 [MOD p])
+    exact ⟨fun h => hsub ▸ h.add_right x,
+      fun h => Nat.ModEq.add_right_cancel' x (hsub.symm ▸ h)⟩
+  · rfl
+  · rfl
+
+private def primes : List ℕ :=
+  [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53,
+   59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113,
+   127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193,
+   197, 199]
+
+private def counts : List ℕ :=
+  [7, 11, 9, 18, 13, 21, 22, 36, 34, 35, 50, 51, 38, 51,
+   59, 63, 53, 74, 76, 85, 75, 77, 97, 99, 111, 105, 109, 133,
+   144, 146, 149, 140, 135, 138, 157, 168, 175, 191, 204, 163, 189, 176,
+   188, 209]
+
+set_option maxRecDepth 8192 in
+private theorem counts₁ : (primes.take 11).map pointCount = counts.take 11 := by decide +kernel
+
+set_option maxRecDepth 8192 in
+private theorem counts₂ : ((primes.drop 11).take 11).map pointCount =
+    (counts.drop 11).take 11 := by decide +kernel
+
+set_option maxRecDepth 8192 in
+private theorem counts₃ : ((primes.drop 22).take 11).map pointCount =
+    (counts.drop 22).take 11 := by decide +kernel
+
+set_option maxRecDepth 8192 in
+private theorem counts₄ : (primes.drop 33).map pointCount = counts.drop 33 := by decide +kernel
+
+private theorem counts_verified : primes.map pointCount = counts := by
+  have hp : primes.take 11 ++ (primes.drop 11).take 11 ++
+      (primes.drop 22).take 11 ++ primes.drop 33 = primes := rfl
+  have hc : counts.take 11 ++ (counts.drop 11).take 11 ++
+      (counts.drop 22).take 11 ++ counts.drop 33 = counts := rfl
+  rw [← hp, ← hc]
+  simp only [List.map_append, counts₁, counts₂, counts₃, counts₄]
+
+private theorem map_zip {α β γ : Type*} (f : α → β) (g : α → β → γ) (xs : List α) :
+    xs.map (fun x => g x (f x)) = (xs.zip (xs.map f)).map (fun t => g t.1 t.2) := by
+  induction xs <;> simp [*]
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1600000 in
 theorem target_bound : target_pred (138880807935038374535163622633995856374599750655634554024875265862102396233/146009730904742611058180960138798633342692624571700185979155580705024914015) := by
-  have hp : (Finset.Icc 5 199).filter Nat.Prime =
-      ({5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199} : Finset ℕ) := by decide
-  have hp5 : pointCount 5 = 7 := rfl
-  have hp7 : pointCount 7 = 11 := rfl
-  have hp11 : pointCount 11 = 9 := rfl
-  have hp13 : pointCount 13 = 18 := rfl
-  have hp17 : pointCount 17 = 13 := rfl
-  have hp19 : pointCount 19 = 21 := rfl
-  have hp23 : pointCount 23 = 22 := rfl
-  have hp29 : pointCount 29 = 36 := rfl
-  have hp31 : pointCount 31 = 34 := rfl
-  have hp37 : pointCount 37 = 35 := rfl
-  have hp41 : pointCount 41 = 50 := rfl
-  have hp43 : pointCount 43 = 51 := rfl
-  have hp47 : pointCount 47 = 38 := rfl
-  have hp53 : pointCount 53 = 51 := rfl
-  have hp59 : pointCount 59 = 59 := rfl
-  have hp61 : pointCount 61 = 63 := rfl
-  have hp67 : pointCount 67 = 53 := rfl
-  have hp71 : pointCount 71 = 74 := rfl
-  have hp73 : pointCount 73 = 76 := rfl
-  have hp79 : pointCount 79 = 85 := rfl
-  have hp83 : pointCount 83 = 75 := rfl
-  have hp89 : pointCount 89 = 77 := rfl
-  have hp97 : pointCount 97 = 97 := rfl
-  have hp101 : pointCount 101 = 99 := rfl
-  have hp103 : pointCount 103 = 111 := rfl
-  have hp107 : pointCount 107 = 105 := rfl
-  have hp109 : pointCount 109 = 109 := rfl
-  have hp113 : pointCount 113 = 133 := rfl
-  have hp127 : pointCount 127 = 144 := rfl
-  have hp131 : pointCount 131 = 146 := rfl
-  have hp137 : pointCount 137 = 149 := rfl
-  have hp139 : pointCount 139 = 140 := rfl
-  have hp149 : pointCount 149 = 135 := rfl
-  have hp151 : pointCount 151 = 138 := rfl
-  have hp157 : pointCount 157 = 157 := rfl
-  have hp163 : pointCount 163 = 168 := rfl
-  have hp167 : pointCount 167 = 175 := rfl
-  have hp173 : pointCount 173 = 191 := rfl
-  have hp179 : pointCount 179 = 204 := rfl
-  have hp181 : pointCount 181 = 163 := rfl
-  have hp191 : pointCount 191 = 189 := rfl
-  have hp193 : pointCount 193 = 176 := rfl
-  have hp197 : pointCount 197 = 188 := rfl
-  have hp199 : pointCount 199 = 209 := rfl
+  have hp : (Finset.Icc 5 199).filter Nat.Prime = primes.toFinset := by decide
+  have hn : primes.Nodup := by decide
   unfold target_pred
-  rw [hp]
+  rw [hp, List.toFinset_card_of_nodup hn, List.sum_toFinset _ hn]
   simp only [← pointCount_eq]
-  norm_num [Finset.sum_insert, Finset.card_insert_of_notMem, hp5, hp7, hp11, hp13, hp17, hp19, hp23, hp29, hp31, hp37, hp41, hp43, hp47, hp53, hp59, hp61, hp67, hp71, hp73, hp79, hp83, hp89, hp97, hp101, hp103, hp107, hp109, hp113, hp127, hp131, hp137, hp139, hp149, hp151, hp157, hp163, hp167, hp173, hp179, hp181, hp191, hp193, hp197, hp199]
+  rw [map_zip pointCount (fun p n : ℕ => ((n : ℝ) - p)^2 / p) primes, counts_verified]
+  norm_num [primes, counts, List.zip, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
 
 #print axioms target_bound
 
