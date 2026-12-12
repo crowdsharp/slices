@@ -1,0 +1,18 @@
+{
+  "slug": "par-b61-goldbach-legendre-explicit",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2048,256",
+  "value_display": "(2048, 256)",
+  "notes": "Verified all even Goldbach cases up to 2048 and every Legendre interval up to n = 256. Each displayed prime witness is independently checked by norm_num in Lean 4.36.0. This improves both coordinates of the benchmark (100, 20).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "540d2b1da217ca5401c78a5db026db5fca68d0067622c35de5eed2c495d76339",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "2048",
+  "y_exact": "256"
+}

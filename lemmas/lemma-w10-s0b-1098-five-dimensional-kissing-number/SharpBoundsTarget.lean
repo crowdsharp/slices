@@ -63,8 +63,7 @@ theorem target_lemma : w10_s0b_1098_spec := by
   let f := fun j : ℕ => 33 * (u j ^ 2 + 10 * u j)
   calc
     _ = ∑ j ∈ Finset.range N, (f (j + 1) - f j) := by
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl (fun j _ => ?_)
       dsimp [f]
       ring
     _ = f N - f 0 := Finset.sum_range_sub f N

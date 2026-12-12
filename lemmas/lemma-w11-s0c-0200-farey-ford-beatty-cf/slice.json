@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0200-farey-ford-beatty-cf",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3163 to 3085 bytes). Refactors CrowdSharp record #5150 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "65c3741b8d101b6986de93a47552924469cef1b256da676a424cac971d279498",
+  "proof_sha256": "884c1e5e3d956a282f32f19cd0d823905f6a355814316a0a9b2bb0db3e9cd9e2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

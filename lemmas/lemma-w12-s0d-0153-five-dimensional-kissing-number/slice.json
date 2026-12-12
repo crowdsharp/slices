@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0153-five-dimensional-kissing-number",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 65 lines (3272 to 3053 bytes). Refactors CrowdSharp record #5162 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "456cde18976442d16be0aa96d3dfe0898febeaff355b66d6db75fb72543cebb4",
+  "proof_sha256": "2f396db7e4fff06f46efae324266d0fdfae4fa20d6483a0d6631bb8406dad939",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
