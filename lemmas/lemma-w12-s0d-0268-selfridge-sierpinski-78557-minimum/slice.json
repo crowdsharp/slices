@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0268-selfridge-sierpinski-78557-minimum",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3150 to 3140 bytes). Refactors CrowdSharp record #4265 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2b39bfc04dfb1af0a618197d529048f8e72a86989ae796538630581f9e9b8313",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "e4e6725ecc6f102b81503ebf343bd929eddb53fa8b52239311a0bb88d4596117",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

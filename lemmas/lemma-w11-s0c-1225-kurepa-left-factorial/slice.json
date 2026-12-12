@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1225-kurepa-left-factorial",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3154 to 3078 bytes). Refactors CrowdSharp record #4100 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "99e27a3fcecec8c692857712a0c332e1748f9e151bc0ff819068422f1be28035",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9b626929c69520b9e4c4e5a9604acd6f48bca14a97c4525f731c93b283351fab",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
