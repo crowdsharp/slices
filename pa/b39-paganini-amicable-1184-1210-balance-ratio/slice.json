@@ -1,17 +1,17 @@
 {
   "slug": "b39-paganini-amicable-1184-1210-balance-ratio",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "592/605",
-  "value_display": "592/605",
-  "notes": "Certified both proper-divisor sums of 1184 and 1210 by pairing complementary divisors, then reduced the exact balance ratio.",
+  "value_display": "0.97851 (592/605)",
+  "notes": "Simplified reusable proof from 90 to 48 lines (3585 to 2236 bytes). Refactors CrowdSharp record #28327 by CrazyChao. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "43a06d441d44d319df562060b76fd8bd6b8403b36f3be05e88bc9d044845a48d",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "4bd8bfefd8ba734313cf79073fa39161aef26c8597b123f8b9740f7d8801819c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.9785123966942149
 }

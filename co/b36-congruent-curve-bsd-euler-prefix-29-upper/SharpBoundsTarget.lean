@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 
@@ -40,49 +40,22 @@ private lemma pointCount_eq (p : ℕ) :
   simp only [pointCount, gridSum_eq]
 
 set_option maxRecDepth 4096 in
-private lemma points_3 : pointCount 3 = 3 := rfl
+private theorem pointCounts :
+    pointCount 3 = 3 ∧ pointCount 5 = 7 ∧ pointCount 7 = 7 ∧
+    pointCount 11 = 11 ∧ pointCount 13 = 7 ∧ pointCount 17 = 15 ∧
+    pointCount 19 = 19 ∧ pointCount 23 = 23 ∧ pointCount 29 = 39 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-set_option maxRecDepth 4096 in
-private lemma points_5 : pointCount 5 = 7 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_7 : pointCount 7 = 7 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_11 : pointCount 11 = 11 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_13 : pointCount 13 = 7 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_17 : pointCount 17 = 15 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_19 : pointCount 19 = 19 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_23 : pointCount 23 = 23 := rfl
-
-set_option maxRecDepth 4096 in
-private lemma points_29 : pointCount 29 = 39 := rfl
-
-private lemma primeTable :
-    ((Finset.Icc 3 29).filter (fun p => Nat.Prime p)) =
-      ({3, 5, 7, 11, 13, 17, 19, 23, 29} : Finset ℕ) := by
-  ext p
-  simp only [Finset.mem_filter, Finset.mem_Icc]
-  constructor
-  · rintro ⟨⟨hl, hu⟩, hp⟩
-    interval_cases p <;> norm_num at hp
-    all_goals norm_num [Finset.mem_insert, Finset.mem_singleton]
-  · intro hp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
+private theorem primeTable :
+    ((Finset.Icc 3 29).filter Nat.Prime) = ({3, 5, 7, 11, 13, 17, 19, 23, 29} : Finset ℕ) := by
+  decide +kernel
 
 theorem target_bound : target_pred (503316480/215656441) := by
   unfold target_pred
   rw [primeTable]
-  norm_num [Finset.prod_insert, Finset.prod_singleton, pointCount_eq, points_3, points_5, points_7, points_11, points_13, points_17, points_19, points_23, points_29]
+  obtain ⟨h3, h5, h7, h11, h13, h17, h19, h23, h29⟩ := pointCounts
+  norm_num [Finset.prod_insert, Finset.prod_singleton, pointCount_eq,
+    h3, h5, h7, h11, h13, h17, h19, h23, h29]
 
 end SharpBounds
 

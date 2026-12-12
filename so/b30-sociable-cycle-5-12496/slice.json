@@ -1,17 +1,17 @@
 {
   "slug": "b30-sociable-cycle-5-12496",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "12496",
   "value_display": "12496",
-  "notes": "Reused the five verified Poulet sigma identities to show that five iterates return to 12496 while one and two do not.",
+  "notes": "Simplified reusable proof from 92 to 91 lines (3708 to 3685 bytes). Refactors CrowdSharp record #28401 by CrazyChao. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4398b0af5d8e6446678e61d55e0d4a591f2c7d56fa6b795cfd4155c4fd2c793e",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "fadd71ef93a0b88147412d2443e852c7e41399572150f8d4c89a5e7cd0a9be6d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 12496.0
 }

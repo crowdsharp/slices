@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 

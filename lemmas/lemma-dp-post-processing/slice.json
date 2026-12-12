@@ -1,16 +1,16 @@
 {
   "slug": "lemma-dp-post-processing",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 73 to 71 lines (3300 to 3212 bytes). Refactors CrowdSharp record #1683 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8aedda11d218bf14dc054066d8aee7dd1c9e6b09a4e4844d982bdfe7eb96ba43",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "35ae2f3bffbb2b5e173256ff96bb7fafc80ea6003413cc7a09d595bb5bbc96ba",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

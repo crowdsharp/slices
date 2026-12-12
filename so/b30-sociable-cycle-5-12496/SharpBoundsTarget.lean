@@ -43,9 +43,8 @@ private theorem sigma_scan (n b : ℕ) (hn : 0 < n) (hb : n < (b+1)*(b+1)) :
     intro d hd hmiss
     have dvd := (Nat.mem_divisors.mp hd).1
     have pos := Nat.pos_of_mem_divisors hd
-    have big : b+1 ≤ d := by
-      by_contra h
-      exact hmiss (mem_filter.mpr ⟨mem_Ioc.mpr ⟨pos, by omega⟩, dvd⟩)
+    have big : b < d :=
+      lt_of_not_ge fun h => hmiss (mem_filter.mpr ⟨mem_Ioc.mpr ⟨pos, h⟩, dvd⟩)
     have lt : n / d < d := (Nat.div_lt_iff_lt_mul pos).mpr
       (hb.trans_le (Nat.mul_le_mul big big))
     simp only [weight, ite_eq_right (not_le.mpr lt), ite_eq_right (not_lt.mpr lt.le), add_zero])]
@@ -58,9 +57,9 @@ private theorem sigma_scan (n b : ℕ) (hn : 0 < n) (hb : n < (b+1)*(b+1)) :
     rw [Nat.div_div_self (Nat.mem_divisors.mp hd).1 hn.ne']
   unfold weight
   rw [sum_add_distrib, eq, ← sum_add_distrib]
-  refine sum_congr rfl fun d _ => ?_
-  dsimp only [upper]
-  split <;> split <;> omega
+  apply sum_congr rfl
+  intro d _
+  by_cases h : d ≤ n / d <;> simp [upper, h]
 
 set_option maxRecDepth 2048 in
 private theorem poulet :
@@ -72,8 +71,8 @@ private theorem poulet :
     sigma_scan 14264 124 (by decide) (by decide)]
   exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-private theorem step {m n : ℕ} (h : sigma 1 m = m+n) : aliquotSum m = n := by
-  rw [aliquotSum, ← sigma_one_apply, h, Nat.add_sub_cancel_left]
+private theorem step {m n : ℕ} (h : sigma 1 m = m + n) : aliquotSum m = n :=
+  Nat.sub_eq_of_eq_add' (by simpa only [sigma_one_apply] using h)
 
 private theorem orbit (f : ℕ → ℕ) {a b c d e : ℕ}
     (ab : f a = b) (bc : f b = c) (cd : f c = d) (de : f d = e) (ea : f e = a)
