@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0236-mahler-three-halves-z-numbers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3197 to 3119 bytes). Refactors CrowdSharp record #4797 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b2ff459c619d3faf3b1e12c77f6a6b6a11667bb17cb469e2a389bcab8873079a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "db2e5ff0a5303db9656093a02a7fd051bd9832135aba865801c0b15043fbc693",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -58,9 +58,8 @@ def w11_s0c_0389_spec : Prop :=
     (∑ j ∈ Finset.range N, ((3 : ℝ) * ((A (j + 1) - A j) * B (j + 1) + A j * (B (j + 1) - B j)) + (11 : ℝ) * (A (j + 1) - A j))) =
       (3 : ℝ) * (A N * B N - A 0 * B 0) + (11 : ℝ) * (A N - A 0)
 
-theorem target_lemma : w11_s0c_0389_spec := by
-  intro N A B
-  exact crowdsharp_weighted_product_telescope N A B 3 11
+theorem target_lemma : w11_s0c_0389_spec :=
+  fun N A B => crowdsharp_weighted_product_telescope N A B 3 11
 
 end CrowdSharp.Lemmas
 
