@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:00:34Z",
-  "manifest_sha256": "409e2c1a9241619a742cd5b5c7ae3f6b4ce46d4bcd370cdd716613656782fa19",
-  "slice_count": 12326,
+  "generated_at": "2026-12-12T03:01:10Z",
+  "manifest_sha256": "52ce7b6d86b52c395a3de2a0231d9001a33cadcf71986ae174a92930b4fc8642",
+  "slice_count": 12329,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246519,6 +246519,66 @@
       "lean_file_count": 2,
       "line_count": 82,
       "source_kb": 6.84,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-hoeffding-lemma-const": {
+      "rel_dir": "ho/b50-hoeffding-lemma-const",
+      "sha256": "402677cab5f6e77b314db01867583bc66827185bbbf777509627b0f751bfb33d",
+      "value_exact": "1/8",
+      "value_float": 0.125,
+      "value_display": "0.125 (1/8)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 81,
+      "source_kb": 7.42,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-jensen-gap-log-exp": {
+      "rel_dir": "je/b50-jensen-gap-log-exp",
+      "sha256": "43c17c5aaaa52d230fca9c9944b640a380cd9c80ada0c430f3265ff4a81cc5cd",
+      "value_exact": "1/8",
+      "value_float": 0.125,
+      "value_display": "0.125 (1/8)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 100,
+      "source_kb": 8.49,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-pinsker-kl-tv-const": {
+      "rel_dir": "pi/b50-pinsker-kl-tv-const",
+      "sha256": "ac44a175886f3133156219729afc8957bb6fd66a48c95f3ebf1f709f394ab90e",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 157,
+      "source_kb": 10.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
