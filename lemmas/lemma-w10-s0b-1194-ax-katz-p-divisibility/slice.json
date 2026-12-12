@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1194-ax-katz-p-divisibility",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3456 to 3257 bytes). Refactors CrowdSharp record #5023 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "48a97eb09845f80db8b9915ca6944896881548447b2a7ea585adcfb6ec76dfad",
+  "proof_sha256": "82139afbc6711324c8a5d22c61cc4db628abf6893e6dcca18cd74ef50e2b57c3",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
