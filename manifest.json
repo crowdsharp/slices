@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T04:01:27Z",
-  "manifest_sha256": "8a7a532b191a60e5c8b655b0e680fdb1e1da1ada2482d1deca6903b3aeda7b0d",
+  "generated_at": "2026-12-12T04:03:31Z",
+  "manifest_sha256": "bfd56323d3638fdacc671c91a9e3983f6ed2bdfc7d3cb4c8ca6fc94451c0102a",
   "slice_count": 12371,
   "summit_slice_count": 2,
   "slices": {
@@ -205327,23 +205327,23 @@
     },
     "cap-set-constructive-lower-base": {
       "rel_dir": "ca/cap-set-constructive-lower-base",
-      "sha256": "0df664754c73c02b5adee4d7fb7065dbfcbae4f4612cfc187f1b2dba9d228961",
-      "value_exact": "845897/400000",
-      "value_float": 2.1147425,
-      "value_display": "2.11474 (845897/400000)",
+      "sha256": "2e61d6d119a0b524428955c4d5503186bd9ee190865fbf680429f1c88d1a2bba",
+      "value_exact": "548878659652480703/250000000000000000",
+      "value_float": 2.195514638609923,
+      "value_display": "2.195514638609922812",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 81,
-      "source_kb": 6.92,
+      "line_count": 172,
+      "source_kb": 12.37,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Hill’s 112-point cap in dimension six. Exact rational lower certificate checked in Lean 4.36.0 with standard axioms. Coordinate construction as in Hill (1978) and Holden, arXiv:2611.19543 §2."
     },
     "cassini-fibonacci-unit-determinant": {
       "rel_dir": "ca/cassini-fibonacci-unit-determinant",
