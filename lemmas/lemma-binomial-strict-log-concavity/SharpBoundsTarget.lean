@@ -42,9 +42,7 @@ private theorem pascal_strict_log_concavity (n k : ℕ) (hk : 1 ≤ k) (hkn : k 
     exact Nat.mul_lt_mul_of_pos_left hgap (pow_pos hb _)
   exact lt_of_not_ge fun h => hlt.not_ge (Nat.mul_le_mul_right _ h)
 
-theorem target_lemma : lemma_binomial_strict_log_concavity_spec := by
-  intro n k hk hkn
-  exact pascal_strict_log_concavity n k hk hkn
+theorem target_lemma : lemma_binomial_strict_log_concavity_spec := pascal_strict_log_concavity
 
 end CrowdSharp.Lemmas
 

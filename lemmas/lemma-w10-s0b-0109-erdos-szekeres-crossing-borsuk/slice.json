@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0109-erdos-szekeres-crossing-borsuk",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 63 lines (3031 to 2957 bytes). Refactors CrowdSharp record #5717 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1a5da1a4bf428a391b1d1cf7e1ec8cc91c798622e0cbf51dc84103e66118861d",
+  "proof_sha256": "67e6375f63eb7d80a96e9fc306f4f8d79a7abae9167eb047696e0cf3f665c71b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

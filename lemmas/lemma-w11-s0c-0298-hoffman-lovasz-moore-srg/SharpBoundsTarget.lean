@@ -1,8 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 

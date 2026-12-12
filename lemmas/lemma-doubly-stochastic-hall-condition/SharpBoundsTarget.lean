@@ -7,7 +7,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 open scoped Classical
