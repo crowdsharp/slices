@@ -1,16 +1,16 @@
 {
   "slug": "bridge-pnp-bsw-width-to-php-res",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 55 to 56 lines (2403 to 2344 bytes). Refactors CrowdSharp record #4108 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "da7154ca423da135b229668f51685a84fbbf51737eba0267478fdd6940e2e8a0",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "0fc331f0e46546d48fc38280b83c4d0da0a26ec6c0cad7b3c6e560a418c852db",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

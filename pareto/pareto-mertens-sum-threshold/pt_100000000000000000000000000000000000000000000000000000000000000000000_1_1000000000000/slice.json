@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-mertens-sum-threshold",
+  "item_kind": "pareto",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "100000000000000000000000000000000000000000000000000000000000000000000,1/1000000000000",
+  "value_display": "(100000000000000000000000000000000000000000000000000000000000000000000, 1/1000000000000)",
+  "notes": "Certified Mertens reciprocal-prime error at log10(x0)=10^68 and C=10^(-12). Reuses the verified cubic-tail donor contributed by albenweeks, with its dependencies flattened and checked under Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c0709c751edf41784de52eb8d5d14bdb7153d4788bfe08874866cac368e0c24",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "100000000000000000000000000000000000000000000000000000000000000000000",
+  "y_exact": "1/1000000000000"
+}
