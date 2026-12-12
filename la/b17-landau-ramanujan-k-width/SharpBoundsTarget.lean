@@ -1,14 +1,4 @@
 import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.FieldSimp
 
 set_option maxHeartbeats 400000
 

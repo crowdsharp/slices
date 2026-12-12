@@ -1,8 +1,7 @@
-import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Rat.BigOperators
+import Mathlib.Tactic.Positivity
 open Classical
 namespace SharpBounds
 
@@ -39,9 +38,10 @@ private theorem product_window (f : ℕ → ℚ)
     · intro p h; exact (hf p (mem_Icc.mp (mem_filter.mp h).1).1).1
     · intro p h _; exact (hf p (mem_Icc.mp (mem_filter.mp h).1).1).2.1
   have ar : Antitone (fun n => (partialProduct f n:ℝ)) := fun a b h => by dsimp only; exact_mod_cast anti h
-  have ht := tendsto_atTop_ciInf ar (show BddBelow (Set.range fun n => (partialProduct f n:ℝ)) from
-    ⟨0,by rintro _ ⟨n,rfl⟩; dsimp only; exact_mod_cast hp n⟩)
-  refine ⟨_,ht,ge_of_tendsto ht ?_,ciInf_le ⟨0,by rintro _ ⟨n,rfl⟩; dsimp only; exact_mod_cast hp n⟩ D⟩
+  have hbelow : BddBelow (Set.range fun n => (partialProduct f n : ℝ)) :=
+    ⟨0, by rintro _ ⟨n,rfl⟩; dsimp only; exact_mod_cast hp n⟩
+  have ht := tendsto_atTop_ciInf ar hbelow
+  refine ⟨_, ht, ge_of_tendsto ht ?_, ciInf_le hbelow D⟩
   filter_upwards [eventually_ge_atTop D] with n hn
   have bound : partialProduct f D - 3/(D:ℚ) ≤ partialProduct f n - 3/(n:ℚ) := by
     induction n, hn using Nat.le_induction with
@@ -50,16 +50,14 @@ private theorem product_window (f : ℕ → ℚ)
       apply ih.trans
       have hpos : 0 < (n:ℚ) := by exact_mod_cast (show 0<n by omega)
       have hpos' : 0 < (n:ℚ)+1 := by positivity
-      have hset : (Icc 2 (n+1)).filter Nat.Prime =
-          if (n+1).Prime then insert (n+1) ((Icc 2 n).filter Nat.Prime) else (Icc 2 n).filter Nat.Prime := by
-        split <;> ext j <;> simp_all only [mem_filter,mem_Icc,mem_insert] <;> grind
+      have hprod : partialProduct f (n+1) =
+          partialProduct f n * (if (n+1).Prime then f (n+1) else 1) := by
+        simp only [partialProduct, prod_filter, prod_Icc_succ_top (show 2 ≤ n+1 by omega)]
       have step : partialProduct f n - partialProduct f (n+1) ≤ 3/((n:ℚ)+1)^2 := by
-        unfold partialProduct at ⊢
-        rw [hset]
+        rw [hprod]
         split
-        · rw [prod_insert (by simp)]
-          have h := hf (n+1) (by omega)
-          change partialProduct f n - f (n+1)*partialProduct f n ≤ _
+        · have h := hf (n+1) (by omega)
+          change partialProduct f n - partialProduct f n * f (n+1) ≤ _
           calc
             _ = partialProduct f n*(1-f (n+1)) := by ring
             _ ≤ 1*(1-f (n+1)) := mul_le_mul_of_nonneg_right (hu n) (sub_nonneg.mpr h.2.1)
@@ -90,7 +88,7 @@ theorem target_bound : B21StronglyCarefreeK2WidthBound (1/10000000000) := by
   let u := partialProduct f D
   obtain ⟨L,ht,hl,hu⟩ := product_window f hf D (by decide)
   refine ⟨L,u - 3/(D:ℚ),u,?_,?_,?_,?_⟩
-  · simpa [partialProduct,f] using ht
+  · simpa [partialProduct, f, Rat.cast_prod] using ht
   · exact hl
   · exact hu
   · push_cast

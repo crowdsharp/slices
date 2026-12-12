@@ -52,10 +52,7 @@ private theorem coherenceSplit (m N s : ℕ) (μ : ℝ) (Φ : Fin m → Fin N �
     have hs := Finset.sum_erase_add Finset.univ (fun k : Fin N => G j k * h k) (Finset.mem_univ j)
     rw [hd, one_mul, hzeroG] at hs
     have habs : |h j| = |∑ k ∈ U, G j k * h k| := by
-      have hv : h j = -(∑ k ∈ U, G j k * h k) := by
-        change (∑ k ∈ U, G j k * h k) + h j = 0 at hs
-        linarith only [hs]
-      rw [hv, abs_neg]
+      simpa only [abs_neg] using congrArg abs (eq_neg_of_add_eq_zero_right hs)
     have hoff : (∑ k ∈ U, |h k|) = T - |h j| := eq_sub_of_add_eq
       (Finset.sum_erase_add Finset.univ (fun k : Fin N => |h k|) (Finset.mem_univ j))
     have hbound : |h j| ≤ μ * (T - |h j|) := calc

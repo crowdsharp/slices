@@ -1,16 +1,16 @@
 {
   "slug": "lemma-bpg-mobius-inversion-sieve-weights",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean v4.36.0, --trust=0, standard axioms only. Exchanges the two finite sums and reindexes the coefficient by divisors of e/d, then applies the convolution identity for the Moebius and zeta functions.",
+  "notes": "Simplified reusable proof from 99 to 98 lines (4206 to 4165 bytes). Refactors CrowdSharp record #2390 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "709d434d8b9a3c8565304c6c539589d2ddb56ddb44511fcaa9987b826b701ea1",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "df730bc2804690c5962cdb669ab12ded023789afe7fb93b151e626f7b17966c9",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

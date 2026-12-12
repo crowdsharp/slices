@@ -1,5 +1,3 @@
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Basic.Real.Basic

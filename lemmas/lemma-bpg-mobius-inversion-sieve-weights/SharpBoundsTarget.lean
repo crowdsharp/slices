@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Order.Interval.Finset.Nat
 
 open scoped Classical
 

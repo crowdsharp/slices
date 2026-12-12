@@ -5,10 +5,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 open scoped Classical
@@ -40,17 +37,13 @@ private theorem in_ge {V : Type} [Fintype V] [Nonempty V] (a : V → V → Bool)
     (hd : ∀ u, d ≤ ((outN a u).card : ℝ)) :
     ∃ u, d ≤ ((inN a u).card : ℝ) := by
   by_contra! h
-  have hs : (∑ u, (inN a u).card) = ∑ u, (outN a u).card := by
-    calc
-      _ = ∑ u : V, ∑ v : V, if a v u = true then 1 else 0 := by
-        simp [inN, Finset.sum_boole]
-      _ = ∑ v : V, ∑ u : V, if a v u = true then 1 else 0 := Finset.sum_comm
-      _ = _ := by simp [outN,Finset.sum_boole]
-  have hs' : (∑ u, ((inN a u).card : ℝ)) = ∑ u, ((outN a u).card : ℝ) := by exact_mod_cast hs
+  have hs : (∑ u, ((inN a u).card : ℝ)) = ∑ u, ((outN a u).card : ℝ) := by
+    simp only [inN, outN, ← Finset.sum_boole]
+    exact Finset.sum_comm
   have hlt : (∑ u, ((inN a u).card : ℝ)) < ∑ _u : V, d :=
     Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun u _ => h u)
   have hle : (∑ _u : V, d) ≤ ∑ u, ((outN a u).card : ℝ) := Finset.sum_le_sum (fun _ _ => hd _)
-  exact (not_lt_of_ge (hle.trans_eq hs'.symm)) hlt
+  exact (not_lt_of_ge (hle.trans_eq hs.symm)) hlt
 
 private theorem disj_in_out {V : Type} [Fintype V] {a : V → V → Bool} {u v : V}
     (huv : a u v = true)
