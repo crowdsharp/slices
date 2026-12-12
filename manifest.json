@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:07:31Z",
-  "manifest_sha256": "02246e8a97bd60bc3fa9d028ab1f8a53130baf9b19e0cb8cb10b6efe1e0d5626",
+  "generated_at": "2026-12-12T01:08:01Z",
+  "manifest_sha256": "0cce0d2531f5db0844d978998482c34adb106ca299cb0599dd03d2cacb1cbadb",
   "slice_count": 12218,
   "summit_slice_count": 2,
   "slices": {
@@ -99586,8 +99586,8 @@
       "notes": "Lean 4.19.0 certification of the locked CrowdSharp predicate."
     },
     "b24-hilbert10-pell-exponential-dioph": {
-      "rel_dir": "b2/b24-hilbert10-pell-exponential-dioph",
-      "sha256": "9e2221267666007973b698e67d42e32752675c6e4bb4c8514d53d5ed49d10108",
+      "rel_dir": "hi/b24-hilbert10-pell-exponential-dioph",
+      "sha256": "a2829d1d3c4ed99d24f45a90575396e1f5fc4696b836b9e1e6cc3950cee9228e",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -99597,13 +99597,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 103,
+      "line_count": 100,
       "source_kb": 7.49,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 91 to 88 lines (3745 to 3645 bytes). Refactors CrowdSharp record #30853 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-hilbert10-poonen-ring-of-integers": {
       "rel_dir": "b2/b24-hilbert10-poonen-ring-of-integers",
