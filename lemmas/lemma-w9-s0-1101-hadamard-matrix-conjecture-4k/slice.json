@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1101-hadamard-matrix-conjecture-4k",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3271 to 3150 bytes). Refactors CrowdSharp record #4948 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "85dc019432c39b311c51f709213797facae16c2ad177d9f77b43d0e9ed20ca28",
+  "proof_sha256": "47bac41ab99bfbc0d091f28faa909017f72dbc8c2c01e867aa8b88c8ce892164",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

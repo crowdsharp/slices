@@ -2,15 +2,15 @@
   "slug": "lemma-w13-multinom4-ge-1",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-multinom4-ge-1",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Uses the factorial formula for the central multinomial coefficient.",
+  "notes": "Simplified reusable proof from 58 to 54 lines (2469 to 2311 bytes). Refactors CrowdSharp record #1137 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "90384c864f20b79b936896f9a36b1281ec122913c412d7886de0976a75b035bd",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "6d6ede325292cf85060f9cf46b2bee95650a3421243ad2c8d054aad0a81d9061",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }
