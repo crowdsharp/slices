@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:32:05Z",
-  "manifest_sha256": "d6e2b1e0804bdb925faaef061868461abfb4e8845ee50155fa721e9447881d7a",
-  "slice_count": 12240,
+  "generated_at": "2026-12-12T01:34:44Z",
+  "manifest_sha256": "c6a5126b6ff9da49fc1b91e2b3b372e511b7057a95e3b2281e949b2fcfd5c537",
+  "slice_count": 12241,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -244804,6 +244804,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "An unconditional upper bound from the 16 Korselt candidates through 100000. A largest-prime-factor reduction and a primorial cap restrict the computation to short rows; Lean checks each structural search and the rational logarithm enclosure."
+    },
+    "b53-three-distance-steinhaus": {
+      "rel_dir": "th/b53-three-distance-steinhaus",
+      "sha256": "b51dfc26566ab2e362cd077ef3a6c4c58c3a1d12d18d9d2faf31d99cbb2013f5",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1538,
+      "source_kb": 84.76,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Adaptation of Dirk Kunert’s MIT-licensed uniform ThreeGap formalization to the exact CrowdSharp predicate. The embedded MIT notice retains attribution. Upstream: https://github.com/dkunert/three-gap-theorem-lean"
     }
   },
   "summit_slices": {
