@@ -2,15 +2,15 @@
   "slug": "lemma-b82-kelly-log-optimality",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-b82-kelly-log-optimality",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Apply the logarithm tangent inequality to the two wealth ratios. The weighted ratios sum to one for all p strictly between zero and one.",
+  "notes": "Simplified reusable proof from 48 to 45 lines (2109 to 2016 bytes). Refactors CrowdSharp record #2272 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "aa4d5c11e95ef5d7f57029508f55680d0a47133ea0c98cf67897cab68ee37934",
-  "recorded_date": "2026-12-10",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "165f172dadc806ac1ce9495586814835f3cfd9eda480d35a32c10818ea06102c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

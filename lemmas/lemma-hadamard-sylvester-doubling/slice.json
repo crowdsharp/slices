@@ -1,16 +1,16 @@
 {
   "slug": "lemma-hadamard-sylvester-doubling",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 48 to 44 lines (2155 to 2008 bytes). Refactors CrowdSharp record #320 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c0e302bcfc1139b66579a3d8d936b3decf5f7fd604cdb6d5abb089515db07c73",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "0ece84015c2af7e4afb8f415f0cb156e2a2e9cdc7bbf1cf9e8a2dfdfd864e754",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

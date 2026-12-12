@@ -1,8 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.HadamardMatrix
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FinCases
 
 namespace CrowdSharp.Lemmas
 

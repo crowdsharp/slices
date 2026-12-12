@@ -36,8 +36,7 @@ theorem target_lemma : admissible_tuple_prime_gap_reduction := by
     have hnext : Nat.nth Nat.Prime (m + 1) ≤ Nat.nth Nat.Prime k :=
       (Nat.nth_le_nth Nat.infinite_setOfPred_prime).mpr hmk
     refine ⟨m, hNm, (Nat.sub_le_sub_right hnext _).trans ?_⟩
-    rw [hk, hm, Nat.add_sub_add_left]
-    exact hdiam v hvH u huH
+    simpa only [hk, hm, Nat.add_sub_add_left] using hdiam v hvH u huH
   rcases lt_or_gt_of_ne hab with hab | hba
   · exact gap a b ha hb hab
   · exact gap b a hb ha hba

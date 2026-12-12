@@ -4,9 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_ore_hall_neighborhood_deficiency/ -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
 

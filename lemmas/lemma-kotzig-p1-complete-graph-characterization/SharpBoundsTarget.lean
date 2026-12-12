@@ -1,5 +1,4 @@
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.FinCases
 
 open scoped Classical

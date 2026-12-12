@@ -1,0 +1,17 @@
+{
+  "slug": "b65-busy-beaver-bb4-107",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "107",
+  "value_display": "107",
+  "notes": "Kernel checks the known 4-state shift champion 1RB1LB_1LA0LC_1RZ1LD_1RD0RA immediately before and at step 107, over the untouched locked transition system. The historical transition table is documented by bbchallenge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "21756bb7d0262ef29262411bdf4e45df72ab94df233c2cfbd9c8c4277f64f3f7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 107.0
+}
