@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:13:15Z",
-  "manifest_sha256": "f42792970d11467d8e1cdeb8eb3cc8ab44c110a6839d74e30f3b0c5d8d131dcd",
-  "slice_count": 12224,
+  "generated_at": "2026-12-12T01:14:18Z",
+  "manifest_sha256": "7c619dce680b3daa4049d8c8c7636260fdec32ed41767171856eeddce601d148",
+  "slice_count": 12229,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -244484,6 +244484,106 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b71-roots-of-unity-cube-sum": {
+      "rel_dir": "ro/b71-roots-of-unity-cube-sum",
+      "sha256": "1072aaf99a3da94460e088f147983272729efdceeefe327f0630c5b736ec3cac",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 5.89,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b75-linear-extensions-v-poset": {
+      "rel_dir": "li/b75-linear-extensions-v-poset",
+      "sha256": "b62f0f8e642dda1effa3f0c039b476db76ac8dc567f4b0f9e6ea6edd5f63ccfe",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.09,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b75-finite-posets-n3": {
+      "rel_dir": "fi/b75-finite-posets-n3",
+      "sha256": "9b7e3d3eea1c4d599578b7a13863718eaec4fbab4b56c781e78030f74aa06d25",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 125,
+      "source_kb": 8.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b75-galois-closure-idempotence": {
+      "rel_dir": "ga/b75-galois-closure-idempotence",
+      "sha256": "bf7ecc306a8cd484eae1d8619f42d42b3ddc3e5b5b57f3ecd77665bf0ec89bf4",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.38,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b71-rouche-dominance-margin": {
+      "rel_dir": "ro/b71-rouche-dominance-margin",
+      "sha256": "d12993ec66cec3acd4bef855aaff3da7e39550f411f21c6c9fdef391dc773c3c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.94,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
