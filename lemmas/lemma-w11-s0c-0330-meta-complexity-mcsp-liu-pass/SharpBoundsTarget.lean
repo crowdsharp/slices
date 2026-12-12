@@ -4,7 +4,6 @@
    Required Export:  theorem target_lemma : w11_s0c_0330_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w11-s0c-0330-meta-complexity-mcsp-liu-pass`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w11-s0c-0330-meta-complexity-mcsp-liu-pass/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0330-meta-complexity-mcsp-liu-pass",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 48 to 47 lines (2302 to 2246 bytes). Refactors CrowdSharp record #4674 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b4c2e9d8f7092100c988dc40f547ee56bac4052c57a56fa2ee2887cf1d6a4315",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "86bb4b75f585718fe79e791a380712f4758118dd800ddaea90ade438086bbe91",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "b52-enflo-distortion-q4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Sum the Hilbert quadrilateral inequality over antipodal pairs in two half-cubes, then recurse within each half. The squared antipodal distances are bounded by the sum of squared edges, so the locked hypotheses give L squared at least 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c764ab19df7fcf2d4555f3a2ad2a5b2f40689ea3ebf7e76a5ef1107f257b0019",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}
