@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:04:55Z",
-  "manifest_sha256": "13539dbb5bb726e1891e378b6bdeef8e80537b49a0cc7be531b754ec14c57b9d",
-  "slice_count": 12142,
+  "generated_at": "2026-12-12T00:06:35Z",
+  "manifest_sha256": "67b36f3e1cacbe1f82479c8e8df5c9e87744df6582bc72f06d8828385aa6e318",
+  "slice_count": 12147,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -133406,8 +133406,8 @@
       "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b35-pillai-2a-5b-nonunit-gap-3": {
-      "rel_dir": "b3/b35-pillai-2a-5b-nonunit-gap-3",
-      "sha256": "aabd38d17c76fd4158fa9e36e872610b4ba28947f84253d0f0debddd9bfae099",
+      "rel_dir": "pi/b35-pillai-2a-5b-nonunit-gap-3",
+      "sha256": "f9bff27984696db2d60023dfaa73681511f998bce9ecbccf8e476d06de7eb188",
       "value_exact": "3",
       "value_float": 3.0,
       "value_display": "3",
@@ -133417,13 +133417,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 120,
-      "source_kb": 8.3,
+      "line_count": 119,
+      "source_kb": 8.23,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Same exact bound with a shorter independent standalone proof: 108 source lines versus 113. Local trust-zero build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 108 to 107 lines (4451 to 4409 bytes). Refactors CrowdSharp record #30153 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b35-pillai-3a-5b-min-gap-2": {
       "rel_dir": "b3/b35-pillai-3a-5b-min-gap-2",
@@ -215147,7 +215147,7 @@
     },
     "srg-lambda1-mu2-verified-order-max": {
       "rel_dir": "sr/srg-lambda1-mu2-verified-order-max",
-      "sha256": "c0b585c548baf459691a4fe805f935a6345082ff0990f9aeaf6d13b1decd9f6f",
+      "sha256": "74964b45da0e6f0eab1089af0e6b1c8948331aaebe4f4076d8542d3181426c9c",
       "value_exact": "243",
       "value_float": 243.0,
       "value_display": "243",
@@ -215157,13 +215157,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 120,
-      "source_kb": 8.69,
+      "line_count": 117,
+      "source_kb": 8.82,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 243 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 108 to 105 lines (5040 to 5006 bytes). Refactors CrowdSharp record #30803 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "stanley-wilf-231-catalan-growth-base": {
       "rel_dir": "st/stanley-wilf-231-catalan-growth-base",
@@ -242839,6 +242839,106 @@
       "lean_file_count": 2,
       "line_count": 84,
       "source_kb": 7.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-leibniz-pi4-tail": {
+      "rel_dir": "le/b55-leibniz-pi4-tail",
+      "sha256": "52aa1f9463b6de09c0f4e6607dda674040780103bc0cd4c0b0c78b4d74ae96b5",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 66,
+      "source_kb": 6.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-apery-zeta3-lower": {
+      "rel_dir": "ap/b55-apery-zeta3-lower",
+      "sha256": "63c91b435eefb86ef1ec0163e16f23849015cbb657ec4007a1ef57aaa616bae1",
+      "value_exact": "12020563/10000000",
+      "value_float": 1.2020563,
+      "value_display": "1.20206 (12020563/10000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 101,
+      "source_kb": 7.9,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-catalan-g-upper": {
+      "rel_dir": "ca/b55-catalan-g-upper",
+      "sha256": "36b4d20de1cb6d233640afa86f094c2b69e2dadaa926184593721fe4120cbae1",
+      "value_exact": "4579829/5000000",
+      "value_float": 0.9159658,
+      "value_display": "0.91597 (9159658/10000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 8.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-catalan-g-lower": {
+      "rel_dir": "ca/b55-catalan-g-lower",
+      "sha256": "c10caf90b3632010e2c12663b621a98c787c297379f984cabf9fc1138e34570a",
+      "value_exact": "91596539/100000000",
+      "value_float": 0.91596539,
+      "value_display": "0.91597 (91596539/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 8.83,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-apery-zeta3-upper": {
+      "rel_dir": "ap/b55-apery-zeta3-upper",
+      "sha256": "2826906d50f610010923e60416ccec8b39128ec357b0f0fcbb321d3f125022bd",
+      "value_exact": "24041139/20000000",
+      "value_float": 1.20205695,
+      "value_display": "1.20206 (120205695/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 149,
+      "source_kb": 9.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
