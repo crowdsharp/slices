@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:02:56Z",
-  "manifest_sha256": "3869d94276ccb55813a4c94f56b8e9699017d94c81a72007840329afa7cf5a90",
-  "slice_count": 12241,
+  "generated_at": "2026-12-12T02:07:29Z",
+  "manifest_sha256": "849e7e93bed74a1daa44ae9c47787c5d8b86929b13897198b6377a212d4a9b49",
+  "slice_count": 12262,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -157806,8 +157806,8 @@
       "notes": "Simplified reusable proof from 107 to 106 lines (4822 to 4790 bytes). Refactors CrowdSharp record #30197 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-lemoine-min-reps-odd-11-to-201": {
-      "rel_dir": "b4/b42-lemoine-min-reps-odd-11-to-201",
-      "sha256": "75eff7abd59dfdffd05f44f3294570b21e10c5798b6b025c2fa5eb9cb42ad6b2",
+      "rel_dir": "le/b42-lemoine-min-reps-odd-11-to-201",
+      "sha256": "4632944243045aebc6410bd94e0956c0fa1f5d033e79a8e3f8a5a787bc5cc8d2",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -157817,13 +157817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 104,
-      "source_kb": 8.03,
+      "line_count": 103,
+      "source_kb": 8.01,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "The structural checker certifies two distinct prime witnesses for each odd input from 11 through 201."
+      "notes": "Simplified reusable proof from 92 to 91 lines (4210 to 4178 bytes). Refactors CrowdSharp record #30189 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-liouville-sum-peak-le-200": {
       "rel_dir": "b4/b42-liouville-sum-peak-le-200",
@@ -161086,8 +161086,8 @@
       "notes": "Proved the locked predicate at 20258 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b46-lemoine-strictly-odd-primes-count-11-to-501": {
-      "rel_dir": "b4/b46-lemoine-strictly-odd-primes-count-11-to-501",
-      "sha256": "947e714d8af2c001cf6254cdf5148015f4f5af8498c5e900029120ed66eb821c",
+      "rel_dir": "le/b46-lemoine-strictly-odd-primes-count-11-to-501",
+      "sha256": "b8c9f7f58b47e62093a37b16d236bcc5e73ddbaffbaced5575b6a2e06cc2bb16",
       "value_exact": "246",
       "value_float": 246.0,
       "value_display": "246",
@@ -161097,13 +161097,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 109,
-      "source_kb": 8.21,
+      "line_count": 108,
+      "source_kb": 8.19,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "The structural checker finds odd prime witnesses for all 246 inputs in the locked range."
+      "notes": "Simplified reusable proof from 97 to 96 lines (4375 to 4343 bytes). Refactors CrowdSharp record #30195 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-lemoine-unique-representation-count-odd-le-501": {
       "rel_dir": "le/b46-lemoine-unique-representation-count-odd-le-501",
@@ -244824,6 +244824,426 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Adaptation of Dirk Kunert’s MIT-licensed uniform ThreeGap formalization to the exact CrowdSharp predicate. The embedded MIT notice retains attribution. Upstream: https://github.com/dkunert/three-gap-theorem-lean"
+    },
+    "b23-ternary-goldbach-singular-lower": {
+      "rel_dir": "te/b23-ternary-goldbach-singular-lower",
+      "sha256": "2e3871552b74d2ff6ff777d21e9c5a17c046f62fd57581bd4b2abd8c82d08aee",
+      "value_exact": "132032129/100000000",
+      "value_float": 1.32032129,
+      "value_display": "1.32032 (132032129/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 2513,
+      "source_kb": 387.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Unconditional lower bound for the exact mixed Euler-product limit. A certified integer-rounded prefix through 144000 and a mod-6 telescoping tail bound give 1.32032129. Lean proves both limits directly by monotone convergence."
+    },
+    "b68-schatten-tr-frob-2x2": {
+      "rel_dir": "sc/b68-schatten-tr-frob-2x2",
+      "sha256": "8cfac866dcee102967eaca1483a50301fa0766ebf5f3c3dc170bd0b40ec64095",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.89,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The difference is (a − d)² + 2 b² + 2 c²."
+    },
+    "b68-clarkson-l4-uniform-convex": {
+      "rel_dir": "cl/b68-clarkson-l4-uniform-convex",
+      "sha256": "f0a3e83bce71f55e5e73b150f9b3e80df097cf0308c1259c17c9a0fedeab2be1",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.94,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Expand the fourth powers and use the square of a² − b²."
+    },
+    "b68-cstar-identity-scalar": {
+      "rel_dir": "cs/b68-cstar-identity-scalar",
+      "sha256": "87b6bbc2c39642122a238f2f57ad746ae00269522e7d1797e5693cf907f630d6",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 4.98,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Split according to the larger absolute value and use the square of that entry."
+    },
+    "b68-holder-finite-l2": {
+      "rel_dir": "ho/b68-holder-finite-l2",
+      "sha256": "2c69d26d05fa556e394b8a5a0e714105ac3685afd8d20cb457453caf486645cb",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply Finset Cauchy–Schwarz directly to the two coordinate functions."
+    },
+    "b68-hilbert-parallelogram-law": {
+      "rel_dir": "hi/b68-hilbert-parallelogram-law",
+      "sha256": "62885736ea6d7f78e0f276d3d0498e692bb269fee2896bf2a625dc7950c8eada",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.04,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the scalar parallelogram identity over the coordinates."
+    },
+    "b68-frobenius-submultiplicative-2x2": {
+      "rel_dir": "fr/b68-frobenius-submultiplicative-2x2",
+      "sha256": "56cfcc9db385347ddf648ec8adfd8d9b23b3febc5493a254fbb7ce973856c421",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.54,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply the two-coordinate Cauchy–Schwarz inequality to each matrix entry and factor the sum."
+    },
+    "b68-hilbert-double-series-2x2": {
+      "rel_dir": "hi/b68-hilbert-double-series-2x2",
+      "sha256": "63b5c8b9c682e4e810169a746102c5d07903a3bb44b4d308b7eef54ece030af6",
+      "value_exact": "158449/125000",
+      "value_float": 1.267592,
+      "value_display": "1.26759 (158449/125000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 76,
+      "source_kb": 6.71,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "A rational upper bound at the advertised precision follows by completing the square for the positive semidefinite difference C²I − H²."
+    },
+    "b68-dominated-convergence-finite": {
+      "rel_dir": "do/b68-dominated-convergence-finite",
+      "sha256": "5f947bed95a32ce410cc4fedfec91f658c5964b3de57140696bf48b84909371c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.05,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Combine the triangle inequality for a finite sum with pointwise domination."
+    },
+    "b68-apollonius-median-hilbert": {
+      "rel_dir": "ap/b68-apollonius-median-hilbert",
+      "sha256": "bffd19c7fbf878f4e5dd97897c0c8aff610bb73d405e789f2c8a0474c40cf5cf",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.06,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the scalar median identity over all coordinates."
+    },
+    "b68-total-variation-signed-measure": {
+      "rel_dir": "to/b68-total-variation-signed-measure",
+      "sha256": "da142b2aa936d2abbfeb7e44b1854a3e4f6f6ebacc6a20c077f69f53dcd426c2",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.09,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the coordinatewise triangle inequalities for the absolute value."
+    },
+    "b68-young-ineq-p4-q43": {
+      "rel_dir": "yo/b68-young-ineq-p4-q43",
+      "sha256": "77a75368f40eadedf1507e525f3f5325bd9fb1c434e34a77589703d8021ca669",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.19,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Specialize Young’s inequality to the conjugate exponents 4 and 4/3."
+    },
+    "b68-lp-prob-l1-l2": {
+      "rel_dir": "lp/b68-lp-prob-l1-l2",
+      "sha256": "1ed73fba4d096f49d76f66b4600af04e8f85d6ab794d88ceff285d0ba3fa3488",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52,
+      "source_kb": 5.53,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply finite Cauchy–Schwarz to absolute values and the constant function 1, then normalize by n."
+    },
+    "b68-spectral-radius-le-frob": {
+      "rel_dir": "sp/b68-spectral-radius-le-frob",
+      "sha256": "71a138fc7780e5a3cb0c38938ab926394b7dd648f48c5db6922d78a04d94bfe1",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.59,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the two row Cauchy–Schwarz estimates and cancel the positive squared eigenvector length."
+    },
+    "b68-minkowski-l2-triangle": {
+      "rel_dir": "mi/b68-minkowski-l2-triangle",
+      "sha256": "2b0cd035eb817aa137d012a22e87d3fcf69bdfe8fbbecb29279e5ecaa7d7ec8f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 58,
+      "source_kb": 5.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Expand the squared norm and bound the cross term by finite Cauchy–Schwarz."
+    },
+    "b68-gershgorin-2x2-bound": {
+      "rel_dir": "ge/b68-gershgorin-2x2-bound",
+      "sha256": "c677a712c87e7e1ad794fd8f81c696a76740b35c8abefc2070c96293c0c7dfc8",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 66,
+      "source_kb": 6.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Use the eigenvector coordinate of greatest absolute value to pick the controlling row."
+    },
+    "b68-power-mean-m2-m4-n2": {
+      "rel_dir": "po/b68-power-mean-m2-m4-n2",
+      "sha256": "a1f63d4b117f32f1cb21547ca3efcf5fd1fab112ad107d5ecf78f7651a2c7a47",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.91,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Expand and use the nonnegative square of a² − b²."
+    },
+    "b68-l1-midpoint-convexity": {
+      "rel_dir": "l1/b68-l1-midpoint-convexity",
+      "sha256": "5006dc08fcb56d15ff00cf8e7c41c24043ee976b5bca448f5eba662fc7cf8f09",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.97,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply the absolute-value triangle inequality and divide by 2."
+    },
+    "b68-power-mean-m1-m2-n3": {
+      "rel_dir": "po/b68-power-mean-m1-m2-n3",
+      "sha256": "662999d030fb283dc25ad85ef4e3f519f79dc62153f24f3eae04a06202e45014",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.03,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The difference after squaring is proportional to the sum of the three squared pairwise differences."
+    },
+    "b68-operator-norm-diag-2x2": {
+      "rel_dir": "op/b68-operator-norm-diag-2x2",
+      "sha256": "f4cc86ff1afaba3eef54a4c6dab21586fbcd90da6055d5918908677758cc1da0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 61,
+      "source_kb": 5.76,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Bound each squared diagonal entry by the square of their maximum absolute value."
+    },
+    "b68-convex-hull-lip-bound": {
+      "rel_dir": "co/b68-convex-hull-lip-bound",
+      "sha256": "48c618cd2b2990272634af50cca3be0a41ae189824734f2ffeecef8fe220d29d",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 72,
+      "source_kb": 6.45,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Expand the squared norm of the convex combination and bound all three terms by the square of the larger radius."
     }
   },
   "summit_slices": {
