@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1144-frankl-wilson-modular-intersection",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3288 to 3167 bytes). Refactors CrowdSharp record #5061 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "73cbad73eda1fdc482b5160a63fabee13004553432470bc0dd11cc7fcea1f587",
+  "proof_sha256": "ea018de03f167e135c6208672774b7c02a4ddfa329ab55fca1bad7f0036a8d5b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -5,7 +5,7 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w11-s0c-0095-dirichlet-divisor`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w11-s0c-0095-dirichlet-divisor/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
 
 /- @donor: weighted-product-and-difference-telescopes | Weighted product and second-difference sums over arbitrary natural ranges -/
@@ -51,9 +51,8 @@ def w11_s0c_0095_spec : Prop :=
     (∑ j ∈ Finset.range N, ((10 : ℝ) * ((A (j + 1) - A j) * B (j + 1) + A j * (B (j + 1) - B j)) + (4 : ℝ) * (A (j + 1) - A j))) =
       (10 : ℝ) * (A N * B N - A 0 * B 0) + (4 : ℝ) * (A N - A 0)
 
-theorem target_lemma : w11_s0c_0095_spec := by
-  intro N A B
-  exact crowdsharp_weighted_product_telescope N A B 10 4
+theorem target_lemma : w11_s0c_0095_spec :=
+  fun N A B => crowdsharp_weighted_product_telescope N A B 10 4
 
 #print axioms target_lemma
 

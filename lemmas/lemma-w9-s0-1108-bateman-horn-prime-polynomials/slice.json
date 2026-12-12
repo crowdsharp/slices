@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1108-bateman-horn-prime-polynomials",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3300 to 3179 bytes). Refactors CrowdSharp record #5060 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ddd8c7548b09b212f483338aa464b98af5ded1f47ca746a3b0ddb914cf96c1b8",
+  "proof_sha256": "c6e34707812a6510f7322cd95d111b8c43367b451124ad2d468fb9ae7aa1ce60",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

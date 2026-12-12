@@ -1,32 +1,114 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.InformationTheory.Hamming
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Card
 
-set_option maxHeartbeats 400000
+open scoped BigOperators
 
-/- CrowdSharp Grand Problem Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Target:    SharpBounds.target_conjecture : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_theorem : target_conjecture := ... (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/summits/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/summits/summit-plotkin-griesmer-coding-converses/ (exclude .lake/) -/
+/- @donor: singleton-by-coordinate-restriction | A code with minimum Hamming distance d injects into any prefix of length n+1-d -/
+section CrowdSharpDonor
 
+theorem hamming_singleton_bound {α : Type*} [DecidableEq α] [Fintype α]
+    {n d : ℕ} (C : Finset (Fin n → α)) (hd : 1 ≤ d) (hdn : d ≤ n+1)
+    (hsep : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ hammingDist x y) :
+    C.card ≤ Fintype.card α ^ (n+1-d) := by
+  classical
+  let k := n+1-d
+  have hkn : k ≤ n := by dsimp [k]; omega
+  let emb : Fin k ↪ Fin n := Fin.castLEEmb hkn
+  let restrict (x : Fin n → α) : Fin k → α := fun i => x (emb i)
+  let kept : Finset (Fin n) := Finset.univ.map emb
+  have hkept : kept.card = k := by simp [kept]
+  have hinj : Set.InjOn restrict ↑C := by
+    intro x hx y hy heq
+    by_contra hxy
+    have hdist := hsep x hx y hy hxy
+    have hsub : Finset.univ.filter (fun i => x i ≠ y i) ⊆ keptᶜ := by
+      intro i hi
+      rw [Finset.mem_compl]
+      rintro hmem
+      obtain ⟨j,_,rfl⟩ := Finset.mem_map.mp hmem
+      exact (Finset.mem_filter.mp hi).2 (congrFun heq j)
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_compl, Fintype.card_fin, hkept] at hle
+    change d ≤ (Finset.univ.filter (fun i => x i ≠ y i)).card at hdist
+    have hlt : n-k < d := by dsimp [k]; omega
+    exact (not_le_of_gt (hle.trans_lt hlt)) hdist
+  calc
+    C.card = (C.image restrict).card := (Finset.card_image_of_injOn hinj).symm
+    _ ≤ Fintype.card (Fin k → α) := Finset.card_le_univ _
+    _ = _ := Fintype.card_pi_const α k
+
+example : (∅ : Finset (Fin 2 → Bool)).card ≤ Fintype.card Bool ^ (2+1-2) :=
+  hamming_singleton_bound ∅ (by decide) (by decide) (by simp)
+end CrowdSharpDonor
+/- @end_donor -/
+
+private theorem mismatch_coordinate_sum {n : ℕ} (C : Finset (Fin n → Bool)) (i : Fin n) :
+    2 * (∑ x ∈ C, ∑ y ∈ C, if x i ≠ y i then (1 : ℕ) else 0) ≤ C.card^2 := by
+  classical
+  let z := C.filter (fun x => x i = false)
+  let o := C.filter (fun x => x i = true)
+  have hcard : z.card + o.card = C.card := by
+    simpa [z,o] using C.card_filter_add_card_filter_not (fun x => x i = false)
+  have hrow (x : Fin n → Bool) : (∑ y ∈ C, if x i ≠ y i then (1 : ℕ) else 0) =
+      if x i = false then o.card else z.card := by
+    rw [← Finset.card_filter]
+    cases x i <;> simp [z,o]
+  have ho (x : Fin n → Bool) : (¬ x i = false) ↔ x i = true := by cases x i <;> decide
+  simp_rw [hrow, Finset.sum_ite, ho]
+  simp only [Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
+  change 2 * (z.card * o.card + o.card * z.card) ≤ C.card^2
+  rw [← hcard]
+  have hsq := sq_nonneg ((z.card : ℤ) - (o.card : ℤ))
+  exact_mod_cast (show 2 * ((z.card : ℤ)*o.card + (o.card : ℤ)*z.card) ≤
+    ((z.card : ℤ) + o.card)^2 by nlinarith only [hsq])
+
+theorem binary_plotkin_bound {n d : ℕ} (C : Finset (Fin n → Bool)) (hdn : n < 2*d)
+    (hsep : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ hammingDist x y) :
+    C.card * (2*d-n) ≤ 2*d := by
+  classical
+  let m := C.card
+  by_cases hm : m = 0
+  · exact (show m * (2*d-n) ≤ 2*d by simp [hm])
+  have hm' : 1 ≤ m := Nat.one_le_iff_ne_zero.mpr hm
+  have lower : m * (m-1) * d ≤ ∑ x ∈ C, ∑ y ∈ C, hammingDist x y := by
+    calc
+      _ = ∑ _x ∈ C, (m-1)*d := by simp [m,mul_assoc]
+      _ ≤ _ := by
+        apply Finset.sum_le_sum
+        intro x hx
+        rw [← Finset.sum_erase_add _ _ hx, hammingDist_self, add_zero]
+        calc
+          _ = ∑ _y ∈ C.erase x, d := by simp [Finset.card_erase_of_mem hx,m]
+          _ ≤ _ := Finset.sum_le_sum fun y hy =>
+            hsep x hx y (Finset.mem_of_mem_erase hy) (Finset.ne_of_mem_erase hy).symm
+  have hsum : (∑ x ∈ C, ∑ y ∈ C, hammingDist x y) =
+      ∑ i : Fin n, ∑ x ∈ C, ∑ y ∈ C, if x i ≠ y i then (1 : ℕ) else 0 := by
+    simp only [hammingDist, Finset.card_filter]
+    calc
+      _ = ∑ x ∈ C, ∑ i : Fin n, ∑ y ∈ C, if x i ≠ y i then (1 : ℕ) else 0 :=
+        Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  have upper : 2 * (∑ x ∈ C, ∑ y ∈ C, hammingDist x y) ≤ n*m^2 := by
+    rw [hsum, Finset.mul_sum]
+    calc
+      _ ≤ ∑ _i : Fin n, m^2 := Finset.sum_le_sum fun i _ => mismatch_coordinate_sum C i
+      _ = _ := by simp
+  have hint : (2:ℤ) * (↑m * (↑m - 1) * ↑d) ≤ (↑n : ℤ) * ↑m^2 := by
+    exact_mod_cast (Nat.mul_le_mul_left 2 lower).trans upper
+  have hfinal : (m:ℤ) * (2*(d:ℤ) - n) ≤ 2*(d:ℤ) := by
+    apply (mul_le_mul_iff_right₀ (by exact_mod_cast hm' : (0 : ℤ) < m)).mp
+    nlinarith only [hint]
+  change m * (2*d-n) ≤ 2*d
+  have hsub : ((2*d-n : ℕ) : ℤ) = 2*(d:ℤ)-n := by
+    rw [Nat.cast_sub hdn.le, Nat.cast_mul, Nat.cast_ofNat]
+  exact_mod_cast (show (m:ℤ)*((2*d-n : ℕ):ℤ) ≤ ((2*d : ℕ):ℤ) by
+    simpa only [hsub,Nat.cast_mul,Nat.cast_ofNat] using hfinal)
 
 namespace SharpBounds
 
-/-- Grand Problem Specification — Plotkin & q-ary Singleton Coding Converse Bounds (`summit-plotkin-griesmer-coding-converses`):
-    (1) Every binary code `C ⊆ {false, true}^n` with minimum Hamming distance `d` in the Plotkin regime `n < 2d`
-        satisfies `|C| * (2d - n) ≤ 2d`; AND
-    (2) Every `q`-ary code `C ⊆ (Fin n → Fin q)` (`q ≥ 1`, `1 ≤ d ≤ n + 1`) with minimum Hamming distance `≥ d`
-        satisfies `|C| ≤ q ^ (n + 1 - d)`.
-    Export required in `SharpBoundsTarget.lean`:
-      `theorem target_theorem : target_conjecture := ...`
-    using standard Lean 4 axioms only (`--trust=0`, `0 sorry`, `leanprover/lean4:v4.36.0`). -/
 def target_conjecture : Prop :=
   (∀ (n d : ℕ) (C : Finset (Fin n → Bool)),
     n < 2 * d →
@@ -37,95 +119,11 @@ def target_conjecture : Prop :=
     (∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card) →
     C.card ≤ q ^ (n + 1 - d))
 
-private def Hamming {n : ℕ} (u v : Fin n → Bool) : ℕ :=
-  (Finset.univ.filter (fun i => u i ≠ v i)).card
-
-private def character (b : Bool) : ℤ := if b then -1 else 1
-
-private theorem pair_moment {n : ℕ} (u v : Fin n → Bool) :
-    (n : ℤ) - 2 * (Hamming u v : ℤ) = ∑ i : Fin n, character (u i) * character (v i) := by
-  have h (i : Fin n) : character (u i) * character (v i) =
-      1 - 2 * (if u i ≠ v i then 1 else 0) := by
-    cases u i <;> cases v i <;> decide
-  simp only [h, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_boole,
-    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one, Hamming]
-
-private theorem square_moment {n : ℕ} (Code : Finset (Fin n → Bool)) :
-    (∑ u ∈ Code, ∑ v ∈ Code, ((n : ℤ) - 2 * (Hamming u v : ℤ))) =
-      ∑ i : Fin n, (∑ u ∈ Code, character (u i)) ^ 2 := by
-  simp only [pair_moment]
-  calc
-    _ = ∑ u ∈ Code, ∑ i : Fin n, ∑ v ∈ Code, character (u i) * character (v i) :=
-      Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
-    _ = ∑ i : Fin n, ∑ u ∈ Code, ∑ v ∈ Code, character (u i) * character (v i) :=
-      Finset.sum_comm
-    _ = _ := by simp only [← Finset.mul_sum, ← Finset.sum_mul, pow_two]
-
-/-- Binary Plotkin bound, from the square of the signed column sums. -/
-theorem plotkin_binary (n d : ℕ) (C : Finset (Fin n → Bool)) (hn : n < 2 * d)
-    (h : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card) :
-    C.card * (2*d-n) ≤ 2*d := by
-  classical
-  let m := (2*d-n : ℕ)
-  have hm : (m:ℤ) = 2*(d:ℤ) - n := by
-    simp only [m, Nat.cast_sub (by omega : n ≤ 2 * d), Nat.cast_mul, Nat.cast_ofNat]
-  have hnn : 0 ≤ (∑ u ∈ C, ∑ v ∈ C, ((n:ℤ)-2*(Hamming u v:ℤ))) := by
-    rw [square_moment]
-    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hrow (u : Fin n → Bool) (hu : u ∈ C) :
-      (∑ v ∈ C, ((n:ℤ)-2*(Hamming u v:ℤ))) ≤ 2*(d:ℤ)-(C.card:ℤ)*(m:ℤ) := by
-    calc
-      _ ≤ ∑ v ∈ C, ((if v=u then 2*(d:ℤ) else 0)-(m:ℤ)) := by
-        apply Finset.sum_le_sum
-        intro v hv
-        by_cases he : v = u
-        · subst v
-          simp [Hamming, hm]
-        · have hd : d ≤ Hamming u v := h u hu v hv (Ne.symm he)
-          simp only [ite_eq_right he]
-          omega
-      _ = _ := by simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq',hu,ite_true,
-        Finset.sum_const,nsmul_eq_mul]
-  have ht := hnn.trans (Finset.sum_le_sum hrow)
-  rw [Finset.sum_const,nsmul_eq_mul] at ht
-  by_cases hc : C.card=0
-  · simp only [hc,zero_mul,Nat.zero_le]
-  · have hb := nonneg_of_mul_nonneg_right ht (by omega : (0:ℤ) < C.card)
-    exact_mod_cast sub_nonneg.mp hb
-
-
-/-- Puncturing d-1 coordinates is injective for every code of minimum distance d. -/
-theorem singleton_qary (q n d : ℕ) (C : Finset (Fin n → Fin q)) (_hq : 1 ≤ q)
-    (hd : 1 ≤ d) (hdn : d ≤ n+1)
-    (h : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card) :
-    C.card ≤ q^(n+1-d) := by
-  classical
-  let m := n+1-d
-  have hm : m ≤ n := by omega
-  let f (u : Fin n → Fin q) (i : Fin m) := u (Fin.castLE hm i)
-  have hi : Set.InjOn f (C : Set (Fin n → Fin q)) := by
-    intro u hu v hv he
-    by_contra hn
-    have hdist := h u hu v hv hn
-    have hs : (Finset.univ.filter (fun i : Fin n => u i ≠ v i)) ⊆
-        (Finset.univ.filter (fun i : Fin n => ¬ (i : ℕ) < m)) := by
-      intro i hit
-      refine Finset.mem_filter.mpr ⟨Finset.mem_univ i,fun hi => ?_⟩
-      exact (Finset.mem_filter.mp hit).2 (congrFun he ⟨i.val,hi⟩)
-    have hc := Finset.card_le_card hs
-    have hlt : (Finset.univ.filter (fun i : Fin n => (i : ℕ) < m)).card = m := by
-      rw [Fin.card_filter_val_lt,Nat.min_eq_right hm]
-    have hp := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin n))) (p := fun i => (i : ℕ) < m)
-    rw [hlt,Finset.card_univ,Fintype.card_fin] at hp
-    dsimp only [m] at hp hc
-    omega
-  have hu := (C.image f).card_le_univ
-  rwa [Finset.card_image_of_injOn hi,Fintype.card_fun,Fintype.card_fin,Fintype.card_fin] at hu
-
-theorem target_theorem : target_conjecture :=
-  ⟨plotkin_binary, singleton_qary⟩
+theorem target_theorem : target_conjecture := by
+  refine ⟨fun n d C hdn hsep => binary_plotkin_bound C hdn hsep, ?_⟩
+  intro q n d C _ hd hdn hsep
+  simpa only [Fintype.card_fin] using hamming_singleton_bound C hd hdn hsep
 
 end SharpBounds
 
-set_option pp.fullNames true in
 #print axioms SharpBounds.target_theorem

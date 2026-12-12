@@ -44,9 +44,8 @@ private theorem staircase_card {n : ℕ} (A : Fin n → Fin n → Bool)
     · exact (hA ⟨s, r, d, c, hl, by change d.val < c.val; omega, hq', hp'⟩).elim
   simpa only [Finset.card_univ, Fintype.card_fin] using hcard
 
-theorem target_lemma : lemma_furedi_hajnal_i2_staircase_bound_spec := by
-  intro n _ A hA
-  exact staircase_card A hA
+theorem target_lemma : lemma_furedi_hajnal_i2_staircase_bound_spec :=
+  fun _ _ A hA => staircase_card A hA
 
 end CrowdSharp.Lemmas
 

@@ -4,9 +4,8 @@
    Required Export:  theorem target_lemma : w9_s0_1108_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w9-s0-1108-bateman-horn-prime-polynomials`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w9-s0-1108-bateman-horn-prime-polynomials/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /-!
   CrowdSharp Wildcard Donor `affine-weight-finite-cauchy` (verified_donor, reused 3x)

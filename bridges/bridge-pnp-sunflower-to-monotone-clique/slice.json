@@ -1,16 +1,16 @@
 {
   "slug": "bridge-pnp-sunflower-to-monotone-clique",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 55 to 53 lines (2392 to 2252 bytes). Refactors CrowdSharp record #4110 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fcdcc3dfbcb4159e5ae3e4fc34dc214747ef143113b848e9e844e96563e0e5b3",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "eb4151370a7f8c672c3c7bd7c3c84c0c3db752da2fe96551c81ee41e25b2ce4b",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

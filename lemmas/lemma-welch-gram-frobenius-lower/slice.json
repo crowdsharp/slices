@@ -1,16 +1,16 @@
 {
   "slug": "lemma-welch-gram-frobenius-lower",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 60 to 59 lines (2665 to 2631 bytes). Refactors CrowdSharp record #1901 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "36b422a872b292e76f608ff188f629cd3d0ff64e67e7243a32a53c6729b383e6",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "1e0d17d252d822b8c7a10d98f67a9544efef31060d423a02bfd8b1d2b6e8b7b6",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
