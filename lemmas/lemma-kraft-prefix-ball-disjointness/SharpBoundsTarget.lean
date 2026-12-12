@@ -8,10 +8,6 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.BigOperators
 
 open scoped Classical
@@ -59,9 +55,7 @@ private theorem kraftNat (M L : ℕ) (ℓ : Fin M → ℕ) (code : ∀ i : Fin M
   simpa only [Fintype.card_sigma, Fintype.card_fun, Fintype.card_fin, Fintype.card_bool] using
     Fintype.card_le_of_injective encode hInj
 
-theorem target_lemma : lemma_kraft_prefix_ball_disjointness_spec := by
-  intro M L ℓ code hL hP
-  exact kraftNat M L ℓ code hL hP
+theorem target_lemma : lemma_kraft_prefix_ball_disjointness_spec := kraftNat
 
 #print axioms target_lemma
 

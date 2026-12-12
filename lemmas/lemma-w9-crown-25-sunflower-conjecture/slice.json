@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-crown-25-sunflower-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3200 to 3149 bytes). Refactors CrowdSharp record #4623 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c9a1762af7532b6d9ca9958d9f6e1c4af6c5d01acbbaaa6f8c194063e989c6fb",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "221b30cc6edc94767f7247d12503290d106e8aefc6c56bd354a84e585edb62c8",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
