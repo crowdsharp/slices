@@ -4,11 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_kelly_numeraire_sufficiency_gibbs/ -/
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 
@@ -35,7 +30,9 @@ private theorem ratio (S d : ℕ) (p : Fin S → ℝ) (R : Fin S → Fin d → �
       apply Finset.sum_congr rfl
       intro s _
       rw [div_eq_mul_inv,Finset.sum_mul,Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun j _ => by ring)
+      exact Finset.sum_congr rfl (fun j _ => by
+        simp only [div_eq_mul_inv]
+        ac_rfl)
     _ = ∑ j : Fin d, w j*(∑ s : Fin S, p s*(R s j/v s)) := by
       rw [Finset.sum_comm]
       simp only [Finset.mul_sum]
@@ -45,13 +42,9 @@ private theorem ratio (S d : ℕ) (p : Fin S → ℝ) (R : Fin S → Fin d → �
 
 private theorem wealth_pos (d : ℕ) (w a : Fin d → ℝ) (hw : ∀ j,0≤w j) (ha : ∀ j,0<a j)
     (hs : ∑ j : Fin d, w j=1) : 0 < ∑ j : Fin d, w j*a j := by
-  have hx : ∃ j, 0<w j := by
-    by_contra! h
-    have hz : ∀ j, w j=0 := fun j => le_antisymm (h j) (hw j)
-    simp [hz] at hs
-  obtain ⟨j,hj⟩ := hx
-  exact Finset.sum_pos' (fun i _ => mul_nonneg (hw i) (ha i).le)
-    ⟨j,Finset.mem_univ _,mul_pos hj (ha j)⟩
+  have hpositive : 0 < ∑ j, w j := hs.symm ▸ zero_lt_one
+  obtain ⟨j, hj, hpos⟩ := (Finset.sum_pos_iff_of_nonneg (fun j _ => hw j)).mp hpositive
+  exact Finset.sum_pos' (fun i _ => mul_nonneg (hw i) (ha i).le) ⟨j, hj, mul_pos hpos (ha j)⟩
 
 theorem target_lemma : lemma_kelly_numeraire_sufficiency_gibbs_spec := by
   intro S d p R w_star w hS hd hp h_sum hR hw hstar hw₀ hr

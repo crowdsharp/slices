@@ -31,8 +31,8 @@ private theorem constructCoupling (n : ℕ) (P Q : Fin n → ℝ)
   have hl i : 0≤l i := sub_nonneg.mpr (min_le_left _ _)
   have hr i : 0≤r i := sub_nonneg.mpr (min_le_right _ _)
   have hm i : 0≤m i := le_min (h i).1 (h i).2
-  have hL : L = 1-∑ i, m i := by simp [L,l,Finset.sum_sub_distrib,pSum]
-  have hR : (∑ i, r i) = L := by simp [hL,r,Finset.sum_sub_distrib,qSum]
+  have hL : L = 1-∑ i, m i := by simp only [L, l, Finset.sum_sub_distrib, pSum]
+  have hR : (∑ i, r i) = L := by simp only [hL, r, Finset.sum_sub_distrib, qSum]
   have hL0 : 0≤L := Finset.sum_nonneg fun i _ => hl i
   have cancel {x : ℝ} (hx : 0≤x) (hxl : x≤L) : x*L/L=x := by
     by_cases he : L=0
@@ -56,16 +56,13 @@ private theorem constructCoupling (n : ℕ) (P Q : Fin n → ℝ)
     rw [mul_comm L,cancel (hr j) (hxr j)]
     simp [r]
   · have hab i : |P i-Q i|=P i+Q i-2*m i := by
-      rcases le_total (P i) (Q i) with he|he
-      · rw [abs_of_nonpos (sub_nonpos.mpr he),show m i=P i from min_eq_left he]
-        ring
-      · rw [abs_of_nonneg (sub_nonneg.mpr he),show m i=Q i from min_eq_right he]
-        ring
+      rw [← max_sub_min_eq_abs, max_comm (Q i) (P i), min_comm (Q i) (P i),
+        ← max_add_min (P i) (Q i)]
+      simp only [m, two_mul, ← sub_sub, add_sub_cancel_right]
     simp only [π,if_true,hd,zero_div,add_zero,hab,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,pSum,qSum]
     ring
 
-theorem target_lemma : lemma_maximal_tv_coupling_existence_spec := by
-  exact constructCoupling
+theorem target_lemma : lemma_maximal_tv_coupling_existence_spec := constructCoupling
 
 end CrowdSharp.Lemmas
 

@@ -4,12 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/lemma-mertens-by-parts/ -/
 
 import Mathlib.NumberTheory.AbelSummation
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 namespace CrowdSharp.Lemmas
 

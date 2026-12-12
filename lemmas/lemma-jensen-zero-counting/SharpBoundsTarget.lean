@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.JensenFormula
 import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 namespace CrowdSharp.Lemmas
 

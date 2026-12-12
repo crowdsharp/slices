@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pe/b41-perfect-powers-count-le-1000/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 
@@ -77,12 +76,10 @@ private theorem exact_count :
 theorem target_bound : target_pred 41 := by
   unfold target_pred
   rw [exact_count]
-  norm_num
+  exact le_rfl
 
 theorem coefficient_ceiling (C : ℝ) (h : target_pred C) : C ≤ 41 := by
-  unfold target_pred at h
-  rw [exact_count] at h
-  exact h
+  simpa only [target_pred, exact_count, Nat.cast_ofNat] using h
 
 #print axioms coefficient_ceiling
 

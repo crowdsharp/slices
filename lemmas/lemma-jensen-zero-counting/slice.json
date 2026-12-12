@@ -1,16 +1,16 @@
 {
   "slug": "lemma-jensen-zero-counting",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 84 to 81 lines (4475 to 4381 bytes). Refactors CrowdSharp record #1616 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b26c582191bc8a30c4a3f4a89841eef8a2ab818b02ae3a948253e919a50fbfc5",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "52a2f3b2815b6de87589ff3182423fd9f612d4e82f247ec670c8e50364f48176",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
