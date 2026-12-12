@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 

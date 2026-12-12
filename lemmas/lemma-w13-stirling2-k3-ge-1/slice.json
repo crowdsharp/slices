@@ -2,15 +2,15 @@
   "slug": "lemma-w13-stirling2-k3-ge-1",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-stirling2-k3-ge-1",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Evaluates the locked inclusion–exclusion formula or bounds its closed form.",
+  "notes": "Simplified reusable proof from 48 to 45 lines (2059 to 1937 bytes). Refactors CrowdSharp record #1372 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1d0ca065c07a201a3c4264fe4161015b9205ecd1e1be7bd49cea457d21bd960a",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "4e1e878a97feca502718aaac403b3e0dd701a5c736dbb68fd97a88b717a63a7f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

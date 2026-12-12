@@ -39,8 +39,7 @@ private theorem four_factor_amgm (a b c d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     _ ≤ 256 * (r^2)^2 := mul_le_mul_of_nonneg_left hprod (by norm_num)
     _ = _ := by dsimp [r,p,q]; ring
 
-theorem target_lemma : lemma_four_factor_amgm_sum_2s_spec := by
-  exact four_factor_amgm
+theorem target_lemma : lemma_four_factor_amgm_sum_2s_spec := four_factor_amgm
 
 end CrowdSharp.Lemmas
 

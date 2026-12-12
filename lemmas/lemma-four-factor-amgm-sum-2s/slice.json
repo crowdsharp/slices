@@ -1,16 +1,16 @@
 {
   "slug": "lemma-four-factor-amgm-sum-2s",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 47 to 46 lines (2409 to 2351 bytes). Refactors CrowdSharp record #3411 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "084ffcefd09ac39ca3b71b1d3b6baf0944085fe2bb5ae2960473f77a7dea4a02",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "7cab944e3801c1d09855e452d1395ae63447b9d9f2b2bcca8d36df87171b7187",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

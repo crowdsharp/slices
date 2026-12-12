@@ -1,16 +1,16 @@
 {
   "slug": "lemma-kalai-hypercube-exact-3d-sign-faces",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 47 to 46 lines (1943 to 1903 bytes). Refactors CrowdSharp record #2214 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8ea94ab63446127de9292f08b4589ce52636c22ac01ed5af3cd7bd46474f0942",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "3681fd4de34aa75cfe66f5bacb30cce8531bbdc26fb55bae82f8a37851165bd9",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

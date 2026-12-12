@@ -39,8 +39,7 @@ theorem target_lemma : lemma_kalai_hypercube_exact_3d_sign_faces_spec := by
   intro w w' he
   have h : (fun i => middle (w i)) ∈ cubeFace w' := he ▸ center_mem w
   have h' : (fun i => middle (w' i)) ∈ cubeFace w := he.symm ▸ center_mem w'
-  funext i
-  exact codes_eq _ _ (h i).2 (h' i).2
+  exact funext (fun i => codes_eq _ _ (h i).2 (h' i).2)
 
 end CrowdSharp.Lemmas
 

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-grothendieck-2x2-chsh-tsirelson-root2",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 47 to 43 lines (2185 to 2030 bytes). Refactors CrowdSharp record #2510 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7036972de9c3b70d635b3159ff514902b68faafb359596d0232cc8471dd92926",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0dd06dca5136e13df39d1be8736cc9f468db5f962eb62e289b62b8612734b4a4",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

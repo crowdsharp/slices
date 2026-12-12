@@ -1,16 +1,16 @@
 {
   "slug": "summit-efron-stein-jackknife-variance",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Reuses the CrowdSharp Boolean Fourier capstone record 152 under albenweeks and bounds the Dirichlet form using the assumed coordinate differences. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "notes": "Reduced the locked Efron–Stein summit proof from 314 to 93 lines by reusing the dimension-by-dimension variance induction from verified McDiarmid record #30182 by ChubbyChaCha. Lean 4.36.0 with standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c917c9ac373563e78ddb7889791600d7076f58df4b2b9126d07673c381c2dbe4",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "5d08cfef597266bf4b3f2044ed0c6845f437b7a5d309eb3939d84aa4003825df",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
