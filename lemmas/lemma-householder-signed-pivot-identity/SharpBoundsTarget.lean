@@ -4,10 +4,7 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_householder_signed_pivot_identity/ -/
 
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Fin
 
 open scoped Classical
