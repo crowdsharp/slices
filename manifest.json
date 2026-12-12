@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:32:34Z",
-  "manifest_sha256": "eb33d29baf70c9bb9795c62a0a658669b69a616cef86f24ce3b5ac35b4d0bb1c",
+  "generated_at": "2026-12-12T02:34:42Z",
+  "manifest_sha256": "23e1829777fef20712ecf93fe51a6044f819aa6bc695a5dd7a172135c1d06a0d",
   "slice_count": 12312,
   "summit_slice_count": 2,
   "slices": {
@@ -119166,24 +119166,24 @@
       "notes": "Excludes composite Lehmer solutions through 2767048456145813385454. Uses the certified 14-factor lower bound, exact Euler ratios, and prime-factor congruence branches to bound the minimum possible product. Strengthens our earlier staged prefix."
     },
     "b31-liouville-sum-l-le-100-neg": {
-      "rel_dir": "b3/b31-liouville-sum-l-le-100-neg",
-      "sha256": "25afefd362039f4b39c64aa19bf9cb5346fb4bf8642a84fbf33a324034ad1446",
-      "value_exact": "100",
-      "value_float": 100.0,
-      "value_display": "100",
+      "rel_dir": "li/b31-liouville-sum-l-le-100-neg",
+      "sha256": "c9b2e0bb5918adcff7706863d9d93badc54b842f2f1600808181622cf36faadf",
+      "value_exact": "16384",
+      "value_float": 16384.0,
+      "value_display": "16384",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 558,
-      "source_kb": 34.66,
+      "line_count": 964,
+      "source_kb": 43.46,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified every Liouville prefix in [2,16384] by structural trial division and a checked consecutive prefix evaluator."
     },
     "b31-omega-elementary-log2-upper": {
       "rel_dir": "b3/b31-omega-elementary-log2-upper",
