@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:57:30Z",
-  "manifest_sha256": "78e2503caa56010f83dc81f09060ad18d5f5a31852ff200299e32d15f868b87d",
-  "slice_count": 12323,
+  "generated_at": "2026-12-12T02:58:20Z",
+  "manifest_sha256": "409e2c1a9241619a742cd5b5c7ae3f6b4ce46d4bcd370cdd716613656782fa19",
+  "slice_count": 12326,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246459,6 +246459,66 @@
       "lean_file_count": 2,
       "line_count": 69,
       "source_kb": 6.39,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-bhatia-davis-const": {
+      "rel_dir": "bh/b50-bhatia-davis-const",
+      "sha256": "6f1b9b24d137298212c28cb56592faa29c4c85ace8db60e2330d946b32ed22f0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 79,
+      "source_kb": 6.72,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-paley-zygmund-half": {
+      "rel_dir": "pa/b50-paley-zygmund-half",
+      "sha256": "d51e1b5d528357ce055ccab640139ce63a79505578eee2b2211af04ce56f48d9",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "0.25 (1/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 80,
+      "source_kb": 6.82,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-popoviciu-variance-const": {
+      "rel_dir": "po/b50-popoviciu-variance-const",
+      "sha256": "ad783e47d9478b5ac9c86dc9a17dadd4e52163020a0a5d00cd08ad0152d4066d",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "0.25 (1/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 82,
+      "source_kb": 6.84,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
