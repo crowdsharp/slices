@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:34:25Z",
-  "manifest_sha256": "81a415aac2d3860a574c5b5bd43a5e3de99a9b0db65f467aacc9d8a48d21d129",
-  "slice_count": 12354,
+  "generated_at": "2026-12-12T03:39:33Z",
+  "manifest_sha256": "4c56f3cef57dc6fd6bfe6f246f42e78e7a4bedc34d0c7542259dc14c4625527d",
+  "slice_count": 12359,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247084,6 +247084,106 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Combine the sharp Bernstein interior estimate with the alternating signs of the derivatives of the Chebyshev Lagrange basis near ±1. This gives the sharp factor d² on the entire interval for all degrees."
+    },
+    "b54-k33-free-n9": {
+      "rel_dir": "k3/b54-k33-free-n9",
+      "sha256": "859d60de95708eeecb36b02f56597ddfa6a33cc532d4eff151cb69cdec52e6ad",
+      "value_exact": "27",
+      "value_float": 27.0,
+      "value_display": "27",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-mantel-turan-n8": {
+      "rel_dir": "ma/b54-mantel-turan-n8",
+      "sha256": "e65d7e5fd3189e7ad8dac4ecb428666fbbaa8cceeb05d9ff2b1fb84ab9cd03d8",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.71,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b54-hall-marriage-ratio": {
+      "rel_dir": "ha/b54-hall-marriage-ratio",
+      "sha256": "b3e728a4ff75f5e5a03c600b6e71bf3aee45529abf31a32b5e62eaef963fd2d0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.72,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply the finite relation form of Hall’s theorem. On Fin n, the resulting injective matching is also surjective."
+    },
+    "b54-konig-matching-cover": {
+      "rel_dir": "ko/b54-konig-matching-cover",
+      "sha256": "bace4107494f05858883d9fd63c7cf52cd095c868f9a15e8852cd150fe515791",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 129,
+      "source_kb": 8.89,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Maximize Hall deficiency, then add one universal dummy vertex for each unit of deficiency. Hall supplies a matching of size at least m minus the deficiency, and the maximizing set gives a cover of that size."
+    },
+    "b54-de-bruijn-erdos-lines": {
+      "rel_dir": "de/b54-de-bruijn-erdos-lines",
+      "sha256": "0436f3b39d1cdfa4f554dec7e1e944f73bb3901ea3d4804ef6d8d861b7094716",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 178,
+      "source_kb": 10.92,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Use the finite configuration theorem after verifying the determinant characterization of equal lines and nondegeneracy from the given noncollinear triple."
     }
   },
   "summit_slices": {
