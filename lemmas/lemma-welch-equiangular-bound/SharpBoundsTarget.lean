@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.Positivity
 
 namespace CrowdSharp.Lemmas
 

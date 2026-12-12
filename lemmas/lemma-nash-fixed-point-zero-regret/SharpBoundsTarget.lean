@@ -32,11 +32,8 @@ theorem target_lemma : lemma_nash_fixed_point_zero_regret_spec := by
   have hgi : 0 < g i := lt_of_lt_of_le (sub_pos.mpr hi) (le_max_right _ _)
   have hG : 0 < ∑ j : Fin m, g j :=
     hgi.trans_le (Finset.single_le_sum (f := g) (fun j _ => le_max_left _ _) (Finset.mem_univ i))
-  have hpi : 0 < p i := by
-    by_contra! hh
-    have hz := le_antisymm hh (hp i)
-    rw [← hfix i, hz, zero_mul] at hgi
-    exact (lt_irrefl _ hgi)
+  have hpi : 0 < p i :=
+    pos_of_mul_pos_left ((hfix i).symm ▸ hgi) hG.le
   have hnonneg (j) : 0 ≤ p j * (u j - v) := by
     rcases (hp j).eq_or_lt with hz | hj
     · rw [← hz, zero_mul]
