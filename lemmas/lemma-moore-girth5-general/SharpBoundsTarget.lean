@@ -73,8 +73,6 @@ private theorem moore_order (n d : ℕ) (adj : Fin n → Fin n → Bool) (hn : 1
     (hcycle : ¬ ∃ a b c e : Fin n, a ≠ b ∧ a ≠ c ∧ a ≠ e ∧ b ≠ c ∧ b ≠ e ∧ c ≠ e ∧
       adj a b = true ∧ adj b c = true ∧ adj c e = true ∧ adj e a = true) : 1 + d * d ≤ n := by
   classical
-  by_cases hd : d = 0
-  · simpa [hd] using hn
   let r : Fin n := ⟨0, by omega⟩
   let N : Fin n → Finset (Fin n) := fun u => Finset.univ.filter (fun v => adj u v = true)
   let T := (N r).biUnion (fun u => (N u).erase r)
@@ -93,10 +91,7 @@ private theorem moore_order (n d : ℕ) (adj : Fin n → Fin n → Bool) (hn : 1
     simpa using Finset.card_le_univ (s := insert r (N r ∪ T))
   rw [Finset.card_insert_of_notMem hr, Finset.card_union_of_disjoint hD, hT, hreg] at hcard
   rw [Nat.mul_sub, Nat.mul_one] at hcard
-  have hdd : d ≤ d * d := by
-    calc
-      d = d * 1 := (Nat.mul_one _).symm
-      _ ≤ d * d := Nat.mul_le_mul_left _ (by omega)
+  have hdd := Nat.le_mul_self d
   omega
 
 theorem target_lemma : lemma_moore_girth5_general_spec := moore_order

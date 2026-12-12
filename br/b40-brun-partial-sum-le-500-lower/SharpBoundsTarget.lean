@@ -45,12 +45,7 @@ private def matching (test : ℕ → Bool) (a k : ℕ) : List ℕ :=
 
 private theorem matching_spec (test : ℕ → Bool) (a k n : ℕ) :
     n ∈ matching test a k ↔ a ≤ n ∧ n < a + k ∧ test n = true := by
-  simp only [matching, List.mem_filter, List.mem_reverse, List.mem_range', one_mul]
-  constructor
-  · rintro ⟨⟨i, hi, rfl⟩, ht⟩
-    exact ⟨by omega, by omega, ht⟩
-  · rintro ⟨ha, hk, ht⟩
-    exact ⟨⟨n - a, by omega, by omega⟩, ht⟩
+  simp only [matching, List.mem_filter, List.mem_reverse, List.mem_range'_1, and_assoc]
 
 private theorem filter_matches {P : ℕ → Prop} [DecidablePred P] (test : ℕ → Bool)
     (a b k : ℕ) (he : a+k=b+1)
@@ -88,16 +83,19 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   C ≤ (((Finset.Icc 3 500).filter (fun p => Nat.Prime p ∧ Nat.Prime (p + 2))).sum (fun p => (1 : ℝ) / (p : ℝ) + (1 : ℝ) / ((p + 2 : ℕ) : ℝ)))
 
+private def verifiedTwins : List ℕ :=
+  [461, 431, 419, 347, 311, 281, 269, 239, 227, 197, 191, 179, 149, 137,
+   107, 101, 71, 59, 41, 29, 17, 11, 5, 3]
+
 set_option maxRecDepth 14000 in
 set_option maxHeartbeats 1200000 in
 theorem target_bound : target_pred (745661938698866486743066050804856829362497845146578469797128792986463855914571274159246397543436/501770817656007098371310378945804156789300918144622266265055082643941829732671775643772641420065) := by
   unfold target_pred
   rw [TwinPrimePrefix.filter_eq_list 3 500 498 (by decide)]
-  have listed : TwinPrimePrefix.matching TwinPrimePrefix.checkedTwin 3 498 =
-      [461, 431, 419, 347, 311, 281, 269, 239, 227, 197, 191, 179, 149, 137, 107, 101, 71, 59, 41, 29, 17, 11, 5, 3] := by decide +kernel
-  have unique : ([461, 431, 419, 347, 311, 281, 269, 239, 227, 197, 191, 179, 149, 137, 107, 101, 71, 59, 41, 29, 17, 11, 5, 3] : List ℕ).Nodup := by decide
+  have listed : TwinPrimePrefix.matching TwinPrimePrefix.checkedTwin 3 498 = verifiedTwins := by decide +kernel
+  have unique : verifiedTwins.Nodup := by decide +kernel
   rw [listed, List.sum_toFinset _ unique]
-  norm_num [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  norm_num [verifiedTwins, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
 
 end SharpBounds
 

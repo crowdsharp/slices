@@ -1,17 +1,17 @@
 {
   "slug": "b40-brun-partial-sum-le-500-lower",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "745661938698866486743066050804856829362497845146578469797128792986463855914571274159246397543436/501770817656007098371310378945804156789300918144622266265055082643941829732671775643772641420065",
   "value_display": "1.486060792020912",
-  "notes": "Certifies the exact finite reciprocal sum over all 24 twin-prime starts through 500, using a checked finite list and exact rational arithmetic.",
+  "notes": "Simplified reusable proof from 105 to 103 lines (5195 to 4993 bytes). Refactors CrowdSharp record #47279 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c482e5b8cdca6a81371a53bb954c4a46c7d8a4047fedc9d864773311aa50a887",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "44f5d00e5175ff6c6fb404552007bf02190118c0e04e9d9612c3ba99d850eb55",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.486060792020912
 }
