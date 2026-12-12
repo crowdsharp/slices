@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w6-even-subsets-half-cube`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w6-even-subsets-half-cube/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
 import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.Ring.Parity
 
 open scoped Classical
 

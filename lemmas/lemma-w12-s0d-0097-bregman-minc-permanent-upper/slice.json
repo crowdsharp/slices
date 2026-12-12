@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0097-bregman-minc-permanent-upper",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2484 to 2428 bytes). Refactors CrowdSharp record #5200 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "20c18c681844ddd01440d4800197641c15f3218e9b536ba575a0ccf0e3319bcc",
+  "proof_sha256": "c67483209982b4d872f8c40d41245646297a4e0dede32715d5dccb217e4d7dbd",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
