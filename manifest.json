@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:24:09Z",
-  "manifest_sha256": "ed3a50de3e0ef8b0c315982c988971bd1c105c60f67c0e78a9b109fae62ce002",
-  "slice_count": 12345,
+  "generated_at": "2026-12-12T03:27:57Z",
+  "manifest_sha256": "81a415aac2d3860a574c5b5bd43a5e3de99a9b0db65f467aacc9d8a48d21d129",
+  "slice_count": 12354,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246904,6 +246904,186 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 2/9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-cauchy-interlacing-rayleigh": {
+      "rel_dir": "ca/b56-cauchy-interlacing-rayleigh",
+      "sha256": "b584a91197fed36fd8e9ffb6f8c6e75cdbfa19bd7b4eada482dec08bbc57fa63",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-von-neumann-trace-2x2": {
+      "rel_dir": "vo/b56-von-neumann-trace-2x2",
+      "sha256": "07d8c48eaf56962ec0e761c5bc4522c4c3ed8caa97a4963dc8d4ca96d952ab3a",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-perron-row-sum-upper": {
+      "rel_dir": "pe/b56-perron-row-sum-upper",
+      "sha256": "c3199aa45b363f698d630206f4feb1ce15c9e2f2dc4f0fe7398efc03a205e140",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.25,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-perron-row-sum-lower": {
+      "rel_dir": "pe/b56-perron-row-sum-lower",
+      "sha256": "f0dce8c33fc258e1bcfca88826c2125607734e386f0ee0b336af67bd040b5e1a",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 51,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-schur-frobenius-eig": {
+      "rel_dir": "sc/b56-schur-frobenius-eig",
+      "sha256": "da7340d4921b06ae118123b050c88c6a03d4d51a871fa34af71e37ff2fcd21d9",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 67,
+      "source_kb": 6.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-gershgorin-circle-const": {
+      "rel_dir": "ge/b56-gershgorin-circle-const",
+      "sha256": "b69d0cc4a9d2e70d83d5ec054450fcba7342c40e723dc947f83d10dfb3539381",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.63,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-bernstein-poly-interior": {
+      "rel_dir": "be/b50-bernstein-poly-interior",
+      "sha256": "10f5531386eb6a4d8e54f7f4a588aaa5b76218be2e2b4de23273ed49185835c1",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 403,
+      "source_kb": 20.59,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Construct a discrete Riesz interpolation formula on the complex roots of −1. Positive weights of total mass d recover the Laurent-mode derivatives, giving the sharp interior coefficient 1 for arbitrary real polynomials."
+    },
+    "b50-bohr-radius-exact": {
+      "rel_dir": "bo/b50-bohr-radius-exact",
+      "sha256": "0cc126a6ce1c060a04c67eb55fe529c9e9e8db16f58d7a3161bd77fa4bf9cdda",
+      "value_exact": "1/3",
+      "value_float": 0.3333333333333333,
+      "value_display": "0.33333 (1/3)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 274,
+      "source_kb": 15.74,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "At radius 1/3, finite Fourier orthogonality on a primitive-root grid gives the Carathéodory coefficient estimate. A geometric finite sum then proves the exact locked bound."
+    },
+    "b50-markov-general-coeff": {
+      "rel_dir": "ma/b50-markov-general-coeff",
+      "sha256": "4cdabe397a0aefa46eadbec65c5451301cc3d1241fac228642cf66f94bf7dde1",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 774,
+      "source_kb": 38.63,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Combine the sharp Bernstein interior estimate with the alternating signs of the derivatives of the Chebyshev Lagrange basis near ±1. This gives the sharp factor d² on the entire interval for all degrees."
     }
   },
   "summit_slices": {
