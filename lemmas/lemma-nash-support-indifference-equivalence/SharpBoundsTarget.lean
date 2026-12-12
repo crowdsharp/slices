@@ -37,10 +37,7 @@ theorem target_lemma : lemma_nash_support_indifference_equivalence_spec := by
     have hterm := Finset.single_le_sum (f := fun j => p j * (v - u j))
       (fun j _ => hnonneg j) (Finset.mem_univ i)
     rw [hsum] at hterm
-    have hvi : v ≤ u i := by
-      by_contra! hc
-      exact (not_lt_of_ge hterm) (mul_pos hi (sub_pos.mpr hc))
-    exact (h r).trans hvi
+    exact (h r).trans (sub_nonpos.mp (nonpos_of_mul_nonpos_right hterm hi))
   · intro h r
     calc
       u r = ∑ i : Fin m, p i * u r := by rw [← Finset.sum_mul, hone, one_mul]
