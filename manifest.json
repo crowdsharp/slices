@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:11:01Z",
-  "manifest_sha256": "d581778506ecfeb10adfb4356099130bbd2e25f292475efbf19426815efe6b4b",
-  "slice_count": 12218,
+  "generated_at": "2026-12-12T01:12:41Z",
+  "manifest_sha256": "720c63a3263d4f27727464d3aeb3d1e3da40c736d9a313b5a95139b58652ecfa",
+  "slice_count": 12223,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -244364,6 +244364,106 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 78539816339744831/25000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b52-beck-fiala-k2-discrepancy": {
+      "rel_dir": "be/b52-beck-fiala-k2-discrepancy",
+      "sha256": "6bd0661e1421ae31e59442b9ffb5d45f8464815c45c980bfe01e8aca832abf1b",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 360,
+      "source_kb": 20.95,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "For a two-incidence matrix, float along a rational null direction preserving all rows with at least two floating entries whenever one has at least three. Once every row has at most two floating entries, round to the nearest endpoint. The signed discrepancy is at most two. Null-direction and endpoint lemmas adapted from Juan Pablo Traverso Gianini's Apache-2.0 Lean Pool BeckFialaMatrix.Basic, https://github.com/LeanPool/lean-pool/blob/main/LeanPool/BeckFialaMatrix/Basic.lean ."
+    },
+    "b52-sylvester-gallai-n4": {
+      "rel_dir": "sy/b52-sylvester-gallai-n4",
+      "sha256": "08ee9bf2f9cdecbee81175edd70e3c8930e03361293a636543116db59b95241c",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 476,
+      "source_kb": 26.93,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact count for 4 distinct noncollinear points. The determinant identity forces two triples sharing a nondegenerate pair to lie on one line. A structurally recursive Boolean certificate checks all permitted finite collinearity patterns. The conclusion counts both orientations of each ordinary line."
+    },
+    "b52-sylvester-gallai-n5": {
+      "rel_dir": "sy/b52-sylvester-gallai-n5",
+      "sha256": "37e89660e9c26b45f6063afe34b6b42ffa7d61e82035f50272eb7dccb5be6dc4",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 801,
+      "source_kb": 50.61,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact count for 5 distinct noncollinear points. The determinant identity forces two triples sharing a nondegenerate pair to lie on one line. A structurally recursive Boolean certificate checks all permitted finite collinearity patterns. The conclusion counts both orientations of each ordinary line."
+    },
+    "b75-mobius-boolean-b4": {
+      "rel_dir": "mo/b75-mobius-boolean-b4",
+      "sha256": "71b1b00df09067a0a07c5b839ab45b4cb35ecf55ad5429e04b6ffafc169a8b84",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 4.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b75-mobius-divisor-12": {
+      "rel_dir": "mo/b75-mobius-divisor-12",
+      "sha256": "4745ee219a4ceb867df6588bd33ebd4201facbf5c5d8a8a7ebae42c02f12789d",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 4.83,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
