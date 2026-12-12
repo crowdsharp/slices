@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:08:01Z",
-  "manifest_sha256": "0cce0d2531f5db0844d978998482c34adb106ca299cb0599dd03d2cacb1cbadb",
+  "generated_at": "2026-12-12T01:08:26Z",
+  "manifest_sha256": "d581778506ecfeb10adfb4356099130bbd2e25f292475efbf19426815efe6b4b",
   "slice_count": 12218,
   "summit_slice_count": 2,
   "slices": {
@@ -157006,8 +157006,8 @@
       "notes": "None"
     },
     "b41-perfect-powers-count-le-1000": {
-      "rel_dir": "b4/b41-perfect-powers-count-le-1000",
-      "sha256": "f56b39eef3df20e1cb8dcd67a83b219bea0886975e13239d3a19ea1cd588a603",
+      "rel_dir": "pe/b41-perfect-powers-count-le-1000",
+      "sha256": "9490fe8adff5a0c066e1f78566f2ab641fea70c97ee19cfd88d9069f8f706f2b",
       "value_exact": "41",
       "value_float": 41.0,
       "value_display": "41",
@@ -157017,13 +157017,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 103,
-      "source_kb": 7.97,
+      "line_count": 100,
+      "source_kb": 7.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Forty-one distinct numbers have explicit power representations. A second finite check covers each permitted base and exponent and proves the count is exact."
+      "notes": "Simplified reusable proof from 91 to 88 lines (4093 to 4069 bytes). Refactors CrowdSharp record #30276 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b41-proth-primes-distinct-count-n8-k15": {
       "rel_dir": "b4/b41-proth-primes-distinct-count-n8-k15",
