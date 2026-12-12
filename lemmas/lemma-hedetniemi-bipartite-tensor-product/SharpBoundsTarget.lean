@@ -36,13 +36,11 @@ private theorem odd_closed_walk_of_not_two_colorable {V : Type*} (G : SimpleGrap
     (SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj huv)
   let loop : G.Walk (root u) (root u) :=
     ((path u).concat huv).append ((path v).reverse.copy rfl hroot.symm)
-  have hlen : loop.length = (path u).length + 1 + (path v).length := by
-    simp only [loop, SimpleGraph.Walk.length_append, SimpleGraph.Walk.length_concat,
-      SimpleGraph.Walk.length_copy, SimpleGraph.Walk.length_reverse]
-  have hparity := congrArg Fin.val heq
-  change (path u).length % 2 = (path v).length % 2 at hparity
-  apply hodd
-  exact ⟨root u, loop, by omega⟩
+  have hparity : (path u).length % 2 = (path v).length % 2 := congrArg Fin.val heq
+  refine hodd ⟨root u, loop, ?_⟩
+  simp only [loop, SimpleGraph.Walk.length_append, SimpleGraph.Walk.length_concat,
+    SimpleGraph.Walk.length_copy, SimpleGraph.Walk.length_reverse]
+  omega
 
 private def repeat_closed {V : Type*} {G : SimpleGraph V} {u : V} (p : G.Walk u u) :
     ℕ → G.Walk u u
@@ -89,8 +87,7 @@ private theorem tensor_not_two_colorable {V W : Type*} (G : SimpleGraph V) (H : 
   have hparity := two_color_walk_parity c hc (repeat_closed p q.length)
     (repeat_closed q p.length) hlen
   rw [length_repeat_closed] at hparity
-  have hodd : (q.length * p.length) % 2 = 1 := by
-    rw [Nat.mul_mod, hp, hq]
+  have hodd : (q.length * p.length) % 2 = 1 := by simp [Nat.mul_mod, hp, hq]
   have hcval := (c (a, s)).isLt
   omega
 
