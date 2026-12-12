@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Int.Interval
 
@@ -46,11 +45,9 @@ private theorem some_difference_large (n : ℕ) (hn : 1 ≤ n) (A : Finset (Fin 
   obtain ⟨k, hk, hmax⟩ := Finset.exists_max_image I count hnonempty
   have hbound := Finset.card_le_mul_card_image_of_maps_to hmap (count k) hmax
   have hP : P.card = n ^ 2 := by
-    calc
-      _ = A.card * (Finset.univ \ A).card := Finset.card_product _ _
-      _ = _ := by
-        rw [Finset.card_sdiff_of_subset (Finset.subset_univ A), Finset.card_univ,
-          Fintype.card_fin, hA, show 2 * n - n = n by omega, pow_two]
+    change (A ×ˢ (Finset.univ \ A)).card = n ^ 2
+    rw [Finset.card_product, Finset.card_sdiff_of_subset (Finset.subset_univ A),
+      Finset.card_univ, Fintype.card_fin, hA, show 2 * n - n = n by omega, pow_two]
   have hI : I.card = 4 * n - 1 := by
     dsimp only [I]
     rw [Int.card_Icc]
@@ -58,8 +55,7 @@ private theorem some_difference_large (n : ℕ) (hn : 1 ≤ n) (A : Finset (Fin 
   rw [hP, hI, Nat.mul_comm] at hbound
   exact ⟨k, hbound⟩
 
-theorem target_lemma : lemma_erdos_minimum_overlap_pigeonhole_quarter_spec := by
-  exact some_difference_large
+theorem target_lemma : lemma_erdos_minimum_overlap_pigeonhole_quarter_spec := some_difference_large
 
 end CrowdSharp.Lemmas
 

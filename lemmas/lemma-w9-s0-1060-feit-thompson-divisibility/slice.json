@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1060-feit-thompson-divisibility",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3232 to 3181 bytes). Refactors CrowdSharp record #4375 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2592ca9a56f626cf241a91cda59305409b85d8a95325256303a8b6f08db7e897",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "f0c84eea44d86c4a3c28c9aa072f86fd8415e177e05b156c18c20739473d8139",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
