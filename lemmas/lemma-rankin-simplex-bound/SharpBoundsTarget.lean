@@ -33,15 +33,14 @@ theorem target_lemma : lemma_rankin_simplex_bound_spec := by
       rw [Finset.sum_comm]
     simp_rw [hi]
     rw [Finset.sum_comm]
-    apply Finset.sum_nonneg
-    intro k _
+    refine Finset.sum_nonneg fun k _ => ?_
     rw [← Finset.sum_mul]
     exact mul_self_nonneg _
   have bound := Finset.sum_le_sum (s := Finset.univ) (fun i _ => row i)
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at bound
   have hm' : (1:ℝ) < M := by exact_mod_cast (show 1 < M by omega)
-  apply (div_le_iff₀ (by linarith : 0 < (M:ℝ)-1)).2
-  have h := nonneg_of_mul_nonneg_right (pos.trans bound) (by linarith : (0:ℝ)<M)
+  apply (div_le_iff₀ (sub_pos.mpr hm')).2
+  have h := nonneg_of_mul_nonneg_right (pos.trans bound) (zero_lt_one.trans hm')
   linarith
 
 end CrowdSharp.Lemmas

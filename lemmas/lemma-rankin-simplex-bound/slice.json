@@ -1,16 +1,16 @@
 {
   "slug": "lemma-rankin-simplex-bound",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 49 to 48 lines (2022 to 1960 bytes). Refactors CrowdSharp record #47 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d843783f65a390de7dd7ccecfe62a7e6b64364128117bdaf99e94f8c0c182bd1",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "b9a54fa974e16419aeaa93068d31cc876127b5c36394bc159e1b77d547ca05b5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
