@@ -1,0 +1,16 @@
+{
+  "slug": "summit-erdos-planar-unit-distances",
+  "item_kind": "summit",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Adapted from OpenAI's published A power saving for planar unit distances Lean formalization, with its Apache-2.0 license retained. The new transfer lemma translates the original Sym2 finite-set count to CrowdSharp's exact indexed-point predicate. Original code at https://github.com/openai/math/tree/main/lean/OAI/Geometry/UnitDistances. The complete adapted file passed Lean 4.36.0 at trust 0 with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7d3251782448920e01f58aae92dd23f2bb3eb0d25579f2ecbeee0b209a963a62",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
+}
