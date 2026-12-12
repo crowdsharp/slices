@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:06:35Z",
-  "manifest_sha256": "67b36f3e1cacbe1f82479c8e8df5c9e87744df6582bc72f06d8828385aa6e318",
+  "generated_at": "2026-12-12T00:06:58Z",
+  "manifest_sha256": "2a033df449f7cf1315073de371552d1452fd4493dfbd146ee82c193a6546cb6b",
   "slice_count": 12147,
   "summit_slice_count": 2,
   "slices": {
@@ -157786,8 +157786,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b42-lemoine-max-minimal-q-odd-le-501": {
-      "rel_dir": "b4/b42-lemoine-max-minimal-q-odd-le-501",
-      "sha256": "0eb8b61924d7f9ca75f4b99e46a82708ed3a62673a3d9d22b08d1f9861d98eef",
+      "rel_dir": "le/b42-lemoine-max-minimal-q-odd-le-501",
+      "sha256": "e78ebcdf3f580b6fd0deb5d6cb8c4002d5f7389e6935f2c22ca12482bc9e1e58",
       "value_exact": "31",
       "value_float": 31.0,
       "value_display": "31",
@@ -157797,13 +157797,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 119,
-      "source_kb": 8.64,
+      "line_count": 118,
+      "source_kb": 8.61,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Every odd input from 7 through 501 has a representation using a prime q at most 31. Input 451 has no smaller q."
+      "notes": "Simplified reusable proof from 107 to 106 lines (4822 to 4790 bytes). Refactors CrowdSharp record #30197 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-lemoine-min-reps-odd-11-to-201": {
       "rel_dir": "b4/b42-lemoine-min-reps-odd-11-to-201",
