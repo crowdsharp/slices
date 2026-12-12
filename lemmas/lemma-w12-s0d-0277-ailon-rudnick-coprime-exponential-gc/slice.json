@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0277-ailon-rudnick-coprime-exponential-gc",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3256 to 3178 bytes). Refactors CrowdSharp record #4796 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1b02f2c0de99b799854fe41126d95af696e960e8f59548aba24e147dd6e1fd0a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d6cbf12dc9d72a8c72fde3844ef162303da8df8516dce9abb5e65d04c11e5e24",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

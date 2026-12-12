@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1007-erdos-mollin-walsh-powerful",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3457 to 3258 bytes). Refactors CrowdSharp record #4792 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ec34c546af0561875dca1c44c709d22183768bf473afb2f7681a3e29b94b6605",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a4e56de54af8c2b013b865f7c1374896f26a7265862bbc6f799c1cd222e18ce0",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
