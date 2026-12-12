@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:53:08Z",
-  "manifest_sha256": "38a6a01771924eabe60723af921b2291aaf83b61c4ea26e146a7e590dc1c7364",
+  "generated_at": "2026-12-12T00:53:31Z",
+  "manifest_sha256": "88466de556f699c7cc10bc767813c884ded77748de3fb60c79e41b228d8d8010",
   "slice_count": 12205,
   "summit_slice_count": 2,
   "slices": {
@@ -125186,8 +125186,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b33-proth-2adic-dominance-threshold": {
-      "rel_dir": "b3/b33-proth-2adic-dominance-threshold",
-      "sha256": "fedff84a5d1625d437a4842378b15e8b05f470d87a8a25c9ec211ef2a5916306",
+      "rel_dir": "pr/b33-proth-2adic-dominance-threshold",
+      "sha256": "65bf35aca89f899dcfb3b459901102f2cb3d2c752eb536f04aa56a40c877c038",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -125197,13 +125197,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 105,
-      "source_kb": 7.5,
+      "line_count": 101,
+      "source_kb": 7.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 93 to 89 lines (3697 to 3555 bytes). Refactors CrowdSharp record #31108 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b33-quadratic-cyclotomic-conductor-bound": {
       "rel_dir": "qu/b33-quadratic-cyclotomic-conductor-bound",
