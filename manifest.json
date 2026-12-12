@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:10:40Z",
-  "manifest_sha256": "2f890d9268a947fd8bb5aaf803936ec3280fb118e8d78f377f09a9bef84636a6",
-  "slice_count": 12276,
+  "generated_at": "2026-12-12T02:11:36Z",
+  "manifest_sha256": "d632ac9c6b555739059d7bb81946c1b80476ffc5cf01a62cf062801656d5826b",
+  "slice_count": 12277,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245524,6 +245524,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b65-kolmogorov-incompressibility": {
+      "rel_dir": "ko/b65-kolmogorov-incompressibility",
+      "sha256": "5e0f7d2d02b0fe504a89d3ec4196b44f825d996ef96532766a3ff402be37eec0",
+      "value_exact": "1023/1024",
+      "value_float": 0.9990234375,
+      "value_display": "0.99902 (1023/1024)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Factor out the common power of two to compute the exact ratio."
     }
   },
   "summit_slices": {
