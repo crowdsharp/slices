@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1166-brocard-four-primes-prime-squares",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3530 to 3331 bytes). Refactors CrowdSharp record #4905 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cd9dd5037cee6e018f615265bdb1bfbb72d0c502bb5012a2af09bf71b129c145",
+  "proof_sha256": "616df59af3ecf11f8bac325bd72cb4d3e0ebdaa6c785e4d6db6ee60d21ee45fa",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

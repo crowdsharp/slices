@@ -4,10 +4,7 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ne/b30-new-mersenne-conjecture-p31-check/ (exclude .lake/) -/
 
-import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.LucasLehmer
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Primality.Lucas
 import Mathlib.Tactic.NormNum.Prime
 
@@ -25,37 +22,21 @@ private theorem checkedPrime43691 : Nat.Prime 43691 := by
     (factorization := [(2, 1), (5, 1), (17, 1), (257, 1)]) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
+  rcases hq with rfl | rfl | rfl | rfl <;> norm_num
 
 private theorem checkedPrime174763 : Nat.Prime 174763 := by
   refine Mathlib.Tactic.Primality.prime_of_lucasCheck (a := 17)
     (factorization := [(2, 1), (3, 2), (7, 1), (19, 1), (73, 1)]) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
+  rcases hq with rfl | rfl | rfl | rfl | rfl <;> norm_num
 
 private theorem checkedPrime715827883 : Nat.Prime 715827883 := by
   refine Mathlib.Tactic.Primality.prime_of_lucasCheck (a := 5)
     (factorization := [(2, 1), (3, 1), (7, 1), (11, 1), (31, 1), (151, 1), (331, 1)]) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
-  · exact by norm_num
+  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
 private theorem nmcAt3 : nmcChecks 3 := by
   have hm : Nat.Prime (2^3-1) := lucas_lehmer_sufficiency 3 (by decide) (by norm_num)

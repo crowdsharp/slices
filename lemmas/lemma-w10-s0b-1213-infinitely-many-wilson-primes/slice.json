@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1213-infinitely-many-wilson-primes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3473 to 3274 bytes). Refactors CrowdSharp record #4909 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "559966edeb01b8001d1ef9b771aaa4bff4d0e15c8c19aea5043d1e5bff54c888",
+  "proof_sha256": "4600f975132661d6729031ada47bc6a4f015c5dc226495af4c7caedb4062e88a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
