@@ -29,9 +29,8 @@ theorem target_lemma : lemma_statement := by
   intro u v hu₀ hu₁ hv₀ hv₁
   have hu : |u| < 1 := abs_lt.mpr ⟨hu₀,hu₁⟩
   have hv : |v| < 1 := abs_lt.mpr ⟨hv₀,hv₁⟩
-  have huv : |u*v| < 1 := by
-    rw [abs_mul]
-    nlinarith only [hu, mul_nonneg (abs_nonneg u) (sub_nonneg.mpr hv.le)]
+  have huv : |u*v| < 1 :=
+    (abs_mul u v).trans_lt ((mul_le_of_le_one_right (abs_nonneg u) hv.le).trans_lt hu)
   have hd : 0 < 1+u*v := by linarith only [(abs_lt.mp huv).1]
   refine ⟨?_,hd⟩
   field_simp [hd.ne']
