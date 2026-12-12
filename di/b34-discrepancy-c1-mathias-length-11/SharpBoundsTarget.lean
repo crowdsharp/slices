@@ -6,8 +6,6 @@
 
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Group.Unbundled.Int
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
@@ -30,22 +28,17 @@ private theorem sign11_bound (d m : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) (hb : m *
   have hfin : ∀ d m : Fin 12, 1 ≤ d.val → 1 ≤ m.val → m.val * d.val ≤ 11 →
       |∑ k ∈ Finset.Icc 1 m.val, sign11 (k * d.val)| ≤ 1 := by
     decide +kernel
-  have hd' : d < 12 := by
-    have h := Nat.mul_le_mul_right d hm
-    simp only [Nat.one_mul] at h
-    omega
-  have hm' : m < 12 := by
-    have h := Nat.mul_le_mul_left m hd
-    simp only [Nat.mul_one] at h
-    omega
+  have hd' : d < 12 := Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_left d hm) (Nat.lt_succ_of_le hb)
+  have hm' : m < 12 := Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_right m hd) (Nat.lt_succ_of_le hb)
   exact hfin ⟨d, hd'⟩ ⟨m, hm'⟩ hd hm hb
 
 private theorem discrepancy_one_contradiction (f : ℕ → ℤ)
     (hs : ∀ n, 1 ≤ n → n ≤ 12 → f n = 1 ∨ f n = -1)
     (hd : ∀ d m : ℕ, 1 ≤ d → 1 ≤ m → m * d ≤ 12 →
       |∑ k ∈ Finset.Icc 1 m, f (k * d)| ≤ 1) : False := by
-  have even_zero (d m : ℕ) (hd₀ : 1 ≤ d) (hm₀ : 1 ≤ m)
-      (hm : m * d ≤ 12) (he : m % 2 = 0) : (∑ k ∈ Finset.Icc 1 m, f (k * d)) = 0 := by
+  have even_zero (d m : ℕ) (h : 1 ≤ d ∧ 1 ≤ m ∧ m * d ≤ 12 ∧ m % 2 = 0) :
+      (∑ k ∈ Finset.Icc 1 m, f (k * d)) = 0 := by
+    obtain ⟨hd₀, hm₀, hm, he⟩ := h
     have parity (t : ℕ) (ht : t ≤ m) :
         (∑ k ∈ Finset.Icc 1 t, f (k * d)) % 2 = (t : ℤ) % 2 := by
       induction t with
@@ -64,29 +57,19 @@ private theorem discrepancy_one_contradiction (f : ℕ → ℤ)
   have i6 : Finset.Icc 1 6 = ({1, 2, 3, 4, 5, 6} : Finset ℕ) := by decide +kernel
   have i8 : Finset.Icc 1 8 = ({1, 2, 3, 4, 5, 6, 7, 8} : Finset ℕ) := by decide +kernel
   have i10 : Finset.Icc 1 10 = ({1, 2, 3, 4, 5, 6, 7, 8, 9, 10} : Finset ℕ) := by decide +kernel
-  have h₁ := even_zero 1 2 (by decide) (by decide) (by decide) (by decide)
-  have h₂ := even_zero 2 2 (by decide) (by decide) (by decide) (by decide)
-  have h₃ := even_zero 3 2 (by decide) (by decide) (by decide) (by decide)
-  have h₄ := even_zero 6 2 (by decide) (by decide) (by decide) (by decide)
-  have h₅ := even_zero 1 4 (by decide) (by decide) (by decide) (by decide)
-  have h₆ := even_zero 2 4 (by decide) (by decide) (by decide) (by decide)
-  have h₇ := even_zero 3 4 (by decide) (by decide) (by decide) (by decide)
-  have h₈ := even_zero 2 6 (by decide) (by decide) (by decide) (by decide)
-  have h₉ := even_zero 1 8 (by decide) (by decide) (by decide) (by decide)
-  have h₁₀ := even_zero 1 10 (by decide) (by decide) (by decide) (by decide)
+  have h₁ := even_zero 1 2 (by decide)
+  have h₂ := even_zero 2 2 (by decide)
+  have h₃ := even_zero 3 2 (by decide)
+  have h₄ := even_zero 6 2 (by decide)
+  have h₅ := even_zero 1 4 (by decide)
+  have h₆ := even_zero 2 4 (by decide)
+  have h₇ := even_zero 3 4 (by decide)
+  have h₈ := even_zero 2 6 (by decide)
+  have h₉ := even_zero 1 8 (by decide)
+  have h₁₀ := even_zero 1 10 (by decide)
   norm_num [i2, i4, i6, i8, i10, Finset.sum_insert] at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀
   have hf := hs 1 (by decide) (by decide)
   rcases hf with hf | hf <;> omega
-
-private theorem discrepancy_one_fails (f : ℕ → ℤ)
-    (hs : ∀ n, 1 ≤ n → n ≤ 12 → f n = 1 ∨ f n = -1) :
-    ∃ d m : ℕ, 1 ≤ d ∧ 1 ≤ m ∧ m * d ≤ 12 ∧
-      2 ≤ |∑ k ∈ Finset.Icc 1 m, f (k * d)| := by
-  by_contra! h
-  apply discrepancy_one_contradiction f hs
-  intro d m hd hm hdm
-  have hh := h d m hd hm hdm
-  omega
 
 theorem target_bound : target_pred 11 := by
   constructor
@@ -104,14 +87,8 @@ theorem target_bound : target_pred 11 := by
     apply discrepancy_one_contradiction f
     · exact fun n hn hn' => hf n (Finset.mem_Icc.mpr ⟨hn, hn'⟩)
     · intro d m hd hm hdm
-      have hd' : d ≤ 12 := by
-        have h := Nat.mul_le_mul_right d hm
-        simp only [Nat.one_mul] at h
-        omega
-      have hm' : m ≤ 12 := by
-        have h := Nat.mul_le_mul_left m hd
-        simp only [Nat.mul_one] at h
-        omega
+      have hd' := Nat.le_trans (Nat.le_mul_of_pos_left d hm) hdm
+      have hm' := Nat.le_trans (Nat.le_mul_of_pos_right m hd) hdm
       exact hb d (Finset.mem_Icc.mpr ⟨hd, hd'⟩) m (Finset.mem_Icc.mpr ⟨hm, hm'⟩) hdm
 
 #print axioms target_bound

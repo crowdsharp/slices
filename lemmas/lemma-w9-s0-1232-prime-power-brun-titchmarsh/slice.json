@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1232-prime-power-brun-titchmarsh",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3272 to 3221 bytes). Refactors CrowdSharp record #4453 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cc80163de3c21e4852b3b03907b09e31f7017136c58d5d4b396cba3faf116a5e",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a57a2f807ea714b1b2311d3d984c7553efbbd0ceadc4d501958e1ea2138a83e1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

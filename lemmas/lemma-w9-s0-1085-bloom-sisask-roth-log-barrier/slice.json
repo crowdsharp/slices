@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1085-bloom-sisask-roth-log-barrier",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3312 to 3261 bytes). Refactors CrowdSharp record #4451 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "409f93e3942e9b8b0a67445a3ff2393c6c58acd16c8380972c2623b5b5839a80",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "4800076aad5fd982dba07a934c5c14229cc992170eb5eb931cc678a929916866",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-0206-w2-primorial-chebyshev-products",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3250 to 3199 bytes). Refactors CrowdSharp record #4101 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c0964b5be92a7e1daff7123949054e2259dd35707f4be63fd1caf2cb34818dc6",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "00bff022576b5518066505251d02b397c7687ed3ac83fbf75ade62cacff71010",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
