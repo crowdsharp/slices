@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:08:24Z",
-  "manifest_sha256": "2289404e3949567fff33b8036af4a6eef86a513681b7442c69849f3e78ce9992",
-  "slice_count": 12270,
+  "generated_at": "2026-12-12T02:10:40Z",
+  "manifest_sha256": "2f890d9268a947fd8bb5aaf803936ec3280fb118e8d78f377f09a9bef84636a6",
+  "slice_count": 12276,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -118286,8 +118286,8 @@
       "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b30-lemoine-min-rep-count-ge-2": {
-      "rel_dir": "b3/b30-lemoine-min-rep-count-ge-2",
-      "sha256": "e9c0025f12abc3463b8bd5de5840780fa229865c195afa006c0b8b874adf3438",
+      "rel_dir": "le/b30-lemoine-min-rep-count-ge-2",
+      "sha256": "9fa62ff3aac76d5068e6a423a3f504548d3f98341585ab6450c0f2995aeb572f",
       "value_exact": "8",
       "value_float": 8.0,
       "value_display": "8",
@@ -118297,13 +118297,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 104,
-      "source_kb": 7.96,
+      "line_count": 103,
+      "source_kb": 7.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "All odd inputs from 9 through 201 have two prime representations. The integer threshold 8 improves the prior threshold of 17."
+      "notes": "Simplified reusable proof from 92 to 91 lines (4116 to 4084 bytes). Refactors CrowdSharp record #30205 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b30-ln2-rational-enclosure-width": {
       "rel_dir": "b3/b30-ln2-rational-enclosure-width",
@@ -245404,6 +245404,126 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Check the two relative orderings in each pair and use the product of nonnegative differences when the orderings differ."
+    },
+    "b69-cauchy-davenport-p5": {
+      "rel_dir": "ca/b69-cauchy-davenport-p5",
+      "sha256": "f61c36553fed85390fb6b841ab16ae9571f9f8ed2829707186ca8c9526e7f5d0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-cauchy-davenport-p7": {
+      "rel_dir": "ca/b69-cauchy-davenport-p7",
+      "sha256": "a92b40ef138120da13b500c5cdd05e5e9019cd3e8d036dc13832419c70c3960d",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-ruzsa-distance-symmetry": {
+      "rel_dir": "ru/b69-ruzsa-distance-symmetry",
+      "sha256": "74ba3a45155d7f9c951e9a335c71c7522f93a22997d4b11af62fe3d6fe4f28f5",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 62,
+      "source_kb": 5.63,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-sumset-lower-2k-minus-1": {
+      "rel_dir": "su/b69-sumset-lower-2k-minus-1",
+      "sha256": "5a14262de030d501d1d3b152e695bd4d3e985f6209d56d664b72e8ad5b7d35bd",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 6.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-sumset-ab-lower": {
+      "rel_dir": "su/b69-sumset-ab-lower",
+      "sha256": "edb335d26abf9aec66d9ea44943d101718ddc116501c1687319d45dff53f3d9c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 6.92,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-diffset-lower-2k-minus-1": {
+      "rel_dir": "di/b69-diffset-lower-2k-minus-1",
+      "sha256": "2fdb33ae8dd623c23891b7f1512018c5c7ee72a20a64276e7692c503dd2253b4",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 100,
+      "source_kb": 7.37,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
