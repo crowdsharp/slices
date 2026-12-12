@@ -8,9 +8,9 @@
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 103 to 97 lines (5055 to 4824 bytes). Refactors CrowdSharp record #1804 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a2edfb2dd524867314caab5a52f4a61b019a8ec57a5fa33e6a2a6e11d786bccd",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "b6a3ef769fbc6d785271e8bcc550d31185ce235138272554a836ff135ca43c2e",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

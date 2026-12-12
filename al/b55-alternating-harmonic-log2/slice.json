@@ -1,0 +1,17 @@
+{
+  "slug": "b55-alternating-harmonic-log2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34657359/50000000",
+  "value_display": "0.69315 (69314718/100000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f62510a3adc172fcda332b92d68bac55fbb121be2228c14ed500969c793ec6a4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.69314718
+}

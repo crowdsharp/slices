@@ -1,7 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Ineq
 
 set_option maxHeartbeats 400000

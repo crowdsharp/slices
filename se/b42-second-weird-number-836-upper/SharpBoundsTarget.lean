@@ -1,11 +1,7 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.FactorisationProperties
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
 

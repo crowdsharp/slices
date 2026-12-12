@@ -16,8 +16,6 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   C ≤ (((((Finset.Icc 1 50 ×ˢ (Finset.Icc 1 50 ×ˢ (Finset.Icc 1 50 ×ˢ Finset.Icc 1 50))).filter (fun q => q.1 * q.2.1 * q.2.2.1 * q.2.2.2 ≤ 50)).card : ℕ) : ℝ))
 
-private theorem sumOnes {α : Type*} (s : Finset α) : (∑ _ ∈ s, (1:ℕ)) = s.card := by simp
-
 private abbrev NTuple : ℕ → Type
   | 0 => ℕ
   | k+1 => ℕ × NTuple k
@@ -50,14 +48,14 @@ private theorem tuple_card (k N X : ℕ) (hX : X ≤ N) :
   | succ k ih =>
       change ((Finset.Icc 1 N ×ˢ box N k).filter
         (fun a => a.1*productTuple k a.2 ≤ X)).card = _
-      rw [← sumOnes,Finset.sum_filter,Finset.sum_product]
+      rw [Finset.card_eq_sum_ones, Finset.sum_filter, Finset.sum_product]
       have term (a : ℕ) (ha : a ∈ Finset.Icc 1 N) :
           (∑ b ∈ box N k, if a*productTuple k b ≤ X then 1 else 0) = countTuples k (X/a) := by
         have ha' : 0 < a := (Finset.mem_Icc.mp ha).1
         have hiff (b : NTuple k) : a*productTuple k b ≤ X ↔ productTuple k b ≤ X/a := by
           rw [Nat.le_div_iff_mul_le ha',Nat.mul_comm]
         simp_rw [hiff]
-        rw [← Finset.sum_filter,sumOnes]
+        rw [← Finset.sum_filter, ← Finset.card_eq_sum_ones]
         have h : X/a ≤ N := (Nat.div_le_self _ _).trans hX
         exact ih (X/a) h
       calc
@@ -73,24 +71,16 @@ private theorem tuple_card (k N X : ℕ) (hX : X ≤ N) :
             by_contra! h
             exact hn (Finset.mem_Icc.mpr ⟨ha',h⟩)
           rw [Nat.div_eq_of_lt hlt,count_zero]
-        _ = _ := by
-          change (∑ a ∈ Finset.Icc 1 X, countTuples k (X/a)) =
-            ((List.range' 1 X).map (fun a => countTuples k (X/a))).sum
-          rw [Nat.Icc_eq_range']
-          simp
+        _ = _ := by simp [countTuples, Nat.Icc_eq_range']
 
 
 private theorem locked_card (N : ℕ) :
     ((box N 3).filter (fun a => a.1*a.2.1*a.2.2.1*a.2.2.2 ≤ N)).card = countTuples 3 N := by
-  have he : (box N 3).filter (fun a => a.1*a.2.1*a.2.2.1*a.2.2.2 ≤ N) =
-      (box N 3).filter (fun a => productTuple 3 a ≤ N) := by
-    apply Finset.filter_congr
-    intro a _
-    simp [productTuple,Nat.mul_assoc]
-  rw [he,tuple_card 3 N N le_rfl]
+  refine (congrArg Finset.card (Finset.filter_congr ?_)).trans (tuple_card 3 N N le_rfl)
+  intro a _
+  simp [productTuple, Nat.mul_assoc]
 
-private theorem count_exact : countTuples 3 50 = 1248 := by
-  decide +kernel
+private theorem count_exact : countTuples 3 50 = 1248 := rfl
 
 theorem target_bound : target_pred 1248 := by
   change (1248:ℝ) ≤ (((box 50 3).filter (fun a => a.1*a.2.1*a.2.2.1*a.2.2.2 ≤ 50)).card:ℝ)

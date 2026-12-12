@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic.NormNum.Ineq
 
@@ -137,22 +136,14 @@ private theorem bealExcluded (a b c x y z : ℕ)
   rw [hfalse, Bool.false_or] at hz₁
   obtain ⟨hl,hu⟩ := Bool.and_eq_true_iff.mp hz₁
   let r := rootField (a-1) (b-1) (x-3) (y-3) (z-3)
-  have hlt : r^z < a^x+b^y := by
-    have hl' := of_decide_eq_true hl
-    simpa only [r,Nat.sub_add_cancel ha,Nat.sub_add_cancel hb,Nat.sub_add_cancel hx,
-      Nat.sub_add_cancel hy,Nat.sub_add_cancel hz] using hl'
-  have hgt : a^x+b^y < (r+1)^z := by
-    have hu' := of_decide_eq_true hu
-    simpa only [r,Nat.sub_add_cancel ha,Nat.sub_add_cancel hb,Nat.sub_add_cancel hx,
-      Nat.sub_add_cancel hy,Nat.sub_add_cancel hz] using hu'
-  by_cases hc' : c ≤ r
-  · apply (not_le_of_gt hlt)
-    rw [hEq]
-    exact Nat.pow_le_pow_left hc' z
-  · have hrc : r+1 ≤ c := by omega
-    apply (not_le_of_gt hgt)
-    rw [hEq]
-    exact Nat.pow_le_pow_left hrc z
+  simp only [Nat.sub_add_cancel ha, Nat.sub_add_cancel hb, Nat.sub_add_cancel hx,
+    Nat.sub_add_cancel hy, Nat.sub_add_cancel hz] at hl hu
+  have hlt : r^z < a^x + b^y := of_decide_eq_true hl
+  have hgt : a^x + b^y < (r+1)^z := of_decide_eq_true hu
+  rw [hEq] at hlt hgt
+  by_cases hcr : c ≤ r
+  · exact (not_le_of_gt hlt) (Nat.pow_le_pow_left hcr z)
+  · exact (not_le_of_gt hgt) (Nat.pow_le_pow_left (show r + 1 ≤ c by omega) z)
 
 theorem target_bound : target_pred (20) := by
   refine ⟨by norm_num, ?_⟩

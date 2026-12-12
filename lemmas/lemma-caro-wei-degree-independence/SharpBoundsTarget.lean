@@ -1,4 +1,3 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
@@ -54,12 +53,7 @@ theorem target_lemma : lemma_caro_wei_degree_independence_spec := by
             rcases (Finset.mem_filter.mp hu).2 with rfl | ha
             · exact Finset.mem_insert_self _ _
             · exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ha⟩)
-          have hvnot : v ∉ nbrs := by
-            intro h
-            have bad := (Finset.mem_filter.mp h).2
-            rw [hloop] at bad
-            contradiction
-          simpa only [Finset.card_insert_of_notMem hvnot] using Finset.card_le_card hsub
+          exact (Finset.card_le_card hsub).trans (Finset.card_insert_le v nbrs)
         have hden : (0 : ℝ) < (deg v : ℝ) + 1 := by positivity
         have hw_nonneg : 0 ≤ w v := div_nonneg (by norm_num) hden.le
         have hwhood : (∑ u ∈ hood, w u) ≤ 1 := calc
