@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:19:23Z",
-  "manifest_sha256": "1c516beccff19075ee8a714aa234336b9d39fd6bc68c70eaad30aa52c2712e56",
-  "slice_count": 12299,
+  "generated_at": "2026-12-12T02:21:09Z",
+  "manifest_sha256": "230529f1ed621b342a918f177856f2a80655a25361724c3f2d18b1df042fbf6b",
+  "slice_count": 12307,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -243487,7 +243487,7 @@
     },
     "b30-new-mersenne-conjecture-p31-check": {
       "rel_dir": "ne/b30-new-mersenne-conjecture-p31-check",
-      "sha256": "ab6afabbd18d345430a1e51c614cf1c13d9766199032535a9f3df893bc149f21",
+      "sha256": "74fc28f21c43337a232e046cab70a8bda7c520ab83d1e28bfcdff4da130510fa",
       "value_exact": "10",
       "value_float": 10.0,
       "value_display": "10",
@@ -243497,13 +243497,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 201,
-      "source_kb": 12.27,
+      "line_count": 182,
+      "source_kb": 11.68,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Lean verifies all three locked implications at 10 distinct odd primes through 31. Cases with two false premises are included as specified."
+      "notes": "Simplified reusable proof from 189 to 170 lines (8559 to 7932 bytes). Refactors CrowdSharp record #47698 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-wagstaff-bateman-selfridge-nmc": {
       "rel_dir": "wa/b24-wagstaff-bateman-selfridge-nmc",
@@ -245984,6 +245984,166 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-faulhaber-sum-squares": {
+      "rel_dir": "fa/b69-faulhaber-sum-squares",
+      "sha256": "95af3aea698910f895f18a8feb31e9bf4152334365110a3cfb376605ba81ab5c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 4.97,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-erdos-distinct-subset-sum-max": {
+      "rel_dir": "er/b69-erdos-distinct-subset-sum-max",
+      "sha256": "37f18db991b267a106615b7eaf1ac16946c1d50d041487c957a672e5bbaffe79",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.02,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 13 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-sumset-commutativity": {
+      "rel_dir": "su/b69-sumset-commutativity",
+      "sha256": "0969458d87b14475feb6a96851fdaa6d0ec1b824f6997b33c92228d12dffb5a2",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.27,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-littlewood-offord-n4": {
+      "rel_dir": "li/b69-littlewood-offord-n4",
+      "sha256": "88d5363f7efcc87da16db093f2698164c5ebc824d5b4fcf8b2dbfffbff1335be",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 93,
+      "source_kb": 7.05,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-nicomachus-sum-cubes": {
+      "rel_dir": "ni/b69-nicomachus-sum-cubes",
+      "sha256": "782edfeac56d24c86f71eb96d34d9b737ce9b891b7f298b2f64242991516eca6",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.34,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-triangular-sum-of-three": {
+      "rel_dir": "tr/b69-triangular-sum-of-three",
+      "sha256": "f6971d29643b558d618dce194751ecd29d835bf607616b647f2aae22509a5f87",
+      "value_exact": "4096",
+      "value_float": 4096.0,
+      "value_display": "4096",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 651,
+      "source_kb": 64.43,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4096 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-young-matrix-trace-2x2": {
+      "rel_dir": "yo/b56-young-matrix-trace-2x2",
+      "sha256": "a47b97a295f69c99af4727767b5e993da7810892a097059d3225ef895af6d6ce",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 64,
+      "source_kb": 5.95,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the scalar Young inequalities for both signs of the trace."
+    },
+    "b69-zeckendorf-rep-30": {
+      "rel_dir": "ze/b69-zeckendorf-rep-30",
+      "sha256": "884f4e484c9764816e31faa5111b7f8fa3b7e2719279aebb8c1c95e615553e60",
+      "value_exact": "33",
+      "value_float": 33.0,
+      "value_display": "33",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 75,
+      "source_kb": 6.12,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 33 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
