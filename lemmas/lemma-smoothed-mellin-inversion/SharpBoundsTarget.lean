@@ -38,14 +38,8 @@ theorem target_lemma : smoothed_mellin_decay_spec := by
     have hm : Real.exp (-u) ∈ Set.Icc a b := by
       by_contra h
       exact hu (by simp only [g, hwzero _ h, Complex.ofReal_zero, smul_zero])
-    have hb : 0 < b := ha.trans hab
-    have hl : Real.log a ≤ -u := by
-      rw [← Real.exp_le_exp, Real.exp_log ha]
-      exact hm.1
-    have hr : -u ≤ Real.log b := by
-      rw [← Real.exp_le_exp, Real.exp_log hb]
-      exact hm.2
-    exact ⟨by linarith only [hr], by linarith only [hl]⟩
+    exact ⟨by linarith only [(Real.le_log_iff_exp_le (ha.trans hab)).mpr hm.2],
+      by linarith only [(Real.log_le_iff_le_exp ha).mpr hm.1]⟩
   have hs (k : ℕ) : HasCompactSupport (iteratedDeriv k g) := by
     induction k with
     | zero => simpa only [iteratedDeriv_zero] using hgs
@@ -59,8 +53,7 @@ theorem target_lemma : smoothed_mellin_decay_spec := by
     (mul_nonneg (by positivity) (MeasureTheory.integral_nonneg (fun _ => norm_nonneg _)))
   refine ⟨(1 + K ^ 2) * D, mul_nonneg (by positivity) hD, ?_⟩
   intro t _
-  have hphase : (⟨c, t⟩ : ℂ) - 1 = Complex.mk (c - 1) t := by
-    apply Complex.ext <;> simp
+  have hphase : (⟨c, t⟩ : ℂ) - 1 = Complex.mk (c - 1) t := Complex.ext (by simp) (by simp)
   have heq : (∫ u in Set.Icc a b, (w u : ℂ) * (u : ℂ) ^ (Complex.mk (c - 1) t)) =
       mellin (fun u : ℝ => (w u : ℂ)) (Complex.mk c t) := by
     simp only [mellin, hphase, smul_eq_mul]

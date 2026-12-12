@@ -12,60 +12,77 @@ public import Mathlib.Tactic.Simproc.Factors
 
 @[expose] public section
 
-private theorem sumBlock1 : (∑ k ∈ Finset.Ico 1 17, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 4 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock17 : (∑ k ∈ Finset.Ico 17 33, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = -8 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock33 : (∑ k ∈ Finset.Ico 33 49, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 2 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock49 : (∑ k ∈ Finset.Ico 49 65, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 0 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock65 : (∑ k ∈ Finset.Ico 65 81, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 6 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock81 : (∑ k ∈ Finset.Ico 81 97, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = -4 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock97 : (∑ k ∈ Finset.Ico 97 113, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 4 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock113 : (∑ k ∈ Finset.Ico 113 129, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 6 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock129 : (∑ k ∈ Finset.Ico 129 145, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 8 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock145 : (∑ k ∈ Finset.Ico 145 161, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 0 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock161 : (∑ k ∈ Finset.Ico 161 177, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 0 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock177 : (∑ k ∈ Finset.Ico 177 193, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = -2 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem sumBlock193 : (∑ k ∈ Finset.Ico 193 201, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 2 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  norm_num [Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
-private theorem closedCorrelation : (∑ k ∈ Finset.Icc 1 200, (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length) : ℤ) = 18 := by
-  rw [← Finset.Ico_add_one_right_eq_Icc, show (200:ℕ) + 1 = 201 by rfl]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 1 ≤ 17 by norm_num) (show 17 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 17 ≤ 33 by norm_num) (show 33 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 33 ≤ 49 by norm_num) (show 49 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 49 ≤ 65 by norm_num) (show 65 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 65 ≤ 81 by norm_num) (show 81 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 81 ≤ 97 by norm_num) (show 97 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 97 ≤ 113 by norm_num) (show 113 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 113 ≤ 129 by norm_num) (show 129 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 129 ≤ 145 by norm_num) (show 145 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 145 ≤ 161 by norm_num) (show 161 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 161 ≤ 177 by norm_num) (show 177 ≤ 201 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => (-1 : ℤ) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length + (Nat.primeFactorsList (k + 2)).length)) (show 177 ≤ 193 by norm_num) (show 193 ≤ 201 by norm_num)]
-  norm_num [sumBlock1, sumBlock17, sumBlock33, sumBlock49, sumBlock65, sumBlock81, sumBlock97, sumBlock113, sumBlock129, sumBlock145, sumBlock161, sumBlock177, sumBlock193]
+private abbrev liouvilleTriple (k : ℕ) : ℤ :=
+  (-1) ^ ((Nat.primeFactorsList k).length + (Nat.primeFactorsList (k + 1)).length +
+    (Nat.primeFactorsList (k + 2)).length)
+
+private abbrev correlationBlock (a b : ℕ) : ℤ := ∑ k ∈ Finset.Ico a b, liouvilleTriple k
+
+private theorem joinBlocks (a b c : ℕ) (hab : a ≤ b := by decide) (hbc : b ≤ c := by decide) :
+    correlationBlock a b + correlationBlock b c = correlationBlock a c :=
+  Finset.sum_Ico_consecutive _ hab hbc
+
+private theorem sumBlock1 : correlationBlock 1 17 = 4 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock17 : correlationBlock 17 33 = -8 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock33 : correlationBlock 33 49 = 2 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock49 : correlationBlock 49 65 = 0 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock65 : correlationBlock 65 81 = 6 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock81 : correlationBlock 81 97 = -4 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock97 : correlationBlock 97 113 = 4 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock113 : correlationBlock 113 129 = 6 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock129 : correlationBlock 129 145 = 8 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock145 : correlationBlock 145 161 = 0 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock161 : correlationBlock 161 177 = 0 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock177 : correlationBlock 177 193 = -2 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem sumBlock193 : correlationBlock 193 201 = 2 := by
+  rw [correlationBlock, Finset.sum_Ico_eq_sum_range]
+  norm_num [liouvilleTriple, Finset.sum_range_succ, Nat.primeFactorsList_ofNat]
+
+private theorem closedCorrelation : (∑ k ∈ Finset.Icc 1 200, liouvilleTriple k) = 18 := by
+  rw [← Finset.Ico_add_one_right_eq_Icc]
+  change correlationBlock 1 201 = 18
+  rw [← joinBlocks 1 193 201, ← joinBlocks 1 177 193, ← joinBlocks 1 161 177,
+    ← joinBlocks 1 145 161, ← joinBlocks 1 129 145, ← joinBlocks 1 113 129,
+    ← joinBlocks 1 97 113, ← joinBlocks 1 81 97, ← joinBlocks 1 65 81,
+    ← joinBlocks 1 49 65, ← joinBlocks 1 33 49, ← joinBlocks 1 17 33]
+  norm_num [sumBlock1, sumBlock17, sumBlock33, sumBlock49, sumBlock65, sumBlock81,
+    sumBlock97, sumBlock113, sumBlock129, sumBlock145, sumBlock161, sumBlock177, sumBlock193]
 
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)

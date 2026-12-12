@@ -1,17 +1,17 @@
 {
   "slug": "b23-weyl-gauss-sum-modulus-sqrt",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 98 to 93 lines (4137 to 3929 bytes). Refactors CrowdSharp record #31538 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5fb3f7ee3f78ded23bde234224f4f350985df3638363dada33f29950ae97d794",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "9883133adda41e1210810b88d6c68d9b4e00752536f6c91100eeec5ee7895911",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

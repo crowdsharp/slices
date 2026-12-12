@@ -1,17 +1,17 @@
 {
   "slug": "b43-squarefree-semiprime-count-le-200",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "56",
   "value_display": "56",
-  "notes": "Proved the locked predicate at 56 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 94 to 101 lines (7647 to 6242 bytes). Refactors CrowdSharp record #32354 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1576ef6f69161b0fa53763822a73872e1df64dc1d23a4896f631f57bfd4a0fdf",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a253c44e43958a63c7a95cf2be7d95e0b091e723981d10bce50e5051fffa5b75",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 56.0
 }

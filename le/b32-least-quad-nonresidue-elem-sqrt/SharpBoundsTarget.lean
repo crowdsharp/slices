@@ -1,9 +1,5 @@
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Ring.Int.Parity
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.Linarith.Frontend
 
 set_option maxHeartbeats 400000
 

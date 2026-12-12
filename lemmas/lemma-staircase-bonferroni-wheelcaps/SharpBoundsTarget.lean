@@ -1,4 +1,3 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.NormNum.Prime

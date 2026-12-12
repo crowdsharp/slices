@@ -3,11 +3,9 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_w13_stirling2_k5_pos/ -/
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Combinatorics.Enumerative.Stirling
@@ -58,15 +56,15 @@ private theorem stirling_formula_chart (n : ℕ) :
     · norm_num [stirling_formula, Finset.sum_range_succ, Nat.factorial, Nat.choose,
         Nat.stirlingSecond_succ_zero, pow_succ]
     · rw [stirling_formula_step_1, h1, h0, Nat.stirlingSecond_succ_succ n 0]
-      norm_num [Nat.cast_add, Nat.cast_mul]
+      norm_num only [Nat.reduceAdd, Nat.cast_add, Nat.cast_mul]
     · rw [stirling_formula_step_2, h2, h1, Nat.stirlingSecond_succ_succ n 1]
-      norm_num [Nat.cast_add, Nat.cast_mul]
+      norm_num only [Nat.reduceAdd, Nat.cast_add, Nat.cast_mul]
     · rw [stirling_formula_step_3, h3, h2, Nat.stirlingSecond_succ_succ n 2]
-      norm_num [Nat.cast_add, Nat.cast_mul]
+      norm_num only [Nat.reduceAdd, Nat.cast_add, Nat.cast_mul]
     · rw [stirling_formula_step_4, h4, h3, Nat.stirlingSecond_succ_succ n 3]
-      norm_num [Nat.cast_add, Nat.cast_mul]
+      norm_num only [Nat.reduceAdd, Nat.cast_add, Nat.cast_mul]
     · rw [stirling_formula_step_5, h5, h4, Nat.stirlingSecond_succ_succ n 4]
-      norm_num [Nat.cast_add, Nat.cast_mul]
+      norm_num only [Nat.reduceAdd, Nat.cast_add, Nat.cast_mul]
 
 private theorem stirling_formula_spec (n : ℕ) :
     stirling_formula n 5 = (Nat.stirlingSecond n 5 : ℝ) :=

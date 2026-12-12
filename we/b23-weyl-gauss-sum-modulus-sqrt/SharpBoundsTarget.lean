@@ -1,10 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -63,7 +57,8 @@ private theorem quadraticNorm (p : ℕ) [Fact p.Prime] (hp : Odd p)
   rw [Complex.mul_conj'] at e
   have hn : ‖S‖ ^ 2 = (p:ℝ) := by exact_mod_cast e
   change ‖S‖ = _
-  nlinarith [Real.sq_sqrt (Nat.cast_nonneg p : (0:ℝ) ≤ p), Real.sqrt_nonneg (p:ℝ), norm_nonneg S]
+  exact (sq_eq_sq₀ (norm_nonneg S) (Real.sqrt_nonneg _)).mp
+    (hn.trans (Real.sq_sqrt (Nat.cast_nonneg p)).symm)
 
 private theorem rangeChar (p : ℕ) [NeZero p] (f : ZMod p → ℂ) :
     (∑ i ∈ Finset.range p, f i) = ∑ x : ZMod p, f x := by

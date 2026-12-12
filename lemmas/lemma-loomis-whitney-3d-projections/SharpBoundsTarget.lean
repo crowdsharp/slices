@@ -4,7 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_loomis_whitney_3d_projections/ -/
 
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.NormNum
@@ -36,29 +35,25 @@ private theorem projections_bound (n₁ n₂ n₃ : ℕ)
   let F (q : Fin n₁ × Fin n₂) := T.filter (fun t => p₁₂ t = q)
   let A (i : Fin n₁) := Z.filter (fun t => t.1 = i)
   let B (j : Fin n₂) := Y.filter (fun t => t.1 = j)
+  have mem_F {q p} (hp : p ∈ F q) : p ∈ T ∧ p₁₂ p = q := Finset.mem_filter.mp hp
   have hA (q : Fin n₁ × Fin n₂) : (F q).card ≤ (A q.1).card := by
     apply Finset.card_le_card_of_injOn p₁₃
     · intro p hp
-      obtain ⟨hpT,hp'⟩ := Finset.mem_filter.mp (show p ∈ F q from hp)
-      exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hpT, congrArg Prod.fst hp'⟩
+      obtain ⟨hpT, hpq⟩ := mem_F hp
+      exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hpT, congrArg Prod.fst hpq⟩
     · intro p hp t ht heq
-      have ht' := (Finset.mem_filter.mp (show t ∈ F q from ht)).2
-      have hp' := (Finset.mem_filter.mp (show p ∈ F q from hp)).2
-      have h := hp'.trans ht'.symm
+      have h := (mem_F hp).2.trans (mem_F ht).2.symm
       have h₁ := congrArg (Prod.fst : Fin n₁ × Fin n₂ → Fin n₁) h
-      have h₂ := congrArg (Prod.snd : Fin n₁ × Fin n₂ → Fin n₂) h
-      have h₃ := congrArg (Prod.snd : Fin n₁ × Fin n₃ → Fin n₃) heq
-      exact Prod.ext h₁ (Prod.ext h₂ h₃)
+      exact Prod.ext h₁
+        (Prod.ext (congrArg Prod.snd h) (congrArg (Prod.snd : Fin n₁ × Fin n₃ → Fin n₃) heq))
   have hB (q : Fin n₁ × Fin n₂) : (F q).card ≤ (B q.2).card := by
     apply Finset.card_le_card_of_injOn p₂₃
     · intro p hp
-      obtain ⟨hpT,hp'⟩ := Finset.mem_filter.mp (show p ∈ F q from hp)
-      exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hpT, congrArg Prod.snd hp'⟩
+      obtain ⟨hpT, hpq⟩ := mem_F hp
+      exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hpT, congrArg Prod.snd hpq⟩
     · intro p hp t ht heq
-      have ht' := (Finset.mem_filter.mp (show t ∈ F q from ht)).2
-      have hp' := (Finset.mem_filter.mp (show p ∈ F q from hp)).2
-      have h₁ := congrArg (Prod.fst : Fin n₁ × Fin n₂ → Fin n₁) (hp'.trans ht'.symm)
-      exact Prod.ext h₁ heq
+      have h := (mem_F hp).2.trans (mem_F ht).2.symm
+      exact Prod.ext (congrArg (Prod.fst : Fin n₁ × Fin n₂ → Fin n₁) h) heq
   have hpart : T.card = ∑ q ∈ X, (F q).card := Finset.card_eq_sum_card_image _ _
   have ha : Z.card = ∑ i, (A i).card :=
     Finset.card_eq_sum_card_fiberwise (fun _ _ => Finset.mem_univ _)

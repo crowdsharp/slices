@@ -27,69 +27,54 @@ def target_pred (C : ℝ) : Prop :=
     Nat.Prime p ∧ (((Finset.range p).product (Finset.range p)).filter
       (fun pt => ((pt.2 : ℤ) ^ 2 - ((pt.1 : ℤ) ^ 3 + 1)) % (p : ℤ) = 0)).card = p)).card : ℝ)
 
+private def curve (p x y : ℕ) : Prop := ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (p:ℤ) = 0
+
+private instance (p x y : ℕ) : Decidable (curve p x y) :=
+  inferInstanceAs (Decidable (((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (p:ℤ) = 0))
+
+private def pointCount (p : ℕ) : ℕ :=
+  ((List.range p).map (fun x => ((List.range p).map
+    (fun y => if curve p x y then 1 else 0)).sum)).sum
+
+private theorem pointCount_eq (p : ℕ) :
+    ((Finset.range p ×ˢ Finset.range p).filter (fun xy => curve p xy.1 xy.2)).card =
+      pointCount p := by
+  rw [Finset.card_filter, Finset.sum_product]
+  rfl
+
+section SupersingularChecks
+
+set_option maxRecDepth 4096
+
+private theorem pointCount5 : pointCount 5 = 5 := by decide +kernel
+private theorem pointCount11 : pointCount 11 = 11 := by decide +kernel
+private theorem pointCount17 : pointCount 17 = 17 := by decide +kernel
+private theorem pointCount23 : pointCount 23 = 23 := by decide +kernel
+private theorem pointCount29 : pointCount 29 = 29 := by decide +kernel
+private theorem pointCount41 : pointCount 41 = 41 := by decide +kernel
+private theorem pointCount47 : pointCount 47 = 47 := by decide +kernel
+private theorem pointCount53 : pointCount 53 = 53 := by decide +kernel
+private theorem pointCount59 : pointCount 59 = 59 := by decide +kernel
+private theorem pointCount71 : pointCount 71 = 71 := by decide +kernel
+private theorem pointCount83 : pointCount 83 = 83 := by decide +kernel
+private theorem pointCount89 : pointCount 89 = 89 := by decide +kernel
+
+end SupersingularChecks
+
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 400000 in
 theorem target_bound : target_pred (12) := by
   unfold target_pred
   let P : Finset ℕ := {5, 11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89}
-  have hpz (p : ℕ) (f : ℕ → ℕ → Prop) [DecidableRel f] :
-      ((Finset.range p ×ˢ Finset.range p).filter (fun xy => f xy.1 xy.2)).card =
-        ((List.range p).map (fun x => ((List.range p).map (fun y => if f x y then 1 else 0)).sum)).sum := by
-    rw [Finset.card_filter, Finset.sum_product]
-    rfl
-  have h5 : ((Finset.range 5 ×ˢ Finset.range 5).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (5:ℤ) = 0) xy.1 xy.2)).card = 5 := by
-    exact (hpz 5 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (5:ℤ) = 0)).trans (by rfl)
-  have h11 : ((Finset.range 11 ×ˢ Finset.range 11).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (11:ℤ) = 0) xy.1 xy.2)).card = 11 := by
-    exact (hpz 11 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (11:ℤ) = 0)).trans (by rfl)
-  have h17 : ((Finset.range 17 ×ˢ Finset.range 17).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (17:ℤ) = 0) xy.1 xy.2)).card = 17 := by
-    exact (hpz 17 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (17:ℤ) = 0)).trans (by rfl)
-  have h23 : ((Finset.range 23 ×ˢ Finset.range 23).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (23:ℤ) = 0) xy.1 xy.2)).card = 23 := by
-    exact (hpz 23 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (23:ℤ) = 0)).trans (by rfl)
-  have h29 : ((Finset.range 29 ×ˢ Finset.range 29).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (29:ℤ) = 0) xy.1 xy.2)).card = 29 := by
-    exact (hpz 29 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (29:ℤ) = 0)).trans (by rfl)
-  have h41 : ((Finset.range 41 ×ˢ Finset.range 41).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (41:ℤ) = 0) xy.1 xy.2)).card = 41 := by
-    exact (hpz 41 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (41:ℤ) = 0)).trans (by rfl)
-  have h47 : ((Finset.range 47 ×ˢ Finset.range 47).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (47:ℤ) = 0) xy.1 xy.2)).card = 47 := by
-    exact (hpz 47 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (47:ℤ) = 0)).trans (by rfl)
-  have h53 : ((Finset.range 53 ×ˢ Finset.range 53).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (53:ℤ) = 0) xy.1 xy.2)).card = 53 := by
-    exact (hpz 53 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (53:ℤ) = 0)).trans (by rfl)
-  have h59 : ((Finset.range 59 ×ˢ Finset.range 59).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (59:ℤ) = 0) xy.1 xy.2)).card = 59 := by
-    exact (hpz 59 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (59:ℤ) = 0)).trans (by rfl)
-  have h71 : ((Finset.range 71 ×ˢ Finset.range 71).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (71:ℤ) = 0) xy.1 xy.2)).card = 71 := by
-    exact (hpz 71 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (71:ℤ) = 0)).trans (by rfl)
-  have h83 : ((Finset.range 83 ×ˢ Finset.range 83).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (83:ℤ) = 0) xy.1 xy.2)).card = 83 := by
-    exact (hpz 83 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (83:ℤ) = 0)).trans (by rfl)
-  have h89 : ((Finset.range 89 ×ˢ Finset.range 89).filter (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (89:ℤ) = 0) xy.1 xy.2)).card = 89 := by
-    exact (hpz 89 (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (89:ℤ) = 0)).trans (by rfl)
-  have hs : P ⊆ (Finset.Icc 5 100).filter (fun p => Nat.Prime p ∧ (((Finset.range p) ×ˢ (Finset.range p)).filter
-      (fun xy => (fun (x y : ℕ) => ((y:ℤ)^2 - ((x:ℤ)^3 + 1)) % (p:ℤ) = 0) xy.1 xy.2)).card = p) := by
+  have hs : P ⊆ (Finset.Icc 5 100).filter (fun p =>
+      Nat.Prime p ∧ ((Finset.range p ×ˢ Finset.range p).filter
+        (fun xy => curve p xy.1 xy.2)).card = p) := by
     intro p hp
     simp only [P, Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h5
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h11
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h17
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h23
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h29
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h41
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h47
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h53
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h59
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h71
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h83
-    · refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
-      exact h89
+    rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      refine Finset.mem_filter.mpr ⟨by decide, by norm_num, ?_⟩
+    all_goals rw [pointCount_eq]
+    all_goals simp only [pointCount5, pointCount11, pointCount17, pointCount23, pointCount29, pointCount41, pointCount47, pointCount53, pointCount59, pointCount71, pointCount83, pointCount89]
   have h := Finset.card_le_card hs
   rw [show P.card = 12 by decide] at h
   exact_mod_cast h

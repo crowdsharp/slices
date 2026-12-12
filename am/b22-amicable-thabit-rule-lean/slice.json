@@ -1,17 +1,17 @@
 {
   "slug": "b22-amicable-thabit-rule-lean",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "2",
   "value_display": "2",
-  "notes": "Proved Thabit's rule for every n at least two from multiplicativity of sigma, the geometric sum for powers of two, and the three stated primality hypotheses.",
+  "notes": "Simplified reusable proof from 96 to 89 lines (3544 to 3438 bytes). Refactors CrowdSharp record #28396 by CrazyChao. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8c1ce6a73ead5b30844716ae30cda9be0c9fe8356e01c48cd60e36a4896d37f2",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "a1dc5103c3e4f83a2bc6571f5e192c652c83f1ecf26b5abc67885c354cf86fc2",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.0
 }

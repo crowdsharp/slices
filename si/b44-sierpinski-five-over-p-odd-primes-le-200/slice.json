@@ -1,17 +1,17 @@
 {
   "slug": "b44-sierpinski-five-over-p-odd-primes-le-200",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "45",
   "value_display": "45",
-  "notes": "Exact integer identities certify all 45 odd primes at most 200, using sorted denominators at most 8000.",
+  "notes": "Simplified reusable proof from 94 to 94 lines (11184 to 6185 bytes). Refactors CrowdSharp record #47385 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "007fb336ca868ee4a374ec7654fe0c35db21ffccb9b40f127991668fbc33a886",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "08fb8d2396b8d2524535d4dd77dc3327fc3e944d4a17d3fd98acefb4a56f37cf",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 45.0
 }

@@ -1,8 +1,5 @@
-import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

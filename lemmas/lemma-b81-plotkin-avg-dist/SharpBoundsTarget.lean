@@ -1,10 +1,6 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

@@ -1,16 +1,16 @@
 {
   "slug": "summit-nesterov-accelerated-gradient",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Proves the strengthened locked theorem for the prescribed Nesterov iterates. A coordinatewise smooth-convex descent inequality and a telescoping potential give the rate using the exact square-root momentum schedule. Lean 4.36.0 lake build and trust 0 passed with only standard axioms.",
+  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4f658bee0a32bfd1195f26051b612f252d94ff544189f78bb37a33b3790bb908",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "721fc6b30711aefb5009eca7edf89500d9a139ac0d0ea9a76580ef010c3c7f19",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

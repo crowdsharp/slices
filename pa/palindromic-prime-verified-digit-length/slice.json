@@ -1,17 +1,17 @@
 {
   "slug": "palindromic-prime-verified-digit-length",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "golfer",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "37",
-  "value_display": "37",
-  "notes": "Simplified reusable proof from 113 to 97 lines (4346 to 4165 bytes). Refactors CrowdSharp record #30739 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
+  "value_exact": "151",
+  "value_display": "151",
+  "notes": "Lean checks an explicit 151-digit base-10 palindrome and certifies its primality by recursive Lucas certificates.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2fa6118b7b29c1e1f20411911f66ea27ffb9cefec8dbeff773e964d4874f5de8",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "2d51b33eb96069d936c0f022f6e9dae781d3fcd5cf36abb04a754e95cd0b9ab5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 37.0
+  "value_float": 151.0
 }

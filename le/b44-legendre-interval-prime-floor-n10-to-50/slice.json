@@ -1,17 +1,17 @@
 {
   "slug": "b44-legendre-interval-prime-floor-n10-to-50",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "4",
   "value_display": "4",
-  "notes": "Shorter proof of the exact floor using 164 explicit prime witnesses, four in each of the 41 intervals. Checks range, primality and distinctness on the witnesses and applies cardinality monotonicity. Trust-zero Lean 4.36.0.",
+  "notes": "Simplified reusable proof from 96 to 95 lines (6442 to 4687 bytes). Refactors CrowdSharp record #28931 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3d3722a0da785bbfbabe2a66fe5d97af81abe1569365db38b5c8e50122e588c6",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "75d8d058603d5eb2c078c1bfe4033172db3b2a4538f5e1a827af117eb1269e0e",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 4.0
 }

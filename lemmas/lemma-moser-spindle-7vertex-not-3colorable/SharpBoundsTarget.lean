@@ -4,10 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_moser_spindle_7vertex_not_3colorable/ -/
 
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
 open scoped Classical

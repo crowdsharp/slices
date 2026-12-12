@@ -1,11 +1,5 @@
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
 
 namespace SharpBounds
 

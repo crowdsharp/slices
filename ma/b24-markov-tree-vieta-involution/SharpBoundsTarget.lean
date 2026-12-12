@@ -52,8 +52,7 @@ theorem target_bound : B24MarkovTreeVietaInvolutionBound (1) := by
       by_cases h1 : a = 1
       · subst a
         nlinarith only [h,hc,show 1 < b^2 from pow_lt_pow_left₀ hc (by decide) (by decide)]
-      · have hmul : 0 ≤ (3*a-3)*b^2 := mul_nonneg (by omega) (sq_nonneg b)
-        have hn : 0 < (3*a-3)*b^2 := mul_pos (by omega) (sq_pos_of_pos hb)
+      · have hn : 0 < (3*a-3)*b^2 := mul_pos (by omega) (sq_pos_of_pos hb)
         nlinarith only [h,haB,hn]
     have hr : c*r = a^2+b^2 := by dsimp only [r]; nlinarith only [h]
     have hr0 : 0 < r := by
@@ -71,25 +70,19 @@ theorem target_bound : B24MarkovTreeVietaInvolutionBound (1) := by
     calc
       a^2+b^2+r^2 = c*r+r^2 := by rw [hr]
       _ = 3*a*b*r := by dsimp only [r]; ring
-  have nd (a b c : ℕ) (ha : 1 ≤ a) (hab : a ≤ b) (hbc : b ≤ c) (hc : 1 < c)
-      (h : a^2+b^2+c^2=3*a*b*c) :
-      let r := 3*a*b-c
-      b < c ∧ 0 < r ∧ r ≤ b ∧ a^2+b^2+r^2=3*a*b*r := by
-    obtain ⟨hbc',hr0,hrb,hr⟩ := descend a b c (by exact_mod_cast ha)
-      (by exact_mod_cast hab) (by exact_mod_cast hbc) (by exact_mod_cast hc) (by exact_mod_cast h)
-    have hLE : c ≤ 3*a*b := by
-      exact_mod_cast (show (c:ℤ) ≤ 3*(a:ℤ)*b by omega)
-    have hEq : ((3*a*b-c:ℕ):ℤ) = 3*(a:ℤ)*b-c := by
-      rw [Int.natCast_sub hLE]
-      push_cast <;> rfl
-    change 0 < 3*(a:ℤ)*(b:ℤ)-c at hr0
-    change 3*(a:ℤ)*(b:ℤ)-c ≤ b at hrb
-    change (a:ℤ)^2+(b:ℤ)^2+(3*(a:ℤ)*(b:ℤ)-c)^2=3*(a:ℤ)*(b:ℤ)*(3*(a:ℤ)*(b:ℤ)-c) at hr
-    rw [← hEq] at hr0 hrb hr
-    exact ⟨by exact_mod_cast hbc',by exact_mod_cast hr0,by exact_mod_cast hrb,by exact_mod_cast hr⟩
   intro a b c ha hab hbc hc h
-  obtain ⟨hb,hr,hR,he⟩ := nd a b c ha hab hbc hc h
-  exact ⟨hr,hR.trans_lt hb,he⟩
+  obtain ⟨hbc',hr0,hrb,hr⟩ := descend a b c (by exact_mod_cast ha)
+    (by exact_mod_cast hab) (by exact_mod_cast hbc) (by exact_mod_cast hc) (by exact_mod_cast h)
+  have hLE : c ≤ 3*a*b := by
+    exact_mod_cast (show (c:ℤ) ≤ 3*(a:ℤ)*b by omega)
+  have hEq : ((3*a*b-c:ℕ):ℤ) = 3*(a:ℤ)*b-c := by
+    rw [Int.natCast_sub hLE]
+    push_cast <;> rfl
+  change 0 < 3*(a:ℤ)*(b:ℤ)-c at hr0
+  change 3*(a:ℤ)*(b:ℤ)-c ≤ b at hrb
+  change (a:ℤ)^2+(b:ℤ)^2+(3*(a:ℤ)*(b:ℤ)-c)^2=3*(a:ℤ)*(b:ℤ)*(3*(a:ℤ)*(b:ℤ)-c) at hr
+  rw [← hEq] at hr0 hrb hr
+  exact ⟨by exact_mod_cast hr0, by exact_mod_cast hrb.trans_lt hbc', by exact_mod_cast hr⟩
 
 end SharpBounds
 

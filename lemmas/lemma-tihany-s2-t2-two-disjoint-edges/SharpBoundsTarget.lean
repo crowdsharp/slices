@@ -3,7 +3,6 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_tihany_s2_t2_two_disjoint_edges/ -/
 
-import Mathlib.Data.Fin.Basic
 import Mathlib.Data.Fintype.Basic
 
 open scoped Classical

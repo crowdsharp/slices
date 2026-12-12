@@ -1,17 +1,17 @@
 {
   "slug": "b44-lang-trotter-11a1-supersingular-count-p300",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 394 to 322 lines (17690 to 14098 bytes). Refactors CrowdSharp record #47310 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero. Reuses bounded trial division from b40-romanoff-energy-sum-r2-le-200-upper for the list of candidate primes.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6ff5b5117e05e564e3d5b1787e5478b1d0e610a28a5a5e6436c2a9fb9eadad9c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "51d3c5cb42e81188e8a17ba1e5bf8407a6dbfdd60cf739817494964ac4e40cee",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

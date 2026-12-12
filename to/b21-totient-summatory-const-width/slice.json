@@ -1,17 +1,17 @@
 {
   "slug": "b21-totient-summatory-const-width",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/10000000000",
-  "value_display": "1/10000000000",
-  "notes": "Proved the locked predicate at 1/10000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_display": "1e-10 (1/10000000000)",
+  "notes": "Simplified reusable proof from 97 to 91 lines (4306 to 4097 bytes). Refactors CrowdSharp record #28466 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "179e7eaea5f9adcdf30c0eeace0e8f5e004f06fe0542559b6d8b0026aea9d2e9",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "de65b047b4e08f0c762b32f6547bb6a862c41519b762bbbbe0362bd9a39edd77",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1e-10
 }

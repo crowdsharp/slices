@@ -60,12 +60,8 @@ private theorem squareColor (n d : ℕ) (G : SimpleGraph (Fin n))
   have card (u : Fin n) : (neighbors u).card < d*d+1 := by
     have rowBound (w : Fin n) (hw : w ∈ G.neighborFinset u) : (row u w).card ≤ d := by
       have hu := (G.mem_neighborFinset w u).mpr ((G.mem_neighborFinset u w).mp hw).symm
-      apply (Finset.card_insert_le _ _).trans
-      rw [Finset.card_erase_of_mem hu,G.card_neighborFinset_eq_degree]
-      have hd := deg w
-      have pos := Finset.card_pos.mpr ⟨u,hu⟩
-      rw [G.card_neighborFinset_eq_degree] at pos
-      omega
+      exact ((Finset.card_insert_le _ _).trans_eq (Finset.card_erase_add_one hu)).trans
+        (by simpa only [G.card_neighborFinset_eq_degree] using deg w)
     apply Nat.lt_succ_of_le
     calc
       _ ≤ ∑ w ∈ G.neighborFinset u, (row u w).card := Finset.card_biUnion_le
@@ -78,8 +74,7 @@ private theorem squareColor (n d : ℕ) (G : SimpleGraph (Fin n))
   obtain ⟨f,h⟩ := colorWithLists R symm neighbors contains card
   exact ⟨f,fun u v ne rel => h u v ne ⟨ne,rel⟩⟩
 
-theorem target_lemma : lemma_wegner_max_degree_d_trivial_square_bound_spec := by
-  exact squareColor
+theorem target_lemma : lemma_wegner_max_degree_d_trivial_square_bound_spec := squareColor
 
 end CrowdSharp.Lemmas
 

@@ -5,7 +5,6 @@
 
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 open scoped Classical

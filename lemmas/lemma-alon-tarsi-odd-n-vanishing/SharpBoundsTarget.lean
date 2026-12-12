@@ -4,9 +4,7 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_alon_tarsi_odd_n_vanishing/ -/
 
 import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 

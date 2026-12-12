@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pe/petersen-2tuple-chromatic-number-floor/ (exclude .lake/) -/
 
 import Mathlib.Combinatorics.SetFamily.KruskalKatona
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases

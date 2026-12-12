@@ -1,16 +1,6 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum.NatFactorial
 
 namespace SharpBounds
 
@@ -189,22 +179,12 @@ set_option maxHeartbeats 1600000 in
 private theorem checked0 :
     candidatePrimes0.filter (fun p => decide (fastPointCount p = p)) = [19] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes0 (p : ℕ) (hprime : p.Prime) (hlo : 3 ≤ p) (hhi : p ≤ 27) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes0 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidatePrimes1 : List ℕ := [29, 31, 37, 41, 43, 47]
 
 set_option maxRecDepth 5000 in
 set_option maxHeartbeats 1600000 in
 private theorem checked1 :
     candidatePrimes1.filter (fun p => decide (fastPointCount p = p)) = [29] := by rfl
-
-set_option maxHeartbeats 400000 in
-private theorem primes1 (p : ℕ) (hprime : p.Prime) (hlo : 28 ≤ p) (hhi : p ≤ 52) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes1 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
 
 private def candidatePrimes2 : List ℕ := [53, 59, 61, 67, 71, 73]
 
@@ -213,22 +193,12 @@ set_option maxHeartbeats 1600000 in
 private theorem checked2 :
     candidatePrimes2.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes2 (p : ℕ) (hprime : p.Prime) (hlo : 53 ≤ p) (hhi : p ≤ 77) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes2 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidatePrimes3 : List ℕ := [79, 83, 89, 97, 101]
 
 set_option maxRecDepth 5000 in
 set_option maxHeartbeats 1600000 in
 private theorem checked3 :
     candidatePrimes3.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
-
-set_option maxHeartbeats 400000 in
-private theorem primes3 (p : ℕ) (hprime : p.Prime) (hlo : 78 ≤ p) (hhi : p ≤ 102) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes3 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
 
 private def candidatePrimes4 : List ℕ := [103, 107, 109, 113, 127]
 
@@ -237,22 +207,12 @@ set_option maxHeartbeats 1600000 in
 private theorem checked4 :
     candidatePrimes4.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes4 (p : ℕ) (hprime : p.Prime) (hlo : 103 ≤ p) (hhi : p ≤ 127) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes4 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidatePrimes5 : List ℕ := [131, 137, 139, 149, 151]
 
 set_option maxRecDepth 5000 in
 set_option maxHeartbeats 1600000 in
 private theorem checked5 :
     candidatePrimes5.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
-
-set_option maxHeartbeats 400000 in
-private theorem primes5 (p : ℕ) (hprime : p.Prime) (hlo : 128 ≤ p) (hhi : p ≤ 152) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes5 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
 
 private def candidatePrimes6 : List ℕ := [157, 163, 167, 173]
 
@@ -261,22 +221,12 @@ set_option maxHeartbeats 1600000 in
 private theorem checked6 :
     candidatePrimes6.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes6 (p : ℕ) (hprime : p.Prime) (hlo : 153 ≤ p) (hhi : p ≤ 177) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes6 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidatePrimes7 : List ℕ := [179, 181, 191, 193, 197, 199]
 
 set_option maxRecDepth 5000 in
 set_option maxHeartbeats 1600000 in
 private theorem checked7 :
     candidatePrimes7.filter (fun p => decide (fastPointCount p = p)) = [199] := by rfl
-
-set_option maxHeartbeats 400000 in
-private theorem primes7 (p : ℕ) (hprime : p.Prime) (hlo : 178 ≤ p) (hhi : p ≤ 202) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes7 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
 
 private def candidatePrimes8 : List ℕ := [211, 223, 227]
 
@@ -285,22 +235,12 @@ set_option maxHeartbeats 1600000 in
 private theorem checked8 :
     candidatePrimes8.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes8 (p : ℕ) (hprime : p.Prime) (hlo : 203 ≤ p) (hhi : p ≤ 227) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes8 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidatePrimes9 : List ℕ := [229, 233, 239, 241, 251]
 
 set_option maxRecDepth 5000 in
 set_option maxHeartbeats 1600000 in
 private theorem checked9 :
     candidatePrimes9.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
-
-set_option maxHeartbeats 400000 in
-private theorem primes9 (p : ℕ) (hprime : p.Prime) (hlo : 228 ≤ p) (hhi : p ≤ 252) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes9 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
 
 private def candidatePrimes10 : List ℕ := [257, 263, 269, 271, 277]
 
@@ -309,11 +249,6 @@ set_option maxHeartbeats 1600000 in
 private theorem checked10 :
     candidatePrimes10.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes10 (p : ℕ) (hprime : p.Prime) (hlo : 253 ≤ p) (hhi : p ≤ 277) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes10 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidatePrimes11 : List ℕ := [281, 283, 293]
 
 set_option maxRecDepth 5000 in
@@ -321,50 +256,43 @@ set_option maxHeartbeats 1600000 in
 private theorem checked11 :
     candidatePrimes11.filter (fun p => decide (fastPointCount p = p)) = [] := by rfl
 
-set_option maxHeartbeats 400000 in
-private theorem primes11 (p : ℕ) (hprime : p.Prime) (hlo : 278 ≤ p) (hhi : p ≤ 300) (h11 : p ≠ 11) :
-    p ∈ candidatePrimes11 := by
-  interval_cases p <;> first | exact of_decide_eq_true rfl | (exfalso; first | omega | norm_num at hprime)
-
 private def candidates := candidatePrimes0 ++ (candidatePrimes1 ++ (candidatePrimes2 ++ (candidatePrimes3 ++ (candidatePrimes4 ++ (candidatePrimes5 ++ (candidatePrimes6 ++ (candidatePrimes7 ++ (candidatePrimes8 ++ (candidatePrimes9 ++ (candidatePrimes10 ++ (candidatePrimes11)))))))))))
 
-private theorem in_primes (p : ℕ) (hprime : p.Prime) (hlo : 3 ≤ p) (hhi : p ≤ 300) (h11 : p ≠ 11) :
-    p ∈ candidates := by
-  simp only [candidates, List.mem_append]
-  by_cases h0 : p ≤ 27
-  · exact Or.inl (primes0 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h1 : p ≤ 52
-  · exact Or.inl (primes1 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h2 : p ≤ 77
-  · exact Or.inl (primes2 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h3 : p ≤ 102
-  · exact Or.inl (primes3 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h4 : p ≤ 127
-  · exact Or.inl (primes4 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h5 : p ≤ 152
-  · exact Or.inl (primes5 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h6 : p ≤ 177
-  · exact Or.inl (primes6 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h7 : p ≤ 202
-  · exact Or.inl (primes7 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h8 : p ≤ 227
-  · exact Or.inl (primes8 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h9 : p ≤ 252
-  · exact Or.inl (primes9 p hprime (by omega) (by omega) h11)
-  right
-  by_cases h10 : p ≤ 277
-  · exact Or.inl (primes10 p hprime (by omega) (by omega) h11)
-  right
-  exact primes11 p hprime (by omega) (by omega) h11
+-- Bounded trial division reused from b40-romanoff-energy-sum-r2-le-200-upper.
+private def primeFast (n : ℕ) : Bool :=
+  decide (2 ≤ n) && (List.range' 2 16).all (fun d => decide (n ≤ d ∨ ¬ d ∣ n))
+
+private theorem primeFast_correct {n : ℕ} (hn : n ≤ 300) :
+    primeFast n = true ↔ Nat.Prime n := by
+  simp only [primeFast, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+    List.mem_range'_1]
+  constructor
+  · rintro ⟨h₂, hcheck⟩
+    by_contra hcomp
+    have hmf₂ := (Nat.minFac_prime (by omega : n ≠ 1)).two_le
+    have hmflt := (Nat.not_prime_iff_minFac_lt h₂).mp hcomp
+    have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) hcomp
+    have hmf₁₈ : n.minFac < 18 := by
+      by_contra hlarge
+      have hmono : (18 : ℕ)^2 ≤ n.minFac^2 := Nat.pow_le_pow_left (by omega) 2
+      omega
+    exact (hcheck n.minFac ⟨hmf₂, hmf₁₈⟩).elim (by omega) (fun h => h (Nat.minFac_dvd n))
+  · intro hp
+    refine ⟨hp.two_le, ?_⟩
+    intro d hd
+    by_cases h : n ≤ d
+    · exact Or.inl h
+    · exact Or.inr ((Nat.prime_def_lt'.mp hp).2 d hd.1 (by omega))
+
+
+set_option maxRecDepth 4096 in
+private theorem candidates_certified :
+    ((List.range' 3 298).filter (fun p => primeFast p && p != 11)) = candidates := rfl
+
+private theorem in_primes (p : ℕ) (hprime : p.Prime) (hlo : 3 ≤ p) (hhi : p ≤ 300)
+    (h11 : p ≠ 11) : p ∈ candidates := by
+  rw [← candidates_certified, List.mem_filter, List.mem_range'_1]
+  exact ⟨⟨hlo, by omega⟩, Bool.and_eq_true_iff.mpr ⟨(primeFast_correct hhi).mpr hprime, bne_iff_ne.mpr h11⟩⟩
 
 private theorem test_candidates (p : ℕ) (hp : p ∈ candidates) (h : fastPointCount p = p) :
     p ∈ [19, 29, 199] := by

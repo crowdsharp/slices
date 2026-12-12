@@ -1,16 +1,16 @@
 {
   "slug": "bridge-singmaster-fibonacci-family",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/bridge-singmaster-fibonacci-family",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 95 to 90 lines (3901 to 3710 bytes). Refactors CrowdSharp record #1659 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3b0e5c04cd611e7a82f5292f9d3b1134be10660b0d8bfe73dc540174099055aa",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "df15930a02550a3e1ce431dfa1ccf304462f3365aba73ca08a9165c392fd911a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

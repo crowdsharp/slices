@@ -64,13 +64,7 @@ private theorem sigma_scan (n b : ℕ) (hn : 0 < n) (hb : n < (b+1)*(b+1)) :
 private theorem proper_eq (m n : ℕ) (hm : 0 < m) (h : sigma 1 m = m+n) :
     (((Icc 1 (m-1)).filter (fun d => d ∣ m)).sum id) = n := by
   have he : (Icc 1 (m-1)).filter (fun d => d ∣ m) = m.properDivisors := by
-    ext d
-    rw [mem_filter, mem_Icc, Nat.mem_properDivisors]
-    constructor
-    · rintro ⟨⟨_, hd⟩, dvd⟩
-      exact ⟨dvd, by omega⟩
-    · rintro ⟨dvd, hd⟩
-      exact ⟨⟨Nat.pos_of_dvd_of_pos dvd hm, by omega⟩, dvd⟩
+    rw [Nat.properDivisors, ← Ico_add_one_right_eq_Icc, show m - 1 + 1 = m by omega]
   rw [he]
   rw [sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self] at h
   change ∑ d ∈ m.properDivisors, d = n

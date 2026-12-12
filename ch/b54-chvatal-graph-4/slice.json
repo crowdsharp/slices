@@ -1,0 +1,17 @@
+{
+  "slug": "b54-chvatal-graph-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "The locked 12-vertex existence predicate is certified by the 11-vertex Mycielski graph with one isolated vertex. The backtracking certificate rules out a proper three-coloring.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e85e0fa6fe3d156bd7100db83beedf194761164526a08e628769ab1e8cb98c8b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

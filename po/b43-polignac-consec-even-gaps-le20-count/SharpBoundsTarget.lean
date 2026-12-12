@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under po/b43-polignac-consec-even-gaps-le20-count/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
@@ -55,31 +54,29 @@ def target_pred (C : ℝ) : Prop :=
 set_option maxRecDepth 2048 in
 theorem target_bound : target_pred 7 := by
   classical
+  have fromPair {k p q : ℕ}
+      (cert : 3 ≤ p ∧ p < q ∧ q ≤ 500 ∧ p.Prime ∧ q.Prime ∧ q-p = 2*k)
+      (between : ∀ n, p < n → n < q → ¬ n.Prime) : CrowdSharpConsecutiveGaps.realized 500 k := by
+    obtain ⟨hp, hpq, hq, pp, pq, hgap⟩ := cert
+    exact CrowdSharpConsecutiveGaps.witness hp hpq hq pp pq hgap between
   have hw : ∀ k ∈ Finset.Icc 1 7, CrowdSharpConsecutiveGaps.realized 500 k := by
       intro k hk
       obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp hk
       clear hk
       interval_cases k
-      · exact CrowdSharpConsecutiveGaps.witness (p := 3) (q := 5)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 3) (q := 5) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
-      · exact CrowdSharpConsecutiveGaps.witness (p := 7) (q := 11)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 7) (q := 11) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
-      · exact CrowdSharpConsecutiveGaps.witness (p := 23) (q := 29)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 23) (q := 29) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
-      · exact CrowdSharpConsecutiveGaps.witness (p := 89) (q := 97)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 89) (q := 97) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
-      · exact CrowdSharpConsecutiveGaps.witness (p := 139) (q := 149)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 139) (q := 149) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
-      · exact CrowdSharpConsecutiveGaps.witness (p := 199) (q := 211)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 199) (q := 211) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
-      · exact CrowdSharpConsecutiveGaps.witness (p := 113) (q := 127)
-          (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      · exact fromPair (p := 113) (q := 127) (by norm_num)
           (by intro n hlo hhi; interval_cases n <;> norm_num)
   have hS : (Finset.Icc 1 7 : Finset ℕ).card = 7 := by decide +kernel
   unfold target_pred

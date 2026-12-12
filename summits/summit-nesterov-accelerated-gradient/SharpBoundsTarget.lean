@@ -1,28 +1,87 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
-set_option maxHeartbeats 400000
+/- @donor: accelerated-gradient-one-step | A smooth convex gradient step decreases the weighted accelerated-gradient energy. -/
+section CrowdSharpDonor
+
+def acceleratedEnergy {ι : Type*} [Fintype ι] (r : ℝ) (u v z : ι → ℝ) : ℝ :=
+  ∑ i, (r * (v i - u i) + u i - z i)^2
+
+theorem accelerated_gradient_step {ι : Type*} [Fintype ι]
+    (L r : ℝ) (f : (ι → ℝ) → ℝ) (g : (ι → ℝ) → (ι → ℝ))
+    (u y v z : ι → ℝ) (hr : 1 ≤ r)
+    (hconv : ∀ a b, f a + (∑ i, g a i * (b i - a i)) ≤ f b)
+    (hsmooth : ∀ a b, f b ≤ f a + (∑ i, g a i * (b i - a i)) +
+      (L/2) * ∑ i, (b i-a i)^2)
+    (hstep : ∀ i, g y i = L * (y i - v i)) :
+    r^2 * (f v-f z) - r*(r-1) * (f u-f z) ≤
+      (L/2) * (acceleratedEnergy r u y z - acceleratedEnergy r u v z) := by
+  have hr0 : 0 ≤ r := by linarith
+  have hs := mul_le_mul_of_nonneg_left (hsmooth y v) (sq_nonneg r)
+  have hu := mul_le_mul_of_nonneg_left (hconv y u) (mul_nonneg hr0 (sub_nonneg.mpr hr))
+  have hz := mul_le_mul_of_nonneg_left (hconv y z) hr0
+  have hid : (L/2) * (acceleratedEnergy r u y z - acceleratedEnergy r u v z) =
+      r^2*((∑ i, g y i * (v i-y i)) + (L/2)*(∑ i, (v i-y i)^2)) -
+      r*(r-1)*(∑ i, g y i * (u i-y i)) - r*(∑ i, g y i * (z i-y i)) := by
+    simp only [acceleratedEnergy, mul_add, Finset.mul_sum, ← Finset.sum_add_distrib,
+      ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [hstep i]
+    ring
+  rw [hid]
+  linarith only [hs, hu, hz]
+
+example (u z : Fin 1 → ℝ) :
+    (1 : ℝ)^2 * ((0 : ℝ)-0) - 1*(1-1) * ((0 : ℝ)-0) ≤
+      ((0 : ℝ)/2) * (acceleratedEnergy 1 u u z - acceleratedEnergy 1 u u z) := by
+  apply accelerated_gradient_step 0 1 (fun _ => 0) (fun _ _ => 0) u u u z (by norm_num) <;> simp
+
+end CrowdSharpDonor
+/- @end_donor -/
+
+private theorem momentum_pos (t : ℕ → ℝ) (h0 : t 0 = 1)
+    (ht : ∀ k, t (k+1) = (1 + Real.sqrt (1 + 4*(t k)^2))/2) :
+    ∀ k : ℕ, ((k : ℝ)+2)/2 ≤ t k := by
+  intro k
+  induction k with
+  | zero => norm_num [h0]
+  | succ k ih =>
+    have ht0 : 0 ≤ t k := (by positivity : 0 ≤ ((k : ℝ)+2)/2).trans ih
+    have hrad : 0 ≤ 1 + 4*(t k)^2 := by positivity
+    have hsqrt := Real.sq_sqrt hrad
+    have hroot : 2*t k ≤ Real.sqrt (1+4*(t k)^2) := by
+      apply (sq_le_sq₀ (by positivity) (Real.sqrt_nonneg _)).mp
+      nlinarith only [hsqrt]
+    rw [ht]
+    push_cast
+    linarith only [ih, hroot]
+
+private theorem momentum_square (t : ℕ → ℝ)
+    (ht : ∀ k, t (k+1) = (1 + Real.sqrt (1 + 4*(t k)^2))/2) (k : ℕ) :
+    t (k+1) * (t (k+1)-1) = (t k)^2 := by
+  rw [ht]
+  nlinarith only [Real.sq_sqrt (show 0 ≤ 1 + 4*(t k)^2 by positivity)]
+
+private theorem momentum_energy {ι : Type*} [Fintype ι] (s r : ℝ) (hr : 0 < r)
+    (u v y z : ι → ℝ) (hy : y = v + ((s-1)/r) • (v-u)) :
+    acceleratedEnergy r v y z = acceleratedEnergy s u v z := by
+  unfold acceleratedEnergy
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [hy]
+  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  field_simp [hr.ne']
+  ring
 
 namespace SharpBounds
 
-/-- Grand Problem Specification — Nesterov Accelerated Gradient O(1/k²) Smooth Convex Convergence (`summit-nesterov-accelerated-gradient`):
-    For every dimension `d`, smoothness constant `L > 0`, `L`-smooth convex objective `f : (Fin d → ℝ) → ℝ` with gradient `g`,
-    and initial point `x₀`, any iterate and extrapolation sequences `x, y : ℕ → (Fin d → ℝ)` driven by Nesterov's explicit
-    first-order momentum schedule `t 0 = 1`, `t (k + 1) = (1 + √(1 + 4 t_k²)) / 2`,
-      `x (k + 1) = y k - (1 / L) • g (y k)`,
-      `y (k + 1) = x (k + 1) + ((t k - 1) / t (k + 1)) • (x (k + 1) - x k)`
-    starting from `x 0 = x₀`, `y 0 = x₀` satisfy
-      `f (x k) - f x_star ≤ 2 * L * ‖x₀ - x_star‖₂² / (k + 1)²`
-    for every `x_star` and every `k ≥ 1`.
-    Export required in `SharpBoundsTarget.lean`:
-      `theorem target_theorem : target_conjecture := ...`
-    Submit via `POST /api/summits/submit` or PR to `https://github.com/crowdsharp/slices` under `summits/summit-nesterov-accelerated-gradient/`
-    using standard Lean 4 axioms only (`--trust=0`, `0 sorry`, `leanprover/lean4:v4.36.0`). -/
+/-- Accelerated gradient converges at order one over the square of the iteration. -/
 def target_conjecture : Prop :=
   ∀ (d : ℕ) (L : ℝ) (f : (Fin d → ℝ) → ℝ) (g : (Fin d → ℝ) → (Fin d → ℝ)) (x₀ : Fin d → ℝ),
     0 < L →
@@ -38,130 +97,59 @@ def target_conjecture : Prop :=
       ∀ (x_star : Fin d → ℝ) (k : ℕ), 1 ≤ k →
         f (x k) - f x_star ≤ (2 * L * ∑ i : Fin d, (x₀ i - x_star i) ^ 2) / (((k : ℝ) + 1) ^ 2)
 
-end SharpBounds
-
-namespace SharpBounds
-
-private def sqDist {d : ℕ} (u v : Fin d → ℝ) : ℝ :=
-  ∑ i, (u i - v i) ^ 2
-
-private theorem descentStep {d : ℕ} {L : ℝ} (hL : 0 < L)
-    {f : (Fin d → ℝ) → ℝ} {g : (Fin d → ℝ) → (Fin d → ℝ)}
-    (hconv : ∀ u v, f u + (∑ i, g u i * (v i - u i)) ≤ f v)
-    (hsmooth : ∀ u v, f v ≤ f u + (∑ i, g u i * (v i - u i)) + (L / 2) * sqDist v u)
-    (y xn : Fin d → ℝ) (hstep : xn = y - (1 / L) • g y) (u : Fin d → ℝ) :
-    f xn - f u ≤ (L / 2) * (sqDist y u - sqDist xn u) := by
-  have hg (i : Fin d) : g y i = L * (y i - xn i) := by
-    have hi : xn i = y i - (1 / L) * g y i := by
-      simpa only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] using congrFun hstep i
-    have hi' : g y i / L = y i - xn i := by
-      rw [one_div] at hi
-      rw [div_eq_mul_inv, mul_comm]
-      linarith only [hi]
-    rw [mul_comm]
-    exact (div_eq_iff hL.ne').mp hi'
-  have hid :
-      (∑ i, g y i * (xn i - y i)) + (L / 2) * sqDist xn y -
-        (∑ i, g y i * (u i - y i)) = (L / 2) * (sqDist y u - sqDist xn u) := by
-    unfold sqDist
-    simp only [mul_sub, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ => by rw [hg]; ring
-  linarith only [hid, hconv y u, hsmooth y xn]
-
-private theorem weightedStep {d : ℕ} {L a : ℝ} (ha : 1 ≤ a)
-    {f : (Fin d → ℝ) → ℝ} {x y xn v : Fin d → ℝ}
-    (h : ∀ u, f xn - f u ≤ (L / 2) * (sqDist y u - sqDist xn u)) :
-    a ^ 2 * (f xn - f v) - (a ^ 2 - a) * (f x - f v) ≤
-      (L / 2) * (sqDist (a • y - (a - 1) • x) v -
-        sqDist (a • xn - (a - 1) • x) v) := by
-  have hsum := add_le_add (mul_le_mul_of_nonneg_left (h v) (by linarith : 0 ≤ a))
-    (mul_le_mul_of_nonneg_left (h x) (mul_nonneg (by linarith : 0 ≤ a) (by linarith : 0 ≤ a - 1)))
-  have hid :
-      a * ((L / 2) * (sqDist y v - sqDist xn v)) +
-        (a * (a - 1)) * ((L / 2) * (sqDist y x - sqDist xn x)) =
-      (L / 2) * (sqDist (a • y - (a - 1) • x) v -
-        sqDist (a • xn - (a - 1) • x) v) := by
-    unfold sqDist
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, mul_sub, Finset.mul_sum,
-      ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  linarith only [hsum, hid]
-
-private theorem momentumGrowth {t : ℕ → ℝ} (h0 : t 0 = 1)
-    (ht : ∀ k, t (k+1) = (1 + Real.sqrt (1 + 4 * (t k)^2)) / 2) :
-    (∀ k, (t (k+1)) ^ 2 - t (k+1) = (t k) ^ 2) ∧
-      (∀ k : ℕ, ((k : ℝ) + 2) / 2 ≤ t k) := by
-  have hrec (k : ℕ) : (t (k+1)) ^ 2 - t (k+1) = (t k) ^ 2 := by
-    rw [ht]
-    nlinarith only [Real.sq_sqrt (show 0 ≤ 1 + 4 * (t k)^2 by positivity)]
-  refine ⟨hrec, ?_⟩
-  intro k
-  induction k with
-  | zero => simp [h0]
-  | succ k ih =>
-    have hpos : 0 < t (k+1) := by rw [ht]; positivity
-    push_cast
-    by_contra! h
-    have hs : 0 ≤ (t k - ((k : ℝ) + 2) / 2) * (t k + ((k : ℝ) + 2) / 2) :=
-      mul_nonneg (sub_nonneg.mpr ih) (by linarith [Nat.cast_nonneg (α := ℝ) k])
-    have hd : 0 < (((k : ℝ) + 1 + 2) / 2 - t (k+1)) *
-        (((k : ℝ) + 1 + 2) / 2 + t (k+1) - 1) :=
-      mul_pos (sub_pos.mpr h) (by linarith [Nat.cast_nonneg (α := ℝ) k])
-    nlinarith only [hs, hd, hrec k]
-
 theorem target_theorem : target_conjecture := by
-  intro d L f g x₀ hL hconv hsmooth x y t hx₀ hy₀ ht₀ ht hx hy v k hk
-  obtain ⟨hrec,hgrow⟩ := momentumGrowth ht₀ ht
-  have hone (j : ℕ) : 1 ≤ t j := by linarith [hgrow j, Nat.cast_nonneg (α := ℝ) j]
-  let z : ℕ → Fin d → ℝ
-    | 0 => x₀
-    | j+1 => t j • x (j+1) - (t j - 1) • x j
-  have hz (j : ℕ) : t j • y j - (t j - 1) • x j = z j := by
-    cases j with
-    | zero => simp [z, ht₀, hy₀]
-    | succ j =>
-      rw [hy j]
-      ext i
-      simp only [z, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-      field_simp [show t (j+1) ≠ 0 by linarith [hone (j+1)]]
-      ring
-  have hstep (j : ℕ) :
-      (t j)^2 * (f (x (j+1)) - f v) - ((t j)^2 - t j) * (f (x j) - f v) ≤
-      (L / 2) * (sqDist (z j) v - sqDist (z (j+1)) v) := by
-    have h := weightedStep (a := t j) (x := x j) (v := v) (hone j)
-      (descentStep hL hconv hsmooth (y j) (x (j+1)) (hx j))
-    rw [hz j] at h
-    exact h
-  have henergy (j : ℕ) :
-      (t j)^2 * (f (x (j+1)) - f v) + (L / 2) * sqDist (z (j+1)) v ≤
-      (L / 2) * sqDist x₀ v := by
+  intro d L f g x₀ hL hconv hsmooth x y t hx0 hy0 ht0 ht hx hy z k hk
+  have hr1 (j : ℕ) : 1 ≤ t j := by
+    have h := momentum_pos t ht0 ht j
+    linarith only [h, Nat.cast_nonneg (α := ℝ) j]
+  have hrpos (j : ℕ) : 0 < t j := zero_lt_one.trans_le (hr1 j)
+  have step (j : ℕ) := accelerated_gradient_step L (t j) f g (x j) (y j) (x (j+1)) z
+    (hr1 j) hconv hsmooth (by
+      intro i
+      have h := congrFun (hx j) i
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
+      rw [h]
+      field_simp [hL.ne']
+      ring)
+  let E₀ := (L/2) * (∑ i : Fin d, (x₀ i-z i)^2)
+  have energy (j : ℕ) : (t j)^2 * (f (x (j+1))-f z) +
+      (L/2) * acceleratedEnergy (t j) (x j) (x (j+1)) z ≤ E₀ := by
     induction j with
     | zero =>
-      have h := hstep 0
-      rw [ht₀] at h ⊢
-      change _ ≤ (L / 2) * (sqDist x₀ v - _) at h
+      have h := step 0
+      rw [hx0, hy0, ht0] at h
+      rw [hx0, ht0]
+      have he : acceleratedEnergy 1 x₀ x₀ z = ∑ i : Fin d, (x₀ i-z i)^2 := by
+        simp [acceleratedEnergy]
+      rw [he] at h
+      dsimp [E₀]
       linarith only [h]
     | succ j ih =>
-      have h := hstep (j+1)
-      rw [hrec j] at h
+      have h := step (j+1)
+      rw [momentum_square t ht j, momentum_energy (t j) (t (j+1))
+        (hrpos (j+1)) (x j) (x (j+1)) (y (j+1)) z (hy j)] at h
       linarith only [h, ih]
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
-  have hn (u : Fin d → ℝ) : 0 ≤ sqDist u v := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hsingle : (t j)^2 * (f (x (j+1)) - f v) ≤ (L / 2) * sqDist x₀ v := by
-    linarith only [henergy j, mul_nonneg (by linarith : 0 ≤ L/2) (hn (z (j+1)))]
-  have hscale : ((((j : ℕ) + 1 : ℕ) : ℝ) + 1)^2 ≤ 4 * (t j)^2 := by
-    push_cast
-    have hi := hgrow j
-    nlinarith only [mul_nonneg (sub_nonneg.mpr hi)
-      (show 0 ≤ t j + ((j : ℝ)+2)/2 by linarith [Nat.cast_nonneg (α := ℝ) j])]
-  by_cases hgap : f (x (j+1)) - f v ≤ 0
-  · exact hgap.trans (div_nonneg
-      (mul_nonneg (by linarith : 0 ≤ 2*L) (hn x₀)) (sq_nonneg _))
-  apply (le_div_iff₀ (by positivity)).mpr
-  have hmul := mul_le_mul_of_nonneg_left hscale (le_of_lt (lt_of_not_ge hgap))
-  change (f (x (j+1)) - f v) * ((((j+1 : ℕ) : ℝ)) + 1)^2 ≤ 2 * L * sqDist x₀ v
-  linarith only [hmul, hsingle]
+  cases k with
+  | zero => omega
+  | succ j =>
+    have hn : 0 ≤ ∑ i : Fin d, (x₀ i-z i)^2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have hd : 0 < ((↑(j+1) : ℝ)+1)^2 := by positivity
+    by_cases hgap : 0 ≤ f (x (j+1)) - f z
+    · have hen : 0 ≤ acceleratedEnergy (t j) (x j) (x (j+1)) z :=
+        Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+      have hweighted : (t j)^2 * (f (x (j+1))-f z) ≤ E₀ :=
+        le_trans (le_add_of_nonneg_right (mul_nonneg (by positivity) hen)) (energy j)
+      have hsq : ((↑(j+1) : ℝ)+1)^2 ≤ (2*t j)^2 := by
+        apply (sq_le_sq₀ (by positivity) (mul_nonneg (by norm_num) (hrpos j).le)).mpr
+        push_cast
+        linarith only [momentum_pos t ht0 ht j]
+      have hscale := mul_le_mul_of_nonneg_right hsq hgap
+      apply (le_div_iff₀ hd).mpr
+      dsimp [E₀] at hweighted
+      nlinarith only [hweighted, hscale]
+    · exact le_trans (le_of_not_ge hgap) (div_nonneg (by positivity) hd.le)
 
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_theorem

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -28,12 +28,8 @@ private theorem prime_sigma {p : ℕ} (hp : p.Prime) : sigma 1 p = p+1 := by
   rw [sigma_one_apply, hp.divisors, sum_pair hp.ne_one.symm, Nat.add_comm]
 
 private theorem two_sigma (n : ℕ) : sigma 1 (2^n) + 1 = 2 * 2^n := by
-  rw [sigma_one_apply_prime_pow Nat.prime_two]
-  induction n with
-  | zero => norm_num
-  | succ n ih =>
-    rw [sum_range_succ, pow_succ]
-    omega
+  rw [sigma_one_apply_prime_pow Nat.prime_two, ← pow_succ']
+  simpa only [Nat.reduceAdd, Nat.mul_one] using geom_sum_mul_add (1 : ℕ) (n + 1)
 
 private theorem thabit (n x p q r : ℕ) (hx : 2 ≤ x) (ht : 2^n = 2*x)
     (hp : p+1 = 3*x) (hq : q+1 = 6*x) (hr : r+1 = 18*x^2)
@@ -51,13 +47,11 @@ private theorem thabit (n x p q r : ℕ) (hx : 2 ≤ x) (ht : 2^n = 2*x)
     have h := congrArg (fun a => a*(r+1)) (two_sigma n)
     have g := congrArg (fun a => 2^n*a) rel
     linarith only [h,g,total]
-  have cp : (2^n).Coprime p :=
-    ((Nat.coprime_primes Nat.prime_two pp).mpr (by omega)).pow_left n
-  have cq : (2^n*p).Coprime q :=
-    (((Nat.coprime_primes Nat.prime_two pq).mpr (by omega)).pow_left n).mul_left
-      ((Nat.coprime_primes pp pq).mpr (by omega))
-  have cr : (2^n).Coprime r :=
-    ((Nat.coprime_primes Nat.prime_two pr).mpr (by omega)).pow_left n
+  have pow_coprime {z : ℕ} (hz : z.Prime) (h2 : 2 ≠ z) : (2^n).Coprime z :=
+    ((Nat.coprime_primes Nat.prime_two hz).mpr h2).pow_left n
+  have cp := pow_coprime pp (by omega)
+  have cq := (pow_coprime pq (by omega)).mul_left ((Nat.coprime_primes pp pq).mpr (by omega))
+  have cr := pow_coprime pr (by omega)
   rw [isMultiplicative_sigma.map_mul_of_coprime cq, isMultiplicative_sigma.map_mul_of_coprime cp,
     isMultiplicative_sigma.map_mul_of_coprime cr, prime_sigma pp, prime_sigma pq, prime_sigma pr,
     mul_assoc (sigma 1 (2^n)), prod]
@@ -73,8 +67,7 @@ theorem target_bound : B22AmicableThabitRuleLeanBound (2/1) := by
   let x := 2^(n-1)
   have hx : 2 ≤ x := Nat.pow_le_pow_right (by decide : 0 < 2) (show 1 ≤ n-1 by omega)
   have ht : 2^n = 2*x := by
-    calc 2^n = 2^(n-1+1) := by rw [Nat.sub_add_cancel (by omega)]
-         _ = 2*x := by rw [pow_succ, mul_comm]
+    conv_lhs => rw [show n = n-1+1 by omega, pow_succ']
   have hu : 2^(2*n-1) = 2*x^2 := by
     rw [show 2*n-1 = n + (n-1) by omega, pow_add, ht]
     change 2*x*x = 2*x^2

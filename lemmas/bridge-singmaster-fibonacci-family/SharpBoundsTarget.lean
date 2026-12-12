@@ -1,7 +1,6 @@
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 namespace CrowdSharp.Lemmas
@@ -24,21 +23,18 @@ theorem target_lemma : bridge_singmaster_family_spec := by
   let t := Nat.choose u (v-1)
   change 6 ≤ (Finset.filter _ _).card
   have big : u<t := by
-    have mono : ∀ k, 2≤k → k≤(u-1)/2 → Nat.choose (u-1) 2 ≤ Nat.choose (u-1) k := by
-      intro k
-      induction k with
-      | zero => omega
-      | succ k ih =>
-        intro hlow hhigh
-        rcases Nat.eq_or_lt_of_le hlow with eq|hlt
-        · rw [←eq]
-        · exact (ih (by omega) (by omega)).trans (Nat.choose_le_succ_of_lt_half_left (by omega))
+    have mono (k : ℕ) (hk : 2 ≤ k) :
+        k ≤ (u - 1) / 2 → Nat.choose (u - 1) 2 ≤ Nat.choose (u - 1) k := by
+      induction k, hk using Nat.le_induction with
+      | base => exact fun _ => le_rfl
+      | succ k _ ih =>
+        intro h
+        exact (ih (by omega)).trans (Nat.choose_le_succ_of_lt_half_left (by omega))
     have hlo := mono v hv (by omega)
-    rw [he,Nat.choose_two_right] at hlo
+    rw [he, Nat.choose_two_right] at hlo
     change u < Nat.choose u (v-1)
     apply lt_of_lt_of_le _ hlo
-    have h₅ : 5≤u := by omega
-    obtain ⟨j,hj⟩ := Nat.exists_eq_add_of_le h₅
+    obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (show 5 ≤ u by omega)
     rw [hj]
     have h1 : 5+j-1=4+j := by omega
     have h2 : 4+j-1=3+j := by omega
@@ -67,8 +63,7 @@ theorem target_lemma : bridge_singmaster_family_spec := by
     have eq := Nat.eq_of_mul_eq_mul_left hp key
     by_cases h : v=2
     · simp [h] at eq
-    · have h3 : 3 ≤ v := by omega
-      obtain ⟨j,hj⟩ := Nat.exists_eq_add_of_le h3
+    · obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (show 3 ≤ v by omega)
       rw [hj] at eq
       nlinarith
   have ht1 : 1<t := by omega

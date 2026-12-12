@@ -4,9 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_redei_tournament_hamiltonian_path/ -/
 
 import Mathlib.Data.List.Chain
-import Mathlib.Data.List.Nodup
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Card
 
 open scoped Classical
@@ -30,10 +27,7 @@ private theorem insert_path {α : Type} (arc : α → α → Bool)
   | cons b l ih =>
     have hne : a≠b := fun h => ha (by simp [h])
     by_cases h : arc a b=true
-    · refine ⟨a::b::l,List.Perm.refl _,hl.cons ?_,Or.inl rfl⟩
-      intro z hz
-      have hz' : b=z := by simpa using hz
-      simpa only [← hz'] using h
+    · exact ⟨a :: b :: l, .refl _, List.isChain_cons_cons.mpr ⟨h, hl⟩, Or.inl rfl⟩
     · have hba := (hT a b hne).resolve_left h
       have hal : a∉l := fun hh => ha (List.mem_cons_of_mem _ hh)
       obtain ⟨q,hq,hqc,hhead⟩ := ih hal hl.tail
@@ -65,17 +59,12 @@ private theorem redei (n : ℕ) (arc : Fin (n+1) → Fin (n+1) → Bool)
   have hlen : q.length=n+1 := hq.length_eq.trans List.length_finRange
   have hnd := hq.nodup_iff.mpr (List.nodup_finRange _)
   let p (i : Fin (n+1)) := q.get (Fin.cast hlen.symm i)
-  have hi : Function.Injective p := by
-    intro i j he
-    have he' : q.get (Fin.cast hlen.symm i)=q.get (Fin.cast hlen.symm j) := he
-    exact Fin.ext (congrArg (fun v : Fin q.length => v.val) (hnd.injective_get he'))
+  have hi : Function.Injective p := hnd.injective_get.comp (Fin.cast_injective hlen.symm)
   have hs : Function.Surjective p := by
     intro y
-    have hy : y∈q := hq.mem_iff.mpr (List.mem_finRange y)
-    obtain ⟨i,hi⟩ := List.mem_iff_get.mp hy
-    refine ⟨Fin.cast hlen i,?_⟩
-    simpa [p] using hi
-  let e := Equiv.ofBijective p ⟨hi,hs⟩
+    obtain ⟨i, hi⟩ := List.mem_iff_get.mp (hq.mem_iff.mpr (List.mem_finRange y))
+    exact ⟨Fin.cast hlen i, by simpa [p] using hi⟩
+  let e := Equiv.ofBijective p ⟨hi, hs⟩
   refine ⟨e,?_⟩
   intro j
   have hj : j.val+1 < q.length := by rw [hlen]; have := j.isLt; omega

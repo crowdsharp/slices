@@ -1,7 +1,4 @@
 import Mathlib.NumberTheory.LSeries.HardyZ
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000
 

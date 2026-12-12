@@ -1,6 +1,5 @@
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Int.Order.Basic
 
 open scoped Classical
 

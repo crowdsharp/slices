@@ -1,4 +1,3 @@
-import Mathlib.Data.Fin.Basic
 import Mathlib.Data.Fintype.Pi
 
 set_option maxHeartbeats 400000
