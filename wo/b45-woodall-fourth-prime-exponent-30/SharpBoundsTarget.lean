@@ -1,8 +1,5 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.ReduceModChar
 

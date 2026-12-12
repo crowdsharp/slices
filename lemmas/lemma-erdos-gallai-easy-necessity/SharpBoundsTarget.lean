@@ -3,10 +3,10 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_erdos_gallai_easy_necessity/ -/
 
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Lattice.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.Fin
 
 open scoped Classical
 
@@ -28,25 +28,18 @@ private theorem prefix_bound (n : ℕ) (adj : Fin n → Fin n → Bool) (S : Fin
   let deg (u : Fin n) := (Finset.univ.filter (fun v => adj u v=true)).card
   let into (A : Finset (Fin n)) (u : Fin n) := (A.filter (fun v => adj u v=true)).card
   change (∑ u ∈ S, deg u) ≤ S.card*(S.card-1) + ∑ v ∈ T, min (deg v) S.card
+  have hcount (A : Finset (Fin n)) (u : Fin n) :
+      into A u = ∑ v ∈ A, if adj u v = true then (1 : ℕ) else 0 := by
+    simp [into, Finset.sum_ite]
   have hsplit (u : Fin n) : deg u = into S u + into T u := by
-    have he : (∑ v ∈ T, if adj u v=true then (1:ℕ) else 0) +
-        (∑ v ∈ S, if adj u v=true then (1:ℕ) else 0) =
-          ∑ v : Fin n, if adj u v=true then (1:ℕ) else 0 :=
-      Finset.sum_sdiff (Finset.subset_univ S)
-    simp only [Finset.sum_boole,Nat.cast_id] at he
-    exact he.symm.trans (Nat.add_comm _ _)
+    have partition := Finset.sum_sdiff
+      (f := fun v => if adj u v = true then (1 : ℕ) else 0) (Finset.subset_univ S)
+    simpa only [← hcount, add_comm] using partition.symm
   have hSwap : (∑ u ∈ S, into T u) = ∑ v ∈ T, into S v := by
-    calc
-      _ = ∑ u ∈ S, ∑ v ∈ T, if adj u v=true then (1:ℕ) else 0 := by
-        exact Finset.sum_congr rfl (fun u _ => (Finset.sum_boole (R:=ℕ) _ T).symm)
-      _ = ∑ v ∈ T, ∑ u ∈ S, if adj u v=true then (1:ℕ) else 0 := Finset.sum_comm
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro v _
-        calc
-          _ = ∑ u ∈ S, if adj v u=true then (1:ℕ) else 0 :=
-            Finset.sum_congr rfl (fun u _ => by rw [hs u v])
-          _ = _ := Finset.sum_boole (R:=ℕ) (fun u => adj v u=true) S
+    simp only [hcount]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl (fun v _ =>
+      Finset.sum_congr rfl (fun u _ => by rw [hs u v]))
   have hInside : (∑ u ∈ S, into S u) ≤ S.card*(S.card-1) := by
     calc
       _ ≤ ∑ _u ∈ S, (S.card-1) := by
@@ -61,14 +54,11 @@ private theorem prefix_bound (n : ℕ) (adj : Fin n → Fin n → Bool) (S : Fin
             contradiction
           exact Finset.mem_erase.mpr ⟨hne,hS⟩
         exact (Finset.card_le_card hsub).trans_eq (Finset.card_erase_of_mem hu)
-      _ = _ := by simp [nsmul_eq_mul]
+      _ = _ := by simp [Nat.nsmul_eq_mul]
   have hOutside : (∑ v ∈ T, into S v) ≤ ∑ v ∈ T, min (deg v) S.card := by
-    apply Finset.sum_le_sum
-    intro v _
-    apply le_min
-    · apply Finset.card_le_card
-      exact Finset.filter_subset_filter _ (Finset.subset_univ S)
-    · exact Finset.card_filter_le _ _
+    exact Finset.sum_le_sum (fun v _ => le_min
+      (Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ S)))
+      (Finset.card_filter_le _ _))
   calc
     _ = (∑ u ∈ S, into S u) + (∑ v ∈ T, into S v) := by
       simp_rw [hsplit,Finset.sum_add_distrib,hSwap]
