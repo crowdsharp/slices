@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1235-cereceda-recoloring-diameter",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3416 to 3385 bytes). Refactors CrowdSharp record #4696 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f35f83dc77dc691934c60916f8869d02024541440913cb9daca793dac53b100a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "f093fc42c87ecba0da79a7af30920892773e7a6a072c83f3fb527a14901ddc53",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

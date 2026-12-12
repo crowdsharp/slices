@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1227-erdos-gyarfas-power-two-cycles",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3433 to 3402 bytes). Refactors CrowdSharp record #4697 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ff37a4e2ff1d7059f8a2c9b403829b077f019954eae6158fe579fad0baa03084",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "52f3eb80b942fb139943eb3858d0f3687e595a792b427fde35767cc00fcbab97",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
