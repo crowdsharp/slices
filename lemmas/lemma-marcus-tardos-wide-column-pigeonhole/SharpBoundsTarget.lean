@@ -1,5 +1,4 @@
 import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Fintype.Fin
 

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0402-carleson-hunt-fourier-convergence",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 64 lines (3161 to 3106 bytes). Refactors CrowdSharp record #5028 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7901d3767eaf4d8d1122c8e6bb5e20d6d5e8d590e073aba313f8dc0a30f372e2",
+  "proof_sha256": "c901c7151b49dce015b921fc68ada69aa42de8185e554a2f19ccad264b2f2eaa",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

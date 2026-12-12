@@ -4,8 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_mols_universal_n_minus_one_cap/ -/
 
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fin.Basic
 
 open scoped Classical
 
