@@ -23,9 +23,7 @@ theorem crowdsharp_parallelogram_sum {ι : Type*} (s : Finset ι) (u v : ι → 
     (∑ i ∈ s, ((a * u i + b * v i) ^ 2 + (a * u i - b * v i) ^ 2)) =
       2 * (∑ i ∈ s, (a ^ 2 * u i ^ 2 + b ^ 2 * v i ^ 2)) := by
   rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
+  exact Finset.sum_congr rfl (fun i _ => by ring)
 
 theorem crowdsharp_parallelogram_separate {ι : Type*} (s : Finset ι) (u v : ι → ℝ) (a b : ℝ) :
     (∑ i ∈ s, (a * u i + b * v i) ^ 2) + (∑ i ∈ s, (a * u i - b * v i) ^ 2) =
@@ -56,9 +54,8 @@ def w12_s0d_0362_spec : Prop :=
 
 theorem target_lemma : w12_s0d_0362_spec := by
   intro d u v
-  have h := crowdsharp_parallelogram_separate Finset.univ u v 35 10
-  norm_num at h
-  exact h
+  simpa only [show (2 : ℝ) * 35 ^ 2 = 2450 by norm_num, show (2 : ℝ) * 10 ^ 2 = 200 by norm_num]
+    using crowdsharp_parallelogram_separate Finset.univ u v 35 10
 
 end CrowdSharp.Lemmas
 

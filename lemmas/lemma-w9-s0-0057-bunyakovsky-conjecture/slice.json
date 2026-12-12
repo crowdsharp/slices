@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-0057-bunyakovsky-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3221 to 3170 bytes). Refactors CrowdSharp record #4389 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b1d5fe503241fa8905690bebeec7cfa6d7bfc99958d502f8d2f15c1c350070ee",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "2cf612d30e315f4dcc8314f4230686c54777ca6e0eae1c692e8d4801e1b106fb",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

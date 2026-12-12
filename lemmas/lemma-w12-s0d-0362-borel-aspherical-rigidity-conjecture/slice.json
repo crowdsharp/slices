@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0362-borel-aspherical-rigidity-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 63 lines (3211 to 3220 bytes). Refactors CrowdSharp record #4579 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b45046c0caa25afc19f7479c8447b4a18ba8bd2a52591b5b5b9c7d6fad84f650",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a4bfa89582f49cbef031e86fc52ba16e98ccc83bda2737e54edc336e6f41027f",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

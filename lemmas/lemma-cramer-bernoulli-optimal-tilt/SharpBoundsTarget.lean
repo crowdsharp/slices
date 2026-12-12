@@ -1,7 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
@@ -47,20 +44,17 @@ private theorem bernoulliTilt (p a : ℝ) (hp : 0 < p) (hpa : p ≤ a) (ha : a <
     field_simp [hp.ne', ha1.ne', hp1.ne'] <;> ring
   have hratio : R = (a / p) / Q := by
     dsimp only [R, Q]
-    field_simp [hp.ne', ha1.ne', hp1.ne'] <;> ring
+    rw [div_div_div_eq]
   have hlogR : Real.log R = Real.log (a / p) - Real.log Q := by
     rw [hratio, Real.log_div (div_pos ha0 hp).ne' hQ.ne']
-  have hinv : Real.log (1 / Q) = -Real.log Q := by
-    rw [Real.log_div one_ne_zero hQ.ne', Real.log_one, zero_sub]
   change Real.exp (-Real.log R * a) * (1 - p + p * Real.exp (Real.log R)) = _
-  rw [Real.exp_log hR, hfactor, ← Real.exp_log (one_div_pos.mpr hQ), ← Real.exp_add, hinv, hlogR]
+  rw [Real.exp_log hR, hfactor, ← Real.exp_log (one_div_pos.mpr hQ), ← Real.exp_add, one_div, Real.log_inv, hlogR]
   congr 1
   change -(Real.log (a / p) - Real.log Q) * a - Real.log Q =
     -(a * Real.log (a / p) + (1 - a) * Real.log Q)
   ring
 
-theorem target_lemma : lemma_cramer_bernoulli_optimal_tilt_spec := by
-  exact bernoulliTilt
+theorem target_lemma : lemma_cramer_bernoulli_optimal_tilt_spec := bernoulliTilt
 
 end CrowdSharp.Lemmas
 
