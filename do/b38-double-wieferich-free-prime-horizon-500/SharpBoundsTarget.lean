@@ -5,8 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/do/b38-double-wieferich-free-prime-horizon-500/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Primality.Lucas
 
 namespace SharpBounds
 
@@ -25,67 +24,58 @@ private def primeCandidates : List ℕ := [
   443, 449, 457, 461, 463, 467, 479, 487, 491, 499
 ]
 
-private def factorTable : Array ℕ := #[
-  0, 1, 2, 3, 2, 5, 2, 7, 2, 3, 2, 11, 2, 13, 2, 3,
-  2, 17, 2, 19, 2, 3, 2, 23, 2, 5, 2, 3, 2, 29, 2, 31,
-  2, 3, 2, 5, 2, 37, 2, 3, 2, 41, 2, 43, 2, 3, 2, 47,
-  2, 7, 2, 3, 2, 53, 2, 5, 2, 3, 2, 59, 2, 61, 2, 3,
-  2, 5, 2, 67, 2, 3, 2, 71, 2, 73, 2, 3, 2, 7, 2, 79,
-  2, 3, 2, 83, 2, 5, 2, 3, 2, 89, 2, 7, 2, 3, 2, 5,
-  2, 97, 2, 3, 2, 101, 2, 103, 2, 3, 2, 107, 2, 109, 2, 3,
-  2, 113, 2, 5, 2, 3, 2, 7, 2, 11, 2, 3, 2, 5, 2, 127,
-  2, 3, 2, 131, 2, 7, 2, 3, 2, 137, 2, 139, 2, 3, 2, 11,
-  2, 5, 2, 3, 2, 149, 2, 151, 2, 3, 2, 5, 2, 157, 2, 3,
-  2, 7, 2, 163, 2, 3, 2, 167, 2, 13, 2, 3, 2, 173, 2, 5,
-  2, 3, 2, 179, 2, 181, 2, 3, 2, 5, 2, 11, 2, 3, 2, 191,
-  2, 193, 2, 3, 2, 197, 2, 199, 2, 3, 2, 7, 2, 5, 2, 3,
-  2, 11, 2, 211, 2, 3, 2, 5, 2, 7, 2, 3, 2, 13, 2, 223,
-  2, 3, 2, 227, 2, 229, 2, 3, 2, 233, 2, 5, 2, 3, 2, 239,
-  2, 241, 2, 3, 2, 5, 2, 13, 2, 3, 2, 251, 2, 11, 2, 3,
-  2, 257, 2, 7, 2, 3, 2, 263, 2, 5, 2, 3, 2, 269, 2, 271,
-  2, 3, 2, 5, 2, 277, 2, 3, 2, 281, 2, 283, 2, 3, 2, 7,
-  2, 17, 2, 3, 2, 293, 2, 5, 2, 3, 2, 13, 2, 7, 2, 3,
-  2, 5, 2, 307, 2, 3, 2, 311, 2, 313, 2, 3, 2, 317, 2, 11,
-  2, 3, 2, 17, 2, 5, 2, 3, 2, 7, 2, 331, 2, 3, 2, 5,
-  2, 337, 2, 3, 2, 11, 2, 7, 2, 3, 2, 347, 2, 349, 2, 3,
-  2, 353, 2, 5, 2, 3, 2, 359, 2, 19, 2, 3, 2, 5, 2, 367,
-  2, 3, 2, 7, 2, 373, 2, 3, 2, 13, 2, 379, 2, 3, 2, 383,
-  2, 5, 2, 3, 2, 389, 2, 17, 2, 3, 2, 5, 2, 397, 2, 3,
-  2, 401, 2, 13, 2, 3, 2, 11, 2, 409, 2, 3, 2, 7, 2, 5,
-  2, 3, 2, 419, 2, 421, 2, 3, 2, 5, 2, 7, 2, 3, 2, 431,
-  2, 433, 2, 3, 2, 19, 2, 439, 2, 3, 2, 443, 2, 5, 2, 3,
-  2, 449, 2, 11, 2, 3, 2, 5, 2, 457, 2, 3, 2, 461, 2, 463,
-  2, 3, 2, 467, 2, 7, 2, 3, 2, 11, 2, 5, 2, 3, 2, 479,
-  2, 13, 2, 3, 2, 5, 2, 487, 2, 3, 2, 491, 2, 17, 2, 3,
-  2, 7, 2, 499, 2
-]
+-- Bounded trial division reused from b35-sum-first-100-primes-exact-24133.
+private def noDivisor (n : ℕ) : ℕ → ℕ → Bool
+  | 0, _ => true
+  | k + 1, d =>
+    if n < d * d then true else (n % d != 0) && noDivisor n k (d + 1)
 
-private def factorOK (n : ℕ) : Bool :=
-  if n < 3 then true else
-    let d := factorTable[n]!
-    decide (2 ≤ d ∧ n % d = 0) && (d != n || primeCandidates.contains n)
+private theorem noDivisor_spec (n k d : ℕ) :
+    noDivisor n k d = true ↔ ∀ e, d ≤ e → e < d + k → e ≤ n.sqrt → ¬ e ∣ n := by
+  induction k generalizing d with
+  | zero => simp only [noDivisor, true_iff]; omega
+  | succ k ih =>
+    rw [noDivisor]
+    split
+    · rename_i hs
+      simp only [true_iff]
+      intro e hde _ hes
+      have := Nat.le_sqrt.mp hes
+      have := Nat.mul_le_mul hde hde
+      omega
+    · rename_i hs
+      have hds : d ≤ n.sqrt := Nat.le_sqrt.mpr (by omega)
+      simp only [Bool.and_eq_true, bne_iff_ne, ih, Nat.dvd_iff_mod_eq_zero]
+      constructor
+      · rintro ⟨last, rest⟩ e hde hek hes
+        by_cases h : e = d
+        · simpa only [h] using last
+        · exact rest e (by omega) (by omega) hes
+      · intro h
+        exact ⟨h d (by omega) (by omega) hds,
+          fun e hde hek hes => h e (by omega) (by omega) hes⟩
+
+private def primeTest (r p : ℕ) : Bool :=
+  decide (2 ≤ p) && noDivisor p (r - 2) 2
+
+private theorem primeTest_iff {r p : ℕ} (hpr : p < r * r) : primeTest r p = true ↔ Nat.Prime p := by
+  rw [primeTest, Bool.and_eq_true, decide_eq_true_eq, noDivisor_spec, Nat.prime_def_le_sqrt]
+  refine and_congr_right fun _ => ?_
+  have hs := Nat.sqrt_lt.mpr hpr
+  exact ⟨fun h d hd hsd => h d hd (by omega) hsd,
+    fun h d hd _ hsd => h d hd hsd⟩
 
 set_option maxRecDepth 4096 in
-private theorem factors_valid : (List.range 501).all factorOK = true := by
-  decide +kernel
+private theorem candidates_exact :
+    ((List.range' 3 498).filter (primeTest 23)) = primeCandidates := rfl
 
 private theorem prime_mem (n : ℕ) (hn : 3 ≤ n) (hu : n ≤ 500) (hp : Nat.Prime n) :
     n ∈ primeCandidates := by
-  have h := List.all_eq_true.mp factors_valid n (List.mem_range.mpr (by omega))
-  unfold factorOK at h
-  rw [ite_eq_right (by omega : ¬ n < 3)] at h
-  simp only [Bool.and_eq_true] at h
-  obtain ⟨hd,h'⟩ := h
-  obtain ⟨hd₀,hd₁⟩ := (of_decide_eq_true hd : 2 ≤ factorTable[n]! ∧ n % factorTable[n]! = 0)
-  have he : factorTable[n]! = n := by
-    rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hd₁) with h | h
-    · omega
-    · exact h
-  have hmem : primeCandidates.contains n = true := by simpa [he] using h'
-  exact List.contains_iff_mem.mp hmem
+  rw [← candidates_exact, List.mem_filter, List.mem_range'_1]
+  exact ⟨⟨hn, by omega⟩, (primeTest_iff (show n < 23 * 23 by omega)).mpr hp⟩
 
 private def works (p q : ℕ) : Bool :=
-  decide (p < q → ¬ (p ^ (q-1) % (q^2) = 1 ∧ q ^ (p-1) % (p^2) = 1))
+  decide (p < q → ¬ (Nat.powMod p (q-1) (q^2) = 1 ∧ Nat.powMod q (p-1) (p^2) = 1))
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 400000 in
@@ -99,9 +89,8 @@ theorem target_bound : target_pred 500 := by
   have hm := prime_mem p hp (by omega) hP
   have hm' := prime_mem q (by omega) hq hQ
   have hrow := List.all_eq_true.mp residues_verified p hm
-  have hcell := List.all_eq_true.mp hrow q hm'
-  exact (of_decide_eq_true hcell : p < q →
-    ¬ (p ^ (q-1) % (q^2) = 1 ∧ q ^ (p-1) % (p^2) = 1)) hpq
+  have hcell := of_decide_eq_true (List.all_eq_true.mp hrow q hm')
+  simpa only [Nat.powMod_def] using hcell hpq
 
 #print axioms target_bound
 

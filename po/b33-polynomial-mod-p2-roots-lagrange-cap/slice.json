@@ -1,17 +1,17 @@
 {
   "slug": "b33-polynomial-mod-p2-roots-lagrange-cap",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 109 to 105 lines (4457 to 4320 bytes). Refactors CrowdSharp record #47322 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2ed3319e9b1b467f7d0f9f8558400e64f11cdbd63bae161c2b9f6c7c0af65f44",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "45ba96065be6e15aff9324ee18524f712e0608be33caa510b9a9e00019881b4a",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

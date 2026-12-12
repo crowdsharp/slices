@@ -1,8 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Int.Interval
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 
@@ -15,57 +13,23 @@ def target_pred (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-private def rowRadius (x : ℤ) : ℤ :=
-  if x = -20 then 0 else
-  if x = -19 then 6 else
-  if x = -18 then 8 else
-  if x = -17 then 10 else
-  if x = -16 then 12 else
-  if x = -15 then 13 else
-  if x = -14 then 14 else
-  if x = -13 then 15 else
-  if x = -12 then 16 else
-  if x = -11 then 16 else
-  if x = -10 then 17 else
-  if x = -9 then 17 else
-  if x = -8 then 18 else
-  if x = -7 then 18 else
-  if x = -6 then 19 else
-  if x = -5 then 19 else
-  if x = -4 then 19 else
-  if x = -3 then 19 else
-  if x = -2 then 19 else
-  if x = -1 then 19 else
-  if x = 0 then 20 else
-  if x = 1 then 19 else
-  if x = 2 then 19 else
-  if x = 3 then 19 else
-  if x = 4 then 19 else
-  if x = 5 then 19 else
-  if x = 6 then 19 else
-  if x = 7 then 18 else
-  if x = 8 then 18 else
-  if x = 9 then 17 else
-  if x = 10 then 17 else
-  if x = 11 then 16 else
-  if x = 12 then 16 else
-  if x = 13 then 15 else
-  if x = 14 then 14 else
-  if x = 15 then 13 else
-  if x = 16 then 12 else
-  if x = 17 then 10 else
-  if x = 18 then 8 else
-  if x = 19 then 6 else 0
+private def radii : List ℕ :=
+  [20, 19, 19, 19, 19, 19, 19, 18, 18, 17, 17, 16, 16, 15, 14, 13, 12, 10, 8, 6, 0]
+
+private def rowRadius (x : ℤ) : ℤ := ((radii[x.natAbs]?).getD 0 : ℕ)
+
 private def fiber (x : ℤ) : Finset (ℤ × ℤ) :=
   ({x} : Finset ℤ) ×ˢ Finset.Icc (-rowRadius x) (rowRadius x)
 
 private theorem fiberCard :
-    (∑ x ∈ Finset.Icc (-20 : ℤ) 20, (fiber x).card) = 1257 := by decide +kernel
+    (∑ x ∈ Finset.Icc (-20 : ℤ) 20, (fiber x).card) = 1257 := by
+  simp_rw [fiber, Finset.card_product, Finset.card_singleton, one_mul, Int.card_Icc]
+  decide +kernel
 
 private theorem fiberBound (x : ℤ) (hx : x ∈ Finset.Icc (-20) 20) :
     0 ≤ rowRadius x ∧ rowRadius x ≤ 20 ∧ x^2 + (rowRadius x)^2 ≤ 400 := by
   obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp hx
-  interval_cases x <;> norm_num [rowRadius]
+  interval_cases x <;> norm_num [rowRadius, radii]
 
 
 set_option maxHeartbeats 800000 in

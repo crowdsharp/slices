@@ -1,11 +1,7 @@
-import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 
 open Classical
 

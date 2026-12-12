@@ -1,16 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Data.Fin.Rev
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
 
 open scoped Classical
 
