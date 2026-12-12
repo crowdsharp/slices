@@ -1,16 +1,16 @@
 {
   "slug": "lemma-hua-2k-moment",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 68 to 63 lines (3137 to 2933 bytes). Refactors CrowdSharp record #2276 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "aac7eef598c520b14d7ce2763f2b791710b0fa02d73e8f8c3447fa5cc43934fe",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "f87838e4cad388c7ab257de2d63983506a038a34092d9483ab274ae03a44e063",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

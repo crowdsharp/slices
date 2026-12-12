@@ -1,7 +1,4 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

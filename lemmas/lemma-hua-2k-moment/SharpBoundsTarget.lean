@@ -1,9 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 open scoped ComplexConjugate
 namespace CrowdSharp.Lemmas
