@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:07:29Z",
-  "manifest_sha256": "849e7e93bed74a1daa44ae9c47787c5d8b86929b13897198b6377a212d4a9b49",
-  "slice_count": 12262,
+  "generated_at": "2026-12-12T02:08:24Z",
+  "manifest_sha256": "2289404e3949567fff33b8036af4a6eef86a513681b7442c69849f3e78ce9992",
+  "slice_count": 12270,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245244,6 +245244,166 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Expand the squared norm of the convex combination and bound all three terms by the square of the larger radius."
+    },
+    "b68-cauchy-schwarz-r3-exact": {
+      "rel_dir": "ca/b68-cauchy-schwarz-r3-exact",
+      "sha256": "cc45daf387db1794077d499575fbb205fbbdd8be38d0b30d69d07d1ecf93b2d0",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.04,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Use the sum of squares of the three two-coordinate minors."
+    },
+    "b68-bessel-l2-projection-drop": {
+      "rel_dir": "be/b68-bessel-l2-projection-drop",
+      "sha256": "649fa91caf6cf78770bce0b8cee5550b61fe55e647f24229a96ffa8057245e32",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.13,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Adding back the omitted squared coordinates can only increase the norm."
+    },
+    "b68-radon-nikodym-l1-bound": {
+      "rel_dir": "ra/b68-radon-nikodym-l1-bound",
+      "sha256": "45f00f3863712bc34e1368df6504ea79dc9c4cd4e1fe6ff0ce769ce507525cdc",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.12,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Multiply pointwise domination by nonnegative weights and sum."
+    },
+    "b68-weyl-2x2-sym-det": {
+      "rel_dir": "we/b68-weyl-2x2-sym-det",
+      "sha256": "f8c3360b47b64448c7ceeec7da417994926fe831c981078e637e8d2b5cae9805",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.17,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Multiply out the two quadratic roots and substitute the square of the discriminant radical."
+    },
+    "b68-banach-alaoglu-dual-unit-ball": {
+      "rel_dir": "ba/b68-banach-alaoglu-dual-unit-ball",
+      "sha256": "48c13975613f01ddc8ee51829f08c9d96a1a9f306ba16dfa31ddd6cf8532aaf7",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.26,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Combine Cauchy–Schwarz in two coordinates with the two Euclidean unit-ball bounds."
+    },
+    "b68-psd-2x2-quadratic-form": {
+      "rel_dir": "ps/b68-psd-2x2-quadratic-form",
+      "sha256": "db882e8d2fbcb91580e2f23bc55ab448ffa6d84898199e345153292a28b2e88b",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.29,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Complete the square when a is positive, and use b = 0 when a vanishes."
+    },
+    "b68-hilbert-schmidt-inner-cs": {
+      "rel_dir": "hi/b68-hilbert-schmidt-inner-cs",
+      "sha256": "7a77624f9eefeeecc9f54c2c5dc1caf2a806b45fabd0fd3525595ef561c8f84f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.51,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply the sum-of-squared-minors identity to the four matrix entries."
+    },
+    "b68-von-neumann-trace-2d": {
+      "rel_dir": "vo/b68-von-neumann-trace-2d",
+      "sha256": "84fca24ae063b7a078997c1f4603a9d6fbd9f849e8e070ebd0f7389417877c1e",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.57,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Check the two relative orderings in each pair and use the product of nonnegative differences when the orderings differ."
     }
   },
   "summit_slices": {
