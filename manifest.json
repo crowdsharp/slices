@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T04:15:42Z",
-  "manifest_sha256": "50307e4c6c78ab8233bd39419a4c3405789b7dba24d11e0f989b334a97867ecc",
-  "slice_count": 12379,
+  "generated_at": "2026-12-12T04:16:31Z",
+  "manifest_sha256": "069a70dbceee2dbe5b7caabf97238f0350f7ea6d97e19aa78771dc62b6fa04e3",
+  "slice_count": 12385,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247584,6 +247584,126 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Sum the Hilbert quadrilateral inequality over antipodal pairs in two half-cubes, then recurse within each half. The squared antipodal distances are bounded by the sum of squared edges, so the locked hypotheses give L squared at least 3."
+    },
+    "b65-binary-search-tree-height": {
+      "rel_dir": "bi/b65-binary-search-tree-height",
+      "sha256": "aa37dbde330a35a2d8beac09298ff24777731b39e37ab59166f8de0ba1b4c7cd",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 4.58,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 10 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b65-shor-order-mod15": {
+      "rel_dir": "sh/b65-shor-order-mod15",
+      "sha256": "eac4de7d9a2e531c27861093256af237d2f7c09fb1d15a4feca609a53eba911d",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 32,
+      "source_kb": 4.39,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b65-bloom-filter-opt-hashes": {
+      "rel_dir": "bl/b65-bloom-filter-opt-hashes",
+      "sha256": "4b159f18892f44c60dc5b48de5d75c4c1c182cd25eb3dec6ffec7c7828f1e344",
+      "value_exact": "693147180559945309/1000000000000000000",
+      "value_float": 0.6931471805599453,
+      "value_display": "0.69315",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.07,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 693147180559945309/1000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b72-cyclotomic-phi5-at-1": {
+      "rel_dir": "cy/b72-cyclotomic-phi5-at-1",
+      "sha256": "b2f1f0b7984187bef9b808c53b1fe8dadf23f314a7aef0ad0aed44b4f5dc9b5e",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-dirichlet-unit-rank-zeta7": {
+      "rel_dir": "di/b72-dirichlet-unit-rank-zeta7",
+      "sha256": "b767f567da9ba034419df7417c094bfc995b57803bfffa15ee7a315e1bc4eeeb",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.03,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-gaussian-euclidean-norm": {
+      "rel_dir": "ga/b72-gaussian-euclidean-norm",
+      "sha256": "060029529be366a09088df1d82a341087c6d4a29fd86e648609c0bd9448d0367",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
