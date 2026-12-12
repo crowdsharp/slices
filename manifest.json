@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:23:25Z",
-  "manifest_sha256": "2ba0ed0116a0430f3b36bf84905d5607a17d0429ce9df4caa7ca8c6afdaad423",
-  "slice_count": 12236,
+  "generated_at": "2026-12-12T01:28:45Z",
+  "manifest_sha256": "2571b5552e81cb4d07aa85527b58ba9415f39b9026103f17921f29960318b399",
+  "slice_count": 12240,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -121726,8 +121726,8 @@
       "notes": "None"
     },
     "b32-chebyshev-bias-mod8-nonres-100": {
-      "rel_dir": "b3/b32-chebyshev-bias-mod8-nonres-100",
-      "sha256": "5e46fb7db87a79c4d49ac35fce2c5a06b79e4e2f98380e3a1526e11bf7514624",
+      "rel_dir": "ch/b32-chebyshev-bias-mod8-nonres-100",
+      "sha256": "c0d02df6c0523fbafc9d232a2eb8a97cb78aade70e74f6113fef653dc080a998",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -121737,13 +121737,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 126,
-      "source_kb": 8.39,
+      "line_count": 103,
+      "source_kb": 7.68,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 114 to 91 lines (4676 to 3840 bytes). Refactors CrowdSharp record #30904 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b32-chebyshev-theta-le-2x-all-x": {
       "rel_dir": "ch/b32-chebyshev-theta-le-2x-all-x",
@@ -137367,7 +137367,7 @@
     },
     "b36-apery-zeta3-central-binomial-tail-n10-upper": {
       "rel_dir": "ap/b36-apery-zeta3-central-binomial-tail-n10-upper",
-      "sha256": "af563189abbf6d4d416860667565a8d03938d6edf420d89407b1bf77b9e78621",
+      "sha256": "ab84069d0462416c1cc30d78d7aa35cec9b1cb4435fc68f28db4a4afcbfc90bc",
       "value_exact": "5/1877859984",
       "value_float": 2.6626053287261483e-09,
       "value_display": "2.6626e-09 (5/1877859984)",
@@ -137377,13 +137377,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 105,
-      "source_kb": 7.72,
+      "line_count": 102,
+      "source_kb": 7.64,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Proves the exact supremum of the absolute alternating tail by bounding each finite sum between zero and the first omitted term. Equality holds at M=11."
+      "notes": "Simplified reusable proof from 93 to 90 lines (3825 to 3734 bytes). Refactors CrowdSharp record #45974 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-beukers-lcm-denominator-n20-log-upper": {
       "rel_dir": "be/b36-beukers-lcm-denominator-n20-log-upper",
@@ -160686,8 +160686,8 @@
       "notes": "Simplified reusable proof from 110 to 107 lines (7018 to 7009 bytes). Refactors CrowdSharp record #47642 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-chebyshev-mod5-nonresidue-lead-primes-le-1000": {
-      "rel_dir": "b4/b46-chebyshev-mod5-nonresidue-lead-primes-le-1000",
-      "sha256": "fa03f682efce1a9794a875819c30bc8e68c0e965720c14cb4250d392ee371f73",
+      "rel_dir": "ch/b46-chebyshev-mod5-nonresidue-lead-primes-le-1000",
+      "sha256": "b552768e2ce25628b439f09f023aea9e4a654fb1a64719efd2c3e027e0552924",
       "value_exact": "166",
       "value_float": 166.0,
       "value_display": "166",
@@ -160697,13 +160697,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 144,
-      "source_kb": 9.55,
+      "line_count": 128,
+      "source_kb": 9.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 132 to 116 lines (5824 to 5272 bytes). Refactors CrowdSharp record #30906 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-cipolla-three-term-nth-prime-error-n20-to-200": {
       "rel_dir": "ci/b46-cipolla-three-term-nth-prime-error-n20-to-200",
@@ -244724,6 +244724,86 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-spherical-triangle-excess": {
+      "rel_dir": "sp/b80-spherical-triangle-excess",
+      "sha256": "f175ed546a08086c7d194133592ab70376865873cc12f855a4c2028835b3f675",
+      "value_exact": "314159265358979323847/50000000000000000000",
+      "value_float": 6.283185307179586,
+      "value_display": "6.28318530717958647694",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 5.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-l1-vs-linf-r3": {
+      "rel_dir": "l1/b80-l1-vs-linf-r3",
+      "sha256": "176f5ab115a9aa467578316dfeaf67baac1754d846f90a8dd13678442403d9b3",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.05,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-l2-vs-linf-r4": {
+      "rel_dir": "l2/b80-l2-vs-linf-r4",
+      "sha256": "2c5fe06e026223ad93240644d4d4cb710a9f1745a1f6e3a738bbb54e41a93241",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.43,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b36-carmichael-log-density-exponent-100000-upper": {
+      "rel_dir": "ca/b36-carmichael-log-density-exponent-100000-upper",
+      "sha256": "07f08c9606f8266111458324a9ccf3dc7be37b10e243ec1c4e7b8967552c13f3",
+      "value_exact": "60205999133/250000000000",
+      "value_float": 0.240823996532,
+      "value_display": "0.24082 (240823996532/1000000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 385,
+      "source_kb": 21.09,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "An unconditional upper bound from the 16 Korselt candidates through 100000. A largest-prime-factor reduction and a primorial cap restrict the computation to short rows; Lean checks each structural search and the rational logarithm enclosure."
     }
   },
   "summit_slices": {
