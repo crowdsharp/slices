@@ -1,8 +1,4 @@
-import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 
