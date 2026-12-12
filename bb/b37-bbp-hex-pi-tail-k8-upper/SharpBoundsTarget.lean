@@ -5,12 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bb/b37-bbp-hex-pi-tail-k8-upper/ (exclude .lake/) -/
 
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

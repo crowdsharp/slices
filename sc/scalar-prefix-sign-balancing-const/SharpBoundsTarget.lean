@@ -46,17 +46,10 @@ private theorem greedyPrefixSigns (n : ℕ) (x : Fin n → ℝ) (hx : ∀ i, |x 
       have hka := abs_le.mp hk
       have hky := abs_le.mp (hy k)
       apply abs_le.mpr
-      rcases le_or_gt 0 (acc k) with ha | ha
-      · rcases le_or_gt 0 (y k) with hb | hb
-        · simp only [choose, ite_eq_left ha, ite_eq_left hb, Bool.false_eq_true, ite_false]
-          constructor <;> linarith only [hka.1, hka.2, hky.1, hky.2, ha, hb]
-        · simp only [choose, ite_eq_left ha, ite_eq_right (not_le.mpr hb), ite_true]
-          constructor <;> linarith only [hka.1, hka.2, hky.1, hky.2, ha, hb]
-      · rcases le_or_gt 0 (y k) with hb | hb
-        · simp only [choose, ite_eq_right (not_le.mpr ha), ite_eq_left hb, ite_true]
-          constructor <;> linarith only [hka.1, hka.2, hky.1, hky.2, ha, hb]
-        · simp only [choose, ite_eq_right (not_le.mpr ha), ite_eq_right (not_le.mpr hb), Bool.false_eq_true, ite_false]
-          constructor <;> linarith only [hka.1, hka.2, hky.1, hky.2, ha, hb]
+      rcases Classical.em ((0 : ℝ) ≤ acc k) with ha | ha
+      all_goals rcases Classical.em ((0 : ℝ) ≤ y k) with hb | hb
+      all_goals simp only [choose, ha, hb, ite_true, ite_false, Bool.false_eq_true]
+      all_goals constructor <;> linarith only [hka.1, hka.2, hky.1, hky.2, ha, hb]
   let ε (i : Fin n) := choose (acc i.val) (y i.val)
   have hs (k : ℕ) : acc k = ∑ i ∈ Finset.range k, (if choose (acc i) (y i) then y i else -y i) := by
     induction k with
@@ -83,8 +76,7 @@ private theorem greedyPrefixSigns (n : ℕ) (x : Fin n → ℝ) (hx : ∀ i, |x 
   rw [hconvert, ← hs]
   exact hacc k
 
-theorem target_bound : ScalarPrefixSignBalancingConstBound (1) := by
-  exact greedyPrefixSigns
+theorem target_bound : ScalarPrefixSignBalancingConstBound (1) := greedyPrefixSigns
 
 end SharpBounds
 

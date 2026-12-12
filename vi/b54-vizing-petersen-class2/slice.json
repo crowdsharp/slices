@@ -1,0 +1,17 @@
+{
+  "slug": "b54-vizing-petersen-class2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "A proper three-edge-coloring would give three fixed-point-free involutions. The root, its neighbors, and the six second neighbors exhaust the vertices. The kernel-checked enumeration of the 27 remaining matchings gives a color collision, triangle, or 4-cycle in every case.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fccd29b9f9c39edd58e0d40572cf1825f3fe2b4df919b0c66053e84b2affab85",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

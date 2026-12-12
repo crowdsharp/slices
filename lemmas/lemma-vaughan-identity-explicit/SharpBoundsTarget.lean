@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 

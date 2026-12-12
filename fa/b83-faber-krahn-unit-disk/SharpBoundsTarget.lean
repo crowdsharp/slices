@@ -1,3 +1,5 @@
+/- Geometric Bessel series estimates adapted from albenweeks, CrowdSharp record #30861. -/
+
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Real.Sqrt
@@ -108,24 +110,13 @@ private theorem bes_err (l K : ℕ) (hK : 2 ≤ K) {x : ℝ} (hx : 0 ≤ x) (hx�
       rw [tsum_mul_left,tsum_geometric_of_lt_one (by norm_num) (by norm_num)]
       ring
 
-private theorem bes_continuous (l : ℕ) : ContinuousOn (besSum l) (Set.Icc 0 4) := by
-  unfold besSum
-  refine continuousOn_tsum ?_ (bes_summable l (show 0 ≤ (4:ℝ) by norm_num) le_rfl) ?_
-  · intro i
-    unfold besTerm
-    fun_prop
-  · intro i x hx
-    rw [norm_mul,norm_pow,norm_neg,norm_one,one_pow,one_mul,Real.norm_eq_abs,
-      abs_of_nonneg (besTerm_nonneg l _ hx.1)]
-    exact besTerm_mono l i hx.1 hx.2
-
-theorem target_bound : target_pred (57831859/10000000) := by
+theorem target_bound : target_pred (5.78318596294678452117599575845580703) := by
   intro r hr hz
   let J0 (x : ℝ) := ∑' m : ℕ, (-1:ℝ)^m*(x/2)^(2*m)/(m.factorial:ℝ)^2
   change J0 r = 0 at hz
   by_contra! hb
   let x := (r/2)^2
-  let U : ℝ := 57831859/40000000
+  let U : ℝ := 5.78318596294678452117599575845580703/4
   have hx : 0 ≤ x := sq_nonneg _
   have hxu : x ≤ U := by dsimp [x,U]; nlinarith only [hb]
   have hU : U ≤ (3/2:ℝ) := by norm_num [U]
@@ -139,22 +130,34 @@ theorem target_bound : target_pred (57831859/10000000) := by
         rw [abs_of_nonneg hgap,abs_of_nonneg hug,abs_of_nonneg hx,max_eq_left hxu] at h
         exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hug hU _)
           (mul_nonneg hgap (Nat.cast_nonneg n)))
-  have hpart : besPart 0 U 10 ≤ besPart 0 x 10 := by
-    have hp₂ := hPow 2
-    have hp₄ := hPow 4
-    have hp₆ := hPow 6
-    have hp₈ := hPow 8
-    have ho₃ := pow_le_pow_left₀ hx hxu 3
-    have ho₅ := pow_le_pow_left₀ hx hxu 5
-    have ho₇ := pow_le_pow_left₀ hx hxu 7
-    have ho₉ := pow_le_pow_left₀ hx hxu 9
+  have hpart : besPart 0 U 22 ≤ besPart 0 x 22 := by
+    have he2 := hPow 2
+    have he4 := hPow 4
+    have he6 := hPow 6
+    have he8 := hPow 8
+    have he10 := hPow 10
+    have he12 := hPow 12
+    have he14 := hPow 14
+    have he16 := hPow 16
+    have he18 := hPow 18
+    have he20 := hPow 20
+    have ho3 := pow_le_pow_left₀ hx hxu 3
+    have ho5 := pow_le_pow_left₀ hx hxu 5
+    have ho7 := pow_le_pow_left₀ hx hxu 7
+    have ho9 := pow_le_pow_left₀ hx hxu 9
+    have ho11 := pow_le_pow_left₀ hx hxu 11
+    have ho13 := pow_le_pow_left₀ hx hxu 13
+    have ho15 := pow_le_pow_left₀ hx hxu 15
+    have ho17 := pow_le_pow_left₀ hx hxu 17
+    have ho19 := pow_le_pow_left₀ hx hxu 19
+    have ho21 := pow_le_pow_left₀ hx hxu 21
+    norm_num [U, besPart, besTerm, Finset.sum_range_succ, Nat.factorial_succ]
+    norm_num [U] at he2 he4 he6 he8 he10 he12 he14 he16 he18 he20 ho3 ho5 ho7 ho9 ho11 ho13 ho15 ho17 ho19 ho21 hgap
+    linarith only [he2, he4, he6, he8, he10, he12, he14, he16, he18, he20, ho3, ho5, ho7, ho9, ho11, ho13, ho15, ho17, ho19, ho21, hgap]
+  have hp : 2*besTerm 0 U 22 < besPart 0 U 22 := by
     norm_num [U,besPart,besTerm,Finset.sum_range_succ,Nat.factorial_succ]
-    norm_num [U] at hp₂ hp₄ hp₆ hp₈ ho₃ ho₅ ho₇ ho₉ hgap
-    nlinarith only [hp₂,hp₄,hp₆,hp₈,ho₃,ho₅,ho₇,ho₉,hgap]
-  have hp : 2*besTerm 0 U 10 < besPart 0 U 10 := by
-    norm_num [U,besPart,besTerm,Finset.sum_range_succ,Nat.factorial_succ]
-  have herr := bes_err 0 10 (by decide) hx (hxu.trans (hU.trans (by norm_num)))
-  have hmono := besTerm_mono 0 10 hx hxu
+  have herr := bes_err 0 22 (by decide) hx (hxu.trans (hU.trans (by norm_num)))
+  have hmono := besTerm_mono 0 22 hx hxu
   have hPos : 0 < besSum 0 x := by linarith only [hpart,hp,hmono,(abs_le.mp herr).1]
   have hJ : J0 r = besSum 0 x := by
     dsimp [J0,besSum,besTerm,x]

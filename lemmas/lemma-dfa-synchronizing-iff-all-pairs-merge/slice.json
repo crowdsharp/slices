@@ -1,16 +1,16 @@
 {
   "slug": "lemma-dfa-synchronizing-iff-all-pairs-merge",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 75 to 64 lines (4030 to 3625 bytes). Refactors CrowdSharp record #1861 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "72a73dd09a6ab25eaa74231359f5c910bd08441ea339ccbc5c1a17dceb006f2e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "bd7ac39a7e778441ac7dd2f8337044e7db45fccea535a7da10738521c39fcc1b",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

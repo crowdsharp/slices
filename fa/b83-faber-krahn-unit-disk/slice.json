@@ -1,17 +1,17 @@
 {
   "slug": "b83-faber-krahn-unit-disk",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "57831859/10000000",
-  "value_display": "5.78319 (57831859/10000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "578318596294678452117599575845580703/100000000000000000000000000000000000",
+  "value_display": "5.78318596294678452117599575845580703",
+  "notes": "Sharpened the verified Bessel-series method of albenweeks record #30861 using a 22-term partial sum and a geometric remainder. Lean proves strict positivity below the submitted squared-radius bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2431e3c88b4b79becaa357d19ba76d2e7a823f249526d414b8553ac4fd69e72f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "a8aec067025bc5627c9eace66b9c2ff2928b1c0a371953e109465642a5da9227",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 5.7831859
+  "value_float": 5.783185962946784
 }
