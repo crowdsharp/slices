@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-crown-24-markov-uniqueness",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3182 to 3061 bytes). Refactors CrowdSharp record #4947 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d0314c046b7061efb58743f60a8b9d0685f37ffc855967b96d7123759d2c7f51",
+  "proof_sha256": "22db5fd30883e2415f6b8d161d2b33b5d8227db5e6dcdc08ff928bbf42013c28",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0550-markov-uniqueness",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3101 to 3023 bytes). Refactors CrowdSharp record #4943 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cfa25220a6f183e56b718e393befa8ce539341f7e226fcf2c389cd1fb79cb540",
+  "proof_sha256": "f1241a97a72b51c94da4832d9ce1ac32302352bc242284bb78d6ce13253839a9",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
