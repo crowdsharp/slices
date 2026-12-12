@@ -1,4 +1,3 @@
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.Prime
 
 set_option maxHeartbeats 400000

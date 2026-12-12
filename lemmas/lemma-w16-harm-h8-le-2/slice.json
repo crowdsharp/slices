@@ -2,15 +2,15 @@
   "slug": "lemma-w16-harm-h8-le-2",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w16-harm-h8-le-2",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Proves the locked inequality for the generalized harmonic sum at exponent 8.",
+  "notes": "Simplified reusable proof from 57 to 55 lines (2401 to 2316 bytes). Refactors CrowdSharp record #759 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6fd03789d356babf0c7f9f4e7a2f3b5fd772b23faf277a57af9e810f95fa4996",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "a479871a58e4ff4c37c2123397afe90f9e7b670fda612f1f45d6ec91ffd6ef5b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

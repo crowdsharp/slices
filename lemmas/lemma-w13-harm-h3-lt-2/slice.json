@@ -2,15 +2,15 @@
   "slug": "lemma-w13-harm-h3-lt-2",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-harm-h3-lt-2",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Proves the locked inequality for the generalized harmonic sum at exponent 3.",
+  "notes": "Simplified reusable proof from 57 to 55 lines (2399 to 2314 bytes). Refactors CrowdSharp record #911 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7ffc366ed84548122afffc9056077102ebdea9750dd14ea9ee479c6a5f0d22cd",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "5657af0cc4e7e08bc75c6505b6f2c960ae024edff3f2a0668e5bbcc74892c5e8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }
