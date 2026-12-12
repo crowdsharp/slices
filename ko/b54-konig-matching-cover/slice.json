@@ -1,0 +1,17 @@
+{
+  "slug": "b54-konig-matching-cover",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Maximize Hall deficiency, then add one universal dummy vertex for each unit of deficiency. Hall supplies a matching of size at least m minus the deficiency, and the maximizing set gives a cover of that size.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bace4107494f05858883d9fd63c7cf52cd095c868f9a15e8852cd150fe515791",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

@@ -44,9 +44,7 @@ private theorem weighted_fiber_decomposition {Ω : Type} (F : Finset Ω) (p δ :
       have hz : (∑ y ∈ F, (δ y - m) * p y) = 0 := weighted_residual_zero F p δ h
       simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hz, mul_zero, add_zero]
 
-theorem target_lemma : lemma_rao_blackwell_single_fiber_pythagoras_spec := by
-  intro Ω F p δ mu h m
-  exact weighted_fiber_decomposition F p δ mu h
+theorem target_lemma : lemma_rao_blackwell_single_fiber_pythagoras_spec := weighted_fiber_decomposition
 
 end CrowdSharp.Lemmas
 

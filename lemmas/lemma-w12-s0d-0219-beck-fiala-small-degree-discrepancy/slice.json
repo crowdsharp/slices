@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0219-beck-fiala-small-degree-discrepancy",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2499 to 2443 bytes). Refactors CrowdSharp record #4698 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f3604ed50205bdf242f3dddde3f6ebfbfb36a733a797c0a43b21936a678a6fd0",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "953dff46856dc964b6065771e92f049d060412e166215ed1a4e891c786ed8a7a",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

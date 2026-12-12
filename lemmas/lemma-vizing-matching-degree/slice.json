@@ -2,15 +2,15 @@
   "slug": "lemma-vizing-matching-degree",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 56 to 54 lines (2976 to 2889 bytes). Refactors CrowdSharp record #5672 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "92a17a886f5e70dccb915a16d61abcdf89bab8116476686bdad851100004a3cb",
+  "proof_sha256": "d3c4f261c61e36518d418ec78f33dd2bafb547a8925e3a34f98ba482d22e7c7e",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

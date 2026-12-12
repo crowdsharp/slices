@@ -5,7 +5,6 @@
 
 import Mathlib.NumberTheory.Divisors
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.GCongr
 
 namespace CrowdSharp.Lemmas
 

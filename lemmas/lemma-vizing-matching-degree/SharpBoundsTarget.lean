@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Card
 
 set_option maxHeartbeats 400000
 

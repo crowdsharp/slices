@@ -41,12 +41,11 @@ private theorem engelsma50_small (p : ℕ) (hp : p.Prime) (hle : p ≤ 50) :
   interval_cases p <;> first | (exact False.elim ((by decide : ¬ Nat.Prime _) hp)) | decide
 
 theorem target_lemma : engelsma_50tuple_admissible_246 := by
-  refine ⟨engelsma50, engelsma50_card, ?_, engelsma50_max, ?_, ?_⟩
+  refine ⟨engelsma50, engelsma50_card, ?_, engelsma50_max, ?_⟩
   · intro p hp
     by_cases hle : p ≤ 50
     · exact engelsma50_small p hp hle
     · exact (Finset.card_image_le.trans_eq engelsma50_card).trans_lt (by omega)
-  · set_option maxRecDepth 4000 in decide
   · set_option maxRecDepth 4000 in decide
 
 #print axioms target_lemma

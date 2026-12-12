@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1186-crossing-number-lemma-acns",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2479 to 2423 bytes). Refactors CrowdSharp record #4331 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b22209f751f867e22f3cf1d3a5ad7860925800150218117051b0eea8e91d1ab9",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "149e64735a48332e7cc9d056201080db82c7ff6ab18c9a7875cbefa1686226ce",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

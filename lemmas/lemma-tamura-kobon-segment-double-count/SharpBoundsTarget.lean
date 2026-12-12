@@ -38,13 +38,13 @@ theorem target_lemma : lemma_tamura_kobon_segment_double_count_spec := by
     · dsimp only
       linarith [hy]
     · rintro ⟨u,v⟩ ⟨_, hu,hv⟩
-      apply Prod.ext
-      · change u = xA + s₁*y
-        have hev : v = y := (eq_div_iff hn).mpr (by change u-xA=s₁*v at hu; change u-xB=s₂*v at hv; linarith)
-        change u - xA = s₁*v at hu
-        rw [hev] at hu
-        linarith
-      · exact (eq_div_iff hn).mpr (by change u-xA=s₁*v at hu; change u-xB=s₂*v at hv; linarith)
+      change u - xA = s₁ * v at hu
+      change u - xB = s₂ * v at hv
+      have hev : v = y := (eq_div_iff hn).mpr (by linarith only [hu, hv])
+      refine Prod.ext ?_ hev
+      change u = xA + s₁ * y
+      rw [hev] at hu
+      linarith only [hu]
   · intro n K _ h
     omega
 
