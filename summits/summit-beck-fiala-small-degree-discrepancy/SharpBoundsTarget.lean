@@ -5,27 +5,10 @@
    Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-beck-fiala-small-degree-discrepancy`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-beck-fiala-small-degree-discrepancy/ (exclude .lake/) -/
 
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Finsupp.Order
-import Mathlib.Data.Finsupp.SMul
-import Mathlib.Data.Fintype.Lattice
-import Mathlib.Data.Int.Interval
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.WLOG
 
 /-
 Beck–Fiala proof via the elementary Komlós bound of Karingula and Lovett,

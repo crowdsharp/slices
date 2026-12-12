@@ -1,0 +1,18 @@
+{
+  "slug": "par-b66-hasse-f5-vs-f7",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2683281573/2000000000,283473354757/250000000000",
+  "value_display": "(2683281573/2000000000, 283473354757/250000000000)",
+  "notes": "The affine counts are 8 over F5 and 4 over F7. Adding the point at infinity gives absolute trace 3 in each field, and both coordinates are rational upper enclosures of the exact ratios.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "59b4fe1e03c912620d7e54ded0967eb7c1dd4cc55c4a00d66162a77da4ea2a43",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "2683281573/2000000000",
+  "y_exact": "283473354757/250000000000"
+}

@@ -26,6 +26,9 @@ theorem target_lemma : lemma_dvir_monomial_space_dimension_stars_bars_spec := by
   classical
   intro n d
   let S := Finset.univ.filter (fun e : Fin n → Fin (d + 1) => (∑ i : Fin n, (e i).val) ≤ d)
+  have split_sum (e : {e : Fin (n + 1) → ℕ // (∑ i, e i) = d}) :
+      e.val 0 + (∑ i : Fin n, e.val i.succ) = d :=
+    (Fin.sum_univ_succ e.val).symm.trans e.property
   let E : S ≃ {e : Fin (n + 1) → ℕ // (∑ i, e i) = d} :=
     { toFun := fun e =>
         ⟨Fin.cons (d - ∑ i : Fin n, (e.val i).val) (fun i => (e.val i).val), by
@@ -33,30 +36,23 @@ theorem target_lemma : lemma_dvir_monomial_space_dimension_stars_bars_spec := by
           simp only [Fin.cons_succ]
           exact Nat.sub_add_cancel (Finset.mem_filter.mp e.property).2⟩
       invFun := fun e => by
-        have hsum : e.val 0 + (∑ i : Fin n, e.val i.succ) = d :=
-          (Fin.sum_univ_succ e.val).symm.trans e.property
-        have hle : (∑ i : Fin n, e.val i.succ) ≤ d := by omega
+        have hle : (∑ i : Fin n, e.val i.succ) ≤ d := Nat.le.intro ((Nat.add_comm _ _).trans (split_sum e))
         let f (i : Fin n) : Fin (d + 1) :=
           ⟨e.val i.succ, Nat.lt_succ_of_le ((Finset.single_le_sum (f := fun j : Fin n => e.val j.succ)
             (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)).trans hle)⟩
         exact ⟨f, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hle⟩⟩
       left_inv := by
         intro e
-        apply Subtype.ext
-        funext i
-        apply Fin.ext
-        simp only [Fin.cons_succ]
+        exact Subtype.ext (funext fun i => Fin.ext (by simp only [Fin.cons_succ]))
       right_inv := by
         intro e
         apply Subtype.ext
         funext i
         refine Fin.cases ?_ (fun j => ?_) i
-        · have hsum : e.val 0 + (∑ i : Fin n, e.val i.succ) = d :=
-            (Fin.sum_univ_succ e.val).symm.trans e.property
-          change (Fin.cons (d - ∑ j : Fin n, e.val j.succ) (fun j : Fin n => e.val j.succ) :
+        · change (Fin.cons (d - ∑ j : Fin n, e.val j.succ) (fun j : Fin n => e.val j.succ) :
             Fin (n + 1) → ℕ) 0 = e.val 0
           rw [Fin.cons_zero]
-          omega
+          exact Nat.sub_eq_of_eq_add (split_sum e).symm
         · simp only [Fin.cons_succ] }
   calc
     S.card = Fintype.card (Sym (Fin (n + 1)) d) :=

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0395-w3-chromatic-polynomials-trees-cycle",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3462 to 3431 bytes). Refactors CrowdSharp record #4695 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2a88897c4117484af316c09a24126e774d37612fe534aa3254a971c5dec143df",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "72dfcba4be37a0c07b86deb7d7cd34d99f080a9e7a9af722fb632ff246fc7208",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

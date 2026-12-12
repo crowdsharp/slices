@@ -2,15 +2,15 @@
   "slug": "lemma-double-counting-bipartite",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-double-counting-bipartite",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Project each ordered pair of distinct row neighbors to its columns. Distinct rows in the same fiber would form a forbidden rectangle.",
+  "notes": "Simplified reusable proof from 73 to 68 lines (3677 to 3461 bytes). Refactors CrowdSharp record #46 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fafb231b847de9428d9d9ab8b29c2fc4e8d1eb0e73fda42e61ea4feee08ef465",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "bef7b2b1684ed31faf6a59f254255b04c016d4a9a4557d28e8a843406899c2fd",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

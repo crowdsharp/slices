@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1171-base10-repunit-primes-infinitude",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 73 lines (3503 to 3472 bytes). Refactors CrowdSharp record #4588 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d4927fac0abef516c07575b85136c388327a395be8dc1a332671de9023117e9b",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "68059e2230013a3726497a7b8faac6cb6ed770b5e2c19e9db69498b9b68b00f5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
