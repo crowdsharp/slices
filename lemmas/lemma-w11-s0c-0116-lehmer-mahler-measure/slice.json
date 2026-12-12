@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0116-lehmer-mahler-measure",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3155 to 3077 bytes). Refactors CrowdSharp record #4809 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "97ecb7eca701de341829dc516055a438230bbebe237aa695e42646102d76d4e7",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9620c0248044311734e14b01acb63e92b11ef08a9fed3842b68b5b1115b32a0a",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
