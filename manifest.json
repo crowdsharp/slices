@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:11:19Z",
-  "manifest_sha256": "b1f867c87f38e896e1acdb091742442af736b00e7dbfdc268df0842633e3cb42",
-  "slice_count": 12339,
+  "generated_at": "2026-12-12T03:13:26Z",
+  "manifest_sha256": "79f69124091f3a629bc5ce27c10b8d84845c35aca82b054c1860a110598af6f2",
+  "slice_count": 12340,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246784,6 +246784,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b172-farey-length-n17": {
+      "rel_dir": "fa/b172-farey-length-n17",
+      "sha256": "82023e83c715dc8500be5f12eff359c7319f526f9b8ae997dba7b084845ab9c2",
+      "value_exact": "97",
+      "value_float": 97.0,
+      "value_display": "97",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 5.04,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact order-17 Farey length from the kernel-checked totient sum. Lean 4.36.0, standard axioms only."
     }
   },
   "summit_slices": {
