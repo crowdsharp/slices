@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0022-euler-sum-of-powers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3421 to 3222 bytes). Refactors CrowdSharp record #4808 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7d426ad80e8eee7775048a9f71992f8c2e27ed326054346053ef3ea47870fe97",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "2cb3c77283d1d8fc1f3c24a518adc8e3255f05b7fc1fc886bf749555a8926773",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-0075-euler-gamma-irrationality",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3222 to 3101 bytes). Refactors CrowdSharp record #4815 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e32728ef82cf40615352c98eeeeb5a3ccad91772a069e2c2e8ada7d2ab4bab1c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "441a136651bd9f471764d70dac78635d4fb8b8ae7452fb0e3b28efa88e1aa5d1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

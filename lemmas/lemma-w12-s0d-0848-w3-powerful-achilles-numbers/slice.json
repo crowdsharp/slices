@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0848-w3-powerful-achilles-numbers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3175 to 3097 bytes). Refactors CrowdSharp record #4798 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cd605b85987f34485fe9238aad29c1530c832050fb20bf5a0349e2d89cd8613b",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "5c6d86301fe6fff5ea68d4bc435ac2dcc059f40cc932a8297692e69b357683c5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
