@@ -1,16 +1,16 @@
 {
   "slug": "lemma-welch-offdiag-extraction",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 48 to 47 lines (2385 to 2351 bytes). Refactors CrowdSharp record #1902 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7b2d1da03498888be6de1a900dc9d41d8a4bdcf4ce052beb4f23d6ed11f7dc5a",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "16308e2636596b5ab3a707a2e1df40cbe29d7a4cb74ec581b8375e8526a75323",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
