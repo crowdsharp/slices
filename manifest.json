@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:56:38Z",
-  "manifest_sha256": "b5ce666d65e5cba0236d8ee9765b5b8353c577befaa5b81be455f8945b40c8b3",
-  "slice_count": 12206,
+  "generated_at": "2026-12-12T00:59:23Z",
+  "manifest_sha256": "443f5341ca8b30bbc2c9106ec6acaaa007c6c9767f5200f02026d0cdb4b43aab",
+  "slice_count": 12210,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -94506,8 +94506,8 @@
       "notes": "Every composite Lehmer candidate is odd and squarefree, by prime-power totient divisibility."
     },
     "b22-mertens-elem-m-le-1": {
-      "rel_dir": "b2/b22-mertens-elem-m-le-1",
-      "sha256": "5d06f269f184a17094ad3cb6a6759eff1fea12c0b2f4be53a064cda71809bf88",
+      "rel_dir": "me/b22-mertens-elem-m-le-1",
+      "sha256": "2e0d8fe3cf5d6983e76d52e6782fda1af99c5511b401271d45da59bb3546d635",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -94517,13 +94517,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 103,
-      "source_kb": 8.24,
+      "line_count": 97,
+      "source_kb": 8.02,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Use the floor convolution identity and bound the remaining fractional parts. The term k=1 contributes zero to the error."
+      "notes": "Simplified reusable proof from 91 to 85 lines (4431 to 4204 bytes). Refactors CrowdSharp record #30040 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-mertens-elementary-x-over-10": {
       "rel_dir": "b2/b22-mertens-elementary-x-over-10",
@@ -141826,9 +141826,9 @@
       "notes": "The logarithm series bounds every finite prefix by log two. Subtract the exact first sixteen terms and apply a tighter certified upper enclosure."
     },
     "b37-bbp-hex-pi-tail-k8-upper": {
-      "rel_dir": "b3/b37-bbp-hex-pi-tail-k8-upper",
-      "sha256": "9233e9046288f44ccd82a972183f466998f48d6de9b89872d75553e30cd16fb2",
-      "value_exact": "8205336/10000000000000000000",
+      "rel_dir": "bb/b37-bbp-hex-pi-tail-k8-upper",
+      "sha256": "20b6129c8a14308a1fa8c740383a38247bae8fc20cd392aae176a5e47524a8c9",
+      "value_exact": "1025667/1250000000000000000",
       "value_float": 8.205336e-13,
       "value_display": "8.2053e-13",
       "versions": [
@@ -141837,13 +141837,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 104,
-      "source_kb": 8.03,
+      "line_count": 99,
+      "source_kb": 7.99,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 92 to 87 lines (4285 to 4124 bytes). Refactors CrowdSharp record #30573 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b37-bdh-prime-progression-variance-x100-q20": {
       "rel_dir": "bd/b37-bdh-prime-progression-variance-x100-q20",
@@ -188546,24 +188546,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b83-faber-krahn-unit-disk": {
-      "rel_dir": "b8/b83-faber-krahn-unit-disk",
-      "sha256": "2431e3c88b4b79becaa357d19ba76d2e7a823f249526d414b8553ac4fd69e72f",
-      "value_exact": "57831859/10000000",
-      "value_float": 5.7831859,
-      "value_display": "5.78319 (57831859/10000000)",
+      "rel_dir": "fa/b83-faber-krahn-unit-disk",
+      "sha256": "a51d6f0e3194fd9109fb55d79c4ae1518f11275e353bdc4fb395ef61dcd2515e",
+      "value_exact": "578318596294678452117599575845580703/100000000000000000000000000000000000",
+      "value_float": 5.783185962946784,
+      "value_display": "5.78318596294678452117599575845580703",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 183,
-      "source_kb": 11.35,
+      "line_count": 186,
+      "source_kb": 11.91,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Sharpened the verified Bessel-series method of albenweeks record #30861 using a 22-term partial sum and a geometric remainder. Lean proves strict positivity below the submitted squared-radius bound."
     },
     "b83-friedrichs-1d-const": {
       "rel_dir": "b8/b83-friedrichs-1d-const",
@@ -214547,7 +214547,7 @@
     },
     "scalar-prefix-sign-balancing-const": {
       "rel_dir": "sc/scalar-prefix-sign-balancing-const",
-      "sha256": "f962102b412b836432119610bf8c3ab026cffc76bc757d2809aa168570280830",
+      "sha256": "225fe3728e17988b0819e5057d184455bf786ee6bcbf1bdf9081519e3992af6e",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -214557,13 +214557,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 103,
-      "source_kb": 8.23,
+      "line_count": 95,
+      "source_kb": 7.78,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 91 to 83 lines (4494 to 3949 bytes). Refactors CrowdSharp record #30238 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "schur-hadamard-2x2-det-supermult-factor": {
       "rel_dir": "sc/schur-hadamard-2x2-det-supermult-factor",
@@ -244124,6 +244124,86 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b54-vizing-general-const": {
+      "rel_dir": "vi/b54-vizing-general-const",
+      "sha256": "3ce2c127702fc2705a519a3326ad836e7e0b3249839e36992ea3a7a7312b3ee2",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1317,
+      "source_kb": 58.45,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean Pool proof by Juan Pablo Traverso Gianini, adapted to the locked Boolean adjacency predicate. Original license and attribution are included."
+    },
+    "b54-brooks-delta3-general": {
+      "rel_dir": "br/b54-brooks-delta3-general",
+      "sha256": "56b2e47f07278f6fa96f691e489b38ded8d98a41be34022307ae4046d04fefe7",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 2391,
+      "source_kb": 110.54,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean Pool proof by Juan Pablo Traverso Gianini, adapted to the locked Boolean adjacency predicate. Original license and attribution are included."
+    },
+    "b54-vizing-petersen-class2": {
+      "rel_dir": "vi/b54-vizing-petersen-class2",
+      "sha256": "fccd29b9f9c39edd58e0d40572cf1825f3fe2b4df919b0c66053e84b2affab85",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1507,
+      "source_kb": 64.43,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "A proper three-edge-coloring would give three fixed-point-free involutions. The root, its neighbors, and the six second neighbors exhaust the vertices. The kernel-checked enumeration of the 27 remaining matchings gives a color collision, triangle, or 4-cycle in every case."
+    },
+    "b50-levinson-ky-fan": {
+      "rel_dir": "le/b50-levinson-ky-fan",
+      "sha256": "93328fb8b3ca71dbd7d82c2f3b3ee54cbe65995e67ce2998fd86bc962b9f3d5c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 97,
+      "source_kb": 7.62,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
