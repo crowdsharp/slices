@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:59:23Z",
-  "manifest_sha256": "443f5341ca8b30bbc2c9106ec6acaaa007c6c9767f5200f02026d0cdb4b43aab",
-  "slice_count": 12210,
+  "generated_at": "2026-12-12T01:07:31Z",
+  "manifest_sha256": "02246e8a97bd60bc3fa9d028ab1f8a53130baf9b19e0cb8cb10b6efe1e0d5626",
+  "slice_count": 12218,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -118526,9 +118526,9 @@
       "notes": "Proved the locked predicate at 7 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b30-sociable-cycle-5-12496": {
-      "rel_dir": "b3/b30-sociable-cycle-5-12496",
-      "sha256": "4398b0af5d8e6446678e61d55e0d4a591f2c7d56fa6b795cfd4155c4fd2c793e",
-      "value_exact": "12496/1",
+      "rel_dir": "so/b30-sociable-cycle-5-12496",
+      "sha256": "fadd71ef93a0b88147412d2443e852c7e41399572150f8d4c89a5e7cd0a9be6d",
+      "value_exact": "12496",
       "value_float": 12496.0,
       "value_display": "12496",
       "versions": [
@@ -118537,13 +118537,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 104,
-      "source_kb": 7.55,
+      "line_count": 103,
+      "source_kb": 7.53,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Reused the five verified Poulet sigma identities to show that five iterates return to 12496 while one and two do not."
+      "notes": "Simplified reusable proof from 92 to 91 lines (3708 to 3685 bytes). Refactors CrowdSharp record #28401 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b30-symmetric-s3-galois-witness": {
       "rel_dir": "sy/b30-symmetric-s3-galois-witness",
@@ -137466,8 +137466,8 @@
       "notes": "None"
     },
     "b36-congruent-curve-bsd-euler-prefix-29-upper": {
-      "rel_dir": "b3/b36-congruent-curve-bsd-euler-prefix-29-upper",
-      "sha256": "065b4ccfc17b9d4bfa54cea1d7092bb612eeb2f4b4d4d914ca1301a0704405ed",
+      "rel_dir": "co/b36-congruent-curve-bsd-euler-prefix-29-upper",
+      "sha256": "b59d3d82bd2e9054196c7acba5f655776204478b9c12d9979c73b1ff93b06ef4",
       "value_exact": "503316480/215656441",
       "value_float": 2.3338810455468844,
       "value_display": "2.33388 (503316480/215656441)",
@@ -137477,13 +137477,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 102,
-      "source_kb": 7.54,
+      "line_count": 75,
+      "source_kb": 6.82,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 90 to 63 lines (3670 to 2893 bytes). Refactors CrowdSharp record #30324 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-cramer-maximal-gap-1327-ratio-lower": {
       "rel_dir": "cr/b36-cramer-maximal-gap-1327-ratio-lower",
@@ -137946,8 +137946,8 @@
       "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b36-pythagoras-amicable-220-284-balance-ratio": {
-      "rel_dir": "b3/b36-pythagoras-amicable-220-284-balance-ratio",
-      "sha256": "48e11f4264cf9f0041aa42d86340d9691781dca7e2849cb151581dd5ddc9114a",
+      "rel_dir": "py/b36-pythagoras-amicable-220-284-balance-ratio",
+      "sha256": "2cf071b7a83287f3bb2a6b5e1bf2aef1c3956ca8aa293f941e1322fc6d13d424",
       "value_exact": "55/71",
       "value_float": 0.7746478873239436,
       "value_display": "0.77465 (55/71)",
@@ -137957,13 +137957,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 102,
-      "source_kb": 7.43,
+      "line_count": 60,
+      "source_kb": 6.13,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "The proper-divisor sums are 284 and 220 by complementary divisor pairing. The ratio is exact."
+      "notes": "Simplified reusable proof from 90 to 48 lines (3561 to 2212 bytes). Refactors CrowdSharp record #28321 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-quadratic-l1-chi8-silver-unit-width": {
       "rel_dir": "qu/b36-quadratic-l1-chi8-silver-unit-width",
@@ -151246,8 +151246,8 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b39-paganini-amicable-1184-1210-balance-ratio": {
-      "rel_dir": "b3/b39-paganini-amicable-1184-1210-balance-ratio",
-      "sha256": "43a06d441d44d319df562060b76fd8bd6b8403b36f3be05e88bc9d044845a48d",
+      "rel_dir": "pa/b39-paganini-amicable-1184-1210-balance-ratio",
+      "sha256": "4bd8bfefd8ba734313cf79073fa39161aef26c8597b123f8b9740f7d8801819c",
       "value_exact": "592/605",
       "value_float": 0.9785123966942149,
       "value_display": "0.97851 (592/605)",
@@ -151257,13 +151257,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 102,
-      "source_kb": 7.49,
+      "line_count": 60,
+      "source_kb": 6.16,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Certified both proper-divisor sums of 1184 and 1210 by pairing complementary divisors, then reduced the exact balance ratio."
+      "notes": "Simplified reusable proof from 90 to 48 lines (3585 to 2236 bytes). Refactors CrowdSharp record #28327 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-pretentious-distance-sq-mobius-one-p97": {
       "rel_dir": "b3/b39-pretentious-distance-sq-mobius-one-p97",
@@ -157906,9 +157906,9 @@
       "notes": "Proved the locked predicate at 11 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b42-paganini-second-amicable-1184-upper": {
-      "rel_dir": "b4/b42-paganini-second-amicable-1184-upper",
-      "sha256": "01c7703d56e5cfe75b645b1bea999996cf379e9cc8365595f559885045d1b3a8",
-      "value_exact": "1184/1",
+      "rel_dir": "pa/b42-paganini-second-amicable-1184-upper",
+      "sha256": "d6ec8d25e3deda4131a372aeca8c0da44278746592a171352843d1b67a49013c",
+      "value_exact": "1184",
       "value_float": 1184.0,
       "value_display": "1184",
       "versions": [
@@ -157917,13 +157917,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 102,
-      "source_kb": 7.44,
+      "line_count": 60,
+      "source_kb": 6.11,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "The pair 1184 and 1210 witnesses the requested upper bound beyond 284. Both sums follow from the proved paired-divisor scan."
+      "notes": "Simplified reusable proof from 90 to 48 lines (3568 to 2219 bytes). Refactors CrowdSharp record #28328 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-piltz-d4-summatory-exact-n50": {
       "rel_dir": "pi/b42-piltz-d4-summatory-exact-n50",
@@ -244204,6 +244204,166 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-hardy-p2-const": {
+      "rel_dir": "ha/b50-hardy-p2-const",
+      "sha256": "dcc1429157538ef1db03bff1cbf7bf8ad3a0d47688116184da218d1220d2c1ac",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 8.16,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-hardy-p3-const": {
+      "rel_dir": "ha/b50-hardy-p3-const",
+      "sha256": "15457d3829bcc85eda5946aa660756196c8c4bd780f700d6b7929cba84c89772",
+      "value_exact": "27/8",
+      "value_float": 3.375,
+      "value_display": "3.375 (27/8)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 8.21,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 27/8 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-hardy-p4-const": {
+      "rel_dir": "ha/b50-hardy-p4-const",
+      "sha256": "f68fbe547e62a9dfa1175fa644c07fec124ed9d01de55a37915cc04eddc43d51",
+      "value_exact": "256/81",
+      "value_float": 3.1604938271604937,
+      "value_display": "3.16049 (256/81)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 8.25,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 256/81 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-copson-p2-const": {
+      "rel_dir": "co/b50-copson-p2-const",
+      "sha256": "4b020e9621cc3cf0b7c712abd4060dd6f7b8d840b109a5e934c48d26acbf9760",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 158,
+      "source_kb": 9.41,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b52-mahler-volume-d2-disk": {
+      "rel_dir": "ma/b52-mahler-volume-d2-disk",
+      "sha256": "a2e6610fc1fa426cc521a0e51c2cce4c98d83dc99216cdacecaa06582ebc56a8",
+      "value_exact": "98696044011/10000000000",
+      "value_float": 9.8696044011,
+      "value_display": "9.8696044011",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b50-carlson-discrete-const": {
+      "rel_dir": "ca/b50-carlson-discrete-const",
+      "sha256": "83c7131a76a8638563887064f9e1427b638a0c79fe795569bd59f1040c410682",
+      "value_exact": "123370055013617/12500000000000",
+      "value_float": 9.86960440108936,
+      "value_display": "9.86960",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 161,
+      "source_kb": 10.09,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 123370055013617/12500000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-carleman-const": {
+      "rel_dir": "ca/b50-carleman-const",
+      "sha256": "9beb318475f3d26dccd23ec16c77a8e3311adf7b2f34caa859c600aa6643e60e",
+      "value_exact": "13591409143/5000000000",
+      "value_float": 2.7182818286,
+      "value_display": "2.71828 (13591409143/5000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 154,
+      "source_kb": 10.23,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 13591409143/5000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b50-hilbert-double-series": {
+      "rel_dir": "hi/b50-hilbert-double-series",
+      "sha256": "b561988f8b502db8807416f47ab4075ba56c9aa95bdae1f11e47c00dc890f445",
+      "value_exact": "78539816339744831/25000000000000000",
+      "value_float": 3.141592653589793,
+      "value_display": "3.14159",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 177,
+      "source_kb": 11.69,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 78539816339744831/25000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
