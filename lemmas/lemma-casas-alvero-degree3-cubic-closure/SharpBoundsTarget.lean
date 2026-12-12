@@ -1,8 +1,6 @@
-import Mathlib.Analysis.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Degree.Support
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Pow
 
 set_option maxHeartbeats 400000
 
@@ -34,10 +32,9 @@ theorem target_lemma : lemma_casas_alvero_degree3_cubic_closure_spec := by
   let c := P.coeff 1
   let d := P.coeff 0
   have ha : a ≠ 0 := by
-    have hne : P ≠ 0 := fun h => by rw [h, Polynomial.natDegree_zero] at hdeg; omega
-    dsimp only [a]
+    change P.coeff 3 ≠ 0
     rw [← hdeg, Polynomial.coeff_natDegree]
-    exact Polynomial.leadingCoeff_ne_zero.mpr hne
+    exact Polynomial.leadingCoeff_ne_zero.mpr (Polynomial.ne_zero_of_natDegree_gt (show 0 < P.natDegree by omega))
   have hP : P = Polynomial.C a * Polynomial.X^3 + Polynomial.C b * Polynomial.X^2 +
       Polynomial.C c * Polynomial.X + Polynomial.C d := by
     have hh := P.as_sum_range_C_mul_X_pow

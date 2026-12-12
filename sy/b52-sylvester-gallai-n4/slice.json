@@ -1,0 +1,17 @@
+{
+  "slug": "b52-sylvester-gallai-n4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Exact count for 4 distinct noncollinear points. The determinant identity forces two triples sharing a nondegenerate pair to lie on one line. A structurally recursive Boolean certificate checks all permitted finite collinearity patterns. The conclusion counts both orientations of each ordinary line.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "08ee9bf2f9cdecbee81175edd70e3c8930e03361293a636543116db59b95241c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}

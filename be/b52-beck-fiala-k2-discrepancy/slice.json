@@ -1,0 +1,17 @@
+{
+  "slug": "b52-beck-fiala-k2-discrepancy",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "For a two-incidence matrix, float along a rational null direction preserving all rows with at least two floating entries whenever one has at least three. Once every row has at most two floating entries, round to the nearest endpoint. The signed discrepancy is at most two. Null-direction and endpoint lemmas adapted from Juan Pablo Traverso Gianini's Apache-2.0 Lean Pool BeckFialaMatrix.Basic, https://github.com/LeanPool/lean-pool/blob/main/LeanPool/BeckFialaMatrix/Basic.lean .",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6bd0661e1421ae31e59442b9ffb5d45f8464815c45c980bfe01e8aca832abf1b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b52-sylvester-gallai-n5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Exact count for 5 distinct noncollinear points. The determinant identity forces two triples sharing a nondegenerate pair to lie on one line. A structurally recursive Boolean certificate checks all permitted finite collinearity patterns. The conclusion counts both orientations of each ordinary line.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "37e89660e9c26b45f6063afe34b6b42ffa7d61e82035f50272eb7dccb5be6dc4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}
