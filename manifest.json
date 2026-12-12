@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:19:20Z",
-  "manifest_sha256": "79f69124091f3a629bc5ce27c10b8d84845c35aca82b054c1860a110598af6f2",
-  "slice_count": 12340,
+  "generated_at": "2026-12-12T03:24:05Z",
+  "manifest_sha256": "ed3a50de3e0ef8b0c315982c988971bd1c105c60f67c0e78a9b109fae62ce002",
+  "slice_count": 12345,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -244787,7 +244787,7 @@
     },
     "b36-carmichael-log-density-exponent-100000-upper": {
       "rel_dir": "ca/b36-carmichael-log-density-exponent-100000-upper",
-      "sha256": "07f08c9606f8266111458324a9ccf3dc7be37b10e243ec1c4e7b8967552c13f3",
+      "sha256": "c5dfadef585c017255b07deb1073b2d85a94c752aad4b60151840dcc581d34e6",
       "value_exact": "60205999133/250000000000",
       "value_float": 0.240823996532,
       "value_display": "0.24082 (240823996532/1000000000000)",
@@ -244797,13 +244797,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 385,
-      "source_kb": 21.09,
+      "line_count": 324,
+      "source_kb": 18.67,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "An unconditional upper bound from the 16 Korselt candidates through 100000. A largest-prime-factor reduction and a primorial cap restrict the computation to short rows; Lean checks each structural search and the rational logarithm enclosure."
+      "notes": "Simplified reusable proof from 373 to 312 lines (17411 to 15012 bytes). Refactors CrowdSharp record #47814 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b53-three-distance-steinhaus": {
       "rel_dir": "th/b53-three-distance-steinhaus",
@@ -246804,6 +246804,106 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Exact order-17 Farey length from the kernel-checked totient sum. Lean 4.36.0, standard axioms only."
+    },
+    "b56-bregman-minc-n2": {
+      "rel_dir": "br/b56-bregman-minc-n2",
+      "sha256": "910120051ff2279234535262039bf53aa9450a9a4146a7da8eb7e06422b9f915",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 123,
+      "source_kb": 8.87,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-bregman-minc-n3": {
+      "rel_dir": "br/b56-bregman-minc-n3",
+      "sha256": "adb57b51385d4f371d4104367aac055445cba907ecec0d1d7db3d0afa6ea9a0c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 125,
+      "source_kb": 9.62,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-sinkhorn-2x2-scaling": {
+      "rel_dir": "si/b56-sinkhorn-2x2-scaling",
+      "sha256": "a9d4a56fc065ff62a20162845c36125ef3b66fc6ff5cb8b82b396b6d3b1921aa",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 81,
+      "source_kb": 6.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-birkhoff-3x3-decomp": {
+      "rel_dir": "bi/b56-birkhoff-3x3-decomp",
+      "sha256": "7d237fae82906e5bbe20d6e774da1d311f3bdf349ab8b4c31a76cc077cdd3233",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 122,
+      "source_kb": 8.83,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-vdw-permanent-n3": {
+      "rel_dir": "vd/b56-vdw-permanent-n3",
+      "sha256": "82f2792cb84ded137e91a1d9f279f2ff805529f667e6df5f9b597f0f1c86f57b",
+      "value_exact": "2/9",
+      "value_float": 0.2222222222222222,
+      "value_display": "0.22222 (2/9)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 148,
+      "source_kb": 10.72,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2/9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
