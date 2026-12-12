@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0525-effective-abc",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3102 to 3026 bytes). Refactors CrowdSharp record #4352 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1f54939eae936bccf12c40f9335501071288fe3a12df78a85a156849467d87ac",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "f11c973666c644fb371b217d1dcb11e59cf503bbf2e571c5c7a61fe288b1ab93",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
