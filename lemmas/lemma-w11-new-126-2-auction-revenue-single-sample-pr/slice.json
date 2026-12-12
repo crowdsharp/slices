@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-new-126-2-auction-revenue-single-sample-pr",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 48 to 47 lines (2280 to 2225 bytes). Refactors CrowdSharp record #3890 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "49aadcb20bdf8d66e3247b27b14caf9f67447dda03311185f260c57658c86f4b",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "029f86df548591ff347bb4e4460ec5bc9339d17af30bf6d6fe85052c1e1f52d2",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
