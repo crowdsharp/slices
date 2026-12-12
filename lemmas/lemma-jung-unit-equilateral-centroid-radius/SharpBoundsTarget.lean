@@ -40,9 +40,7 @@ private theorem totalVar {m d : ℕ} (pts : Fin m → Fin d → ℝ) (hm : 0<m) 
 theorem target_lemma : lemma_jung_unit_equilateral_centroid_radius_spec := by
   intro d m pts hm hh
   have he (i j) : (∑ k,(pts i k-pts j k)^2) = if i=j then 0 else 1 := by
-    by_cases h : i=j
-    · subst i; simp
-    · simpa [h] using hh i j h
+    by_cases h : i = j <;> simp [h, hh]
   have count (i : Fin m) : (∑ j : Fin m,if i=j then (0:ℝ) else 1) = m-1 := by
     have h (j) : (if i=j then (0:ℝ) else 1) = 1-(if j=i then 1 else 0) := by by_cases e : i=j <;> simp [e,Ne.symm,eq_comm]
     simp [h,Finset.sum_sub_distrib]

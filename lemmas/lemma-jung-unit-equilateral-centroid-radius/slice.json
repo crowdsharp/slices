@@ -1,16 +1,16 @@
 {
   "slug": "lemma-jung-unit-equilateral-centroid-radius",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 57 to 55 lines (2962 to 2871 bytes). Refactors CrowdSharp record #1788 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "28da1b2b96ca46e90acab4403b9059cbebd929d28307f3bbaa2e073979cb5eaf",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "3f64099beabf1c7aaf47a1264140ff87181c0fe93dbce058865531eaf2e5cab7",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
