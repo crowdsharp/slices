@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
 
 set_option maxHeartbeats 400000
 
@@ -26,14 +25,14 @@ private theorem sortedDefect (p q r : ℕ) (hp : 2 ≤ p) (hpq : p ≤ q) (hqr :
   · have h₁ := invOrder (by decide : 0 < 4) hp'
     have h₂ := invOrder (by decide : 0 < 4) (hp'.trans hpq)
     have h₃ := invOrder (by decide : 0 < 4) (hp'.trans (hpq.trans hqr))
-    norm_num at *
+    norm_num at h₁ h₂ h₃ ⊢
     linarith only [h₁,h₂,h₃]
   by_cases hp3 : p = 3
   · subst p
     by_cases hq : 4 ≤ q
     · have h₂ := invOrder (by decide : 0 < 4) hq
       have h₃ := invOrder (by decide : 0 < 4) (hq.trans hqr)
-      norm_num at *
+      norm_num at h₂ h₃ ⊢
       linarith only [h₂,h₃]
     · have hq3 : q = 3 := by omega
       subst q
@@ -43,7 +42,7 @@ private theorem sortedDefect (p q r : ℕ) (hp : 2 ≤ p) (hpq : p ≤ q) (hqr :
         subst r
         norm_num at h
       have h₃ := invOrder (by decide : 0 < 4) hr
-      norm_num at *
+      norm_num at h₃ ⊢
       linarith only [h₃]
   have hp2 : p = 2 := by omega
   subst p
@@ -61,7 +60,7 @@ private theorem sortedDefect (p q r : ℕ) (hp : 2 ≤ p) (hpq : p ≤ q) (hqr :
       norm_num at h hh
       linarith only [h,hh]
     have hh := invOrder (by decide : 0 < 7) hr
-    norm_num at *
+    norm_num at hh ⊢
     linarith only [hh]
   by_cases hq4 : q = 4
   · subst q
@@ -71,32 +70,32 @@ private theorem sortedDefect (p q r : ℕ) (hp : 2 ≤ p) (hpq : p ≤ q) (hqr :
       subst r
       norm_num at h
     have hh := invOrder (by decide : 0 < 5) hr
-    norm_num at *
+    norm_num at hh ⊢
     linarith only [hh]
   have hq : 5 ≤ q := by omega
   have h₂ := invOrder (by decide : 0 < 5) hq
   have h₃ := invOrder (by decide : 0 < 5) (hq.trans hqr)
-  norm_num at *
+  norm_num at h₂ h₃ ⊢
   linarith only [h₂,h₃]
 
 theorem target_bound : target_pred (1/42) := by
   intro p q r hp hq hr h
+  have ordered (a b c : ℕ) (ha : 2 ≤ a) (hab : a ≤ b) (hbc : b ≤ c)
+      (he : (1 : ℝ)/p + 1/q + 1/r = 1/a + 1/b + 1/c) :
+      (1 : ℝ)/42 ≤ 1 - (1/p + 1/q + 1/r) := by
+    rw [he] at h ⊢
+    exact sortedDefect a b c ha hab hbc h
   by_cases hpq : p ≤ q
   · by_cases hqr : q ≤ r
     · exact sortedDefect p q r hp hpq hqr h
     · by_cases hpr : p ≤ r
-      · have H := sortedDefect p r q hp hpr (by omega) (by linarith only [h])
-        linarith only [H]
-      · have H := sortedDefect r p q hr (by omega) hpq (by linarith only [h])
-        linarith only [H]
+      · exact ordered p r q hp hpr (by omega) (by ac_rfl)
+      · exact ordered r p q hr (by omega) hpq (by ac_rfl)
   · by_cases hpr : p ≤ r
-    · have H := sortedDefect q p r hq (by omega) hpr (by linarith only [h])
-      linarith only [H]
+    · exact ordered q p r hq (by omega) hpr (by ac_rfl)
     · by_cases hqr : q ≤ r
-      · have H := sortedDefect q r p hq hqr (by omega) (by linarith only [h])
-        linarith only [H]
-      · have H := sortedDefect r q p hr (by omega) (by omega) (by linarith only [h])
-        linarith only [H]
+      · exact ordered q r p hq hqr (by omega) (by ac_rfl)
+      · exact ordered r q p hr (by omega) (by omega) (by ac_rfl)
 
 end SharpBounds
 
