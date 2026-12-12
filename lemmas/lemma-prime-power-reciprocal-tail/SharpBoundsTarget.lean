@@ -5,7 +5,6 @@
 
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.NumberTheory.Divisors
 
 namespace CrowdSharp.Lemmas
 

@@ -29,10 +29,7 @@ theorem target_lemma : lemma_laplacian_quadratic_form_edge_squares_spec := by
   have hsym : (∑ i : Fin n, ∑ j : Fin n, A i j * (x j) ^ 2) =
       ∑ i : Fin n, ∑ j : Fin n, A i j * (x i) ^ 2 := by
     rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
+    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
     rw [hA j i]
   calc
     _ = ∑ i : Fin n, ∑ j : Fin n,
@@ -45,10 +42,7 @@ theorem target_lemma : lemma_laplacian_quadratic_form_edge_squares_spec := by
       rw [he]
       ring
     _ = _ := by
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
       ring
 
 end CrowdSharp.Lemmas

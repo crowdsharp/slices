@@ -1,0 +1,17 @@
+{
+  "slug": "b55-legendre-l2-norm-p2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2/5",
+  "value_display": "0.4 (2/5)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd4e0aedeb935191c4aeb7ad81f745f7e88507152c63ca023d2b7d5a2e25644e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.4
+}

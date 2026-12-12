@@ -4,7 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/lemma_lovasz_theta_sandwich/ -/
 
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Linarith
 
 namespace CrowdSharp.Lemmas
 

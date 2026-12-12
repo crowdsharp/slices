@@ -3,12 +3,7 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_w12_trinomial_le_27n/ -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.Tactic.Ring
 
 namespace CrowdSharp.Lemmas
 

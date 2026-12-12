@@ -4,9 +4,8 @@
    Required Export:  theorem target_lemma : w9_s0_0015_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w9-s0-0015-dirichlet-divisor`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w9-s0-0015-dirichlet-divisor/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /- @donor: affine-weight-finite-cauchy | Weighted Cauchy with positive or affine denominators on arbitrary finite sets -/
 section CrowdSharpDonor

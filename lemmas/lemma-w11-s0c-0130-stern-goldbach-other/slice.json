@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0130-stern-goldbach-other",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 61 to 60 lines (2819 to 2809 bytes). Refactors CrowdSharp record #4234 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9371e4a7fb59f3558002f88370f0a0669b7b349cd953596672ef558aed63a603",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "fa40c5a2cce9440260df40122b1b6892db8b599faa63c74915952dedbee28b0e",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

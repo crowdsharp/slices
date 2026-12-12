@@ -53,8 +53,7 @@ private theorem ordered_sumset_lower (A B : Finset ℤ) (hA : A.Nonempty) (hB : 
   have hA₀ := Finset.card_pos.mpr hA
   omega
 
-theorem target_lemma : lemma_1d_ordered_sumset_lower_bound_spec := by
-  exact ordered_sumset_lower
+theorem target_lemma : lemma_1d_ordered_sumset_lower_bound_spec := ordered_sumset_lower
 
 end CrowdSharp.Lemmas
 

@@ -51,9 +51,7 @@ theorem target_lemma : lemma_perfect_cuboid_parity_two_even_one_odd_spec := by
   have hda : 2 ∣ a := Nat.dvd_of_mod_eq_zero (by omega)
   have hdb : 2 ∣ b := Nat.dvd_of_mod_eq_zero (by omega)
   have hdc : 2 ∣ c := Nat.dvd_of_mod_eq_zero (by omega)
-  have hd := Nat.dvd_gcd hda (Nat.dvd_gcd hdb hdc)
-  rw [hg] at hd
-  exact ((by decide : ¬ (2 ∣ 1)) hd).elim
+  exact ((by decide : ¬ (2 ∣ 1)) (hg ▸ Nat.dvd_gcd hda (Nat.dvd_gcd hdb hdc))).elim
 
 end CrowdSharp.Lemmas
 
