@@ -2,15 +2,15 @@
   "slug": "lemma-w13-multinom4-le-256n",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-multinom4-le-256n",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Uses the factorial formula for the central multinomial coefficient.",
+  "notes": "Simplified reusable proof from 59 to 55 lines (2554 to 2396 bytes). Refactors CrowdSharp record #1138 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "77a80c49673e79bc417246ebeb66a177016e89c18c10f08b8e111ee22e098862",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "9e0852b2ee7388d27fdee3f329cb14c0b4cd07f22b7cd0f37821fbdb76821282",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

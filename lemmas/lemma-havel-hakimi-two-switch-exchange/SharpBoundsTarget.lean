@@ -5,7 +5,6 @@
 
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Lattice.Basic
 
 open scoped Classical
 
