@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0547-carmichael-totient",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3104 to 3028 bytes). Refactors CrowdSharp record #4336 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4bab9bbcf465b77ce18ecb4a5c0e8b565b7ae18c9042bd34f3a98fa3316045f3",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9ddd6ffd13f1a4b33935755fe20afea5a70b004be549277a9966b671f2c668a1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

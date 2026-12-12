@@ -1,8 +1,6 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 import Mathlib.Data.Nat.Squarefree
 
 open Classical

@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w12-s0d-0676-random-graph-phase`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w12-s0d-0676-random-graph-phase/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

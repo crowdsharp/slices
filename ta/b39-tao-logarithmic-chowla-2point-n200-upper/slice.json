@@ -1,17 +1,17 @@
 {
   "slug": "b39-tao-logarithmic-chowla-2point-n200-upper",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "golfer",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "148408/894581",
-  "value_display": "0.16590 (148408/894581)",
-  "notes": "Simplified reusable proof from 111 to 112 lines (10313 to 8260 bytes). Refactors CrowdSharp record #25864 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
+  "value_exact": "16589665526975462559/100000000000000000000",
+  "value_display": "0.16589665526975462559",
+  "notes": "Exact signed numerator from albenweeks’s record 47603 and a tighter rational log 200 certificate. The paired ceiling and floor differ by 10^(-20).",
   "toolchain": "v4.36.0",
-  "proof_sha256": "287b369fdd619cec2a63f42993a687d7e91c0d4afbe7710fadb386b0a77a1841",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "01c3b0b3201bc779251f9a4dbce2b571c8cdfd5fd51c33e1b73f94f578f1a1c5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.16589666000060363
+  "value_float": 0.16589665526975464
 }

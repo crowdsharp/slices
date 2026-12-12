@@ -32,8 +32,7 @@ theorem target_lemma : lemma_beck_fiala_d1_disjoint_hyperedges_discrepancy_one_s
   let χ (v : Fin n) : ℤ := if ∃ j, v ∈ A j then 1 else -1
   refine ⟨χ, ?_, ?_⟩
   · intro v
-    dsimp only [χ]
-    split <;> simp
+    by_cases hv : ∃ j, v ∈ A j <;> simp [χ, hv]
   · intro j
     have he (v : Fin n) (hv : v ∈ H j) : χ v = if v ∈ A j then 1 else -1 := by
       have htest : (∃ k, v ∈ A k) ↔ v ∈ A j := by

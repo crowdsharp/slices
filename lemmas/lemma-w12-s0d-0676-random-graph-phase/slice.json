@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0676-random-graph-phase",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 62 to 61 lines (3121 to 3090 bytes). Refactors CrowdSharp record #4431 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3505938a7b0b4032d2a8aff173d2df5b1c5637687210d282c972076f71809639",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "843f7b4589a6d133c78b861564c8f7ed79688fdb4449098d112a28943b7e2fb6",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
