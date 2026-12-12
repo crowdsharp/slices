@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1156-fibonacci-primes-infinitude",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3454 to 3255 bytes). Refactors CrowdSharp record #4974 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9013aef40f658d1bf241a0dfe8874fd2f7a5d47ecfd1b3b55b5407d4fc287b89",
+  "proof_sha256": "27411c8a74a80450ec8629e12a8c3975e6b8122db9c2091fc980ddb625072373",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
