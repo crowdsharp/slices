@@ -1,8 +1,5 @@
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Data.Finset.Card
 
 set_option maxHeartbeats 400000
 
@@ -21,71 +18,76 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   C ≤ ((((Finset.Icc 1 200).filter (fun n => ∃ a ∈ Finset.Icc 0 6, ∃ b ∈ Finset.Icc 0 6, ∃ c ∈ Finset.Icc 0 6, a ^ 3 + b ^ 3 + c ^ 3 = n)).card : ℕ) : ℝ)
 
+private theorem cubeWitness (a b c : ℕ)
+    (h : 1 ≤ a ^ 3 + b ^ 3 + c ^ 3 ∧ a ^ 3 + b ^ 3 + c ^ 3 ≤ 200 ∧
+      a ≤ 6 ∧ b ≤ 6 ∧ c ≤ 6) :
+    a ^ 3 + b ^ 3 + c ^ 3 ∈ (Finset.Icc 1 200).filter (fun n =>
+      ∃ x ∈ Finset.Icc 0 6, ∃ y ∈ Finset.Icc 0 6, ∃ z ∈ Finset.Icc 0 6,
+        x ^ 3 + y ^ 3 + z ^ 3 = n) := by
+  obtain ⟨h₁, h₂, ha, hb, hc⟩ := h
+  exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨h₁, h₂⟩,
+    a, Finset.mem_Icc.mpr ⟨Nat.zero_le _, ha⟩,
+    b, Finset.mem_Icc.mpr ⟨Nat.zero_le _, hb⟩,
+    c, Finset.mem_Icc.mpr ⟨Nat.zero_le _, hc⟩, rfl⟩
+
 theorem target_bound : target_pred (47) := by
-  let S : Finset ℕ := {1, 2, 3, 8, 9, 10, 16, 17, 24, 27, 28, 29, 35, 36, 43, 54, 55, 62, 64, 65, 66, 72, 73, 80, 81, 91, 92, 99, 118, 125, 126, 127, 128, 129, 133, 134, 136, 141, 152, 153, 155, 160, 179, 189, 190, 192, 197}
-  let Q (n : ℕ) : Prop :=
-    ∃ a ∈ Finset.Icc 0 6, ∃ b ∈ Finset.Icc 0 6, ∃ c ∈ Finset.Icc 0 6,
-      a ^ 3 + b ^ 3 + c ^ 3 = n
-  letI : DecidablePred Q := Classical.decPred Q
-  have hS : S ⊆ (Finset.Icc 1 200).filter Q := by
-    intro n hn
-    simp only [S, Finset.mem_insert, Finset.mem_singleton] at hn
-    rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 0, by decide, 1, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 1, by decide, 1, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 1, by decide, 1, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 0, by decide, 2, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 1, by decide, 2, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 1, by decide, 2, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 2, by decide, 2, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 2, by decide, 2, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 2, by decide, 2, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 0, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 1, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 1, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 2, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 2, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 2, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 3, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 3, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 3, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 0, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 1, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 1, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 2, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 2, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 2, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 3, by decide, 3, by decide, 3, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 3, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 3, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 3, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 3, by decide, 3, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 0, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 1, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 1, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 4, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 4, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 2, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 2, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 4, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 2, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 3, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 3, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 3, by decide, 4, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 3, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 3, by decide, 3, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 0, by decide, 4, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 1, by decide, 4, by decide, 5, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 4, by decide, 4, by decide, 4, by decide, rfl⟩
-    · simp only [Finset.mem_filter]; exact ⟨by decide, 2, by decide, 4, by decide, 5, by decide, rfl⟩
-  have hCard : S.card = 47 := by decide
-  have h := Finset.card_le_card hS
-  rw [hCard] at h
   unfold target_pred
-  apply (Nat.cast_le (α := ℝ)).2
-  refine h.trans (Finset.card_le_card ?_)
+  change ((47 : ℕ) : ℝ) ≤ _
+  apply Nat.cast_le.mpr
+  let S : Finset ℕ := {1, 2, 3, 8, 9, 10, 16, 17, 24, 27, 28, 29, 35, 36, 43, 54, 55, 62, 64, 65, 66, 72, 73, 80, 81, 91, 92, 99, 118, 125, 126, 127, 128, 129, 133, 134, 136, 141, 152, 153, 155, 160, 179, 189, 190, 192, 197}
+  have hCard : S.card = 47 := by decide +kernel
+  rw [← hCard]
+  apply Finset.card_le_card
   intro n hn
-  simpa only [Finset.mem_filter, Q] using hn
+  simp only [S, Finset.mem_insert, Finset.mem_singleton] at hn
+  rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact cubeWitness 0 0 1 (by decide)
+  · exact cubeWitness 0 1 1 (by decide)
+  · exact cubeWitness 1 1 1 (by decide)
+  · exact cubeWitness 0 0 2 (by decide)
+  · exact cubeWitness 0 1 2 (by decide)
+  · exact cubeWitness 1 1 2 (by decide)
+  · exact cubeWitness 0 2 2 (by decide)
+  · exact cubeWitness 1 2 2 (by decide)
+  · exact cubeWitness 2 2 2 (by decide)
+  · exact cubeWitness 0 0 3 (by decide)
+  · exact cubeWitness 0 1 3 (by decide)
+  · exact cubeWitness 1 1 3 (by decide)
+  · exact cubeWitness 0 2 3 (by decide)
+  · exact cubeWitness 1 2 3 (by decide)
+  · exact cubeWitness 2 2 3 (by decide)
+  · exact cubeWitness 0 3 3 (by decide)
+  · exact cubeWitness 1 3 3 (by decide)
+  · exact cubeWitness 2 3 3 (by decide)
+  · exact cubeWitness 0 0 4 (by decide)
+  · exact cubeWitness 0 1 4 (by decide)
+  · exact cubeWitness 1 1 4 (by decide)
+  · exact cubeWitness 0 2 4 (by decide)
+  · exact cubeWitness 1 2 4 (by decide)
+  · exact cubeWitness 2 2 4 (by decide)
+  · exact cubeWitness 3 3 3 (by decide)
+  · exact cubeWitness 0 3 4 (by decide)
+  · exact cubeWitness 1 3 4 (by decide)
+  · exact cubeWitness 2 3 4 (by decide)
+  · exact cubeWitness 3 3 4 (by decide)
+  · exact cubeWitness 0 0 5 (by decide)
+  · exact cubeWitness 0 1 5 (by decide)
+  · exact cubeWitness 1 1 5 (by decide)
+  · exact cubeWitness 0 4 4 (by decide)
+  · exact cubeWitness 1 4 4 (by decide)
+  · exact cubeWitness 0 2 5 (by decide)
+  · exact cubeWitness 1 2 5 (by decide)
+  · exact cubeWitness 2 4 4 (by decide)
+  · exact cubeWitness 2 2 5 (by decide)
+  · exact cubeWitness 0 3 5 (by decide)
+  · exact cubeWitness 1 3 5 (by decide)
+  · exact cubeWitness 3 4 4 (by decide)
+  · exact cubeWitness 2 3 5 (by decide)
+  · exact cubeWitness 3 3 5 (by decide)
+  · exact cubeWitness 0 4 5 (by decide)
+  · exact cubeWitness 1 4 5 (by decide)
+  · exact cubeWitness 4 4 4 (by decide)
+  · exact cubeWitness 2 4 5 (by decide)
 
 end SharpBounds
 

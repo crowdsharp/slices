@@ -5,13 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/di/dioph-odlyzko-disc-complex/ (exclude .lake/) -/
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -33,7 +27,7 @@ private theorem prime_factor_sq (p : ℕ) (hp : p.Prime) :
   have hp3 : 3 ≤ p := by have := hp.two_le; omega
   have hx : (1 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.one_lt.le
   have hy : (2 : ℝ) ≤ ((p-1 : ℕ) : ℝ) := by exact_mod_cast (show 2≤p-1 by omega)
-  have hy0 : (0 : ℝ) < ((p-1 : ℕ) : ℝ) := by linarith only [hy]
+  have hy0 : (0 : ℝ) < ((p-1 : ℕ) : ℝ) := zero_lt_two.trans_le hy
   simp only [ite_eq_right he,mul_one]
   rw [← Real.rpow_natCast,← Real.rpow_mul (Nat.cast_nonneg p)]
   calc
@@ -41,8 +35,7 @@ private theorem prime_factor_sq (p : ℕ) (hp : p.Prime) :
       apply Real.rpow_le_rpow_of_exponent_le hx
       rw [div_mul_eq_mul_div,one_mul]
       norm_num only [Nat.cast_ofNat]
-      apply (div_le_iff₀ hy0).2
-      linarith only [hy]
+      exact (div_le_iff₀ hy0).mpr (by simpa only [one_mul] using hy)
     _ = _ := Real.rpow_one _
 
 private theorem denominator_pos (q : ℕ) : 0 < denominator q := by
@@ -52,15 +45,11 @@ private theorem denominator_pos (q : ℕ) : 0 < denominator q := by
 
 private theorem denominator_sq (q : ℕ) (hq : 0<q) : denominator q ^ 2 ≤ 2*(q : ℝ) := by
   classical
-  have hnat : (∏ p ∈ q.primeFactors,p) ≤ q :=
-    Nat.le_of_dvd hq (Nat.prod_primeFactors_dvd _)
-  have hPN : (∏ p ∈ q.primeFactors,(p : ℝ)) ≤ (q : ℝ) := by
+  have hPN : (∏ p ∈ q.primeFactors, (p : ℝ)) ≤ (q : ℝ) := by
     rw [← Nat.cast_prod]
-    exact_mod_cast hnat
+    exact_mod_cast Nat.le_of_dvd hq (Nat.prod_primeFactors_dvd q)
   have htwo : (∏ p ∈ q.primeFactors, (if p=2 then (2 : ℝ) else 1)) ≤ 2 := by
-    by_cases ht : 2∈q.primeFactors
-    · simp [ht]
-    · simp [ht]
+    by_cases ht : 2 ∈ q.primeFactors <;> simp [ht]
   unfold denominator
   rw [← Finset.prod_pow]
   calc

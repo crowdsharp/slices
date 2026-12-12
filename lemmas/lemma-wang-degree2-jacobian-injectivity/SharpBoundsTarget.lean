@@ -5,10 +5,6 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 
@@ -36,12 +32,9 @@ theorem target_lemma : lemma_wang_degree2_jacobian_injectivity_spec := by
   have hswap (i : Fin n) :
       (∑ j, ∑ k, Q i j k*h j*m k) = ∑ j, ∑ k, Q i j k*m j*h k := by
     rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro k _
-    rw [hsym i k j]
-    ring
+    exact Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun k _ => by
+      rw [hsym i k j]
+      ac_rfl))
   have hQ (i : Fin n) :
       (∑ j, ∑ k, Q i j k*x j*x k)-(∑ j, ∑ k, Q i j k*y j*y k) =
         2*(∑ j, ∑ k, Q i j k*m j*h k) := by
@@ -49,13 +42,10 @@ theorem target_lemma : lemma_wang_degree2_jacobian_injectivity_spec := by
       _ = ∑ j, ∑ k, (Q i j k*x j*x k - Q i j k*y j*y k) := by
         simp only [Finset.sum_sub_distrib]
       _ = ∑ j, ∑ k, (Q i j k*m j*h k + Q i j k*h j*m k) := by
-        apply Finset.sum_congr rfl
-        intro j _
-        apply Finset.sum_congr rfl
-        intro k _
-        dsimp [m,h]
-        ring
-      _ = _ := by simp only [Finset.sum_add_distrib,hswap]; ring
+        exact Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun k _ => by
+          dsimp [m, h]
+          ring))
+      _ = _ := by simp only [Finset.sum_add_distrib, hswap, ← two_mul]
   have hJ (i : Fin n) : (J *ᵥ h) i = (∑ j, L i j*h j)+2*(∑ j, ∑ k, Q i j k*m j*h k) := by
     change (∑ k, (L i k+2*(∑ j, Q i j k*m j))*h k) = _
     rw [show (∑ j, ∑ k, Q i j k*m j*h k) = ∑ k, ∑ j, Q i j k*m j*h k

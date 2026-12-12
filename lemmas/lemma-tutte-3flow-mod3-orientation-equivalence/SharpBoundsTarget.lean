@@ -1,6 +1,5 @@
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Algebra.BigOperators.ModEq
-import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.NormNum.Basic
 
 set_option maxHeartbeats 400000

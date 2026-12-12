@@ -1,9 +1,3 @@
-/- CrowdSharp Grand Problem Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Target:    SharpBounds.target_conjecture : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_theorem : target_conjecture := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-euler-four-square-quaternion-multiplicativity`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-euler-four-square-quaternion-multiplicativity/ (exclude .lake/) -/
-
 import Mathlib.Tactic.Ring
 
 open scoped Classical
@@ -25,9 +19,10 @@ def target_conjecture : Prop :=
       (a0 * b3 + a1 * b2 - a2 * b1 + a3 * b0) ^ 2
 
 theorem target_theorem : target_conjecture := by
-  intro R inst a0 a1 a2 a3 b0 b1 b2 b3
+  intro R _ a0 a1 a2 a3 b0 b1 b2 b3
   ring
 
-#print axioms target_theorem
-
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_theorem

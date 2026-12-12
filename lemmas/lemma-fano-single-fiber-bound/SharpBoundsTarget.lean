@@ -4,10 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_fano_single_fiber_bound/ -/
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 
 open scoped Classical
 
@@ -38,7 +34,7 @@ private theorem logSum {ι : Type*} (S : Finset ι) (hne : S.Nonempty) (a b : ι
     have heq : a i * (c / (a i / b i)) = c * b i := by
       field_simp [(ha i hi).ne', (hb i hi).ne']
     rw [heq] at h
-    linarith
+    linarith only [h]
   have h := Finset.sum_le_sum (fun i hi => hlocal i hi)
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.sum_mul, ← Finset.mul_sum S (fun i => b i) c, hscale] at h
@@ -50,9 +46,8 @@ private theorem fiberBound (M : ℕ) (P : Fin M → ℝ) (i₀ : Fin M)
       (- P i₀ * Real.log (P i₀) - (1 - P i₀) * Real.log (1 - P i₀)) +
         (1 - P i₀) * Real.log ((M : ℝ) - 1) := by
   let S := (Finset.univ : Finset (Fin M)).erase i₀
-  have hp : (∑ i ∈ S, P i) = 1 - P i₀ := by
-    have h := Finset.sum_erase_add Finset.univ P (Finset.mem_univ i₀)
-    linarith [show (∑ i ∈ S, P i) + P i₀ = 1 from h.trans hs]
+  have hp : (∑ i ∈ S, P i) = 1 - P i₀ :=
+    eq_sub_of_add_eq ((Finset.sum_erase_add Finset.univ P (Finset.mem_univ i₀)).trans hs)
   have hcard : S.card = M - 1 := by simp [S]
   have hne : S.Nonempty := Finset.card_pos.mp (by rw [hcard]; omega)
   have hc : (∑ _i ∈ S, (1 : ℝ)) = (M : ℝ) - 1 := by
@@ -67,11 +62,9 @@ private theorem fiberBound (M : ℕ) (P : Fin M → ℝ) (i₀ : Fin M)
   rw [hp, hc, Real.log_div h₀.ne' h₁.ne', mul_sub] at h
   have ht := Finset.sum_erase_add Finset.univ (fun i => P i * Real.log (P i)) (Finset.mem_univ i₀)
   change (∑ i ∈ S, P i * Real.log (P i)) + P i₀ * Real.log (P i₀) = _ at ht
-  linarith
+  linarith only [h, ht]
 
-theorem target_lemma : lemma_fano_single_fiber_bound_spec := by
-  intro M P i₀ hM hP hs
-  exact fiberBound M P i₀ hM hP hs
+theorem target_lemma : lemma_fano_single_fiber_bound_spec := fiberBound
 
 #print axioms target_lemma
 

@@ -1,5 +1,4 @@
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Card
 import Mathlib.Dynamics.PeriodicPts.Defs
 
 set_option maxHeartbeats 400000

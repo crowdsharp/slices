@@ -1,16 +1,16 @@
 {
   "slug": "summit-euler-four-square-quaternion-multiplicativity",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Verifies the exact four-square quaternion norm identity uniformly over every commutative ring by polynomial normalization. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2c1214c87fd01a3277db083ec2834eb7108fcc1a12cb2c912f3c40c42bd8e634",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "e5c541e22229fecbb15e8fc38612709ead98b98638e4bac5851c7e771f9e1f49",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
