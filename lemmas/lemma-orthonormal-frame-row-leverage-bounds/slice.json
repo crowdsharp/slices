@@ -1,16 +1,16 @@
 {
   "slug": "lemma-orthonormal-frame-row-leverage-bounds",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 61 to 60 lines (2620 to 2564 bytes). Refactors CrowdSharp record #1853 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f547012f548223445c29f66195ec9181380e8a2cdd9569dc3c647a4e4eb2aa70",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "86fb9646c86191806181d2e33276b923fb7d5868017f126a99931bd31275a64b",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

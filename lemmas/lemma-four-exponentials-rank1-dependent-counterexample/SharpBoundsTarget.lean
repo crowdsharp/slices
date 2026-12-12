@@ -1,7 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Order.GroupWithZero.Basic
-import Mathlib.Tactic.NormNum.Ineq
 
 set_option maxHeartbeats 400000
 

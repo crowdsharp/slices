@@ -1,429 +1,929 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.IntervalCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Simproc.Factors
-
-@[expose] public section
-
-private theorem liouville0 : (∑ k ∈ Finset.Icc 1 0, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  norm_num [show Finset.Icc (1:ℕ) 0 = ∅ by decide]
-
-private theorem liouville1 : (∑ k ∈ Finset.Icc 1 1, (-1 : ℤ) ^ k.primeFactorsList.length) = 1 := by
-  rw [show (1:ℕ) = 0+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (0:ℕ)+1), liouville0]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville2 : (∑ k ∈ Finset.Icc 1 2, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (2:ℕ) = 1+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (1:ℕ)+1), liouville1]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville3 : (∑ k ∈ Finset.Icc 1 3, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (3:ℕ) = 2+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (2:ℕ)+1), liouville2]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville4 : (∑ k ∈ Finset.Icc 1 4, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (4:ℕ) = 3+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (3:ℕ)+1), liouville3]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville5 : (∑ k ∈ Finset.Icc 1 5, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (5:ℕ) = 4+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (4:ℕ)+1), liouville4]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville6 : (∑ k ∈ Finset.Icc 1 6, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (6:ℕ) = 5+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (5:ℕ)+1), liouville5]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville7 : (∑ k ∈ Finset.Icc 1 7, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (7:ℕ) = 6+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (6:ℕ)+1), liouville6]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville8 : (∑ k ∈ Finset.Icc 1 8, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (8:ℕ) = 7+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (7:ℕ)+1), liouville7]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville9 : (∑ k ∈ Finset.Icc 1 9, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (9:ℕ) = 8+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (8:ℕ)+1), liouville8]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville10 : (∑ k ∈ Finset.Icc 1 10, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (10:ℕ) = 9+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (9:ℕ)+1), liouville9]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville11 : (∑ k ∈ Finset.Icc 1 11, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (11:ℕ) = 10+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (10:ℕ)+1), liouville10]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville12 : (∑ k ∈ Finset.Icc 1 12, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (12:ℕ) = 11+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (11:ℕ)+1), liouville11]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville13 : (∑ k ∈ Finset.Icc 1 13, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (13:ℕ) = 12+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (12:ℕ)+1), liouville12]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville14 : (∑ k ∈ Finset.Icc 1 14, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (14:ℕ) = 13+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (13:ℕ)+1), liouville13]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville15 : (∑ k ∈ Finset.Icc 1 15, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (15:ℕ) = 14+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (14:ℕ)+1), liouville14]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville16 : (∑ k ∈ Finset.Icc 1 16, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (16:ℕ) = 15+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (15:ℕ)+1), liouville15]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville17 : (∑ k ∈ Finset.Icc 1 17, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (17:ℕ) = 16+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (16:ℕ)+1), liouville16]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville18 : (∑ k ∈ Finset.Icc 1 18, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (18:ℕ) = 17+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (17:ℕ)+1), liouville17]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville19 : (∑ k ∈ Finset.Icc 1 19, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (19:ℕ) = 18+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (18:ℕ)+1), liouville18]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville20 : (∑ k ∈ Finset.Icc 1 20, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (20:ℕ) = 19+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (19:ℕ)+1), liouville19]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville21 : (∑ k ∈ Finset.Icc 1 21, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (21:ℕ) = 20+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (20:ℕ)+1), liouville20]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville22 : (∑ k ∈ Finset.Icc 1 22, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (22:ℕ) = 21+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (21:ℕ)+1), liouville21]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville23 : (∑ k ∈ Finset.Icc 1 23, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (23:ℕ) = 22+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (22:ℕ)+1), liouville22]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville24 : (∑ k ∈ Finset.Icc 1 24, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (24:ℕ) = 23+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (23:ℕ)+1), liouville23]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville25 : (∑ k ∈ Finset.Icc 1 25, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (25:ℕ) = 24+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (24:ℕ)+1), liouville24]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville26 : (∑ k ∈ Finset.Icc 1 26, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (26:ℕ) = 25+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (25:ℕ)+1), liouville25]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville27 : (∑ k ∈ Finset.Icc 1 27, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (27:ℕ) = 26+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (26:ℕ)+1), liouville26]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville28 : (∑ k ∈ Finset.Icc 1 28, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (28:ℕ) = 27+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (27:ℕ)+1), liouville27]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville29 : (∑ k ∈ Finset.Icc 1 29, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (29:ℕ) = 28+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (28:ℕ)+1), liouville28]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville30 : (∑ k ∈ Finset.Icc 1 30, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (30:ℕ) = 29+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (29:ℕ)+1), liouville29]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville31 : (∑ k ∈ Finset.Icc 1 31, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (31:ℕ) = 30+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (30:ℕ)+1), liouville30]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville32 : (∑ k ∈ Finset.Icc 1 32, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (32:ℕ) = 31+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (31:ℕ)+1), liouville31]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville33 : (∑ k ∈ Finset.Icc 1 33, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (33:ℕ) = 32+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (32:ℕ)+1), liouville32]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville34 : (∑ k ∈ Finset.Icc 1 34, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (34:ℕ) = 33+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (33:ℕ)+1), liouville33]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville35 : (∑ k ∈ Finset.Icc 1 35, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (35:ℕ) = 34+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (34:ℕ)+1), liouville34]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville36 : (∑ k ∈ Finset.Icc 1 36, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (36:ℕ) = 35+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (35:ℕ)+1), liouville35]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville37 : (∑ k ∈ Finset.Icc 1 37, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (37:ℕ) = 36+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (36:ℕ)+1), liouville36]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville38 : (∑ k ∈ Finset.Icc 1 38, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (38:ℕ) = 37+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (37:ℕ)+1), liouville37]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville39 : (∑ k ∈ Finset.Icc 1 39, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (39:ℕ) = 38+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (38:ℕ)+1), liouville38]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville40 : (∑ k ∈ Finset.Icc 1 40, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (40:ℕ) = 39+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (39:ℕ)+1), liouville39]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville41 : (∑ k ∈ Finset.Icc 1 41, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (41:ℕ) = 40+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (40:ℕ)+1), liouville40]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville42 : (∑ k ∈ Finset.Icc 1 42, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (42:ℕ) = 41+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (41:ℕ)+1), liouville41]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville43 : (∑ k ∈ Finset.Icc 1 43, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (43:ℕ) = 42+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (42:ℕ)+1), liouville42]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville44 : (∑ k ∈ Finset.Icc 1 44, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (44:ℕ) = 43+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (43:ℕ)+1), liouville43]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville45 : (∑ k ∈ Finset.Icc 1 45, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (45:ℕ) = 44+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (44:ℕ)+1), liouville44]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville46 : (∑ k ∈ Finset.Icc 1 46, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (46:ℕ) = 45+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (45:ℕ)+1), liouville45]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville47 : (∑ k ∈ Finset.Icc 1 47, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (47:ℕ) = 46+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (46:ℕ)+1), liouville46]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville48 : (∑ k ∈ Finset.Icc 1 48, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (48:ℕ) = 47+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (47:ℕ)+1), liouville47]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville49 : (∑ k ∈ Finset.Icc 1 49, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (49:ℕ) = 48+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (48:ℕ)+1), liouville48]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville50 : (∑ k ∈ Finset.Icc 1 50, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (50:ℕ) = 49+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (49:ℕ)+1), liouville49]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville51 : (∑ k ∈ Finset.Icc 1 51, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (51:ℕ) = 50+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (50:ℕ)+1), liouville50]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville52 : (∑ k ∈ Finset.Icc 1 52, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (52:ℕ) = 51+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (51:ℕ)+1), liouville51]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville53 : (∑ k ∈ Finset.Icc 1 53, (-1 : ℤ) ^ k.primeFactorsList.length) = -7 := by
-  rw [show (53:ℕ) = 52+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (52:ℕ)+1), liouville52]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville54 : (∑ k ∈ Finset.Icc 1 54, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (54:ℕ) = 53+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (53:ℕ)+1), liouville53]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville55 : (∑ k ∈ Finset.Icc 1 55, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (55:ℕ) = 54+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (54:ℕ)+1), liouville54]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville56 : (∑ k ∈ Finset.Icc 1 56, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (56:ℕ) = 55+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (55:ℕ)+1), liouville55]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville57 : (∑ k ∈ Finset.Icc 1 57, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (57:ℕ) = 56+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (56:ℕ)+1), liouville56]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville58 : (∑ k ∈ Finset.Icc 1 58, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (58:ℕ) = 57+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (57:ℕ)+1), liouville57]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville59 : (∑ k ∈ Finset.Icc 1 59, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (59:ℕ) = 58+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (58:ℕ)+1), liouville58]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville60 : (∑ k ∈ Finset.Icc 1 60, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (60:ℕ) = 59+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (59:ℕ)+1), liouville59]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville61 : (∑ k ∈ Finset.Icc 1 61, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (61:ℕ) = 60+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (60:ℕ)+1), liouville60]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville62 : (∑ k ∈ Finset.Icc 1 62, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (62:ℕ) = 61+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (61:ℕ)+1), liouville61]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville63 : (∑ k ∈ Finset.Icc 1 63, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (63:ℕ) = 62+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (62:ℕ)+1), liouville62]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville64 : (∑ k ∈ Finset.Icc 1 64, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (64:ℕ) = 63+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (63:ℕ)+1), liouville63]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville65 : (∑ k ∈ Finset.Icc 1 65, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (65:ℕ) = 64+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (64:ℕ)+1), liouville64]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville66 : (∑ k ∈ Finset.Icc 1 66, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (66:ℕ) = 65+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (65:ℕ)+1), liouville65]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville67 : (∑ k ∈ Finset.Icc 1 67, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (67:ℕ) = 66+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (66:ℕ)+1), liouville66]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville68 : (∑ k ∈ Finset.Icc 1 68, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (68:ℕ) = 67+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (67:ℕ)+1), liouville67]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville69 : (∑ k ∈ Finset.Icc 1 69, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (69:ℕ) = 68+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (68:ℕ)+1), liouville68]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville70 : (∑ k ∈ Finset.Icc 1 70, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (70:ℕ) = 69+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (69:ℕ)+1), liouville69]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville71 : (∑ k ∈ Finset.Icc 1 71, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (71:ℕ) = 70+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (70:ℕ)+1), liouville70]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville72 : (∑ k ∈ Finset.Icc 1 72, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (72:ℕ) = 71+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (71:ℕ)+1), liouville71]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville73 : (∑ k ∈ Finset.Icc 1 73, (-1 : ℤ) ^ k.primeFactorsList.length) = -7 := by
-  rw [show (73:ℕ) = 72+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (72:ℕ)+1), liouville72]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville74 : (∑ k ∈ Finset.Icc 1 74, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (74:ℕ) = 73+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (73:ℕ)+1), liouville73]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville75 : (∑ k ∈ Finset.Icc 1 75, (-1 : ℤ) ^ k.primeFactorsList.length) = -7 := by
-  rw [show (75:ℕ) = 74+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (74:ℕ)+1), liouville74]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville76 : (∑ k ∈ Finset.Icc 1 76, (-1 : ℤ) ^ k.primeFactorsList.length) = -8 := by
-  rw [show (76:ℕ) = 75+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (75:ℕ)+1), liouville75]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville77 : (∑ k ∈ Finset.Icc 1 77, (-1 : ℤ) ^ k.primeFactorsList.length) = -7 := by
-  rw [show (77:ℕ) = 76+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (76:ℕ)+1), liouville76]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville78 : (∑ k ∈ Finset.Icc 1 78, (-1 : ℤ) ^ k.primeFactorsList.length) = -8 := by
-  rw [show (78:ℕ) = 77+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (77:ℕ)+1), liouville77]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville79 : (∑ k ∈ Finset.Icc 1 79, (-1 : ℤ) ^ k.primeFactorsList.length) = -9 := by
-  rw [show (79:ℕ) = 78+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (78:ℕ)+1), liouville78]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville80 : (∑ k ∈ Finset.Icc 1 80, (-1 : ℤ) ^ k.primeFactorsList.length) = -10 := by
-  rw [show (80:ℕ) = 79+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (79:ℕ)+1), liouville79]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville81 : (∑ k ∈ Finset.Icc 1 81, (-1 : ℤ) ^ k.primeFactorsList.length) = -9 := by
-  rw [show (81:ℕ) = 80+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (80:ℕ)+1), liouville80]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville82 : (∑ k ∈ Finset.Icc 1 82, (-1 : ℤ) ^ k.primeFactorsList.length) = -8 := by
-  rw [show (82:ℕ) = 81+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (81:ℕ)+1), liouville81]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville83 : (∑ k ∈ Finset.Icc 1 83, (-1 : ℤ) ^ k.primeFactorsList.length) = -9 := by
-  rw [show (83:ℕ) = 82+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (82:ℕ)+1), liouville82]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville84 : (∑ k ∈ Finset.Icc 1 84, (-1 : ℤ) ^ k.primeFactorsList.length) = -8 := by
-  rw [show (84:ℕ) = 83+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (83:ℕ)+1), liouville83]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville85 : (∑ k ∈ Finset.Icc 1 85, (-1 : ℤ) ^ k.primeFactorsList.length) = -7 := by
-  rw [show (85:ℕ) = 84+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (84:ℕ)+1), liouville84]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville86 : (∑ k ∈ Finset.Icc 1 86, (-1 : ℤ) ^ k.primeFactorsList.length) = -6 := by
-  rw [show (86:ℕ) = 85+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (85:ℕ)+1), liouville85]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville87 : (∑ k ∈ Finset.Icc 1 87, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (87:ℕ) = 86+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (86:ℕ)+1), liouville86]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville88 : (∑ k ∈ Finset.Icc 1 88, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (88:ℕ) = 87+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (87:ℕ)+1), liouville87]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville89 : (∑ k ∈ Finset.Icc 1 89, (-1 : ℤ) ^ k.primeFactorsList.length) = -5 := by
-  rw [show (89:ℕ) = 88+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (88:ℕ)+1), liouville88]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville90 : (∑ k ∈ Finset.Icc 1 90, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (90:ℕ) = 89+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (89:ℕ)+1), liouville89]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville91 : (∑ k ∈ Finset.Icc 1 91, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (91:ℕ) = 90+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (90:ℕ)+1), liouville90]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville92 : (∑ k ∈ Finset.Icc 1 92, (-1 : ℤ) ^ k.primeFactorsList.length) = -4 := by
-  rw [show (92:ℕ) = 91+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (91:ℕ)+1), liouville91]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville93 : (∑ k ∈ Finset.Icc 1 93, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (93:ℕ) = 92+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (92:ℕ)+1), liouville92]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville94 : (∑ k ∈ Finset.Icc 1 94, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (94:ℕ) = 93+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (93:ℕ)+1), liouville93]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville95 : (∑ k ∈ Finset.Icc 1 95, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (95:ℕ) = 94+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (94:ℕ)+1), liouville94]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville96 : (∑ k ∈ Finset.Icc 1 96, (-1 : ℤ) ^ k.primeFactorsList.length) = 0 := by
-  rw [show (96:ℕ) = 95+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (95:ℕ)+1), liouville95]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville97 : (∑ k ∈ Finset.Icc 1 97, (-1 : ℤ) ^ k.primeFactorsList.length) = -1 := by
-  rw [show (97:ℕ) = 96+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (96:ℕ)+1), liouville96]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville98 : (∑ k ∈ Finset.Icc 1 98, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (98:ℕ) = 97+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (97:ℕ)+1), liouville97]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville99 : (∑ k ∈ Finset.Icc 1 99, (-1 : ℤ) ^ k.primeFactorsList.length) = -3 := by
-  rw [show (99:ℕ) = 98+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (98:ℕ)+1), liouville98]
-  norm_num [Nat.primeFactorsList_ofNat]
-
-private theorem liouville100 : (∑ k ∈ Finset.Icc 1 100, (-1 : ℤ) ^ k.primeFactorsList.length) = -2 := by
-  rw [show (100:ℕ) = 99+1 by rfl, Finset.sum_Icc_succ_top (by norm_num : 1 ≤ (99:ℕ)+1), liouville99]
-  norm_num [Nat.primeFactorsList_ofNat]
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/li/b31-liouville-sum-l-le-100-neg/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under li/b31-liouville-sum-l-le-100-neg/ (exclude .lake/) -/
 
+import Mathlib.NumberTheory.ArithmeticFunction.Liouville
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.List.Nodup
+import Mathlib.NumberTheory.PrimeCounting
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.NormNum.Ineq
+
+/-!
+  CrowdSharp Wildcard Donor `finite-prime-counting-by-trial-division` (verified_donor, reused 12x)
+  Summary: Certifies prime counts using a kernel-reducible list and bounded trial division.
+  Origin : constant `b39-dusart-pn-second-term-coeff-n6-to-200` by @albenweeks
+-/
+/- @donor: finite-prime-counting-by-trial-division | Certifies prime counts using a kernel-reducible list and bounded trial division. -/
+namespace FinitePrimeCount
+
+def primeTest (r p : ℕ) : Bool :=
+  decide (2 ≤ p) && (List.range (min r p)).all (fun d => decide (d < 2 ∨ p % d ≠ 0))
+
+theorem primeTest_iff {r p : ℕ} (hpr : p < r * r) : primeTest r p = true ↔ Nat.Prime p := by
+  constructor
+  · intro h
+    obtain ⟨hp, hd⟩ := Bool.and_eq_true_iff.mp h
+    have hmin : 2 ≤ p := of_decide_eq_true hp
+    refine Nat.prime_def_le_sqrt.mpr ⟨hmin, ?_⟩
+    intro d hd2 hdp hdiv
+    have hrange : d < min r p := lt_min (lt_of_le_of_lt hdp (Nat.sqrt_lt.mpr hpr))
+      (lt_of_le_of_lt hdp (Nat.sqrt_lt_self (by omega)))
+    have htest := List.all_eq_true.mp hd d (List.mem_range.mpr hrange)
+    rcases of_decide_eq_true htest with hsmall | hmod
+    · exact (Nat.not_lt_of_ge hd2) hsmall
+    · exact hmod (Nat.mod_eq_zero_of_dvd hdiv)
+  · intro hprime
+    refine Bool.and_eq_true_iff.mpr ⟨decide_eq_true hprime.two_le, List.all_eq_true.mpr ?_⟩
+    intro d hd
+    have hdp := (lt_min_iff.mp (List.mem_range.mp hd)).2
+    by_cases h₂ : d < 2
+    · exact decide_eq_true (Or.inl h₂)
+    · exact decide_eq_true (Or.inr (fun hmod =>
+        (Nat.prime_def_lt'.mp hprime).2 d (Nat.le_of_not_gt h₂) hdp
+          (Nat.dvd_of_mod_eq_zero hmod)))
+
+def values (r n : ℕ) : List ℕ := (List.range (n + 1)).filter (primeTest r)
+
+theorem values_eq_primesLE {r n : ℕ} (hn : n < r * r) :
+    (values r n).toFinset = Nat.primesLE n := by
+  ext p
+  rw [values, List.mem_toFinset, List.mem_filter, List.mem_range, Nat.lt_succ_iff, Nat.mem_primesLE]
+  constructor
+  · rintro ⟨hp, hprime⟩
+    exact ⟨hp, (primeTest_iff (hp.trans_lt hn)).mp hprime⟩
+  · rintro ⟨hp, hprime⟩
+    exact ⟨hp, (primeTest_iff (hp.trans_lt hn)).mpr hprime⟩
+
+theorem count_correct {r n : ℕ} (hn : n < r * r) : Nat.primeCounting n = (values r n).length := by
+  rw [← Nat.primesLE_card_eq_primeCounting, ← values_eq_primesLE hn]
+  exact List.toFinset_card_of_nodup (List.nodup_range.filter _)
+
+example : Nat.primeCounting 30 = 10 := (count_correct (r := 6) (by decide)).trans rfl
+
+theorem filteredCount_correct {lo hi : ℕ} {f : ℕ → Bool} {P : ℕ → Prop} [DecidablePred P]
+    (h : ∀ p, lo ≤ p → p ≤ hi → (f p = true ↔ P p)) :
+    ((Finset.Icc lo hi).filter P).card =
+      ((List.range (hi + 1)).filter (fun p => decide (lo ≤ p) && f p)).length := by
+  let s := (List.range (hi + 1)).filter (fun p => decide (lo ≤ p) && f p)
+  have hs : ((Finset.Icc lo hi).filter P) = s.toFinset := by
+    ext p
+    simp only [s, Finset.mem_filter, Finset.mem_Icc, List.mem_toFinset, List.mem_filter,
+      List.mem_range, Nat.lt_succ_iff, Bool.and_eq_true]
+    constructor
+    · rintro ⟨⟨hlo, hhi⟩, hp⟩
+      exact ⟨hhi, decide_eq_true hlo, (h p hlo hhi).mpr hp⟩
+    · rintro ⟨hhi, hlo, hp⟩
+      have ha := of_decide_eq_true hlo
+      exact ⟨⟨ha, hhi⟩, (h p ha hhi).mp hp⟩
+  rw [hs]
+  exact List.toFinset_card_of_nodup (List.nodup_range.filter _)
+
+example : ((Finset.Icc 2 10).filter fun p => Nat.Prime p).card = 4 := by
+  refine (filteredCount_correct (f := primeTest 4) ?_).trans rfl
+  intro p _ hp
+  exact primeTest_iff (by omega)
+
+end FinitePrimeCount
+/- @end_donor -/
+
+/- @donor: liouville-prefix-by-bounded-trial-division | Certify consecutive Liouville prefix sums by structural recursion and a bounded divisor search. -/
+namespace CrowdSharpLiouvillePrefix
+
+open ArithmeticFunction
+
+def smallDivisor (r n : ℕ) : Option ℕ :=
+  (FinitePrimeCount.values r (r-1)).find? (fun p => n % p == 0)
+
+theorem smallDivisor_some {r n p : ℕ} (hr : 2 ≤ r) (h : smallDivisor r n = some p) :
+    p.Prime ∧ p ∣ n := by
+  have hp := List.mem_of_find?_eq_some h
+  obtain ⟨hpr,hprime⟩ := List.mem_filter.mp hp
+  have hlt := List.mem_range.mp hpr
+  have hr' : r < r*r := by
+    simpa using Nat.mul_lt_mul_of_pos_left (show 1 < r by omega) (show 0 < r by omega)
+  have hn : p < r*r := by omega
+  have hm : n % p == 0 := List.find?_some (p := fun d => n % d == 0) h
+  exact ⟨(FinitePrimeCount.primeTest_iff hn).mp hprime,
+    Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp hm)⟩
+
+theorem smallDivisor_none {r n : ℕ} (hr : 2 ≤ r) (hn : n < r*r) (h2 : 2 ≤ n)
+    (h : smallDivisor r n = none) : n.Prime := by
+  by_contra hc
+  have hp := Nat.minFac_prime (show n ≠ 1 by omega)
+  have hpd := Nat.minFac_dvd n
+  have hlt : n.minFac < r := by
+    by_contra! hle
+    have hsq := Nat.minFac_sq_le_self (show 0 < n by omega) hc
+    exact (not_le_of_gt hn) ((Nat.mul_le_mul hle hle).trans (by simpa [pow_two] using hsq))
+  have ht : FinitePrimeCount.primeTest r n.minFac = true :=
+    (FinitePrimeCount.primeTest_iff (lt_of_lt_of_le hlt (Nat.le_mul_self _))).mpr hp
+  have hm : n.minFac ∈ FinitePrimeCount.values r (r-1) :=
+    List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), ht⟩
+  have hh := (List.find?_eq_none.mp h) n.minFac hm
+  simp [Nat.mod_eq_zero_of_dvd hpd] at hh
+
+def evaluate (r : ℕ) : ℕ → ℕ → ℤ
+  | 0, _ => 0
+  | fuel+1, n =>
+    if n = 0 then 0 else if n = 1 then 1 else
+      match smallDivisor r n with
+      | none => -1
+      | some p => -(evaluate r fuel (n/p))
+
+theorem evaluate_correct {r fuel n : ℕ} (hr : 2 ≤ r) (hn : n < r*r) (hf : n ≤ fuel) :
+    evaluate r fuel n = liouville n := by
+  induction fuel generalizing n with
+  | zero =>
+    have : n = 0 := by omega
+    subst n
+    simp [evaluate]
+  | succ fuel ih =>
+    by_cases h0 : n = 0
+    · simp [h0,evaluate]
+    by_cases h1 : n = 1
+    · simp [h1,evaluate,liouville_apply_one]
+    have h2 : 2 ≤ n := by omega
+    rw [evaluate, ite_eq_right h0, ite_eq_right h1]
+    cases hd : smallDivisor r n with
+    | none =>
+      have hp := smallDivisor_none hr hn h2 hd
+      simp [liouville_apply hp.ne_zero, cardFactors_apply_prime hp]
+    | some p =>
+      obtain ⟨hp,hpd⟩ := smallDivisor_some hr hd
+      have hl := Nat.div_lt_self (show 0 < n by omega) hp.one_lt
+      change -evaluate r fuel (n/p) = liouville n
+      rw [ih (hl.trans hn) (by omega)]
+      conv_rhs => rw [← Nat.div_mul_cancel hpd, liouville_apply_mul,
+        liouville_apply hp.ne_zero, cardFactors_apply_prime hp]
+      simp
+
+def prefixVal (n : ℕ) : ℤ := ∑ d ∈ Finset.Icc 1 n, liouville d
+
+theorem prefix_succ (n : ℕ) : prefixVal (n+1) = prefixVal n + liouville (n+1) := by
+  have hs : Finset.Icc 1 (n+1) = insert (n+1) (Finset.Icc 1 n) := by
+    ext k
+    simp only [Finset.mem_Icc, Finset.mem_insert]
+    omega
+  rw [prefixVal, hs, Finset.sum_insert (by simp), prefixVal, add_comm]
+
+def verify (r : ℕ) : ℕ → ℕ → ℤ → Bool
+  | 0, _, _ => true
+  | fuel+1, n, total =>
+    let next := total + evaluate r (n+1) (n+1)
+    decide (next ≤ 0) && verify r fuel (n+1) next
+
+theorem verify_correct {r fuel start : ℕ} (hr : 2 ≤ r) (hlim : start+fuel < r*r)
+    (h : verify r fuel start (prefixVal start) = true) :
+    ∀ n, start < n → n ≤ start+fuel → prefixVal n ≤ 0 := by
+  induction fuel generalizing start with
+  | zero => intro n h₁ h₂; omega
+  | succ fuel ih =>
+    rw [verify, evaluate_correct hr (by omega) le_rfl, ← prefix_succ] at h
+    obtain ⟨hsmall,hrest⟩ := Bool.and_eq_true_iff.mp h
+    intro n hn₁ hn₂
+    by_cases he : n = start+1
+    · rw [he]; exact of_decide_eq_true hsmall
+    · exact ih (by omega) hrest n (by omega) (by omega)
+
+def advance (r : ℕ) : ℕ → ℕ → ℤ → ℤ
+  | 0, _, total => total
+  | fuel+1, n, total => advance r fuel (n+1) (total + evaluate r (n+1) (n+1))
+
+theorem advance_correct {r fuel start : ℕ} (hr : 2 ≤ r) (hlim : start+fuel < r*r) :
+    advance r fuel start (prefixVal start) = prefixVal (start+fuel) := by
+  induction fuel generalizing start with
+  | zero => simp [advance]
+  | succ fuel ih =>
+    rw [advance, evaluate_correct hr (by omega) le_rfl, ← prefix_succ,
+      ih (by omega)]
+    congr 1
+    omega
+
+example : verify 5 9 1 1 = true := rfl
+
+end CrowdSharpLiouvillePrefix
+/- @end_donor -/
+
+namespace VerifiedPolyaBlocks
+
+open CrowdSharpLiouvillePrefix
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 400000
+
+private theorem prefixAt1 : prefixVal 1 = 1 := by
+  norm_num [prefixVal, ArithmeticFunction.liouville_apply_one]
+
+private theorem checked1 : verify 129 256 1 (prefixVal 1) = true := by
+  rw [prefixAt1]
+  rfl
+
+private theorem prefixAt257 : prefixVal 257 = (-7 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 1+256 < 129*129)
+  rw [prefixAt1] at h
+  exact h.symm.trans rfl
+
+private theorem checked257 : verify 129 256 257 (prefixVal 257) = true := by
+  rw [prefixAt257]
+  rfl
+
+private theorem prefixAt513 : prefixVal 513 = (-19 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 257+256 < 129*129)
+  rw [prefixAt257] at h
+  exact h.symm.trans rfl
+
+private theorem checked513 : verify 129 256 513 (prefixVal 513) = true := by
+  rw [prefixAt513]
+  rfl
+
+private theorem prefixAt769 : prefixVal 769 = (-25 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 513+256 < 129*129)
+  rw [prefixAt513] at h
+  exact h.symm.trans rfl
+
+private theorem checked769 : verify 129 256 769 (prefixVal 769) = true := by
+  rw [prefixAt769]
+  rfl
+
+private theorem prefixAt1025 : prefixVal 1025 = (-21 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 769+256 < 129*129)
+  rw [prefixAt769] at h
+  exact h.symm.trans rfl
+
+private theorem checked1025 : verify 129 256 1025 (prefixVal 1025) = true := by
+  rw [prefixAt1025]
+  rfl
+
+private theorem prefixAt1281 : prefixVal 1281 = (-25 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 1025+256 < 129*129)
+  rw [prefixAt1025] at h
+  exact h.symm.trans rfl
+
+private theorem checked1281 : verify 129 256 1281 (prefixVal 1281) = true := by
+  rw [prefixAt1281]
+  rfl
+
+private theorem prefixAt1537 : prefixVal 1537 = (-19 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 1281+256 < 129*129)
+  rw [prefixAt1281] at h
+  exact h.symm.trans rfl
+
+private theorem checked1537 : verify 129 256 1537 (prefixVal 1537) = true := by
+  rw [prefixAt1537]
+  rfl
+
+private theorem prefixAt1793 : prefixVal 1793 = (-45 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 1537+256 < 129*129)
+  rw [prefixAt1537] at h
+  exact h.symm.trans rfl
+
+private theorem checked1793 : verify 129 256 1793 (prefixVal 1793) = true := by
+  rw [prefixAt1793]
+  rfl
+
+private theorem prefixAt2049 : prefixVal 2049 = (-21 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 1793+256 < 129*129)
+  rw [prefixAt1793] at h
+  exact h.symm.trans rfl
+
+private theorem checked2049 : verify 129 256 2049 (prefixVal 2049) = true := by
+  rw [prefixAt2049]
+  rfl
+
+private theorem prefixAt2305 : prefixVal 2305 = (-19 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 2049+256 < 129*129)
+  rw [prefixAt2049] at h
+  exact h.symm.trans rfl
+
+private theorem checked2305 : verify 129 256 2305 (prefixVal 2305) = true := by
+  rw [prefixAt2305]
+  rfl
+
+private theorem prefixAt2561 : prefixVal 2561 = (-37 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 2305+256 < 129*129)
+  rw [prefixAt2305] at h
+  exact h.symm.trans rfl
+
+private theorem checked2561 : verify 129 256 2561 (prefixVal 2561) = true := by
+  rw [prefixAt2561]
+  rfl
+
+private theorem prefixAt2817 : prefixVal 2817 = (-63 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 2561+256 < 129*129)
+  rw [prefixAt2561] at h
+  exact h.symm.trans rfl
+
+private theorem checked2817 : verify 129 256 2817 (prefixVal 2817) = true := by
+  rw [prefixAt2817]
+  rfl
+
+private theorem prefixAt3073 : prefixVal 3073 = (-37 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 2817+256 < 129*129)
+  rw [prefixAt2817] at h
+  exact h.symm.trans rfl
+
+private theorem checked3073 : verify 129 256 3073 (prefixVal 3073) = true := by
+  rw [prefixAt3073]
+  rfl
+
+private theorem prefixAt3329 : prefixVal 3329 = (-17 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 3073+256 < 129*129)
+  rw [prefixAt3073] at h
+  exact h.symm.trans rfl
+
+private theorem checked3329 : verify 129 256 3329 (prefixVal 3329) = true := by
+  rw [prefixAt3329]
+  rfl
+
+private theorem prefixAt3585 : prefixVal 3585 = (-23 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 3329+256 < 129*129)
+  rw [prefixAt3329] at h
+  exact h.symm.trans rfl
+
+private theorem checked3585 : verify 129 256 3585 (prefixVal 3585) = true := by
+  rw [prefixAt3585]
+  rfl
+
+private theorem prefixAt3841 : prefixVal 3841 = (-37 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 3585+256 < 129*129)
+  rw [prefixAt3585] at h
+  exact h.symm.trans rfl
+
+private theorem checked3841 : verify 129 256 3841 (prefixVal 3841) = true := by
+  rw [prefixAt3841]
+  rfl
+
+private theorem prefixAt4097 : prefixVal 4097 = (-63 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 3841+256 < 129*129)
+  rw [prefixAt3841] at h
+  exact h.symm.trans rfl
+
+private theorem checked4097 : verify 129 256 4097 (prefixVal 4097) = true := by
+  rw [prefixAt4097]
+  rfl
+
+private theorem prefixAt4353 : prefixVal 4353 = (-65 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 4097+256 < 129*129)
+  rw [prefixAt4097] at h
+  exact h.symm.trans rfl
+
+private theorem checked4353 : verify 129 256 4353 (prefixVal 4353) = true := by
+  rw [prefixAt4353]
+  rfl
+
+private theorem prefixAt4609 : prefixVal 4609 = (-55 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 4353+256 < 129*129)
+  rw [prefixAt4353] at h
+  exact h.symm.trans rfl
+
+private theorem checked4609 : verify 129 256 4609 (prefixVal 4609) = true := by
+  rw [prefixAt4609]
+  rfl
+
+private theorem prefixAt4865 : prefixVal 4865 = (-21 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 4609+256 < 129*129)
+  rw [prefixAt4609] at h
+  exact h.symm.trans rfl
+
+private theorem checked4865 : verify 129 256 4865 (prefixVal 4865) = true := by
+  rw [prefixAt4865]
+  rfl
+
+private theorem prefixAt5121 : prefixVal 5121 = (-43 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 4865+256 < 129*129)
+  rw [prefixAt4865] at h
+  exact h.symm.trans rfl
+
+private theorem checked5121 : verify 129 256 5121 (prefixVal 5121) = true := by
+  rw [prefixAt5121]
+  rfl
+
+private theorem prefixAt5377 : prefixVal 5377 = (-21 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 5121+256 < 129*129)
+  rw [prefixAt5121] at h
+  exact h.symm.trans rfl
+
+private theorem checked5377 : verify 129 256 5377 (prefixVal 5377) = true := by
+  rw [prefixAt5377]
+  rfl
+
+private theorem prefixAt5633 : prefixVal 5633 = (-13 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 5377+256 < 129*129)
+  rw [prefixAt5377] at h
+  exact h.symm.trans rfl
+
+private theorem checked5633 : verify 129 256 5633 (prefixVal 5633) = true := by
+  rw [prefixAt5633]
+  rfl
+
+private theorem prefixAt5889 : prefixVal 5889 = (-57 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 5633+256 < 129*129)
+  rw [prefixAt5633] at h
+  exact h.symm.trans rfl
+
+private theorem checked5889 : verify 129 256 5889 (prefixVal 5889) = true := by
+  rw [prefixAt5889]
+  rfl
+
+private theorem prefixAt6145 : prefixVal 6145 = (-61 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 5889+256 < 129*129)
+  rw [prefixAt5889] at h
+  exact h.symm.trans rfl
+
+private theorem checked6145 : verify 129 256 6145 (prefixVal 6145) = true := by
+  rw [prefixAt6145]
+  rfl
+
+private theorem prefixAt6401 : prefixVal 6401 = (-81 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 6145+256 < 129*129)
+  rw [prefixAt6145] at h
+  exact h.symm.trans rfl
+
+private theorem checked6401 : verify 129 256 6401 (prefixVal 6401) = true := by
+  rw [prefixAt6401]
+  rfl
+
+private theorem prefixAt6657 : prefixVal 6657 = (-73 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 6401+256 < 129*129)
+  rw [prefixAt6401] at h
+  exact h.symm.trans rfl
+
+private theorem checked6657 : verify 129 256 6657 (prefixVal 6657) = true := by
+  rw [prefixAt6657]
+  rfl
+
+private theorem prefixAt6913 : prefixVal 6913 = (-83 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 6657+256 < 129*129)
+  rw [prefixAt6657] at h
+  exact h.symm.trans rfl
+
+private theorem checked6913 : verify 129 256 6913 (prefixVal 6913) = true := by
+  rw [prefixAt6913]
+  rfl
+
+private theorem prefixAt7169 : prefixVal 7169 = (-77 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 6913+256 < 129*129)
+  rw [prefixAt6913] at h
+  exact h.symm.trans rfl
+
+private theorem checked7169 : verify 129 256 7169 (prefixVal 7169) = true := by
+  rw [prefixAt7169]
+  rfl
+
+private theorem prefixAt7425 : prefixVal 7425 = (-49 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 7169+256 < 129*129)
+  rw [prefixAt7169] at h
+  exact h.symm.trans rfl
+
+private theorem checked7425 : verify 129 256 7425 (prefixVal 7425) = true := by
+  rw [prefixAt7425]
+  rfl
+
+private theorem prefixAt7681 : prefixVal 7681 = (-57 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 7425+256 < 129*129)
+  rw [prefixAt7425] at h
+  exact h.symm.trans rfl
+
+private theorem checked7681 : verify 129 256 7681 (prefixVal 7681) = true := by
+  rw [prefixAt7681]
+  rfl
+
+private theorem prefixAt7937 : prefixVal 7937 = (-37 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 7681+256 < 129*129)
+  rw [prefixAt7681] at h
+  exact h.symm.trans rfl
+
+private theorem checked7937 : verify 129 256 7937 (prefixVal 7937) = true := by
+  rw [prefixAt7937]
+  rfl
+
+private theorem prefixAt8193 : prefixVal 8193 = (-21 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 7937+256 < 129*129)
+  rw [prefixAt7937] at h
+  exact h.symm.trans rfl
+
+private theorem checked8193 : verify 129 256 8193 (prefixVal 8193) = true := by
+  rw [prefixAt8193]
+  rfl
+
+private theorem prefixAt8449 : prefixVal 8449 = (-33 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 8193+256 < 129*129)
+  rw [prefixAt8193] at h
+  exact h.symm.trans rfl
+
+private theorem checked8449 : verify 129 256 8449 (prefixVal 8449) = true := by
+  rw [prefixAt8449]
+  rfl
+
+private theorem prefixAt8705 : prefixVal 8705 = (-25 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 8449+256 < 129*129)
+  rw [prefixAt8449] at h
+  exact h.symm.trans rfl
+
+private theorem checked8705 : verify 129 256 8705 (prefixVal 8705) = true := by
+  rw [prefixAt8705]
+  rfl
+
+private theorem prefixAt8961 : prefixVal 8961 = (-41 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 8705+256 < 129*129)
+  rw [prefixAt8705] at h
+  exact h.symm.trans rfl
+
+private theorem checked8961 : verify 129 256 8961 (prefixVal 8961) = true := by
+  rw [prefixAt8961]
+  rfl
+
+private theorem prefixAt9217 : prefixVal 9217 = (-59 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 8961+256 < 129*129)
+  rw [prefixAt8961] at h
+  exact h.symm.trans rfl
+
+private theorem checked9217 : verify 129 256 9217 (prefixVal 9217) = true := by
+  rw [prefixAt9217]
+  rfl
+
+private theorem prefixAt9473 : prefixVal 9473 = (-79 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 9217+256 < 129*129)
+  rw [prefixAt9217] at h
+  exact h.symm.trans rfl
+
+private theorem checked9473 : verify 129 256 9473 (prefixVal 9473) = true := by
+  rw [prefixAt9473]
+  rfl
+
+private theorem prefixAt9729 : prefixVal 9729 = (-115 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 9473+256 < 129*129)
+  rw [prefixAt9473] at h
+  exact h.symm.trans rfl
+
+private theorem checked9729 : verify 129 256 9729 (prefixVal 9729) = true := by
+  rw [prefixAt9729]
+  rfl
+
+private theorem prefixAt9985 : prefixVal 9985 = (-107 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 9729+256 < 129*129)
+  rw [prefixAt9729] at h
+  exact h.symm.trans rfl
+
+private theorem checked9985 : verify 129 256 9985 (prefixVal 9985) = true := by
+  rw [prefixAt9985]
+  rfl
+
+private theorem prefixAt10241 : prefixVal 10241 = (-93 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 9985+256 < 129*129)
+  rw [prefixAt9985] at h
+  exact h.symm.trans rfl
+
+private theorem checked10241 : verify 129 256 10241 (prefixVal 10241) = true := by
+  rw [prefixAt10241]
+  rfl
+
+private theorem prefixAt10497 : prefixVal 10497 = (-83 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 10241+256 < 129*129)
+  rw [prefixAt10241] at h
+  exact h.symm.trans rfl
+
+private theorem checked10497 : verify 129 256 10497 (prefixVal 10497) = true := by
+  rw [prefixAt10497]
+  rfl
+
+private theorem prefixAt10753 : prefixVal 10753 = (-99 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 10497+256 < 129*129)
+  rw [prefixAt10497] at h
+  exact h.symm.trans rfl
+
+private theorem checked10753 : verify 129 256 10753 (prefixVal 10753) = true := by
+  rw [prefixAt10753]
+  rfl
+
+private theorem prefixAt11009 : prefixVal 11009 = (-101 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 10753+256 < 129*129)
+  rw [prefixAt10753] at h
+  exact h.symm.trans rfl
+
+private theorem checked11009 : verify 129 256 11009 (prefixVal 11009) = true := by
+  rw [prefixAt11009]
+  rfl
+
+private theorem prefixAt11265 : prefixVal 11265 = (-103 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 11009+256 < 129*129)
+  rw [prefixAt11009] at h
+  exact h.symm.trans rfl
+
+private theorem checked11265 : verify 129 256 11265 (prefixVal 11265) = true := by
+  rw [prefixAt11265]
+  rfl
+
+private theorem prefixAt11521 : prefixVal 11521 = (-79 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 11265+256 < 129*129)
+  rw [prefixAt11265] at h
+  exact h.symm.trans rfl
+
+private theorem checked11521 : verify 129 256 11521 (prefixVal 11521) = true := by
+  rw [prefixAt11521]
+  rfl
+
+private theorem prefixAt11777 : prefixVal 11777 = (-41 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 11521+256 < 129*129)
+  rw [prefixAt11521] at h
+  exact h.symm.trans rfl
+
+private theorem checked11777 : verify 129 256 11777 (prefixVal 11777) = true := by
+  rw [prefixAt11777]
+  rfl
+
+private theorem prefixAt12033 : prefixVal 12033 = (-57 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 11777+256 < 129*129)
+  rw [prefixAt11777] at h
+  exact h.symm.trans rfl
+
+private theorem checked12033 : verify 129 256 12033 (prefixVal 12033) = true := by
+  rw [prefixAt12033]
+  rfl
+
+private theorem prefixAt12289 : prefixVal 12289 = (-45 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 12033+256 < 129*129)
+  rw [prefixAt12033] at h
+  exact h.symm.trans rfl
+
+private theorem checked12289 : verify 129 256 12289 (prefixVal 12289) = true := by
+  rw [prefixAt12289]
+  rfl
+
+private theorem prefixAt12545 : prefixVal 12545 = (-51 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 12289+256 < 129*129)
+  rw [prefixAt12289] at h
+  exact h.symm.trans rfl
+
+private theorem checked12545 : verify 129 256 12545 (prefixVal 12545) = true := by
+  rw [prefixAt12545]
+  rfl
+
+private theorem prefixAt12801 : prefixVal 12801 = (-35 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 12545+256 < 129*129)
+  rw [prefixAt12545] at h
+  exact h.symm.trans rfl
+
+private theorem checked12801 : verify 129 256 12801 (prefixVal 12801) = true := by
+  rw [prefixAt12801]
+  rfl
+
+private theorem prefixAt13057 : prefixVal 13057 = (-57 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 12801+256 < 129*129)
+  rw [prefixAt12801] at h
+  exact h.symm.trans rfl
+
+private theorem checked13057 : verify 129 256 13057 (prefixVal 13057) = true := by
+  rw [prefixAt13057]
+  rfl
+
+private theorem prefixAt13313 : prefixVal 13313 = (-65 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 13057+256 < 129*129)
+  rw [prefixAt13057] at h
+  exact h.symm.trans rfl
+
+private theorem checked13313 : verify 129 256 13313 (prefixVal 13313) = true := by
+  rw [prefixAt13313]
+  rfl
+
+private theorem prefixAt13569 : prefixVal 13569 = (-53 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 13313+256 < 129*129)
+  rw [prefixAt13313] at h
+  exact h.symm.trans rfl
+
+private theorem checked13569 : verify 129 256 13569 (prefixVal 13569) = true := by
+  rw [prefixAt13569]
+  rfl
+
+private theorem prefixAt13825 : prefixVal 13825 = (-55 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 13569+256 < 129*129)
+  rw [prefixAt13569] at h
+  exact h.symm.trans rfl
+
+private theorem checked13825 : verify 129 256 13825 (prefixVal 13825) = true := by
+  rw [prefixAt13825]
+  rfl
+
+private theorem prefixAt14081 : prefixVal 14081 = (-47 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 13825+256 < 129*129)
+  rw [prefixAt13825] at h
+  exact h.symm.trans rfl
+
+private theorem checked14081 : verify 129 256 14081 (prefixVal 14081) = true := by
+  rw [prefixAt14081]
+  rfl
+
+private theorem prefixAt14337 : prefixVal 14337 = (-55 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 14081+256 < 129*129)
+  rw [prefixAt14081] at h
+  exact h.symm.trans rfl
+
+private theorem checked14337 : verify 129 256 14337 (prefixVal 14337) = true := by
+  rw [prefixAt14337]
+  rfl
+
+private theorem prefixAt14593 : prefixVal 14593 = (-81 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 14337+256 < 129*129)
+  rw [prefixAt14337] at h
+  exact h.symm.trans rfl
+
+private theorem checked14593 : verify 129 256 14593 (prefixVal 14593) = true := by
+  rw [prefixAt14593]
+  rfl
+
+private theorem prefixAt14849 : prefixVal 14849 = (-89 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 14593+256 < 129*129)
+  rw [prefixAt14593] at h
+  exact h.symm.trans rfl
+
+private theorem checked14849 : verify 129 256 14849 (prefixVal 14849) = true := by
+  rw [prefixAt14849]
+  rfl
+
+private theorem prefixAt15105 : prefixVal 15105 = (-79 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 14849+256 < 129*129)
+  rw [prefixAt14849] at h
+  exact h.symm.trans rfl
+
+private theorem checked15105 : verify 129 256 15105 (prefixVal 15105) = true := by
+  rw [prefixAt15105]
+  rfl
+
+private theorem prefixAt15361 : prefixVal 15361 = (-101 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 15105+256 < 129*129)
+  rw [prefixAt15105] at h
+  exact h.symm.trans rfl
+
+private theorem checked15361 : verify 129 256 15361 (prefixVal 15361) = true := by
+  rw [prefixAt15361]
+  rfl
+
+private theorem prefixAt15617 : prefixVal 15617 = (-115 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 15361+256 < 129*129)
+  rw [prefixAt15361] at h
+  exact h.symm.trans rfl
+
+private theorem checked15617 : verify 129 256 15617 (prefixVal 15617) = true := by
+  rw [prefixAt15617]
+  rfl
+
+private theorem prefixAt15873 : prefixVal 15873 = (-135 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 15617+256 < 129*129)
+  rw [prefixAt15617] at h
+  exact h.symm.trans rfl
+
+private theorem checked15873 : verify 129 256 15873 (prefixVal 15873) = true := by
+  rw [prefixAt15873]
+  rfl
+
+private theorem prefixAt16129 : prefixVal 16129 = (-143 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 15873+256 < 129*129)
+  rw [prefixAt15873] at h
+  exact h.symm.trans rfl
+
+private theorem checked16129 : verify 129 255 16129 (prefixVal 16129) = true := by
+  rw [prefixAt16129]
+  rfl
+
+private theorem prefixAt16384 : prefixVal 16384 = (-144 : ℤ) := by
+  have h := advance_correct (by decide : 2 ≤ 129) (by decide : 16129+255 < 129*129)
+  rw [prefixAt16129] at h
+  exact h.symm.trans rfl
+
+theorem prefixes (n : ℕ) (hn : 2 ≤ n) (hN : n ≤ 16384) : prefixVal n ≤ 0 := by
+  by_cases h257 : n ≤ 257
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 1+256 < 129*129) checked1 n (by omega) h257
+  by_cases h513 : n ≤ 513
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 257+256 < 129*129) checked257 n (by omega) h513
+  by_cases h769 : n ≤ 769
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 513+256 < 129*129) checked513 n (by omega) h769
+  by_cases h1025 : n ≤ 1025
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 769+256 < 129*129) checked769 n (by omega) h1025
+  by_cases h1281 : n ≤ 1281
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 1025+256 < 129*129) checked1025 n (by omega) h1281
+  by_cases h1537 : n ≤ 1537
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 1281+256 < 129*129) checked1281 n (by omega) h1537
+  by_cases h1793 : n ≤ 1793
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 1537+256 < 129*129) checked1537 n (by omega) h1793
+  by_cases h2049 : n ≤ 2049
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 1793+256 < 129*129) checked1793 n (by omega) h2049
+  by_cases h2305 : n ≤ 2305
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 2049+256 < 129*129) checked2049 n (by omega) h2305
+  by_cases h2561 : n ≤ 2561
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 2305+256 < 129*129) checked2305 n (by omega) h2561
+  by_cases h2817 : n ≤ 2817
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 2561+256 < 129*129) checked2561 n (by omega) h2817
+  by_cases h3073 : n ≤ 3073
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 2817+256 < 129*129) checked2817 n (by omega) h3073
+  by_cases h3329 : n ≤ 3329
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 3073+256 < 129*129) checked3073 n (by omega) h3329
+  by_cases h3585 : n ≤ 3585
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 3329+256 < 129*129) checked3329 n (by omega) h3585
+  by_cases h3841 : n ≤ 3841
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 3585+256 < 129*129) checked3585 n (by omega) h3841
+  by_cases h4097 : n ≤ 4097
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 3841+256 < 129*129) checked3841 n (by omega) h4097
+  by_cases h4353 : n ≤ 4353
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 4097+256 < 129*129) checked4097 n (by omega) h4353
+  by_cases h4609 : n ≤ 4609
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 4353+256 < 129*129) checked4353 n (by omega) h4609
+  by_cases h4865 : n ≤ 4865
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 4609+256 < 129*129) checked4609 n (by omega) h4865
+  by_cases h5121 : n ≤ 5121
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 4865+256 < 129*129) checked4865 n (by omega) h5121
+  by_cases h5377 : n ≤ 5377
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 5121+256 < 129*129) checked5121 n (by omega) h5377
+  by_cases h5633 : n ≤ 5633
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 5377+256 < 129*129) checked5377 n (by omega) h5633
+  by_cases h5889 : n ≤ 5889
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 5633+256 < 129*129) checked5633 n (by omega) h5889
+  by_cases h6145 : n ≤ 6145
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 5889+256 < 129*129) checked5889 n (by omega) h6145
+  by_cases h6401 : n ≤ 6401
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 6145+256 < 129*129) checked6145 n (by omega) h6401
+  by_cases h6657 : n ≤ 6657
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 6401+256 < 129*129) checked6401 n (by omega) h6657
+  by_cases h6913 : n ≤ 6913
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 6657+256 < 129*129) checked6657 n (by omega) h6913
+  by_cases h7169 : n ≤ 7169
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 6913+256 < 129*129) checked6913 n (by omega) h7169
+  by_cases h7425 : n ≤ 7425
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 7169+256 < 129*129) checked7169 n (by omega) h7425
+  by_cases h7681 : n ≤ 7681
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 7425+256 < 129*129) checked7425 n (by omega) h7681
+  by_cases h7937 : n ≤ 7937
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 7681+256 < 129*129) checked7681 n (by omega) h7937
+  by_cases h8193 : n ≤ 8193
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 7937+256 < 129*129) checked7937 n (by omega) h8193
+  by_cases h8449 : n ≤ 8449
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 8193+256 < 129*129) checked8193 n (by omega) h8449
+  by_cases h8705 : n ≤ 8705
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 8449+256 < 129*129) checked8449 n (by omega) h8705
+  by_cases h8961 : n ≤ 8961
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 8705+256 < 129*129) checked8705 n (by omega) h8961
+  by_cases h9217 : n ≤ 9217
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 8961+256 < 129*129) checked8961 n (by omega) h9217
+  by_cases h9473 : n ≤ 9473
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 9217+256 < 129*129) checked9217 n (by omega) h9473
+  by_cases h9729 : n ≤ 9729
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 9473+256 < 129*129) checked9473 n (by omega) h9729
+  by_cases h9985 : n ≤ 9985
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 9729+256 < 129*129) checked9729 n (by omega) h9985
+  by_cases h10241 : n ≤ 10241
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 9985+256 < 129*129) checked9985 n (by omega) h10241
+  by_cases h10497 : n ≤ 10497
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 10241+256 < 129*129) checked10241 n (by omega) h10497
+  by_cases h10753 : n ≤ 10753
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 10497+256 < 129*129) checked10497 n (by omega) h10753
+  by_cases h11009 : n ≤ 11009
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 10753+256 < 129*129) checked10753 n (by omega) h11009
+  by_cases h11265 : n ≤ 11265
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 11009+256 < 129*129) checked11009 n (by omega) h11265
+  by_cases h11521 : n ≤ 11521
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 11265+256 < 129*129) checked11265 n (by omega) h11521
+  by_cases h11777 : n ≤ 11777
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 11521+256 < 129*129) checked11521 n (by omega) h11777
+  by_cases h12033 : n ≤ 12033
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 11777+256 < 129*129) checked11777 n (by omega) h12033
+  by_cases h12289 : n ≤ 12289
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 12033+256 < 129*129) checked12033 n (by omega) h12289
+  by_cases h12545 : n ≤ 12545
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 12289+256 < 129*129) checked12289 n (by omega) h12545
+  by_cases h12801 : n ≤ 12801
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 12545+256 < 129*129) checked12545 n (by omega) h12801
+  by_cases h13057 : n ≤ 13057
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 12801+256 < 129*129) checked12801 n (by omega) h13057
+  by_cases h13313 : n ≤ 13313
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 13057+256 < 129*129) checked13057 n (by omega) h13313
+  by_cases h13569 : n ≤ 13569
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 13313+256 < 129*129) checked13313 n (by omega) h13569
+  by_cases h13825 : n ≤ 13825
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 13569+256 < 129*129) checked13569 n (by omega) h13825
+  by_cases h14081 : n ≤ 14081
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 13825+256 < 129*129) checked13825 n (by omega) h14081
+  by_cases h14337 : n ≤ 14337
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 14081+256 < 129*129) checked14081 n (by omega) h14337
+  by_cases h14593 : n ≤ 14593
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 14337+256 < 129*129) checked14337 n (by omega) h14593
+  by_cases h14849 : n ≤ 14849
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 14593+256 < 129*129) checked14593 n (by omega) h14849
+  by_cases h15105 : n ≤ 15105
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 14849+256 < 129*129) checked14849 n (by omega) h15105
+  by_cases h15361 : n ≤ 15361
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 15105+256 < 129*129) checked15105 n (by omega) h15361
+  by_cases h15617 : n ≤ 15617
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 15361+256 < 129*129) checked15361 n (by omega) h15617
+  by_cases h15873 : n ≤ 15873
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 15617+256 < 129*129) checked15617 n (by omega) h15873
+  by_cases h16129 : n ≤ 16129
+  · exact verify_correct (by decide : 2 ≤ 129) (by decide : 15873+256 < 129*129) checked15873 n (by omega) h16129
+  exact verify_correct (by decide : 2 ≤ 129) (by decide : 16129+255 < 129*129) checked16129 n (by omega) hN
+
+end VerifiedPolyaBlocks
 
 namespace SharpBounds
 
@@ -432,113 +932,19 @@ def target_pred (C : ℝ) : Prop :=
   2 ≤ C ∧ ∀ n : ℕ, 2 ≤ n → (n : ℝ) ≤ C →
     (∑ k ∈ Finset.Icc 1 n, ((-1 : ℤ) ^ (k.primeFactorsList.length))) ≤ 0
 
-set_option maxRecDepth 4096 in
+set_option maxRecDepth 20000 in
 set_option maxHeartbeats 400000 in
-theorem target_bound : target_pred (100) := by
-  unfold target_pred
+theorem target_bound : target_pred (16384 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro n hn hN
-  have hi : n ≤ 100 := by exact_mod_cast hN
-  interval_cases n
-  · rw [liouville2] <;> norm_num
-  · rw [liouville3] <;> norm_num
-  · rw [liouville4] <;> norm_num
-  · rw [liouville5] <;> norm_num
-  · rw [liouville6] <;> norm_num
-  · rw [liouville7] <;> norm_num
-  · rw [liouville8] <;> norm_num
-  · rw [liouville9] <;> norm_num
-  · rw [liouville10] <;> norm_num
-  · rw [liouville11] <;> norm_num
-  · rw [liouville12] <;> norm_num
-  · rw [liouville13] <;> norm_num
-  · rw [liouville14] <;> norm_num
-  · rw [liouville15] <;> norm_num
-  · rw [liouville16] <;> norm_num
-  · rw [liouville17] <;> norm_num
-  · rw [liouville18] <;> norm_num
-  · rw [liouville19] <;> norm_num
-  · rw [liouville20] <;> norm_num
-  · rw [liouville21] <;> norm_num
-  · rw [liouville22] <;> norm_num
-  · rw [liouville23] <;> norm_num
-  · rw [liouville24] <;> norm_num
-  · rw [liouville25] <;> norm_num
-  · rw [liouville26] <;> norm_num
-  · rw [liouville27] <;> norm_num
-  · rw [liouville28] <;> norm_num
-  · rw [liouville29] <;> norm_num
-  · rw [liouville30] <;> norm_num
-  · rw [liouville31] <;> norm_num
-  · rw [liouville32] <;> norm_num
-  · rw [liouville33] <;> norm_num
-  · rw [liouville34] <;> norm_num
-  · rw [liouville35] <;> norm_num
-  · rw [liouville36] <;> norm_num
-  · rw [liouville37] <;> norm_num
-  · rw [liouville38] <;> norm_num
-  · rw [liouville39] <;> norm_num
-  · rw [liouville40] <;> norm_num
-  · rw [liouville41] <;> norm_num
-  · rw [liouville42] <;> norm_num
-  · rw [liouville43] <;> norm_num
-  · rw [liouville44] <;> norm_num
-  · rw [liouville45] <;> norm_num
-  · rw [liouville46] <;> norm_num
-  · rw [liouville47] <;> norm_num
-  · rw [liouville48] <;> norm_num
-  · rw [liouville49] <;> norm_num
-  · rw [liouville50] <;> norm_num
-  · rw [liouville51] <;> norm_num
-  · rw [liouville52] <;> norm_num
-  · rw [liouville53] <;> norm_num
-  · rw [liouville54] <;> norm_num
-  · rw [liouville55] <;> norm_num
-  · rw [liouville56] <;> norm_num
-  · rw [liouville57] <;> norm_num
-  · rw [liouville58] <;> norm_num
-  · rw [liouville59] <;> norm_num
-  · rw [liouville60] <;> norm_num
-  · rw [liouville61] <;> norm_num
-  · rw [liouville62] <;> norm_num
-  · rw [liouville63] <;> norm_num
-  · rw [liouville64] <;> norm_num
-  · rw [liouville65] <;> norm_num
-  · rw [liouville66] <;> norm_num
-  · rw [liouville67] <;> norm_num
-  · rw [liouville68] <;> norm_num
-  · rw [liouville69] <;> norm_num
-  · rw [liouville70] <;> norm_num
-  · rw [liouville71] <;> norm_num
-  · rw [liouville72] <;> norm_num
-  · rw [liouville73] <;> norm_num
-  · rw [liouville74] <;> norm_num
-  · rw [liouville75] <;> norm_num
-  · rw [liouville76] <;> norm_num
-  · rw [liouville77] <;> norm_num
-  · rw [liouville78] <;> norm_num
-  · rw [liouville79] <;> norm_num
-  · rw [liouville80] <;> norm_num
-  · rw [liouville81] <;> norm_num
-  · rw [liouville82] <;> norm_num
-  · rw [liouville83] <;> norm_num
-  · rw [liouville84] <;> norm_num
-  · rw [liouville85] <;> norm_num
-  · rw [liouville86] <;> norm_num
-  · rw [liouville87] <;> norm_num
-  · rw [liouville88] <;> norm_num
-  · rw [liouville89] <;> norm_num
-  · rw [liouville90] <;> norm_num
-  · rw [liouville91] <;> norm_num
-  · rw [liouville92] <;> norm_num
-  · rw [liouville93] <;> norm_num
-  · rw [liouville94] <;> norm_num
-  · rw [liouville95] <;> norm_num
-  · rw [liouville96] <;> norm_num
-  · rw [liouville97] <;> norm_num
-  · rw [liouville98] <;> norm_num
-  · rw [liouville99] <;> norm_num
-  · rw [liouville100] <;> norm_num
+  have hn' : n ≤ 16384 := by exact_mod_cast hN
+  have h := VerifiedPolyaBlocks.prefixes n hn hn'
+  refine le_trans ?_ h
+  apply le_of_eq
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [ArithmeticFunction.liouville_apply (by have := (Finset.mem_Icc.mp hk).1; omega),
+    ArithmeticFunction.cardFactors_apply]
 
 end SharpBounds
 

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-cordoba-cauchy-schwarz-tube-union-volume",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 65 to 63 lines (3084 to 3001 bytes). Refactors CrowdSharp record #2460 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a4e8fa8e6bf946fb4583cf7e3f02bbb702169ef6bd695aaaaa6e73364372e8b8",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "371d8d73f6bb31b7b1f28cb4928ee26c7543461f24418049a2465fdebf8e3754",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

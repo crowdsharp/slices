@@ -1,7 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Union
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
 
 open scoped Classical
 

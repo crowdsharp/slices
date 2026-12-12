@@ -1,4 +1,3 @@
-import Mathlib.Data.Nat.Init
 import Mathlib.Algebra.Order.GroupWithZero.Basic
 
 set_option maxHeartbeats 400000
