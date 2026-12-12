@@ -2,15 +2,15 @@
   "slug": "lemma-w12-s0d-0651-brooks-vizing-grotzsch",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2579 to 2504 bytes). Refactors CrowdSharp record #4954 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e7c73562f67c3e21d875fb12ae937de4cf262636038db12a147959de1c61a012",
+  "proof_sha256": "cfaa7b364c47e374ae32570300bc506041534ef80feadec5b98dbaf368bc16f0",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

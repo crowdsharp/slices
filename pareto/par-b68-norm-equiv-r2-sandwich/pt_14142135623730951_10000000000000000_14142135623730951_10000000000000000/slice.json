@@ -1,0 +1,18 @@
+{
+  "slug": "par-b68-norm-equiv-r2-sandwich",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14142135623730951/10000000000000000,14142135623730951/10000000000000000",
+  "value_display": "(14142135623730951/10000000000000000, 14142135623730951/10000000000000000)",
+  "notes": "Both comparisons follow by squaring and using x²+y² ≤ 2 max(|x|,|y|)² and (|x|+|y|)² ≤ 2(x²+y²). The chosen rational strictly bounds √2 from above and improves the displayed benchmark in both coordinates.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9045931623d3a54f6829bc544263212a902e6b172d25b7a534fcd1139e54c738",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "14142135623730951/10000000000000000",
+  "y_exact": "14142135623730951/10000000000000000"
+}

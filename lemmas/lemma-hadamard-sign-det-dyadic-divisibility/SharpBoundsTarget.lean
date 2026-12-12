@@ -1,6 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1023-behzad-vizing-total-coloring",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2472 to 2416 bytes). Refactors CrowdSharp record #4613 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d2dcd26f65bb731a248613d2fd155563789d52348506432644a541df1def5f14",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "4728d64e2d7100f282d5828edb38fb7e409d25fbe816c7274d3eea87faf55bd1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

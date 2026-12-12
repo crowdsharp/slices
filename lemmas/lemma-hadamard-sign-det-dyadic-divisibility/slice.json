@@ -1,16 +1,16 @@
 {
   "slug": "lemma-hadamard-sign-det-dyadic-divisibility",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 53 to 51 lines (2447 to 2375 bytes). Refactors CrowdSharp record #2045 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6d029b4dec5e50be03001dc98d5df57ea8d9a62e1fec82db18562fde1cbaa008",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "6be460ad04998aab4ed7f99a502fd755326d641c9b11a4e7f7fa7925f3e77289",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

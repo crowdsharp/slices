@@ -43,9 +43,7 @@ private theorem twoCircle {a b p₀ p₁ p₂ : Fin 2 → ℝ} (hab : a ≠ b)
     (hd p₀ a h₀.1) (hd p₁ a h₁.1) (hd p₂ a h₂.1) (hd p₀ b h₀.2) (hd p₁ b h₁.2) (hd p₂ b h₂.2)
   exact Or.inr (he.imp (fun h => (hE h).symm) (fun h => (hE h).symm))
 
-theorem target_lemma : lemma_two_unit_circles_at_most_two_intersections_spec := by
-  intro a b u v w h h₁ h₂ h₃
-  exact twoCircle h h₁ h₂ h₃
+theorem target_lemma : lemma_two_unit_circles_at_most_two_intersections_spec := @twoCircle
 
 end CrowdSharp.Lemmas
 
