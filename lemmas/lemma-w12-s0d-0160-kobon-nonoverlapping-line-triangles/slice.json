@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0160-kobon-nonoverlapping-line-triangles",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 64 lines (3194 to 3139 bytes). Refactors CrowdSharp record #4577 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cf335d4ccda01b5715d768bd2018e75c300f4c4de557c1324c6bd6d6cd960be2",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "bc61f8cc71d168d44f37893713e8684d7f4fc20ded34240d0b57bea06d1e1fde",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

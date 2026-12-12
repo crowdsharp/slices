@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0168-magic-square-of-nine-squares",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3198 to 3120 bytes). Refactors CrowdSharp record #4830 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5198dea6674d291e381b813c9d39aaad5bcdeee80b4501d31cc9c879940094c2",
+  "proof_sha256": "929a18f369417dac92f214e942e710f1a94f791fae022513fbd6a2d1a62de806",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

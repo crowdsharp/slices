@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0519-quadratic-almost-primes-p2",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3192 to 3116 bytes). Refactors CrowdSharp record #4384 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d0ca5ad6da3144f1c91fd8948cca60a163c0337423162c07721823df9609672f",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "95ea18cd0d26ba8b3dd66eeb30217a5745e84e31673e2ad4c556b947cc49d519",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
