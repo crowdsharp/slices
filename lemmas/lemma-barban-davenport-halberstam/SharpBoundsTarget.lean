@@ -46,8 +46,7 @@ def bdh_l2_to_l1_spec : Prop :=
   ∀ (S : Finset ℕ) (err : ℕ → ℝ),
     (∑ q ∈ S, |err q|) ^ 2 ≤ (S.card : ℝ) * ∑ q ∈ S, (err q) ^ 2
 
-theorem target_lemma : bdh_l2_to_l1_spec := by
-  exact fun S err => CrowdSharpFiniteErrors.absSumSq S err
+theorem target_lemma : bdh_l2_to_l1_spec := CrowdSharpFiniteErrors.absSumSq
 
 end CrowdSharp.Lemmas
 

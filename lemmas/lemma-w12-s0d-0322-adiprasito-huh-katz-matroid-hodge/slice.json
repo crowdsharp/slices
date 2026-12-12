@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0322-adiprasito-huh-katz-matroid-hodge",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2508 to 2452 bytes). Refactors CrowdSharp record #4474 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1e78b5b40546d6d20d675aefb30775b810ad4e7be0a02fe5d153ba95a9312e6f",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "cc85c95ad6fcba3131abeacbd9116a48db363de168985ac2f0ec446b29ebdf41",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
