@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:00:03Z",
-  "manifest_sha256": "5785f6698c28a1572c69e1b82a7dde82379f95d5623c117c672c19cb38868402",
-  "slice_count": 12139,
+  "generated_at": "2026-12-12T00:02:51Z",
+  "manifest_sha256": "14075c365f4bf1eb3cd08d714481c958cbcfaa0d0a863c869397fe81272d277b",
+  "slice_count": 12142,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -119266,8 +119266,8 @@
       "notes": "Proved the locked predicate at 1000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b31-piltz-d3-sum-exact-n50": {
-      "rel_dir": "b3/b31-piltz-d3-sum-exact-n50",
-      "sha256": "f4b4214c2bb9534d7db6e74e8ed79adc5f4c76f972949fd8d08595b76ba8eb03",
+      "rel_dir": "pi/b31-piltz-d3-sum-exact-n50",
+      "sha256": "8093c4b4516a22fa84b9fe2774c2356fe75b55c1aca812b242bd9ecefdec4762",
       "value_exact": "564",
       "value_float": 564.0,
       "value_display": "564",
@@ -119277,13 +119277,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 122,
-      "source_kb": 8.45,
+      "line_count": 113,
+      "source_kb": 8.1,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Count the final factor by integer division and recurse over the admissible initial factors. A structural list computation gives the exact locked cardinality."
+      "notes": "Simplified reusable proof from 110 to 101 lines (4590 to 4273 bytes). Refactors CrowdSharp record #30314 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b31-piltz-d3-trivial-bound-const": {
       "rel_dir": "b3/b31-piltz-d3-trivial-bound-const",
@@ -146547,7 +146547,7 @@
     },
     "b38-kronecker-weber-conductors-degree-le-12-count": {
       "rel_dir": "kr/b38-kronecker-weber-conductors-degree-le-12-count",
-      "sha256": "a62c7fd0f6d3e8b35131774e2eec3e4f1558a6192f14a1f74ccf590714ff7e90",
+      "sha256": "9446ff937e03d193a1cf399624026b8b71f675146269db21231a0c82618f807b",
       "value_exact": "17",
       "value_float": 17.0,
       "value_display": "17",
@@ -146557,13 +146557,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 122,
-      "source_kb": 8.4,
+      "line_count": 120,
+      "source_kb": 8.41,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 110 to 108 lines (4649 to 4572 bytes). Refactors CrowdSharp record #46935 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-landau-n2-plus-1-primes-count-100-lower": {
       "rel_dir": "b3/b38-landau-n2-plus-1-primes-count-100-lower",
@@ -146827,7 +146827,7 @@
     },
     "b38-safe-primes-count-le-1000-lower": {
       "rel_dir": "sa/b38-safe-primes-count-le-1000-lower",
-      "sha256": "e91be0662f339375b8b35198f58ddde957b86ba8d4a9398d3c0308dab5e02c84",
+      "sha256": "d10bc04539418b48c784d9a35ecb8f9eba4fc5772cecbefaabd2f49967f068bc",
       "value_exact": "25",
       "value_float": 25.0,
       "value_display": "25",
@@ -146837,13 +146837,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 123,
-      "source_kb": 8.78,
+      "line_count": 121,
+      "source_kb": 8.79,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 111 to 109 lines (5051 to 4979 bytes). Refactors CrowdSharp record #45860 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-sato-tate-central-band-density-floor": {
       "rel_dir": "b3/b38-sato-tate-central-band-density-floor",
@@ -157926,8 +157926,8 @@
       "notes": "The pair 1184 and 1210 witnesses the requested upper bound beyond 284. Both sums follow from the proved paired-divisor scan."
     },
     "b42-piltz-d4-summatory-exact-n50": {
-      "rel_dir": "b4/b42-piltz-d4-summatory-exact-n50",
-      "sha256": "316ab0fe4978dd752179ae20e663b3d5f051faee134867fc0ac3842e04dc936d",
+      "rel_dir": "pi/b42-piltz-d4-summatory-exact-n50",
+      "sha256": "ff9a49fc017daec1a114c78cc7a9b8be41eeef02469f138bb958141f9f27006a",
       "value_exact": "1248",
       "value_float": 1248.0,
       "value_display": "1248",
@@ -157937,13 +157937,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 121,
-      "source_kb": 8.62,
+      "line_count": 111,
+      "source_kb": 8.25,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Count the final factor by integer division and recurse over the admissible initial factors. A structural list computation gives the exact locked cardinality."
+      "notes": "Simplified reusable proof from 109 to 99 lines (4760 to 4417 bytes). Refactors CrowdSharp record #30309 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-poulet-sociable-5cycle-min-12496": {
       "rel_dir": "b4/b42-poulet-sociable-5cycle-min-12496",
@@ -158086,8 +158086,8 @@
       "notes": "Simplified reusable proof from 675 to 668 lines (36580 to 36316 bytes). Refactors CrowdSharp record #45807 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-second-weird-number-836-upper": {
-      "rel_dir": "b4/b42-second-weird-number-836-upper",
-      "sha256": "db809c1080bb55dc6a3e401f8257f83335e612305139f6db623e1d6e3f5663ca",
+      "rel_dir": "se/b42-second-weird-number-836-upper",
+      "sha256": "3db20eda926a431f1094041c906a359a6dd68b0a6c031c9a3a6459781187b039",
       "value_exact": "836",
       "value_float": 836.0,
       "value_display": "836",
@@ -158097,13 +158097,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 122,
-      "source_kb": 8.38,
+      "line_count": 118,
+      "source_kb": 8.22,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Certifies 836 is abundant and that its excess 8 cannot be represented by the only proper divisors at most eight, namely 1, 2 and 4."
+      "notes": "Simplified reusable proof from 110 to 106 lines (4539 to 4385 bytes). Refactors CrowdSharp record #31794 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-smyth-cubic-minimal-abs-disc-23": {
       "rel_dir": "b4/b42-smyth-cubic-minimal-abs-disc-23",
@@ -160427,7 +160427,7 @@
     },
     "b45-sophie-germain-second-kind-count-le-1000": {
       "rel_dir": "so/b45-sophie-germain-second-kind-count-le-1000",
-      "sha256": "ec41ffb74ba0309f3382aa035cf58ac39c9d36a704cff40d10dadc567817a82f",
+      "sha256": "8bf79216928ae9ea86c4793bf083a6626ea87d78f9395d57fec308f3ac53b8fa",
       "value_exact": "35",
       "value_float": 35.0,
       "value_display": "35",
@@ -160437,13 +160437,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 123,
-      "source_kb": 8.79,
+      "line_count": 121,
+      "source_kb": 8.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 111 to 109 lines (5050 to 4978 bytes). Refactors CrowdSharp record #45859 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b45-stormer-3smooth-consecutive-pairs-count-4": {
       "rel_dir": "b4/b45-stormer-3smooth-consecutive-pairs-count-4",
@@ -161226,8 +161226,8 @@
       "notes": "Adapts accepted albenweeks donor record 30319. Exports the exact rational coefficient rather than a rounded lower bound and generalizes the Dirichlet prefix to an arbitrary natural exponent and cutoff."
     },
     "b46-piltz-d5-quinary-summatory-n30": {
-      "rel_dir": "b4/b46-piltz-d5-quinary-summatory-n30",
-      "sha256": "296e55e3dfdadf6d911c0af15e7164f203858f95f73df02e45c27270ec5c0838",
+      "rel_dir": "pi/b46-piltz-d5-quinary-summatory-n30",
+      "sha256": "a0750f08d5d2b8d73112920136432e75655205a229eb6a13a8764f4761965ed8",
       "value_exact": "1011",
       "value_float": 1011.0,
       "value_display": "1011",
@@ -161237,13 +161237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 121,
-      "source_kb": 8.72,
+      "line_count": 111,
+      "source_kb": 8.33,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Count the final factor by integer division and recurse over the admissible initial factors. A structural list computation gives the exact locked cardinality."
+      "notes": "Simplified reusable proof from 109 to 99 lines (4853 to 4498 bytes). Refactors CrowdSharp record #30308 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-pretentious-dist-sq-1-chi3-x100-exact": {
       "rel_dir": "b4/b46-pretentious-dist-sq-1-chi3-x100-exact",
@@ -239787,7 +239787,7 @@
     },
     "b30-beal-no-counterexample-base-20": {
       "rel_dir": "be/b30-beal-no-counterexample-base-20",
-      "sha256": "d8c971fc38f928479ea213e3e62c5d97c15d1bbaf152161d7a6c3149f05e5fa7",
+      "sha256": "152f66859a290a4c08fffa0193306a812faa19d1ec884d5d9012da6f9739b494",
       "value_exact": "20",
       "value_float": 20.0,
       "value_display": "20",
@@ -239797,13 +239797,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 178,
-      "source_kb": 144.16,
+      "line_count": 169,
+      "source_kb": 144.01,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 166 to 157 lines (143685 to 143435 bytes). Refactors CrowdSharp record #47305 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b24-sqfree-poly-est-n2-plus-1": {
       "rel_dir": "sq/b24-sqfree-poly-est-n2-plus-1",
@@ -242784,6 +242784,66 @@
       "recorded_date": "2026-12-11",
       "git_commit": "",
       "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-inverse-squares-tail": {
+      "rel_dir": "in/b55-inverse-squares-tail",
+      "sha256": "1990950e0e867703012bf58596d912c1e5c6ffdbea0bc6d06d8831c2cdd6d782",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 71,
+      "source_kb": 6.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-inverse-cubes-tail": {
+      "rel_dir": "in/b55-inverse-cubes-tail",
+      "sha256": "a40abc2ec577cc99b2ccc6e0fb874672493e7fc6cc7a9f74e3152cf6705b8132",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 71,
+      "source_kb": 6.27,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-alternating-harmonic-log2": {
+      "rel_dir": "al/b55-alternating-harmonic-log2",
+      "sha256": "f62510a3adc172fcda332b92d68bac55fbb121be2228c14ed500969c793ec6a4",
+      "value_exact": "34657359/50000000",
+      "value_float": 0.69314718,
+      "value_display": "0.69315 (69314718/100000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 84,
+      "source_kb": 7.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
