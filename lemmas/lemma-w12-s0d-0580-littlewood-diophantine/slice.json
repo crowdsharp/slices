@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0580-littlewood-diophantine",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3137 to 3061 bytes). Refactors CrowdSharp record #4495 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "37ae3e423d3f6ea96eacd59a0cfd41f979b259931e6774c993797973fa5d204a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "493caa91a00e774e62ca92798027b07780d8ed5542e89b3ad22637e6036c0d13",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

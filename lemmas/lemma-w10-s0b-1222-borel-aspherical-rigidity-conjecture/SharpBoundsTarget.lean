@@ -54,9 +54,8 @@ def w10_s0b_1222_spec : Prop :=
     (∑ j ∈ Finset.range N, (34 : ℝ) * (u (j + 1) - u j) * (u (j + 1) + u j + (16 : ℝ))) =
       (34 : ℝ) * ((u N) ^ 2 - (u 0) ^ 2 + (16 : ℝ) * (u N - u 0))
 
-theorem target_lemma : w10_s0b_1222_spec := by
-  intro N u
-  exact crowdsharp_discrete_energy N u 34 16
+theorem target_lemma : w10_s0b_1222_spec :=
+  fun N u => crowdsharp_discrete_energy N u 34 16
 
 end CrowdSharp.Lemmas
 

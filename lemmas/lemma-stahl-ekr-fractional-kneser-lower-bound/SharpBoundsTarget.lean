@@ -4,7 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_stahl_ekr_fractional_kneser_lower_bound/ -/
 
 import Mathlib.Combinatorics.SetFamily.KruskalKatona
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases

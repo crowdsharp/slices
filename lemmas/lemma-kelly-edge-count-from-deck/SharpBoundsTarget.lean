@@ -36,9 +36,8 @@ theorem target_lemma : lemma_kelly_edge_count_from_deck_spec := by
     have hsets : E.filter (keep v) = Finset.univ.filter (fun p : Fin n × Fin n =>
         p.1 < p.2 ∧ p.1 ≠ v ∧ p.2 ≠ v ∧ G p.1 p.2 = true) := by
       ext p
-      simp only [E, keep, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact ⟨fun ⟨⟨h, hg⟩, h₁, h₂⟩ => ⟨h, h₁, h₂, hg⟩,
-        fun ⟨h, h₁, h₂, hg⟩ => ⟨⟨h, hg⟩, h₁, h₂⟩⟩
+      simp only [E, keep, Finset.mem_filter, Finset.mem_univ, true_and,
+        and_assoc, and_left_comm, and_comm]
     simp only [Finset.sum_boole, Nat.cast_id, hsets, cardEdges]
   have hp (e : Fin n × Fin n) (he : e ∈ E) :
       (∑ v : Fin n, if keep v e then (1 : ℕ) else 0) = n - 2 := by
@@ -46,8 +45,8 @@ theorem target_lemma : lemma_kelly_edge_count_from_deck_spec := by
     have hsets : Finset.univ.filter (fun v => keep v e) =
         (Finset.univ.erase e.1).erase e.2 := by
       ext v
-      simp only [keep, Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, true_and, and_true]
-      exact ⟨fun ⟨h₁, h₂⟩ => ⟨h₂.symm, h₁.symm⟩, fun ⟨h₂, h₁⟩ => ⟨h₁.symm, h₂.symm⟩⟩
+      simp only [keep, Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, true_and,
+        and_true, ne_comm, and_comm]
     simp only [Finset.sum_boole, Nat.cast_id, hsets]
     rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_univ _⟩),
       Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin, Nat.sub_sub]
