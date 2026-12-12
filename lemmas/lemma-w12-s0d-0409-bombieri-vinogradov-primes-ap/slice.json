@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0409-bombieri-vinogradov-primes-ap",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3209 to 3131 bytes). Refactors CrowdSharp record #4590 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "16cad8d5e64a3ba608d3906fe9028b828fa0c84dce09e8a73f1c07d93bc2838a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9ec5990cda63af9666a400900f9772cc09e3d26f375ab4dfa74fcf1111cff677",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

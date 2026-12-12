@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0605-gauss-class-number-real",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3151 to 3073 bytes). Refactors CrowdSharp record #4730 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "42f2ae9a4155853f7f9f6f35e669a38f42e658fe09ba20ed43787aa25a6459d9",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "8aea35b2bb898c150be2640a8c8701ee599028c1e9fce1febc59da08b8d59a96",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

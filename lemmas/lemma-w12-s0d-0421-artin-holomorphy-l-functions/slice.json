@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0421-artin-holomorphy-l-functions",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3204 to 3126 bytes). Refactors CrowdSharp record #4685 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "395264fa2c7b888a2c1ef46a4e1757aae7d18c8967f5af0209b8e3d07524f7cc",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "3e06ae08f9e5f17c3d0f7d72a120d2a7d8d3d55b8cb73b1948c0ab046a87ccd3",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

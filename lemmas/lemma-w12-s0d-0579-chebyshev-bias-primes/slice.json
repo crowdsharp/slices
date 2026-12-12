@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0579-chebyshev-bias-primes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3144 to 3066 bytes). Refactors CrowdSharp record #4710 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4eb4bd6bbfd1fb462e6d7b51214e318e03a8e9be5ad5e8b48b3c1ff4eb555efb",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d6132a1724bf6ea7714576b7e59a65cc7321a0816b3a0a41f7376e73d8b5dd57",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0431-fontaine-mazur-geometric-galois",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3217 to 3139 bytes). Refactors CrowdSharp record #4571 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "104c1ff98a147671e4a5958c81d07e39b99771545cc486cad0fe1fb9b8c04067",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "e11596fbdab9a856bdc34421c33df67ea9cb3fd0b9d368f8a2586bc3f4042f3e",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

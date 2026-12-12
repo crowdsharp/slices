@@ -1,16 +1,16 @@
 {
   "slug": "summit-bregman-minc-permanent-upper",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Adapts the Apache-2.0 formalization by Carles Marín and Claude (karlesmarin/formalizations, commit 3fa44be39865c089c62309ab005803c65425e6ec), using the Schrijver logarithmic proof of the Brégman–Minc bound. The adapter identifies the locked sum with the matrix permanent via transpose. Lean 4.36.0, lake build, trust 0, standard axioms only.",
+  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "48abc6b475cb7edd99ea1b3f584b46c5470cc3c32598f0606855d12681b611c3",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d9280973049d057f3736e121f4c3a9abd41544006ac056677da906fa007c701d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

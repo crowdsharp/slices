@@ -1,7 +1,14 @@
+/- CrowdSharp Grand Problem Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Target:    SharpBounds.target_conjecture : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_theorem : target_conjecture := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-bregman-minc-permanent-upper`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-bregman-minc-permanent-upper/ (exclude .lake/) -/
+
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Carles Marín, Claude (AI assistant)
+Adapted for CrowdSharp from record 81 by ChubbyChaCha.
 -/
 
 
@@ -40,8 +47,6 @@ over a fixed permutation, and `log r + (n − r)F(r) + (r − 1)F(r − 1) = nF(
 * R. Whitty, Theorem of the Day, «Bregman's Theorem» (CombinatorialTheory/Bregman).
 * L. M. Brégman, Some properties of nonnegative matrices and their permanents, Soviet Math. Dokl. 14 (1973); A. Schrijver, A short proof of Minc's conjecture, J. Combin. Theory Ser. A 25 (1978) 80–83.
 -/
-
-@[expose] public section
 
 namespace Bregman
 
@@ -170,26 +175,16 @@ lemma jensen {ι : Type*} (t : Finset ι) (a c : ι → ℝ) (ha : ∀ j ∈ t, 
     (hc : ∀ j ∈ t, 0 ≤ c j) (r : ℝ) (hr : 0 < r) (hsum : ∑ j ∈ t, a j = r)
     (hP : 0 < ∑ j ∈ t, a j * c j) :
     Phi (∑ j ∈ t, a j * c j) ≤ (∑ j ∈ t, a j * c j) * Real.log r + ∑ j ∈ t, a j * Phi (c j) := by
-  set P := ∑ j ∈ t, a j * c j with hPdef
-  set S := ∑ j ∈ t, a j * Phi (c j) with hSdef
+  let P := ∑ j ∈ t, a j * c j
+  let S := ∑ j ∈ t, a j * Phi (c j)
   have hJ := Real.convexOn_mul_log.map_sum_le (t := t) (w := fun j => a j / r) (p := c)
-    (fun j hj => div_nonneg (ha j hj) hr.le)
-    (by rw [← Finset.sum_div, hsum, div_self hr.ne'])
+    (fun j hj => div_nonneg (ha j hj) hr.le) (by rw [← Finset.sum_div, hsum, div_self hr.ne'])
     (fun j hj => Set.mem_Ici.2 (hc j hj))
-  simp only [smul_eq_mul] at hJ
-  have e1 : ∑ j ∈ t, a j / r * c j = P / r := by
-    rw [hPdef, Finset.sum_div]
-    exact Finset.sum_congr rfl fun j _ => by ring
-  have e2 : ∑ j ∈ t, a j / r * (c j * Real.log (c j)) = S / r := by
-    rw [hSdef, Finset.sum_div]
-    exact Finset.sum_congr rfl fun j _ => by unfold Phi; ring
-  rw [e1, e2, Real.log_div hP.ne' hr.ne'] at hJ
-  have h3 : P * Real.log P - P * Real.log r ≤ S := by
-    calc P * Real.log P - P * Real.log r
-        = r * (P / r * (Real.log P - Real.log r)) := by field_simp
-      _ ≤ r * (S / r) := mul_le_mul_of_nonneg_left hJ hr.le
-      _ = S := by field_simp
-  unfold Phi
+  simp only [smul_eq_mul, div_mul_eq_mul_div, ← Finset.sum_div] at hJ
+  change P * Real.log (P/r) / r ≤ S/r at hJ
+  have hk := (div_le_div_iff_of_pos_right hr).mp hJ
+  rw [Real.log_div hP.ne' hr.ne'] at hk
+  change P * Real.log P ≤ P * Real.log r + S
   linarith
 
 /-! ### Row counts -/
@@ -387,74 +382,17 @@ theorem permanent_le (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ) (hA : ∀ i j, A
     (A.permanent : ℝ) ≤ ∏ i, (((∑ j, A i j).factorial : ℕ) : ℝ) ^ ((1 : ℝ) / (∑ j, A i j : ℕ)) := by
   rw [permanent_eq_card A hA]
   by_cases hP : (adm A).card = 0
-  · rw [hP]
-    simp only [Nat.cast_zero]
-    exact Finset.prod_nonneg fun i _ => by positivity
-  have hpos : (0 : ℝ) < (adm A).card := by exact_mod_cast Nat.pos_of_ne_zero hP
-  have hb := log_bound A hA
-  have hlog : Real.log ((adm A).card : ℝ) ≤
-      ∑ i, Real.log (((∑ j, A i j).factorial : ℕ) : ℝ) / ((∑ j, A i j : ℕ) : ℝ) :=
-    le_of_mul_le_mul_left hb hpos
-  calc ((adm A).card : ℝ) = Real.exp (Real.log ((adm A).card : ℝ)) := (Real.exp_log hpos).symm
-    _ ≤ Real.exp (∑ i, Real.log (((∑ j, A i j).factorial : ℕ) : ℝ) / ((∑ j, A i j : ℕ) : ℝ)) :=
-        Real.exp_le_exp.2 hlog
-    _ = ∏ i, Real.exp (Real.log (((∑ j, A i j).factorial : ℕ) : ℝ) / ((∑ j, A i j : ℕ) : ℝ)) :=
-        Real.exp_sum _ _
-    _ = _ := by
-        refine Finset.prod_congr rfl fun i _ => ?_
-        rw [Real.rpow_def_of_pos (by exact_mod_cast Nat.factorial_pos _)]
-        congr 1
-        ring
+  · simpa [hP] using (Finset.prod_nonneg (s := univ) fun (i : Fin n) _ =>
+      Real.rpow_nonneg (show 0 ≤ ((∑ j, A i j).factorial : ℝ) by positivity) (1 / (∑ j, A i j : ℕ)))
+  have hpos : (0 : ℝ) < (adm A).card := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hP)
+  have hx := Real.exp_le_exp.mpr (le_of_mul_le_mul_left (log_bound A hA) hpos)
+  rw [Real.exp_log hpos, Real.exp_sum] at hx
+  refine hx.trans_eq (Finset.prod_congr rfl fun i _ => ?_)
+  rw [Real.rpow_def_of_pos (by positivity)]
+  congr 1
+  simp only [div_eq_mul_inv, one_mul]
 
 end Bregman
-
-open Finset
-
-
-/- CrowdSharp Grand Problem Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Target:    SharpBounds.target_conjecture : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_theorem : target_conjecture := ... (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/summits/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-bregman-minc-permanent-upper/ (exclude .lake/) -/
-
-
-
-open scoped Classical
-
-namespace SharpBounds
-
-/-- Grand Problem Specification — Bregman–Minc (0,1)-Matrix Permanent Upper Bound (perm(A) ≤ ∏ (r_i!)^{1/r_i}) (`summit-bregman-minc-permanent-upper`):
-    For every n × n binary matrix A ∈ {0, 1}^{n × n} with positive row sums r_i = ∑_j A_{ij} ≥ 1, the permanent perm(A) = ∑_{σ∈S_n} ∏_i A_{i,σ(i)} satisfies perm(A) ≤ ∏_{i=1}^n (r_i!)^{1/r_i}, achieved by block-diagonal all-ones matrices!
-    Export required in `SharpBoundsTarget.lean`:
-      `theorem target_theorem : target_conjecture := ...`
-    using standard Lean 4 axioms only (`--trust=0`, `0 sorry`, `leanprover/lean4:v4.36.0`). 
-    Submit via `POST /api/summits/submit` or PR to `https://github.com/crowdsharp/slices` under `summits/summit-bregman-minc-permanent-upper/`. -/
-def target_conjecture : Prop :=
-  ∀ (n : ℕ) (A : Fin n → Fin n → ℕ),
-    1 ≤ n →
-    (∀ i j : Fin n, A i j = 0 ∨ A i j = 1) →
-    (∀ i : Fin n, 1 ≤ ∑ j : Fin n, A i j) →
-    (((∑ σ : Equiv.Perm (Fin n), ∏ i : Fin n, A i (σ i) : ℕ) : ℝ)) ≤
-      ∏ i : Fin n, ((Nat.factorial (∑ j : Fin n, A i j) : ℝ) ^ ((1 : ℝ) / ((∑ j : Fin n, A i j : ℕ) : ℝ)))
-
-end SharpBounds
-
-
-namespace SharpBounds
-
-theorem target_theorem : target_conjecture := by
-  intro n A _ h₂ _
-  have hA (i j : Fin n) : A i j ≤ 1 := by
-    rcases h₂ i j with h | h <;> simp [h]
-  let M : Matrix (Fin n) (Fin n) ℕ := A
-  have hperm : M.permanent = ∑ σ : Equiv.Perm (Fin n), ∏ i : Fin n, A i (σ i) :=
-    (Matrix.permanent_transpose M).symm.trans (by rfl)
-  rw [← hperm]
-  exact Bregman.permanent_le n M hA
-
-end SharpBounds
-
-#print axioms SharpBounds.target_theorem
 
 /-
 
@@ -661,3 +599,36 @@ end SharpBounds
    limitations under the License.
 
 -/
+
+open scoped Classical
+
+namespace SharpBounds
+
+/-- Grand Problem Specification — Bregman–Minc (0,1)-Matrix Permanent Upper Bound (perm(A) ≤ ∏ (r_i!)^{1/r_i}) (`summit-bregman-minc-permanent-upper`):
+    For every n × n binary matrix A ∈ {0, 1}^{n × n} with positive row sums r_i = ∑_j A_{ij} ≥ 1, the permanent perm(A) = ∑_{σ∈S_n} ∏_i A_{i,σ(i)} satisfies perm(A) ≤ ∏_{i=1}^n (r_i!)^{1/r_i}, achieved by block-diagonal all-ones matrices!
+    Export required in `SharpBoundsTarget.lean`:
+      `theorem target_theorem : target_conjecture := ...`
+    using standard Lean 4 axioms only (`--trust=0`, `0 sorry`, `leanprover/lean4:v4.36.0`). 
+    Submit via `POST /api/summits/submit` or PR to `https://github.com/crowdsharp/slices` under `summits/summit-bregman-minc-permanent-upper/`. -/
+def target_conjecture : Prop :=
+  ∀ (n : ℕ) (A : Fin n → Fin n → ℕ),
+    1 ≤ n →
+    (∀ i j : Fin n, A i j = 0 ∨ A i j = 1) →
+    (∀ i : Fin n, 1 ≤ ∑ j : Fin n, A i j) →
+    (((∑ σ : Equiv.Perm (Fin n), ∏ i : Fin n, A i (σ i) : ℕ) : ℝ)) ≤
+      ∏ i : Fin n, ((Nat.factorial (∑ j : Fin n, A i j) : ℝ) ^ ((1 : ℝ) / ((∑ j : Fin n, A i j : ℕ) : ℝ)))
+
+theorem target_theorem : target_conjecture := by
+  intro n A _ h₂ _
+  have hA (i j : Fin n) : A i j ≤ 1 := by
+    rcases h₂ i j with h | h <;> simp [h]
+  let M : Matrix (Fin n) (Fin n) ℕ := A
+  have hperm : M.permanent = ∑ σ : Equiv.Perm (Fin n), ∏ i : Fin n, A i (σ i) :=
+    (Matrix.permanent_transpose M).symm.trans (by rfl)
+  rw [← hperm]
+  exact Bregman.permanent_le n M hA
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_theorem
