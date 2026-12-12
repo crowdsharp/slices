@@ -36,9 +36,7 @@ theorem target_lemma : w11_s0c_0309_spec := by
       (∑ i : Fin n, w i * (x i - m)^2) + (m - θ)^2 := calc
     _ = ∑ i : Fin n, (w i * (x i - m)^2 +
         w i * (x i - m) * (2 * (m - θ)) + w i * (m - θ)^2) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          ring
+          exact Finset.sum_congr rfl (fun i _ => by ring)
     _ = _ := by
       simp only [Finset.sum_add_distrib, ← Finset.sum_mul, center,
         zero_mul, add_zero, hw, one_mul]
