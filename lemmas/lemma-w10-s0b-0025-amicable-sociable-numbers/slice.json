@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0025-amicable-sociable-numbers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 70 lines (3357 to 3232 bytes). Refactors CrowdSharp record #4284 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e78a52e7eac5ed09e289dad34d1614570f8ff2cba88a81807002340372e329a9",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "2d056199f9f80b7b36cee717c2c3331be5d7703f3f79a82dec490dc96b5d8ba5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,11 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.MonotoneConvergence
 
 namespace SharpBounds
 
