@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-1212-w16-coupon-m3",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Use the common-denominator identity for a nonnegative square and sum the coordinate inequalities.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2315 to 2288 bytes). Refactors CrowdSharp record #5331 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5e064c621458449aed3902f96ff274f0b8f623ed05ac1021515d33fd01ef6ecf",
+  "proof_sha256": "529fdc248fda0fd13d8900eab60cff908d45dabf09809f75095fa19acb5c0a89",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
