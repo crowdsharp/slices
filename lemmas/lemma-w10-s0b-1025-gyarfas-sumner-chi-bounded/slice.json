@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1025-gyarfas-sumner-chi-bounded",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2456 to 2400 bytes). Refactors CrowdSharp record #4637 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "26f8ce21ed26a718cd3cea309561c61361d1f39e54cceb19394a36a9580ff50a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "02f42ca10fe812cbf802cc6b1eb413549cd507391eb78ab55a2c913c995669eb",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
