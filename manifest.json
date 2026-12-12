@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:47:38Z",
-  "manifest_sha256": "926846aace34f2c023896563f153fcf61491373438c2baf0b50f691cbe004d6d",
-  "slice_count": 12363,
+  "generated_at": "2026-12-12T03:50:17Z",
+  "manifest_sha256": "545c236fb6c430295a049172e4f90ecf9889649ffa1564b758b7829287a1fccd",
+  "slice_count": 12366,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247264,6 +247264,66 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b54-sunflower-n3-k3": {
+      "rel_dir": "su/b54-sunflower-n3-k3",
+      "sha256": "2f06db05bf16e4842aab1e31de5caf6cf75e8060ed147c77502c464330110d3a",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 107,
+      "source_kb": 6.87,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Two disjoint copies of a ten-triple six-point construction certify 20 triples. Lean checks the distinctness, edge sizes and exclusion of every three-petal sunflower."
+    },
+    "b54-property-b-m3-lower": {
+      "rel_dir": "pr/b54-property-b-m3-lower",
+      "sha256": "e9de3358d77b3c67c760723c46f393791ebd53b8ee079aa219268424a0b30e0a",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 164,
+      "source_kb": 11.15,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The six-edge two-colorability bound follows by merging a pair that belongs to no common edge, then counting balanced colorings on six vertices."
+    },
+    "b54-turan-hyper-k43-density-lower": {
+      "rel_dir": "tu/b54-turan-hyper-k43-density-lower",
+      "sha256": "e157e9f4faaa9bc8bc465e809ff96f26104ecacb01ee5d3191a1a77f2fcb07c4",
+      "value_exact": "5/9",
+      "value_float": 0.5555555555555556,
+      "value_display": "0.55556 (5/9)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 246,
+      "source_kb": 13.83,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The three-part construction uses all transversal triples and all triples with two vertices in one part and one in the next part cyclically. Its exact count is m cubed plus 3 m choose(m,2), and the finite part signatures exclude a complete 4-set."
     }
   },
   "summit_slices": {
