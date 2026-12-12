@@ -28,24 +28,17 @@ private theorem saturated {n : ℕ} (cap flow : Fin n → Fin n → ℝ) (S : Fi
   classical
   have forward : (∑ u ∈ S, ∑ v ∈ Finset.univ \ S, flow u v) =
       ∑ u ∈ S, ∑ v ∈ Finset.univ \ S, cap u v := by
-    apply Finset.sum_congr rfl
-    intro u hu
-    apply Finset.sum_congr rfl
-    intro v hv
+    refine Finset.sum_congr rfl (fun u hu => Finset.sum_congr rfl (fun v hv => ?_))
     exact le_antisymm (hf u v).2 (le_of_not_gt fun h =>
       (Finset.mem_sdiff.mp hv).2 (hr u hu v (Or.inl h)))
   have backward : (∑ u ∈ Finset.univ \ S, ∑ v ∈ S, flow u v) = 0 := by
-    apply Finset.sum_eq_zero
-    intro u hu
-    apply Finset.sum_eq_zero
-    intro v hv
+    refine Finset.sum_eq_zero (fun u hu => Finset.sum_eq_zero (fun v hv => ?_))
     exact le_antisymm (le_of_not_gt fun h =>
       (Finset.mem_sdiff.mp hu).2 (hr v hv u (Or.inr h))) (hf u v).1
   rw [forward, backward, sub_zero]
 
-theorem target_lemma : lemma_no_augmenting_path_saturated_cut_spec := by
-  intro n cap flow S hf hr
-  exact saturated cap flow S hf hr
+theorem target_lemma : lemma_no_augmenting_path_saturated_cut_spec :=
+  fun _ cap flow S hf hr => saturated cap flow S hf hr
 
 #print axioms target_lemma
 

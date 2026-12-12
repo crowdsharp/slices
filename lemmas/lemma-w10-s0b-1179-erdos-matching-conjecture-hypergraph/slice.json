@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1179-erdos-matching-conjecture-hypergraph",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2544 to 2488 bytes). Refactors CrowdSharp record #4615 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d5c1b8c0cc23d48d5c84aab6167e68cda767ff51545075f895839012ba57d194",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "71f26d79207db4826451ac20bb3876fd5f6a1d80d7fd8b43b155e4cec69053a5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

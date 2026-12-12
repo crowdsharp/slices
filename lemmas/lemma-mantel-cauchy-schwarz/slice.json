@@ -2,15 +2,15 @@
   "slug": "lemma-mantel-cauchy-schwarz",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-mantel-cauchy-schwarz",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Mathlib Turán bounds a triangle-free graph, and the degree sum counts the ordered adjacencies in the locked statement.",
+  "notes": "Simplified reusable proof from 55 to 53 lines (2547 to 2540 bytes). Refactors CrowdSharp record #44 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fb638c4936ef8f4fc7e8fd3aa788557bd1ed01ca2042b2ed862e9f722142acc2",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "031e68f16a7814af9aadfa42540cb9521c0f5c6832fa961a8033a73899bfb849",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

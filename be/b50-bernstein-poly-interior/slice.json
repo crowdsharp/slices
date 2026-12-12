@@ -1,0 +1,17 @@
+{
+  "slug": "b50-bernstein-poly-interior",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Construct a discrete Riesz interpolation formula on the complex roots of −1. Positive weights of total mass d recover the Laurent-mode derivatives, giving the sharp interior coefficient 1 for arbitrary real polynomials.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "10f5531386eb6a4d8e54f7f4a588aaa5b76218be2e2b4de23273ed49185835c1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

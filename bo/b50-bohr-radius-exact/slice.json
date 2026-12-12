@@ -1,0 +1,17 @@
+{
+  "slug": "b50-bohr-radius-exact",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/3",
+  "value_display": "0.33333 (1/3)",
+  "notes": "At radius 1/3, finite Fourier orthogonality on a primitive-root grid gives the Carathéodory coefficient estimate. A geometric finite sum then proves the exact locked bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0cc126a6ce1c060a04c67eb55fe529c9e9e8db16f58d7a3161bd77fa4bf9cdda",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.3333333333333333
+}

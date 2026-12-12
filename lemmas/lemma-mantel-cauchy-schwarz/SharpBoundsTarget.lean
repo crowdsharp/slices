@@ -30,8 +30,7 @@ private theorem ordered_card {n : ℕ} (adj : Fin n → Fin n → Bool)
   change _ = 2 * G.edgeFinset.card
   rw [← G.sum_degrees_eq_twice_card_edges, ← Finset.univ_product_univ, Finset.card_filter,
     Finset.sum_product]
-  apply Finset.sum_congr rfl
-  intro v _
+  refine Finset.sum_congr rfl (fun v _ => ?_)
   rw [SimpleGraph.degree, SimpleGraph.neighborFinset_eq_filter, Finset.card_filter]
 
 theorem target_lemma : lemma_mantel_cauchy_schwarz_spec := by
@@ -44,10 +43,9 @@ theorem target_lemma : lemma_mantel_cauchy_schwarz_spec := by
     exact ⟨hs.isClique (by simp) (by simp) hab, hs.isClique (by simp) (by simp) hbc,
       hs.isClique (by simp) (by simp) hac.symm⟩
   have h := hfree.card_edgeFinset_le
-  rw [Fintype.card_fin, SimpleGraph.turanNumber_two] at h
+  rw [Fintype.card_fin, SimpleGraph.turanNumber_two, pow_two] at h
   rw [ordered_card adj loop symm]
   change 2 * (2 * G.edgeFinset.card) ≤ n * n
-  rw [pow_two] at h
   omega
 
 #print axioms target_lemma

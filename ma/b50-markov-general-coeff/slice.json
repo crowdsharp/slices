@@ -1,0 +1,17 @@
+{
+  "slug": "b50-markov-general-coeff",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Combine the sharp Bernstein interior estimate with the alternating signs of the derivatives of the Chebyshev Lagrange basis near ±1. This gives the sharp factor d² on the entire interval for all degrees.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4cdabe397a0aefa46eadbec65c5451301cc3d1241fac228642cf66f94bf7dde1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

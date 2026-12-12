@@ -4,9 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_steiner_equilateral_triangle_fermat_torricelli/ -/
 
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
