@@ -6,11 +6,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Lattice.Lemmas
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Int.Interval
 

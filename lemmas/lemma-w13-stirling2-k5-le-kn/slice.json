@@ -2,15 +2,15 @@
   "slug": "lemma-w13-stirling2-k5-le-kn",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-stirling2-k5-le-kn",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Relates the locked inclusion–exclusion sum to the Stirling recurrence.",
+  "notes": "Simplified reusable proof from 91 to 89 lines (4738 to 4653 bytes). Refactors CrowdSharp record #1387 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1884598ba40ca1a1e5afc76c608574997f9e013515319590487feef0eb415c70",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "bd464c29f86235a79a50487b9bdbbf16770405c4e0b4f83ce9c508e52714b9ed",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

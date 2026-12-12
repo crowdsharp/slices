@@ -1,17 +1,17 @@
 {
   "slug": "b23-singmaster-lind-fibonacci-inf6",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "6",
   "value_display": "6",
-  "notes": "Lind–Singmaster neighboring binomial equalities, using a directly verified affine recurrence to generate six distinct representations above every threshold. Source: https://www.fq.math.ca/Scanned/13-4/singmaster.pdf",
+  "notes": "Simplified reusable proof from 98 to 96 lines (4022 to 3951 bytes). Refactors CrowdSharp record #47108 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "531ac10eee037710aa9e00762cca3852df57b22ba7e40d3887fefc7cab04828b",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "110e3b639b8f9e828045b74619aaeb766ba5fd38f15ea3dfe028aecdd5a12405",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 6.0
 }

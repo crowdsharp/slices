@@ -1,6 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

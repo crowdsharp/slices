@@ -6,9 +6,6 @@
 
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Group.Unbundled.Int
-import Mathlib.Data.Nat.Bits
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 
 namespace SharpBounds

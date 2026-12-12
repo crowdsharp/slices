@@ -29,11 +29,6 @@ private theorem card_product_filter (p : ℕ) (P : ℕ → ℕ → Prop) [Decida
   refine (Finset.sum_boole (R := ℕ) (fun xy : ℕ × ℕ => P xy.1 xy.2) _).symm.trans ?_
   simp only [Finset.sum_product, sum_range_list, listCount]
 
-private theorem range_eq_Icc (p : ℕ) (hp : 0 < p) : Finset.range p = Finset.Icc 0 (p - 1) := by
-  ext x
-  simp only [Finset.mem_range, Finset.mem_Icc, Nat.zero_le, true_and]
-  omega
-
 private def pointCount (p : ℕ) : ℕ := listCount p (fun x y => (y ^ 2 + x) % p = (x ^ 3 + 1) % p)
 
 private theorem pointCount_eq (p : ℕ) :
@@ -47,50 +42,50 @@ set_option maxHeartbeats 1600000 in
 theorem target_bound : target_pred (138880807935038374535163622633995856374599750655634554024875265862102396233/146009730904742611058180960138798633342692624571700185979155580705024914015) := by
   have hp : (Finset.Icc 5 199).filter Nat.Prime =
       ({5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199} : Finset ℕ) := by decide
-  have hp5 : pointCount 5 = 7 := by decide
-  have hp7 : pointCount 7 = 11 := by decide
-  have hp11 : pointCount 11 = 9 := by decide
-  have hp13 : pointCount 13 = 18 := by decide
-  have hp17 : pointCount 17 = 13 := by decide
-  have hp19 : pointCount 19 = 21 := by decide
-  have hp23 : pointCount 23 = 22 := by decide
-  have hp29 : pointCount 29 = 36 := by decide
-  have hp31 : pointCount 31 = 34 := by decide
-  have hp37 : pointCount 37 = 35 := by decide
-  have hp41 : pointCount 41 = 50 := by decide
-  have hp43 : pointCount 43 = 51 := by decide
-  have hp47 : pointCount 47 = 38 := by decide
-  have hp53 : pointCount 53 = 51 := by decide
-  have hp59 : pointCount 59 = 59 := by decide
-  have hp61 : pointCount 61 = 63 := by decide
-  have hp67 : pointCount 67 = 53 := by decide
-  have hp71 : pointCount 71 = 74 := by decide
-  have hp73 : pointCount 73 = 76 := by decide
-  have hp79 : pointCount 79 = 85 := by decide
-  have hp83 : pointCount 83 = 75 := by decide
-  have hp89 : pointCount 89 = 77 := by decide
-  have hp97 : pointCount 97 = 97 := by decide
-  have hp101 : pointCount 101 = 99 := by decide
-  have hp103 : pointCount 103 = 111 := by decide
-  have hp107 : pointCount 107 = 105 := by decide
-  have hp109 : pointCount 109 = 109 := by decide
-  have hp113 : pointCount 113 = 133 := by decide
-  have hp127 : pointCount 127 = 144 := by decide
-  have hp131 : pointCount 131 = 146 := by decide
-  have hp137 : pointCount 137 = 149 := by decide
-  have hp139 : pointCount 139 = 140 := by decide
-  have hp149 : pointCount 149 = 135 := by decide
-  have hp151 : pointCount 151 = 138 := by decide
-  have hp157 : pointCount 157 = 157 := by decide
-  have hp163 : pointCount 163 = 168 := by decide
-  have hp167 : pointCount 167 = 175 := by decide
-  have hp173 : pointCount 173 = 191 := by decide
-  have hp179 : pointCount 179 = 204 := by decide
-  have hp181 : pointCount 181 = 163 := by decide
-  have hp191 : pointCount 191 = 189 := by decide
-  have hp193 : pointCount 193 = 176 := by decide
-  have hp197 : pointCount 197 = 188 := by decide
-  have hp199 : pointCount 199 = 209 := by decide
+  have hp5 : pointCount 5 = 7 := rfl
+  have hp7 : pointCount 7 = 11 := rfl
+  have hp11 : pointCount 11 = 9 := rfl
+  have hp13 : pointCount 13 = 18 := rfl
+  have hp17 : pointCount 17 = 13 := rfl
+  have hp19 : pointCount 19 = 21 := rfl
+  have hp23 : pointCount 23 = 22 := rfl
+  have hp29 : pointCount 29 = 36 := rfl
+  have hp31 : pointCount 31 = 34 := rfl
+  have hp37 : pointCount 37 = 35 := rfl
+  have hp41 : pointCount 41 = 50 := rfl
+  have hp43 : pointCount 43 = 51 := rfl
+  have hp47 : pointCount 47 = 38 := rfl
+  have hp53 : pointCount 53 = 51 := rfl
+  have hp59 : pointCount 59 = 59 := rfl
+  have hp61 : pointCount 61 = 63 := rfl
+  have hp67 : pointCount 67 = 53 := rfl
+  have hp71 : pointCount 71 = 74 := rfl
+  have hp73 : pointCount 73 = 76 := rfl
+  have hp79 : pointCount 79 = 85 := rfl
+  have hp83 : pointCount 83 = 75 := rfl
+  have hp89 : pointCount 89 = 77 := rfl
+  have hp97 : pointCount 97 = 97 := rfl
+  have hp101 : pointCount 101 = 99 := rfl
+  have hp103 : pointCount 103 = 111 := rfl
+  have hp107 : pointCount 107 = 105 := rfl
+  have hp109 : pointCount 109 = 109 := rfl
+  have hp113 : pointCount 113 = 133 := rfl
+  have hp127 : pointCount 127 = 144 := rfl
+  have hp131 : pointCount 131 = 146 := rfl
+  have hp137 : pointCount 137 = 149 := rfl
+  have hp139 : pointCount 139 = 140 := rfl
+  have hp149 : pointCount 149 = 135 := rfl
+  have hp151 : pointCount 151 = 138 := rfl
+  have hp157 : pointCount 157 = 157 := rfl
+  have hp163 : pointCount 163 = 168 := rfl
+  have hp167 : pointCount 167 = 175 := rfl
+  have hp173 : pointCount 173 = 191 := rfl
+  have hp179 : pointCount 179 = 204 := rfl
+  have hp181 : pointCount 181 = 163 := rfl
+  have hp191 : pointCount 191 = 189 := rfl
+  have hp193 : pointCount 193 = 176 := rfl
+  have hp197 : pointCount 197 = 188 := rfl
+  have hp199 : pointCount 199 = 209 := rfl
   unfold target_pred
   rw [hp]
   simp only [← pointCount_eq]
