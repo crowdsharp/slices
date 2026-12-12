@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring.RingNF
 
@@ -28,14 +27,11 @@ private theorem fourDvd {k : ℕ} (hk : 2≤k) : 4∣2^k := Nat.pow_dvd_pow 2 hk
 private theorem squareOverTwo {u a : ℕ} (hu : 2≤u) (h : u^2=2^a+1) : u≤3 := by
   obtain ⟨⟨k,hk⟩,⟨j,hj⟩⟩ := splitSquare hu (by decide : Nat.Prime 2) h
   by_contra! hbad
-  have kn : 2≤k := by
-    by_contra! hh
-    rcases (show k=0 ∨ k=1 by omega) with rfl|rfl <;> norm_num at hk <;> omega
-  have jn : 2≤j := by
-    by_contra! hh
-    rcases (show j=0 ∨ j=1 by omega) with rfl|rfl <;> norm_num at hj <;> omega
-  have h₁ := fourDvd kn
-  have h₂ := fourDvd jn
+  have expAtLeastTwo (e : ℕ) (h : 3 ≤ 2^e) : 2 ≤ e := by
+    by_contra! he
+    rcases (show e = 0 ∨ e = 1 by omega) with rfl | rfl <;> norm_num at h
+  have h₁ := fourDvd (expAtLeastTwo k (by omega))
+  have h₂ := fourDvd (expAtLeastTwo j (by omega))
   omega
 
 private theorem evenPow {p b : ℕ} (h : b%2=0) : (p^(b/2))^2=p^b := by
@@ -90,7 +86,10 @@ theorem target_bound : target_pred (3) := by
   · intro a b ha hb hn
     have h2 := base2 a ha
     have h5 := residue5_2 b
-    have bad : ¬(2^a=5^b+1 ∨ 5^b=2^a+1) := fun h => hn (Prod.ext (twoFive ha hb h).1 (twoFive ha hb h).2)
+    have bad : ¬(2^a=5^b+1 ∨ 5^b=2^a+1) := by
+      rintro h
+      obtain ⟨ha', hb'⟩ := twoFive ha hb h
+      exact hn (Prod.ext ha' hb')
     have low : (3:ℤ) ≤ |(2:ℤ)^a-5^b| := by
       by_contra! small
       apply bad

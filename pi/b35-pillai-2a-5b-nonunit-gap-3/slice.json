@@ -1,17 +1,17 @@
 {
   "slug": "b35-pillai-2a-5b-nonunit-gap-3",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "Same exact bound with a shorter independent standalone proof: 108 source lines versus 113. Local trust-zero build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 108 to 107 lines (4451 to 4409 bytes). Refactors CrowdSharp record #30153 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b5b390ad4ff4d73fd51e0bfb40c863a6146382222a6ac66a1bfcb7fbf199cc27",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "129dee990b1a1d9dbaa8812ee714b79a67c3c9f5c66fb58521f835c6ef4ecc38",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

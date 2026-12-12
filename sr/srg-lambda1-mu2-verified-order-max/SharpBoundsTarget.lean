@@ -1,9 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Group.Fin.Basic
-import Mathlib.Algebra.Group.Prod
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Abel
 
@@ -38,15 +35,15 @@ private def profile (z : V) : Prop :=
 
 private instance (z : V) : Decidable (profile z) := by unfold profile; infer_instance
 
-private theorem row00 : ∀ c d e : Fin 3, profile (0, 0, c, d, e) := by decide
-private theorem row01 : ∀ c d e : Fin 3, profile (0, 1, c, d, e) := by decide
-private theorem row02 : ∀ c d e : Fin 3, profile (0, 2, c, d, e) := by decide
-private theorem row10 : ∀ c d e : Fin 3, profile (1, 0, c, d, e) := by decide
-private theorem row11 : ∀ c d e : Fin 3, profile (1, 1, c, d, e) := by decide
-private theorem row12 : ∀ c d e : Fin 3, profile (1, 2, c, d, e) := by decide
-private theorem row20 : ∀ c d e : Fin 3, profile (2, 0, c, d, e) := by decide
-private theorem row21 : ∀ c d e : Fin 3, profile (2, 1, c, d, e) := by decide
-private theorem row22 : ∀ c d e : Fin 3, profile (2, 2, c, d, e) := by decide
+private theorem row00 : ∀ c d e : Fin 3, profile (0, 0, c, d, e) := by decide +kernel
+private theorem row01 : ∀ c d e : Fin 3, profile (0, 1, c, d, e) := by decide +kernel
+private theorem row02 : ∀ c d e : Fin 3, profile (0, 2, c, d, e) := by decide +kernel
+private theorem row10 : ∀ c d e : Fin 3, profile (1, 0, c, d, e) := by decide +kernel
+private theorem row11 : ∀ c d e : Fin 3, profile (1, 1, c, d, e) := by decide +kernel
+private theorem row12 : ∀ c d e : Fin 3, profile (1, 2, c, d, e) := by decide +kernel
+private theorem row20 : ∀ c d e : Fin 3, profile (2, 0, c, d, e) := by decide +kernel
+private theorem row21 : ∀ c d e : Fin 3, profile (2, 1, c, d, e) := by decide +kernel
+private theorem row22 : ∀ c d e : Fin 3, profile (2, 2, c, d, e) := by decide +kernel
 
 private theorem allProfiles (z : V) : profile z := by
   obtain ⟨a,b,c,d,e⟩ := z

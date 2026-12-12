@@ -4,12 +4,7 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_wolstenholme_theorem_mod_p3_universal/ -/
 
 import Mathlib.Data.Nat.Choose.Dvd
-import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Push
 
 open scoped Classical
 

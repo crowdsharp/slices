@@ -1,4 +1,3 @@
-import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 set_option maxHeartbeats 400000
