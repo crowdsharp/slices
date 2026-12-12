@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T04:12:05Z",
-  "manifest_sha256": "f68c6ae91c5bbc67595c98dab5f97066aef202ec1fc1b3bf72b3ea254012af54",
-  "slice_count": 12375,
+  "generated_at": "2026-12-12T04:12:56Z",
+  "manifest_sha256": "50307e4c6c78ab8233bd39419a4c3405789b7dba24d11e0f989b334a97867ecc",
+  "slice_count": 12379,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247504,6 +247504,86 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "The locked predicate allows the nonempty sample {3} for all cutoffs X at least 3. Its displayed arithmetic expression equals 1, which is also the explicit lower constraint on the submitted constant."
+    },
+    "b52-enflo-distortion-q4": {
+      "rel_dir": "en/b52-enflo-distortion-q4",
+      "sha256": "c764ab19df7fcf2d4555f3a2ad2a5b2f40689ea3ebf7e76a5ef1107f257b0019",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 294,
+      "source_kb": 16.95,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the Hilbert quadrilateral inequality over antipodal pairs in two half-cubes, then recurse within each half. The squared antipodal distances are bounded by the sum of squared edges, so the locked hypotheses give L squared at least 4."
+    },
+    "b52-banach-mazur-l1-linf-d2": {
+      "rel_dir": "ba/b52-banach-mazur-l1-linf-d2",
+      "sha256": "c8187c7f9f6be2df93b506cc2449e67b9eaf81106e9c35bcc0d27589f40047ca",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.83,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-ptolemy-euclidean-const": {
+      "rel_dir": "pt/b52-ptolemy-euclidean-const",
+      "sha256": "ee15e7358386d08362a6c89c687587b30dcf5a4708dbadd29ef856da62647926",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 87,
+      "source_kb": 6.82,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-enflo-distortion-q3": {
+      "rel_dir": "en/b52-enflo-distortion-q3",
+      "sha256": "66c1132c79bb586880b4c43217d9dda8443eface69e5c8cf0010a6791d3a0748",
+      "value_exact": "173205080756887729/100000000000000000",
+      "value_float": 1.7320508075688772,
+      "value_display": "1.73205",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 159,
+      "source_kb": 10.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Sum the Hilbert quadrilateral inequality over antipodal pairs in two half-cubes, then recurse within each half. The squared antipodal distances are bounded by the sum of squared edges, so the locked hypotheses give L squared at least 3."
     }
   },
   "summit_slices": {
