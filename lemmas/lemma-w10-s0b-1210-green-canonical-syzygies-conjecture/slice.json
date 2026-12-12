@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1210-green-canonical-syzygies-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3525 to 3326 bytes). Refactors CrowdSharp record #4875 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2b9d0f15cef498c4ffd82df8381625558dec76be4fedfc59e72caadc5e1d88cd",
+  "proof_sha256": "1dc98f6ef04847151e3badb58ef1415710451b04e75fad8a3a93eb7fc56b5e50",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

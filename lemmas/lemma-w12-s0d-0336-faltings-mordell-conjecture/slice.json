@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0336-faltings-mordell-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3239 to 3161 bytes). Refactors CrowdSharp record #4877 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2b5a8f17607d8c70335452f818f4c0ebe1a3e34d91cb6216d790687b4923880e",
+  "proof_sha256": "b8950b05c8f6b381ce73ba495da0f792a517ce899c2bb9fc0069db8213a18a87",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
