@@ -1,16 +1,16 @@
 {
   "slug": "lemma-cheeger-easy-rayleigh-lower",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 71 to 69 lines (3677 to 3618 bytes). Refactors CrowdSharp record #1903 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ef9b2e8aac10a170ec2c4957322c73c066feb14d7171df2a04b1c8e9977e7be2",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "f7a8c520c02ae9172123d2820e737ef1ae85a8fb83f160de9372eeb76f022275",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

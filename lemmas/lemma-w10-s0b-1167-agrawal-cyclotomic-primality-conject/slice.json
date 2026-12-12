@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1167-agrawal-cyclotomic-primality-conject",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 73 lines (3539 to 3508 bytes). Refactors CrowdSharp record #4569 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "eb17649896095ff51588e2fa59bcb98600b8e682dfbdf686aaac75b0a4c11e0f",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "37f13f3160ff8a900f5e0474e299ae43f946e2464b71a2f65c97749b2fb2f138",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
