@@ -2,15 +2,15 @@
   "slug": "lemma-reiman-cherry-count",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-reiman-cherry-count",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Project each ordered pair of distinct neighbors to its endpoints. A collision of centers would form a 4-cycle.",
+  "notes": "Simplified reusable proof from 71 to 68 lines (3435 to 3328 bytes). Refactors CrowdSharp record #45 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3b24c9b8ed1235088d7da3bcbb96ef22996e2681a8719f344b6a90764609c70d",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "634dd64ec95f00093e12879922738bea8f77acb4a4639f75854cce368ffabb00",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0006-erdos-turan-ap",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3312 to 3282 bytes). Refactors CrowdSharp record #4308 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f51199f8cd42a61fa4d726c5557e0be3bc7227e3b146d412d2cde026d567b764",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "b55e187bb7545e080e29ac375a01e808f7ef4c782769381e2699b5bc643fcf68",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

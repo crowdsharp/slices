@@ -29,21 +29,18 @@ private theorem cherry_count {α β : Type*} [Fintype α] [Fintype β] [Decidabl
     rw [Finset.offDiag_card, Nat.mul_sub_left_distrib, mul_one]
   let S := Finset.univ.sigma fun u => (N u).offDiag
   let T := (Finset.univ : Finset β).offDiag
+  have in_row {u : α} {x y : β} (h : Sigma.mk u (x, y) ∈ S) :
+      x ∈ N u ∧ y ∈ N u ∧ x ≠ y := Finset.mem_offDiag.mp (Finset.mem_sigma.mp h).2
   have h : S.card ≤ T.card := by
     refine Finset.card_le_card_of_injOn (fun p : Sigma (fun _ : α => β × β) => p.2) ?_ ?_
     · rintro ⟨u, x, y⟩ hu
-      change ⟨u, (x, y)⟩ ∈ S at hu
-      have hxy := Finset.mem_offDiag.mp (Finset.mem_sigma.mp hu).2
-      exact Finset.mem_offDiag.mpr ⟨Finset.mem_univ _, Finset.mem_univ _, hxy.2.2⟩
+      exact Finset.mem_offDiag.mpr ⟨Finset.mem_univ _, Finset.mem_univ _, (in_row hu).2.2⟩
     · rintro ⟨u, x, y⟩ hu ⟨v, z, w⟩ hv he
-      change ⟨u, (x, y)⟩ ∈ S at hu
-      change ⟨v, (z, w)⟩ ∈ S at hv
       change (x, y) = (z, w) at he
       cases he
-      have hu' := Finset.mem_offDiag.mp (Finset.mem_sigma.mp hu).2
-      have hv' := Finset.mem_offDiag.mp (Finset.mem_sigma.mp hv).2
-      have huv := unique hu'.2.2 hu'.1 hu'.2.1 hv'.1 hv'.2.1
-      cases huv
+      obtain ⟨hux, huy, hxy⟩ := in_row hu
+      obtain ⟨hvx, hvy, _⟩ := in_row hv
+      cases unique hxy hux huy hvx hvy
       rfl
   simpa only [S, T, Finset.card_sigma, card_offDiag, Finset.card_univ] using h
 

@@ -1,17 +1,17 @@
 {
   "slug": "b30-cohen-lenstra-c7-width",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/1000000000000000000000000",
   "value_display": "1e-24",
-  "notes": "Proved the locked predicate at 1/1000000000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 100 to 89 lines (4366 to 3851 bytes). Refactors CrowdSharp record #47222 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c61e68e0df7bf495f80411035744cd6e8faa984ebbd250ef481290d42460627a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "7a580efd29b215e9bd0327d851d422f6d5a80b122e5ca9d894ba6b79bc48bffd",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1e-24
 }

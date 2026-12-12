@@ -1,11 +1,5 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Algebra.BigOperators.Intervals
 
 namespace SharpBounds
 
@@ -29,23 +23,18 @@ private theorem prefix_zero (r : ℝ) : eulerPrefix r 0 = 1 := by simp [eulerPre
 
 private theorem prefix_succ (r : ℝ) (n : ℕ) :
     eulerPrefix r (n + 1) = eulerPrefix r n * (1 - r ^ (n + 1)) := by
-  have hs : Finset.Icc 1 (n + 1) = insert (n + 1) (Finset.Icc 1 n) := by
-    ext k
-    simp only [Finset.mem_Icc, Finset.mem_insert]
-    omega
-  unfold eulerPrefix
-  rw [hs, Finset.prod_insert (by simp only [Finset.mem_Icc]; omega), mul_comm]
+  exact Finset.prod_Icc_succ_top (Nat.succ_pos n) _
 
 private theorem prefix_nonneg (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) (n : ℕ) :
-    0 ≤ eulerPrefix r n := by
-  exact Finset.prod_nonneg fun k _ => sub_nonneg.mpr (pow_le_one₀ h0 h1)
+    0 ≤ eulerPrefix r n :=
+  Finset.prod_nonneg fun _ _ => sub_nonneg.mpr (pow_le_one₀ h0 h1)
 
 private theorem prefix_antitone (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     Antitone (eulerPrefix r) := by
   apply antitone_nat_of_succ_le
   intro n
   rw [prefix_succ]
-  exact mul_le_of_le_one_right (prefix_nonneg r h0 h1 n) (by linarith [pow_nonneg h0 (n + 1)])
+  exact mul_le_of_le_one_right (prefix_nonneg r h0 h1 n) (sub_le_self _ (pow_nonneg h0 (n + 1)))
 
 private theorem lower_mono (r : ℝ) (h0 : 0 ≤ r) (hhalf : r ≤ 1 / 2) :
     Monotone (lowerPrefix r) := by
@@ -63,7 +52,7 @@ private theorem lower_mono (r : ℝ) (h0 : 0 ≤ r) (hhalf : r ≤ 1 / 2) :
 private theorem lower_le_prefix (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) (t n : ℕ)
     (hhalf : r ≤ 1 / 2) : lowerPrefix r t ≤ eulerPrefix r n := by
   have bound (k : ℕ) : lowerPrefix r k ≤ eulerPrefix r k :=
-    mul_le_of_le_one_right (prefix_nonneg r h0 h1 k) (by linarith [pow_nonneg h0 k])
+    mul_le_of_le_one_right (prefix_nonneg r h0 h1 k) (sub_le_self _ (pow_nonneg h0 k))
   rcases le_total t n with h | h
   · exact (lower_mono r h0 hhalf h).trans (bound n)
   · exact (bound t).trans (prefix_antitone r h0 h1 h)

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1152-kummer-vandiver-real-cyclotomic-clas",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 73 lines (3509 to 3478 bytes). Refactors CrowdSharp record #4726 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8972ba6250afc2be6e0684690b014b260a465884c52373cd342e43980be7dde2",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "888d6ac3e05111e5912ceb095f29f0888d6f1ddef59b5814d31e350263b71a71",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -6,7 +6,6 @@
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /-!
   CrowdSharp Wildcard Donor `affine-weight-finite-cauchy` (verified_donor, reused 3x)

@@ -29,20 +29,8 @@ private theorem mem_cubePairs {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) (hb : b
   unfold cubePairs
   apply List.mem_flatMap.mpr
   refine ⟨b - 1, List.mem_range.mpr (by omega), List.mem_map.mpr ?_⟩
-  exact ⟨a - 1, List.mem_range.mpr (by omega), Prod.ext (by simp; omega) (by simp; omega)⟩
-
-private theorem cubeSum_injective_on {l : List (ℕ × ℕ)} (hn : (l.map cubeSum).Nodup)
-    {p q : ℕ × ℕ} (hp : p ∈ l) (hq : q ∈ l) (h : cubeSum p = cubeSum q) : p = q := by
-  induction l with
-  | nil => exact False.elim (List.not_mem_nil hp)
-  | cons a l ih =>
-    rw [List.map_cons, List.nodup_cons] at hn
-    simp only [List.mem_cons] at hp hq
-    rcases hp with rfl | hp <;> rcases hq with rfl | hq
-    · rfl
-    · exact False.elim (hn.1 (by rw [h]; exact List.mem_map.mpr ⟨_, hq, rfl⟩))
-    · exact False.elim (hn.1 (by rw [← h]; exact List.mem_map.mpr ⟨_, hp, rfl⟩))
-    · exact ih hn.2 hp hq
+  exact ⟨a - 1, List.mem_range.mpr (by omega),
+    Prod.ext (Nat.sub_add_cancel ha) (Nat.sub_add_cancel (Nat.le_trans ha hab))⟩
 
 theorem target_lemma : lem_b66_taxicab_1729_eq_spec := by
   constructor
@@ -55,8 +43,7 @@ theorem target_lemma : lem_b66_taxicab_1729_eq_spec := by
       change 1728 ≤ b ^ 3 at hp
       change 1 ≤ a ^ 3 at ha3
       omega
-    have hbelow := cubeSum_injective_on (l := cubePairs) cubePairs_distinct
-      (p := (a, b)) (q := (c, d))
+    have hbelow : (a, b) = (c, d) := List.inj_on_of_nodup_map cubePairs_distinct
       (mem_cubePairs ha (by omega) hb)
       (mem_cubePairs (by omega) hcd (by omega))
       (hab.trans hcdsum.symm)
