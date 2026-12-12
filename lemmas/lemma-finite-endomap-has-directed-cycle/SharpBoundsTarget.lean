@@ -5,7 +5,7 @@
 
 import Mathlib.Dynamics.PeriodicPts.Defs
 import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.Fin
 
 open scoped Classical
 
@@ -56,13 +56,8 @@ private theorem cycle (n : ℕ) (S : Finset (Fin n)) (f : Fin n → Fin n)
     exact hall _
   · intro j
     change f (f^[j.val] y) = f^[((j.val+1)%(k+1))] y
-    calc
-      _ = f^[j.val+1] y := (iterate_succ_apply' f j.val y).symm
-      _ = _ := by
-        have hk' : minimalPeriod f y = k+1 := hk
-        have he' := iterate_mod_minimalPeriod_eq (f := f) (x := y) (n := j.val+1)
-        rw [hk'] at he'
-        exact he'.symm
+    rw [← iterate_succ_apply' f j.val y]
+    simpa only [hk] using (iterate_mod_minimalPeriod_eq (f := f) (x := y) (n := j.val + 1)).symm
 
 theorem target_lemma : lemma_finite_endomap_has_directed_cycle_spec := cycle
 

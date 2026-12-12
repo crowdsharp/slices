@@ -24,19 +24,18 @@ private theorem fermat_square_reduction (m p : ℕ) (hp : Nat.Prime p)
   letI : Fact (Nat.Prime p) := ⟨hp⟩
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hsmall : p ∣ 2^(2^m)+1 := (dvd_pow_self p (by decide : 2 ≠ 0)).trans h
-  have hcast : (2 : ZMod p)^(2^m) + 1 = 0 := by
+  have cast_pow (q : ℕ) (hq : q ∣ 2 ^ (2 ^ m) + 1) : (2 : ZMod q) ^ (2 ^ m) = -1 := by
+    apply eq_neg_of_add_eq_zero_left
     simpa only [Nat.cast_add, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using
-      (ZMod.natCast_eq_zero_iff _ _).mpr hsmall
-  have hp2 : p ≠ 2 := by
-    intro he
-    subst p
-    rw [show (2 : ZMod 2) = 0 from ZMod.natCast_self 2, zero_pow (pow_ne_zero _ (by decide : (2:ℕ) ≠ 0)), zero_add] at hcast
-    exact one_ne_zero hcast
+      (ZMod.natCast_eq_zero_iff _ _).mpr hq
+  have hP := cast_pow p hsmall
   have h2nz : (2 : ZMod p) ≠ 0 := by
     intro h2
-    rw [h2, zero_pow (pow_ne_zero _ (by decide : (2:ℕ) ≠ 0)), zero_add] at hcast
-    exact one_ne_zero hcast
-  have hP : (2 : ZMod p)^(2^m) = -1 := eq_neg_of_add_eq_zero_left hcast
+    rw [h2, zero_pow (pow_ne_zero _ (by decide : (2 : ℕ) ≠ 0))] at hP
+    exact (neg_ne_zero.mpr one_ne_zero) hP.symm
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    exact h2nz (ZMod.natCast_self 2)
   have hn : (2 : ZMod p)^(2^m) ≠ 1 := by
     intro hh
     rw [hP, ZMod.neg_one_eq_one_iff] at hh
@@ -46,12 +45,8 @@ private theorem fermat_square_reduction (m p : ℕ) (hp : Nat.Prime p)
   have hd := ZMod.orderOf_dvd_card_sub_one h2nz
   rw [hOrd] at hd
   refine ⟨hd, ?_⟩
-  have hcast' : (2 : ZMod (p^2))^(2^m) + 1 = 0 := by
-    simpa only [Nat.cast_add, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using
-      (ZMod.natCast_eq_zero_iff _ _).mpr h
-  have hP' : (2 : ZMod (p^2))^(2^m) = -1 := eq_neg_of_add_eq_zero_left hcast'
-  have hb : (2 : ZMod (p^2))^(2^(m+1)) = 1 := by
-    rw [pow_succ (2 : ℕ), pow_mul, hP']
+  have hb : (2 : ZMod (p ^ 2)) ^ (2 ^ (m + 1)) = 1 := by
+    rw [pow_succ (2 : ℕ), pow_mul, cast_pow _ h]
     simp
   have h' : (2 : ZMod (p^2))^(p-1) = 1 := by
     obtain ⟨k,hk⟩ := hd
@@ -61,9 +56,8 @@ private theorem fermat_square_reduction (m p : ℕ) (hp : Nat.Prime p)
     simpa only [Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using h'.symm
   exact hm.dvd'
 
-theorem target_lemma : lemma_warren_bray_fermat_square_implies_wieferich_spec := by
-  intro m p hp h
-  exact (fermat_square_reduction m p hp h).2
+theorem target_lemma : lemma_warren_bray_fermat_square_implies_wieferich_spec :=
+  fun m p hp h => (fermat_square_reduction m p hp h).2
 
 end CrowdSharp.Lemmas
 

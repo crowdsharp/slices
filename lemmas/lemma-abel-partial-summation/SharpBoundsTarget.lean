@@ -4,8 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit OR PR to https://github.com/crowdsharp/slices under slices/lemmas/lemma-abel-partial-summation/ -/
 
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 namespace CrowdSharp.Lemmas
 
@@ -40,7 +38,7 @@ theorem target_lemma : abel_partial_summation_spec := by
       (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) * deriv f t = ∑ n ∈ S, G n t := by
     have hfilter : Finset.Icc 1 ⌊t⌋₊ = S.filter (fun n : ℕ => (n : ℝ) ≤ t) := by
       ext n
-      simp only [S, Finset.mem_filter, Finset.mem_Icc, ← Nat.le_floor_iff (by linarith [ht.1] : 0 ≤ t)]
+      simp only [S, Finset.mem_filter, Finset.mem_Icc, ← Nat.le_floor_iff (zero_le_one.trans ht.1)]
       have := Nat.floor_mono ht.2
       omega
     rw [hfilter, Finset.sum_mul, Finset.sum_filter]
@@ -49,7 +47,7 @@ theorem target_lemma : abel_partial_summation_spec := by
       ∫ t in Set.Icc (1 : ℝ) x, G n t = a n * (f x - f n) := by
     obtain ⟨hl, hu⟩ := Finset.mem_Icc.mp hn
     have hl' : (1 : ℝ) ≤ n := by exact_mod_cast hl
-    have hu' : (n : ℝ) ≤ x := (Nat.le_floor_iff (by linarith)).1 hu
+    have hu' : (n : ℝ) ≤ x := (Nat.le_floor_iff (zero_le_one.trans hx.le)).1 hu
     have hs : Set.Icc (1 : ℝ) x ∩ Set.Ici (n : ℝ) = Set.Icc (n : ℝ) x := by
       ext t
       simp only [Set.mem_inter_iff, Set.mem_Icc, Set.mem_Ici]
@@ -62,7 +60,7 @@ theorem target_lemma : abel_partial_summation_spec := by
   change (∑ n ∈ S, a n * f n) = (∑ n ∈ S, a n) * f x - _
   rw [setIntegral_congr_fun measurableSet_Icc hstep, integral_finsetSum S (fun n _ => hG n),
     Finset.sum_congr rfl hterm, Finset.sum_mul, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl (fun n _ => by ring)
+  exact Finset.sum_congr rfl (fun n _ => by rw [mul_sub, sub_sub_cancel])
 
 end CrowdSharp.Lemmas
 
