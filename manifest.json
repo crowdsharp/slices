@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:50:17Z",
-  "manifest_sha256": "545c236fb6c430295a049172e4f90ecf9889649ffa1564b758b7829287a1fccd",
-  "slice_count": 12366,
+  "generated_at": "2026-12-12T03:51:30Z",
+  "manifest_sha256": "34dda854bd10b2a91c3e284236a9233e79c0b4821874db1dfcea1a9f9c2f5bf0",
+  "slice_count": 12369,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247324,6 +247324,66 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "The three-part construction uses all transversal triples and all triples with two vertices in one part and one in the next part cyclically. Its exact count is m cubed plus 3 m choose(m,2), and the finite part signatures exclude a complete 4-set."
+    },
+    "b76-regular-simplex-vol-3d": {
+      "rel_dir": "re/b76-regular-simplex-vol-3d",
+      "sha256": "516c34bc0a37c861b5f47a3f8f0b9451c096f6876f6c8a1abdb836abd1f6c62a",
+      "value_exact": "736569563735987/6250000000000000",
+      "value_float": 0.11785113019775792,
+      "value_display": "0.117851130197757920",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.31,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b76-barbieri-perimeter-width": {
+      "rel_dir": "ba/b76-barbieri-perimeter-width",
+      "sha256": "bc2724b2757c5a580920fb466771b91a26db02625f59d728eb7470bd52bd55cb",
+      "value_exact": "157079632679489661923/50000000000000000000",
+      "value_float": 3.141592653589793,
+      "value_display": "3.14159265358979323846",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 5.1,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b76-regular-simplex-vol-2d": {
+      "rel_dir": "re/b76-regular-simplex-vol-2d",
+      "sha256": "013909e30ddbed6e0aaf58c1be212fa5c2aba661e63a58db843bb5eeff49390a",
+      "value_exact": "433012701892219323/1000000000000000000",
+      "value_float": 0.4330127018922193,
+      "value_display": "0.433012701892219323",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.31,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
     }
   },
   "summit_slices": {
