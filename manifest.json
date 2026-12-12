@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:12:14Z",
-  "manifest_sha256": "d632ac9c6b555739059d7bb81946c1b80476ffc5cf01a62cf062801656d5826b",
-  "slice_count": 12277,
+  "generated_at": "2026-12-12T02:17:08Z",
+  "manifest_sha256": "8914f94fd58dbdf8cac1c1eb3f7a157ae060bdd67dc0023194b854ad2ad49580",
+  "slice_count": 12293,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245544,6 +245544,326 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Factor out the common power of two to compute the exact ratio."
+    },
+    "b69-distinct-subset-sums-pow2": {
+      "rel_dir": "di/b69-distinct-subset-sums-pow2",
+      "sha256": "49da4d0e0e34ac7cc20d749dc2b448a88172af05021533371f3fcc11b2d2160c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.82,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-additive-basis-order2-20": {
+      "rel_dir": "ad/b69-additive-basis-order2-20",
+      "sha256": "ac3764eb02c8bbf1def3db5bb76464313600dab68c02e52e36dcc51c28122340",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 61,
+      "source_kb": 5.72,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 7 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-pigeonhole-sum-mod-n": {
+      "rel_dir": "pi/b69-pigeonhole-sum-mod-n",
+      "sha256": "d8f9cacf7593be3b46383b2feed34deea7c7cbbdc5cdb62bf4caf4d26a77a9d8",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 5.79,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-vdw-2-3-lower-8": {
+      "rel_dir": "vd/b69-vdw-2-3-lower-8",
+      "sha256": "6ff1807ce4f7fadcb93d1c9edd9367202cb15954440aa7f3d9d36b1341946e72",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.87,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 8 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-schnirelmann-mann-product": {
+      "rel_dir": "sc/b69-schnirelmann-mann-product",
+      "sha256": "748eb094272f39722e0607e9a965059aaa58427a8aaf8414f0c7a2bfd11df72b",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 4.64,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-schur-2color-4": {
+      "rel_dir": "sc/b69-schur-2color-4",
+      "sha256": "d03c13a1f29dbc5bd2bae2d8b1df33c5a1357d126256024117330758353e8977",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.77,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-schur-3color-13": {
+      "rel_dir": "sc/b69-schur-3color-13",
+      "sha256": "e61f1c22e2d0691d089fbcf70fe87cc20da719c34d0feb6407312dd3c451250d",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 40,
+      "source_kb": 4.86,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 13 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b59-a5-order-60-simple": {
+      "rel_dir": "a5/b59-a5-order-60-simple",
+      "sha256": "299cd92a891f6935d7f9b5fc6232a4f3ac7c2a629208433c53060dcb0a2aaa4c",
+      "value_exact": "60",
+      "value_float": 60.0,
+      "value_display": "60",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.97,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Use the alternating-group cardinality formula to obtain 60."
+    },
+    "b59-class-equation-a5": {
+      "rel_dir": "cl/b59-class-equation-a5",
+      "sha256": "319dacc9698984f84c2671c33f4c27ce9fd91649ecb8c8a0110986919e36cbc0",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "The specified five entries sum to the cardinality of the alternating group on five elements."
+    },
+    "b69-beatty-rayleigh-sqrt2": {
+      "rel_dir": "be/b69-beatty-rayleigh-sqrt2",
+      "sha256": "ff11e008b032f91a4ae448c9358193a0210426512e60114b9a3cea6c27c84f8f",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 4.85,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b59-center-pgroup-nontrivial": {
+      "rel_dir": "ce/b59-center-pgroup-nontrivial",
+      "sha256": "192afd8a599e304c2a2b90881fb5b5aeae13bd347d4bf81e60fe997453c1ad1d",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.35,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Use nontriviality of the center of a nontrivial finite 2-group."
+    },
+    "b59-burnside-necklace-n6-k2": {
+      "rel_dir": "bu/b59-burnside-necklace-n6-k2",
+      "sha256": "9de59b7427b708419f70d80f056cb03538060fecf05fd81fc4c397f0f471cdb1",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.23,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Compute the exact total of the fixed-word counts over the 6 rotations."
+    },
+    "b59-burnside-necklace-n4-k2": {
+      "rel_dir": "bu/b59-burnside-necklace-n4-k2",
+      "sha256": "e8c4c0735bf891ea79ce64169b6d75db514eb4d2ed9d5595521597d3e71f241f",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 48,
+      "source_kb": 5.22,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Compute the exact total of the fixed-word counts over the 4 rotations."
+    },
+    "b59-a4-no-order6-subgroup": {
+      "rel_dir": "a4/b59-a4-no-order6-subgroup",
+      "sha256": "65fce7f28125b0e3419fad8ec8375b7127d30befa464783ddfe3ff416561e19f",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "An index-two subgroup contains the square of every element. It therefore contains every three-cycle, which generates A₄."
+    },
+    "b59-commutator-index-abelian": {
+      "rel_dir": "co/b59-commutator-index-abelian",
+      "sha256": "e9a470c2af5a9b1ee5dd78fc6142725fb581077b30190a3f19b010819aef7470",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.17,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply the prime-square commutativity theorem at p = 3."
+    },
+    "b69-erdos-szemeredi-3pt": {
+      "rel_dir": "er/b69-erdos-szemeredi-3pt",
+      "sha256": "b779ee412925f9813ad2cf6bd455ffa5073e59ba7ea2e5ba4e1f8a45edd8f441",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 120,
+      "source_kb": 8.69,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
