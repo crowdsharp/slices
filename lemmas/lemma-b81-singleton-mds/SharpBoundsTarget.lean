@@ -1,6 +1,5 @@
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Card
 
 set_option maxHeartbeats 400000
 
