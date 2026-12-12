@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:22:42Z",
-  "manifest_sha256": "04fdc8b5abd3ff3623ba15a2dabfa2cfa9ed3991ad92bee96ebf0a784a0ad018",
-  "slice_count": 12174,
+  "generated_at": "2026-12-12T00:27:55Z",
+  "manifest_sha256": "baae61c71b5c12fd91e215fc2c9cbc911ffa1c655f8d3b763142f5a6adfb68a0",
+  "slice_count": 12177,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -90547,7 +90547,7 @@
     },
     "b21-carefree-const-k1-width": {
       "rel_dir": "ca/b21-carefree-const-k1-width",
-      "sha256": "690f493d6db3578dbb883b3e79c45770a6ec4b0d4d1a16f88a6002026a43a662",
+      "sha256": "827861b5f235052ed6d8f111cc8919508325309ccc6e5f3d079c00dda95c466a",
       "value_exact": "1/10000000000",
       "value_float": 1e-10,
       "value_display": "0.0000000001",
@@ -90557,13 +90557,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 112,
-      "source_kb": 8.47,
+      "line_count": 110,
+      "source_kb": 8.37,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
+      "notes": "Simplified reusable proof from 100 to 98 lines (4717 to 4535 bytes). Refactors CrowdSharp record #3023 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-dudek-rh-prime-gap-const": {
       "rel_dir": "b2/b21-dudek-rh-prime-gap-const",
@@ -90607,7 +90607,7 @@
     },
     "b21-feller-tornier-const-width": {
       "rel_dir": "fe/b21-feller-tornier-const-width",
-      "sha256": "c65477920b37fce8fee6ef0528919b1d746d06490f425ce448d332c184cad904",
+      "sha256": "2d07c2d0a62a9a42e9d818844ad449117610b5bdd1df45a731fc23096bb7e956",
       "value_exact": "1/10000000000",
       "value_float": 1e-10,
       "value_display": "0.0000000001",
@@ -90617,13 +90617,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 112,
-      "source_kb": 8.49,
+      "line_count": 110,
+      "source_kb": 8.39,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
+      "notes": "Simplified reusable proof from 100 to 98 lines (4731 to 4549 bytes). Refactors CrowdSharp record #3025 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-glaisher-kinkelin-a-width": {
       "rel_dir": "b2/b21-glaisher-kinkelin-a-width",
@@ -91167,7 +91167,7 @@
     },
     "b21-strongly-carefree-k2-width": {
       "rel_dir": "st/b21-strongly-carefree-k2-width",
-      "sha256": "c0edf702083d529cdcb6d3500f8ac175647b82503b21f42825409daf896973bf",
+      "sha256": "a71c5f73b09fc511954501e0870aa60df457b27fd6865a1e06f4db604a9401f4",
       "value_exact": "1/10000000000",
       "value_float": 1e-10,
       "value_display": "0.0000000001",
@@ -91177,13 +91177,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 112,
-      "source_kb": 8.49,
+      "line_count": 110,
+      "source_kb": 8.39,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Explicit rational finite prime-product enclosure using a telescoping tail estimate."
+      "notes": "Simplified reusable proof from 100 to 98 lines (4732 to 4550 bytes). Refactors CrowdSharp record #3024 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-sylvester-schur-exact": {
       "rel_dir": "b2/b21-sylvester-schur-exact",
@@ -122067,7 +122067,7 @@
     },
     "b32-polignac-second-exception-149": {
       "rel_dir": "po/b32-polignac-second-exception-149",
-      "sha256": "2cfd590941f220805398607024bec213028f70b9ce60bbcffbbf38f8549c407c",
+      "sha256": "61ef2e7b0d492ebc5f9dfe8589424cc04b46dcc80cba37aef1abbd7e9d0a6ae4",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2 (exact verified finite witness)",
@@ -122077,13 +122077,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 111,
-      "source_kb": 7.16,
+      "line_count": 110,
+      "source_kb": 7.2,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Exact finite prime-plus-powers-of-two checkpoint, verified in Lean 4.36.0 --trust=0."
+      "notes": "Simplified reusable proof from 99 to 98 lines (3356 to 3320 bytes). Refactors CrowdSharp record #45928 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b32-primorial-prime-p-minus-1-witness": {
       "rel_dir": "pr/b32-primorial-prime-p-minus-1-witness",
@@ -157986,8 +157986,8 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b42-primitive-abundant-count-le-200": {
-      "rel_dir": "b4/b42-primitive-abundant-count-le-200",
-      "sha256": "8fe7f8d291fbc3bccf2978066389dd79eafaa855a6c7a90daef8d770c39ce96e",
+      "rel_dir": "pr/b42-primitive-abundant-count-le-200",
+      "sha256": "d0192cbe812750a3c427feda8483deb7117ccff864f8a772cdaa4600aff4b453",
       "value_exact": "17",
       "value_float": 17.0,
       "value_display": "17",
@@ -157997,13 +157997,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 112,
-      "source_kb": 7.88,
+      "line_count": 108,
+      "source_kb": 7.77,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Lean verifies a set of 17 explicit witnesses in the locked prefix."
+      "notes": "Simplified reusable proof from 100 to 96 lines (4085 to 3931 bytes). Refactors CrowdSharp record #31793 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b42-ramanujan-divisor-sq-mean-n100": {
       "rel_dir": "b4/b42-ramanujan-divisor-sq-mean-n100",
@@ -210447,7 +210447,7 @@
     },
     "keller-true-max-dimension": {
       "rel_dir": "ke/keller-true-max-dimension",
-      "sha256": "924607b0be2d651afd33c7408da65e9ccb915e7b52487f8d33078dc19bae44a7",
+      "sha256": "ae4bc8aa3fed49f2adcdc5422446f7338ddfc17b424dbc135f233d002a7925d5",
       "value_exact": "7",
       "value_float": 7.0,
       "value_display": "7",
@@ -210457,13 +210457,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 111,
-      "source_kb": 8.31,
+      "line_count": 109,
+      "source_kb": 8.01,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Matches the locked benchmark 7. The specified relation is stricter than the standard Keller graph: the second differing coordinate is required to be nonopposite. This makes parity injective, and if the image fills the cube then the complementary parity words cannot satisfy the opposite-coordinate clause. The proof establishes the stated restriction, not the unrestricted geometric Keller theorem."
+      "notes": "Simplified reusable proof from 99 to 97 lines (4258 to 4194 bytes). Refactors CrowdSharp record #32225 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "kelley-meka-bloom-sisask-log-exponent": {
       "rel_dir": "ke/kelley-meka-bloom-sisask-log-exponent",
@@ -239227,7 +239227,7 @@
     },
     "b17-landau-ramanujan-k-width": {
       "rel_dir": "la/b17-landau-ramanujan-k-width",
-      "sha256": "aa8f58b946bc33cc4e6ce9e6a2a76f928d03d1b4231acf15c025921fe987d000",
+      "sha256": "dca3c6c6114e71f70160d9ca85fdde53cfab25c26a3a4b1a0a97a259e78ed9d3",
       "value_exact": "1/1000000000000",
       "value_float": 1e-12,
       "value_display": "1e-12 (1/1000000000000)",
@@ -239237,13 +239237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 112,
-      "source_kb": 8.55,
+      "line_count": 102,
+      "source_kb": 8.24,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 100 to 90 lines (4795 to 4380 bytes). Refactors CrowdSharp record #47280 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b30-fermat-catalan-quality-max": {
       "rel_dir": "fe/b30-fermat-catalan-quality-max",
@@ -243484,6 +243484,66 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b30-new-mersenne-conjecture-p31-check": {
+      "rel_dir": "ne/b30-new-mersenne-conjecture-p31-check",
+      "sha256": "ab6afabbd18d345430a1e51c614cf1c13d9766199032535a9f3df893bc149f21",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 201,
+      "source_kb": 12.27,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean verifies all three locked implications at 10 distinct odd primes through 31. Cases with two false premises are included as specified."
+    },
+    "b24-wagstaff-bateman-selfridge-nmc": {
+      "rel_dir": "wa/b24-wagstaff-bateman-selfridge-nmc",
+      "sha256": "f5f744158f24a95573cfea0c071a16bd722ccf5780e591572c640f95b263f422",
+      "value_exact": "31",
+      "value_float": 31.0,
+      "value_display": "31",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 501,
+      "source_kb": 25.54,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean verifies all three locked implications at 31 distinct odd primes through 181. Cases with two false premises are included as specified."
+    },
+    "b28-wagstaff-first-five-primes": {
+      "rel_dir": "wa/b28-wagstaff-first-five-primes",
+      "sha256": "d050cb8f63c099e1643583aff0eb6a51eddb86183b014d275e03a74c2fab6b06",
+      "value_exact": "701",
+      "value_float": 701.0,
+      "value_display": "701",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 414,
+      "source_kb": 20.98,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean verifies primality of (2^701+1)/3 with a recursive Lucas certificate, improving the prior certified exponent of 23."
     }
   },
   "summit_slices": {
