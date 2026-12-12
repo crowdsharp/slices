@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:27:55Z",
-  "manifest_sha256": "baae61c71b5c12fd91e215fc2c9cbc911ffa1c655f8d3b763142f5a6adfb68a0",
+  "generated_at": "2026-12-12T00:30:02Z",
+  "manifest_sha256": "b34b11bd2f2a386478028a30690cfa45e504920770a373376829cc2d7e79ec3a",
   "slice_count": 12177,
   "summit_slice_count": 2,
   "slices": {
@@ -95546,8 +95546,8 @@
       "notes": "Transfers the length-twelve forced discrepancy certificate to the locked n+1 formulation."
     },
     "b23-erdos-discrepancy-c2-1160": {
-      "rel_dir": "b2/b23-erdos-discrepancy-c2-1160",
-      "sha256": "c2ad3766da1fec9b2e8712b34b5c6c12e8b66cd5c2da23a68e1419d2326565c4",
+      "rel_dir": "er/b23-erdos-discrepancy-c2-1160",
+      "sha256": "86bcdb135c0e2802bbc6d41f6dc14476c3457e4dbd847e517d72a7d1084eb856",
       "value_exact": "1160",
       "value_float": 1160.0,
       "value_display": "1160",
@@ -95557,13 +95557,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 110,
-      "source_kb": 8.0,
+      "line_count": 107,
+      "source_kb": 7.88,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Certifies a 1,160-sign sequence with a structural Boolean checker and proves that it bounds every locked homogeneous progression."
+      "notes": "Simplified reusable proof from 98 to 95 lines (4159 to 4040 bytes). Refactors CrowdSharp record #29765 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b23-erdos-discrepancy-c3-lower": {
       "rel_dir": "b2/b23-erdos-discrepancy-c3-lower",
@@ -95927,7 +95927,7 @@
     },
     "b23-singmaster-lind-fibonacci-inf6": {
       "rel_dir": "si/b23-singmaster-lind-fibonacci-inf6",
-      "sha256": "054854620f8e43c859e372918e0e08177b270aee80926ba08fb6281a60436d6c",
+      "sha256": "644984a2b3c12d916ea39f92cd82bdcfccb868fa4f5336a69949efeadc9bd3b8",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -95937,13 +95937,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 110,
-      "source_kb": 7.91,
+      "line_count": 108,
+      "source_kb": 7.79,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Lind–Singmaster neighboring binomial equalities, using a directly verified affine recurrence to generate six distinct representations above every threshold. Source: https://www.fq.math.ca/Scanned/13-4/singmaster.pdf"
+      "notes": "Simplified reusable proof from 98 to 96 lines (4022 to 3951 bytes). Refactors CrowdSharp record #47108 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b23-sophie-germain-cunningham-len": {
       "rel_dir": "slices/b23-sophie-germain-cunningham-len",
@@ -119126,8 +119126,8 @@
       "notes": "Simplified reusable constant proof from 1758 to 1759 lines"
     },
     "b31-hurwitz-golden-ratio-const": {
-      "rel_dir": "b3/b31-hurwitz-golden-ratio-const",
-      "sha256": "ea0fdb5b4f5922f4daf9bbeebbcfb4d28cc23fbb05dec09173dc4ef7c35fa93c",
+      "rel_dir": "hu/b31-hurwitz-golden-ratio-const",
+      "sha256": "a6ea9e64bd98af91b2efe4f7585462a98da4c47ae3645f9bfed187d3baded1ef",
       "value_exact": "447213595499/1000000000000",
       "value_float": 0.447213595499,
       "value_display": "0.44721 (447213595499/1000000000000)",
@@ -119137,13 +119137,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 110,
-      "source_kb": 7.96,
+      "line_count": 107,
+      "source_kb": 7.92,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 98 to 95 lines (4110 to 4022 bytes). Refactors CrowdSharp record #30957 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b31-lehmer-totient-no-counterexample-1000": {
       "rel_dir": "b3/b31-lehmer-totient-no-counterexample-1000",
@@ -133027,7 +133027,7 @@
     },
     "b35-cyclotomic-degree-le-4-max-conductor": {
       "rel_dir": "cy/b35-cyclotomic-degree-le-4-max-conductor",
-      "sha256": "0d9e55a2695fe96439b0e92f5feaaa83e438c9f4f5558dc48f7d20af4d9b9202",
+      "sha256": "6f7a0e7388c0969555f09c8cc27ba00bd514e7816fbf29c505b046cbdfb5fafc",
       "value_exact": "12",
       "value_float": 12.0,
       "value_display": "12",
@@ -133037,13 +133037,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 120,
-      "source_kb": 8.38,
+      "line_count": 118,
+      "source_kb": 8.39,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 108 to 106 lines (4635 to 4558 bytes). Refactors CrowdSharp record #46914 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b35-davenport-constant-cyclic-group-coeff": {
       "rel_dir": "b3/b35-davenport-constant-cyclic-group-coeff",
@@ -146866,8 +146866,8 @@
       "notes": "Reflect the upper half of the central arc across π/2 and use certified bounds for π."
     },
     "b38-sato-tate-second-moment-x3-minus-x-plus-1-p199": {
-      "rel_dir": "b3/b38-sato-tate-second-moment-x3-minus-x-plus-1-p199",
-      "sha256": "60060d94c7064e81e532e947baf8b778df5ef19912d3565991abd0ad0a89c898",
+      "rel_dir": "sa/b38-sato-tate-second-moment-x3-minus-x-plus-1-p199",
+      "sha256": "d7e2083a7011bba161132abca8952796ab013c6f838d1f378f5d226f20a8f200",
       "value_exact": "138880807935038374535163622633995856374599750655634554024875265862102396233/146009730904742611058180960138798633342692624571700185979155580705024914015",
       "value_float": 0.9511750146683362,
       "value_display": "0.95118",
@@ -146877,13 +146877,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 113,
-      "source_kb": 9.57,
+      "line_count": 108,
+      "source_kb": 9.15,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Count affine points by rows in the kernel and evaluate the locked expression as a rational."
+      "notes": "Simplified reusable proof from 101 to 96 lines (5606 to 5157 bytes). Refactors CrowdSharp record #29784 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-selfsimilar-chi3-discrepancy-2-max-len": {
       "rel_dir": "b3/b38-selfsimilar-chi3-discrepancy-2-max-len",
@@ -159586,8 +159586,8 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b44-matiyasevich-fibonacci-norm-pairs-le-1000": {
-      "rel_dir": "b4/b44-matiyasevich-fibonacci-norm-pairs-le-1000",
-      "sha256": "1522b177aee4fcf51e98807953f4566048b6afb7bf87dc4bb077265ec5349825",
+      "rel_dir": "ma/b44-matiyasevich-fibonacci-norm-pairs-le-1000",
+      "sha256": "f3157627c7660c4d183d25832218ca1e9b3c4fc7ed0adb79ec16125f5e3bce74",
       "value_exact": "15",
       "value_float": 15.0,
       "value_display": "15",
@@ -159597,13 +159597,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 109,
-      "source_kb": 8.38,
+      "line_count": 105,
+      "source_kb": 8.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 97 to 93 lines (4641 to 4505 bytes). Refactors CrowdSharp record #30872 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b44-mazur-anomalous-primes-37a1-count-p200": {
       "rel_dir": "b4/b44-mazur-anomalous-primes-37a1-count-p200",
