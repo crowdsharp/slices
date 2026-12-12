@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:24:50Z",
-  "manifest_sha256": "162df3adfab2c2679f42a3b9d51d58a4f547d6acfb9cdc840a5ec4f2d6b9ceb6",
+  "generated_at": "2026-12-12T02:27:41Z",
+  "manifest_sha256": "eb33d29baf70c9bb9795c62a0a658669b69a616cef86f24ce3b5ac35b4d0bb1c",
   "slice_count": 12312,
   "summit_slice_count": 2,
   "slices": {
@@ -151507,23 +151507,23 @@
     },
     "b39-tao-logarithmic-chowla-2point-n200-upper": {
       "rel_dir": "ta/b39-tao-logarithmic-chowla-2point-n200-upper",
-      "sha256": "3ddc2f9fa38e9834cc7625652d20dbaaf3754bc93e525c8c64a8e05cc3a5275d",
-      "value_exact": "148408/894581",
-      "value_float": 0.16589666000060363,
-      "value_display": "0.16590 (148408/894581)",
+      "sha256": "bd1a7d92a8381e7f5f2942b67cb1c44c4c66429bf8fa44e22eb076d137efe940",
+      "value_exact": "16589665526975462559/100000000000000000000",
+      "value_float": 0.16589665526975464,
+      "value_display": "0.16589665526975462559",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 124,
-      "source_kb": 12.05,
+      "line_count": 190,
+      "source_kb": 14.79,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Simplified reusable proof from 111 to 112 lines (10313 to 8260 bytes). Refactors CrowdSharp record #25864 by albenweeks. Verified with Lean v4.36.0 at trust zero."
+      "notes": "Exact signed numerator from albenweeks’s record 47603 and a tighter rational log 200 certificate. The paired ceiling and floor differ by 10^(-20)."
     },
     "b39-terras-mod16-4step-contracting-classes": {
       "rel_dir": "te/b39-terras-mod16-4step-contracting-classes",
@@ -243687,7 +243687,7 @@
     },
     "b43-gauss-wantzel-odd-polygons-count-le-100": {
       "rel_dir": "ga/b43-gauss-wantzel-odd-polygons-count-le-100",
-      "sha256": "d12f4225e573c8f3a10e0d431584adb7440b162f813d01641b18fe60a471a84b",
+      "sha256": "b5e513957eae45f4ea393f042396fa88a36fdb1b9a83796185f0b01c226cc1fb",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -243697,17 +243697,17 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 103,
-      "source_kb": 8.22,
+      "line_count": 101,
+      "source_kb": 8.2,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 91 to 89 lines (4447 to 4368 bytes). Refactors CrowdSharp record #47725 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b34-gauss-wantzel-constructible-odd-sides-le-30": {
       "rel_dir": "ga/b34-gauss-wantzel-constructible-odd-sides-le-30",
-      "sha256": "2eb499e78b2d3d03041d0b9cff1470e67675f02ab50d1cc3c15321d71646fac9",
+      "sha256": "b00bb1c3e4bd03497c071a628042b39374ac9f8672d8a032c6d6bcda5310bfd3",
       "value_exact": "4",
       "value_float": 4.0,
       "value_display": "4",
@@ -243717,13 +243717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 152,
-      "source_kb": 9.57,
+      "line_count": 150,
+      "source_kb": 9.55,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
+      "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 140 to 138 lines (5825 to 5746 bytes). Refactors CrowdSharp record #47724 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b53-fermat-two-squares-primes": {
       "rel_dir": "fe/b53-fermat-two-squares-primes",
