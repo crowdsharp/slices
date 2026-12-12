@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:14:47Z",
-  "manifest_sha256": "1d60de3f5aa6ff41c30b73e7304d225b92fc214ee5083482c6f23dfa1c096bea",
+  "generated_at": "2026-12-12T00:15:19Z",
+  "manifest_sha256": "99fd85fab1c4a13562ff24889c7603651c490f6960c37a0b283c496fcfdb4d93",
   "slice_count": 12157,
   "summit_slice_count": 2,
   "slices": {
@@ -91127,23 +91127,23 @@
     },
     "b21-stieltjes-gamma5-width": {
       "rel_dir": "st/b21-stieltjes-gamma5-width",
-      "sha256": "44453a231fd453d806eb1eb678c918cfaafb3bd851ebb63506f02e1f32848b0e",
+      "sha256": "d4060205fed2f23d6f62496b97041536ed9c2e7ef497066820c7b9858d617284",
       "value_exact": "1/500000000000",
       "value_float": 2e-12,
-      "value_display": "1/500000000000",
+      "value_display": "2e-12 (1/500000000000)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 115,
-      "source_kb": 9.93,
+      "line_count": 107,
+      "source_kb": 9.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+      "notes": "Simplified reusable proof from 103 to 95 lines (6053 to 5731 bytes). Refactors CrowdSharp record #2969 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-stieltjes-gamma6-width": {
       "rel_dir": "st/b21-stieltjes-gamma6-width",
@@ -117227,7 +117227,7 @@
     },
     "b29-woodall-first-four-primes": {
       "rel_dir": "wo/b29-woodall-first-four-primes",
-      "sha256": "7a95ef531ce2ee2a92673b441a5323ef5d96552b1372f506041cfc7243eb6b34",
+      "sha256": "4edae53b91cf79387d1db7b6065d551f99cabfdaf235abf090cd36226df6dc0a",
       "value_exact": "30",
       "value_float": 30.0,
       "value_display": "30",
@@ -117237,13 +117237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 117,
-      "source_kb": 7.79,
+      "line_count": 85,
+      "source_kb": 6.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 105 to 73 lines (4045 to 3060 bytes). Refactors CrowdSharp record #46842 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b290-sum-sigma3-n10": {
       "rel_dir": "b2/b290-sum-sigma3-n10",
