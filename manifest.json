@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:35:22Z",
-  "manifest_sha256": "c6a5126b6ff9da49fc1b91e2b3b372e511b7057a95e3b2281e949b2fcfd5c537",
+  "generated_at": "2026-12-12T01:38:16Z",
+  "manifest_sha256": "cb799607b95356d3616809dce06249d5f725964211dab065c4e6934e1f8f9aec",
   "slice_count": 12241,
   "summit_slice_count": 2,
   "slices": {
@@ -128786,8 +128786,8 @@
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b34-discrepancy-c1-mathias-length-11": {
-      "rel_dir": "b3/b34-discrepancy-c1-mathias-length-11",
-      "sha256": "a73370b1c8918bb3c60bba1954f51b5356614a96f1315688fc856aca5bf35d23",
+      "rel_dir": "di/b34-discrepancy-c1-mathias-length-11",
+      "sha256": "2396df7e9b9b4910d25b12c43d8c73614133f961378c2a8bd12e579ed8bc669b",
       "value_exact": "11",
       "value_float": 11.0,
       "value_display": "11",
@@ -128797,13 +128797,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 131,
-      "source_kb": 10.02,
+      "line_count": 108,
+      "source_kb": 9.12,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Combines the verified length-eleven sign witness with the exact parity contradiction at length twelve."
+      "notes": "Simplified reusable proof from 119 to 96 lines (6244 to 5317 bytes). Refactors CrowdSharp record #29757 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b34-euler-catalan-x2-minus-y3-eq-1-unique": {
       "rel_dir": "eu/b34-euler-catalan-x2-minus-y3-eq-1-unique",
