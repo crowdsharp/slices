@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0576-cullen-woodall-primes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3140 to 3064 bytes). Refactors CrowdSharp record #4531 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c14ac9a0db578d33e07dd73a4bc841e6ea9fa0c23b5f70d3030476473d22fffb",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "25b75d8b59ec141e63d50dade315c24355ba7da936fccb194bcf7eb00b53d181",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

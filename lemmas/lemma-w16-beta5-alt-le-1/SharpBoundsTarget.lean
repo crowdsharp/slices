@@ -3,11 +3,9 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_w16_beta5_alt_le_1/ -/
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -22,13 +20,11 @@ private noncomputable def altTerm (k : ℕ) : ℝ :=
 
 private theorem altTerm_odd (m : ℕ) :
     altTerm (2 * m + 1) = -(1 / (2 * ((2 * m + 1 : ℕ) : ℝ) + 1) ^ 5) := by
-  unfold altTerm
-  simp [pow_succ, pow_mul, neg_div]
+  simp [altTerm, pow_succ, pow_mul, neg_div]
 
 private theorem altTerm_even (m : ℕ) :
     altTerm (2 * m) = 1 / (2 * ((2 * m : ℕ) : ℝ) + 1) ^ 5 := by
-  unfold altTerm
-  simp [pow_mul]
+  simp [altTerm, pow_mul]
 
 private theorem odd_partial_sum (m : ℕ) :
     ∑ k ∈ Finset.range (2 * m + 1), altTerm k ≤ 1 := by
@@ -45,7 +41,7 @@ private theorem odd_partial_sum (m : ℕ) :
     have hdiv := div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1)
       (by positivity : (0 : ℝ) < (2 * ((2 * m + 1 : ℕ) : ℝ) + 1) ^ 5)
       (pow_le_pow_left₀ (by positivity) hdenom 5)
-    linarith
+    linarith only [ih, hdiv]
 
 theorem target_lemma : lemma_w16_beta5_alt_le_1_spec := by
   intro n hn
@@ -57,7 +53,7 @@ theorem target_lemma : lemma_w16_beta5_alt_le_1_spec := by
     have ht : altTerm (2 * (n / 2 - 1) + 1) ≤ 0 := by
       rw [altTerm_odd, neg_nonpos]
       positivity
-    linarith
+    linarith only [hu, ht]
   · have hn' : n = 2 * (n / 2) + 1 := by omega
     exact hn'.symm ▸ odd_partial_sum (n / 2)
 

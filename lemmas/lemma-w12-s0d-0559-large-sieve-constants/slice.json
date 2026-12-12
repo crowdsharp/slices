@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0559-large-sieve-constants",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3141 to 3065 bytes). Refactors CrowdSharp record #4133 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "39b9a9f8820496e6f9bc978205bd2a035d9a2b3915bae34bd7932b34d08d57ee",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "8e4cc347284a889dd417e399b6d883cc1def8b6ae8b85b826ad04629e7cdd6d3",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

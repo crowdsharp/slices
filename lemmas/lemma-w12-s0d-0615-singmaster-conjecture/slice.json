@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0615-singmaster-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3152 to 3076 bytes). Refactors CrowdSharp record #4374 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ebab0fcf99b78ffc934225aef2f7b3e13afe66e314cc20b4a1224ee3c0fa23d7",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d327277edb7c27d64aae28753073e39afe2ed5f2b830cb6a68d0d95b5c878c68",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
