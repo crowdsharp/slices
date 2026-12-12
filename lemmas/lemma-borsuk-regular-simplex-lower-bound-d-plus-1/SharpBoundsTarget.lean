@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 
@@ -44,14 +42,7 @@ theorem target_lemma : lemma_borsuk_regular_simplex_lower_bound_d_plus_1_spec :=
       (norm_num [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_succ]
        nlinarith only [ha, hb])
   · intro k part hk
-    by_contra! h
-    have hi : Function.Injective part := by
-      intro i j e
-      by_contra hn
-      exact h i j hn e
-    have hcard := Fintype.card_le_of_injective part hi
-    simp only [Fintype.card_fin] at hcard
-    omega
+    exact Fintype.exists_ne_map_eq_of_card_lt part (by simpa only [Fintype.card_fin] using Nat.lt_succ_of_le hk)
 
 end CrowdSharp.Lemmas
 
