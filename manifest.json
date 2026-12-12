@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:38:58Z",
-  "manifest_sha256": "6df34c9b0bde8f2607ce7824091d84e9c32a9c34eaad324a995a498eeb8fd118",
-  "slice_count": 12313,
+  "generated_at": "2026-12-12T02:40:55Z",
+  "manifest_sha256": "ca60469f9a5b5901a197452d900086da15342c833507ff5015db00dd6dfeeed5",
+  "slice_count": 12314,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246264,6 +246264,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Certifies the exact Hasse coefficient for the locked affine solution-pair count. Adapted from Apache 2.0 Wave-7 Formalization HasseWeilBound.lean (https://mathematics.distributed.systems/proofs/open-elliptic-curves-hasse-weil-finite-fields/HasseWeilBound.lean), with the projective-to-affine count and pinned Lean 4.36.0 port. The audit lists propext, Classical.choice, and Quot.sound."
+    },
+    "b51-alon-boppana-d3-const": {
+      "rel_dir": "al/b51-alon-boppana-d3-const",
+      "sha256": "bab19bc8436ca070b43b2e12203614627c33e95a19e772c98af74971cb08a452",
+      "value_exact": "282842712474619/100000000000000",
+      "value_float": 2.82842712474619,
+      "value_display": "2.82843",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 435,
+      "source_kb": 22.55,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Alon–Boppana for arbitrary finite 3-regular simple graphs, allowing disconnected graphs. A nonnegative radial profile on each of two distant balls gives a Rayleigh witness. The mean-zero combination is normalized and the asymptotic coefficient is approximated from below by the submitted exact rational. Lean 4.36.0 standard axioms only."
     }
   },
   "summit_slices": {
