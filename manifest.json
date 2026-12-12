@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-11T23:59:10Z",
-  "manifest_sha256": "08ced4b39faaa06102cbb1dec6d6af3e705b297288d5e26751f183563cebf1b9",
+  "generated_at": "2026-12-12T00:00:03Z",
+  "manifest_sha256": "5785f6698c28a1572c69e1b82a7dde82379f95d5623c117c672c19cb38868402",
   "slice_count": 12139,
   "summit_slice_count": 2,
   "slices": {
@@ -150727,23 +150727,23 @@
     },
     "b39-aliquot-expansion-ratio-max-le-200": {
       "rel_dir": "al/b39-aliquot-expansion-ratio-max-le-200",
-      "sha256": "f1773d9812b077c0fc6ed4095d2000c42115125b60ccb524255d4dc56001db9a",
+      "sha256": "53e4486ddb866a3d0f8c0eca7c78cd65e44f240668c585f914e6f1c04f4db34a",
       "value_exact": "61/30",
       "value_float": 2.033333333333333,
-      "value_display": "61/30",
+      "value_display": "2.03333 (61/30)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 125,
-      "source_kb": 8.02,
+      "line_count": 111,
+      "source_kb": 7.62,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-11",
       "git_commit": "",
-      "notes": "The paired-divisor scan from the minimum-pair proof verifies the integer inequality 30 s(n) ≤ 61 n throughout the finite interval."
+      "notes": "Simplified reusable proof from 113 to 99 lines (4196 to 3742 bytes). Refactors CrowdSharp record #28334 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-carmichael-3prime-count-le-100000-lower": {
       "rel_dir": "ca/b39-carmichael-3prime-count-le-100000-lower",
@@ -216207,7 +216207,7 @@
     },
     "vector-balancing-l2-existential-factor": {
       "rel_dir": "ve/vector-balancing-l2-existential-factor",
-      "sha256": "d04d56116e1992f0bcbc204a390a482f39d2871046bbfb1cb6aef099c93ea98b",
+      "sha256": "cd68bfc387e972d4ee204accca0cd73f8cf401878de2b4af8eedf04ff4d30665",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -216217,13 +216217,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 123,
-      "source_kb": 9.45,
+      "line_count": 120,
+      "source_kb": 9.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 111 to 108 lines (5738 to 5621 bytes). Refactors CrowdSharp record #30237 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "vickrey-second-price-regret": {
       "rel_dir": "vi/vickrey-second-price-regret",
