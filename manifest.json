@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:38:16Z",
-  "manifest_sha256": "cb799607b95356d3616809dce06249d5f725964211dab065c4e6934e1f8f9aec",
+  "generated_at": "2026-12-12T01:39:54Z",
+  "manifest_sha256": "854699bd15d0349a008857bcfe3796b811b9a8ccf4a97a7ca5ecf1c79127443a",
   "slice_count": 12241,
   "summit_slice_count": 2,
   "slices": {
@@ -122026,8 +122026,8 @@
       "notes": "Certifies the explicit rational endpoints from the CrowdSharp bracket catalogue."
     },
     "b32-mertens-exact-value-m100": {
-      "rel_dir": "b3/b32-mertens-exact-value-m100",
-      "sha256": "6a3af97651297f183e9f902ff48928058d7408687f88bd0cb20ba10ec853f463",
+      "rel_dir": "me/b32-mertens-exact-value-m100",
+      "sha256": "00016755d0fdc18fa74a3af0194c2812f1d3e3515a6d6e3d9500109cede44474",
       "value_exact": "1",
       "value_float": 1.0,
       "value_display": "1",
@@ -122037,13 +122037,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 104,
-      "source_kb": 7.46,
+      "line_count": 95,
+      "source_kb": 7.29,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Evaluate an exact Möbius recurrence, proved equal to the locked finite sum."
+      "notes": "Simplified reusable proof from 92 to 83 lines (3661 to 3450 bytes). Refactors CrowdSharp record #30039 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b32-mertens-reciprocal-sum-le-100": {
       "rel_dir": "me/b32-mertens-reciprocal-sum-le-100",
