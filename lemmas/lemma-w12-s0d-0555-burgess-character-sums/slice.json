@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0555-burgess-character-sums",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3066 to 3063 bytes). Refactors CrowdSharp record #4283 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "da71463c25690eeef40b97335b7599bcccddd132f5d8dde6b2f4401639ecb850",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "0f536d428ee2e05c2635f52601f7b1718264aed14b50e39da8c7f5f90a6dccf6",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

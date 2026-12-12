@@ -53,9 +53,8 @@ def w11_s0c_1244_spec : Prop :=
 
 theorem target_lemma : w11_s0c_1244_spec := by
   intro n w x θ hw
-  have h := congrArg (fun v : ℝ => (41/30 : ℝ) * v)
-    (crowdsharp_weighted_square_loss Finset.univ w x θ hw)
-  simpa only [mul_add] using h
+  simpa only [mul_add] using
+    congrArg (fun v : ℝ => (41/30 : ℝ) * v) (crowdsharp_weighted_square_loss Finset.univ w x θ hw)
 
 end CrowdSharp.Lemmas
 

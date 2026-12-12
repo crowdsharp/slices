@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1244-mcdiarmid-bounded-differences",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 63 to 62 lines (2972 to 2895 bytes). Refactors CrowdSharp record #4925 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8c5cdff888a9118ad71fbe8680e378379b82936372b3984ee1a695e23b659ae9",
+  "proof_sha256": "11d84ff972de63118f4247eb280dd01fb1593f49783ce1d204cc98f1c1919eb2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

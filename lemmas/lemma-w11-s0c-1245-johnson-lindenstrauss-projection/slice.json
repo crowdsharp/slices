@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1245-johnson-lindenstrauss-projection",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 63 to 62 lines (2984 to 2907 bytes). Refactors CrowdSharp record #4924 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3ba72e24b0790852040ee5b7b0947ab20bfff5e039cd3aec25c56712df0f6d08",
+  "proof_sha256": "b7658db3c1ec2cb98ec3f09e770888a1818b3ad37f75d28a40ebb5cca164f77b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

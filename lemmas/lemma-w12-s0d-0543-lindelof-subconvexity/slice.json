@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0543-lindelof-subconvexity",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3071 to 3061 bytes). Refactors CrowdSharp record #4282 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "61f30fd290e66bcecf95f7ba7a9e47d459e52aba1ef9be8ff0aeae13478348d0",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "755df2fa52b6c0293db65c8bd431fd35cd61fc33e762ca5c30df6c53bf6773a9",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
