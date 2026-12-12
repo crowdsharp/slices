@@ -4,9 +4,8 @@
    Required Export:  theorem target_lemma : w10_s0b_1169_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w10-s0b-1169-factorial-primes-infinitude`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w10-s0b-1169-factorial-primes-infinitude/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /-!
   CrowdSharp Wildcard Donor `affine-weight-finite-cauchy` (verified_donor, reused 3x)
@@ -61,12 +60,11 @@ def w10_s0b_1169_spec : Prop :=
 
 theorem target_lemma : w10_s0b_1169_spec := by
   intro n a
-  have h := crowdsharp_weighted_cauchy_affine Finset.univ (fun _ : Fin n => 0)
-    (fun i => a i + 7) 0 1 (by norm_num) (by norm_num) (by intros; norm_num)
-  have h' : (∑ i : Fin n, (a i + 7)) ^ 2 ≤
-      (n : ℝ) * (∑ i : Fin n, (a i + 7) ^ 2) := by
-    simpa [mul_comm] using h
-  simpa only [mul_assoc] using mul_le_mul_of_nonneg_left h' (by norm_num : (0 : ℝ) ≤ 22)
+  rw [mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by norm_num : (0 : ℝ) ≤ 22)
+  simpa only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, mul_one] using
+    (Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) Finset.univ (fun _ : Fin n => 1) (fun i => a i + 7))
 
 end CrowdSharp.Lemmas
 
