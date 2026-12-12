@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:44:04Z",
-  "manifest_sha256": "4c56f3cef57dc6fd6bfe6f246f42e78e7a4bedc34d0c7542259dc14c4625527d",
-  "slice_count": 12359,
+  "generated_at": "2026-12-12T03:47:38Z",
+  "manifest_sha256": "926846aace34f2c023896563f153fcf61491373438c2baf0b50f691cbe004d6d",
+  "slice_count": 12363,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247184,6 +247184,86 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Use the finite configuration theorem after verifying the determinant characterization of equal lines and nondegeneracy from the given noncollinear triple."
+    },
+    "b76-jung-theorem-2d": {
+      "rel_dir": "ju/b76-jung-theorem-2d",
+      "sha256": "9fdf2dd997504e1fda4525fe1453a8a597475dac9321eaa24547db416377bae1",
+      "value_exact": "115470053837925153/200000000000000000",
+      "value_float": 0.5773502691896257,
+      "value_display": "0.577350269189625765",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.25,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b76-jung-theorem-3d": {
+      "rel_dir": "ju/b76-jung-theorem-3d",
+      "sha256": "a6707d277ceaddc9e870b42be05cccea44e5780ae07aa9757983e19be83e1bd9",
+      "value_exact": "24494897427831781/40000000000000000",
+      "value_float": 0.6123724356957945,
+      "value_display": "0.612372435695794525",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.25,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b76-unit-ball-vol-4d": {
+      "rel_dir": "un/b76-unit-ball-vol-4d",
+      "sha256": "78c2153e88da32524756c84cbb8705555a8847085a59197332e00d5df52cd961",
+      "value_exact": "4934802200544679309/1000000000000000000",
+      "value_float": 4.934802200544679,
+      "value_display": "4.934802200544679309",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.32,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b76-brunn-minkowski-2d-balls": {
+      "rel_dir": "br/b76-brunn-minkowski-2d-balls",
+      "sha256": "05de3bcef6c1ab6f23a551d74decfd91933fc215d48dc6d17529bb17bbe687ed",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.46,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
     }
   },
   "summit_slices": {
