@@ -1,16 +1,16 @@
 {
   "slug": "lemma-gallagher-sobolev-inequality",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 106 to 101 lines (6153 to 5965 bytes). Refactors CrowdSharp record #1894 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1cb9f0bb848939fa615b4dcf3dbad2a1ca34edf77b5e05d945a92b555b93d7ff",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0d753b4fb6e2382c0c5907ce46dd8f771dc21867499b271d9aae9c36f71e109c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

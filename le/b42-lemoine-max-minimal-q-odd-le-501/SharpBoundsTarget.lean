@@ -7,7 +7,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum
 
 open Classical
