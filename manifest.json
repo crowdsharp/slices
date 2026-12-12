@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T04:16:31Z",
-  "manifest_sha256": "069a70dbceee2dbe5b7caabf97238f0350f7ea6d97e19aa78771dc62b6fa04e3",
-  "slice_count": 12385,
+  "generated_at": "2026-12-12T04:21:12Z",
+  "manifest_sha256": "ebf705f68bcd5f46a0aef5845a6b74626125c906b5bb25425268ab1f267c313a",
+  "slice_count": 12402,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -247699,6 +247699,346 @@
       "lean_file_count": 2,
       "line_count": 45,
       "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b65-quicksort-expected-h10": {
+      "rel_dir": "qu/b65-quicksort-expected-h10",
+      "sha256": "4a531b8976ec908660d11800630f3641f3466b5eeb327bab5c2aed428d378a85",
+      "value_exact": "30791/1260",
+      "value_float": 24.437301587301587,
+      "value_display": "24.43730 (30791/1260)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 4.68,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 30791/1260 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b65-3sat-first-moment-threshold": {
+      "rel_dir": "3s/b65-3sat-first-moment-threshold",
+      "sha256": "da5effcd14a7f503ee274966e53e8caf99f08e706f7ff033e870e9d523e90ff4",
+      "value_exact": "324430816855277/62500000000000",
+      "value_float": 5.190893069684432,
+      "value_display": "5.19089",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 63,
+      "source_kb": 5.84,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 324430816855277/62500000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b65-busy-beaver-bb3-21": {
+      "rel_dir": "bu/b65-busy-beaver-bb3-21",
+      "sha256": "62fe416c21a253853fb359843bcfa632761448cb1afae458440e36e333310545",
+      "value_exact": "21",
+      "value_float": 21.0,
+      "value_display": "21",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 57,
+      "source_kb": 5.72,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Kernel checks the known 3-state shift champion 1RB1RZ_1LB0RC_1LC1LA immediately before and at step 21, over the untouched locked transition system. The historical transition table is documented by bbchallenge."
+    },
+    "b65-busy-beaver-bb4-107": {
+      "rel_dir": "bu/b65-busy-beaver-bb4-107",
+      "sha256": "25132feb167d18ea031b7af8be60174a61d5b327c6c27a41b71607e92fa42afc",
+      "value_exact": "107",
+      "value_float": 107.0,
+      "value_display": "107",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.82,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Kernel checks the known 4-state shift champion 1RB1LB_1LA0LC_1RZ1LD_1RD0RA immediately before and at step 107, over the untouched locked transition system. The historical transition table is documented by bbchallenge."
+    },
+    "b65-pigeonhole-hash-collision": {
+      "rel_dir": "pi/b65-pigeonhole-hash-collision",
+      "sha256": "1286873500e925c0a1c0f53c0a8ec7b975aa801353f0a331ffb2c6292413d34c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b72-hensel-lift-sqrt2-mod343": {
+      "rel_dir": "he/b72-hensel-lift-sqrt2-mod343",
+      "sha256": "a85289a62d442d0998177418817748f9b3aff209ec05c6886773c4f1308498ba",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.91,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-ostrowski-product-12": {
+      "rel_dir": "os/b72-ostrowski-product-12",
+      "sha256": "8f3eda9ba945df6baf9b98415e7df981c5245205dcc26c318b3ca4df3b04cc5b",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.43,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-kummer-carry-p2": {
+      "rel_dir": "pa/b72-padic-kummer-carry-p2",
+      "sha256": "416e39f4e7035462be8362a2cf2afb570668fdefefa685b43ec8dd16260b7067",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.14,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-ultrametric-p3": {
+      "rel_dir": "pa/b72-padic-ultrametric-p3",
+      "sha256": "31458258760904fa2a17dd82409ed189013f1b2b233b2a97345470d73389ee83",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.3,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-ultrametric-p2": {
+      "rel_dir": "pa/b72-padic-ultrametric-p2",
+      "sha256": "87697fe865157bbc9ee69574c038ff2f267f7b13ab2ec2c2212f473502cd29af",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.36,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-ostrowski-product-30": {
+      "rel_dir": "os/b72-ostrowski-product-30",
+      "sha256": "58f27ded8ce0bc3e4252620f4229ecf4314b76aae7899a8a222c3fa0d04c25ed",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 50,
+      "source_kb": 5.62,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-fermat-little-p7": {
+      "rel_dir": "fe/b72-fermat-little-p7",
+      "sha256": "8f96b557d5632c0d04dd9bae6b7dde63e16cd8a1f28d66dd42322c457b50bfac",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.88,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-hensel-sq-mod25": {
+      "rel_dir": "he/b72-hensel-sq-mod25",
+      "sha256": "81bf458e8f7a18d723fb89efd75fc28b47604179b5aeca9cdacda4997a6dbe32",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 41,
+      "source_kb": 4.93,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-val-mult-p5": {
+      "rel_dir": "pa/b72-padic-val-mult-p5",
+      "sha256": "5aaa48ed37e5b77d8ac5c51cb2aeffefba35037ffe9b8ceb1d95fa14b5900ee3",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.08,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-val-fact-p5-bound": {
+      "rel_dir": "pa/b72-padic-val-fact-p5-bound",
+      "sha256": "7effefb634450dc1d5f3cb15877c54eeab84f18abf9cf9be632fccf0d6b3e196",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "0.25 (1/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-val-fact-p2-bound": {
+      "rel_dir": "pa/b72-padic-val-fact-p2-bound",
+      "sha256": "5396204a14366c45ac8ecb262cbf97b9c92c0fa222daddd2c5f77363e2a6ee69",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b72-padic-val-fact-p3-bound": {
+      "rel_dir": "pa/b72-padic-val-fact-p3-bound",
+      "sha256": "2cb1065d480d6b2d7e01e3d39d41f25899b877d45d425574f9c3f25fc14cbd45",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.22,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
