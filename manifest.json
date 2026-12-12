@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:39:54Z",
-  "manifest_sha256": "854699bd15d0349a008857bcfe3796b811b9a8ccf4a97a7ca5ecf1c79127443a",
+  "generated_at": "2026-12-12T01:41:26Z",
+  "manifest_sha256": "3869d94276ccb55813a4c94f56b8e9699017d94c81a72007840329afa7cf5a90",
   "slice_count": 12241,
   "summit_slice_count": 2,
   "slices": {
@@ -210547,23 +210547,23 @@
     },
     "kissing-number-dim5-delsarte-upper-cap": {
       "rel_dir": "ki/kissing-number-dim5-delsarte-upper-cap",
-      "sha256": "ab1c5b0b114797c784b490562aefd469cf3f96d013f164ae311a655ac29924e8",
-      "value_exact": "48",
-      "value_float": 48.0,
-      "value_display": "48",
+      "sha256": "520529fd40a87e0b101e32fe2d064d5cee02bc15b1ae0619edd60b9b46d4469b",
+      "value_exact": "46",
+      "value_float": 46.0,
+      "value_display": "46",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 195,
-      "source_kb": 11.63,
+      "line_count": 2046,
+      "source_kb": 107.37,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Exact Delsarte LP bound, adapted from pinetail-a and Leaps in Bounds (MIT) to CrowdSharp’s coordinate encoding. Original certificate: https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/kissing-number/kissing-number-5-upper-46.yml"
     },
     "klein-4flow-eulerian-double-cover-count": {
       "rel_dir": "kl/klein-4flow-eulerian-double-cover-count",
