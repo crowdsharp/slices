@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:08:08Z",
-  "manifest_sha256": "886e5780b56c698165175913d0d0773ffaf80256c21b6051ff46f9a758b11df3",
-  "slice_count": 12147,
+  "generated_at": "2026-12-12T00:11:28Z",
+  "manifest_sha256": "361613062d1d67d33c4e9869a216f488f7f2f03a5a2cfd16cd5cceb5e61655eb",
+  "slice_count": 12152,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -122107,7 +122107,7 @@
     },
     "b32-primorial-prime-p-plus-1-witness": {
       "rel_dir": "pr/b32-primorial-prime-p-plus-1-witness",
-      "sha256": "9c09bb47a711092e6324a5c14caf547eedca8870f3cc2b8583005a75dc58c8f6",
+      "sha256": "2a9c96b34f5eaa0d1b1c38c31898e6904be8d4bdef0963b6e0e367e52d105236",
       "value_exact": "36",
       "value_float": 36.0,
       "value_display": "36",
@@ -122117,13 +122117,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 130,
-      "source_kb": 8.41,
+      "line_count": 127,
+      "source_kb": 8.37,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 118 to 115 lines (4672 to 4541 bytes). Refactors CrowdSharp record #47134 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b32-quadratic-l1-chi3-exact-pi3sqrt3": {
       "rel_dir": "qu/b32-quadratic-l1-chi3-exact-pi3sqrt3",
@@ -151106,8 +151106,8 @@
       "notes": "Simplified reusable constant proof from 11682 to 10725 UTF-8 bytes"
     },
     "b39-lemoine-multiplicity-floor-odd-25-to-501": {
-      "rel_dir": "b3/b39-lemoine-multiplicity-floor-odd-25-to-501",
-      "sha256": "c2c7227a474e151e173f7c9250dba89113719ae55444756a6a0178ce67f4dba2",
+      "rel_dir": "le/b39-lemoine-multiplicity-floor-odd-25-to-501",
+      "sha256": "cd96fc8f9b4b57d23a68c748687bd58749633bceb45ec2885aa9f8ccde442258",
       "value_exact": "2",
       "value_float": 2.0,
       "value_display": "2",
@@ -151117,13 +151117,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 117,
+      "line_count": 116,
       "source_kb": 8.51,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Check two distinct prime witnesses for every odd input from 25 through 501."
+      "notes": "Simplified reusable proof from 105 to 104 lines (4709 to 4677 bytes). Refactors CrowdSharp record #30191 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b39-lemoine-singular-euler-prefix-29-lower": {
       "rel_dir": "b3/b39-lemoine-singular-euler-prefix-29-lower",
@@ -160667,7 +160667,7 @@
     },
     "b46-brun-twin-prime-reciprocal-prefix-le-5000-lower": {
       "rel_dir": "br/b46-brun-twin-prime-reciprocal-prefix-le-5000-lower",
-      "sha256": "f773f3751793496b730bd90f515487a526c1dfd232fe503a459994f6ee0cc6d1",
+      "sha256": "3014180482531135af114988b40547a5d5bf46283ddd870a3b0549a989b85892",
       "value_exact": "31867901336547222662133040384444576952929240740169622622296053057981345870525318336826257081540708225693329917343733657320690884004432705450656703363127557340559241379585746071729568007852745674664156567337312406372978715634049404528508021459798502866014804703917777193853209447130260141756218463171483579606609828087974585412140450192632030539460864810062725995615565710272416953275349944611186869968524749435301993047802556704148672075065934951108010635766165006754400327977853226488354158089050994905878655003488046557875378263646901333259733129242109791875060626396187203013311249541834524093481448320955114273620220194249304651440279024735099589943352395039687607598691228523738884541053671448992247177848167131105265700055331512062066406162798601583322304550019953515811678244/19983188007113948229675065206374331459950467195503685397150742371089009085016844922231803057361315185326782005783521278770828682435199095733155263543429396502474644885961291647687163579946602845041238888804225229548225684416770601696615116948074850656337531321839610795121328596391882624699605392251569703251549586730010189871570841970985063007586903204618788843024988584689286633538981281974003003048854322927105461259680036123203305946837864197826956436104840822536106610255756628389927454550529123654032934276885887869127841981878946142639569474927539495434527133826694742067613435274695381097948259763767715572963110019644539760313723236082524597459031169940931992562434264823870124414688422432907772262425309584005213780007391513667274018978631871855185908451334889264763750985",
       "value_float": 1.5947356010063238,
       "value_display": "1.594735601006323723550",
@@ -160677,13 +160677,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 122,
-      "source_kb": 12.36,
+      "line_count": 119,
+      "source_kb": 12.35,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Simplified reusable proof from 105 to 110 lines (7800 to 7018 bytes). Refactors CrowdSharp record #47287 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
+      "notes": "Simplified reusable proof from 110 to 107 lines (7018 to 7009 bytes). Refactors CrowdSharp record #47642 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b46-chebyshev-mod5-nonresidue-lead-primes-le-1000": {
       "rel_dir": "b4/b46-chebyshev-mod5-nonresidue-lead-primes-le-1000",
@@ -240487,7 +240487,7 @@
     },
     "b30-erdos-straus-verified-prefix-100": {
       "rel_dir": "er/b30-erdos-straus-verified-prefix-100",
-      "sha256": "c3d3108bdab25eed5bc02f9b3bb07b456d8e29fa9bbe0f3bb821a2861f18d711",
+      "sha256": "cf6ea0d79557f7c0a11a86320f17fda0daacd666238568f8981d2021877db67c",
       "value_exact": "10000",
       "value_float": 10000.0,
       "value_display": "10000",
@@ -240497,13 +240497,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 483,
-      "source_kb": 29.02,
+      "line_count": 352,
+      "source_kb": 23.86,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Five symbolic formulas cover all but one residue modulo 24. Finite integer certificates cover every remaining input through 10000."
+      "notes": "Simplified reusable proof from 471 to 340 lines (25709 to 20394 bytes). Refactors CrowdSharp record #47383 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b23-erdos-straus-mordell-mod840": {
       "rel_dir": "er/b23-erdos-straus-mordell-mod840",
@@ -242944,6 +242944,106 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b82-polya-3d-return-prob": {
+      "rel_dir": "po/b82-polya-3d-return-prob",
+      "sha256": "0370c28e7fb1bcc7824f1a74676c90422d462c9e43753f170a6b88462ff8a474",
+      "value_exact": "1290965147879/3790965147879",
+      "value_float": 0.34053732955083477,
+      "value_display": "0.34054",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4606,
+      "source_kb": 226.28,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Adapts the Apache-2.0 Watson integral certificate by the U1 formalization authors (arXiv:2611.00393, Zenodo 24628711, a187a42). Added a Fubini and cosine-reflection proof identifying the locked full-period integral as six times the archived Green function, then transferred the exact rational lower endpoint. Source attribution and license are included."
+    },
+    "b53-liouville-sqrt2-const": {
+      "rel_dir": "li/b53-liouville-sqrt2-const",
+      "sha256": "c4eb94486e72d2433ae540a07411ddcd19c0fe93fad52c24d2bac50a98be0785",
+      "value_exact": "68629/200000",
+      "value_float": 0.343145,
+      "value_display": "0.34314 (343145/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 122,
+      "source_kb": 8.36,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b53-liouville-sqrt3-const": {
+      "rel_dir": "li/b53-liouville-sqrt3-const",
+      "sha256": "b68c06b2397721dfff2b2657603d4959e806619ada418ca620e7b11bed070cd1",
+      "value_exact": "267949/1000000",
+      "value_float": 0.267949,
+      "value_display": "0.26795 (267949/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 122,
+      "source_kb": 8.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b53-liouville-phi-const": {
+      "rel_dir": "li/b53-liouville-phi-const",
+      "sha256": "7a6f4880e24c8a2980feb3701d61a01eb1082fc7fe5f569103a148c899819c1b",
+      "value_exact": "190983/500000",
+      "value_float": 0.381966,
+      "value_display": "0.38197 (381966/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 126,
+      "source_kb": 8.57,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b52-borsuk-d3-exact": {
+      "rel_dir": "bo/b52-borsuk-d3-exact",
+      "sha256": "5c38c7bb88018fe98e455ab991c71e2022962fd46ff97add85ad698da66800ba",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 2415,
+      "source_kb": 136.21,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Adapted the Apache-2.0 formal Borsuk geometry proof by the Formal Conjectures authors (mo271/formal-conjectures commit 07a6d25f07ba0e16a916be14e9830c36cfcb9777). The single-file v4.36.0 port converts the four sets of smaller diameter to the locked point-index coloring. Original attribution and the license are included in the source."
     }
   },
   "summit_slices": {
