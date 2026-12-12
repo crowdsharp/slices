@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:40:55Z",
-  "manifest_sha256": "ca60469f9a5b5901a197452d900086da15342c833507ff5015db00dd6dfeeed5",
-  "slice_count": 12314,
+  "generated_at": "2026-12-12T02:41:35Z",
+  "manifest_sha256": "a0fa89c1a4da6c6faae68c70a18d8a950a9e6486e4704002ebdb7958c927791d",
+  "slice_count": 12315,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246284,6 +246284,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Alon–Boppana for arbitrary finite 3-regular simple graphs, allowing disconnected graphs. A nonnegative radial profile on each of two distant balls gives a Rayleigh witness. The mean-zero combination is normalized and the asymptotic coefficient is approximated from below by the submitted exact rational. Lean 4.36.0 standard axioms only."
+    },
+    "b51-alon-boppana-d4-const": {
+      "rel_dir": "al/b51-alon-boppana-d4-const",
+      "sha256": "9670227b82ce71263169eab53d7e5cd76443e51b2d5a8faefc1068a0bd8352ce",
+      "value_exact": "1732050807568877/500000000000000",
+      "value_float": 3.464101615137754,
+      "value_display": "3.46410",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 435,
+      "source_kb": 22.55,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Alon–Boppana for arbitrary finite 4-regular simple graphs, allowing disconnected graphs. A nonnegative radial profile on each of two distant balls gives a Rayleigh witness. The mean-zero combination is normalized and the asymptotic coefficient is approximated from below by the submitted exact rational. Lean 4.36.0 standard axioms only."
     }
   },
   "summit_slices": {
