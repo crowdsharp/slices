@@ -50,7 +50,7 @@ private theorem embedTree {W : Type} [Fintype W] [Nonempty W] (G : SimpleGraph W
         have := deg (f P)
         omega
       obtain ⟨w,hw,hout⟩ := Finset.exists_mem_notMem_of_card_lt_card cardlt
-      have adj : G.Adj (f P) w := (G.mem_neighborFinset _ _).mp hw
+      have adj := (G.mem_neighborFinset _ _).mp hw
       have fresh (u : S) : w ≠ f u := by
         rintro rfl
         exact hout (Finset.mem_erase.mpr ⟨adj.ne.symm,hfu u⟩)
@@ -60,14 +60,14 @@ private theorem embedTree {W : Type} [Fintype W] [Nonempty W] (G : SimpleGraph W
       have atp : F p = f P := off p hp.ne.symm
       refine ⟨F, ?_, ?_⟩
       · intro x y he
-        by_cases hx : x=v
-        · subst x
-          by_contra hy
-          exact fresh ⟨y,Ne.symm hy⟩ (atv.symm.trans (he.trans (off _ (Ne.symm hy))))
-        · by_cases hy : y=v
-          · subst y
-            exact (fresh ⟨x,hx⟩ ((off _ hx).symm.trans (he.trans atv)).symm).elim
-          · exact congrArg Subtype.val (fi ((off _ hx).symm.trans (he.trans (off _ hy))))
+        by_cases hx : x = v <;> by_cases hy : y = v
+        · exact hx.trans hy.symm
+        · rw [hx, atv, off y hy] at he
+          exact (fresh ⟨y, hy⟩ he).elim
+        · rw [hy, atv, off x hx] at he
+          exact (fresh ⟨x, hx⟩ he.symm).elim
+        · rw [off x hx, off y hy] at he
+          exact congrArg Subtype.val (fi he)
       · intro x y e
         by_cases hx : x=v
         · subst x

@@ -1,12 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Real.Archimedean
 namespace SharpBounds
 

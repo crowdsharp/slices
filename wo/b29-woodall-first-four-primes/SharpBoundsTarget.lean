@@ -1,11 +1,6 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Primality.Lucas
 
 /- @donor: lucas-prime-factor-list-certificate | Certifies primality from a list of prime factors of p-1 and modular powers. -/
 namespace PrimeFactorCertificate
@@ -61,40 +56,13 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   ∃ n : ℕ, 2 ≤ n ∧ C ≤ (n : ℝ) ∧ Nat.Prime (n * 2 ^ n - 1)
 
-private theorem prime2 : Nat.Prime 2 := by norm_num
-
-private theorem prime7 : Nat.Prime 7 := by norm_num
-
-private theorem prime41057 : Nat.Prime 41057 := by norm_num
-
-private theorem prime56041 : Nat.Prime 56041 := by norm_num
-
 private theorem prime32212254719 : Nat.Prime 32212254719 := by
-  refine PrimeFactorCertificate.certify 32212254719 7 [2, 7, 41057, 56041] rfl ?_ ?_ ?_
-  · intro q hq
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl
-    · exact prime2
-    · exact prime7
-    · exact prime41057
-    · exact prime56041
-  · change (7 : ZMod 32212254719) ^ 32212254718 = 1
-    reduce_mod_char
-  · intro q hq
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl
-    · change (7 : ZMod 32212254719) ^ 16106127359 ≠ 1
-      reduce_mod_char
-      decide
-    · change (7 : ZMod 32212254719) ^ 4601750674 ≠ 1
-      reduce_mod_char
-      decide
-    · change (7 : ZMod 32212254719) ^ 784574 ≠ 1
-      reduce_mod_char
-      decide
-    · change (7 : ZMod 32212254719) ^ 574798 ≠ 1
-      reduce_mod_char
-      decide
+  apply Mathlib.Tactic.Primality.prime_of_lucasCheck (a := 7)
+    (factorization := [(2, 1), (7, 1), (41057, 1), (56041, 1)])
+  · intro f hf
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
+    rcases hf with rfl | rfl | rfl | rfl <;> norm_num
+  · decide +kernel
 
 theorem target_bound : target_pred (30) := by
   exact ⟨30, by decide, by norm_num, prime32212254719⟩
