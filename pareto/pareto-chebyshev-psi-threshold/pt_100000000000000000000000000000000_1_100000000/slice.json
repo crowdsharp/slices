@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-chebyshev-psi-threshold",
+  "item_kind": "pareto",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "100000000000000000000000000000000,1/100000000",
+  "value_display": "(100000000000000000000000000000000, 1/100000000)",
+  "notes": "A standalone unconditional Chebyshev psi bound at a far-tail Pareto point. The cubic-log theta estimate is adapted from the Fiori-Kadiri-Swidinsky slice contributed by albenweeks. The prime-power remainder is bounded separately, and the exact target passes the standard-axiom audit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "654c9ba4c8b437f740113d8176b7826b17d6be723dc7b6a5f51cd89087aca957",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "100000000000000000000000000000000",
+  "y_exact": "1/100000000"
+}

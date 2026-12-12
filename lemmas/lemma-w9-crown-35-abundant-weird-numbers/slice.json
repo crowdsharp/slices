@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-crown-35-abundant-weird-numbers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3149 to 3099 bytes). Refactors CrowdSharp record #4292 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cc28c9507a8a21fe4a3d05381a9c057a3b3639a0ff081cc55f552584a68beb3d",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "43e95b52f948d1cc85cabe484bd4750452b57d6b80b75de9d0f5bdc8f46800a8",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1182-agoh-bernoulli-primality-equivalence",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3521 to 3322 bytes). Refactors CrowdSharp record #4772 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2916f92e414d44068bf24a219acaf681478f88811e2fc629dc8aeef958dfaf17",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "cc60d94a668fd2294c3b7c549c043e5f927a941bddd7d5eafb3fdda505b32af9",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

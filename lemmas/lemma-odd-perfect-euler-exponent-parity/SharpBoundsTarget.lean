@@ -1,6 +1,4 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
@@ -25,24 +23,14 @@ private theorem geomStep (p a : ℕ) :
 private theorem geomModStep (p a m : ℕ) :
     (∑ j ∈ Finset.range ((a+1)+1), p^j)%m =
       (1%m+(p%m)*((∑ j ∈ Finset.range (a+1), p^j)%m))%m := by
-  rw [geomStep]
-  let S := ∑ j ∈ Finset.range (a+1), p^j
-  calc
-    (1+p*S)%m = (1%m+(p*S)%m)%m := Nat.add_mod _ _ _
-    _ = (1%m+((p%m)*(S%m))%m)%m := by rw [Nat.mul_mod]
-    _ = _ := by
-      have h := Nat.add_mod (1%m) ((p%m)*(S%m)) m
-      simpa only [Nat.mod_mod] using h.symm
+  rw [geomStep, Nat.add_mod 1, Nat.mul_mod p, Nat.add_mod_mod]
 
 private theorem geomResidueOne (p m : ℕ) (hm : 1 < m) (hp : p%m=1) (a : ℕ) :
     (∑ j ∈ Finset.range (a+1), p^j)%m = (a+1)%m := by
   induction a with
   | zero => simp
   | succ a ih =>
-    rw [geomModStep,hp,ih,one_mul,Nat.mod_eq_of_lt hm]
-    have h := Nat.add_mod 1 (a+1) m
-    rw [Nat.mod_eq_of_lt hm] at h
-    exact h.symm.trans (congrArg (fun n : ℕ => n%m) (by omega))
+    rw [geomModStep, hp, ih, one_mul, Nat.mod_eq_of_lt hm, Nat.add_mod_mod, Nat.add_comm 1]
 
 private theorem geomResidueNegFour (p : ℕ) (hp : p%4=3) (a : ℕ) :
     (∑ j ∈ Finset.range (a+1),p^j)%4 = (a+1)%2 := by
@@ -51,7 +39,7 @@ private theorem geomResidueNegFour (p : ℕ) (hp : p%4=3) (a : ℕ) :
   | succ a ih =>
     rw [geomModStep,hp,ih]
     rcases (show (a+1)%2=0 ∨ (a+1)%2=1 by omega) with h | h <;>
-      rw [h] <;> norm_num <;> omega
+      rw [h] <;> omega
 
 theorem target_lemma : lemma_odd_perfect_euler_exponent_parity_spec := by
   intro p a hp

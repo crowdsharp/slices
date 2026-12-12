@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-0054-distinct-prime-factors",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 69 to 68 lines (3159 to 3109 bytes). Refactors CrowdSharp record #4294 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b6861645f95298f21a0a4e6e255bf497cdcabd227333d84fb2c41f035595ddcb",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d269dc0d9158c14682bb937825493f963413a66f1585afeffb6c6fb7e4de9df0",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
