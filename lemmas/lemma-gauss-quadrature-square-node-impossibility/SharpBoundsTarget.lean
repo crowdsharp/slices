@@ -1,9 +1,5 @@
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Data.Fintype.Fin
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

@@ -1,9 +1,7 @@
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.Linarith
 
 open Classical
 
@@ -155,136 +153,77 @@ private theorem rowBound {n p t : ℕ} (h : n ≤100000) (hs : Squarefree n)
 set_option maxRecDepth 4096 in
 private theorem primesLiteral : primes = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313] := rfl
 
-set_option maxRecDepth 4096 in
+section CertificateRows
+
+set_option maxRecDepth 4096
+
 private theorem row2 : rowCheck 2 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row3 : rowCheck 3 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row5 : rowCheck 5 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row7 : rowCheck 7 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row11 : rowCheck 11 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row13 : rowCheck 13 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row17 : rowCheck 17 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row19 : rowCheck 19 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row23 : rowCheck 23 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row29 : rowCheck 29 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row31 : rowCheck 31 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row37 : rowCheck 37 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row41 : rowCheck 41 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row43 : rowCheck 43 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row47 : rowCheck 47 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row53 : rowCheck 53 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row59 : rowCheck 59 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row61 : rowCheck 61 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row67 : rowCheck 67 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row71 : rowCheck 71 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row73 : rowCheck 73 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row79 : rowCheck 79 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row83 : rowCheck 83 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row89 : rowCheck 89 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row97 : rowCheck 97 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row101 : rowCheck 101 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row103 : rowCheck 103 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row107 : rowCheck 107 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row109 : rowCheck 109 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row113 : rowCheck 113 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row127 : rowCheck 127 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row131 : rowCheck 131 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row137 : rowCheck 137 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row139 : rowCheck 139 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row149 : rowCheck 149 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row151 : rowCheck 151 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row157 : rowCheck 157 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row163 : rowCheck 163 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row167 : rowCheck 167 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row173 : rowCheck 173 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row179 : rowCheck 179 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row181 : rowCheck 181 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row191 : rowCheck 191 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row193 : rowCheck 193 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row197 : rowCheck 197 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row199 : rowCheck 199 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row211 : rowCheck 211 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row223 : rowCheck 223 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row227 : rowCheck 227 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row229 : rowCheck 229 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row233 : rowCheck 233 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row239 : rowCheck 239 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row241 : rowCheck 241 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row251 : rowCheck 251 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row257 : rowCheck 257 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row263 : rowCheck 263 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row269 : rowCheck 269 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row271 : rowCheck 271 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row277 : rowCheck 277 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row281 : rowCheck 281 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row283 : rowCheck 283 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row293 : rowCheck 293 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row307 : rowCheck 307 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row311 : rowCheck 311 = true := rfl
-set_option maxRecDepth 4096 in
 private theorem row313 : rowCheck 313 = true := rfl
+
+end CertificateRows
 
 private theorem rowsChecked : primes.all rowCheck = true := by
   simp only [primesLiteral,List.all_cons,List.all_nil,Bool.true_and,

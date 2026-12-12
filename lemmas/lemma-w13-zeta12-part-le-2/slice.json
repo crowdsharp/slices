@@ -2,15 +2,15 @@
   "slug": "lemma-w13-zeta12-part-le-2",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-zeta12-part-le-2",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Proves the locked inequality for the finite zeta sum at exponent 12.",
+  "notes": "Simplified reusable proof from 57 to 55 lines (2418 to 2333 bytes). Refactors CrowdSharp record #675 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d2847d3542898e4d3941af580e6e8212d56f925a4225e9cb72e0fce46051644f",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "52bad14a0650ff7789def9dfe604a768b144c8187819fc07cd2101a7dd099618",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

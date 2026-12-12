@@ -2,15 +2,15 @@
   "slug": "lemma-w13-zeta9-part-le-2",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-zeta9-part-le-2",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Proves the locked inequality for the finite zeta sum at exponent 9.",
+  "notes": "Simplified reusable proof from 57 to 55 lines (2410 to 2325 bytes). Refactors CrowdSharp record #695 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2fe984192fa41de9da0a489c3e3867271a1bd6520f771a41ca6dfd54e5cbe0d8",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "3904a629ca1ca9bd97e6fcad69fa41fc6bad7df057f695dfa1f042c4be4179c9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }
