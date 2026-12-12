@@ -1,0 +1,17 @@
+{
+  "slug": "b68-gershgorin-2x2-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Use the eigenvector coordinate of greatest absolute value to pick the controlling row.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c677a712c87e7e1ad794fd8f81c696a76740b35c8abefc2070c96293c0c7dfc8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

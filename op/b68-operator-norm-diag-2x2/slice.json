@@ -1,0 +1,17 @@
+{
+  "slug": "b68-operator-norm-diag-2x2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Bound each squared diagonal entry by the square of their maximum absolute value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f4cc86ff1afaba3eef54a4c6dab21586fbcd90da6055d5918908677758cc1da0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

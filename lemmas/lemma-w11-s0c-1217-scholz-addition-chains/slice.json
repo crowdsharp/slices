@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1217-scholz-addition-chains",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3177 to 3101 bytes). Refactors CrowdSharp record #4371 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2d36dd1f5407c9449210b017b5fd6038411906b85e798c6cbd2b0ebc9146657f",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "265c3b85e954bbe7a8826cfae4f5735d17498da65b29461d3c61b2e2a32e66df",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

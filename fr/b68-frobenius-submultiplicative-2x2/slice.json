@@ -1,0 +1,17 @@
+{
+  "slug": "b68-frobenius-submultiplicative-2x2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Apply the two-coordinate Cauchy–Schwarz inequality to each matrix entry and factor the sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "56cfcc9db385347ddf648ec8adfd8d9b23b3febc5493a254fbb7ce973856c421",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

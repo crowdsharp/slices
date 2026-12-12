@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1162-markoff-uniqueness-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3278 to 3157 bytes). Refactors CrowdSharp record #4861 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0dfe5970e49346178ebaf5007d3b337d7d37d8e41de4b8065809ac49031f7020",
+  "proof_sha256": "d5cd6a5e8dac798ec206fb08fb49366574af9e3fda6a82fb1eb8b851667fb8a5",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

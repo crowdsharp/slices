@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1221-erdos-779-primorial-offset",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3185 to 3109 bytes). Refactors CrowdSharp record #4096 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0868c530754688304b57ee7faadc4e0d8dd2255c2859ad6ea5012bf10895e083",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "bf02cb2b5f3d6239852c6847412e52ac97f63421b05c919776520fb82bcc8977",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

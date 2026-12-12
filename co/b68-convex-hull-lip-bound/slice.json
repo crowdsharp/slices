@@ -1,0 +1,17 @@
+{
+  "slug": "b68-convex-hull-lip-bound",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Expand the squared norm of the convex combination and bound all three terms by the square of the larger radius.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48c618cd2b2990272634af50cca3be0a41ae189824734f2ffeecef8fe220d29d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

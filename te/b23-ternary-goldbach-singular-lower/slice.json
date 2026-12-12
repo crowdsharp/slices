@@ -1,0 +1,17 @@
+{
+  "slug": "b23-ternary-goldbach-singular-lower",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "132032129/100000000",
+  "value_display": "1.32032 (132032129/100000000)",
+  "notes": "Unconditional lower bound for the exact mixed Euler-product limit. A certified integer-rounded prefix through 144000 and a mod-6 telescoping tail bound give 1.32032129. Lean proves both limits directly by monotone convergence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "61b2680ea2aa7295fd63e7f2450e2078f8bac95a3e2d2377c177a0e7acf7190f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.32032129
+}
