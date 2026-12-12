@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0130-gilbreath-prime-differences",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3174 to 3096 bytes). Refactors CrowdSharp record #4858 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a6648816cee01e46316a554f090afbcda2e6431af4c35d503cdd0997a6d36244",
+  "proof_sha256": "117112ac6fd1d835021ef0d08e2d28c2a7e88bda646ed9a6733f21f4c5639b6f",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

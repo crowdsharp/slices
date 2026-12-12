@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0039-levi-hadwiger-illumination-high-d",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 64 lines (3169 to 3114 bytes). Refactors CrowdSharp record #4683 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5c177f727faf6dc441fcbf925894f17304fa30ff96773e14ee5d9414a2d0feda",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "54b716694fc5511f6077aee278c3605e197f41c9febc2b972db397b415738fa7",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
