@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:17:44Z",
-  "manifest_sha256": "8914f94fd58dbdf8cac1c1eb3f7a157ae060bdd67dc0023194b854ad2ad49580",
-  "slice_count": 12293,
+  "generated_at": "2026-12-12T02:19:23Z",
+  "manifest_sha256": "1c516beccff19075ee8a714aa234336b9d39fd6bc68c70eaad30aa52c2712e56",
+  "slice_count": 12299,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -245864,6 +245864,126 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-pell-fundamental-d3": {
+      "rel_dir": "pe/b69-pell-fundamental-d3",
+      "sha256": "c864f45aafaa34fae01ef6d8256eeca2c6fcf4d5d31d3d262f0fd6a75b5c75c4",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.44,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-freiman-doubling-ap": {
+      "rel_dir": "fr/b69-freiman-doubling-ap",
+      "sha256": "5466f964630d02e738e2fc2cca6b41a55062ef1aff7e6d3ff39cce5967613fd1",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 4.53,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-gauss-triangular-sum": {
+      "rel_dir": "ga/b69-gauss-triangular-sum",
+      "sha256": "03af2fc6dcbe871621196648ff4a6da60ae1d9502a49a40a3eefbb26f0bb38dc",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 4.94,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-pell-fundamental-d5": {
+      "rel_dir": "pe/b69-pell-fundamental-d5",
+      "sha256": "c97df36f542f9d3972d7c0f3a4e54664ffdeeafbf6766d3af46820b115fc2280",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.44,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-pythagorean-primitive-345": {
+      "rel_dir": "py/b69-pythagorean-primitive-345",
+      "sha256": "56a8bf8a06ad853e39dc77470656f4436b2b0a3a4e0b2bd1d1c0c4dea95f2217",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.5,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 12 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-sum-odd-squares": {
+      "rel_dir": "su/b69-sum-odd-squares",
+      "sha256": "dd88a82dbbc12a168ed38ec15d2ac17a06087c76fcd3be5a07c155d009c32a72",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 4.7,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
