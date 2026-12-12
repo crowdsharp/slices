@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:18:57Z",
-  "manifest_sha256": "7c619dce680b3daa4049d8c8c7636260fdec32ed41767171856eeddce601d148",
-  "slice_count": 12229,
+  "generated_at": "2026-12-12T01:23:25Z",
+  "manifest_sha256": "2ba0ed0116a0430f3b36bf84905d5607a17d0429ce9df4caa7ca8c6afdaad423",
+  "slice_count": 12236,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -146867,7 +146867,7 @@
     },
     "b38-sato-tate-second-moment-x3-minus-x-plus-1-p199": {
       "rel_dir": "sa/b38-sato-tate-second-moment-x3-minus-x-plus-1-p199",
-      "sha256": "d7e2083a7011bba161132abca8952796ab013c6f838d1f378f5d226f20a8f200",
+      "sha256": "8a76cccd7cd7100fb9eeebbfc1ef2a91746bc93cfb2c2e697fcdb665af23ae21",
       "value_exact": "138880807935038374535163622633995856374599750655634554024875265862102396233/146009730904742611058180960138798633342692624571700185979155580705024914015",
       "value_float": 0.9511750146683362,
       "value_display": "0.95118",
@@ -146877,13 +146877,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 108,
-      "source_kb": 9.15,
+      "line_count": 109,
+      "source_kb": 8.87,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Simplified reusable proof from 101 to 96 lines (5606 to 5157 bytes). Refactors CrowdSharp record #29784 by albenweeks. Verified with Lean v4.36.0 at trust zero."
+      "notes": "Simplified reusable proof from 96 to 97 lines (5157 to 4875 bytes). Refactors CrowdSharp record #47684 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-selfsimilar-chi3-discrepancy-2-max-len": {
       "rel_dir": "b3/b38-selfsimilar-chi3-discrepancy-2-max-len",
@@ -244579,6 +244579,146 @@
       "lean_file_count": 2,
       "line_count": 40,
       "source_kb": 4.94,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-ptolemy-inequality-r1": {
+      "rel_dir": "pt/b80-ptolemy-inequality-r1",
+      "sha256": "c7080f29e77f1285d81274e58a7a9c4872baeb22ce4f032e0318fd76fcf4a376",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 5.02,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-lipschitz-sin-const": {
+      "rel_dir": "li/b80-lipschitz-sin-const",
+      "sha256": "802e252689c19a65b93e2d5d86ef96fd492bd984c3fcb40d6f606fd3eea5d995",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 4.85,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-lipschitz-sqrt-ge1": {
+      "rel_dir": "li/b80-lipschitz-sqrt-ge1",
+      "sha256": "f930cb8e894709a5b13e104d893eab711bd176c220710692147c3a02033bc5e3",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 54,
+      "source_kb": 5.59,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-kirszbraun-extension-factor": {
+      "rel_dir": "ki/b80-kirszbraun-extension-factor",
+      "sha256": "6ecfe1762b03f7785695e8784f2c671cba431b7c55a6494bfe4c4b5147ddbec5",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 253,
+      "source_kb": 15.61,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lossless Kirszbraun extension. The finite ball intersection follows by maximizing a quadratic objective over simplex weights, comparing their weighted distance variances, and varying toward each vertex. Compactness gives the one-point extension for arbitrary subsets, and Zorn's lemma completes the extension."
+    },
+    "b80-hyperbolic-triangle-area": {
+      "rel_dir": "hy/b80-hyperbolic-triangle-area",
+      "sha256": "9f75dbf3f1b8b5a96ce9bd8b04788f82b20ac3e85bd25c50c39560294c90fd00",
+      "value_exact": "314159265358979323847/100000000000000000000",
+      "value_float": 3.141592653589793,
+      "value_display": "3.14159265358979323847",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 4.99,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-banach-mazur-l1-l2-r2": {
+      "rel_dir": "ba/b80-banach-mazur-l1-l2-r2",
+      "sha256": "5a5b3359a5483841155d2c05341421e18bc2bd2a6fa0d8305a11bd4e21559118",
+      "value_exact": "707106781187/500000000000",
+      "value_float": 1.414213562374,
+      "value_display": "1.414213562374",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 44,
+      "source_kb": 5.08,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b80-hamming-metric-triangle": {
+      "rel_dir": "ha/b80-hamming-metric-triangle",
+      "sha256": "96dfab54fbba2b43a30ef83a7856359a55630fe07016993db7f1dbe7ed4fce4a",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-12",
