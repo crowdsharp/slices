@@ -1,10 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
@@ -21,11 +15,10 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   ∀ t : ℝ, 14 ≤ t → (t / 2) * Real.log (t / (2 * Real.pi)) - t / 2 - Real.pi / 8 = 0 → (141348 / 10000 : ℝ) + C ≤ t
 
-private theorem log_bracket_of_series (q l u : ℝ) (hq : 1 ≤ q)
-    (hlo : l ≤ 2*∑ j ∈ Finset.range 16, ((q-1)/(q+1))^(2*j+1)/(2*j+1))
+private theorem log_upper_of_series (q u : ℝ) (hq : 1 ≤ q)
     (hhi : 2*((∑ j ∈ Finset.range 16, ((q-1)/(q+1))^(2*j+1)/(2*j+1)) +
       ((q-1)/(q+1))^33/(1-((q-1)/(q+1))^2)) ≤ u) :
-    l ≤ Real.log q ∧ Real.log q ≤ u := by
+    Real.log q ≤ u := by
   let z := (q-1)/(q+1)
   have hden : 0 < q+1 := by linarith
   have h0 : 0 ≤ z := div_nonneg (by linarith) hden.le
@@ -36,10 +29,9 @@ private theorem log_bracket_of_series (q l u : ℝ) (hq : 1 ≤ q)
     dsimp only [z]
     field_simp [hden.ne']
     ring
-  have hl := Real.sum_range_le_log_div h0 h1 16
   have hu := Real.log_div_le_sum_range_add h0 h1 16
-  rw [heq] at hl hu
-  constructor <;> linarith only [hl, hu, hlo, hhi]
+  rw [heq] at hu
+  linarith only [hu, hhi]
 
 private noncomputable def phase (t : ℝ) :=
   t / 2 * Real.log (t / (2 * Real.pi)) - t / 2 - Real.pi / 8
@@ -62,32 +54,28 @@ private theorem phase_mono {x y : ℝ} (hx : 2*Real.pi < x) (hxy : x < y) :
   rw [Real.log_div hxp.ne' hπ.ne', Real.log_div hyp.ne' hπ.ne']
   nlinarith only [hpos, hh]
 
-private theorem log_two_bounds : (138629436111989/200000000000000) ≤ Real.log 2 ∧
-    Real.log 2 ≤ (346573590279973/500000000000000) := by
-  exact log_bracket_of_series _ _ _ (by norm_num)
-    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+private theorem log_two_upper : Real.log 2 ≤ (346573590279973/500000000000000) := by
+  exact log_upper_of_series _ _ (by norm_num)
+    (by norm_num [Finset.sum_range_succ])
 
-private theorem phase_log_g0_left : (7017161002021/20000000000000) ≤ Real.log (142028570219041/100000000000000) ∧
-    Real.log (142028570219041/100000000000000) ≤ (35085805010107/100000000000000) := by
-  exact log_bracket_of_series _ _ _ (by norm_num)
-    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+private theorem phase_log_g0_left : Real.log (142028570219041/100000000000000) ≤ (35085805010107/100000000000000) := by
+  exact log_upper_of_series _ _ (by norm_num)
+    (by norm_num [Finset.sum_range_succ])
 
-private theorem g0_left : phase (557744891/31250000) < (0 : ℝ) * Real.pi := by
+private theorem g0_left : phase (557744891/31250000) < 0 := by
   have hq : (557744891/31250000) / (2*Real.pi*2) ≤ (142028570219041/100000000000000) := by
     apply (div_le_iff₀ (by positivity)).2
     nlinarith only [Real.pi_gt_d20]
   have hlog := Real.log_le_log (show 0 < (557744891/31250000)/(2*Real.pi*2) by positivity) hq
-  have hb := phase_log_g0_left.2
-  have h2 := log_two_bounds.2
-  have hscale : Real.log (2 : ℝ) = (1 : ℝ)*Real.log 2 := by
-    simp only [one_mul]
+  have hb := phase_log_g0_left
+  have h2 := log_two_upper
   have hformula : Real.log ((557744891/31250000)/(2*Real.pi)) =
       Real.log (2 : ℝ) + Real.log ((557744891/31250000)/(2*Real.pi*2)) := by
     rw [← Real.log_mul (by norm_num) (by positivity : 0 < ((557744891/31250000) : ℝ)/(2*Real.pi*2)).ne']
     congr 1
     field_simp [Real.pi_ne_zero]
   unfold phase
-  rw [hformula, hscale]
+  rw [hformula]
   nlinarith only [hlog, hb, h2, Real.pi_gt_d20, Real.pi_lt_d20]
 
 theorem target_bound : target_pred (116032391/31250000) := by

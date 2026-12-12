@@ -1,13 +1,7 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Primality.Lucas
 
 set_option maxHeartbeats 400000
 
@@ -24,141 +18,66 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   (((Finset.Icc 1 20).filter (fun n => Nat.Prime (n * 2 ^ n - 1))).card : ℝ) = C
 
-private theorem fermatComposite {p : ℕ} {a : ZMod p} (ha : a ≠ 0)
-    (hpow : a ^ (p - 1) ≠ 1) : ¬ p.Prime := by
+private theorem fermatComposite {p a : ℕ} (ha : 0 < a) (hap : a < p)
+    (hpow : Nat.powMod a (p - 1) p ≠ 1 % p) : ¬ p.Prime := by
   intro hp
   letI : Fact p.Prime := ⟨hp⟩
-  exact hpow (ZMod.pow_card_sub_one_eq_one ha)
+  have hnonzero : (a : ZMod p) ≠ 0 := fun h =>
+    (Nat.not_dvd_of_pos_of_lt ha hap) ((ZMod.natCast_eq_zero_iff a p).mp h)
+  apply hpow
+  rw [Nat.powMod_def]
+  exact (ZMod.natCast_eq_natCast_iff (a ^ (p - 1)) 1 p).mp
+    (by simpa only [Nat.cast_pow, Nat.cast_one] using ZMod.pow_card_sub_one_eq_one hnonzero)
 
 private theorem comp1 : ¬ Nat.Prime 1 := by norm_num
 
-private theorem comp4 : ¬ Nat.Prime 63 := by
-  apply fermatComposite (a := (2 : ZMod 63))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 63) ^ 62 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp4 : ¬ Nat.Prime 63 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp5 : ¬ Nat.Prime 159 := by
-  apply fermatComposite (a := (2 : ZMod 159))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 159) ^ 158 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp5 : ¬ Nat.Prime 159 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp7 : ¬ Nat.Prime 895 := by
-  apply fermatComposite (a := (2 : ZMod 895))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 895) ^ 894 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp7 : ¬ Nat.Prime 895 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp8 : ¬ Nat.Prime 2047 := by
-  apply fermatComposite (a := (3 : ZMod 2047))
-  · reduce_mod_char
-    decide
-  · change (3 : ZMod 2047) ^ 2046 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp8 : ¬ Nat.Prime 2047 :=
+  fermatComposite (a := 3) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp9 : ¬ Nat.Prime 4607 := by
-  apply fermatComposite (a := (2 : ZMod 4607))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 4607) ^ 4606 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp9 : ¬ Nat.Prime 4607 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp10 : ¬ Nat.Prime 10239 := by
-  apply fermatComposite (a := (2 : ZMod 10239))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 10239) ^ 10238 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp10 : ¬ Nat.Prime 10239 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp11 : ¬ Nat.Prime 22527 := by
-  apply fermatComposite (a := (2 : ZMod 22527))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 22527) ^ 22526 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp11 : ¬ Nat.Prime 22527 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp12 : ¬ Nat.Prime 49151 := by
-  apply fermatComposite (a := (2 : ZMod 49151))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 49151) ^ 49150 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp12 : ¬ Nat.Prime 49151 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp13 : ¬ Nat.Prime 106495 := by
-  apply fermatComposite (a := (2 : ZMod 106495))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 106495) ^ 106494 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp13 : ¬ Nat.Prime 106495 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp14 : ¬ Nat.Prime 229375 := by
-  apply fermatComposite (a := (2 : ZMod 229375))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 229375) ^ 229374 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp14 : ¬ Nat.Prime 229375 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp15 : ¬ Nat.Prime 491519 := by
-  apply fermatComposite (a := (2 : ZMod 491519))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 491519) ^ 491518 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp15 : ¬ Nat.Prime 491519 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp16 : ¬ Nat.Prime 1048575 := by
-  apply fermatComposite (a := (2 : ZMod 1048575))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 1048575) ^ 1048574 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp16 : ¬ Nat.Prime 1048575 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp17 : ¬ Nat.Prime 2228223 := by
-  apply fermatComposite (a := (2 : ZMod 2228223))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 2228223) ^ 2228222 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp17 : ¬ Nat.Prime 2228223 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp18 : ¬ Nat.Prime 4718591 := by
-  apply fermatComposite (a := (2 : ZMod 4718591))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 4718591) ^ 4718590 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp18 : ¬ Nat.Prime 4718591 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp19 : ¬ Nat.Prime 9961471 := by
-  apply fermatComposite (a := (2 : ZMod 9961471))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 9961471) ^ 9961470 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp19 : ¬ Nat.Prime 9961471 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
-private theorem comp20 : ¬ Nat.Prime 20971519 := by
-  apply fermatComposite (a := (2 : ZMod 20971519))
-  · reduce_mod_char
-    decide
-  · change (2 : ZMod 20971519) ^ 20971518 ≠ 1
-    reduce_mod_char
-    decide
+private theorem comp20 : ¬ Nat.Prime 20971519 :=
+  fermatComposite (a := 2) (by decide) (by decide) (by decide +kernel)
 
 theorem target_bound : target_pred (3) := by
   let hits : Finset ℕ := {2, 3, 6}

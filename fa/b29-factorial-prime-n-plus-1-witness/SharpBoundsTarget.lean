@@ -1,11 +1,6 @@
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Primality.Lucas
 
 /- @donor: lucas-prime-factor-list-certificate | Certifies primality from a list of prime factors of p-1 and modular powers. -/
 namespace PrimeFactorCertificate
@@ -62,63 +57,12 @@ def target_pred (C : ℝ) : Prop :=
   ∃ n : ℕ, 1 ≤ n ∧ C ≤ (n : ℝ) ∧ (Nat.Prime (Nat.factorial n + 1) ∨ Nat.Prime (Nat.factorial n - 1))
 
 private theorem prime39916801 : Nat.Prime 39916801 := by
-  refine PrimeFactorCertificate.certify 39916801 26 [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 5, 5, 7, 11] rfl ?_ ?_ ?_
-  · intro q hq
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
-  · change (26 : ZMod 39916801) ^ 39916800 = 1
-    reduce_mod_char
-  · intro q hq
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 19958400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 13305600 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 7983360 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 7983360 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 5702400 ≠ 1
-      reduce_mod_char
-      decide
-    · change (26 : ZMod 39916801) ^ 3628800 ≠ 1
-      reduce_mod_char
-      decide
+  apply Mathlib.Tactic.Primality.prime_of_lucasCheck (a := 26)
+    (factorization := [(2, 8), (3, 4), (5, 2), (7, 1), (11, 1)])
+  · intro f hf
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
+    rcases hf with rfl | rfl | rfl | rfl | rfl <;> norm_num
+  · decide +kernel
 
 theorem target_bound : target_pred (11) := by
   refine ⟨11, by decide, by norm_num, Or.inl ?_⟩

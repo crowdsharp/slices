@@ -1,17 +1,17 @@
 {
   "slug": "b23-erdos-straus-mordell-mod840",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "6",
   "value_display": "6",
-  "notes": "First formalization of Mordell's six-residue reduction. Five divisor identities close the remaining classes after the explicit modulo-24 reduction.",
+  "notes": "Simplified reusable proof from 180 to 176 lines (8341 to 7810 bytes). Refactors CrowdSharp record #47384 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "aeab32b98d9daa31a19630bae7ae46384c37df17e2fd4afecb3fdb0d7018a5e7",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "7295b079006e7c3302eac55eb34dbd4ad375008a389b8c8ea76152fd63581377",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 6.0
 }

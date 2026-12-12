@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under er/b23-erdos-straus-mordell-mod840/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum.Prime
@@ -131,24 +129,22 @@ theorem mod840 (n : ℕ) (hn : 2 ≤ n) (hm : n % 840 ∉ mordellBad) : HasFour 
     have hi : r/24 < 35 := by dsimp [r]; omega
     have hn' : n = 840*k+r := by dsimp [k,r]; omega
     have hc := cover ⟨r/24, hi⟩
-    change (24*(r/24)+1) ∈ mordellBad ∨ Fits (24*(r/24)+1) 3 2 10 ∨
-      Fits (24*(r/24)+1) 7 8 20 ∨ Fits (24*(r/24)+1) 11 2 42 ∨
-      Fits (24*(r/24)+1) 15 4 56 ∨ Fits (24*(r/24)+1) 23 8 84 at hc
+    dsimp only at hc
     rw [← hr] at hc
-    have lift (a d e : ℕ) (h : Fits r a d e) (ha : a % 4 = 3)
-        (hd : 0 < d) (he : 0 < e) (hde : d+e = 4*a)
-        (hD : d ∣ 840) (hE : e ∣ 840) : HasFour n := by
+    have lift (a d e : ℕ) (h : Fits r a d e)
+        (params : a % 4 = 3 ∧ 0 < d ∧ 0 < e ∧ d+e = 4*a ∧ d ∣ 840 ∧ e ∣ 840) : HasFour n := by
+      obtain ⟨ha, hd, he, hde, hD, hE⟩ := params
       have hpos : 0 < (n+a)/4 := by omega
       apply ofDivisors (by omega) hpos hd he (by omega) hde
       · rw [hn']; exact liftDivisor 840 r a d k hD h.1
       · rw [hn']; exact liftDivisor 840 r a e k hE h.2
     rcases hc with h | h | h | h | h | h
     · exact (hm h).elim
-    · exact lift 3 2 10 h (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    · exact lift 7 8 20 h (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    · exact lift 11 2 42 h (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    · exact lift 15 4 56 h (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    · exact lift 23 8 84 h (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · exact lift 3 2 10 h (by decide)
+    · exact lift 7 8 20 h (by decide)
+    · exact lift 11 2 42 h (by decide)
+    · exact lift 15 4 56 h (by decide)
+    · exact lift 23 8 84 h (by decide)
   · exact mod24 n hn h24
 
 example : HasFour 73 := mod840 73 (by decide) (by decide)

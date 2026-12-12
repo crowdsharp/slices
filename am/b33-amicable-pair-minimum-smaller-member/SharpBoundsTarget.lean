@@ -40,9 +40,8 @@ private theorem sigma_scan (n b : ℕ) (hn : 0 < n) (hb : n < (b+1)*(b+1)) :
     intro d hd hmiss
     have dvd := (Nat.mem_divisors.mp hd).1
     have pos := Nat.pos_of_mem_divisors hd
-    have big : b+1 ≤ d := by
-      by_contra h
-      exact hmiss (mem_filter.mpr ⟨mem_Ioc.mpr ⟨pos, by omega⟩, dvd⟩)
+    have big : b+1 ≤ d := Nat.succ_le_of_lt (lt_of_not_ge fun h =>
+      hmiss (mem_filter.mpr ⟨mem_Ioc.mpr ⟨pos, h⟩, dvd⟩))
     have lt : n / d < d := (Nat.div_lt_iff_lt_mul pos).mpr
       (hb.trans_le (Nat.mul_le_mul big big))
     simp only [weight, ite_eq_right (not_le.mpr lt), ite_eq_right (not_lt.mpr lt.le), add_zero])]
@@ -74,9 +73,9 @@ private theorem checked {m k : ℕ} (hm : 0 < m) (hle : m ≤ k)
   | zero => omega
   | succ k ih =>
     rw [checkTo, Bool.and_eq_true] at ok
-    rcases Nat.eq_or_lt_of_le hle with h | h
-    · exact h.symm ▸ ok.2
-    · exact ih (by omega) ok.1
+    rcases lt_or_eq_of_le hle with h | rfl
+    · exact ih (Nat.le_of_lt_succ h) ok.1
+    · exact ok.2
 
 set_option maxRecDepth 4096 in
 private theorem initial_check : checkTo 219 = true := rfl
