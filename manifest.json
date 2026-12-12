@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T03:51:30Z",
-  "manifest_sha256": "34dda854bd10b2a91c3e284236a9233e79c0b4821874db1dfcea1a9f9c2f5bf0",
-  "slice_count": 12369,
+  "generated_at": "2026-12-12T03:56:38Z",
+  "manifest_sha256": "8a7a532b191a60e5c8b655b0e680fdb1e1da1ada2482d1deca6903b3aeda7b0d",
+  "slice_count": 12371,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -214527,23 +214527,23 @@
     },
     "sausage-5d-k3-triangle-vs-line-margin": {
       "rel_dir": "sa/sausage-5d-k3-triangle-vs-line-margin",
-      "sha256": "f2ce8b7d021a7e187f02cc420cf3d1668a9d66a1cd41cf10e86749c892aec9d9",
-      "value_exact": "58/25",
-      "value_float": 2.32,
-      "value_display": "2.32",
+      "sha256": "5aa49d6aedb66092cf70ca88e1456b1b9fff227431ef08acc3a5f6c3251a8422",
+      "value_exact": "580098814098048023/250000000000000000",
+      "value_float": 2.320395256392192,
+      "value_display": "2.320395256392192092",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 53,
-      "source_kb": 5.88,
+      "line_count": 46,
+      "source_kb": 5.81,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
     },
     "scalar-prefix-sign-balancing-const": {
       "rel_dir": "sc/scalar-prefix-sign-balancing-const",
@@ -247379,6 +247379,46 @@
       "lean_file_count": 2,
       "line_count": 43,
       "source_kb": 5.31,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms."
+    },
+    "b54-property-b-m4-upper": {
+      "rel_dir": "pr/b54-property-b-m4-upper",
+      "sha256": "5b47a6b46bb26f275196ac591df327fb1ce786a4990ee5f9d083215258293b84",
+      "value_exact": "23",
+      "value_float": 23.0,
+      "value_display": "23",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 109,
+      "source_kb": 8.27,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Seymour and Toft's 11-vertex construction with 23 edges, as tabulated by Raigorodskii and Cherkashin. A structurally recursive Boolean check proves every coloring has a monochromatic edge."
+    },
+    "b76-reuleaux-triangle-area": {
+      "rel_dir": "re/b76-reuleaux-triangle-area",
+      "sha256": "7556dcf58786e5e01dfcbd162ce806e949842036bc22593d3b13ecbb32c995ab",
+      "value_exact": "704770923010457973/1000000000000000000",
+      "value_float": 0.704770923010458,
+      "value_display": "0.704770923010457973",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 43,
+      "source_kb": 5.38,
       "has_target_lean": true,
       "contributor": "ChubbyChaCha",
       "recorded_date": "2026-12-12",
