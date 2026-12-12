@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1014-erdos-ternary-powers-two",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 70 lines (3414 to 3217 bytes). Refactors CrowdSharp record #4526 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "749f236ee3138adebbcdb77cefda7e3ec01a3c6bd0293e34d9b3f529b430166c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "363009295345bd1cee0dbe993c8fbd80b94545fbfe034aa4491af85a5e75194c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

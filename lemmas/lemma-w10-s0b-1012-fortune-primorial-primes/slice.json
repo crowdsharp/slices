@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1012-fortune-primorial-primes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3426 to 3395 bytes). Refactors CrowdSharp record #4097 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "318d1a0e490d9d97f0c8bd2931b2b75760ff70dcec6b93e899ba0693feaa08ab",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9e95db9014ac440647ea90bb77655cba9819cc63e5b643a45defa8c351d7b6b2",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

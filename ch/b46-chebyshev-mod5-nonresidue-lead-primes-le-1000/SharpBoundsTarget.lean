@@ -6,11 +6,9 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Tauto
 
 namespace SharpBounds
 
@@ -18,32 +16,18 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   C ≤ ((((Finset.Icc 3 1000).filter (fun p => Nat.Prime p ∧ p ≠ 5 ∧ (((Finset.Icc 3 p).filter (fun q => Nat.Prime q ∧ (q % 5 = 1 ∨ q % 5 = 4))).card) < (((Finset.Icc 3 p).filter (fun q => Nat.Prime q ∧ (q % 5 = 2 ∨ q % 5 = 3))).card))).card : ℕ) : ℝ)
 
-private def trial (n : ℕ) : ℕ → Bool
-  | 0 => true
-  | k+1 => decide (n%(k+2) ≠ 0) && trial n k
-
-private theorem trial_correct (n k : ℕ) :
-    trial n k = true ↔ ∀ d, 2 ≤ d → d ≤ k+1 → ¬d ∣ n := by
-  induction k with
-  | zero => simp only [trial,true_iff]; intro d hd hdp; omega
-  | succ k ih =>
-    simp only [trial,Bool.and_eq_true,decide_eq_true_eq,ih,Nat.dvd_iff_mod_eq_zero]
-    constructor
-    · rintro ⟨ht,h⟩ d hmin hmax
-      by_cases he : d=k+2
-      · simpa only [he] using ht
-      · exact h d hmin (by omega)
-    · intro h
-      exact ⟨h (k+2) (by omega) (by omega),fun d hd hdp => h d hd (by omega)⟩
-
 private def primeTest (n : ℕ) : Bool :=
-  decide (2 ≤ n) && trial n (n.sqrt-1)
+  decide (2 ≤ n) && (List.range (n.sqrt - 1)).all (fun k => decide (n % (k + 2) ≠ 0))
 
 private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
   rw [Nat.prime_def_le_sqrt]
-  simp only [primeTest,Bool.and_eq_true,decide_eq_true_eq,trial_correct]
-  exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
-    fun h d hd hb => h d hd (by omega)⟩
+  simp only [primeTest, Bool.and_eq_true, List.all_eq_true, List.mem_range,
+    decide_eq_true_eq, Nat.dvd_iff_mod_eq_zero]
+  refine and_congr_right fun _ => ⟨?_, ?_⟩
+  · intro h d hd hmax
+    simpa only [Nat.sub_add_cancel hd] using h (d - 2) (by omega)
+  · intro h k hk
+    exact h (k + 2) (by omega) (by omega)
 
 private def count (p : ℕ → Bool) : ℕ → ℕ
   | 0 => 0

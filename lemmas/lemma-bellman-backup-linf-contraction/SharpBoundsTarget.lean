@@ -4,12 +4,9 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_bellman_backup_linf_contraction/ -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -33,10 +30,10 @@ private theorem maxLip {A : ℕ} (f g : Fin A → ℝ) (mf mg D : ℝ)
   obtain ⟨a, ha⟩ := hf'
   obtain ⟨b, hb⟩ := hg'
   refine abs_le.mpr ⟨?_, ?_⟩
-  · have h₀ := (abs_le.mp (hDiff b)).1
-    linarith [hf b]
-  · have h₁ := (abs_le.mp (hDiff a)).2
-    linarith [hg a]
+  · rw [hb]
+    exact (abs_le.mp (hDiff b)).1.trans (sub_le_sub_right (hf b) _)
+  · rw [ha]
+    exact (sub_le_sub_left (hg a) _).trans (abs_le.mp (hDiff a)).2
 
 private theorem expectLip {S : ℕ} (p U W : Fin S → ℝ) (D : ℝ)
     (hp : ∀ s, 0 ≤ p s) (hs : ∑ s, p s = 1)
@@ -53,19 +50,12 @@ private theorem expectLip {S : ℕ} (p U W : Fin S → ℝ) (D : ℝ)
 
 theorem target_lemma : lemma_bellman_backup_linf_contraction_spec := by
   intro S A γ D R P U W TU TW _ _ hγ _ hP hD hU hW s
-  apply maxLip
-    (fun a => R s a + γ * ∑ s', P s a s' * U s')
-    (fun a => R s a + γ * ∑ s', P s a s' * W s') (TU s) (TW s) (γ*D)
-  · intro a
-    have h := expectLip (P s a) U W D (hP s a).1 (hP s a).2 hD
-    have he : (R s a + γ * ∑ j, P s a j * U j) - (R s a + γ * ∑ j, P s a j * W j) =
-        γ * ((∑ j, P s a j * U j) - (∑ j, P s a j * W j)) := by ring
-    rw [he, abs_mul, abs_of_nonneg hγ]
-    exact mul_le_mul_of_nonneg_left h hγ
-  · exact (hU s).1
-  · exact (hU s).2
-  · exact (hW s).1
-  · exact (hW s).2
+  refine maxLip (fun a => R s a + γ * ∑ j, P s a j * U j)
+    (fun a => R s a + γ * ∑ j, P s a j * W j) (TU s) (TW s) (γ * D)
+    ?_ (hU s).1 (hU s).2 (hW s).1 (hW s).2
+  intro a
+  rw [add_sub_add_left_eq_sub, ← mul_sub, abs_mul, abs_of_nonneg hγ]
+  exact mul_le_mul_of_nonneg_left (expectLip (P s a) U W D (hP s a).1 (hP s a).2 hD) hγ
 
 #print axioms target_lemma
 

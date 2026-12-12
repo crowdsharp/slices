@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0013-hilbert-tenth-rationals",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3435 to 3404 bytes). Refactors CrowdSharp record #4349 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ff6f248c5d63f8900ad7db18bd26b444475812795327e512314741b3bdf5d84c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a67299c3cc2397c941a442aad44eabc991e861f30e2be14c9b2317e97546c59c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

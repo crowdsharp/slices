@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0019-dedekind-zeta-grh",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 70 lines (3406 to 3209 bytes). Refactors CrowdSharp record #4444 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0ca658f909f34ea5c77a468e4dc1578dd9259f5b5e5588059d8873597475518b",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "38382e0ee1d343b930bd77ddf2cff120b55f11541fb697d61caa2e932db06687",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

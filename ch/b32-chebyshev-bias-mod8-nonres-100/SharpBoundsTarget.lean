@@ -6,7 +6,6 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
@@ -22,32 +21,18 @@ def target_pred (C : ℝ) : Prop :=
   ∀ r ∈ ({3, 5, 7} : Finset ℕ),
     C ≤ (((Finset.Icc 1 100).filter (fun p => Nat.Prime p ∧ p % 8 = r)).card : ℝ)
 
-private def trial (n : ℕ) : ℕ → Bool
-  | 0 => true
-  | k+1 => decide (n%(k+2) ≠ 0) && trial n k
-
-private theorem trial_correct (n k : ℕ) :
-    trial n k = true ↔ ∀ d, 2 ≤ d → d ≤ k+1 → ¬d ∣ n := by
-  induction k with
-  | zero => simp only [trial,true_iff]; intro d hd hdp; omega
-  | succ k ih =>
-    simp only [trial,Bool.and_eq_true,decide_eq_true_eq,ih,Nat.dvd_iff_mod_eq_zero]
-    constructor
-    · rintro ⟨ht,h⟩ d hmin hmax
-      by_cases he : d=k+2
-      · simpa only [he] using ht
-      · exact h d hmin (by omega)
-    · intro h
-      exact ⟨h (k+2) (by omega) (by omega),fun d hd hdp => h d hd (by omega)⟩
-
 private def primeTest (n : ℕ) : Bool :=
-  decide (2 ≤ n) && trial n (n.sqrt-1)
+  decide (2 ≤ n) && (List.range (n.sqrt - 1)).all (fun k => decide (n % (k + 2) ≠ 0))
 
 private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
   rw [Nat.prime_def_le_sqrt]
-  simp only [primeTest,Bool.and_eq_true,decide_eq_true_eq,trial_correct]
-  exact and_congr_right fun _ => ⟨fun h d hd hb => h d hd (by omega),
-    fun h d hd hb => h d hd (by omega)⟩
+  simp only [primeTest, Bool.and_eq_true, List.all_eq_true, List.mem_range,
+    decide_eq_true_eq, Nat.dvd_iff_mod_eq_zero]
+  refine and_congr_right fun _ => ⟨?_, ?_⟩
+  · intro h d hd hmax
+    simpa only [Nat.sub_add_cancel hd] using h (d - 2) (by omega)
+  · intro h k hk
+    exact h (k + 2) (by omega) (by omega)
 
 private def count (p : ℕ → Bool) : ℕ → ℕ
   | 0 => 0
@@ -91,23 +76,15 @@ private theorem residue (r : ℕ) :
   prime_count 1 100 _ _ (fun _ => by simp only [decide_eq_true_eq])
 
 theorem target_bound : target_pred 6 := by
+  have h₁ : count (primeAt 1 (fun p => decide (p % 8 = 1))) 101 = 5 := by decide +kernel
+  have hrest : ∀ r ∈ ({3, 5, 7} : Finset ℕ),
+      6 ≤ count (primeAt 1 (fun p => decide (p % 8 = r))) 101 := by decide +kernel
   constructor
-  · rw [residue 1]
-    have h : count (primeAt 1 (fun p => decide (p%8=1))) 101 = 5 := by decide +kernel
-    rw [h]
+  · rw [residue 1, h₁]
     norm_num
   · intro r hr
-    simp only [Finset.mem_insert,Finset.mem_singleton] at hr
-    rcases hr with rfl|rfl|rfl
-    · rw [residue 3]
-      have h : 6 ≤ count (primeAt 1 (fun p => decide (p%8=3))) 101 := by decide +kernel
-      exact_mod_cast h
-    · rw [residue 5]
-      have h : 6 ≤ count (primeAt 1 (fun p => decide (p%8=5))) 101 := by decide +kernel
-      exact_mod_cast h
-    · rw [residue 7]
-      have h : 6 ≤ count (primeAt 1 (fun p => decide (p%8=7))) 101 := by decide +kernel
-      exact_mod_cast h
+    rw [residue r]
+    exact_mod_cast hrest r hr
 
 #print axioms target_bound
 

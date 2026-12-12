@@ -1,17 +1,17 @@
 {
   "slug": "b36-apery-zeta3-central-binomial-tail-n10-upper",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "5/1877859984",
   "value_display": "2.6626e-09 (5/1877859984)",
-  "notes": "Proves the exact supremum of the absolute alternating tail by bounding each finite sum between zero and the first omitted term. Equality holds at M=11.",
+  "notes": "Simplified reusable proof from 93 to 90 lines (3825 to 3734 bytes). Refactors CrowdSharp record #45974 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8a2116c603d53e0ed0b8540e99f39a661c552a2b11d49e5c66fe5bd5bfe1513e",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a0075530acd87763e40e2101b235852854dbeee8a1a90d7d0e74d2dcca09ac4c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.6626053287261483e-09
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "b36-carmichael-log-density-exponent-100000-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "60205999133/250000000000",
+  "value_display": "0.24082 (240823996532/1000000000000)",
+  "notes": "An unconditional upper bound from the 16 Korselt candidates through 100000. A largest-prime-factor reduction and a primorial cap restrict the computation to short rows; Lean checks each structural search and the rational logarithm enclosure.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a78e4c2fe340a454cb589380a1830e5be405c70e1692dc247cafeb2858850961",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.240823996532
+}

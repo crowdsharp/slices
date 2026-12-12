@@ -1,5 +1,3 @@
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Int.NatAbs
 

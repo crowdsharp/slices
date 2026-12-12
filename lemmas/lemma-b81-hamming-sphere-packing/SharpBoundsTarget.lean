@@ -1,9 +1,5 @@
 import Mathlib.InformationTheory.Hamming
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 set_option maxHeartbeats 400000
 
@@ -30,7 +26,7 @@ theorem target_lemma : lemma_b81_hamming_sphere_packing_spec := by
   have hdiff (u : Fin n → Bool) (s : Finset (Fin n)) :
       Finset.univ.filter (fun i => u i ≠ flip u s i)=s := by
     ext i
-    by_cases hi : i∈s <;> cases hb : u i <;> simp [flip,hi,hb]
+    by_cases hi : i ∈ s <;> simp [flip, hi]
   have hflip (u : Fin n → Bool) (s : Finset (Fin n)) : hammingDist u (flip u s)=s.card :=
     congrArg Finset.card (hdiff u s)
   let f (p : (Fin n → Bool) × Finset (Fin n)) := flip p.1 p.2
@@ -38,30 +34,27 @@ theorem target_lemma : lemma_b81_hamming_sphere_packing_spec := by
     rintro ⟨u,p⟩ hu ⟨v,q⟩ hv he
     obtain ⟨huC,hp⟩ := Finset.mem_product.mp hu
     obtain ⟨hvC,hq⟩ := Finset.mem_product.mp hv
-    have hp' := (Finset.mem_filter.mp hp).2
-    have hq' := (Finset.mem_filter.mp hq).2
-    change p.card≤t at hp'
-    change q.card≤t at hq'
+    have hp' : p.card ≤ t := (Finset.mem_filter.mp hp).2
+    have hq' : q.card ≤ t := (Finset.mem_filter.mp hq).2
     change flip u p=flip v q at he
     have huv : u=v := by
       by_contra hn
-      have hc := h u huC v hvC hn
-      change 2*t+1 ≤ hammingDist u v at hc
+      have hc : 2 * t + 1 ≤ hammingDist u v := h u huC v hvC hn
       have hd := hammingDist_triangle u (flip u p) v
       rw [hflip,hammingDist_comm (flip u p) v,he,hflip] at hd
       omega
     subst v
     have hpq : p=q := by rw [← hdiff u p,← hdiff u q,he]
     exact congrArg (Prod.mk u) hpq
-  have hc := ((C ×ˢ balls).image f).card_le_univ
-  rw [Finset.card_image_of_injOn hinj,Finset.card_product,Fintype.card_fun,Fintype.card_fin,
-    Fintype.card_bool] at hc
+  have hc := Finset.card_le_card_of_injOn f (t := (Finset.univ : Finset (Fin n → Bool)))
+    (fun _ _ => Finset.mem_univ _) hinj
   have hb : balls.card = ∑ k ∈ Finset.range (t+1), Nat.choose n k := by
     have hh := Finset.sum_card_fiberwise_eq_card_filter U.powerset (Finset.range (t+1)) Finset.card
     simp only [Finset.mem_range,Nat.lt_succ_iff,← Finset.powersetCard_eq_filter,
       Finset.card_powersetCard,U,Finset.card_univ,Fintype.card_fin] at hh
     exact hh.symm
-  rwa [hb] at hc
+  simpa only [Finset.card_product, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
+    Fintype.card_bool, hb] using hc
 
 end CrowdSharp.Lemmas
 
