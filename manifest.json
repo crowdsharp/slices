@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:13:35Z",
-  "manifest_sha256": "4fd84d85fab6ecbe24c3ee91bdf29307fdcb34895745fd6f2783854f7792ba5a",
-  "slice_count": 12155,
+  "generated_at": "2026-12-12T00:14:22Z",
+  "manifest_sha256": "40895fdc2326b3222d183c99e669ac52d45e843747535ab6fc3c8957804a226a",
+  "slice_count": 12157,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -91067,23 +91067,23 @@
     },
     "b21-stieltjes-gamma2-width": {
       "rel_dir": "st/b21-stieltjes-gamma2-width",
-      "sha256": "36415217930355f358e6847358ae9116d05f5b1a6a37429c873103116e4a1502",
+      "sha256": "95e0cb4595e782d9dc68e975c34189774dcf325c7b10e0afd147bc14ba3c78bf",
       "value_exact": "1/500000000000",
       "value_float": 2e-12,
-      "value_display": "1/500000000000",
+      "value_display": "2e-12 (1/500000000000)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 115,
-      "source_kb": 9.93,
+      "line_count": 107,
+      "source_kb": 9.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+      "notes": "Simplified reusable proof from 103 to 95 lines (6054 to 5732 bytes). Refactors CrowdSharp record #2966 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-stieltjes-gamma3-width": {
       "rel_dir": "st/b21-stieltjes-gamma3-width",
@@ -137906,8 +137906,8 @@
       "notes": "Recursive tuple counts and rigorously bounded dyadic Taylor approximations to the logarithms certify each of the 200 cases. The rational coefficient is 1.277568."
     },
     "b36-postage-stamp-order2-basis-n60-size-upper": {
-      "rel_dir": "b3/b36-postage-stamp-order2-basis-n60-size-upper",
-      "sha256": "3f161c023e67c6040e4305225e0dd6228d6644b08afbe82381602fa349a69385",
+      "rel_dir": "po/b36-postage-stamp-order2-basis-n60-size-upper",
+      "sha256": "71b9b6af0c0d89c35bcaa9727452bc24459058ee83180fa3e332503f395dcccb",
       "value_exact": "13",
       "value_float": 13.0,
       "value_display": "13",
@@ -137917,13 +137917,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 116,
-      "source_kb": 6.79,
+      "line_count": 115,
+      "source_kb": 6.75,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "A symmetric 13-element basis has an explicit certified two-term representation for every integer from 0 through 60."
+      "notes": "Simplified reusable proof from 104 to 103 lines (2904 to 2874 bytes). Refactors CrowdSharp record #31104 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-proth-sierpinski-small-odd-k25-escape-exp": {
       "rel_dir": "b3/b36-proth-sierpinski-small-odd-k25-escape-exp",
@@ -208047,7 +208047,7 @@
     },
     "fibonacci-prime-indices-le100-count": {
       "rel_dir": "fi/fibonacci-prime-indices-le100-count",
-      "sha256": "dcab0e5e0a8fe03e5f823281505203ae2318a0ceedf54bd3859bdf6d983e2d94",
+      "sha256": "664487137606213136223cbb3d88c6e9324ad35547520f41220924762f37b0b8",
       "value_exact": "12",
       "value_float": 12.0,
       "value_display": "12",
@@ -208057,13 +208057,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 116,
-      "source_kb": 8.61,
+      "line_count": 115,
+      "source_kb": 8.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 104 to 103 lines (4881 to 4840 bytes). Refactors CrowdSharp record #30672 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "finite-max-linf-lipschitz-const": {
       "rel_dir": "fi/finite-max-linf-lipschitz-const",
@@ -243104,6 +243104,46 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-euler-gamma-bracket-lower": {
+      "rel_dir": "eu/b55-euler-gamma-bracket-lower",
+      "sha256": "919eb850c40331d8945b4adc2df71c03a573ffa5c2546d6f14feb420b44d502e",
+      "value_exact": "2254748691/3906250000",
+      "value_float": 0.577215664896,
+      "value_display": "0.57722 (2254748691/3906250000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1223,
+      "source_kb": 72.81,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2254748691/3906250000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-euler-gamma-bracket-upper": {
+      "rel_dir": "eu/b55-euler-gamma-bracket-upper",
+      "sha256": "c15b49724c53c6a97c10fbfbb362a510ed25545a1068f456fb4e85659acd1c47",
+      "value_exact": "72151958113/125000000000",
+      "value_float": 0.577215664904,
+      "value_display": "0.57722 (72151958113/125000000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1223,
+      "source_kb": 72.82,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 72151958113/125000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
