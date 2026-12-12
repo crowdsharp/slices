@@ -1,16 +1,16 @@
 {
   "slug": "lemma-mays-anonymous-neutral-tie-zero",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 58 to 56 lines (2725 to 2658 bytes). Refactors CrowdSharp record #1907 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cbfff3d69715b066d53a00e1b3befd96f77ef69ae7a22845e41cda3a7e644ccd",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "b29f560841cf49646058f65e573a14bef1ddb748a37166467449f4b5bdba8923",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -25,8 +25,7 @@ private theorem evaluation_injective {p n : ℕ} [Fact (Nat.Prime p)] (x : Fin n
     Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero hx (fun j => by
       simp only [sub_mul,Finset.sum_sub_distrib]
       exact sub_eq_zero.mpr (congrFun hab j))
-  funext k
-  exact sub_eq_zero.mp (congrFun h k)
+  exact funext (fun k => sub_eq_zero.mp (congrFun h k))
 private theorem unique_shares {p n : ℕ} [Fact (Nat.Prime p)] (x y : Fin n → ZMod p)
     (s : ZMod p) (hn : ∀ i,x i≠0) (hx : Function.Injective x) :
     (Finset.univ.filter (fun a : Fin n → ZMod p => ∀ i,s+(∑ k,a k*x i^(k.val+1))=y i)).card = 1 := by

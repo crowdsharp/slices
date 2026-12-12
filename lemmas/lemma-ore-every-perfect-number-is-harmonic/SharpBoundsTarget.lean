@@ -4,11 +4,7 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_ore_every_perfect_number_is_harmonic/ -/
 
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorization.PrimePow
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 

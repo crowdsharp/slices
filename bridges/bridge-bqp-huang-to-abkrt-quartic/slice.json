@@ -1,16 +1,16 @@
 {
   "slug": "bridge-bqp-huang-to-abkrt-quartic",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 55 to 54 lines (2388 to 2332 bytes). Refactors CrowdSharp record #4112 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7b3b549e719c544a1663dd2926f01b6ea329cdd1ab66c9aca72b8c800ba22fb4",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "063f04a2203fa54d663abb76b7ad6ba8505db3ee5d4a7b7a391603a20a6d0f82",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

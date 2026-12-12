@@ -1,16 +1,16 @@
 {
   "slug": "lemma-le-cam-bhattacharyya-tv-circle-bound",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 54 to 51 lines (2551 to 2436 bytes). Refactors CrowdSharp record #2407 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6d48e5c717e360aa5eb42b455424048f244b48b55202453848b24589bf507e6c",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0cd3063feef47517d09dc092bdcf939b322c54f5d41e9d44d9db628aefa2c9d1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

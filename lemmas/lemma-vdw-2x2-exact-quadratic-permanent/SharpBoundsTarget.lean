@@ -6,9 +6,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 open scoped Classical
@@ -43,9 +40,9 @@ private theorem quadratic_permanent (M : Fin 2 → Fin 2 → ℝ)
   have hb := hr 1
   have hc' := hc 0
   simp only [Fin.sum_univ_two] at ha hb hc'
-  have h01 : M 0 1 = 1-M 0 0 := by linarith
-  have h10 : M 1 0 = 1-M 0 0 := by linarith
-  have h11 : M 1 1 = M 0 0 := by linarith
+  have h01 := eq_sub_of_add_eq' ha
+  have h10 := eq_sub_of_add_eq' hc'
+  have h11 : M 1 1 = M 0 0 := by rw [eq_sub_of_add_eq' hb, h10, sub_sub_cancel]
   have hp00 : permTwo 0 0 = 0 := by decide
   have hp01 : permTwo 0 1 = 1 := by decide
   have hp10 : permTwo 1 0 = 1 := by decide

@@ -1,6 +1,4 @@
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Card
-import Mathlib.Logic.Equiv.Basic
 import Mathlib.Data.Int.Basic
 
 open scoped Classical

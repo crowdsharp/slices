@@ -1,6 +1,5 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FieldSimp

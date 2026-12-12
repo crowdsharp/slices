@@ -1,6 +1,4 @@
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
 import Mathlib.Order.Interval.Finset.Nat
 
 open scoped Classical

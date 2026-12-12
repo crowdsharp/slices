@@ -1,16 +1,16 @@
 {
   "slug": "lemma-shamir-perfect-secrecy-bijection",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 54 to 53 lines (2796 to 2749 bytes). Refactors CrowdSharp record #1778 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "63624fbcd93a0c4a7360decbdf545163930f67edbf8b76371ebd72a3616f1071",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e53f2784df0fa30f1148d1a8d7d1fc171116c8ddd61b76a30c6f4526df651163",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

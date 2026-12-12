@@ -45,9 +45,8 @@ def target_bound : Prop :=
   ∀ u : ℝ, (0.25 : ℝ) ≤ u → u ≤ (0.5 : ℝ) →
     ((1.0 : ℝ) * u + (0.0 : ℝ)) ≠ 0
 
-theorem target_bridge : target_bound := by
-  intro u hlo hhi
-  exact CrowdSharpAffineEndpoints.nonzero_on_segment hlo hhi (by norm_num) (by norm_num)
+theorem target_bridge : target_bound := fun u hlo _ => by
+  convert ne_of_gt ((show (0 : ℝ) < 0.25 by norm_num).trans_le hlo) using 1 <;> norm_num
 
 end SharpBounds
 
