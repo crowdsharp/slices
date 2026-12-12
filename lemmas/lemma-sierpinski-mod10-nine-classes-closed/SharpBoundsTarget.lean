@@ -49,11 +49,9 @@ private theorem egyptian (n : ℕ) (hn : 2 ≤ n) (hr : n%10 ≠ 1) :
     have h2 : n%10%2 = n%2 := Nat.mod_mod_of_dvd n (by decide)
     have h10 : n%10 < 10 := Nat.mod_lt _ (by decide)
     have hm : n%10=7 := by
-      have ho : n%10%2 ≠ 0 := by rwa [h2]
-      have h50 : n%10%5 ≠ 0 := by rwa [h5]
-      have h53 : n%10%5 ≠ 3 := by rwa [h5]
-      have h54 : n%10%5 ≠ 4 := by rwa [h5]
-      generalize n%10 = r at ho h50 h53 h54 hr h10 ⊢
+      rw [← h2] at h
+      rw [← h5] at h0 h3 h4
+      generalize n%10 = r at h h0 h3 h4 hr h10 ⊢
       interval_cases r <;> simp_all
     have he : 10*k=n+3 := by dsimp [k]; omega
     have hk : 1 ≤ k := by omega
