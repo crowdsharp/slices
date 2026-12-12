@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:29:39Z",
-  "manifest_sha256": "666c8305d7877dcecf34b5be0c7219059e4a3c12ba4cf8e47a81399dd8f2281c",
+  "generated_at": "2026-12-12T01:30:28Z",
+  "manifest_sha256": "4db753fdeed355751a889add4a8f8d9fc6c2c426b9669abf78ae543ec851bb50",
   "slice_count": 12240,
   "summit_slice_count": 2,
   "slices": {
@@ -122166,8 +122166,8 @@
       "notes": "Certifies existence of a rational enclosure of the locked width by density of the rationals. The witnesses are chosen from intervals of half the specified width to either side of the locked real value."
     },
     "b32-real-quadratic-min-disc-5": {
-      "rel_dir": "b3/b32-real-quadratic-min-disc-5",
-      "sha256": "e966c87082b4df5de45b36c5a5baf71ab535a4853660a7ef04b24fe634ffd07a",
+      "rel_dir": "re/b32-real-quadratic-min-disc-5",
+      "sha256": "c5422408049d325fff033568a3686b0522cae2c2f1e5c8ad42ca3124c76e6481",
       "value_exact": "5",
       "value_float": 5.0,
       "value_display": "5",
@@ -122177,13 +122177,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 109,
-      "source_kb": 8.05,
+      "line_count": 106,
+      "source_kb": 8.06,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 97 to 94 lines (4333 to 4236 bytes). Refactors CrowdSharp record #30979 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b32-romanoff-count-le-200": {
       "rel_dir": "ro/b32-romanoff-count-le-200",
