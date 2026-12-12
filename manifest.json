@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:21:09Z",
-  "manifest_sha256": "230529f1ed621b342a918f177856f2a80655a25361724c3f2d18b1df042fbf6b",
-  "slice_count": 12307,
+  "generated_at": "2026-12-12T02:24:50Z",
+  "manifest_sha256": "162df3adfab2c2679f42a3b9d51d58a4f547d6acfb9cdc840a5ec4f2d6b9ceb6",
+  "slice_count": 12312,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246144,6 +246144,106 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 33 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-mantel-sumfree-density": {
+      "rel_dir": "ma/b69-mantel-sumfree-density",
+      "sha256": "da221cab304c8ffd6bfdd4bd760a030bf85c37854ebefd8e205495f4e92a03f5",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.36,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b69-erdos-turan-sidon-upper": {
+      "rel_dir": "er/b69-erdos-turan-sidon-upper",
+      "sha256": "2c1d370ecf6643c9dac46d365f95ba688c9297b528fdad3162875db9bfe4490d",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 59,
+      "source_kb": 5.77,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b56-bottcher-wenzel-2x2": {
+      "rel_dir": "bo/b56-bottcher-wenzel-2x2",
+      "sha256": "7452026f7802bc5328be1d1bdba4450fb3d24ac9f86bbca72ef0ebbb12a32509",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 58,
+      "source_kb": 5.57,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Express the difference as a sum of nonnegative squares in trace and traceless coordinates."
+    },
+    "b56-numerical-radius-upper": {
+      "rel_dir": "nu/b56-numerical-radius-upper",
+      "sha256": "4470d9ac007ff926e0305061a02a82717c96dce7f705e58f3becbe7366c337a9",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 69,
+      "source_kb": 6.24,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Apply Cauchy–Schwarz over matrix entries. The squared norm of the rank-one matrix xxᵀ is the square of the vector’s squared norm."
+    },
+    "b56-numerical-radius-power-2": {
+      "rel_dir": "nu/b56-numerical-radius-power-2",
+      "sha256": "54596d6a1145378606636e4e4795f3e6f4a665c117697942c82a4c50806f1a09",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 124,
+      "source_kb": 8.7,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Extend the quadratic-form bound by homogeneity, then use polarization and a normalized image vector to bound the squared action."
     }
   },
   "summit_slices": {
