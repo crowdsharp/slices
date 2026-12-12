@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:20:23Z",
-  "manifest_sha256": "29ce856877e4e963b7be85dab56c35e14c5c8a7d371e8b082ae3eff5da8e8627",
-  "slice_count": 12162,
+  "generated_at": "2026-12-12T00:22:42Z",
+  "manifest_sha256": "04fdc8b5abd3ff3623ba15a2dabfa2cfa9ed3991ad92bee96ebf0a784a0ad018",
+  "slice_count": 12174,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -243244,6 +243244,246 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-robbins-stirling-lower": {
+      "rel_dir": "ro/b55-robbins-stirling-lower",
+      "sha256": "7ab7109ae965f8c49d3b6954a63dfd80ca22944809a95dacc43a5776a32b6e8f",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 132,
+      "source_kb": 8.91,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-robbins-stirling-upper": {
+      "rel_dir": "ro/b55-robbins-stirling-upper",
+      "sha256": "9a0f7a885308fbe4e8df12f44a2b6cd254f00ef36b7c03f4facf619a4af5124c",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 133,
+      "source_kb": 8.93,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b53-irrationality-measure-e": {
+      "rel_dir": "ir/b53-irrationality-measure-e",
+      "sha256": "a4e1ec0810309bcc990a246b993ef7ec47a3855b378805c6584c0b8dc4a7f739",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 6863,
+      "source_kb": 316.41,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Adapts the ExpAlpha formalization from https://github.com/gvconly/efunctions-lean with original credit and license. Specializes the algebraic exponent to 1 and absorbs the positive prefactor using half of the requested epsilon."
+    },
+    "b74-backward-euler-a-stability": {
+      "rel_dir": "ba/b74-backward-euler-a-stability",
+      "sha256": "d685d3c2e80ecc0bd10403c2d2a614a39e0f609f3d685b13d367387c0990994e",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 4.43,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b74-rk4-stability-limit": {
+      "rel_dir": "rk/b74-rk4-stability-limit",
+      "sha256": "94af5a76ef8a33e8f61fc7482544f8174a2e5953c7f507c8f23b489d4cc75611",
+      "value_exact": "2785293563405281/1000000000000000",
+      "value_float": 2.785293563405281,
+      "value_display": "2.78529",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 106,
+      "source_kb": 10.3,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2785293563405281/1000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b30-wagstaff-composite-p29-factor": {
+      "rel_dir": "wa/b30-wagstaff-composite-p29-factor",
+      "sha256": "ac4094d26c90bbaab5cd1c9888a98943aabae4c0dec26e6eb9d4e6f7d7751b61",
+      "value_exact": "59",
+      "value_float": 59.0,
+      "value_display": "59",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 37,
+      "source_kb": 5.06,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean verifies the prime divisor 59 of the composite Wagstaff number at exponent 29."
+    },
+    "b45-wagstaff-w37-smallest-prime-divisor-1777": {
+      "rel_dir": "wa/b45-wagstaff-w37-smallest-prime-divisor-1777",
+      "sha256": "d20c13ee8a7d68ccf11cdd955112f57c9b458abb392d6b040eecc58f37423ebd",
+      "value_exact": "1777",
+      "value_float": 1777.0,
+      "value_display": "1777",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 36,
+      "source_kb": 5.11,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Lean verifies that 1777 is prime and divides the Wagstaff number at exponent 37."
+    },
+    "b24-wagstaff-exponent-odd-prime": {
+      "rel_dir": "wa/b24-wagstaff-exponent-odd-prime",
+      "sha256": "a3f7887084a8b7ee74609db06065942e698c58f4d2a7e1c2fc32bb478c3e6a5b",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.94,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "A proper odd divisor d of an odd composite exponent yields a proper divisor (2^d+1)/3 of the Wagstaff number."
+    },
+    "b74-trapezoidal-ode-a-stability": {
+      "rel_dir": "tr/b74-trapezoidal-ode-a-stability",
+      "sha256": "62a113f67ff923136d98db40d1a5cdb395b6929ae81c9e1010a4632d46e08ba7",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 35,
+      "source_kb": 4.49,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b74-secant-superlinear-order": {
+      "rel_dir": "se/b74-secant-superlinear-order",
+      "sha256": "70584da72ab8c4edcf1a173bc1cc0324b207a92a71995a366175f4a4bb5bb657",
+      "value_exact": "161803398874989/100000000000000",
+      "value_float": 1.61803398874989,
+      "value_display": "1.61803",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 39,
+      "source_kb": 4.71,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 161803398874989/100000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b74-newton-sqrt2-step1": {
+      "rel_dir": "ne/b74-newton-sqrt2-step1",
+      "sha256": "356de0b37a949945c6343a8602677b15f5defd251d91d761a5b9bcb2b2cfc89a",
+      "value_exact": "613276073393/250000000000000",
+      "value_float": 0.002453104293572,
+      "value_display": "0.00245",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 42,
+      "source_kb": 4.89,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 613276073393/250000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b74-halley-cubic-order": {
+      "rel_dir": "ha/b74-halley-cubic-order",
+      "sha256": "a9922e2b026e075bc1b17c71c77da1aa45f0c9edc48ff9617481ee68334c86d0",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 53,
+      "source_kb": 5.2,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
