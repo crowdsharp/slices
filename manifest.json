@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T01:28:45Z",
-  "manifest_sha256": "2571b5552e81cb4d07aa85527b58ba9415f39b9026103f17921f29960318b399",
+  "generated_at": "2026-12-12T01:29:39Z",
+  "manifest_sha256": "666c8305d7877dcecf34b5be0c7219059e4a3c12ba4cf8e47a81399dd8f2281c",
   "slice_count": 12240,
   "summit_slice_count": 2,
   "slices": {
@@ -112667,7 +112667,7 @@
     },
     "b28-cohen-lenstra-c5-width": {
       "rel_dir": "co/b28-cohen-lenstra-c5-width",
-      "sha256": "07d5ea06cfa79956af340f70fde6cf409fc361fd3968b4836f0a52008c95daa6",
+      "sha256": "31ff7be058fb6e7b6706b55e50d9cd0a28ea47e7d20648112fed37d8c7a09bfa",
       "value_exact": "1/100000000000000000000000",
       "value_float": 1e-23,
       "value_display": "1e-23 (1/100000000000000000000000)",
@@ -112677,13 +112677,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 114,
-      "source_kb": 8.35,
+      "line_count": 107,
+      "source_kb": 8.12,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 1/100000000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Simplified reusable proof from 102 to 95 lines (4516 to 4244 bytes). Refactors CrowdSharp record #47220 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b28-cubic-small-n-le-1000": {
       "rel_dir": "b2/b28-cubic-small-n-le-1000",
