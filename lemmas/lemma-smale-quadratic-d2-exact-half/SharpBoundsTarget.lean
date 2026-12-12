@@ -1,9 +1,5 @@
-import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.NormNum.Ineq
 
 set_option maxHeartbeats 400000
 
