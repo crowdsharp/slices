@@ -29,13 +29,9 @@ private theorem strictL1 (N : ℕ) (x h : Fin N → ℝ) (S : Finset (Fin N))
   classical
   let U := (Finset.univ : Finset (Fin N)) \ S
   have hzero : (∑ j ∈ U, |x j|) = 0 := by
-    apply Finset.sum_eq_zero
-    intro j hj
-    rw [hsupp j (Finset.mem_sdiff.mp hj).2, abs_zero]
+    exact Finset.sum_eq_zero fun j hj => by rw [hsupp j (Finset.mem_sdiff.mp hj).2, abs_zero]
   have hrest : (∑ j ∈ U, |x j + h j|) = ∑ j ∈ U, |h j| := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    rw [hsupp j (Finset.mem_sdiff.mp hj).2, zero_add]
+    exact Finset.sum_congr rfl fun j hj => by rw [hsupp j (Finset.mem_sdiff.mp hj).2, zero_add]
   have hlocal : (∑ j ∈ S, |x j|) ≤ (∑ j ∈ S, |x j + h j|) + ∑ j ∈ S, |h j| := by
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
@@ -52,8 +48,7 @@ private theorem strictL1 (N : ℕ) (x h : Fin N → ℝ) (S : Finset (Fin N))
   rw [hrest] at hsC
   linarith only [hnull, hlocal, hsX, hsC]
 
-theorem target_lemma : lemma_nullspace_property_to_l1_uniqueness_spec := by
-  exact strictL1
+theorem target_lemma : lemma_nullspace_property_to_l1_uniqueness_spec := strictL1
 
 end CrowdSharp.Lemmas
 
