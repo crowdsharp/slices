@@ -24,8 +24,7 @@ def lemma_2sat_unsat_biconditional_easy_soundness_spec : Prop :=
 theorem target_lemma : lemma_2sat_unsat_biconditional_easy_soundness_spec := by
   intro n m c₁ c₂ i
   dsimp only
-  intro h1 h2 h
-  obtain ⟨σ,hσ⟩ := h
+  rintro h1 h2 ⟨σ, hσ⟩
   let neg : Fin n × Bool → Fin n × Bool := fun a => (a.1,!a.2)
   let step (a b : Fin n × Bool) := ∃ r : Fin m,
     (a=neg (c₁ r) ∧ b=c₂ r) ∨ (a=neg (c₂ r) ∧ b=c₁ r)
