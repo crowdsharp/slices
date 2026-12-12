@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:49:26Z",
-  "manifest_sha256": "3c8ed821b14ecd23ae47e414b71ed6573f92519cadd759ffabddbcc00471de2f",
-  "slice_count": 12315,
+  "generated_at": "2026-12-12T02:50:49Z",
+  "manifest_sha256": "85c9f6f08481ecd3c109bf5490911ce93607731a211046f3b5db5690c75af5fe",
+  "slice_count": 12316,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246304,6 +246304,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Alon–Boppana for arbitrary finite 4-regular simple graphs, allowing disconnected graphs. A nonnegative radial profile on each of two distant balls gives a Rayleigh witness. The mean-zero combination is normalized and the asymptotic coefficient is approximated from below by the submitted exact rational. Lean 4.36.0 standard axioms only."
+    },
+    "b45-wagstaff-w29-base3-fermat-witness-nonzero": {
+      "rel_dir": "wa/b45-wagstaff-w29-base3-fermat-witness-nonzero",
+      "sha256": "398b4afd8eeaf06c0659902f6c05beedeaaafabc21b31e3e0a12b0f408404259",
+      "value_exact": "47986470",
+      "value_float": 47986470.0,
+      "value_display": "47,986,470",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 73,
+      "source_kb": 6.88,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Exact base-3 residue at W29 checked by kernel modular exponentiation. Lean 4.36.0 trust=0, standard axioms only."
     }
   },
   "summit_slices": {
