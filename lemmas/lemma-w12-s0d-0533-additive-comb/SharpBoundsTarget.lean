@@ -15,11 +15,9 @@ theorem lagrange_pairwise_squares {ι : Type*} [Fintype ι] (x : ι → ℝ) :
     (∑ i, ∑ j, (x i - x j) ^ 2) =
       2 * ((Fintype.card ι : ℝ) * (∑ i, (x i) ^ 2) - (∑ i, x i) ^ 2) := by
   have h (i j : ι) :
-      (x i - x j) ^ 2 = (x i) ^ 2 + (x j) ^ 2 - (2 * x i) * x j := by
-    ring
-  simp only [h, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  simp only [← Finset.mul_sum, ← Finset.sum_mul]
+      (x i - x j) ^ 2 = (x i) ^ 2 + (x j) ^ 2 - (2 * x i) * x j := by ring
+  simp only [h, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul]
   ring
 
 example (x : Fin 3 → ℝ) :

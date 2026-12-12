@@ -1,16 +1,16 @@
 {
   "slug": "lemma-liouville-algebraic-bound",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 51 to 49 lines (2586 to 2520 bytes). Refactors CrowdSharp record #1687 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a8971a0b69cf5f85b19265bbce04abe0422400aab198bff17d91a01e6d5db3d8",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e4a9b8c71d98ebaa79a4c4f9a4deb5a42486f31dbcfe10746d9ef73acc070419",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

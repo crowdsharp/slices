@@ -4,9 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_konig_matching_cover_weak_duality/ -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
 

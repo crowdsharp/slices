@@ -1,22 +1,32 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Grand Problem Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Target:    SharpBounds.target_conjecture : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_theorem : target_conjecture := ... (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/summits/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/summits/summit-discrete-gronwall-lyapunov-control/ (exclude .lake/) -/
+   Required Export:  theorem target_theorem : target_conjecture := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-discrete-gronwall-lyapunov-control`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-discrete-gronwall-lyapunov-control/ (exclude .lake/) -/
 
+import Mathlib.Analysis.ODE.DiscreteGronwall
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+theorem scalar_geometric_decay (u : ℕ → ℝ) (q : ℝ) (hq : 0 ≤ q)
+    (h : ∀ n, u (n + 1) ≤ q * u n) (n : ℕ) :
+    u n ≤ q ^ n * u 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc
+      u (n + 1) ≤ q * u n := h n
+      _ ≤ q * (q ^ n * u 0) := mul_le_mul_of_nonneg_left ih hq
+      _ = q ^ (n + 1) * u 0 := by rw [pow_succ]; ring
 
 namespace SharpBounds
 
-/-- Grand Problem Specification — Discrete Grönwall Exponential Envelope & Quadratic Lyapunov Control Stability (`summit-discrete-gronwall-lyapunov-control`):
-    Decomposed into discrete Grönwall product-to-exp + Stein Lyapunov energy contraction: quantitative state bounds for discrete-time dynamical systems.
+/-- Grand Problem Specification — Discrete Grönwall Envelope & Assumed-Decrease Quadratic Lyapunov Decay Rate (`summit-discrete-gronwall-lyapunov-control`):
+    Proves the discrete Grönwall exponential envelope `u_n ≤ u_0 exp(∑_{k<n} a_k)` and derives the geometric decay rate
+    `‖x_k‖₂² ≤ (β/α)(1 − γ/β)^k ‖x_0‖₂²` for `x_{k+1} = A x_k` assuming a quadratic Lyapunov decrease hypothesis.
     Export required in `SharpBoundsTarget.lean`:
       `theorem target_theorem : target_conjecture := ...`
+    Submit via `POST /api/summits/submit` or PR to `https://github.com/crowdsharp/slices` under `summits/summit-discrete-gronwall-lyapunov-control/`
     using standard Lean 4 axioms only (`--trust=0`, `0 sorry`, `leanprover/lean4:v4.36.0`). -/
 def target_conjecture : Prop :=
   (∀ (u a : ℕ → ℝ),
@@ -36,50 +46,36 @@ def target_conjecture : Prop :=
 
 theorem target_theorem : target_conjecture := by
   constructor
-  · intro u a hu H n
-    induction n with
-    | zero =>
-      simp only [Finset.range_zero, Finset.sum_empty, Real.exp_zero, mul_one, le_refl]
-    | succ n ih =>
-      rw [Finset.sum_range_succ, Real.exp_add, ← mul_assoc]
-      have step := (H n).2.2
-      rw [mul_comm (1 + a n)] at step
-      exact step.trans (mul_le_mul ih
-        (by simpa only [add_comm] using Real.add_one_le_exp (a n))
-        (add_nonneg zero_le_one (H n).2.1) (mul_nonneg hu (Real.exp_pos _).le))
-  · intro d A P α β γ x hα hαβ hγ hγβ hP hstep hx
-    let Q (v : Fin d → ℝ) := ∑ i : Fin d, (v i) ^ 2
-    let V (v : Fin d → ℝ) := ∑ i : Fin d, ∑ j : Fin d, v i * P i j * v j
-    let t := 1 - γ / β
+  · intro u a h0 h n
+    simpa [Nat.Ico_zero_eq_range] using
+      (discrete_gronwall (u := u) (c := a) (b := fun _ => 0) h0
+        (fun i _ => by simpa using (h i).2.2) (fun i _ => (h i).2.1)
+        (fun _ _ => le_rfl) (n := n) (Nat.zero_le n))
+  · intro d A P α β γ x hα hαβ hγ hγβ hP hA hx k
+    let sq (v : Fin d → ℝ) := ∑ i : Fin d, (v i)^2
+    let energy (v : Fin d → ℝ) := ∑ i : Fin d, ∑ j : Fin d, v i * P i j * v j
     have hβ : 0 < β := hα.trans_le hαβ
-    have ht : 0 ≤ t := sub_nonneg.mpr ((div_le_one hβ).mpr hγβ)
-    have hdecay (k : ℕ) : V (x (k + 1)) ≤ t * V (x k) := by
-      have he : (fun i => ∑ j : Fin d, A i j * x k j) = x (k + 1) :=
-        funext fun i => (hx k i).symm
-      have hd := hstep (x k)
-      change V (fun i => ∑ j : Fin d, A i j * x k j) - V (x k) ≤ -γ * Q (x k) at hd
-      rw [he] at hd
-      have hV : V (x k) ≤ β * Q (x k) := (hP (x k)).2
-      have h1 := mul_le_mul_of_nonneg_left hV hγ.le
-      have h2 := mul_le_mul_of_nonneg_left hd hβ.le
-      apply (mul_le_mul_iff_left₀ hβ).mp
-      dsimp only [t]
-      field_simp
-      nlinarith only [h1, h2]
-    have hind (k : ℕ) : V (x k) ≤ t ^ k * V (x 0) := by
-      induction k with
-      | zero => simp only [pow_zero, one_mul, le_refl]
-      | succ k ih =>
-        rw [pow_succ', mul_assoc]
-        exact (hdecay k).trans (mul_le_mul_of_nonneg_left ih ht)
-    intro k
-    change Q (x k) ≤ (β / α) * t ^ k * Q (x 0)
+    have hq : 0 ≤ 1 - γ / β := sub_nonneg.mpr ((div_le_one hβ).mpr hγβ)
+    have hstep (n : ℕ) : energy (x (n + 1)) ≤ (1 - γ / β) * energy (x n) := by
+      have hxn : x (n + 1) = fun i => ∑ j : Fin d, A i j * x n j := funext (hx n)
+      have hdiff : energy (x (n + 1)) - energy (x n) ≤ -γ * sq (x n) := by
+        rw [hxn]
+        exact hA (x n)
+      have hcompare : γ / β * energy (x n) ≤ γ * sq (x n) := by
+        calc
+          _ ≤ γ / β * (β * sq (x n)) :=
+            mul_le_mul_of_nonneg_left (hP (x n)).2 (div_nonneg hγ.le hβ.le)
+          _ = _ := by rw [← mul_assoc, div_mul_cancel₀ _ hβ.ne']
+      linarith only [hdiff, hcompare]
+    change sq (x k) ≤ β / α * (1 - γ / β)^k * sq (x 0)
     calc
-      Q (x k) ≤ (t ^ k * (β * Q (x 0))) / α := by
-        rw [le_div_iff₀ hα, mul_comm (Q (x k))]
-        exact ((hP (x k)).1.trans (hind k)).trans
-          (mul_le_mul_of_nonneg_left (hP (x 0)).2 (pow_nonneg ht k))
-      _ = (β / α) * t ^ k * Q (x 0) := by field_simp
+      sq (x k) ≤ energy (x k) / α :=
+        (le_div_iff₀ hα).mpr ((mul_comm _ _).trans_le (hP (x k)).1)
+      _ ≤ (1 - γ / β)^k * energy (x 0) / α :=
+        div_le_div_of_nonneg_right (scalar_geometric_decay _ _ hq hstep k) hα.le
+      _ ≤ (1 - γ / β)^k * (β * sq (x 0)) / α :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (hP (x 0)).2 (pow_nonneg hq k)) hα.le
+      _ = _ := by ring
 
 end SharpBounds
 

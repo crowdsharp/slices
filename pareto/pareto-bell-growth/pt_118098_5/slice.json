@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-bell-growth",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "118098,5",
+  "value_display": "(118098, 5)",
+  "notes": "Anchor half the vertices and assign every vertex in the other half arbitrarily to an anchor. Injectivity gives at least m^m equivalence relations on 2m vertices, proving the locked predicate for every x >= 2 and y > 0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d73378bb0b68630feb73e4a54f34deecf032b9992d6256ef82a4dd0538625397",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "118098",
+  "y_exact": "5"
+}

@@ -8,9 +8,9 @@
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Simplified reusable summit proof from 93 to 87 lines",
+  "notes": "Shortened the prior 87-line formalization to 83 lines by applying discrete_gronwall from Mathlib to the scalar half and factoring the geometric decay argument. Lean 4.36.0 with standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1681246686375abffdf3cae685dce0dcba94f240ca1a1ff49e5b6e9c1c56833f",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "ab92233f31ca939cbfdf1eb8ad715d32976e093a5108b72a73d3478c93292337",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

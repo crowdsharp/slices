@@ -1,16 +1,16 @@
 {
   "slug": "lemma-plotkin-double-counting-sum",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 51 to 49 lines (2491 to 2430 bytes). Refactors CrowdSharp record #1837 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2a030e6bf40d1b57e84687431a3843cdd0686260c61ccee5d071c5e4741fe713",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "f7a0ff54b4fd32bca95e6750a09b2d90f0904761d6c60dbb270d9ecfccb3019e",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Polynomial.DenomsClearable
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 
 namespace CrowdSharp.Lemmas
 

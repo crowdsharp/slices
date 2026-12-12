@@ -6,9 +6,6 @@
 
 import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.NormNum
 
 open MeasureTheory Set
 open scoped ENNReal

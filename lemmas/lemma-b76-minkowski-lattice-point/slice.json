@@ -1,16 +1,16 @@
 {
   "slug": "lemma-b76-minkowski-lattice-point",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 113 to 110 lines (5339 to 5212 bytes). Refactors CrowdSharp record #5735 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2e1dd968c45e7727c1866c332ab3e3c40615afd3a5c5e0e615282516ce988ac6",
+  "proof_sha256": "57cb0385351ac9e97ac71e183509a9f623e03803735af1a9b7511f41794005b2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
