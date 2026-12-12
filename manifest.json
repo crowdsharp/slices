@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:14:22Z",
-  "manifest_sha256": "40895fdc2326b3222d183c99e669ac52d45e843747535ab6fc3c8957804a226a",
+  "generated_at": "2026-12-12T00:14:47Z",
+  "manifest_sha256": "1d60de3f5aa6ff41c30b73e7304d225b92fc214ee5083482c6f23dfa1c096bea",
   "slice_count": 12157,
   "summit_slice_count": 2,
   "slices": {
@@ -91087,43 +91087,43 @@
     },
     "b21-stieltjes-gamma3-width": {
       "rel_dir": "st/b21-stieltjes-gamma3-width",
-      "sha256": "3f4424df9fef28786dbb63b9ffe8275c27d6004ece97e7410dfbd798da90ceed",
+      "sha256": "12b1417b2543232144a95accdda5e00e84e6c2876261c68603eb0f52e9ab5c54",
       "value_exact": "1/500000000000",
       "value_float": 2e-12,
-      "value_display": "1/500000000000",
+      "value_display": "2e-12 (1/500000000000)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 115,
-      "source_kb": 9.93,
+      "line_count": 107,
+      "source_kb": 9.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+      "notes": "Simplified reusable proof from 103 to 95 lines (6053 to 5731 bytes). Refactors CrowdSharp record #2967 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-stieltjes-gamma4-width": {
       "rel_dir": "st/b21-stieltjes-gamma4-width",
-      "sha256": "f0441786d4fcde2d95ec7ae99ceba80616bd1017f459f69b07da484bb4d78c8b",
+      "sha256": "67aab9f22de96b3f97860d02c3304d7b511620ed1cb81bb7dd0f57deacfcc07f",
       "value_exact": "1/500000000000",
       "value_float": 2e-12,
-      "value_display": "1/500000000000",
+      "value_display": "2e-12 (1/500000000000)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 115,
-      "source_kb": 9.93,
+      "line_count": 107,
+      "source_kb": 9.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+      "notes": "Simplified reusable proof from 103 to 95 lines (6054 to 5732 bytes). Refactors CrowdSharp record #2968 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-stieltjes-gamma5-width": {
       "rel_dir": "st/b21-stieltjes-gamma5-width",
