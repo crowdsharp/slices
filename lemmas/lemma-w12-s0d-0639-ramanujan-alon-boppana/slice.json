@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0639-ramanujan-alon-boppana",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2439 to 2383 bytes). Refactors CrowdSharp record #4410 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "41642d92e65fe09015d2a4d550327fe6682702c9a6f5b9bff7588c5a11d315c3",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "2b92f46cfe6c4ff177db3bf25f6162d8091e5ea8482588c817bc275f1b944f52",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
