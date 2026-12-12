@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:15:19Z",
-  "manifest_sha256": "99fd85fab1c4a13562ff24889c7603651c490f6960c37a0b283c496fcfdb4d93",
-  "slice_count": 12157,
+  "generated_at": "2026-12-12T00:17:48Z",
+  "manifest_sha256": "3cfbb4979e8ea798cbd99b2be0d46cce69565fc27ec40e65cbe81d899b0479a6",
+  "slice_count": 12158,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -91147,23 +91147,23 @@
     },
     "b21-stieltjes-gamma6-width": {
       "rel_dir": "st/b21-stieltjes-gamma6-width",
-      "sha256": "7dc115e893cde8d5966e946d07b84c4cf989dd034f3b371df5d4e56db62e6aff",
+      "sha256": "2557339aa903941f596b22251a3b1bd8eeff908a7ce5e60035dfc477f041467a",
       "value_exact": "1/500000000000",
       "value_float": 2e-12,
-      "value_display": "1/500000000000",
+      "value_display": "2e-12 (1/500000000000)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 115,
-      "source_kb": 9.93,
+      "line_count": 107,
+      "source_kb": 9.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Finite truncation at 10^32. Integral comparison bounds the limiting constant, and flooring the scaled finite partial sum defines rational endpoints of width 2e-12. Endpoints are symbolic finite-sum rationals, not decimal evaluations."
+      "notes": "Simplified reusable proof from 103 to 95 lines (6053 to 5731 bytes). Refactors CrowdSharp record #2970 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b21-strongly-carefree-k2-width": {
       "rel_dir": "st/b21-strongly-carefree-k2-width",
@@ -94207,7 +94207,7 @@
     },
     "b22-divisor-elementary-sqrt": {
       "rel_dir": "slices/b22-divisor-elementary-sqrt",
-      "sha256": "994242d54ac547b2b6034a815831ddbb74fefda9ec9d829ab5c1de85b41a387d",
+      "sha256": "b4868e779786079edd1cc9773c8713ff01f186e9891e6cb54f15c0c58f992f23",
       "value_exact": "173205081/100000000",
       "value_float": 1.73205081,
       "value_display": "1.73205081",
@@ -94217,13 +94217,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 116,
-      "source_kb": 8.87,
+      "line_count": 114,
+      "source_kb": 8.84,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-06",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Sharpens the baseline of 2 by 13.4%. Uses Mathlib prime factorization and separate bounds for the factors at 2 and 3. The file also proves the real optimum sqrt(3), attained at n = 12. Locally verified on Lean v4.36.0 with --trust=0 and only standard axioms."
+      "notes": "Simplified reusable proof from 104 to 102 lines (4937 to 5008 bytes). Refactors CrowdSharp record #2244 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-divisor-sum-avg-order-error": {
       "rel_dir": "b2/b22-divisor-sum-avg-order-error",
@@ -239447,7 +239447,7 @@
     },
     "b33-fermat-catalan-hyperbolic-excess-min": {
       "rel_dir": "fe/b33-fermat-catalan-hyperbolic-excess-min",
-      "sha256": "4945444ad451be46217c4c2f10de045f2c258f36cfba8f80dd4f20889c755c25",
+      "sha256": "047ea9fbd6201873ecd93b86e43da35c98ca7839051bd543aef00055773372b0",
       "value_exact": "1/42",
       "value_float": 0.023809523809523808,
       "value_display": "0.02381 (1/42)",
@@ -239457,13 +239457,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 116,
-      "source_kb": 7.83,
+      "line_count": 115,
+      "source_kb": 7.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 104 to 103 lines (4046 to 4089 bytes). Refactors CrowdSharp record #47296 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b79-lovasz-theta-c5": {
       "rel_dir": "lo/b79-lovasz-theta-c5",
@@ -243144,6 +243144,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 72151958113/125000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-stirling-sqrt2pi-lower": {
+      "rel_dir": "st/b55-stirling-sqrt2pi-lower",
+      "sha256": "340c34c8bdd047cd89f184b9699dd07852d7ca196ce0267bfed30ba38edc723e",
+      "value_exact": "2506628274631/1000000000000",
+      "value_float": 2.506628274631,
+      "value_display": "2.50663",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.22,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 2506628274631/1000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
