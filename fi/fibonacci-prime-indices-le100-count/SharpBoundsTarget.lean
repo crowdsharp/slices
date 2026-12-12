@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Prime
 
 set_option maxHeartbeats 400000
