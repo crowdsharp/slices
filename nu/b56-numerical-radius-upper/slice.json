@@ -1,0 +1,17 @@
+{
+  "slug": "b56-numerical-radius-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Apply Cauchy–Schwarz over matrix entries. The squared norm of the rank-one matrix xxᵀ is the square of the vector’s squared norm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4470d9ac007ff926e0305061a02a82717c96dce7f705e58f3becbe7366c337a9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

@@ -5,7 +5,6 @@
 
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Finset.Lattice.Basic
 
 open scoped Classical
 
@@ -33,18 +32,7 @@ theorem target_lemma : lemma_separator_submodularity_sum_spec := by
     tauto
   have hu : F (X∪Y) = (F X) ∪ (F Y) := by
     ext v
-    simp only [hmem,Finset.mem_union]
-    constructor
-    · rintro ((h|h)|⟨u,h|h,ha⟩)
-      · exact Or.inl (Or.inl h)
-      · exact Or.inr (Or.inl h)
-      · exact Or.inl (Or.inr ⟨u,h,ha⟩)
-      · exact Or.inr (Or.inr ⟨u,h,ha⟩)
-    · rintro ((h|⟨u,h,ha⟩)|(h|⟨u,h,ha⟩))
-      · exact Or.inl (Or.inl h)
-      · exact Or.inr ⟨u,Or.inl h,ha⟩
-      · exact Or.inl (Or.inr h)
-      · exact Or.inr ⟨u,Or.inr h,ha⟩
+    simp only [hmem, Finset.mem_union, or_and_right, exists_or, or_assoc, or_left_comm, or_comm]
   have hi : F (X∩Y) ⊆ (F X) ∩ (F Y) := by
     intro v hv
     simp only [hmem,Finset.mem_inter] at hv ⊢

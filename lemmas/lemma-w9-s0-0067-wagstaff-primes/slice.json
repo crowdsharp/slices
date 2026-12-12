@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-0067-wagstaff-primes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3190 to 3069 bytes). Refactors CrowdSharp record #4912 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5c42e2a402369a8004949a5de58b903516694f57194f99774b7718f66650c59c",
+  "proof_sha256": "f71040606c5f464edac083e7568a62491bf8bfc51696be7bbdc382bec93820be",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

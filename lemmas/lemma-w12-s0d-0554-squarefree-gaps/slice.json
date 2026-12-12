@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0554-squarefree-gaps",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3114 to 3038 bytes). Refactors CrowdSharp record #4386 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4fb0b06b451c2bd517b985af46e9ce4d36035e1a0b9e7713febff53335167c94",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "543dbde459d7b643d6fc7020a02987acb3ebf16ea4de10ed9886c069fe3e089d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

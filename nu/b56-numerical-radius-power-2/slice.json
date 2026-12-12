@@ -1,0 +1,17 @@
+{
+  "slug": "b56-numerical-radius-power-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Extend the quadratic-form bound by homogeneity, then use polarization and a normalized image vector to bound the squared action.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "54596d6a1145378606636e4e4795f3e6f4a665c117697942c82a4c50806f1a09",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

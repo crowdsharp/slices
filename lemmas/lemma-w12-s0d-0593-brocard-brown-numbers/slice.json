@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0593-brocard-brown-numbers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3117 to 3041 bytes). Refactors CrowdSharp record #4486 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b9eb4daa38e78c7429eb377c1f861db8836ec54179c695d9deb1c2dc2505a50a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "cb501865396ea14c679c0f3fd61ed94545256da206a6b66fe384837bba43b365",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

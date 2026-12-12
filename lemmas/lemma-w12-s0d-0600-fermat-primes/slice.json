@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0600-fermat-primes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3113 to 3037 bytes). Refactors CrowdSharp record #4487 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6efbe5105821ef1ad27bcb9876c1ce75ac26ea957b95a22881c5ecf2d444bcfa",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "fabfc3f00a5e1c0e8658b1a07b2acf21bfe0c5d5d81c70fed2daace30dda3ff8",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

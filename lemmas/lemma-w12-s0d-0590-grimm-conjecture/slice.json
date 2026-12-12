@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0590-grimm-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3126 to 3050 bytes). Refactors CrowdSharp record #4373 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e2a3f8a412089d4b0fc82f553240296ff57671c4ae9e208effc093469e80f778",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "0d7e360f052c69c2efabfc676e5f2eac89293d05f93975693ca0227d01ea68c1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
