@@ -6,7 +6,6 @@
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /-!
   CrowdSharp Wildcard Donor `affine-weight-finite-cauchy` (verified_donor, reused 3x)
@@ -61,9 +60,10 @@ def w9_s0_1065_spec : Prop :=
 
 theorem target_lemma : w9_s0_1065_spec := by
   intro n d
-  have h := crowdsharp_weighted_cauchy_affine Finset.univ (fun _ : Fin n => 0)
-    (fun i => 30 * d i + 11) 0 1 (by norm_num) (by norm_num) (by intros; norm_num)
-  simpa [mul_comm] using h
+  simpa only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, mul_one] using
+    (Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) Finset.univ (fun _ : Fin n => 1)
+      (fun i => 30 * d i + 11))
 
 end CrowdSharp.Lemmas
 

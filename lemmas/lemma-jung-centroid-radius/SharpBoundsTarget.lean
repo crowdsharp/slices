@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
 
@@ -28,9 +27,7 @@ theorem target_lemma : lemma_jung_centroid_radius_spec := by
           (n:ℝ)*(x u)^2 - 2*x u*(∑ j : Fin n, x j) + ∑ j : Fin n, (x j)^2 := by
       calc
         _ = ∑ j : Fin n, ((x u)^2 - 2*x u*x j + (x j)^2) := by
-          apply Finset.sum_congr rfl
-          intro j hj
-          ring
+          exact Finset.sum_congr rfl (fun j _ => sub_sq (x u) (x j))
         _ = _ := by
           simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
             Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum]
@@ -47,9 +44,8 @@ theorem target_lemma : lemma_jung_centroid_radius_spec := by
         (∑ i : Fin n,(x i)^2) - 2*a*(∑ i : Fin n,x i) + (n:ℝ)*a^2 := by
     calc
       _ = ∑ i : Fin n, ((x i)^2 - (2*a)*x i + a^2) := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        ring
+        exact Finset.sum_congr rfl (fun i _ => by
+          simpa only [mul_right_comm (2 : ℝ)] using sub_sq (x i) a)
       _ = _ := by simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,
         ← Finset.mul_sum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   have hn' : (n:ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hn
