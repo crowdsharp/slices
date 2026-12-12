@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:50:49Z",
-  "manifest_sha256": "85c9f6f08481ecd3c109bf5490911ce93607731a211046f3b5db5690c75af5fe",
-  "slice_count": 12316,
+  "generated_at": "2026-12-12T02:55:53Z",
+  "manifest_sha256": "78e2503caa56010f83dc81f09060ad18d5f5a31852ff200299e32d15f868b87d",
+  "slice_count": 12323,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -246324,6 +246324,146 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Exact base-3 residue at W29 checked by kernel modular exponentiation. Lean 4.36.0 trust=0, standard axioms only."
+    },
+    "b40-abc-quality-max-c-le-200": {
+      "rel_dir": "ab/b40-abc-quality-max-c-le-200",
+      "sha256": "f14d62cea59ffab424414e82e2a0cbc9b1f6ee0ac993a5cbb1e965093bfdad47",
+      "value_exact": "7132826648167717/5000000000000000",
+      "value_float": 1.4265653296335434,
+      "value_display": "1.42657",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1565,
+      "source_kb": 85.11,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 7132826648167717/5000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-legendre-l2-norm-p2": {
+      "rel_dir": "le/b55-legendre-l2-norm-p2",
+      "sha256": "dd4e0aedeb935191c4aeb7ad81f745f7e88507152c63ca023d2b7d5a2e25644e",
+      "value_exact": "2/5",
+      "value_float": 0.4,
+      "value_display": "0.4 (2/5)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.75,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-hermite-h3-largest-root": {
+      "rel_dir": "he/b55-hermite-h3-largest-root",
+      "sha256": "90d96a7febb8656b20c9db4f138938779eb9d170655988a0c4708e3dea820f29",
+      "value_exact": "1732050807569/1000000000000",
+      "value_float": 1.732050807569,
+      "value_display": "1.73205",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 55,
+      "source_kb": 5.6,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "dioph-hall-conjecture-exp": {
+      "rel_dir": "di/dioph-hall-conjecture-exp",
+      "sha256": "2c5e8a51b9fb46c485f89529a25277b0459a6106b259cb99fd48ba16cb36968d",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 46,
+      "source_kb": 5.21,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 0 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-hermite-h4-largest-root": {
+      "rel_dir": "he/b55-hermite-h4-largest-root",
+      "sha256": "c4560a6893808b11f7df80b0c19b52e98a39bde59ce3b4862459d9def4530e0d",
+      "value_exact": "2334414218339/1000000000000",
+      "value_float": 2.334414218339,
+      "value_display": "2.33441",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 65,
+      "source_kb": 6.07,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-laguerre-l3-largest-root": {
+      "rel_dir": "la/b55-laguerre-l3-largest-root",
+      "sha256": "5a855659c2ec5256230b01a0189b7000408e9e143521116abde92c82090ab7c2",
+      "value_exact": "3144972541469/500000000000",
+      "value_float": 6.289945082938,
+      "value_display": "6.28995",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 60,
+      "source_kb": 6.08,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b55-gauss-legendre-2pt-exact": {
+      "rel_dir": "ga/b55-gauss-legendre-2pt-exact",
+      "sha256": "c98860bbf61bdbcbdd1e664d95d3969c01590fa3fc9518c3cd85c52838b23a6d",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 69,
+      "source_kb": 6.39,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
