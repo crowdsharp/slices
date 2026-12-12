@@ -1,5 +1,4 @@
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Card
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 

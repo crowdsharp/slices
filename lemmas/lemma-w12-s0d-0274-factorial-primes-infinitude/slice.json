@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0274-factorial-primes-infinitude",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3213 to 3135 bytes). Refactors CrowdSharp record #4977 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "148279a1332804ed5da9897c27bd8ebdb6d693fc2b3d1a4cab435555ce733480",
+  "proof_sha256": "b407c1f57408eb99fa17bd853dee07de3cee12558b3743f6da640b42b1dfb5d5",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

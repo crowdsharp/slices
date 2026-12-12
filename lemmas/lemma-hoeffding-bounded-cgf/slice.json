@@ -1,16 +1,16 @@
 {
   "slug": "lemma-hoeffding-bounded-cgf",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 57 to 56 lines (2837 to 2771 bytes). Refactors CrowdSharp record #1790 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ecc62f87918b3eefcbf4cc88305d6dc5b4ca1bf838cc6c08d3c2dfc4b6f73fdf",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "2eff463442cbe2809fab64a5a70c44488acc990d0a541b404fe814c199a6f106",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

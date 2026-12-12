@@ -1,6 +1,5 @@
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 open scoped Classical
 

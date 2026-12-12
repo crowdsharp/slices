@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0177-palindromic-primes-infinitude",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3175 to 3097 bytes). Refactors CrowdSharp record #4975 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d319bd34c25b86683afed5949aaac36bccd45d8fb1b7cdd14e585d876dc2a821",
+  "proof_sha256": "6d30433e3663d736014924a0ca8213f9688e99ed13b31c3e8897793b6c10d5e4",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
