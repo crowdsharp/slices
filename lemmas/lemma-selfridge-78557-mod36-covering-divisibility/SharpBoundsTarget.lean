@@ -41,9 +41,8 @@ private theorem selfridgeProperDivisor (n : ℕ) :
   have hpos := Nat.two_pow_pos n
   exact ⟨p, hp, hdvd, by have := (coveringPrimeLimits hp).2; omega⟩
 
-theorem target_lemma : lemma_selfridge_78557_mod36_covering_divisibility_spec := by
-  intro n _
-  exact selfridgeProperDivisor n
+theorem target_lemma : lemma_selfridge_78557_mod36_covering_divisibility_spec :=
+  fun n _ => selfridgeProperDivisor n
 
 end CrowdSharp.Lemmas
 

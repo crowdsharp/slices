@@ -1,0 +1,17 @@
+{
+  "slug": "b18-skewes-number-ceiling",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "108304247/156250000",
+  "value_display": "0.69315 (108304247/156250000)",
+  "notes": "The exact locked offset-integral predicate is equivalent to log 2 <= C. Its integral starts at 2, so the witness x=2 already satisfies the strict inequality. This certifies only the published locked predicate; the classical Skewes crossover uses the principal-value logarithmic integral.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f2b85bfb7a787b15ee630c750dfb15ea34be05981356659285c1136f9d31ed69",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6931471808
+}

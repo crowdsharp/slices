@@ -1,16 +1,16 @@
 {
   "slug": "lemma-selfridge-78557-mod36-covering-divisibility",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 50 to 49 lines (2555 to 2495 bytes). Refactors CrowdSharp record #2545 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3149223e9377f16d11eb6ecf77ad3795cf0b13e3a39baa684b3f4feb36432752",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "76a34cd98feea9ea3959c8017d3abd8243ebb3cb621a3f79164cfa4712f893af",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

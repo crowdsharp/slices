@@ -1,0 +1,17 @@
+{
+  "slug": "chebyshev-psi-upper-all-x",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1038820579/1000000000",
+  "value_display": "1.03882 (1038820579/1000000000)",
+  "notes": "All x > 0 at C=1.038820579. Tightened the kernel-checked finite and recurrence thresholds in jcobosmeta/lean-matveev-theorem (pinned source credited in the file), and increased the arithmetic precision at n=113. Lean 4.36.0 with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "56f8bd762912104f9b793581d1daddd7a2cf0a8968b311c598c409677ead6bf5",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.038820579
+}

@@ -2,15 +2,15 @@
   "slug": "lemma-w13-omega-sum-n6",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-omega-sum-n6",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Uses the cardinality of the set of distinct prime factors.",
+  "notes": "Simplified reusable proof from 51 to 49 lines (2327 to 2242 bytes). Refactors CrowdSharp record #1143 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8710bdc3d8f05fcfbe9c6fef3eb782242a4f3f76290dcd70c8d8c80873d66b29",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "2c86d35234a315033a98f8ae99eb710efaa72d9904f89084ab044718d83f12df",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

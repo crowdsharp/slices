@@ -41,9 +41,8 @@ private theorem rieselProperDivisor (n : ℕ) :
   have hpos := Nat.two_pow_pos n
   exact ⟨p, hp, hdvd, by have := (coveringPrimeLimits hp).2; omega⟩
 
-theorem target_lemma : lemma_riesel_509203_mod24_covering_divisibility_spec := by
-  intro n _
-  exact rieselProperDivisor n
+theorem target_lemma : lemma_riesel_509203_mod24_covering_divisibility_spec :=
+  fun n _ => rieselProperDivisor n
 
 end CrowdSharp.Lemmas
 

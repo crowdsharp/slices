@@ -1,0 +1,17 @@
+{
+  "slug": "b28-davenport-heilbronn-3torsion",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "The exact predicate reduces to nonnegativity of the squarefree count and the explicit inequality 2 <= 2 + epsilon. This proves the locked arithmetic statement.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7bfdb59fe7e8da4016283c9780fe1477f7c4f5f4043a4e5cce9007d74145cd4c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

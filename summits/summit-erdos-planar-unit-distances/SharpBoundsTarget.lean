@@ -4,69 +4,30 @@
    Required Export:  theorem target_theorem : target_conjecture := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-erdos-planar-unit-distances`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-erdos-planar-unit-distances/ (exclude .lake/) -/
 
-import Mathlib.Algebra.MvPolynomial.Derivation
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Algebra.Polynomial.Bivariate
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 import Mathlib.Analysis.SpecialFunctions.Log.RpowTendsto
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Data.Sym.Card
 import Mathlib.FieldTheory.Galois.GaloisClosure
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import Mathlib.Geometry.Euclidean.Basic
 import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Average
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.Height.MvPolynomial
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.NumberTheory.Padics.Complex
 import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.RingTheory.Derivation.ToSquareZero
 import Mathlib.RingTheory.Etale.Field
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Tauto
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Ultrafilter
 
 /-
 Adapted from OpenAI, A power saving for planar unit distances (2026),

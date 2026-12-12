@@ -27,16 +27,8 @@ theorem target_lemma : lemma_statement := by
   intro p
   have h : 1 - 4 * p * (1 - p) = (2*p - 1)^2 := by ring
   refine ⟨h, ?_⟩
-  rw [h]
-  constructor
-  · intro hz
-    have he : 2*p - 1 = 0 := by
-      by_contra hne
-      exact (pow_ne_zero 2 hne) hz
-    linarith
-  · intro hp
-    rw [hp]
-    ring
+  rw [h, pow_eq_zero_iff (by decide : (2 : ℕ) ≠ 0)]
+  constructor <;> intro he <;> linarith
 
 end SharpBounds
 

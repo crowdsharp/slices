@@ -41,9 +41,7 @@ private theorem cutFlux {n : ℕ} (s t : Fin n) (flow : Fin n → Fin n → ℝ)
     Finset.sum_comm (s := S) (t := S) (f := fun u v => flow v u)]
   ring
 
-theorem target_lemma : lemma_flow_cut_net_flux_conservation_spec := by
-  intro n s t flow S hs ht hc
-  exact cutFlux s t flow S hs ht hc
+theorem target_lemma : lemma_flow_cut_net_flux_conservation_spec := @cutFlux
 
 #print axioms target_lemma
 
