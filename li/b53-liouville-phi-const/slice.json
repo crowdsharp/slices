@@ -1,0 +1,17 @@
+{
+  "slug": "b53-liouville-phi-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "190983/500000",
+  "value_display": "0.38197 (381966/1000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a6f4880e24c8a2980feb3701d61a01eb1082fc7fe5f569103a148c899819c1b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.381966
+}

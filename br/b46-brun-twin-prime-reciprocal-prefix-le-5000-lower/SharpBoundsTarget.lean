@@ -14,23 +14,23 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 section CrowdSharpDonor
 namespace TwinPrimePrefix
 
-private def smallFactorial : ℕ := 263130836933693530167218012160000000
-private theorem smallFactorial_value : (32 : ℕ).factorial = smallFactorial := by decide +kernel
+private def smallFactorial : ℕ := 11978571669969891796072783721689098736458938142546425857555362864628009582789845319680000000000000000
+private theorem smallFactorial_value : (70 : ℕ).factorial = smallFactorial := by decide +kernel
 
--- The finite certificate uses fast coprimality tests for 32 < n < 33².
+-- The finite certificate uses fast coprimality tests for 70 < n < 71².
 private def primeTest (n : ℕ) : Bool :=
-  if 32 < n ∧ n < 1089 then decide (n.Coprime smallFactorial)
+  if 70 < n ∧ n < 5041 then decide (n.Coprime smallFactorial)
   else decide (2 ≤ n ∧ n.minFac = n)
 
 private theorem prime_correct (n : ℕ) : primeTest n = true ↔ Nat.Prime n := by
-  by_cases hb : 32 < n ∧ n < 1089
+  by_cases hb : 70 < n ∧ n < 5041
   · rw [primeTest, ite_eq_left hb, decide_eq_true_eq, ← smallFactorial_value,
       Nat.coprime_factorial_iff (by omega : n ≠ 1)]
     constructor
     · intro h
       by_contra hnp
       have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hnp
-      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 33 ≤ n.minFac by omega)]
+      nlinarith only [hs, hb.2, Nat.mul_self_le_mul_self (show 71 ≤ n.minFac by omega)]
     · intro hp
       simpa only [hp.minFac_eq] using hb.1
   · simp only [primeTest, ite_eq_right hb, decide_eq_true_eq, Nat.prime_def_minFac]
@@ -52,14 +52,11 @@ private theorem filter_matches {P : ℕ → Prop} [DecidablePred P] (test : ℕ 
     (hs : ∀ n ∈ Finset.Icc a b, test n = true ↔ P n) :
     ((Finset.Icc a b).filter P) = (matching test a k).toFinset := by
   ext n
-  rw [Finset.mem_filter,List.mem_toFinset,matching_spec]
-  constructor
-  · rintro ⟨hn,hP⟩
-    have h := Finset.mem_Icc.mp hn
-    exact ⟨h.1,by omega,(hs n hn).2 hP⟩
-  · rintro ⟨hl,hu,hT⟩
-    have hn : n ∈ Finset.Icc a b := Finset.mem_Icc.mpr ⟨hl,by omega⟩
-    exact ⟨hn,(hs n hn).1 hT⟩
+  have hmem : n ∈ Finset.Icc a b ↔ a ≤ n ∧ n < a+k := by
+    rw [Finset.mem_Icc, he]
+    omega
+  rw [Finset.mem_filter, List.mem_toFinset, matching_spec, ← and_assoc, ← hmem]
+  exact and_congr_right fun hn => (hs n hn).symm
 
 theorem filter_eq_list (first last length : ℕ) (h : first + length = last + 1) :
     ((Finset.Icc first last).filter (fun p => p.Prime ∧ (p + 2).Prime)) =

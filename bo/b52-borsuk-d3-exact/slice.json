@@ -1,0 +1,17 @@
+{
+  "slug": "b52-borsuk-d3-exact",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Adapted the Apache-2.0 formal Borsuk geometry proof by the Formal Conjectures authors (mo271/formal-conjectures commit 07a6d25f07ba0e16a916be14e9830c36cfcb9777). The single-file v4.36.0 port converts the four sets of smaller diameter to the locked point-index coloring. Original attribution and the license are included in the source.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "44388455c9d226b42ec61b622e32276c8d4df64152714346e9a1006ca449df1c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

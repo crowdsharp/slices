@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under er/b30-erdos-straus-verified-prefix-100/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum.Prime
@@ -71,6 +69,17 @@ def target_pred (C : ℝ) : Prop :=
 
 open CrowdSharpEgyptianFractions
 
+private theorem certifiedBlock (base : ℕ) (denominators : Fin 26 → ℕ × ℕ × ℕ)
+    (checked : ∀ i : Fin 26,
+      let n := 24*(base+i.val)+25
+      let (a,b,c) := denominators i
+      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c))
+    (i : Fin 26) : HasFour (24*(base+i.val)+25) := by
+  have h := checked i
+  rcases ht : denominators i with ⟨a,b,c⟩
+  rw [ht] at h
+  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+
 private def denominators0 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(7,100,140), (14,196,196), (20,292,730), (25,970,4850),
     (31,1694,4774), (37,3190,4070), (44,1690,2860), (50,1930,4825),
@@ -81,15 +90,8 @@ private def denominators0 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (152,14424,137028), (157,58750,73790)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block0 (i : Fin 26) : HasFour (24*(0+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(0+j.val)+25
-      let (a,b,c) := denominators0 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators0 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block0 (i : Fin 26) : HasFour (24*(0+i.val)+25) :=
+  certifiedBlock 0 denominators0 (by decide +kernel) i
 
 private def denominators1 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(163,48026,132682), (170,22882,57205), (175,69700,97580), (182,37492,37492),
@@ -101,15 +103,8 @@ private def denominators1 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (307,225400,282440), (314,56205,17648370)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block1 (i : Fin 26) : HasFour (24*(26+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(26+j.val)+25
-      let (a,b,c) := denominators1 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators1 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block1 (i : Fin 26) : HasFour (24*(26+i.val)+25) :=
+  certifiedBlock 26 denominators1 (by decide +kernel) i
 
 private def denominators2 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(319,224048,341968), (325,194550,505830), (332,63408,5262864), (337,271690,340370),
@@ -121,15 +116,8 @@ private def denominators2 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (465,111972,258860), (470,176062,440155)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block2 (i : Fin 26) : HasFour (24*(52+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(52+j.val)+25
-      let (a,b,c) := denominators2 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators2 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block2 (i : Fin 26) : HasFour (24*(52+i.val)+25) :=
+  certifiedBlock 52 denominators2 (by decide +kernel) i
 
 private def denominators3 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(475,514900,720860), (481,543530,710770), (487,567940,711020), (493,633302,661606),
@@ -141,15 +129,8 @@ private def denominators3 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (620,306652,766630), (625,749100,1702500)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block3 (i : Fin 26) : HasFour (24*(78+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(78+j.val)+25
-      let (a,b,c) := denominators3 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators3 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block3 (i : Fin 26) : HasFour (24*(78+i.val)+25) :=
+  certifiedBlock 78 denominators3 (by decide +kernel) i
 
 private def denominators4 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(636,70588,5611746), (637,972190,1216670), (644,472696,472696), (649,611948,6731428),
@@ -161,15 +142,8 @@ private def denominators4 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (775,1560850,1641410), (781,886364,9750004)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block4 (i : Fin 26) : HasFour (24*(104+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(104+j.val)+25
-      let (a,b,c) := denominators4 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators4 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block4 (i : Fin 26) : HasFour (24*(104+i.val)+25) :=
+  certifiedBlock 104 denominators4 (by decide +kernel) i
 
 private def denominators5 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(787,1484440,1857320), (794,361266,71711301), (799,1411306,2139722), (805,1479820,2071748),
@@ -181,15 +155,8 @@ private def denominators5 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (932,625128,2387784), (937,2104690,2632970)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block5 (i : Fin 26) : HasFour (24*(130+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(130+j.val)+25
-      let (a,b,c) := denominators5 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators5 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block5 (i : Fin 26) : HasFour (24*(130+i.val)+25) :=
+  certifiedBlock 130 denominators5 (by decide +kernel) i
 
 private def denominators6 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(943,1236232,28433336), (950,853425,1297206), (955,1656578,4559170), (961,2143278,2888766),
@@ -201,15 +168,8 @@ private def denominators6 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (1087,2832940,3543620), (1093,1966050,8361450)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block6 (i : Fin 26) : HasFour (24*(156+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(156+j.val)+25
-      let (a,b,c) := denominators6 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators6 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block6 (i : Fin 26) : HasFour (24*(156+i.val)+25) :=
+  certifiedBlock 156 denominators6 (by decide +kernel) i
 
 private def denominators7 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(1099,3178622,3259606), (1105,2871050,3754450), (1111,1794164,19735804), (1117,2991550,3741950),
@@ -221,15 +181,8 @@ private def denominators7 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (1243,2245988,24705868), (1250,1248250,3120625)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block7 (i : Fin 26) : HasFour (24*(182+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(182+j.val)+25
-      let (a,b,c) := denominators7 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators7 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block7 (i : Fin 26) : HasFour (24*(182+i.val)+25) :=
+  certifiedBlock 182 denominators7 (by decide +kernel) i
 
 private def denominators8 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(1255,3857870,4602838), (1261,3669848,5013736), (1267,3849400,4814600), (1274,1852396,1852396),
@@ -241,15 +194,8 @@ private def denominators8 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (1399,3682168,8942408), (1405,4549770,6236514)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block8 (i : Fin 26) : HasFour (24*(208+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(208+j.val)+25
-      let (a,b,c) := denominators8 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators8 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block8 (i : Fin 26) : HasFour (24*(208+i.val)+25) :=
+  certifiedBlock 208 denominators8 (by decide +kernel) i
 
 private def denominators9 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(1411,2809218,47756706), (1417,5071770,5663970), (1424,1365360,7594815), (1429,3096446,22461022),
@@ -261,15 +207,8 @@ private def denominators9 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (1555,3866974,19334870), (1563,886854,12167341262)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block9 (i : Fin 26) : HasFour (24*(234+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(234+j.val)+25
-      let (a,b,c) := denominators9 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators9 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block9 (i : Fin 26) : HasFour (24*(234+i.val)+25) :=
+  certifiedBlock 234 denominators9 (by decide +kernel) i
 
 private def denominators10 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(1567,5889100,7364900), (1573,6087752,7194616), (1579,3547906,52356482), (1585,4017658,20088290),
@@ -281,15 +220,8 @@ private def denominators10 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (1711,4036190,117049510), (1717,7235710,8597726)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block10 (i : Fin 26) : HasFour (24*(260+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(260+j.val)+25
-      let (a,b,c) := denominators10 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators10 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block10 (i : Fin 26) : HasFour (24*(260+i.val)+25) :=
+  certifiedBlock 260 denominators10 (by decide +kernel) i
 
 private def denominators11 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(1723,4147178,86091418), (1730,2896020,4166532), (1735,6877540,9628556), (1742,1900353,19588254),
@@ -301,15 +233,8 @@ private def denominators11 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (1867,8360800,10455200), (1874,2007052,1880607724)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block11 (i : Fin 26) : HasFour (24*(286+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(286+j.val)+25
-      let (a,b,c) := denominators11 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators11 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block11 (i : Fin 26) : HasFour (24*(286+i.val)+25) :=
+  certifiedBlock 286 denominators11 (by decide +kernel) i
 
 private def denominators12 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(1879,6416102,17651326), (1885,6858670,15300110), (1895,756100,286561900), (1897,9333240,9866568),
@@ -321,15 +246,8 @@ private def denominators12 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (2023,7700728,18701768), (2030,4705540,4705540)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block12 (i : Fin 26) : HasFour (24*(312+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(312+j.val)+25
-      let (a,b,c) := denominators12 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators12 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block12 (i : Fin 26) : HasFour (24*(312+i.val)+25) :=
+  certifiedBlock 312 denominators12 (by decide +kernel) i
 
 private def denominators13 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(2035,8592672,15433440), (2042,2383012,2433055252), (2047,10051180,12568580), (2054,3201510,9727665),
@@ -341,15 +259,8 @@ private def denominators13 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (2180,3798868,9497170), (2185,11620210,14066570)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block13 (i : Fin 26) : HasFour (24*(338+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(338+j.val)+25
-      let (a,b,c) := denominators13 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators13 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block13 (i : Fin 26) : HasFour (24*(338+i.val)+25) :=
+  certifiedBlock 338 denominators13 (by decide +kernel) i
 
 private def denominators14 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(2193,1787244,76851492), (2197,11578630,14478230), (2203,7593358,43676678), (2209,10691560,16606040),
@@ -361,15 +272,8 @@ private def denominators14 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (2335,8720758,43603790), (2341,11845460,19055740)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block14 (i : Fin 26) : HasFour (24*(364+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(364+j.val)+25
-      let (a,b,c) := denominators14 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators14 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block14 (i : Fin 26) : HasFour (24*(364+i.val)+25) :=
+  certifiedBlock 364 denominators14 (by decide +kernel) i
 
 private def denominators15 (i : Fin 26) : ℕ × ℕ × ℕ :=
   ([(2347,13214080,16522880), (2354,4909267,8900914), (2360,4452376,11130940), (2365,14854350,14967150),
@@ -381,80 +285,45 @@ private def denominators15 (i : Fin 26) : ℕ × ℕ × ℕ :=
     (2491,10427326,39994838), (2497,14957530,18702530)] : List (ℕ × ℕ × ℕ))[i.val]?.getD (0,0,0)
 
 set_option maxRecDepth 4000 in
-private theorem block15 (i : Fin 26) : HasFour (24*(390+i.val)+25) := by
-  have check : ∀ j : Fin 26,
-      let n := 24*(390+j.val)+25
-      let (a,b,c) := denominators15 j
-      0 < a ∧ 0 < b ∧ 0 < c ∧ 4*a*b*c = n*(a*b+a*c+b*c) := by decide +kernel
-  have h := check i
-  rcases ht : denominators15 i with ⟨a,b,c⟩
-  rw [ht] at h
-  exact ofCleared (by omega) h.1 h.2.1 h.2.2.1 h.2.2.2
+private theorem block15 (i : Fin 26) : HasFour (24*(390+i.val)+25) :=
+  certifiedBlock 390 denominators15 (by decide +kernel) i
 
 private theorem allBlocks (k : ℕ) (hk : k < 416) : HasFour (24*k+25) := by
+  have fromBlock (base : ℕ) (lo : base ≤ k) (hi : k < base + 26)
+      (cert : ∀ i : Fin 26, HasFour (24*(base+i.val)+25)) : HasFour (24*k+25) := by
+    have he : base + (k - base) = k := by omega
+    simpa only [he] using cert ⟨k - base, by omega⟩
   by_cases h0 : k < 26
-  · have hi : k - 0 < 26 := by omega
-    have heq : 0 + (k - 0) = k := by omega
-    simpa only [heq] using block0 ⟨k - 0,hi⟩
+  · exact fromBlock 0 (by omega) h0 block0
   by_cases h1 : k < 52
-  · have hi : k - 26 < 26 := by omega
-    have heq : 26 + (k - 26) = k := by omega
-    simpa only [heq] using block1 ⟨k - 26,hi⟩
+  · exact fromBlock 26 (by omega) h1 block1
   by_cases h2 : k < 78
-  · have hi : k - 52 < 26 := by omega
-    have heq : 52 + (k - 52) = k := by omega
-    simpa only [heq] using block2 ⟨k - 52,hi⟩
+  · exact fromBlock 52 (by omega) h2 block2
   by_cases h3 : k < 104
-  · have hi : k - 78 < 26 := by omega
-    have heq : 78 + (k - 78) = k := by omega
-    simpa only [heq] using block3 ⟨k - 78,hi⟩
+  · exact fromBlock 78 (by omega) h3 block3
   by_cases h4 : k < 130
-  · have hi : k - 104 < 26 := by omega
-    have heq : 104 + (k - 104) = k := by omega
-    simpa only [heq] using block4 ⟨k - 104,hi⟩
+  · exact fromBlock 104 (by omega) h4 block4
   by_cases h5 : k < 156
-  · have hi : k - 130 < 26 := by omega
-    have heq : 130 + (k - 130) = k := by omega
-    simpa only [heq] using block5 ⟨k - 130,hi⟩
+  · exact fromBlock 130 (by omega) h5 block5
   by_cases h6 : k < 182
-  · have hi : k - 156 < 26 := by omega
-    have heq : 156 + (k - 156) = k := by omega
-    simpa only [heq] using block6 ⟨k - 156,hi⟩
+  · exact fromBlock 156 (by omega) h6 block6
   by_cases h7 : k < 208
-  · have hi : k - 182 < 26 := by omega
-    have heq : 182 + (k - 182) = k := by omega
-    simpa only [heq] using block7 ⟨k - 182,hi⟩
+  · exact fromBlock 182 (by omega) h7 block7
   by_cases h8 : k < 234
-  · have hi : k - 208 < 26 := by omega
-    have heq : 208 + (k - 208) = k := by omega
-    simpa only [heq] using block8 ⟨k - 208,hi⟩
+  · exact fromBlock 208 (by omega) h8 block8
   by_cases h9 : k < 260
-  · have hi : k - 234 < 26 := by omega
-    have heq : 234 + (k - 234) = k := by omega
-    simpa only [heq] using block9 ⟨k - 234,hi⟩
+  · exact fromBlock 234 (by omega) h9 block9
   by_cases h10 : k < 286
-  · have hi : k - 260 < 26 := by omega
-    have heq : 260 + (k - 260) = k := by omega
-    simpa only [heq] using block10 ⟨k - 260,hi⟩
+  · exact fromBlock 260 (by omega) h10 block10
   by_cases h11 : k < 312
-  · have hi : k - 286 < 26 := by omega
-    have heq : 286 + (k - 286) = k := by omega
-    simpa only [heq] using block11 ⟨k - 286,hi⟩
+  · exact fromBlock 286 (by omega) h11 block11
   by_cases h12 : k < 338
-  · have hi : k - 312 < 26 := by omega
-    have heq : 312 + (k - 312) = k := by omega
-    simpa only [heq] using block12 ⟨k - 312,hi⟩
+  · exact fromBlock 312 (by omega) h12 block12
   by_cases h13 : k < 364
-  · have hi : k - 338 < 26 := by omega
-    have heq : 338 + (k - 338) = k := by omega
-    simpa only [heq] using block13 ⟨k - 338,hi⟩
+  · exact fromBlock 338 (by omega) h13 block13
   by_cases h14 : k < 390
-  · have hi : k - 364 < 26 := by omega
-    have heq : 364 + (k - 364) = k := by omega
-    simpa only [heq] using block14 ⟨k - 364,hi⟩
-  have hi : k - 390 < 26 := by omega
-  have heq : 390 + (k - 390) = k := by omega
-  simpa only [heq] using block15 ⟨k - 390,hi⟩
+  · exact fromBlock 364 (by omega) h14 block14
+  exact fromBlock 390 (by omega) hk block15
 
 theorem target_bound : target_pred 10000 := by
   refine ⟨by norm_num, ?_⟩

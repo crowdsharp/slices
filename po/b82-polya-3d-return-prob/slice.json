@@ -1,0 +1,17 @@
+{
+  "slug": "b82-polya-3d-return-prob",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1290965147879/3790965147879",
+  "value_display": "0.34054",
+  "notes": "Adapts the Apache-2.0 Watson integral certificate by the U1 formalization authors (arXiv:2611.00393, Zenodo 24628711, a187a42). Added a Fubini and cosine-reflection proof identifying the locked full-period integral as six times the archived Green function, then transferred the exact rational lower endpoint. Source attribution and license are included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "338ec105ba6cd31621f0da66f4c2cd0017fd70fb85d13f791e4d23d3373f08db",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.34053732955083477
+}

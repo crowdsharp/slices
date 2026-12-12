@@ -1,0 +1,17 @@
+{
+  "slug": "b53-liouville-sqrt2-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "68629/200000",
+  "value_display": "0.34314 (343145/1000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4eb94486e72d2433ae540a07411ddcd19c0fe93fad52c24d2bac50a98be0785",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.343145
+}

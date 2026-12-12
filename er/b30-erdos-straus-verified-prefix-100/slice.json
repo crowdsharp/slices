@@ -1,17 +1,17 @@
 {
   "slug": "b30-erdos-straus-verified-prefix-100",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "10000",
   "value_display": "10000",
-  "notes": "Five symbolic formulas cover all but one residue modulo 24. Finite integer certificates cover every remaining input through 10000.",
+  "notes": "Simplified reusable proof from 471 to 340 lines (25709 to 20394 bytes). Refactors CrowdSharp record #47383 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a023b44fcab0d77664544441952a1cdb5d4239213ae2365da4032a275eb2bc54",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "086a5b0fca3686e389dad2982e15b9903b34c359df2026efd5e100346b6e849d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 10000.0
 }
