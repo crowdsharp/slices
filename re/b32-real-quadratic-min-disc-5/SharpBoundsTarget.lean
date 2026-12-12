@@ -5,9 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/re/b32-real-quadratic-min-disc-5/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
 
 namespace SharpBounds
 
