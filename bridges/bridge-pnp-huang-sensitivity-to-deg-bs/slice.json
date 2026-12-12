@@ -1,16 +1,16 @@
 {
   "slug": "bridge-pnp-huang-sensitivity-to-deg-bs",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 55 to 53 lines (2425 to 2285 bytes). Refactors CrowdSharp record #4111 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "dc81a52b71be4ea517fc0ca56063bd8d429b7ead01900a6c074b9c85665bc9e7",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "007077987207dc61f9cb08eb450c61bf74f98045d008e983fdb7deb2ebb3e1ca",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

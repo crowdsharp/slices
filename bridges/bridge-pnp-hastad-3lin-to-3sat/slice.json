@@ -1,16 +1,16 @@
 {
   "slug": "bridge-pnp-hastad-3lin-to-3sat",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 55 to 53 lines (2407 to 2267 bytes). Refactors CrowdSharp record #4109 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "30f487786826d59c24978e5a91d923bc015e9a4c49fca1d6f339577953c0a218",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "c66796d7c75ae4be3270de4bb8b7357095c014eec29344e47fb7a6e334e88d96",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
