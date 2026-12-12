@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:11:28Z",
-  "manifest_sha256": "361613062d1d67d33c4e9869a216f488f7f2f03a5a2cfd16cd5cceb5e61655eb",
-  "slice_count": 12152,
+  "generated_at": "2026-12-12T00:13:35Z",
+  "manifest_sha256": "4fd84d85fab6ecbe24c3ee91bdf29307fdcb34895745fd6f2783854f7792ba5a",
+  "slice_count": 12155,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -116807,7 +116807,7 @@
     },
     "b29-factorial-prime-n-plus-1-witness": {
       "rel_dir": "fa/b29-factorial-prime-n-plus-1-witness",
-      "sha256": "70eaf5f849d543aef799fe29d193bd19769a2f774b2ad2a4fc72220396849e11",
+      "sha256": "e981140a83b7db12ecaa98c0c553f38a85e659cc73239a8583f35d0c826e6380",
       "value_exact": "11",
       "value_float": 11.0,
       "value_display": "11",
@@ -116817,13 +116817,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 142,
-      "source_kb": 8.75,
+      "line_count": 86,
+      "source_kb": 6.98,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 130 to 74 lines (5019 to 3125 bytes). Refactors CrowdSharp record #47135 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b29-gauss-sum-quadratic-exact-1": {
       "rel_dir": "ga/b29-gauss-sum-quadratic-exact-1",
@@ -124667,7 +124667,7 @@
     },
     "b33-amicable-pair-minimum-smaller-member": {
       "rel_dir": "am/b33-amicable-pair-minimum-smaller-member",
-      "sha256": "2be5df3d6b7a143497f77ac8b23077c892f890916f0984168729fd4cf30cebca",
+      "sha256": "b6b9abfbf8925d651525a4fb034ff41bf34894e9988cf9330408229cb032ffe1",
       "value_exact": "220",
       "value_float": 220.0,
       "value_display": "220",
@@ -124677,13 +124677,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 117,
-      "source_kb": 7.94,
+      "line_count": 116,
+      "source_kb": 8.01,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "A proved paired-divisor scan eliminates every starter from 1 through 219 and certifies 220 and 284."
+      "notes": "Simplified reusable proof from 105 to 104 lines (4163 to 4169 bytes). Refactors CrowdSharp record #28319 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b33-andrica-algebraic-gap-criterion-coeff": {
       "rel_dir": "an/b33-andrica-algebraic-gap-criterion-coeff",
@@ -133206,8 +133206,8 @@
       "notes": "Proved the locked predicate at 1644934066848226437/1000000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b35-first-zeta-zero-gram-separation-gap": {
-      "rel_dir": "b3/b35-first-zeta-zero-gram-separation-gap",
-      "sha256": "6b3b13042577a2371192f969d01329b1d5dd280a7b134faabfff0f665d4cdd1f",
+      "rel_dir": "fi/b35-first-zeta-zero-gram-separation-gap",
+      "sha256": "3c6b9a4d7ad6723171049a6e465f7b0b9e0834431b1910de6db0dd817dec8ca7",
       "value_exact": "116032391/31250000",
       "value_float": 3.713036512,
       "value_display": "3.71304 (116032391/31250000)",
@@ -133217,13 +133217,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 117,
-      "source_kb": 8.66,
+      "line_count": 105,
+      "source_kb": 7.98,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 105 to 93 lines (4825 to 4096 bytes). Refactors CrowdSharp record #30942 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b35-gauss-circle-r10-exact-317": {
       "rel_dir": "b3/b35-gauss-circle-r10-exact-317",
@@ -133707,7 +133707,7 @@
     },
     "b35-woodall-primes-count-le-20": {
       "rel_dir": "wo/b35-woodall-primes-count-le-20",
-      "sha256": "73fa49fe6917b105c60c9c9dbd721890d47ac19b25c47754e6debe6dcfd92bd5",
+      "sha256": "7350c7885bca884c7d6adc067d1a84b0a6d48262933f644ce31f53525586fb11",
       "value_exact": "3",
       "value_float": 3.0,
       "value_display": "3",
@@ -133717,13 +133717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 219,
-      "source_kb": 10.23,
+      "line_count": 138,
+      "source_kb": 9.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 207 to 126 lines (6542 to 5192 bytes). Refactors CrowdSharp record #47139 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b350-turan-r9-n10": {
       "rel_dir": "b3/b350-turan-r9-n10",
@@ -240507,7 +240507,7 @@
     },
     "b23-erdos-straus-mordell-mod840": {
       "rel_dir": "er/b23-erdos-straus-mordell-mod840",
-      "sha256": "42b689dffbedc375c013fa892b905fdec3e7119f70692b1e99fea4ffb8432a68",
+      "sha256": "b556e69e54100557b8bda9b9831b7551b788743e18d5836fd458c583a2cc206b",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -240517,13 +240517,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 192,
-      "source_kb": 12.06,
+      "line_count": 188,
+      "source_kb": 11.55,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "First formalization of Mordell's six-residue reduction. Five divisor identities close the remaining classes after the explicit modulo-24 reduction."
+      "notes": "Simplified reusable proof from 180 to 176 lines (8341 to 7810 bytes). Refactors CrowdSharp record #47384 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b44-sierpinski-five-over-p-odd-primes-le-200": {
       "rel_dir": "si/b44-sierpinski-five-over-p-odd-primes-le-200",
@@ -243044,6 +243044,66 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Adapted the Apache-2.0 formal Borsuk geometry proof by the Formal Conjectures authors (mo271/formal-conjectures commit 07a6d25f07ba0e16a916be14e9830c36cfcb9777). The single-file v4.36.0 port converts the four sets of smaller diameter to the locked point-index coloring. Original attribution and the license are included in the source."
+    },
+    "b53-dirichlet-2d-simultaneous": {
+      "rel_dir": "di/b53-dirichlet-2d-simultaneous",
+      "sha256": "65db3a73066bf6e16ead3aa61f9f9ec66f8f4aec2e8e0aedb5aebb9ca6e2b0c8",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 45,
+      "source_kb": 5.28,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b53-dirichlet-approx-const": {
+      "rel_dir": "di/b53-dirichlet-approx-const",
+      "sha256": "49102198fd13628ff4de2d1efbea7ecd44c0ccf0ccdd3390dca02b7fbb04a347",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 49,
+      "source_kb": 5.38,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+    },
+    "b53-liouville-cbrt2-const": {
+      "rel_dir": "li/b53-liouville-cbrt2-const",
+      "sha256": "be52462e346fdaf71a4004f9f31326d3bdd4cedf23340fc2b15a95f6c2ab0631",
+      "value_exact": "206299/1000000",
+      "value_float": 0.206299,
+      "value_display": "0.20630 (206299/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 145,
+      "source_kb": 9.68,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     }
   },
   "summit_slices": {
