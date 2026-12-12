@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T00:53:31Z",
-  "manifest_sha256": "88466de556f699c7cc10bc767813c884ded77748de3fb60c79e41b228d8d8010",
-  "slice_count": 12205,
+  "generated_at": "2026-12-12T00:56:38Z",
+  "manifest_sha256": "b5ce666d65e5cba0236d8ee9765b5b8353c577befaa5b81be455f8945b40c8b3",
+  "slice_count": 12206,
   "summit_slice_count": 2,
   "slices": {
     "abc-effective-baker-exp": {
@@ -146967,7 +146967,7 @@
     },
     "b38-sums-three-nonneg-cubes-count-200-lower": {
       "rel_dir": "su/b38-sums-three-nonneg-cubes-count-200-lower",
-      "sha256": "9c81605945eab20e461972c20001da5f43c72639d00d6d9da061bf1d5ff1135e",
+      "sha256": "b06fb052f0a1256f0b1c042ac73a971793ed9630d7eae8d9e1bb0ebe94953777",
       "value_exact": "47",
       "value_float": 47.0,
       "value_display": "47",
@@ -146977,13 +146977,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 105,
-      "source_kb": 11.12,
+      "line_count": 107,
+      "source_kb": 8.36,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Simplified reusable proof from 93 to 95 lines (7437 to 4531 bytes). Refactors CrowdSharp record #47174 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-taeisinger-harmonic-integer-distance-n32-floor": {
       "rel_dir": "ta/b38-taeisinger-harmonic-integer-distance-n32-floor",
@@ -157266,8 +157266,8 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b41-vacca-binary-gamma-prefix-n63": {
-      "rel_dir": "b4/b41-vacca-binary-gamma-prefix-n63",
-      "sha256": "1adcf7e779e9ea1caa9caaadee2a1978b9447e14acba418808f4b2de44ea022d",
+      "rel_dir": "va/b41-vacca-binary-gamma-prefix-n63",
+      "sha256": "11e6b041cad5c82bcb7c58fc79eec73460787b87295ad5cf1c1a38080902eb71",
       "value_exact": "5415006898610558271900391/10370762141252826907994400",
       "value_float": 0.5221416540902755,
       "value_display": "0.52214",
@@ -157277,13 +157277,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 105,
-      "source_kb": 12.77,
+      "line_count": 38,
+      "source_kb": 5.26,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Evaluate the signed rational prefix exactly. Each binary logarithm is certified by consecutive powers of two."
+      "notes": "Simplified reusable proof from 93 to 26 lines (8997 to 1299 bytes). Refactors CrowdSharp record #31079 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b41-wall-sun-sun-count-p-le-200-zero": {
       "rel_dir": "wa/b41-wall-sun-sun-count-p-le-200-zero",
@@ -206707,7 +206707,7 @@
     },
     "dioph-odlyzko-disc-complex": {
       "rel_dir": "di/dioph-odlyzko-disc-complex",
-      "sha256": "28b0a8c669561ccd425306245be43bc7e7ba6193a65a009377641f0545291de0",
+      "sha256": "00c70469a236aa88b9f53731afca2d1a703903d92f9528ae2bab0ef2b483abcd",
       "value_exact": "100",
       "value_float": 100.0,
       "value_display": "100",
@@ -206717,13 +206717,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 105,
-      "source_kb": 8.02,
+      "line_count": 94,
+      "source_kb": 7.89,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Simplified reusable proof from 93 to 82 lines (4353 to 4062 bytes). Refactors CrowdSharp record #30985 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "dioph-odlyzko-disc-uncond": {
       "rel_dir": "dioph-odlyzko-disc-uncond",
@@ -244104,6 +244104,26 @@
       "recorded_date": "2026-12-12",
       "git_commit": "",
       "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+    },
+    "b55-becker-stark-tan": {
+      "rel_dir": "be/b55-becker-stark-tan",
+      "sha256": "1b666fb7b7f846e2c61f947e436e22700cee7cac909ad17fe97beceeab1a9d1c",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 134,
+      "source_kb": 9.61,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-12",
+      "git_commit": "",
+      "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     }
   },
   "summit_slices": {
