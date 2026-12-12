@@ -1,9 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.NormNum.Basic
 
 set_option maxHeartbeats 400000
 
