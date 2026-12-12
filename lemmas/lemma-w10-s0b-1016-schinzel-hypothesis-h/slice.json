@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1016-schinzel-hypothesis-h",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 67 to 65 lines (3096 to 2971 bytes). Refactors CrowdSharp record #4235 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "15900af1d4822b54d1a1f7692242674b6f2bc628018abf437edf3c4be48d4385",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "e125d33ad222d0e456ce619baaea3c96eb408ba5d20ca7d8ad40bfb0e182b913",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
