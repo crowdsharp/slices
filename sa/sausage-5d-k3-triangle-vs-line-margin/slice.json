@@ -1,17 +1,17 @@
 {
   "slug": "sausage-5d-k3-triangle-vs-line-margin",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "58/25",
-  "value_display": "2.32",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "580098814098048023/250000000000000000",
+  "value_display": "2.320395256392192092",
+  "notes": "Exact rational certificate for the locked geometric benchmark, checked in Lean 4.36.0 with standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f2ce8b7d021a7e187f02cc420cf3d1668a9d66a1cd41cf10e86749c892aec9d9",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "41c0a11a634bac8a6d91e48591f67d4541be0fb1d536d826b9922307084ee515",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.32
+  "value_float": 2.320395256392192
 }

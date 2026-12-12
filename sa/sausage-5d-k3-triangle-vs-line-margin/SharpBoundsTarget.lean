@@ -1,16 +1,14 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Pow
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.Sausage5dK3TriangleVsLineMarginBound (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : Sausage5dK3TriangleVsLineMarginBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/sa/sausage-5d-k3-triangle-vs-line-margin/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under sa/sausage-5d-k3-triangle-vs-line-margin/ (exclude .lake/) -/
 
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.Real.Pi.Bounds
 
 open scoped Classical
 
@@ -21,19 +19,14 @@ namespace SharpBounds
 def Sausage5dK3TriangleVsLineMarginBound (C : ℝ) : Prop :=
   C ≤ ((4 * Real.sqrt 3 / 3) * Real.pi) - ((Real.pi ^ 2) / 2)
 
-theorem target_bound : Sausage5dK3TriangleVsLineMarginBound (2.32) := by
-  change (2.32 : ℝ) ≤ _
-  have hs : (1.732050807 : ℝ) ≤ Real.sqrt 3 := by
-    by_contra! hh
-    have hsq := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
-    have := mul_self_lt_mul_self (Real.sqrt_nonneg 3) hh
-    nlinarith
-  have hp₁ : (3.141592653 : ℝ) ≤ Real.pi := by linarith [Real.pi_gt_d20]
-  have hp₂ : Real.pi ≤ 3.141592654 := by linarith [Real.pi_lt_d20]
-  have hprod := mul_le_mul (show (4 * 1.732050807 / 3 : ℝ) ≤ 4 * Real.sqrt 3 / 3 by linarith)
-    hp₁ (by norm_num) (by linarith [Real.sqrt_nonneg 3])
-  have hsq := mul_self_le_mul_self Real.pi_pos.le hp₂
-  nlinarith only [hprod, hsq]
+theorem target_bound : Sausage5dK3TriangleVsLineMarginBound (2320395256392192092 / 1000000000000000000 : ℝ) := by
+  change (2320395256392192092 / 1000000000000000000 : ℝ) ≤
+    (4 * Real.sqrt 3 / 3) * Real.pi - Real.pi ^ 2 / 2
+  have hs : (1.73205080756887729352 : ℝ) ≤ Real.sqrt 3 :=
+    Real.le_sqrt_of_sq_le (by norm_num)
+  have hp := mul_le_mul hs Real.pi_gt_d20.le (by norm_num) (Real.sqrt_nonneg 3)
+  have hq := mul_self_le_mul_self Real.pi_nonneg Real.pi_lt_d20.le
+  nlinarith only [hp,hq]
 
 end SharpBounds
 
