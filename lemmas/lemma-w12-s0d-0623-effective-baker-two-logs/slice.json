@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0623-effective-baker-two-logs",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3148 to 3072 bytes). Refactors CrowdSharp record #4488 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c9be9bfe0cb2be9081b2899bc3be681080e6ae5019d07bcee24cae9663a219ff",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "702f20d97baa3f96f85bce341ebfba3533a3e61cc29d40846e650aedf6bb4ae6",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0611-schanuel-transcendence",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3147 to 3071 bytes). Refactors CrowdSharp record #4499 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a8d82819d50a26699f449c77b6b45fb336cd434d8b3eeff462c35ace6c3b5d27",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "11970599ba58c440626963d6a3abed10c8850195f7ae490a9f4c5b464f36f1fd",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

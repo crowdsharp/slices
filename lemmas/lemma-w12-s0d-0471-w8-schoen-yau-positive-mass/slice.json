@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0471-w8-schoen-yau-positive-mass",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3215 to 3137 bytes). Refactors CrowdSharp record #4895 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "904731762cce2c745dc39014d04d123a8dded8672e2ec752343084af67717b2c",
+  "proof_sha256": "ba4e0badc35d422c71c7786bcf04bedf250e62225a542f7b033fa487596e6bc7",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
