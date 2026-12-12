@@ -2,15 +2,15 @@
   "slug": "lemma-w16-coupon-m3-le-2nsq",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w16-coupon-m3-le-2nsq",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Proves the locked bound for the coupon collector cubic-moment expression.",
+  "notes": "Simplified reusable proof from 59 to 57 lines (2629 to 2544 bytes). Refactors CrowdSharp record #736 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "63b1e9d6cee36e5306475966063be84c57616bfef4e2c5a4a9827ea266c2f772",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "43b24fb199aa8c5e1c390e800aab10850a071d68885fda41bdcb0ca7c58d5ce2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

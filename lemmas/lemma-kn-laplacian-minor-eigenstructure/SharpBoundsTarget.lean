@@ -1,8 +1,5 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Matrix.Diagonal
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
