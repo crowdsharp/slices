@@ -1,0 +1,17 @@
+{
+  "slug": "b29-hasse-interval-trace-bound",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Certifies the exact Hasse coefficient for the locked affine solution-pair count. Adapted from Apache 2.0 Wave-7 Formalization HasseWeilBound.lean (https://mathematics.distributed.systems/proofs/open-elliptic-curves-hasse-weil-finite-fields/HasseWeilBound.lean), with the projective-to-affine count and pinned Lean 4.36.0 port. The audit lists propext, Classical.choice, and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2e1cc6942596c54650c9a8fa0c65da2dbf884c391b87ef2275898477f4f46049",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

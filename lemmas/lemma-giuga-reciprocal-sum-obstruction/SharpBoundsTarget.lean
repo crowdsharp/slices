@@ -33,9 +33,8 @@ theorem target_lemma : lemma_giuga_reciprocal_sum_obstruction_spec := by
     exact Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun q hq =>
       (hp q (Finset.mem_of_mem_erase hq)).ne_zero)
   have hsum : S.card ≤ ∑ p ∈ S, f p := by
-    calc
-      _ = ∑ _p ∈ S, (1:ℕ) := by simp only [Finset.sum_const,nsmul_eq_mul,mul_one]; rfl
-      _ ≤ _ := Finset.sum_le_sum fun p _ => hf p
+    rw [Finset.card_eq_sum_ones]
+    exact Finset.sum_le_sum fun p _ => hf p
   let A := (∑ p ∈ S, f p)-1
   have hD' (p : ℕ) (hpS : p ∈ S) : p ∣ A := by
     dsimp only [A]
@@ -45,7 +44,7 @@ theorem target_lemma : lemma_giuga_reciprocal_sum_obstruction_spec := by
       (hdiv p hpS)
   have hProd (T : Finset ℕ) (hsub : T ⊆ S) : (∏ p ∈ T,p) ∣ A := by
     induction T using Finset.induction_on with
-    | empty => rw [Finset.prod_empty]; exact one_dvd A
+    | empty => simp
     | @insert p T hpt ih =>
       have hpS := hsub (Finset.mem_insert_self p T)
       have hTS := fun q (hq : q ∈ T) => hsub (Finset.mem_insert_of_mem hq)

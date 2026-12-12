@@ -54,9 +54,8 @@ def w10_s0b_1105_spec : Prop :=
     (∑ j ∈ Finset.range N, (40 : ℝ) * (u (j + 1) - u j) * (u (j + 1) + u j + (10 : ℝ))) =
       (40 : ℝ) * ((u N) ^ 2 - (u 0) ^ 2 + (10 : ℝ) * (u N - u 0))
 
-theorem target_lemma : w10_s0b_1105_spec := by
-  intro N u
-  exact crowdsharp_discrete_energy N u 40 10
+theorem target_lemma : w10_s0b_1105_spec :=
+  fun N u => crowdsharp_discrete_energy N u 40 10
 
 end CrowdSharp.Lemmas
 

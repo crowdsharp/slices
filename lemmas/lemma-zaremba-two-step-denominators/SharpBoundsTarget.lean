@@ -1,5 +1,4 @@
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Basic
 
 set_option maxHeartbeats 400000
 

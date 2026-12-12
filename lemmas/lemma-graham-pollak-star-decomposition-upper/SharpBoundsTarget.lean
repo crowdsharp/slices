@@ -4,7 +4,6 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_graham_pollak_star_decomposition_upper/ -/
 
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Finset.Disjoint
 import Mathlib.Data.Finset.Card
 
 open scoped Classical

@@ -38,9 +38,7 @@ private theorem existsEvenDegree {V : Type} [Fintype V] [DecidableEq V]
     change (u ≠ v ∧ c u v = true) ↔ (v ≠ u ∧ c u v = true)
     exact and_congr ne_comm Iff.rfl
   by_contra! h
-  have hodd (v : V) : Odd (G.degree v) := by
-    rw [hdeg]
-    exact h v
+  have hodd (v : V) : Odd (G.degree v) := by simpa only [hdeg] using h v
   have he := G.even_card_odd_degree_vertices
   rw [Finset.filter_true_of_mem (fun v _ => hodd v), Finset.card_univ] at he
   exact (Nat.not_even_iff_odd.mpr hV) he
@@ -55,8 +53,7 @@ theorem target_lemma : lemma_ramsey_even_parity_spec := by
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, and_iff_right_iff_imp]
         intro hv he
         subst v
-        rw [hdiag] at hv
-        contradiction
+        simp [hdiag] at hv
       rwa [hfilter] at hu)
 
 end CrowdSharp.Lemmas

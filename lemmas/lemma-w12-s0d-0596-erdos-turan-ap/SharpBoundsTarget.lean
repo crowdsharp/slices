@@ -5,7 +5,7 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w12-s0d-0596-erdos-turan-ap`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w12-s0d-0596-erdos-turan-ap/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -56,9 +56,8 @@ def w12_s0d_0596_spec : Prop :=
     (∑ j ∈ Finset.range N, ((23 : ℝ) * (f (j + 2) - (2 : ℝ) * f (j + 1) + f j) + (16 : ℝ) * (f (j + 1) - f j))) =
       (23 : ℝ) * ((f (N + 1) - f N) - (f 1 - f 0)) + (16 : ℝ) * (f N - f 0)
 
-theorem target_lemma : w12_s0d_0596_spec := by
-  intro N f
-  exact crowdsharp_weighted_second_difference_telescope N f 23 16
+theorem target_lemma : w12_s0d_0596_spec :=
+  fun N f => crowdsharp_weighted_second_difference_telescope N f 23 16
 
 end CrowdSharp.Lemmas
 
