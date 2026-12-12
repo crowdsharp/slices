@@ -5,7 +5,6 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 open scoped Classical

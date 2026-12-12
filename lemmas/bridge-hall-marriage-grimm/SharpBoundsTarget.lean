@@ -37,13 +37,10 @@ theorem target_lemma : bridge_hall_grimm_spec := by
       (fun a : A => a.val.primeFactors)).mp hHall
   let g (a : ℕ) : ℕ := if ha : a ∈ A then f ⟨a, ha⟩ else 1
   have hg (a : ℕ) (ha : a ∈ A) : g a = f ⟨a, ha⟩ := dif_pos ha
-  refine ⟨g, ?_, ?_⟩
+  refine ⟨g, ?_, fun a ha => (hg a ha).symm ▸ hfp ⟨a, ha⟩⟩
   · intro a ha b hb hab
     rw [hg a ha, hg b hb] at hab
     exact congrArg Subtype.val (hf hab)
-  · intro a ha
-    rw [hg a ha]
-    exact hfp ⟨a, ha⟩
 
 #print axioms target_lemma
 

@@ -5,10 +5,8 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
