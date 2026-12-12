@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-12T02:41:35Z",
-  "manifest_sha256": "a0fa89c1a4da6c6faae68c70a18d8a950a9e6486e4704002ebdb7958c927791d",
+  "generated_at": "2026-12-12T02:44:37Z",
+  "manifest_sha256": "3c8ed821b14ecd23ae47e414b71ed6573f92519cadd759ffabddbcc00471de2f",
   "slice_count": 12315,
   "summit_slice_count": 2,
   "slices": {
@@ -83046,8 +83046,8 @@
       "notes": "The endpoints are 2.5650996603237281910 and 2.5650996603237281911. Certified using Mathlib's 20-decimal pi bounds and squared rational bounds for sqrt(2/3)."
     },
     "b20-hurwitz-sqrt5-optimal": {
-      "rel_dir": "b2/b20-hurwitz-sqrt5-optimal",
-      "sha256": "4addfe9323f9ee5fa2d53e82b07ead44ddfd0dabdcdfe480de5423197d76fd64",
+      "rel_dir": "hu/b20-hurwitz-sqrt5-optimal",
+      "sha256": "47779d8ea1c0bff81c749e8620ec8188a8f489fb9ba9d573d6cef2711f4ad296",
       "value_exact": "2236067977499789/1000000000000000",
       "value_float": 2.236067977499789,
       "value_display": "2.23607",
@@ -83057,13 +83057,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 102,
-      "source_kb": 8.5,
+      "line_count": 95,
+      "source_kb": 8.0,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-12",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Simplified reusable proof from 90 to 83 lines (4659 to 4131 bytes). Refactors CrowdSharp record #14248 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b20-krasikov-lagarias-collatz": {
       "rel_dir": "b2/b20-krasikov-lagarias-collatz",
