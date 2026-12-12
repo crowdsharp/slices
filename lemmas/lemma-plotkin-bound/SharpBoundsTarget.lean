@@ -1,10 +1,6 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.Ring.Int
 
 set_option maxHeartbeats 400000
 
@@ -81,8 +77,7 @@ theorem target_lemma : lemma_plotkin_bound_spec := by
   · simp only [hc,zero_mul,Nat.zero_le]
   · have hp : (0:ℤ) < C.card := by omega
     have hb := nonneg_of_mul_nonneg_right ht hp
-    have hi : (C.card:ℤ)*(m:ℤ) ≤ 2*(d:ℤ) := by linarith only [hb]
-    exact_mod_cast hi
+    exact_mod_cast sub_nonneg.mp hb
 
 end CrowdSharp.Lemmas
 

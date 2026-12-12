@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1228-erdos-hajnal-induced",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 71 lines (3384 to 3353 bytes). Refactors CrowdSharp record #4617 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4fe75d5f816a3c77464e2d56a9bc60e2bfec15b6d8fbe8155198195157ed9d5a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "fca80cdc8da51263b2dc4d9702eae7d08918c81da946315c160927700fc5c231",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

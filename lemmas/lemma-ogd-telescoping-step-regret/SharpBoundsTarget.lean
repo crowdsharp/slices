@@ -4,13 +4,8 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_ogd_telescoping_step_regret/ -/
 
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 

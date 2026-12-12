@@ -1,7 +1,4 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

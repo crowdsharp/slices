@@ -1,7 +1,5 @@
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Card
 
 set_option maxHeartbeats 400000
 

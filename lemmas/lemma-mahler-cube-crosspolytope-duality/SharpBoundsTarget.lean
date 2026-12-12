@@ -4,9 +4,9 @@
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_mahler_cube_crosspolytope_duality/ -/
 
 import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
@@ -25,8 +25,7 @@ def lemma_mahler_cube_crosspolytope_duality_spec : Prop :=
 private noncomputable def polarSign (x : ℝ) : ℝ := if 0 ≤ x then 1 else -1
 
 private theorem polarSign_abs (x : ℝ) : |polarSign x| = 1 := by
-  unfold polarSign
-  split_ifs <;> norm_num
+  by_cases h : 0 ≤ x <;> simp [polarSign, h]
 
 private theorem polarSign_mul (x : ℝ) : polarSign x*x = |x| := by
   by_cases hx : 0 ≤ x
@@ -57,17 +56,10 @@ theorem target_lemma : lemma_mahler_cube_crosspolytope_duality_spec := by
     · intro h i
       let y (j : Fin d) := if j=i then polarSign (x i) else 0
       have hsum : (∑ j, |y j|) = 1 := by
-        rw [Finset.sum_eq_single i]
-        · simp [y,polarSign_abs]
-        · intro j _ hj
-          simp [y,hj]
-        · simp
-      have hpair : (∑ j, x j*y j) = |x i| := by
-        rw [Finset.sum_eq_single i]
-        · simpa [y,mul_comm] using polarSign_mul (x i)
-        · intro j _ hj
-          simp [y,hj]
-        · simp
+        simp [y, apply_ite (fun t : ℝ => |t|), polarSign_abs]
+      have hpair : (∑ j, x j * y j) = |x i| := by
+        simp only [y, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+          mul_comm (x i), polarSign_mul]
       have hh := h y hsum.le
       rwa [hpair] at hh
     · intro h y hy

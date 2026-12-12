@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.Norm
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 

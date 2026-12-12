@@ -7,9 +7,6 @@
 import Mathlib.NumberTheory.Dioph
 import Mathlib.Algebra.MvPolynomial.Rename
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fintype.Card
 
 namespace SharpBounds
 

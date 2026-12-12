@@ -3,12 +3,7 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_b74_peano_kernel/ -/
 
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 namespace CrowdSharp.Lemmas
 
@@ -28,10 +23,9 @@ theorem target_lemma : lemma_b74_peano_kernel_spec := by
     convert (hasDerivAt_const t ((1 : ℝ) / 2)).sub (hasDerivAt_id t) using 1
     · funext u
       rfl
-    · ring
-  have hcontW : Continuous w := by dsimp [w]; fun_prop
-  have hcontWp : Continuous wp := by dsimp [wp]; fun_prop
-  have hcontF := hf.continuous
+    · simp
+  have hcontW : Continuous w := continuous_iff_continuousAt.mpr (fun t => (hwD t).continuousAt)
+  have hcontWp : Continuous wp := continuous_iff_continuousAt.mpr (fun t => (hwpD t).continuousAt)
   have hf' : ContDiff ℝ 1 (deriv f) := hf.deriv'
   have hcontF' := hf'.continuous
   have hcontF'' := hf'.continuous_deriv (by norm_num)
