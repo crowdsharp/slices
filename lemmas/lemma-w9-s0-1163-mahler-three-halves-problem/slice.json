@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1163-mahler-three-halves-problem",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3267 to 3146 bytes). Refactors CrowdSharp record #4949 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c801faba60309dd1646f796bd78186e86489fe423a17239fa3ff092db05efb13",
+  "proof_sha256": "53d0d59107e9c5bc5fbabdcbed845cc08de2c0007e1c7a725132a08c6c7e16bc",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

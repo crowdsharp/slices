@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1238-nesterov-accelerated-gradient",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 58 to 57 lines (2604 to 2551 bytes). Refactors CrowdSharp record #4923 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "576bdf1bfc89581c7f9a69e6ca25c2bd382c5a85e0729e8c0b6a717e5fcfc105",
+  "proof_sha256": "f6646e58357c26274286100613bfa1b59c3ad88a7c8c9f8ae6ead823197c9a8a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

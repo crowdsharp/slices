@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1239-lp-strong-duality-minimax",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 58 to 57 lines (2590 to 2537 bytes). Refactors CrowdSharp record #4616 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "282f20dbecc381ea0bfff9fe7726dd23d97fbd18c511df205a029417c4b21c07",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "cd833d372bd3ab588507204375311a1737979fde3143192f1b711ec8694e863f",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,14 +1,10 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Basic.Real.Basic
 public import Mathlib.NumberTheory.DiophantineApproximation.Hurwitz
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -57,12 +53,9 @@ theorem target_bound : B20HurwitzSqrt5OptimalBound (2236067977499789 / 100000000
       have qs : (1:ℝ) ≤ (q.den:ℝ)^2 := by nlinarith only [q1,sq_nonneg ((q.den:ℝ)-1)]
       have hp : 1 ≤ Real.sqrt 5 := Real.le_sqrt_of_sq_le (by norm_num)
       have hErr : |a-(q:ℝ)| < 1 := by
-        have hden : 0 < Real.sqrt 5 * (q.den:ℝ)^2 := mul_pos (Real.sqrt_pos.2 (by norm_num)) (sq_pos_of_pos hq0)
-        have hpdt : (1:ℝ)*1 ≤ Real.sqrt 5 * (q.den:ℝ)^2 := mul_le_mul hp qs zero_le_one (Real.sqrt_nonneg _)
-        have hge : (1:ℝ) ≤ Real.sqrt 5 * (q.den:ℝ)^2 := by simpa only [one_mul,mul_one] using hpdt
-        have hi := one_div_le_one_div_of_le (show (0:ℝ) < 1 by norm_num) hge
-        have hr : (1:ℝ)/(Real.sqrt 5 * (q.den:ℝ)^2) ≤ 1 := by simpa only [one_div_one] using hi
-        exact lt_of_lt_of_le hq hr
+        have hge : (1 : ℝ) ≤ Real.sqrt 5 * (q.den : ℝ) ^ 2 := by
+          simpa only [one_mul] using mul_le_mul hp qs zero_le_one (Real.sqrt_nonneg _)
+        exact hq.trans_le (by simpa only [one_div_one] using one_div_le_one_div_of_le zero_lt_one hge)
       have hAbs : |(q:ℝ)| ≤ |a|+1 := by
         have hh := abs_sub_le (q:ℝ) a 0
         rw [sub_zero,sub_zero,abs_sub_comm (q:ℝ) a] at hh
@@ -71,7 +64,7 @@ theorem target_bound : B20HurwitzSqrt5OptimalBound (2236067977499789 / 100000000
       have hb : |(q.num:ℝ)| ≤ (B:ℝ) := by
         have hF : (q.num:ℝ) = (q:ℝ) * (q.den:ℝ) := by
           rw [Rat.cast_def]
-          field_simp [hq0.ne'] <;> ring
+          exact (div_mul_cancel₀ _ hq0.ne').symm
         rw [hF,abs_mul,abs_of_pos hq0]
         exact (mul_le_mul hAbs hD hq0.le (by positivity)).trans (Int.le_ceil _)
       have hj : |q.num| ≤ B := by exact_mod_cast hb

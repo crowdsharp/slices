@@ -21,8 +21,7 @@ theorem crowdsharp_finite_square {ι : Type*} (s : Finset ι) (u v : ι → ℝ)
     Finset.sum_nonneg (fun i _ => mul_nonneg ha.le (sq_nonneg _))
   convert hs using 1
   simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
+  refine Finset.sum_congr rfl (fun i _ => ?_)
   field_simp [ha.ne']
   ring
 

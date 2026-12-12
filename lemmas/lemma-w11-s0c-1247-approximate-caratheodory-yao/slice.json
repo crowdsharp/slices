@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1247-approximate-caratheodory-yao",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 58 to 57 lines (2609 to 2556 bytes). Refactors CrowdSharp record #4620 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1d8da20cddc8c6f38e76898cbc10e798c52a4948eafe3694106551cff9599b95",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "1e8159bda1e36a60a711fe8c04dd89145a54e0e286304a822470b4ce1b2cb4bd",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }
