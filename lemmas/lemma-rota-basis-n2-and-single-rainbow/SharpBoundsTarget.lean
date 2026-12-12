@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Pi
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
@@ -79,9 +76,7 @@ theorem target_lemma : lemma_rota_basis_n2_and_single_rainbow_spec := by
       refine ⟨fun _ => Equiv.refl _, ?_⟩
       intro c
       apply hgood
-      fin_cases c
-      · exact h₀
-      · exact h₁
+      fin_cases c <;> first | exact h₀ | exact h₁
     · have hoff : D 0 1 * D 1 0 ≠ 0 := by
         intro hz
         rw [not_not.mp h, hz, sub_self] at hd
@@ -91,9 +86,7 @@ theorem target_lemma : lemma_rota_basis_n2_and_single_rainbow_spec := by
       refine ⟨σ, ?_⟩
       intro c
       apply hgood
-      fin_cases c
-      · simpa [σ] using h₀
-      · simpa [σ] using h₁
+      fin_cases c <;> first | simpa [σ] using h₀ | simpa [σ] using h₁
   · intro n B _ hB
     exact singleRainbow n B hB
 

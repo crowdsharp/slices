@@ -1,15 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Algebra.BigOperators.Ring.Finset
 
 set_option maxHeartbeats 400000
 

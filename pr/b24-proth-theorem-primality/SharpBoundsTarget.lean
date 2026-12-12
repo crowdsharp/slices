@@ -1,9 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.NormNum.Basic
 
 set_option maxHeartbeats 400000
 
@@ -23,13 +19,15 @@ def B24ProthTheoremPrimalityBound (C : ℝ) : Prop :=
     let N := k * 2 ^ n + 1
     (∃ a : ZMod N, a ^ ((N - 1) / 2) = -1) → N.Prime
 
+private theorem twoPowSucc (n : ℕ) (hn : 1 ≤ n) : (2 : ℕ)^n = 2^(n-1)*2 := by
+  conv_lhs => rw [show n = (n-1)+1 by omega, pow_succ]
+
 private theorem proth_criterion (k n : ℕ) (hk : 1 ≤ k) (hn : 1 ≤ n) (hkn : k < 2 ^ n)
     (a : ZMod (k * 2 ^ n + 1)) (ha : a ^ (k * 2 ^ (n - 1)) = -1) :
     Nat.Prime (k * 2 ^ n + 1) := by
   let N := k * 2 ^ n + 1
   change Nat.Prime N
-  have hpow : (2 : ℕ)^n = 2^(n-1)*2 := by
-    conv_lhs => rw [show n = (n-1)+1 by omega, pow_succ]
+  have hpow := twoPowSucc n hn
   have hN : 1 < N := by
     have hm : 0 < k * 2^n := Nat.mul_pos hk (by positivity)
     dsimp [N]
@@ -88,11 +86,9 @@ theorem target_bound : B24ProthTheoremPrimalityBound (1) := by
   intro k n hk hn hkn
   dsimp only
   rintro ⟨a, ha⟩
-  have hpow : (2 : ℕ)^n = 2^(n-1)*2 := by
-    conv_lhs => rw [show n = (n-1)+1 by omega,pow_succ]
+  have hpow := twoPowSucc n hn
   have hdiv : (k * 2^n + 1 - 1) / 2 = k * 2^(n-1) := by
-    rw [Nat.add_sub_cancel, hpow, ← Nat.mul_assoc]
-    omega
+    rw [Nat.add_sub_cancel, hpow, ← Nat.mul_assoc, Nat.mul_div_cancel _ (by decide)]
   rw [hdiv] at ha
   exact proth_criterion k n (by obtain ⟨r,hr⟩ := hk; omega) hn hkn a ha
 
