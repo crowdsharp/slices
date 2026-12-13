@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wagstaff-new-mersenne-dag-new-mersenne-prefix-shard31",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "125 LOC",
+  "value_display": "125 LOC (v4.36.0)",
+  "notes": "Enumerates the six locked special prime exponents. Uses Mathlib's Lucas–Lehmer theorem for the Mersenne side and reuses the kernel-accepted Wagstaff primality certificates from CrowdSharp record #32430.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "acbfcb9c6e6fc94908e049920405266fe6bf9523c5d224726fa72fca3cd98eed",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

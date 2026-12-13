@@ -1,0 +1,16 @@
+{
+  "slug": "mod-akr-evasiveness-dag-four-plus-vertices-akr-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Repackages the locked nontriviality condition into the two simple graph witnesses and dispatches to the supplied two- and three-vertex result or the residual case.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b425cab2d67dfcbf0da0632aea2e8749c3ea4bfe40dba158fca1156a5a6e147d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fermat-numbers-squarefree-dag-square-factor-implies-wieferich-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "A square Fermat divisor gives the congruence to −1 modulo p². The supplied order divisibility expresses p−1 as a multiple of the doubled exponent, giving the exact base-two Wieferich congruence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f9ee0aa3361778e86c2961a667104c9f219db48c01da76c36e612fc83abe77c9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}
