@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mahler-volume-product-dag-unit-hypercube-polar-cross-polytope-sharpness-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Identifies the polar of the cube with the unit ℓ¹ ball by testing coordinate signs. Mathlib's exact ℓ¹-ball volume and the box volume give the stated equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd2ac9342f9f01b797e7a75de474baa87823b8ec31f4377081e5ee401b6f10e6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

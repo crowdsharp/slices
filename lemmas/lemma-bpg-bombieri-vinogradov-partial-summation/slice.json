@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-bombieri-vinogradov-partial-summation",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "The difference on a progression is a nonnegative subsum of the global Chebyshev psi-minus-theta difference. Mathlib bounds that difference by 2 sqrt(x) log(x), uniformly in the modulus.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "479a5d4c2af2a81cef853ab849f5bbdb99444243ddf0c9eddeba540238b198c1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

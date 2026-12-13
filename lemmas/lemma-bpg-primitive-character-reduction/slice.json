@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-primitive-character-reduction",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Group contributions by the primes dividing the modulus. The nonzero terms belonging to p are powers p^k with k at most floor(log_p x), giving the locked prime-divisor correction bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2312fe622ebc81f9ac9a1301faa4d3676b6edded1600126e7c27efb74224d0f4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cap-set-base-dag-binary-cube-two-pow-lower-cap-set-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "Embeds binary coordinate vectors into Fin 3. The only three binary digits summing to zero modulo three are all zero or all one, and injectivity gives the exact cardinality 2^n.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e198041dd5b483471e7d2a0cae73c5dde9d39213af815ef725a73809fee3d919",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}
