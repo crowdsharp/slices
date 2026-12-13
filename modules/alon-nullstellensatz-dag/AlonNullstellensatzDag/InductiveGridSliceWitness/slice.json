@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-nullstellensatz-dag-inductive-grid-slice-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Reuses the accepted Mathlib combinatorial Nullstellensatz adapter from the parent summit and CrowdSharp field note #516. Nonzero top coefficient forces equality in the supplied total degree bound, then Mathlib supplies the grid point.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3cd5d56aebe7197e7692709ffd87b02d754ad8866f615689ffddb15de15a3d73",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

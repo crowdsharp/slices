@@ -1,0 +1,16 @@
+{
+  "slug": "mod-el-zahar-sauer-dag-color-graph-homomorphism-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Curry the product coloring in the first coordinate; a pair of graph edges then supplies the product edge. The no-coloring assumption excludes every proper coloring of the second graph.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ba3f43cbdad68b36993681e9e1cfc8ce1340e96741e9354268de26f62ed7c669",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

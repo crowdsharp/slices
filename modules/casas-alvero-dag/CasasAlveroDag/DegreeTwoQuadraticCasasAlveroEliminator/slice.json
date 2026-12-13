@@ -1,0 +1,16 @@
+{
+  "slug": "mod-casas-alvero-dag-degree-two-quadratic-casas-alvero-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32 LOC",
+  "value_display": "32 LOC (v4.36.0)",
+  "notes": "Uses the shared-root factorization seen in the verified cubic donor #5074. Differentiating the first linear-factor decomposition makes the quotient vanish at the same root and leaves a nonzero constant after the second division.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a1ed55a6767e1a66d23d51e6d1239dcd4c1e7609ecd4028829472670ea1777a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

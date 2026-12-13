@@ -1,13 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
 
 set_option maxHeartbeats 400000
 

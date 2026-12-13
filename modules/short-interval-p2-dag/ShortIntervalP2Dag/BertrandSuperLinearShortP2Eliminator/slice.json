@@ -1,0 +1,16 @@
+{
+  "slug": "mod-short-interval-p2-dag-bertrand-super-linear-short-p2-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Uses Bertrand's postulate to find a prime between N and 2N, and real power monotonicity to put it within the stated interval for epsilon >= 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1b16ddac057e238635195a2b26f81162a2dfe5b739a30a95fecc85b2bc08d815",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

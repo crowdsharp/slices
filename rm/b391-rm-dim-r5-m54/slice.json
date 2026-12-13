@@ -1,0 +1,17 @@
+{
+  "slug": "b391-rm-dim-r5-m54",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3505051",
+  "value_display": "3505051",
+  "notes": "Evaluates the exact Reed-Muller dimension for order 5 and 54 variables by summing the first six binomial coefficients.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "182b82b2ef814810413afbd32cc4c53166555eb41b3c62cd334b7c40a51a1ae8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3505051.0
+}

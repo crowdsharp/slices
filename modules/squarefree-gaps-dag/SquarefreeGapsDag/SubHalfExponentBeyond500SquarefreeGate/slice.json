@@ -1,0 +1,16 @@
+{
+  "slug": "mod-squarefree-gaps-dag-sub-half-exponent-beyond500-squarefree-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Splits at ε = 1/2 and at N = 500. For the finite prefix, the supplied constant C ≥ 4 gives a ceiling at least four since N^ε ≥ 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "56c7a85275bf87eab106b20dda99d799a97582020550bd7d63f294141a2d9580",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

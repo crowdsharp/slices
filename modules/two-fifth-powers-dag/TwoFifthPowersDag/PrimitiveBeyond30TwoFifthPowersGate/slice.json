@@ -1,0 +1,16 @@
+{
+  "slug": "mod-two-fifth-powers-dag-primitive-beyond30-two-fifth-powers-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Interleaves the two representations, reduces to a primitive one, and splits it at the certified finite-box cutoff.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48e32da5f6824f52f937cb1c924eee3185437f09295a5e2892c62918671bf1b5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

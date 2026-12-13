@@ -1,0 +1,16 @@
+{
+  "slug": "mod-matthews-sumner-dag-orders-up-to14-chvatal-erdos-claw-free-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "404 LOC",
+  "value_display": "404 LOC (v4.36.0)",
+  "notes": "Combines the claw-free independent-set threshold of field note #634 with the cycle-splicing and exact modular labeling argument from accepted Thomassen Line Graph module record #6373. Minimum degree at least four and at most two neighbors in an independent set per outside vertex give 4|I| <= 2(n-|I|), hence |I| <= 4 for n <= 14.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7843597f29f7e3962ac8a89b8bfeb8e217a14038beda63339c164e06324b28a0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

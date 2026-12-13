@@ -3,7 +3,6 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_w5_comp_coupon_monotone/ -/
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum

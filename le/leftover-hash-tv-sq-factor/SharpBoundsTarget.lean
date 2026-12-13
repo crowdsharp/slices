@@ -6,13 +6,9 @@
 
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 

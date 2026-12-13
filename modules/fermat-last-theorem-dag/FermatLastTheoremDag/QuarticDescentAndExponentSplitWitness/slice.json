@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fermat-last-theorem-dag-quartic-descent-and-exponent-split-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "29 LOC",
+  "value_display": "29 LOC (v4.36.0)",
+  "notes": "Strong induction halves even exponents, and the least prime factor of an odd exponent is at least three. The quartic nonexistence follows by casting the equality to ℤ and applying Mathlib's not_fermat_42 descent theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5f65d06cbbafaadcb3172243f9f9fa23217af36be8d2b8d42f4c067302754c7b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

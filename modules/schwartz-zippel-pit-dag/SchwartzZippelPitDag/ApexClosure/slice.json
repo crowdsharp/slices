@@ -1,0 +1,16 @@
+{
+  "slug": "mod-schwartz-zippel-pit-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Replays each accepted dependency and instantiates the locked target using the zero-variable, univariate, and finite-grid interfaces.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8cf9f7eb3709518e4dbacaf4c6b1b551511907020b231368d0cdfb4f4743ad49",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

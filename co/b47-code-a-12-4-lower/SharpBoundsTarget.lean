@@ -1,10 +1,7 @@
 import Mathlib.InformationTheory.Hamming
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 
@@ -89,78 +86,47 @@ private def codeMask (i : ℕ) : ℕ :=
 
 private def rowGood (i : ℕ) : Bool :=
   scan (fun j => (decide (j≤i)) || Nat.ble 4 (popCount (codeMask i ^^^ codeMask j) 12)) 0 144
-set_option maxRecDepth 8192 in
+section DistanceCertificate
+set_option maxRecDepth 8192
+
 private theorem rowChunk0 : scan rowGood (0*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk1 : scan rowGood (1*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk2 : scan rowGood (2*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk3 : scan rowGood (3*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk4 : scan rowGood (4*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk5 : scan rowGood (5*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk6 : scan rowGood (6*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk7 : scan rowGood (7*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk8 : scan rowGood (8*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk9 : scan rowGood (9*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk10 : scan rowGood (10*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk11 : scan rowGood (11*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk12 : scan rowGood (12*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk13 : scan rowGood (13*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk14 : scan rowGood (14*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk15 : scan rowGood (15*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk16 : scan rowGood (16*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk17 : scan rowGood (17*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk18 : scan rowGood (18*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk19 : scan rowGood (19*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk20 : scan rowGood (20*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk21 : scan rowGood (21*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk22 : scan rowGood (22*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk23 : scan rowGood (23*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk24 : scan rowGood (24*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk25 : scan rowGood (25*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk26 : scan rowGood (26*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk27 : scan rowGood (27*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk28 : scan rowGood (28*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk29 : scan rowGood (29*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk30 : scan rowGood (30*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk31 : scan rowGood (31*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk32 : scan rowGood (32*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk33 : scan rowGood (33*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk34 : scan rowGood (34*4) 4 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem rowChunk35 : scan rowGood (35*4) 4 = true := rfl
+end DistanceCertificate
+
 private theorem rowChunks (i : Fin 36) : scan rowGood (i.val*4) 4 = true := by
   fin_cases i
   · exact rowChunk0

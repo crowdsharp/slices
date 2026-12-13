@@ -1,17 +1,17 @@
 {
   "slug": "b57-bell-b6-exact",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "203",
   "value_display": "203",
-  "notes": "Certifies 203 explicit canonical least-representative maps. The induced equivalence relations are injectively indexed by these checked representatives; the ambient Boolean relation space is never enumerated.",
+  "notes": "Simplified reusable proof from 128 to 125 lines (5491 to 5395 bytes). Refactors CrowdSharp record #45961 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4a3ec6ffeaa93e8ed20e43d9df4b965919b2d0959db5d33b04bfe77cd0b9c30e",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "99a34ef0b5ef1fdd557f4bd6a358801627c8899184da9546dcaf77502bdbed02",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 203.0
 }

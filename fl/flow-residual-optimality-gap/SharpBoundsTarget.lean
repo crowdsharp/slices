@@ -53,19 +53,15 @@ private theorem saturated {n : ℕ} (cap flow : Fin n → Fin n → ℝ) (S : Fi
   classical
   have forward : (∑ u ∈ S, ∑ v ∈ Finset.univ \ S, flow u v) =
       ∑ u ∈ S, ∑ v ∈ Finset.univ \ S, cap u v := by
-    apply Finset.sum_congr rfl
-    intro u hu
-    apply Finset.sum_congr rfl
-    intro v hv
-    exact le_antisymm (hf u v).2 (le_of_not_gt fun h =>
-      (Finset.mem_sdiff.mp hv).2 (hr u hu v (Or.inl h)))
+    exact Finset.sum_congr rfl fun u hu =>
+      Finset.sum_congr rfl fun v hv =>
+        le_antisymm (hf u v).2 (le_of_not_gt fun h =>
+          (Finset.mem_sdiff.mp hv).2 (hr u hu v (Or.inl h)))
   have backward : (∑ u ∈ Finset.univ \ S, ∑ v ∈ S, flow u v) = 0 := by
-    apply Finset.sum_eq_zero
-    intro u hu
-    apply Finset.sum_eq_zero
-    intro v hv
-    exact le_antisymm (le_of_not_gt fun h =>
-      (Finset.mem_sdiff.mp hu).2 (hr v hv u (Or.inr h))) (hf u v).1
+    exact Finset.sum_eq_zero fun u hu =>
+      Finset.sum_eq_zero fun v hv =>
+        le_antisymm (le_of_not_gt fun h =>
+          (Finset.mem_sdiff.mp hu).2 (hr v hv u (Or.inr h))) (hf u v).1
   rw [forward, backward, sub_zero]
 
 theorem target_bound : FlowResidualOptimalityGapBound 0 := by

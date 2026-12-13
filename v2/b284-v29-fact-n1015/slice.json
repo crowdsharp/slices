@@ -1,0 +1,17 @@
+{
+  "slug": "b284-v29-fact-n1015",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "36",
+  "value_display": "36",
+  "notes": "Legendre s formula reduces the exact valuation of 1015! to the two nonzero quotients floor(1015/29)+floor(1015/841).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8285ffc227363772ee67219f222980fd76ef2e983d0f22880917b73ed48ce7fa",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 36.0
+}

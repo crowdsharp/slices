@@ -1,17 +1,17 @@
 {
   "slug": "eckart-young-frobenius-tail-factor",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 146 to 145 lines (7332 to 7276 bytes). Refactors CrowdSharp record #30261 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "99015e6caf0f6d5ca6c1f2cf3329532f7e16d0811354fa16ebdf48cd92c2de0f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "a1cd07c69cc130d1c960923b4412c656d2b590b671d428d852c146109f91093d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-boolean-fourier-poincare-dag-walsh-fourier-parseval-identity-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Factors the Boolean Walsh kernel via the powerset expansion of a product. Off-diagonal terms vanish at a differing coordinate; the diagonal kernel is exactly two to the dimension.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "415e2ee10fa8decd3d3d08baa34574be0e7134b82cbb22a0e7dd8ffa9a6ee80a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

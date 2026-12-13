@@ -1,0 +1,16 @@
+{
+  "slug": "mod-superpermutation-872-dag-orders-two-and-three-exact-superperm-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "121 LOC",
+  "value_display": "121 LOC (v4.36.0)",
+  "notes": "Verifies the explicit words 010 and 012010210. The length-two lower bound is the factorial start count. For length eight, distinct starts would make all six windows permutations; consecutive three-letter windows then force period three and repeat the first window.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "88ff495059e82534c2be169ccb9a05d6ee810d502017e2bf74e4d175ae1567c0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -105,9 +105,7 @@ private theorem strictL1 (N : ℕ) (x h : Fin N → ℝ) (S : Finset (Fin N))
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
     intro j _
-    calc
-      |x j| = |x j + h j - h j| := by rw [add_sub_cancel_right]
-      _ ≤ |x j + h j| + |h j| := abs_sub _ _
+    simpa only [add_sub_cancel_right] using abs_sub (x j + h j) (h j)
   have hsX := Finset.sum_sdiff (f := fun j => |x j|) (Finset.subset_univ S)
   have hsC := Finset.sum_sdiff (f := fun j => |x j + h j|) (Finset.subset_univ S)
   change (∑ j ∈ U, |x j|) + (∑ j ∈ S, |x j|) = ∑ j : Fin N, |x j| at hsX
@@ -130,9 +128,8 @@ private theorem coherentStrictRecovery (m N s : ℕ) (μ : ℝ) (Φ : Fin m → 
   let h (j : Fin N) := y j - x j
   have hzero (r : Fin m) : ∑ j : Fin N, Φ r j * h j = 0 := by
     simp only [h, mul_sub, Finset.sum_sub_distrib, heq, sub_self]
-  have hnonzero : ∃ j : Fin N, h j ≠ 0 := by
-    obtain ⟨j, hj⟩ := hdiff
-    exact ⟨j, sub_ne_zero.mpr hj⟩
+  have hnonzero : ∃ j : Fin N, h j ≠ 0 :=
+    hdiff.imp (fun _ hj => sub_ne_zero.mpr hj)
   have hsupp (j : Fin N) (hj : j ∉ S) : x j = 0 := by
     by_contra hx
     exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩)

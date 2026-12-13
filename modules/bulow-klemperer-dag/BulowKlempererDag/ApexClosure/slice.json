@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bulow-klemperer-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Composes kernel-accepted convex maximum witness #3586, last-bidder maximum split #3599, product tower sum #3595, and their reduction gate #3576. The submission retains the named positive-grid-size premise and replays its exact upstream sources at Lean 4.36.0 trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7f98c25a5d9af9c8db3a30c1659ef2a53ec2d6a22ff2ef305c0d148eacc104a1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

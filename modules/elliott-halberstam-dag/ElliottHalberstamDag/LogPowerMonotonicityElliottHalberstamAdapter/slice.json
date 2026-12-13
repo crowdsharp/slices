@@ -1,0 +1,16 @@
+{
+  "slug": "mod-elliott-halberstam-dag-log-power-monotonicity-elliott-halberstam-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Since log N >= 1 for N >= 10, its real power is increasing in the exponent. Keep the existing discrepancy estimates and compare the positive denominators.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6054e50106ec6324d4c64ee0898b936a0ba3138cdfd861d9febbff0059281457",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-odd-cycle-maxcut-ratio-c263",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "262/263",
+  "value_display": "0.99620 (262/263)",
+  "notes": "Uses odd-cycle parity to find an uncut edge and bounds every remaining edge by one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ceb7d6d1f3be88126361f87625155177f58dd118aef1f9b85239ec255b21aff",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9961977186311787
+}

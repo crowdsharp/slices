@@ -1,0 +1,16 @@
+{
+  "slug": "mod-johnson-lindenstrauss-dag-union-bound-rademacher-jl-existence-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "572 LOC",
+  "value_display": "572 LOC (v4.36.0)",
+  "notes": "Reuses the Gaussian projection proof from albenweeks record 4034, retaining its claytomode attribution and Apache license. Proves the declared DAG export directly and removes the duplicate SharpBounds target names so the locked apex can import this witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7580d98b6b67271c99664a2e245d2cac36a9b05e0abe8ab78994ccd45ed3a828",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

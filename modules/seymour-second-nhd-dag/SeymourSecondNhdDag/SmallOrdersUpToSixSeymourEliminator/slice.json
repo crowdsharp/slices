@@ -1,0 +1,16 @@
+{
+  "slug": "mod-seymour-second-nhd-dag-small-orders-up-to-six-seymour-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "125 LOC",
+  "value_display": "125 LOC (v4.36.0)",
+  "notes": "Counts oriented arcs using antisymmetry to find a vertex of out-degree at most two when n≤6. Reuses the locally verified degree-one argument. In the degree-two case, one of the two out-neighbors sends neither an arc back to the pivot nor to the other neighbor, so its out-neighbors give the second neighborhood witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d83f16f9b162351e62d8a37a57579c7b56d656cb0fa6da66203a733c919b61d8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

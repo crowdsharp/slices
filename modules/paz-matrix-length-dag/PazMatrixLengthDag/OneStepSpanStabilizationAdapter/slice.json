@@ -1,0 +1,16 @@
+{
+  "slug": "mod-paz-matrix-length-dag-one-step-span-stabilization-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "47 LOC",
+  "value_display": "47 LOC (v4.36.0)",
+  "notes": "Proves left multiplication by each generator preserves the short-word span, then inducts on all words.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3b9854c3a75a4902c21bcfd4bdbe2bb6c6511f06e893e19b91f739bcc65d85db",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-scholz-addition-chains-dag-chain-doubling-ceiling-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Uses strong induction on the chain index. Each summand in an addition-chain step is bounded by the preceding power of two, and their sum is bounded by the next power.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5a1f7f48716d5a339b49b7f5d7f7cc557b6dd04a85de4e402ee9178b19f187b2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

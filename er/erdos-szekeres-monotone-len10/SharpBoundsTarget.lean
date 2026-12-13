@@ -5,15 +5,10 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/er/erdos-szekeres-monotone-len10/ (exclude .lake/) -/
 
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Finset.Sort
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Card
 
 open scoped Classical
 

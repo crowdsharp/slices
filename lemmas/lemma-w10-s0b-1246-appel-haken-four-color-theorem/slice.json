@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1246-appel-haken-four-color-theorem",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2478 to 2422 bytes). Refactors CrowdSharp record #5602 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "84629c4e0e09a7aae90d3e176adc52dae741b26b570c8f0a679ac865cca0f6e1",
+  "proof_sha256": "1af5f202691578a9ca45d5b86673866379770ba096405fc2f6c1c256334b3cd4",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

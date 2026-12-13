@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1021-tuza-triangle-cover",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2436 to 2399 bytes). Refactors CrowdSharp record #5502 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3334430db6f4605de1e4367ba6ab1b7904fb8041bcaa0747900488539da8d5d3",
+  "proof_sha256": "8cb0f7ec489ffeb1334f63bc52c1c8cc6fc8e48bea2b73b9c3606e84f38f086e",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,9 +1,5 @@
 import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Logic.Function.Basic
-import Mathlib.Order.Fin.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Finset.Basic
-import Mathlib.Tactic.Push
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases

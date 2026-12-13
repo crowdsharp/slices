@@ -1,0 +1,16 @@
+{
+  "slug": "mod-graham-maxcut-approx-dag-graham-makespan-bottleneck-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Decompose total work into the last-finishing job and the remaining load. Use m≥1 and p_last≤OPT to bound that completion time by (2−1/m)OPT, then bound every job by the last completion.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0e74dd09e57cb053e6e6eaff56daeac1ff96113f3afce23a072f87e53a50dc6d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

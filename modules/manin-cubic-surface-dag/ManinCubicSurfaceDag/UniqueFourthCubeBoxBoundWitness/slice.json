@@ -1,0 +1,16 @@
+{
+  "slug": "mod-manin-cubic-surface-dag-unique-fourth-cube-box-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51 LOC",
+  "value_display": "51 LOC (v4.36.0)",
+  "notes": "Projects to the first three integer coordinates. Injectivity follows from strict monotonicity of the fourth coordinate's cube, giving the exact box bound (2B+1)^3 <= 27B^3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5c2b5f8e4abf8a33d4db9bf2e172e7ae946c89aa854d44de8eb463a10b88cea1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

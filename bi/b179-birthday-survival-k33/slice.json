@@ -1,0 +1,17 @@
+{
+  "slug": "b179-birthday-survival-k33",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28367330854053953188945387350329107867284558808457133529938223452379460665344/126061256693693742200542638327659102607680886940197162646866142749786376953125",
+  "value_display": "0.22503",
+  "notes": "Exact no-collision product for 33 draws from 365 days. The finite product evaluates to the submitted rational by a certified recurrence, with no rounding. Lean 4.36.0 standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a05c4df287379288b37b97d5f256ba0f2b40ab1e22af72803a51199bc01cde19",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.225028145824228
+}

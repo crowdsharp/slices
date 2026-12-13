@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 
 set_option maxHeartbeats 400000

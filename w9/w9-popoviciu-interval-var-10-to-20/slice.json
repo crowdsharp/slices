@@ -1,0 +1,17 @@
+{
+  "slug": "w9-popoviciu-interval-var-10-to-20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "Sums the secant-line bound on x^2 over [10, 20] to certify the exact variance cap 25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1e07e897c8a115dd3f50874dac3966fcac29c190828c24d2b113453a637a7c01",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 25.0
+}

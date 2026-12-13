@@ -1,17 +1,17 @@
 {
   "slug": "submod-greedy-k3-ratio",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "19/27",
   "value_display": "0.70370 (19/27)",
-  "notes": "Proved the locked predicate at 19/27 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 74 to 72 lines (3866 to 3802 bytes). Refactors CrowdSharp record #30250 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a31add8671563ca1e1c0d3b96cd262599cdced76bb7987d38c3712eb12e6bed3",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0cc3981116bc778b3b89cb1cf4b362adf161585fbd61cb142dddb2abd99814dd",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.7037037037037037
 }

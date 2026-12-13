@@ -74,10 +74,7 @@ theorem target_bound : target_pred (15) := by
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
     refine ⟨fun i => decide_eq_true rfl, ?_, ?_⟩
     · intro i j
-      by_cases h : f i = f j
-      · simp only [R, h, decide_true]
-      · have hh : f j ≠ f i := Ne.symm h
-        simp only [R, h, hh, decide_false]
+      simp only [R, eq_comm]
     · intro i j k h₁ h₂
       exact decide_eq_true ((of_decide_eq_true h₁).trans (of_decide_eq_true h₂))
   have hle : 15 ≤ T.card := by

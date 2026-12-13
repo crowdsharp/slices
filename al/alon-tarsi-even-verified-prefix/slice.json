@@ -1,17 +1,17 @@
 {
   "slug": "alon-tarsi-even-verified-prefix",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
+  "offsite_author": "Arthur A. Drisko (theorem); paper_alon-tarsi-1992-congruences v1.60 contributors (Lean proof)",
+  "offsite_source": "https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60/lean",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "The two-symbol sign sum is positive. For four symbols, a structural enumeration of compatible row permutations certifies positive sign for every Latin square, including the cyclic example.",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Ports the published formal Drisko congruence and matches the locked row-permutation sign sum. The new cases are orders 6 and 8 using primes 5 and 7.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "63a54339842a9dcf80a733dec10bf2beeca39515f7d1834f4772d392c69f7049",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "2d65e7f599f0d67a4772180392d21f88db6405c49c735a5e4d51a445211d912b",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 4.0
 }

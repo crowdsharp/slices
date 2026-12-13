@@ -1,12 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000

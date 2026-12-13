@@ -5,9 +5,6 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-pde-brenier-quadratic-cost-dot-product-reduction`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-pde-brenier-quadratic-cost-dot-product-reduction/ (exclude .lake/) -/
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /- @donor: quadratic-transport-swap-gap | The crossed minus uncrossed quadratic cost is twice the dot product of the two displacements. -/

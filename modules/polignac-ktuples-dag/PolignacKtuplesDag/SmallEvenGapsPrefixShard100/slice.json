@@ -1,0 +1,16 @@
+{
+  "slug": "mod-polignac-ktuples-dag-small-even-gaps-prefix-shard100",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "50 LOC",
+  "value_display": "50 LOC (v4.36.0)",
+  "notes": "Uses fixed prime pairs (101,103), (103,107), (131,137), (359,367), and (139,149) to cover the entire N ≤ 100 prefix. Lean checks endpoint primality and every strictly intermediate integer in each short gap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fe0e93a2e75d2ca43d4c4539bb90e45ab19b0ec2beeabcf9ba38a6f4b83d7ba0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

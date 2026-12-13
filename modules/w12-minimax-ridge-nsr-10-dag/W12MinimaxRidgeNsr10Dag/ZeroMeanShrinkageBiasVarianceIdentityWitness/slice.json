@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-minimax-ridge-nsr-10-dag-zero-mean-shrinkage-bias-variance-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Expand the shrinkage error one coordinate at a time. The weighted noise mean cancels the cross term and unit mass preserves the squared bias. Interchange the two finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1f8c941e814b8a9fa2adf5ba51fda8ff1a4dd2bea3a4493e798acd907c10ad9c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

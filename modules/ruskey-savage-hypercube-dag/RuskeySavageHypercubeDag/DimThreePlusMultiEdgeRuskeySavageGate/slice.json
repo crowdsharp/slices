@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ruskey-savage-hypercube-dag-dim-three-plus-multi-edge-ruskey-savage-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Dispatches to the one-edge and dimension-two inputs, leaving the multi-edge case only in dimensions at least three.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71fb4bd6a648b1895ddc358f860512763ef75fd7ad65e2b2d69e9d7feb4f0b2e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

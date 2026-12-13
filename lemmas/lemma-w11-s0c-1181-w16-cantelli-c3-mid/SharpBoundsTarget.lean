@@ -1,0 +1,40 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring.Basic
+
+set_option maxHeartbeats 400000
+
+open scoped Classical
+
+namespace CrowdSharp.Lemmas
+
+/-- Stage 0 Structural Lemma (`lemma-w11-s0c-1181-w16-cantelli-c3-mid`) feeding `summit-w16-cantelli-c3-mid` (Scaled Cantelli Tail 1/(1 + 3k²) Mid-Scale Envelope Summit):
+    Weighted Empirical Bias–Variance L² Decomposition Identity (Precision 21/29) -/
+def w11_s0c_1181_spec : Prop :=
+  ∀ (n : ℕ) (w x : Fin n → ℝ) (θ : ℝ),
+    (∑ i : Fin n, w i) = 1 →
+    ((21 : ℝ) / (29 : ℝ)) * (∑ i : Fin n, w i * (x i - θ) ^ 2) =
+      ((21 : ℝ) / (29 : ℝ)) * (∑ i : Fin n, w i * (x i - (∑ j : Fin n, w j * x j)) ^ 2) +
+      ((21 : ℝ) / (29 : ℝ)) * ((∑ j : Fin n, w j * x j) - θ) ^ 2
+
+private theorem shiftedMoment {n : ℕ} (w x : Fin n → ℝ) (a : ℝ) :
+    (∑ i, w i * (x i - a)^2) =
+      (∑ i, w i * (x i)^2) - (2*a)*(∑ i, w i*x i) + a^2*(∑ i, w i) := by
+  calc
+    _ = ∑ i, (w i*(x i)^2 - (2*a)*(w i*x i) + a^2*w i) := by
+      exact Finset.sum_congr rfl (fun _ _ => by ring1)
+    _ = _ := by simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
+
+theorem target_lemma : w11_s0c_1181_spec := by
+  intro n w x θ hm
+  let m : ℝ := ∑ i : Fin n, w i * x i
+  change _ * (∑ i, w i * (x i - θ)^2) = _ * (∑ i, w i * (x i - m)^2) + _ * (m-θ)^2
+  simp only [shiftedMoment, hm, mul_one]
+  dsimp only [m]
+  ring1
+
+end CrowdSharp.Lemmas
+
+set_option pp.fullNames true in
+#print axioms CrowdSharp.Lemmas.target_lemma

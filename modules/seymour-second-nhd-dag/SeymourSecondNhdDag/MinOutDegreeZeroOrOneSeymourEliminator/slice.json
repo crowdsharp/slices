@@ -1,0 +1,16 @@
+{
+  "slug": "mod-seymour-second-nhd-dag-min-out-degree-zero-or-one-seymour-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Handles a zero out-degree vertex directly. When all out-degrees are positive, a vertex of out-degree one has an out-neighbor with an outgoing edge to a genuine second neighbor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f2b2eb4287fa8a8ae60b29e02e0707130e4e4830dc5e3fddd134a3db56c2fd8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

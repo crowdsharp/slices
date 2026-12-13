@@ -1,0 +1,16 @@
+{
+  "slug": "mod-rao-blackwell-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Combines the tower witness with exact expansion of the squared deviation. Residual orthogonality cancels the mixed term. Lean v4.36.0 trust zero with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3285b9688ecd184826a8915a638ed0231800f0e1fe347dc64826e7d26ec33f8b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

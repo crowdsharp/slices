@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cfl-lax-stability-dag-euclidean-minkowski-step-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Use the existing Euclidean-space norm triangle inequality and rewrite each norm into the square-root formula. Reuses the local summit's stencil_norm_add proof.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8ee4915474b9ea1998bd903d1e590a5d7236ad7492fedb2c91b91e0e186b7cd4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

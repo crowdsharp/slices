@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lemoine-conjecture-dag-lemoine-odd-shard1",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "146 LOC",
+  "value_display": "146 LOC (v4.36.0)",
+  "notes": "Certifies every odd integer from 7 through 5001 as p+2q. The structural checker scans 35 candidate primes, certifies primality of q by bounded trial division, and proves each block by kernel rfl.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ea4abe5bd7a130c17bae83604a779cfb089c8f41236bab8d3eaaf0e6b36a391a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

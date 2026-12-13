@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-univariate-sz-deg-9-dag-finset-zero-filter-card-le-nat-degree-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Use Polynomial.card_le_degree_of_subset_roots on the filtered finite set and the nonzero polynomial.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "26d786db52526cb1dfb6e80df5500f2eb60c4449df83496fe30bb3321b9cfe3d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sierpinski-egyptian-dag-small-range-up-to31-sierpinski-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Supplies explicit positive triples for every denominator from 2 through 31. Lean checks all 30 cleared-denominator equations.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "80782fc8933f4fe5b23722598218e0a3e9aead3b98c2fb24a81ae0ea7683fe14",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

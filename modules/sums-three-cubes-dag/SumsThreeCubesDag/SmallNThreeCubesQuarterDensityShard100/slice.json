@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sums-three-cubes-dag-small-n-three-cubes-quarter-density-shard100",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Gives 28 explicit sums of three nonnegative cubes using bases at most four. A structurally recursive Boolean certificate checks the quarter-density inequality at each cutoff through 100; a subset proof transports the certified counts to the exact locked count.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1046f20a03bd7328940d247f775d2f0ce9c48589bfe0fff97e46a3a613c3a43c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

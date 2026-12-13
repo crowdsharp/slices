@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bollobas-eldridge-pack-dag-sauer-spencer-two-d1-d2-lt-n-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "113 LOC",
+  "value_display": "113 LOC (v4.36.0)",
+  "notes": "Minimize the cardinality of directed clashes over finite permutations. At a conflict, both alternating two-step neighbor sets contain its first vertex. Their cardinality bounds leave a vertex outside their union and distinct from the conflict's other endpoint, so swapping removes the clash without introducing a new one. Lean 4.36.0 trust-zero checked.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8e29a552826622163a4d37561ce10fc6f37018419bac72a45deac39309a3d89e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-scholz-addition-chains-dag-small-exponents-scholz-shard8",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "153 LOC",
+  "value_display": "153 LOC (v4.36.0)",
+  "notes": "Supplies explicit kernel-checked chains for all exponents 1 through 8. The doubling ceiling gives all required input length bounds except n = 7, where an explicit analysis of the first three chain steps rules out length 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5df496e67f09c242dc4a8524140084a8c5829d6d8e7332558b0773af3f6c03d9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

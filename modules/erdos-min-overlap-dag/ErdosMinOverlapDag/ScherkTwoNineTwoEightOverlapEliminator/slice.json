@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-min-overlap-dag-scherk-two-nine-two-eight-overlap-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "121 LOC",
+  "value_display": "121 LOC (v4.36.0)",
+  "notes": "Formalizes the Scherk counting approach for the locked finite-set definitions. With t=floor(17*n/12), near differences use at most 2*t+1 fibers. Each far bichromatic pair injects by sorting endpoints and subtracting t from the upper one into the strictly ordered pairs of range(2*n-t). The exact rational estimate gives 5857/20000 for n >= 100000, sufficient for epsilon >= 88/1000. Classical bound attribution: Scherk, as recorded in Leo Moser, On the minimal overlap problem of Erdos (1959).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8a7b31371b822cf0cd066ceb499f060ff9370adbee041bec3cbe6f9bd07f1092",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

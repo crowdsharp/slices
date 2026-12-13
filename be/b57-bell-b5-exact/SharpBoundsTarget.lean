@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.List.Chain
-import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic.NormNum
 
 open Classical

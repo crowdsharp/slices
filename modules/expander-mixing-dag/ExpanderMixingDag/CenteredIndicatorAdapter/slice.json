@@ -1,0 +1,16 @@
+{
+  "slug": "mod-expander-mixing-dag-centered-indicator-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "65 LOC",
+  "value_display": "65 LOC (v4.36.0)",
+  "notes": "The indicator sum equals the subset cardinality. Row regularity and symmetry give both row and column adjacency sums, so expanding the centered bilinear form yields the expected edge-count correction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dc0831692eb9f01745c938e3b04ffab77d54a286628b5da7b07588b7284398a0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

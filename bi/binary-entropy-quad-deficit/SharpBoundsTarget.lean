@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bi/binary-entropy-quad-deficit/ (exclude .lake/) -/
 
 import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import Mathlib.Tactic.FieldSimp
 
 open scoped Classical
 

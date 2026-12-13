@@ -1,17 +1,17 @@
 {
   "slug": "b96-planar-max-edges-n20",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "55",
-  "value_display": "55",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "54",
+  "value_display": "54",
+  "notes": "Exact value of the locked planar expression 3n - 6. Verified in Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "952fc6968adfd97226144026d4a2ab794b311c12776ab901d5f71a62774b5051",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "dbfdd282fa503afd6704a5bba1e3dffe623df5ad175fca93bc85ec9c8e359658",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 55.0
+  "value_float": 54.0
 }

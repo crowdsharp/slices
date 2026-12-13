@@ -1,0 +1,17 @@
+{
+  "slug": "w10-opial-discrete-weighted-b1-n8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "761/280",
+  "value_display": "2.71786 (761/280)",
+  "notes": "Bounds the absolute increments by total variation, telescopes the squared variation and applies weighted Cauchy-Schwarz to certify 761/280.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c6c4313cacf67cb70d212831bb99fcce19eb78bd844099c535ef0fa2e77a563c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.717857142857143
+}

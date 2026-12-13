@@ -1,0 +1,16 @@
+{
+  "slug": "mod-factorial-primes-dag-factorial-offset-no-prime-factor-up-to-n-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "A prime p at most n divides n!. If it also divided either n! + 1 or n! - 1, the corresponding additive identity would force p to divide 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c221212d37a4cde96df88b33a9e5244311cd15ad1b895a8aa40d32a79bf53121",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

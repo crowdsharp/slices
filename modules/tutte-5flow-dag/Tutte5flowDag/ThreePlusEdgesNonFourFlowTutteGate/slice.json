@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tutte-5flow-dag-three-plus-edges-non-four-flow-tutte-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Splits the locked conditional reduction at two edges, using the supplied small-edge witness or the supplied larger loopless bridgeless case.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4c7f61ac62dc9d3bbe257df9635cb538bc08c64da24c121459e402edd3768f21",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

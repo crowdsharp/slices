@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gyarfas-lehel-trees-dag-all-paths-or-stars-gyarfas-lehel-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "333 LOC",
+  "value_display": "333 LOC (v4.36.0)",
+  "notes": "Exact Gyárfás–Lehel paths-and-stars block, formalized independently from the classical Zaks–Liu parity and adjacency-matrix proof. Reference for the construction: Renzo Gómez, Empacotamento de árvores em grafos completos, section 3.2.2, https://teses.usp.br/teses/disponiveis/45/45134/tde-03022015-115100/publico/dissertacao_Renzo.pdf . Each half uses strong induction by two, adding a boundary star or zigzag path. A spanning longest path and edge counting transport the degree-at-most-two inputs to the canonical path. Lean 4.36.0, trust 0, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0c7bd10b665bea426b73f1c62e52c7da06d068f1e6f38f7a8c6dcd1834b22f8b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-lasota-opial-n3-dag-finite-difference-cauchy-schwarz-ceiling-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Applies finite Cauchy–Schwarz to the absolute increments and the constant-one vector, then removes absolute values under squares.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2c3920228e64e10c801776049f37295d80252b47e893bbb48ccca1bc90f4fa15",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

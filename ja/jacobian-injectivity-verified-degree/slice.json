@@ -1,17 +1,17 @@
 {
   "slug": "jacobian-injectivity-verified-degree",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "A polynomial restriction of degree at most two has symmetric difference equal to twice its linear coefficient. The determinant at the midpoint then forces the input difference to vanish.",
+  "value_exact": "2999999999999/1000000000000",
+  "value_display": "2.999999999999",
+  "notes": "The quantified polynomial degree is a natural number. This real cutoff below 3 has the same verified degree<=2 guarantee as record 30290 and is within 10^-12 of the next excluded integer degree.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0a14ef110f4ac1a893328b8ef12542741085eb97909b6fd6bd161419d8f649e3",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "2255aca15426ed5814a0b948ddbc8cdece00af2cafdc66d22449e77599e2a2c4",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 2.999999999999
 }

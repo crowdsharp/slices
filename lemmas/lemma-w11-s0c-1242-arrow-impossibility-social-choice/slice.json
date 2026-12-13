@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1242-arrow-impossibility-social-choice",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 87 to 86 lines (4023 to 3992 bytes). Refactors CrowdSharp record #5506 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8f3c3004893233953004559611c5fb148ed1866245a5dedbbec20e21c665b996",
+  "proof_sha256": "2cf034b01ef01500020db4f3476ce1be7b4b76e018bfe6b283e81675d42a95e0",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

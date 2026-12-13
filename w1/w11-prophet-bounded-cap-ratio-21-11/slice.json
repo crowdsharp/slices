@@ -1,0 +1,17 @@
+{
+  "slug": "w11-prophet-bounded-cap-ratio-21-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21/31",
+  "value_display": "0.67742 (21/31)",
+  "notes": "Chooses the stopping probability 21/31 and verifies equality in the payoff comparison for every allowed arrival probability.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a9279f39b9c9f70e07dfcc3647a4819a743f32821793876f3a9f026eab78596",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6774193548387096
+}

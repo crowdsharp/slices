@@ -1,18 +1,13 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.Ring
 
 @[expose] public section

@@ -1,12 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Combinatorics.SimpleGraph.LineGraph
-import Mathlib.Tactic.Choose
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Tauto
 
 set_option maxHeartbeats 400000
 

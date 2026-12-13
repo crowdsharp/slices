@@ -1,0 +1,17 @@
+{
+  "slug": "b289-sum-sigma2-n43",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32808",
+  "value_display": "32808",
+  "notes": "Lean verifies the exact summatory squared-divisor value 32808 through 43 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8998a39c430310f6e1651430f1e490c013905a23f17f2c0a7642b36328313f0d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 32808.0
+}

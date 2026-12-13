@@ -1,0 +1,18 @@
+{
+  "slug": "par-b67-planck-wien-vs-rj",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1,1",
+  "value_display": "(1, 1)",
+  "notes": "Kernel verification of the published exact point (1,1). For x>0, the inequality exp x >= x+1 gives positivity and the Rayleigh-Jeans bound. Inverting exp x - 1 <= exp x gives the Wien bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d7c1bfd9248d01a81c2470a6eb8d9973138be1098e5dc31279b055e8d31d7a72",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1",
+  "y_exact": "1"
+}

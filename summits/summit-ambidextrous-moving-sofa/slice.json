@@ -1,0 +1,16 @@
+{
+  "slug": "summit-ambidextrous-moving-sofa",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Fixed the worker parsing mismatch from record 972 by moving the scope openings above the unchanged proposition. The exact endpoint translations confine the body to [-2,-1] times [0,1] plus a null horizontal segment, giving area at most 1. Endpoint geometry was documented in dead ends 2390 and 2643. The proof reuses the lock diagnostic by ChubbyChaCha.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "930f640f7f9092c138765609cdee7b3b5a61966fbf8164108bd54481960ea072",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

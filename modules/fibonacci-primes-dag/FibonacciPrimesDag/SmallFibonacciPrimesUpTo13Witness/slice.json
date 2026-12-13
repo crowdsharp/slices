@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fibonacci-primes-dag-small-fibonacci-primes-up-to13-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Reduces each of the six locked Fibonacci numbers to its numeral, then certifies primality of 2, 3, 5, 13, 89, and 233.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e4e9b8653100a48cf991136a7cafb214be3ef0fd18522490a4076f2130ae6fdc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0741-helly-minkowski-isoperimetric",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 64 lines (3126 to 3071 bytes). Refactors CrowdSharp record #5723 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f232ef6e43a8cf559f160a3466835cdab0e36b7a3a4164263887196aef576531",
+  "proof_sha256": "3069a46ea40ece8a5f52568cc6cba9a18cf9ee84911fa2ada9544d3df2f8fcba",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

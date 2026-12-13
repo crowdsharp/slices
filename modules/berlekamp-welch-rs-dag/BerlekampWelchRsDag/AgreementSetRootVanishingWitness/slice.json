@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berlekamp-welch-rs-dag-agreement-set-root-vanishing-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Counted the complement of the corrupted indices and used the pointwise polynomial identity at every agreement node.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b7ce6de51ba7751c995c958c921e942244645a6ce4dc38a66841a37cdaae3178",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

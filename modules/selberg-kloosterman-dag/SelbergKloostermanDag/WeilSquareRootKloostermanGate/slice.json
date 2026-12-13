@@ -1,0 +1,16 @@
+{
+  "slug": "mod-selberg-kloosterman-dag-weil-square-root-kloosterman-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Assembles the conditional Selberg gate. The trivial and zero-coefficient envelopes cover their respective cases, while the supplied small-exponent bound covers positive coefficients.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "31f56d6ee2a379f4d56cb95886331f3d05169fd3e720a498a347913971b40c3c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

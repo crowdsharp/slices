@@ -1,7 +1,13 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under al/b79-alon-boppana-d3/ (exclude .lake/) -/
+
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 
@@ -11,17 +17,15 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 16, (1 : ℕ)) = 16 ∧
   (2 * Real.sqrt (d - 1) ≤ C)
 
-end SharpBounds
-
-namespace SharpBounds
-
-theorem target_bound : target_pred (22627417 / 8000000) := by
-  unfold target_pred
+theorem target_bound : target_pred ((2828427124746190098 : ℝ)/10^18) := by
   refine ⟨by simp, ?_⟩
-  have h := (Real.sqrt_le_iff).mpr (show 0 ≤ (22627417 / 16000000 : ℝ) ∧
-    (3 : ℝ)-1 ≤ (22627417 / 16000000 : ℝ)^2 by norm_num)
-  linarith
+  have hh : Real.sqrt 2 ≤ (((2828427124746190098 : ℝ)/10^18) / 2) := by
+    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by norm_num)).mp
+    rw [Real.sq_sqrt (by norm_num)]
+    norm_num
+  linarith only [hh]
 
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

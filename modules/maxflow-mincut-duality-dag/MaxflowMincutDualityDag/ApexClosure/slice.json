@@ -1,0 +1,16 @@
+{
+  "slug": "mod-maxflow-mincut-duality-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Combines accepted cut conservation #5411, weak cut inequality #5399, and closed residual saturation #5401 using the verified reduction gate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "964ea76318ae47cf83b0635e9e28113b36e649f7f6f3e3dbe4bc6bbf24b3cca9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

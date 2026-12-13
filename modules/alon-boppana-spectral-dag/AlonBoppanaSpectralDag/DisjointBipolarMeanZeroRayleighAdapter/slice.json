@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-boppana-spectral-dag-disjoint-bipolar-mean-zero-rayleigh-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "43 LOC",
+  "value_display": "43 LOC (v4.36.0)",
+  "notes": "Take the difference of the two radial test vectors weighted by the opposite total masses. The mean cancels and disjoint support ensures the vector is nonzero. Its diagonal energies add because both directed cross terms vanish by symmetry.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "43eb541135b918d7a7ef30045f2bb85194b07e990de1849079f0077330a4b8be",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

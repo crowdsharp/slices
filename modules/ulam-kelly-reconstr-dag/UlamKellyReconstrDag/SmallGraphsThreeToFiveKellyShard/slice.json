@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ulam-kelly-reconstr-dag-small-graphs-three-to-five-kelly-shard",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "590 LOC",
+  "value_display": "590 LOC (v4.36.0)",
+  "notes": "Kernel-verified certificate for all 8, 64 and 1024 graph masks, with 4, 11 and 34 representatives. Checks each relabeling, proves deck invariance of the two card-code moments, and credits albenweeks field note 662.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f6f854ba4a36951258095c36712afe837ac7db00c812ae4c1d631315ffe8c81",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

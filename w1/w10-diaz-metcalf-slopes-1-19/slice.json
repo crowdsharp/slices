@@ -1,0 +1,17 @@
+{
+  "slug": "w10-diaz-metcalf-slopes-1-19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20",
+  "value_display": "20",
+  "notes": "Sums the pointwise product (v-1u)(19u-v) >= 0 to certify the exact Diaz-Metcalf constant 20.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "52f84506adfb090eab30b20f535154670378f0f44189d40f81b466c38876c7bb",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 20.0
+}

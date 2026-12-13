@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2098/689",
+  "value_display": "3.04499 (2098/689)",
+  "notes": "Certifies a_12 = 99912156111 and 2^25176 <= a_12^689, giving the exact rational lower bound 2098/689 for log2(a_12)/12.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a626e7ccad2e882055feaad6dd78bbbb5f4f0b541f9d2f381a857237cbe7b4e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0449927431059507
+}

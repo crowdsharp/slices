@@ -1,0 +1,17 @@
+{
+  "slug": "b316-fuss-cat-9-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22195121950188543953009395471905974751724780668157516332104403828",
+  "value_display": "2.2195e+64",
+  "notes": "Evaluates the exact nine-ary Fuss-Catalan number at n=50 using choose(9n,n)/(8n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6c45b6eb15f76d4ca27fd7e7375a04d5c77ba63e679d86607c48f38bed514371",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.2195121950188543e+64
+}

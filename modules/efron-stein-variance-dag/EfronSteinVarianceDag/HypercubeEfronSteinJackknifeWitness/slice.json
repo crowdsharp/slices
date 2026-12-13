@@ -1,0 +1,16 @@
+{
+  "slug": "mod-efron-stein-variance-dag-hypercube-efron-stein-jackknife-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "79 LOC",
+  "value_display": "79 LOC (v4.36.0)",
+  "notes": "Splits the Boolean cube on its first coordinate. The variance identity isolates the head edge, and the square bound for the sum of the two slices controls the remaining coordinates by induction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9300a9829cb6362c81eae5d520322af3aed3ad0bd5afda0234f70c4bf974515f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zeta-five-irrational-dag-zeta-five-fourth-power-tail-envelope-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "54 LOC",
+  "value_display": "54 LOC (v4.36.0)",
+  "notes": "Proves the exact positive tail and 1/(4 N^4) bound by summing the rational inequality 1/(m+1)^5 ≤ 1/(4m^4) − 1/(4(m+1)^4) for m≥1. The finite sums telescope, and the summable positive tail inherits the bound. No external zeta proof or analytic integral is needed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bca63032e02fb9500ccd9e73d5968275f8281c9fa36d607c2f27a861b1a8cce6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

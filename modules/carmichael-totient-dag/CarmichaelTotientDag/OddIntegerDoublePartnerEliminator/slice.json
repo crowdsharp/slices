@@ -1,0 +1,16 @@
+{
+  "slug": "mod-carmichael-totient-dag-odd-integer-double-partner-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Use oddness to show 2 and n are coprime. Multiplicativity of totient and totient(2)=1 preserve the totient when doubling the positive input.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a97e1e83e21fa31289f4890c77ed4979a3b13cac2ce90649a1ef54980a146c88",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

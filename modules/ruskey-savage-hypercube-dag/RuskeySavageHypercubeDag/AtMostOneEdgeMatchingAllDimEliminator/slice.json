@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ruskey-savage-hypercube-dag-at-most-one-edge-matching-all-dim-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "211 LOC",
+  "value_display": "211 LOC (v4.36.0)",
+  "notes": "Reuses record #8313's verified reflected Gray ordering. A coordinate swap and bit flips send its first edge to the unique prescribed edge while preserving one-coordinate adjacency.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "09852202e7e5a4b662cbefb2cff11573eb7c388c6f93a8c9cbaef3a9dd19ad34",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b38-ramanujan-prime-fifth-r5-41-upper",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "41",
   "value_display": "41",
-  "notes": "Proved the locked predicate at 41 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 85 to 83 lines (4067 to 3998 bytes). Refactors CrowdSharp record #30298 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "20ddb1f654712ac242aa1b8ba0ed58308f96f924fb65739c854174e07abe8f90",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "3cdf49ef7008cc083fe8615a3c4862a0b9d22fb8aba1dc3543db964b95078d28",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 41.0
 }

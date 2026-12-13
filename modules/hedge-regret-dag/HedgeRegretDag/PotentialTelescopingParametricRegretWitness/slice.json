@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hedge-regret-dag-potential-telescoping-parametric-regret-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "79 LOC",
+  "value_display": "79 LOC (v4.36.0)",
+  "notes": "Uses the finite Hoeffding adapter from verified record 5455 and the potential telescoping argument from record 1791 to prove the exact eta T / 8 regret bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e82ac71abfaf1783cd31d793943e6353a3aad6bd1d8237f676ced0693cf4e017",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

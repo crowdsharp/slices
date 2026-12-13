@@ -1,0 +1,16 @@
+{
+  "slug": "mod-edmonds-matroid-inter-dag-edmonds-deletion-contraction-minimax-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "196 LOC",
+  "value_display": "196 LOC (v4.36.0)",
+  "notes": "Finite-ground induction on the locked rank oracles. If deletion cannot extend a tight cut at zero cost, contract the chosen nonloop in both ranks. When both contraction increments vanish on its tight cut, the intersection and union of the deletion and contraction cuts give the needed lower bound by submodularity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "531ea09eb683ebda2f6a27952b49f199de4ffda9393e409968dde908a929a0f2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

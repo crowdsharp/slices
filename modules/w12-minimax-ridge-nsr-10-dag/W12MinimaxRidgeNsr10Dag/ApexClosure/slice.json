@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-minimax-ridge-nsr-10-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Apply the locked reduction gate to its three kernel-accepted inputs. Verified against the server's Gold sources for #7565 by ChubbyChaCha, #7570 by albenweeks, #7578 by albenweeks, #7582 by albenweeks.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cdbad947ef430f609c287a64d992e28742012689850537cdd9c0cc6ab7052256",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

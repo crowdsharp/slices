@@ -1,0 +1,18 @@
+{
+  "slug": "par-b60-hoeffding-bernstein-tradeoff",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/8,1/2",
+  "value_display": "(1/8, 1/2)",
+  "notes": "The centered two-point law gives Hoeffding at 1/8. Coefficientwise comparison of the exponential tail with the geometric series gives Bernstein at 1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "676d80a444cc7f49d5944562595892949b4ced69c4d34f690140f01231dde7df",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1/8",
+  "y_exact": "1/2"
+}

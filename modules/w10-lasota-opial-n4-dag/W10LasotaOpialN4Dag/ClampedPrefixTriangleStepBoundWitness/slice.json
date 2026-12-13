@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-lasota-opial-n4-dag-clamped-prefix-triangle-step-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Inducts on the prefix length using the triangle inequality, then combines the two consecutive prefix estimates.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "87b38e434ba314ce6c87030caf52489195a6bf18c2f483e9cdd02e2f6c31da54",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

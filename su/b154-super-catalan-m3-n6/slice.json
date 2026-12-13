@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m3-n6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "220",
+  "value_display": "220",
+  "notes": "Lean verifies the exact factorial quotient S(3,6) = 220 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "78911c4c297c36ef06e889829809eeb31d0d100f42a5e2b494633878565acc37",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 220.0
+}

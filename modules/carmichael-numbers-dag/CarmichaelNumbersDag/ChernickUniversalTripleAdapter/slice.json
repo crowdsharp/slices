@@ -1,0 +1,16 @@
+{
+  "slug": "mod-carmichael-numbers-dag-chernick-universal-triple-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "53 LOC",
+  "value_display": "53 LOC (v4.36.0)",
+  "notes": "Proves the factors are distinct primes and uses the identity n−1 = 36m(36m²+11m+1) to check each Korselt divisibility.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f1d687b3adbd66f46be00caa539cf59c70c4c6f66a26f78f71786bd50073fca7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

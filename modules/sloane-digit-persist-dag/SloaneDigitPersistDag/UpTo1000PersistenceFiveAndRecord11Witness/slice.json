@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sloane-digit-persist-dag-up-to1000-persistence-five-and-record11-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "144 LOC",
+  "value_display": "144 LOC (v4.36.0)",
+  "notes": "Uses a bounded decimal digit recursion proved equivalent to Mathlib's digit function on the covered domain. Structural certificates cover 0 through 1000 in 21 chunks. The same evaluator independently proves both persistence thresholds for the exact record integer.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "088531618008e57f5eea10831e3ab62bb567218bc616500c24187f105b47b6fc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

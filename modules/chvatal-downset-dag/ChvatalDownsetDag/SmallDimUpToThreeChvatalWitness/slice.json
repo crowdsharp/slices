@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chvatal-downset-dag-small-dim-up-to-three-chvatal-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "123 LOC",
+  "value_display": "123 LOC (v4.36.0)",
+  "notes": "Uses the verified full-simplex argument from module 3571. In the remaining rank-two case, an intersecting family without a common point consists of pairs. At most three such pairs exist and downward closure supplies a star of size at least three.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ff6084cb931e64f613b6c70136d9ffac49b391730ab150d108f3febc2861b6e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

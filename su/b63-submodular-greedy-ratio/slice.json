@@ -1,17 +1,17 @@
 {
   "slug": "b63-submodular-greedy-ratio",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "63212055882855767/100000000000000000",
-  "value_display": "0.63212",
-  "notes": "Combine the finite-power exponential bound with a rational upper bound on exp(−1) from the pinned exponential bracket.",
+  "value_exact": "395075349267848549/625000000000000000",
+  "value_display": "0.63212055882855767840",
+  "notes": "Sharpened the locked finite greedy expression using Mathlib’s 20-digit certified exponential and the inequality (1-1/k)^k <= exp(-1). Lean 4.36.0 --trust=0, standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "94fee3f8acf6c0c898c84f45af4a819590221fc7eda412973d3d3fdbc529c648",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "3fcee53eef05927948a9e9cdba3121a3222c16bc3356bf9cbc350e984f2dc783",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.6321205588285577
 }

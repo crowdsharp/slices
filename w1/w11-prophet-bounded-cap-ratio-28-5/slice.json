@@ -1,0 +1,17 @@
+{
+  "slug": "w11-prophet-bounded-cap-ratio-28-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28/51",
+  "value_display": "0.54902 (28/51)",
+  "notes": "Chooses the stopping probability 28/51 and verifies equality in the payoff comparison for every allowed arrival probability.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3690b86dadb1419665200084b234050ecafa844b42c656b9bb7d42341fbb6c87",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5490196078431373
+}

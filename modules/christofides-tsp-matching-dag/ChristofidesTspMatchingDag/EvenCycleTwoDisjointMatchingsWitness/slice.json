@@ -1,0 +1,16 @@
+{
+  "slug": "mod-christofides-tsp-matching-dag-even-cycle-two-disjoint-matchings-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Checks the even, odd, and cyclic successor indices before applying the tour permutation. The final successor wraps to zero; parity separates the two endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d289e3262926c76b03a1c4de2c34401693cab06c20315dba3de759c9c73ab419",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

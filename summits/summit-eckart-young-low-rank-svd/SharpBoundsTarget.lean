@@ -4,13 +4,12 @@
    Required Export:  theorem target_theorem : target_conjecture := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-eckart-young-low-rank-svd`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-eckart-young-low-rank-svd/ (exclude .lake/) -/
 
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Fin
+import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 open scoped Classical
@@ -32,139 +31,102 @@ def target_conjecture : Prop :=
     (∑ i ∈ Finset.univ.filter (fun i : Fin n => k ≤ i.val), (σ i) ^ 2) ≤
       ∑ i : Fin n, ∑ j : Fin n, ((if i = j then σ i else 0) - ∑ r : Fin k, U i r * V j r) ^ 2
 
-/- Reuses the CrowdSharp Frobenius tail factor proof by ChubbyChaCha. -/
-private def EckartYoungFrobeniusTailFactorBound (C : ℝ) : Prop :=
-  ∀ (n k : ℕ) (σ : Fin n → ℝ) (U V : Fin n → Fin k → ℝ),
-    k ≤ n →
-    (∀ i : Fin n, 0 ≤ σ i) →
-    (∀ i j : Fin n, i ≤ j → σ j ≤ σ i) →
-    (∀ r s : Fin k, (∑ i : Fin n, U i r * U i s) = (if r = s then 1 else 0)) →
-    C * (∑ i ∈ Finset.univ.filter (fun i : Fin n => k ≤ i.val), (σ i) ^ 2) ≤
-      ∑ i : Fin n, ∑ j : Fin n, ((if i = j then σ i else 0) - ∑ r : Fin k, U i r * V j r) ^ 2
-
-
-
-/-- Orthonormal k-Frame Row Leverage Bounds (0 ≤ p_i ≤ 1 and ∑_i p_i = k) (`lemma-orthonormal-frame-row-leverage-bounds`): For any n × k matrix U with orthonormal columns (Uᵀ U = I_k), row leverage scores p_i = ∑_r U_{i,r}² satisfy 0 ≤ p_i ≤ 1 (Bessel's inequality) and sum to k. -/
-def lemma_orthonormal_frame_row_leverage_bounds_spec : Prop :=
-  ∀ (n k : ℕ) (U : Fin n → Fin k → ℝ),
-    (∀ r s : Fin k, (∑ i : Fin n, U i r * U i s) = (if r = s then 1 else 0)) →
-    (∀ i : Fin n, (∑ r : Fin k, (U i r) ^ 2) ≤ 1) ∧
-    (∑ i : Fin n, ∑ r : Fin k, (U i r) ^ 2) = (k : ℝ)
-
-
-private theorem frameEnergy {n k : ℕ} (U : Fin n → Fin k → ℝ) (v : Fin k → ℝ)
-    (h : ∀ r s : Fin k,(∑ i,U i r*U i s)=if r=s then 1 else 0) :
-    (∑ i,(∑ r,U i r*v r)^2) = ∑ r,(v r)^2 := by
-  classical
-  let g (i : Fin n) := ∑ r,U i r*v r
-  have normal (r : Fin k) : (∑ i,U i r*g i)=v r := by
-    calc
-      _ = ∑ i,∑ s,(U i r*U i s)*v s := by simp only [g,Finset.mul_sum,mul_assoc]
-      _ = ∑ s,∑ i,(U i r*U i s)*v s := Finset.sum_comm
-      _ = ∑ s,(if r=s then (1:ℝ) else 0)*v s := by simp only [←Finset.sum_mul,h]
-      _ = _ := by simp [ite_mul]
-  calc
-    _ = ∑ i,∑ r,(U i r*g i)*v r := by
-      apply Finset.sum_congr rfl; intro i _
-      rw [pow_two]
-      change (∑ r,U i r*v r)*g i = _
-      rw [Finset.sum_mul]
-      exact Finset.sum_congr rfl (fun _ _ => by ring)
-    _ = ∑ r,∑ i,(U i r*g i)*v r := Finset.sum_comm
-    _ = _ := by simp only [←Finset.sum_mul,normal,pow_two]
-
-private theorem leverage : lemma_orthonormal_frame_row_leverage_bounds_spec := by
-  intro n k U h
-  constructor
-  · intro i
-    let l := ∑ r,(U i r)^2
-    have same : (∑ r,U i r*U i r) = l := by simp [l,pow_two]
-    have he := frameEnergy U (U i) h
-    have hle := Finset.single_le_sum (f:=fun t : Fin n => (∑ r,U t r*U i r)^2) (fun t _ => sq_nonneg _) (Finset.mem_univ i)
-    rw [same,he] at hle
-    change l^2 ≤ l at hle
-    change l ≤ 1
-    by_contra! hc
-    nlinarith [mul_pos (sub_pos.mpr hc) (lt_trans zero_lt_one hc)]
-  · rw [Finset.sum_comm]
-    simp [pow_two,h]
-
-
-
-/-- Sorted Weights Capped-Budget Tail Lower Bound (∑ w_i (1 − p_i) ≥ ∑_{i≥k} w_i) (`lemma-eckart-young-capped-weight-tail`): Allocating a total leverage budget ∑ p_i ≤ k with 0 ≤ p_i ≤ 1 against non-increasing non-negative weights w_i = σ_i² minimizes ∑ w_i (1 − p_i) at p_0 = ··· = p_{k-1} = 1. -/
-def lemma_eckart_young_capped_weight_tail_spec : Prop :=
-  ∀ (n k : ℕ) (w p : Fin n → ℝ),
-    k ≤ n →
-    (∀ i : Fin n, 0 ≤ w i ∧ 0 ≤ p i ∧ p i ≤ 1) →
-    (∀ i j : Fin n, i ≤ j → w j ≤ w i) →
-    (∑ i : Fin n, p i) ≤ (k : ℝ) →
-    (∑ i ∈ Finset.univ.filter (fun i : Fin n => k ≤ i.val), w i) ≤
-      ∑ i : Fin n, w i * (1 - p i)
-
-
-private theorem tail : lemma_eckart_young_capped_weight_tail_spec := by
-  intro n k w p hk hp hw hm
-  classical
-  by_cases hkn : k=n
-  · subst k
-    have hh : (Finset.univ.filter (fun i : Fin n => n≤i.val))=∅ := by ext i; simp [Nat.not_le_of_lt i.isLt]
-    rw [hh,Finset.sum_empty]
-    exact Finset.sum_nonneg (fun i _ => mul_nonneg (hp i).1 (sub_nonneg.mpr (hp i).2.2))
-  let c := w ⟨k,by omega⟩
-  have pc : 0≤c := (hp _).1
-  let head (i : Fin n) : ℝ := if i.val<k then 1 else 0
-  have hs : (∑ i,head i)=(k:ℝ) := by simp only [head,Finset.sum_boole,Fin.card_filter_val_lt,min_eq_right hk]
-  have pt (i : Fin n) : (if k≤i.val then w i else 0) ≤ w i*(1-p i)+c*(p i-head i) := by
-    by_cases hki : k≤i.val
-    · have h1 : w i ≤ c := hw ⟨k,by omega⟩ i hki
-      simp only [if_pos hki,head,if_neg (Nat.not_lt.mpr hki),sub_zero]
-      nlinarith [mul_nonneg (sub_nonneg.mpr h1) (hp i).2.1]
-    · have h1 : c ≤ w i := hw i ⟨k,by omega⟩ (Nat.le_of_lt (Nat.lt_of_not_ge hki))
-      simp only [if_neg hki,head,if_pos (Nat.lt_of_not_ge hki)]
-      nlinarith [mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr (hp i).2.2)]
-  have total := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => pt i)
-  rw [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_sub_distrib,hs] at total
-  rw [Finset.sum_filter]
-  exact total.trans (by linarith [mul_nonpos_of_nonneg_of_nonpos pc (sub_nonpos.mpr hm)])
-
-
-private theorem columnLower {n k : ℕ} (U : Fin n → Fin k → ℝ) (v : Fin k → ℝ) (s : ℝ) (j : Fin n)
-    (h : ∀ r t : Fin k,(∑ i,U i r*U i t)=if r=t then 1 else 0) :
-    s^2*(1-∑ r,(U j r)^2) ≤ ∑ i,((if i=j then s else 0) - ∑ r,U i r*v r)^2 := by
-  let g (i : Fin n) := ∑ r,U i r*v r
-  have he := frameEnergy U v h
-  change (∑ i,(g i)^2)=_ at he
-  have ex (i : Fin n) : ((if i=j then s else 0) - g i)^2 =
-      (if i=j then s^2-2*s*g j else 0)+(g i)^2 := by split_ifs with hi <;> first | subst i; ring | ring
-  have kernel : 0 ≤ ∑ r,(v r-s*U j r)^2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  have sums : (∑ r,(v r-s*U j r)^2) =
-      (∑ r,(v r)^2) - 2*s*g j + s^2*∑ r,(U j r)^2 := by
-    simp only [g,Finset.mul_sum,←Finset.sum_sub_distrib,←Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl (fun _ _ => by ring)
-  change _ ≤ ∑ i,((if i=j then s else 0)-g i)^2
-  simp only [ex,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,he]
-  linarith only [kernel,sums]
-
-private theorem frobenius_tail : EckartYoungFrobeniusTailFactorBound (1) := by
-  intro n k σ U V hk hσ hsort hor
-  let p (i : Fin n) := ∑ r,(U i r)^2
-  obtain ⟨rows,ht⟩ := leverage n k U hor
-  have hp (i : Fin n) : 0 ≤ (σ i)^2 ∧ 0≤p i ∧ p i≤1 := ⟨sq_nonneg _,Finset.sum_nonneg (fun _ _ => sq_nonneg _),rows i⟩
-  have base := tail n k (fun i => (σ i)^2) p hk hp (fun i j hij => pow_le_pow_left₀ (hσ j) (hsort i j hij) 2) ht.le
-  rw [one_mul,Finset.sum_comm (s:=Finset.univ) (t:=Finset.univ)]
-  apply base.trans (Finset.sum_le_sum _)
-  intro j _
-  have hb := columnLower U (V j) (σ j) j hor
-  convert hb using 1
-  apply Finset.sum_congr rfl; intro i _
-  by_cases hi : i=j <;> simp [hi]
-
-
-
 theorem target_theorem : target_conjecture := by
-  intro n k σ U V hk hσ hs ho
-  simpa only [one_mul] using frobenius_tail n k σ U V hk hσ hs ho
-
-#print axioms target_theorem
+  intro n k σ U V hkn hσ hsort hU
+  obtain he | hkn' := hkn.eq_or_lt
+  · subst n
+    have hne (i : Fin k) : ¬ k ≤ i.val := Nat.not_le_of_lt i.isLt
+    simp [hne, Finset.sum_nonneg, sq_nonneg]
+  let combo (z : Fin k → ℝ) (i : Fin n) : ℝ := ∑ r, U i r * z r
+  have hinner (z : Fin k → ℝ) (r : Fin k) :
+      (∑ i, U i r * combo z i) = z r := by
+    simp_rw [combo, Finset.mul_sum, ← mul_assoc]
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_mul, hU, ite_mul, one_mul, zero_mul]
+    simp
+  have hnorm (z : Fin k → ℝ) : (∑ i, (combo z i)^2) = ∑ r, (z r)^2 := by
+    calc
+      (∑ i, (combo z i)^2) = ∑ i, ∑ r, (U i r * z r) * combo z i := by
+        simp_rw [pow_two, ← Finset.sum_mul]
+        rfl
+      _ = ∑ r, z r * (∑ i, U i r * combo z i) := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro r _
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun i _ => by ring)
+      _ = ∑ r, (z r)^2 := by simp_rw [hinner, pow_two]
+  have herror (j : Fin n) (t : ℝ) (z : Fin k → ℝ) :
+      (∑ i, ((if i = j then t else 0) - combo z i)^2) =
+        t^2 - 2*t*combo z j + ∑ r, (z r)^2 := by
+    simp_rw [sub_sq, Finset.sum_add_distrib, Finset.sum_sub_distrib, hnorm]
+    simp [apply_ite (fun x : ℝ => x^2), mul_ite, ite_mul]
+  let lev (j : Fin n) : ℝ := ∑ r, (U j r)^2
+  have hlev0 (j : Fin n) : 0 ≤ lev j := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  have hlev1 (j : Fin n) : lev j ≤ 1 := by
+    have h := herror j 1 (U j)
+    have hpos : 0 ≤ ∑ i, ((if i = j then (1 : ℝ) else 0) - combo (U j) i)^2 :=
+      Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have hnormj : combo (U j) j = lev j := by simp [combo, lev, pow_two]
+    rw [hnormj, ← show lev j = ∑ r, (U j r)^2 from rfl] at h
+    linarith
+  have htrace : (∑ j, lev j) = (k : ℝ) := by
+    simp_rw [lev, pow_two]
+    rw [Finset.sum_comm]
+    simp [hU]
+  have hcol (j : Fin n) : σ j ^ 2 * (1 - lev j) ≤
+      ∑ i, ((if i = j then σ i else 0) - combo (V j) i)^2 := by
+    have hdiag (i : Fin n) : (if i = j then σ i else 0) = (if i = j then σ j else 0) := by
+      split <;> simp_all
+    simp_rw [hdiag]
+    rw [herror]
+    have hpos : 0 ≤ ∑ r, (V j r - σ j * U j r)^2 :=
+      Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have hcross : (∑ r, 2 * V j r * (σ j * U j r)) = 2 * σ j * combo (V j) j := by
+      rw [show combo (V j) j = ∑ r, U j r * V j r from rfl, Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun r _ => by ring)
+    simp_rw [sub_sq, Finset.sum_add_distrib, Finset.sum_sub_distrib, hcross, mul_pow,
+      ← Finset.mul_sum, ← show lev j = ∑ r, (U j r)^2 from rfl] at hpos
+    linarith
+  let t : Fin n := ⟨k, hkn'⟩
+  let head (i : Fin n) : ℝ := if i < t then 1 else 0
+  have hhead : (∑ i, head i) = (k : ℝ) := by
+    simp only [head, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
+    have hfilter : Finset.univ.filter (fun i : Fin n => i < t) = Finset.Iio t := by
+      ext i
+      simp
+    rw [hfilter, Fin.card_Iio]
+  have hsum : (∑ i, σ i ^ 2 * lev i) ≤ ∑ i, σ i ^ 2 * head i := by
+    have hpoint (i : Fin n) : (σ i ^ 2 - σ t ^ 2) * (lev i - head i) ≤ 0 := by
+      by_cases hi : i < t
+      · have hs : σ t ^ 2 ≤ σ i ^ 2 := by nlinarith [hsort i t hi.le, hσ i, hσ t]
+        exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hs)
+          (by simpa [head, hi] using sub_nonpos.mpr (hlev1 i))
+      · have hs : σ i ^ 2 ≤ σ t ^ 2 := by nlinarith [hsort t i (le_of_not_gt hi), hσ i, hσ t]
+        exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hs)
+          (by simpa [head, hi] using hlev0 i)
+    have h := Finset.sum_nonpos (fun i (_ : i ∈ (Finset.univ : Finset (Fin n))) => hpoint i)
+    simp_rw [sub_mul, mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, htrace, hhead] at h
+    linarith
+  have htail : (∑ i ∈ Finset.univ.filter (fun i : Fin n => k ≤ i.val), (σ i)^2) =
+      (∑ i, (σ i)^2) - ∑ i, σ i ^ 2 * head i := by
+    rw [Finset.sum_filter, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun i _ => by
+      by_cases hi : i < t
+      · have : ¬ k ≤ i.val := Nat.not_le_of_lt hi
+        simp [head, hi, this]
+      · have : k ≤ i.val := le_of_not_gt hi
+        simp [head, hi, this])
+  calc
+    _ ≤ ∑ i, σ i^2 * (1 - lev i) := by
+      rw [htail]
+      simp_rw [mul_sub, mul_one, Finset.sum_sub_distrib]
+      linarith
+    _ ≤ ∑ j, ∑ i, ((if i = j then σ i else 0) - combo (V j) i)^2 :=
+      Finset.sum_le_sum (fun j _ => hcol j)
+    _ = _ := Finset.sum_comm
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_theorem

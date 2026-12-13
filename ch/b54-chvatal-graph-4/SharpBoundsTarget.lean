@@ -1,6 +1,5 @@
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic.NormNum

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-twosat-krom-scc-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Replay the four accepted dependencies and apply the reduction gate to the two implication-graph witnesses, including the constructive SCC ranking in record #5255.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c6d5c5a734485db3a962eb5e7da8f24a7d269af1dc9c674a3af2dc5e1902d9a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

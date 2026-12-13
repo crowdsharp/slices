@@ -1,17 +1,17 @@
 {
   "slug": "orthonormal-row-leverage-max",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 78 to 77 lines (3300 to 3244 bytes). Refactors CrowdSharp record #30262 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "09819214a4f07afdc0f0c003f341ecabfd5200299aa626f99c96490d991b51da",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "91457fb6a654db6698b630e393a029f23f342c4b586495e883c154b3b4a18bc5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "w10-binomial-skew-variance-n3-p-2-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18/25",
+  "value_display": "0.72 (18/25)",
+  "notes": "Evaluates the defining finite sum at n=3 and p=2/5 to its exact variance 18/25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82be3dced350544235b067609cd37d0ee63003fcc9c84044c3ee12ba297b6cef",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.72
+}

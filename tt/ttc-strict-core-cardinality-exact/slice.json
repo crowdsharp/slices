@@ -1,17 +1,17 @@
 {
   "slug": "ttc-strict-core-cardinality-exact",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Exact strict-core cardinality ceiling verified by finite top-trading-cycles induction.",
+  "notes": "Simplified reusable proof from 233 to 230 lines (11871 to 11762 bytes). Refactors CrowdSharp record #45982 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e090ecaa16625c5f8dfa4b0d5962803a46a54b658910e1afed003f3a58d9d819",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "8c2cae41a743394d5188b267550671c41ad696392f77b9f6add6c1049d9a34c5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

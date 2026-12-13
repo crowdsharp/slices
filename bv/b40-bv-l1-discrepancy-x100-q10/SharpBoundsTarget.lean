@@ -1,9 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 
 open Classical

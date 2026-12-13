@@ -39,35 +39,15 @@ theorem target_bound : target_pred (3837) := by
   have hphi (k : ℕ) : Nat.totient k = count k k := by
     rw [Nat.totient, Finset.card_filter, hcount]
   simp only [hphi]
-  have h1 : (∑ k ∈ Finset.Ico 1 9, count k k : ℕ) = 22 := by rfl
-  have h9 : (∑ k ∈ Finset.Ico 9 17, count k k : ℕ) = 58 := by rfl
-  have h17 : (∑ k ∈ Finset.Ico 17 25, count k k : ℕ) = 100 := by rfl
-  have h25 : (∑ k ∈ Finset.Ico 25 33, count k k : ℕ) = 144 := by rfl
-  have h33 : (∑ k ∈ Finset.Ico 33 41, count k k : ℕ) = 166 := by rfl
-  have h41 : (∑ k ∈ Finset.Ico 41 49, count k k : ℕ) = 222 := by rfl
-  have h49 : (∑ k ∈ Finset.Ico 49 57, count k k : ℕ) = 252 := by rfl
-  have h57 : (∑ k ∈ Finset.Ico 57 65, count k k : ℕ) = 296 := by rfl
-  have h65 : (∑ k ∈ Finset.Ico 65 73, count k k : ℕ) = 328 := by rfl
-  have h73 : (∑ k ∈ Finset.Ico 73 81, count k k : ℕ) = 378 := by rfl
-  have h81 : (∑ k ∈ Finset.Ico 81 89, count k k : ℕ) = 402 := by rfl
-  have h89 : (∑ k ∈ Finset.Ico 89 97, count k k : ℕ) = 438 := by rfl
-  have h97 : (∑ k ∈ Finset.Ico 97 105, count k k : ℕ) = 520 := by rfl
-  have h105 : (∑ k ∈ Finset.Ico 105 113, count k k : ℕ) = 510 := by rfl
-  rw [← Finset.Ico_add_one_right_eq_Icc, show (112 : ℕ) + 1 = 113 by rfl]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 1 ≤ 9 by norm_num) (show 9 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 9 ≤ 17 by norm_num) (show 17 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 17 ≤ 25 by norm_num) (show 25 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 25 ≤ 33 by norm_num) (show 33 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 33 ≤ 41 by norm_num) (show 41 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 41 ≤ 49 by norm_num) (show 49 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 49 ≤ 57 by norm_num) (show 57 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 57 ≤ 65 by norm_num) (show 65 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 65 ≤ 73 by norm_num) (show 73 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 73 ≤ 81 by norm_num) (show 81 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 81 ≤ 89 by norm_num) (show 89 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 89 ≤ 97 by norm_num) (show 97 ≤ 113 by norm_num)]
-  rw [← Finset.sum_Ico_consecutive (fun k => count k k) (show 97 ≤ 105 by norm_num) (show 105 ≤ 113 by norm_num)]
-  norm_num [h1, h9, h17, h25, h33, h41, h49, h57, h65, h73, h81, h89, h97, h105]
+  let total : ℕ → ℕ := Nat.rec 0 (fun k acc => acc + count (k + 1) (k + 1))
+  have htotal (k : ℕ) : (∑ j ∈ Finset.Icc 1 k, count j j) = total k := by
+    induction k with
+    | zero => simp [total]
+    | succ k ih =>
+      rw [Finset.sum_Icc_succ_top (Nat.succ_le_succ (Nat.zero_le k)), ih]
+  have hvalue : total 112 = 3836 := rfl
+  rw [htotal, hvalue]
+  norm_num
 
 end SharpBounds
 

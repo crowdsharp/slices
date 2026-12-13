@@ -1,0 +1,16 @@
+{
+  "slug": "mod-saw-connective-dag-no-immediate-backtrack-three-pow-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "67 LOC",
+  "value_display": "67 LOC (v4.36.0)",
+  "notes": "Ports the upper-bound argument from verified donor #2958 by ChubbyChaCha to the locked walk definitions. A reversal would repeat a vertex. The initial direction and three-way ranks of each subsequent nonreversing step inject the self-avoiding walks into a space of size 4*3^(n-1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3c8f8595803496c91b939841ee24ba3a36734d61c07c1d584435f6dba48f42b8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

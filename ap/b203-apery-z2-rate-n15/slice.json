@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "911/293",
+  "value_display": "3.10922 (911/293)",
+  "notes": "Certifies a_15 = 109527728400147 and 2^13665 <= a_15^293, giving the exact rational lower bound 911/293 for log2(a_15)/15.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d6dba2d8280cce536a241c9cbc2ed7f5779ff4d31e03d8f18f01ad7008807d9f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.1092150170648463
+}

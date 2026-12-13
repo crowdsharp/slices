@@ -1,0 +1,17 @@
+{
+  "slug": "sumner-tournament-linear-host-coeff",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "Skyler Niedzielski (ChironTheCentaur)",
+  "offsite_source": "https://github.com/ChironTheCentaur/rh-lab-sumner-el-sahili/tree/8d6bee2381f4c4707b9d2d099896a1cdfe8c89cd",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Lean v4.36.0 port of the Apache-2.0 El Sahili formalization by Skyler Niedzielski. Uses the all-n 3n−3 theorem and adapts strictly decreasing parent pointers and the given directed edges to the unchanged CrowdSharp lock at C = 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "86b266d7a448d9487b9dcfe259005dbf0c1a6d77aa8fa0ee6d2a45abc8509459",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}

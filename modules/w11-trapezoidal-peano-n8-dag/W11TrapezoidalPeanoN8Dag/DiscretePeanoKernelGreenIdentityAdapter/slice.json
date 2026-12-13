@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-trapezoidal-peano-n8-dag-discrete-peano-kernel-green-identity-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Expand the locked finite sums, substitute the clamped endpoints, and check cancellation of each interior coefficient by exact ring normalization.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "68a5a0973cad057577dec0599917320fe3a5bd46043ec6637c07b2ab8b30008e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

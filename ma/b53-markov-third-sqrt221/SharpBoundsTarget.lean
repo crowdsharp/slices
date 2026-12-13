@@ -113,21 +113,21 @@ theorem target_bound : target_pred (1486607 / 500000) := by
     have hcases : I = -4 ∨ I = -3 ∨ I = -2 ∨ I = -1 ∨ I = 1 ∨ I = 2 ∨ I = 3 ∨ I = 4 := by omega
     rcases hcases with he | he | he | he | he | he | he | he
     · have hno : ∀ v : ZMod 13, v^2 ≠ (20:ZMod 13) * ((-4:ℤ): ZMod 13) := by decide
-      exact hno _ (by rw [he] at hmod13; exact hmod13)
+      exact hno _ (he ▸ hmod13)
     · have hno : ∀ v : ZMod 13, v^2 ≠ (20:ZMod 13) * ((-3:ℤ): ZMod 13) := by decide
-      exact hno _ (by rw [he] at hmod13; exact hmod13)
+      exact hno _ (he ▸ hmod13)
     · have hno : ∀ v : ZMod 17, v^2 ≠ (20:ZMod 17) * ((-2:ℤ): ZMod 17) := by decide
-      exact hno _ (by rw [he] at hmod17; exact hmod17)
+      exact hno _ (he ▸ hmod17)
     · have hno : ∀ v : ZMod 13, v^2 ≠ (20:ZMod 13) * ((-1:ℤ): ZMod 13) := by decide
-      exact hno _ (by rw [he] at hmod13; exact hmod13)
+      exact hno _ (he ▸ hmod13)
     · have hno : ∀ v : ZMod 13, v^2 ≠ (20:ZMod 13) * ((1:ℤ): ZMod 13) := by decide
-      exact hno _ (by rw [he] at hmod13; exact hmod13)
+      exact hno _ (he ▸ hmod13)
     · have hno : ∀ v : ZMod 17, v^2 ≠ (20:ZMod 17) * ((2:ℤ): ZMod 17) := by decide
-      exact hno _ (by rw [he] at hmod17; exact hmod17)
+      exact hno _ (he ▸ hmod17)
     · have hno : ∀ v : ZMod 13, v^2 ≠ (20:ZMod 13) * ((3:ℤ): ZMod 13) := by decide
-      exact hno _ (by rw [he] at hmod13; exact hmod13)
+      exact hno _ (he ▸ hmod13)
     · have hno : ∀ v : ZMod 13, v^2 ≠ (20:ZMod 13) * ((4:ℤ): ZMod 13) := by decide
-      exact hno _ (by rw [he] at hmod13; exact hmod13)
+      exact hno _ (he ▸ hmod13)
   have hGap : |x-y| ≤ C := by
     rw [show x-y = s/5 by dsimp only [x,y]; ring, abs_of_nonneg (by positivity)]
     apply (sq_le_sq₀ (by positivity) hc.le).mp

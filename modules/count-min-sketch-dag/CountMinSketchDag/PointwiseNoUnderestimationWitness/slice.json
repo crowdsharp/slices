@@ -1,0 +1,16 @@
+{
+  "slug": "mod-count-min-sketch-dag-pointwise-no-underestimation-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "The query index belongs to its own row bucket, and the other frequency summands are nonnegative.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e94418a642a8ec518fdf5983ca794e98d2d4b9ab988fec4ebc8bf97bb8cae95e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ore-harmonic-divisor-dag-small-range-up-to99-ore-eliminator-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56 LOC",
+  "value_display": "56 LOC (v4.36.0)",
+  "notes": "Kernel-checked divisibility across 2 through 99, split into ranges of at most ten values.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7872267783bddc4511fe1ad4233e6ce2de61542a76dff7472316afb6f11c625a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w10-friedrichs-robin-mesh-n2-kap-4-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/4",
+  "value_display": "2.25 (9/4)",
+  "notes": "Completing squares gives the exact trace constant 9/4 for 2 cells and Robin stiffness 4. Equality occurs for u(j)=j+1/4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5170e4afac73fbdd3d08275191049ab40a2d3852f2c1542d9dc3f823ba4ebfec",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.25
+}

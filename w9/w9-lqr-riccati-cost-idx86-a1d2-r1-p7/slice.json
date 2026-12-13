@@ -1,0 +1,17 @@
+{
+  "slug": "w9-lqr-riccati-cost-idx86-a1d2-r1-p7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Completes the Bellman stage square and telescopes the storage term over the horizon, including the locked terminal cost.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d174928541fa47e41505f92f445233bf76b1129c7dca10103e00481962effb1d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}

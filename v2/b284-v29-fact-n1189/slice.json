@@ -1,0 +1,17 @@
+{
+  "slug": "b284-v29-fact-n1189",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Legendre s formula reduces the exact valuation of 1189! to the two nonzero quotients floor(1189/29)+floor(1189/841).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6ec7274193a16267edd22a5afd3e1def1cbc77cb56a377f2b61bbbad9faddae",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 42.0
+}

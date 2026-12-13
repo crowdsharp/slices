@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-minimax-ridge-nsr-9-dag-zero-mean-shrinkage-bias-variance-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Expand coordinatewise, cancel the weighted mean-zero cross term, and exchange finite sums at NSR = 9.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "61ce31a6e1af8aa280a27b900f855009d12590c8ae1f92d647cfd7fb45811d08",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

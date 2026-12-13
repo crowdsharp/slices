@@ -1,0 +1,16 @@
+{
+  "slug": "mod-artin-primitive-roots-dag-non-square-artin-tail-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "The supplied base-two prefix handles a = 2 with N at most 37. The supplied tail covers every other permitted input.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "99d96376a8a6deee0c14635fa79323320c4ace81b5b71300529f305676947ed2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

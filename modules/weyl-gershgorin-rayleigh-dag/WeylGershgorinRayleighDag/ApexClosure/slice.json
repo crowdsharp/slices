@@ -1,0 +1,16 @@
+{
+  "slug": "mod-weyl-gershgorin-rayleigh-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32 LOC",
+  "value_display": "32 LOC (v4.36.0)",
+  "notes": "Combines the audited upper and lower Rayleigh perturbation bounds and the symmetric Gershgorin row-sum witness through the verified reduction gate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "22467c820d010b853f3f4ffc60c905a8a141861e820ceae163f93b70d49150cf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

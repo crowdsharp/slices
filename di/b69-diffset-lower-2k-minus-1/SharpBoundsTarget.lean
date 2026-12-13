@@ -1,8 +1,6 @@
 import Mathlib.Data.Finset.NAry
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 
@@ -62,7 +60,7 @@ private theorem castSumsetLower (A B : Finset ℤ) (ha : A.Nonempty) (hb : B.Non
   have h : ((A.card+(B.card-1):ℕ):ℝ) ≤ ((Finset.image₂ (· + ·) A B).card:ℝ) :=
     by exact_mod_cast sumsetLower A B ha hb
   push_cast [Nat.cast_sub (show 1 ≤ B.card from hb.card_pos)] at h
-  linarith only [h]
+  simpa only [add_sub_assoc] using h
 
 theorem target_bound : target_pred (2) := by
   intro A ha
@@ -78,9 +76,7 @@ theorem target_bound : target_pred (2) := by
     · rintro ⟨a,ha,y,⟨b,hb,rfl⟩,rfl⟩
       exact ⟨a,ha,b,hb,by omega⟩
   rw [imagePair,he]
-  have h := castSumsetLower A B ha hBne
-  rw [hB] at h
-  linarith only [h]
+  simpa only [hB, two_mul] using castSumsetLower A B ha hBne
 
 end SharpBounds
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-short-interval-p2-dag-sub-half-exponent-short-interval-p2-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Applies the supplied weighted-sieve branch at and above one half, and the stated tail premise below one half.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ef701f568bafb805dd33696d187c04c2b6836daa698455ff037e61443a2ddf25",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

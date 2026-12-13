@@ -1,0 +1,16 @@
+{
+  "slug": "mod-birkhoff-von-neumann-dag-birkhoff-caratheodory-dimension-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "87 LOC",
+  "value_display": "87 LOC (v4.36.0)",
+  "notes": "Apply Mathlib Birkhoff and Caratheodory theorems to the top-left (n−1) square. The affine independence bound gives (n−1)^2+1 terms, and the two stochastic margins reconstruct the omitted row and column. The margin calculation adapts CrowdSharp record #5846.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2ded9271f0b73e7089d88c268d50bbf4485bb330e3f0d40646dc6f587abfc80e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

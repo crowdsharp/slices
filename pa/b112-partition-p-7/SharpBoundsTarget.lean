@@ -1,15 +1,10 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.List.Sort
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -69,8 +64,7 @@ theorem target_bound : target_pred (15) := by
     _ = ps.toFinset.card := hs.symm
     _ = Fintype.card (↥ps.toFinset) := (Fintype.card_coe ps.toFinset).symm
     _ ≤ _ := Fintype.card_le_of_injective f hfi
-  have hr : (15 : ℝ) ≤ (Fintype.card (Nat.Partition 7) : ℝ) := by exact_mod_cast hc
-  exact le_trans (by norm_num) hr
+  exact_mod_cast hc
 
 end SharpBounds
 

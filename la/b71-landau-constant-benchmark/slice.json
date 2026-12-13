@@ -1,0 +1,17 @@
+{
+  "slug": "b71-landau-constant-benchmark",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "500000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000",
+  "value_display": "0.5",
+  "notes": "Simplified reusable proof from 8673 to 8644 lines (489635 to 488355 bytes). Refactors CrowdSharp record #51225 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c81efc501c64b0ca94ec00a0f50211551236f6695c8304cb2fbc05a6e5a6ff86",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

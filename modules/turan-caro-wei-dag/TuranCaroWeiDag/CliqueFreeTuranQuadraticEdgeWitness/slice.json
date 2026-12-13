@@ -1,0 +1,16 @@
+{
+  "slug": "mod-turan-caro-wei-dag-clique-free-turan-quadratic-edge-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Apply the Mathlib Turan edge bound to the locked Boolean adjacency matrix and count both orientations of each edge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bed4d2a70ba1adce7f58c864c5cd2fe6b9c33ac38213c6b1dc3f8c34662512d9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

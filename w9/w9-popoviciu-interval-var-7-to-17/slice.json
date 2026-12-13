@@ -1,0 +1,17 @@
+{
+  "slug": "w9-popoviciu-interval-var-7-to-17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "Sums the secant-line bound on x^2 over [7, 17] to certify the exact variance cap 25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e7e4f7935f1871fc67e68ba941cc32673fdde46797cb8213589742d18e64a27d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 25.0
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-costas-array32-dag-order32-difference-triangle-costas-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Applies the distinct-difference criterion to the supplied order-32 bijection to obtain the locked count of 496 displacements.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d33eb26850dfd6f22cadc603d3b05802461a084fff35c5c9988395b23f03c6d5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,16 @@
 {
   "slug": "summit-eckart-young-low-rank-svd",
   "item_kind": "summit",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Reuses the accepted CrowdSharp Frobenius tail factor proof by ChubbyChaCha and specializes the exact factor one to the locked formulation. Lake build and Lean v4.36.0 trust-zero axiom check passed.",
+  "notes": "Closed the locked summit theorem. Verified under Lean 4.36.0 --trust=0 and standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0d52006b70d7e3003bc31b6876e61a31e9291f0c10834b2bdc6c05bde1bb0a5d",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "aba1a0c1acb3ae6e95c56c435ddb5d2bfd97664e9abd2ae113b7bbf61191256d",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

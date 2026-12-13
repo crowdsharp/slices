@@ -1,0 +1,16 @@
+{
+  "slug": "mod-discrete-cheeger-dag-easy-cheeger-rayleigh-lower-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51 LOC",
+  "value_display": "51 LOC (v4.36.0)",
+  "notes": "Adapts ChubbyChaCha's accepted CrowdSharp Rayleigh component. Center the cut indicator to get a mean-zero vector, use symmetry to identify the directed boundary energy with twice the cut count, and use the half-size hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c758dad6cd62bd6bcb285eb91e9066701560ea1878ae098410914eea0dfab85d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-bonami-l4-7-8-dag-biquadratic-deficit-perfect-square-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Checks the exact rational perfect-square factorization stated in the locked Specs, then applies nonnegativity of a square divided by a positive constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "44955f39ec83225b1cfed2d89e546331d1c9fabac7703bbcc14aa3cf6544f671",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

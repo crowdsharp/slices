@@ -1,0 +1,16 @@
+{
+  "slug": "mod-factorial-primes-dag-factorial-prime-indices11-and12-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Explicit Lucas primality certificates verify 11! + 1 = 39,916,801 and 12! - 1 = 479,001,599, using factorizations of each prime candidate minus one and recursively certified prime factors.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b91633d5bae62d6e0c17d42958c26e8cec78d372ffb6a3f213d9635f9f79ba06",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

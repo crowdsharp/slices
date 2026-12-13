@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-1249-gilbert-varshamov-linear-codes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 87 to 86 lines (3998 to 3967 bytes). Refactors CrowdSharp record #5508 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "72e6783ecb7bdf989bba0a7f847c3d21997414b2109387419f037bd9ce301c73",
+  "proof_sha256": "e87c37bc147b0f4b24aaf075d8730ac1061e6952883eb24ec47e29cab5aadf98",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

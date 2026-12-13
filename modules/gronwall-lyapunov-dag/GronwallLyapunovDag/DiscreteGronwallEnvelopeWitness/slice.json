@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gronwall-lyapunov-dag-discrete-gronwall-envelope-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Bound each recurrence factor by its exponential and accumulate the finite sum inductively.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "263369cf4a8036e0c466e0e751854d897d68c7b4fe494e1c8c686229dc4dcc22",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

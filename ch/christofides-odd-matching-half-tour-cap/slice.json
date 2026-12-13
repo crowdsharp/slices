@@ -1,17 +1,17 @@
 {
   "slug": "christofides-odd-matching-half-tour-cap",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/2",
   "value_display": "0.5 (1/2)",
-  "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 103 to 102 lines (5301 to 5245 bytes). Refactors CrowdSharp record #30679 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fa269bdd4b43a69049a2122221a85b823d822392209ac776d92b54696028b256",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "d9bd3ab582b9d68b50e9aec7ac7778e44926016ad4ef8bcf2f844cab9b08d02a",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.5
 }

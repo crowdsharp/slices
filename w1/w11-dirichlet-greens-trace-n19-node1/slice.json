@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n19-node1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18/19",
+  "value_display": "0.94737 (18/19)",
+  "notes": "Splits the edge energy at node 1 and applies Cauchy-Schwarz on both intervals to certify the Dirichlet trace constant 18/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7e537a1d49950b6ff60de0403d4f58a7af5c34fc4667354d3e29dc9cd5cf453f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9473684210526315
+}

@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000

@@ -1,8 +1,4 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,17 @@
+{
+  "slug": "b284-v29-fact-n986",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Legendre s formula reduces the exact valuation of 986! to the two nonzero quotients floor(986/29)+floor(986/841).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bbec5bfa4843c1b209b4e7c385255ab8063a3ac113d618cc5ab210d03a03fdc3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 35.0
+}

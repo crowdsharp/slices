@@ -1,17 +1,17 @@
 {
   "slug": "b49-kissing-d8-exact-upper",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "240",
   "value_display": "240",
-  "notes": "Adapted from Alejandro Zarco's kissing-number-8 (Apache-2.0), source tree 2ada7108fbcd802e16f80225fd3b1000c1b12188, https://github.com/alejandrozarco/kissing-number-8. Adapted the certified bound to the locked coordinate predicate. Checked in Lean 4.36.0 with standard axioms. Apache-2.0 license included in the Lean file.",
+  "notes": "Simplified reusable proof from 1328 to 1316 lines (59716 to 59226 bytes). Refactors CrowdSharp record #47124 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2d20a3e878d2b2307a3703ff01e5a32f2fe406d8349823d15a6814f39e671802",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "116cd45b97e1a87b29130b91edc811ae0ef28adb6551c87f29a32d66cf3ef5ba",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 240.0
 }

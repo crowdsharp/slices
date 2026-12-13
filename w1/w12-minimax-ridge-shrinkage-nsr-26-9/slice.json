@@ -1,17 +1,17 @@
 {
   "slug": "w12-minimax-ridge-shrinkage-nsr-26-9",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "26/35",
   "value_display": "0.74286 (26/35)",
-  "notes": "Exact rational bound checked with Lean 4.36.0 --trust=0.",
+  "notes": "Simplified reusable proof from 88 to 86 lines (4449 to 4301 bytes). Refactors CrowdSharp record #46686 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "48d8a41fa158a283c2606c99de4fd80bda2f54eda091a72e78208f992bca8121",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "d120688a93da4750c0c3b75627af5a5cd1bbe1b301d5ad9f49970ea3985be9dd",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.7428571428571429
 }

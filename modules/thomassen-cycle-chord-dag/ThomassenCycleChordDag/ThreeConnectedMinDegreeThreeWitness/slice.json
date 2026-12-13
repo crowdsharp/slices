@@ -1,0 +1,16 @@
+{
+  "slug": "mod-thomassen-cycle-chord-dag-three-connected-min-degree-three-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Deleting a vertex's entire neighborhood would isolate it from a vertex outside the deleted neighborhood whenever fewer than three neighbors exist.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e887512e260b78ca72f6dfa884937ec094fc2d5e2b87a6c021ba6688cf36ce9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

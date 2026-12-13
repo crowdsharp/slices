@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sauer-shelah-vc-dag-pascal-binomial-prefix-sum-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Separates the zero-index terms and sums Pascal's recurrence over the remaining indices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb389c401e12cff75f3b8fb2fdf6142b0ea732bd00a652ec53461b5a9c52f98e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-frank-wolfe-primal-gap-d1-l6-k14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17/24",
+  "value_display": "0.70833 (17/24)",
+  "notes": "Inducts on the weighted primal gap and specializes at horizon 14 to obtain 17/24.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "44e8828ff05f318cb58521d49cd4dd161b30f05560009f130e83054de7872f8f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7083333333333334
+}

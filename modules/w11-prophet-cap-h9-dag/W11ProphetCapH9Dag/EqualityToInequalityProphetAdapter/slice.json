@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-prophet-cap-h9-dag-equality-to-inequality-prophet-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Use le_of_eq to specialize the equality-to-bound adapter for H = 9.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ec2d8779794416aa6d6baaa7a5d5c5c63873e703d67297fafaccdbc70d95582",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

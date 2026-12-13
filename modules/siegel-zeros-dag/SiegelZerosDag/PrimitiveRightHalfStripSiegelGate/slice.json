@@ -1,0 +1,16 @@
+{
+  "slug": "mod-siegel-zeros-dag-primitive-right-half-strip-siegel-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Passes a strip zero through the supplied conductor reduction, then applies the supplied symmetry implication to the primitive character and the right-half-strip hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0593c58e620446db9b5ce21e322c36145c59d90fc29432304c598f10c79935f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

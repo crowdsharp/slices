@@ -1,7 +1,4 @@
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.List.Pairwise
-import Mathlib.Data.Nat.Find
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum.Ineq
 

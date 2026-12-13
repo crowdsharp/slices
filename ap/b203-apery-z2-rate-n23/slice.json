@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2429/757",
+  "value_display": "3.20872 (2429/757)",
+  "notes": "Certifies a_23 = 16450439086749950936997 and 2^55867 <= a_23^757, giving the exact rational lower bound 2429/757 for log2(a_23)/23.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "705858ba0e1e7c881193b8edba141094e72a52efb6ee02f8af99ac7080c01c1b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.2087186261558784
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tverberg-radon-hull-dag-radon-two-part-convex-hull-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "85 LOC",
+  "value_display": "85 LOC (v4.36.0)",
+  "notes": "Lifts the points to one extra coordinate, obtains a nonzero linear dependence by dimension, and divides the positive and nonpositive sides by their common positive mass to recover equal barycenters.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f05e5274b450996d70b950dd101f715f86d318f27afc49cceaa967071ba37221",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

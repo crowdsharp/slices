@@ -1,0 +1,16 @@
+{
+  "slug": "mod-selberg-kloosterman-dag-bezout-inverse-and-trivial-kloosterman-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Kernel-checks the inverse residue directly from Mathlib's integer Bézout identity. The sum bound uses |cos| ≤ 1 and bounds the number of coprime indices by the cardinality of the full interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da78674d28a60c095c618600d05e73eab1e5a6c515b378f49b46988c1d31fcff",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

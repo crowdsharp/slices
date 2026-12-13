@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kurepa-left-factorial-dag-tail-factorial-mod-prime-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Splits off one factorial at a time above the locked cutoff p, where every tail factorial is divisible by p, so divisibility of the full left factorial is equivalent to divisibility of the prefix. The exact adapter holds for every positive p.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "756c809dd93d0ac7f4a41425d7dc41ecce786aecc0458fd373ee8edbe2010473",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

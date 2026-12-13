@@ -1,0 +1,16 @@
+{
+  "slug": "mod-selfridge-sierpinski-dag-selfridge78557-covering-system-proof-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40 LOC",
+  "value_display": "40 LOC (v4.36.0)",
+  "notes": "Adapts accepted CrowdSharp residue certificate #5769. For every exponent a checked residue class modulo 36 supplies a divisor between two and 73, strictly below 78557*2^n+1, so the locked Sierpinski predicate follows.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c21f6048e891b0059f0bae8599f3d909999359a36c217ad736f1b01898593e89",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

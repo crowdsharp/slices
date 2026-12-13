@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "3998607/1372105",
-  "value_display": "2.91421 (3998607/1372105)",
-  "notes": "Proved the locked predicate at 3998607/1372105 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "2914213562373095049/1000000000000000000",
+  "value_display": "2.914213562373095049",
+  "notes": "Lean checks the strict rational upper bracket for the exact square-root constant. Built on Lean 4.36.0 under trust 0 with standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "08cef2a97aead00f01d2550afd335bd980290989b0c5859db8ab2d99d2db1af1",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "5a6ee029b6f38662c3a651ae55ba2eb5f10ac8684cf8b48887da803da8d4aac8",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.914213562373142
+  "value_float": 2.914213562373095
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-seymour-second-nhd-dag-min-out-degree-three-plus-seymour-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Assembles the conditional Seymour reduction. It dispatches the small orders and the two minimum-degree eliminators before applying the supplied order ≥7, minimum out-degree ≥3 residual statement.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "23e374199d37d51a163a93dd6e43a21632346ba42bd4ca58b6406cb2037dde46",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

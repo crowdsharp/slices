@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 open Classical

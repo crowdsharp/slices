@@ -37,7 +37,9 @@ theorem same_line {I J A B : ℝ × ℝ} (hIJ : I ≠ J)
   · have h' : J.2-I.2 ≠ 0 := by
       intro hp
       exact hIJ (Prod.ext (sub_eq_zero.mp h).symm (sub_eq_zero.mp hp).symm)
-    have hs (a b c : ℝ×ℝ) : det a.swap b.swap c.swap = -det a b c := by simp only [det,Prod.fst_swap,Prod.snd_swap]; ring
+    have hs (a b c : ℝ×ℝ) : det a.swap b.swap c.swap = -det a b c := by
+      simp only [det, Prod.fst_swap, Prod.snd_swap]
+      ring
     have hAB' : A.swap ≠ B.swap := by
       intro h
       exact hAB (Prod.ext (congrArg Prod.snd h) (congrArg Prod.fst h))
@@ -93,16 +95,13 @@ theorem target_bound : target_pred (1) := by
   obtain ⟨a,b,c,hnc⟩ := hnc
   have H : Lines343.det (P a) (P b) (P c) ≠ 0 := fun h => hnc (sub_eq_zero.mp h)
   have hab : a ≠ b := by
-    intro h
-    subst b
+    rintro rfl
     exact H (by simp only [Lines343.det,sub_self,zero_mul,mul_zero])
   have hac : a ≠ c := by
-    intro h
-    subst c
+    rintro rfl
     exact H (by simp only [Lines343.det,sub_self,zero_mul,mul_zero])
   have hbc : b ≠ c := by
-    intro h
-    subst c
+    rintro rfl
     exact H (by simp only [Lines343.det,sub_self])
   have hT (a b : Fin n) : a ∈ line a b ∧ b ∈ line a b := by
     constructor
@@ -113,9 +112,7 @@ theorem target_bound : target_pred (1) := by
     by_contra! h
     obtain ⟨⟨i,j⟩,he,heq⟩ := Finset.mem_image.mp l.property
     have hij := (Finset.mem_filter.mp he).2
-    have hmem' (p : Fin n) : p ∈ line i j := by
-      rw [heq]
-      exact h p
+    have hmem' (p : Fin n) : p ∈ line i j := heq.symm ▸ (show p ∈ l.val from h p)
     have eq := same hij (hmem' a) (hmem' b) hab
     have hc : c ∈ line a b := by rw [eq]; exact hmem' c
     exact H (hmem.mp hc)

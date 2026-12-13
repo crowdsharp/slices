@@ -1,0 +1,16 @@
+{
+  "slug": "mod-froberg-hilbert-series-dag-regular-sequence-pure-powers-s-le-m-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "162 LOC",
+  "value_display": "162 LOC (v4.36.0)",
+  "notes": "Rewrites the locked alternating coefficient as a product of finite geometric power series and a residual inverse power. The coefficient is positive below the exponent-box cutoff and in every degree when a variable remains free. Outside the box a pure-power generator divides each supported monomial, which yields the required ideal decomposition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eec61ccdcfd93929dff6d6d5be69a5464fc0ae0eef4864ce328726d9ae748163",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b34-ramanujan-prime-4th-r4-29",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "29",
   "value_display": "29",
-  "notes": "Proved the locked predicate at 29 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 84 to 83 lines (4037 to 4003 bytes). Refactors CrowdSharp record #30302 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fdc6d72374ca0daad43e6faf4acef0f4afb961c133ca73e283c4db90aafe69ee",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0182de6b252d7623d9b7bbacb26eebd8e7f2d2c390c0846d32429f1d21927530",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 29.0
 }

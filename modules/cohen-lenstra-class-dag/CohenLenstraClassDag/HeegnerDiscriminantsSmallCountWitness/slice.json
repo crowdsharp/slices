@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cohen-lenstra-class-dag-heegner-discriminants-small-count-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Bounds the first coordinate by two and checks the reduced equations in the remaining small rectangle, restricting the count to two explicit signed forms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6785b5a57dbc4d87d813267892e2f18d4e0dbc0f0723f2e4efd870618e7b182b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

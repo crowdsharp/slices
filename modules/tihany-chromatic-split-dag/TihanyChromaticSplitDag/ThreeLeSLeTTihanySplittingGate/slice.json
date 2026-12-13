@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tihany-chromatic-split-dag-three-le-s-le-t-tihany-splitting-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Orders the parameters via the supplied complement adapter, then dispatches (2,2), the single-edge regime, and the ordered 3 <= s <= t regime.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b12bf8c7fe5eddada7904b4d134fa3fb66d8729897f1b4a8a80d7cd5df354746",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

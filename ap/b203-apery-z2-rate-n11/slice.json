@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2257/748",
+  "value_display": "3.01738 (2257/748)",
+  "notes": "Certifies a_11 = 9807518757 and 2^2257 <= a_11^68, giving the exact rational lower bound 2257/748 for log2(a_11)/11.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d7717522867d44c24c2c408a33e1eb367eccb09a714f71675d5ad888d7746f84",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.017379679144385
+}

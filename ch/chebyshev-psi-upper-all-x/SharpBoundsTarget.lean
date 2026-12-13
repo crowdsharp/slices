@@ -1,17 +1,7 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.List
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Sum
 import Mathlib.Data.Nat.Bitwise
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.NatFactorial
-import Mathlib.Tactic.Ring
 
 /- Adapted from jcobosmeta/lean-matveev-theorem at commit 3bb563d2a1dcf0fe2f340e1fbb8582d819c54b6f.
 The upstream IEANTN Rosser–Schoenfeld strategy is credited to Håkon Lonmo and Akula.

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mds-main-coding-dag-bush-classical-mds-upper-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "81 LOC",
+  "value_display": "81 LOC (v4.36.0)",
+  "notes": "Inductively shortens an MDS generator by moving a nonzero pivot to row zero, clearing its column with determinant-preserving row operations, and deleting the pivot. The base case is the locked dimension-two projective-line bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6c3db3fe5b11f15bdd986e949c2a90b33cd3cbc1994a620e29bdac330f0b5da2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

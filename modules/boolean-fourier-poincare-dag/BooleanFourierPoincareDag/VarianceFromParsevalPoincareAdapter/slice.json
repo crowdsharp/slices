@@ -1,0 +1,16 @@
+{
+  "slug": "mod-boolean-fourier-poincare-dag-variance-from-parseval-poincare-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48 LOC",
+  "value_display": "48 LOC (v4.36.0)",
+  "notes": "Expand the variance, remove the empty Fourier coefficient, and use cardinality at least one on each remaining subset.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6664d4a07bf56cc4679012c993a4243b6af50e402aeb361f6fbb5ba042aacece",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

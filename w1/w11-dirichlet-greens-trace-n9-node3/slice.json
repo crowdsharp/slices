@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n9-node3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Splits at the chosen node and applies Cauchy-Schwarz to each telescoping side, giving the exact Dirichlet trace coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bbeb31d151ac0d478f510ef2a0ac5b068442720711ca3ebd5316acd61a9bca6e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n25",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2093/649",
+  "value_display": "3.22496 (2093/649)",
+  "notes": "Certifies a_25 = 1863199580733462135011253 and 2^52325 <= a_25^649, giving the exact rational lower bound 2093/649 for log2(a_25)/25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "88e8ad1830937c606122605963616c890969c173f470fdc45475505d732b5170",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.2249614791987673
+}

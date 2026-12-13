@@ -1,0 +1,17 @@
+{
+  "slug": "b346-binom-pow5-n49",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4198890253755254734745441371941547501231246849363351274715863570399552",
+  "value_display": "4.1989e+69",
+  "notes": "Kernel-checks the exact sum of fifth powers of binomial coefficients at n=49 using fast_choose and natural-number arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4bc46d581b30e6b74935432e77d5827400f5575de0164073d2490c4a9932f24b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.1988902537552544e+69
+}

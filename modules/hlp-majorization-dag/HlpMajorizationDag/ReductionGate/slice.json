@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hlp-majorization-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Apply the converse under total mass and prefix domination, then unpack the bistochastic witness to apply the forward direction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8268fa27bb92030e3cab3b8962eab4ede66cbf92be47a991066b7f409b645fca",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-petrov-pz-m7-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Square the shifted positive-tail lower bound, use subset Cauchy–Schwarz, and apply the normalized moment cap to the nonnegative tail mass.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f88df289d10d6569dcd730c54e802ace78b73dfb3d4d7237f03d19ccd65221b2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

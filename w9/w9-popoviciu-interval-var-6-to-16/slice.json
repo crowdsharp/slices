@@ -1,0 +1,17 @@
+{
+  "slug": "w9-popoviciu-interval-var-6-to-16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "Sums the secant-line bound on x^2 over [6, 16] to certify the exact variance cap 25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "335943e29444062387e2bf412225424235b4afcf4b198efe0fb5131a5b8dba12",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 25.0
+}

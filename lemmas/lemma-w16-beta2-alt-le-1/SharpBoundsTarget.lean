@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 namespace CrowdSharp.Lemmas

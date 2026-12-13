@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-kantorovich-kappa-10-dag-scaled-am-gm-product-from-sum-upper-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Squares the upper bound on the nonnegative weighted sum, then uses the nonnegative squared difference to bound the product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aa045b2785382a02ec507765147e64336ad2d666f2923c4e5390bea3c93968c7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

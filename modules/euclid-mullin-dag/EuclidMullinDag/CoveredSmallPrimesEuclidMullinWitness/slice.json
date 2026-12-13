@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euclid-mullin-dag-covered-small-primes-euclid-mullin-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "The first seven positions witness 2, 3, 7, 43, 13, 53, and 5. The exact Nat.minFac calculations are checked by Mathlib's norm_num extension.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "28487265702922fa107d7aa5580765f24ef95562b8bae021be492f429a629ab0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

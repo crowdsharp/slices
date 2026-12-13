@@ -1,0 +1,16 @@
+{
+  "slug": "mod-woodall-dicut-dijoin-dag-tau-two-two-dijoins-woodall-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "261 LOC",
+  "value_display": "261 LOC (v4.36.0)",
+  "notes": "Formalizes the strong-orientation proof described in Bang-Jensen and Gutin, Digraphs, Proposition 13.2.2, attributed there to Frank. A cut with an edge has at least two indexed edges. Choose an orientation maximizing the number of mutually reachable vertex pairs. For an edge between distinct strongly connected components, the undirected component graph has a path back avoiding that indexed edge. Orient the path and edge as a cycle, preserving old components and adding a mutually reachable pair. Thus every original edge has mutually reachable endpoints. On a dicut, the edges agreeing with the optimized orientation and those reversed both meet the cut, giving two disjoint dijoins.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "22f81d652dde4ab4ac55f1bc68f77df688f1aaedb5f39f5c7d924be7adbf3792",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

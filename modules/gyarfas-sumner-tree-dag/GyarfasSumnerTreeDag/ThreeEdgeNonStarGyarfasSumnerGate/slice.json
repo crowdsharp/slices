@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gyarfas-sumner-tree-dag-three-edge-non-star-gyarfas-sumner-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Proves the clique-one branch directly from the symmetric adjacency hypothesis in the Apex statement, using the verified repaired argument from field note #777. The small-tree and conditional tail insert the other locked premises.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0679eafa76ee206473ce6577a7ea7602eb37451a50222477d4aef719b83cfe24",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

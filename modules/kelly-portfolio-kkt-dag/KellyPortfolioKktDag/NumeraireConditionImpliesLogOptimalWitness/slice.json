@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kelly-portfolio-kkt-dag-numeraire-condition-implies-log-optimal-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44 LOC",
+  "value_display": "44 LOC (v4.36.0)",
+  "notes": "Adapts the sufficiency direction of verified CrowdSharp summit record #125 by albenweeks. Bounds log return differences by return ratios and sums the numeraire constraints with the candidate portfolio weights.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7534348178ec1331fe5801550527fa5573d79fc100f34a4cdf0659f8bc43f581",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

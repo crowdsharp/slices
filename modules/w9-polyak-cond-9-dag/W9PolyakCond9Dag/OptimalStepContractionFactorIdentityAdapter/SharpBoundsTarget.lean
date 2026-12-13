@@ -1,0 +1,10 @@
+import W9PolyakCond9Dag.Specs
+import Mathlib.Tactic.NormNum
+
+namespace W9PolyakCond9Dag.OptimalStepContractionFactorIdentityAdapter
+
+theorem opt_step_factor_id_ok : Specs.OptimalStepContractionFactorIdentityAdapterSpec := by
+  norm_num [Specs.OptimalStepContractionFactorIdentityAdapterSpec]
+
+#print axioms opt_step_factor_id_ok
+end W9PolyakCond9Dag.OptimalStepContractionFactorIdentityAdapter

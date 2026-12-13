@@ -1,0 +1,16 @@
+{
+  "slug": "mod-graham-maxcut-approx-dag-distinct-pair-half-cuts-identity-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30 LOC",
+  "value_display": "30 LOC (v4.36.0)",
+  "notes": "An involution flipping only one selected coordinate pairs all Boolean cuts and switches the crossing indicator. Summing the paired indicators gives the exact locked cardinal identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c700903af784ca579ebbffb72b4de960db8139cc4168583716961f749c78579f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b189-chernoff-mult-delta-12-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34380203/200000000",
+  "value_display": "0.17190 (34380203/200000000)",
+  "notes": "Raises both sides to the fifth power. The real exponent becomes an integer and the exact rational certificate uses Mathlib’s upper bound on exp(1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5e80edd9f78cb6bc72e480a9b3c9f114bb499b5cfdc646185a8675b278e5b8f2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.171901015
+}

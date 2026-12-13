@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n21",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2335/732",
+  "value_display": "3.18989 (2335/732)",
+  "notes": "Certifies a_21 = 146322941273885580603 and 2^16345 <= a_21^244, giving the exact rational lower bound 2335/732 for log2(a_21)/21.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dbb66c0a985af63df17ebfe9ecc68ce36cc128e04a567c8253f7f534ab60c1e2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.189890710382514
+}

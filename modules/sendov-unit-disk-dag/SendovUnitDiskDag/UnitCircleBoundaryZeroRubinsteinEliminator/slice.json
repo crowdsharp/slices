@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sendov-unit-disk-dag-unit-circle-boundary-zero-rubinstein-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "123 LOC",
+  "value_display": "123 LOC (v4.36.0)",
+  "notes": "Proves the unit-circle case in every degree by comparing real parts of the logarithmic derivatives of the deflated polynomial and its critical-point factorization. Repeated boundary roots are covered by the nonvanishing argument under the contrary assumption.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "27bf35cc4a1f56a052f61aa76ebed24908eebbd5d2c16a5f76d752ba32bf64bf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

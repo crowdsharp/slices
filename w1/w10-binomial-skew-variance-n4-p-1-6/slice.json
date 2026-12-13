@@ -1,0 +1,17 @@
+{
+  "slug": "w10-binomial-skew-variance-n4-p-1-6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/9",
+  "value_display": "0.55556 (5/9)",
+  "notes": "Evaluates the defining finite sum at n=4 and p=1/6 to its exact variance 5/9.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5853f558fabf1c3b05a11794e06358ad1f59f2bf95300560130aa9026d6e0b16",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5555555555555556
+}

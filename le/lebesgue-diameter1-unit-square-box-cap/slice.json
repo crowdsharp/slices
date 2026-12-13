@@ -1,17 +1,17 @@
 {
   "slug": "lebesgue-diameter1-unit-square-box-cap",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4330127019/5000000000",
-  "value_display": "0.86603 (4330127019/5000000000)",
-  "notes": "None",
+  "value_exact": "86602540378443864676373/100000000000000000000000",
+  "value_display": "0.86602540378443864676373",
+  "notes": "Tightens albenweeks's accepted record 30806 with an exact rational comparison of squared endpoints. The numerical conjunct rounds sqrt(3)/2 from above; the geometric conjunct is the locked axis-aligned square enclosure.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "eeb0de82b7b7623acd98c311d393d4e89204319ba3ad5022c078318c43d0a410",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "1ba39a0bf3287c6278b65254a809b1b7763457fe56ad72b9b0d0c517a19f18ff",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.8660254038
+  "value_float": 0.8660254037844386
 }

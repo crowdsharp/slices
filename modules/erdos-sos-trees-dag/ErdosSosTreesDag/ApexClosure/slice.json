@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-sos-trees-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "porter",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/tadamcz/erdos548",
+  "value_exact": "1109 LOC",
+  "value_display": "1109 LOC (v4.36.0)",
+  "notes": "Port of the Apache-2.0 Erdős Problem 548 counting proof by Tom Adamczewski / Epoch AI (tadamcz/erdos548 commit 3766491). Integrates verified sibling modules and the exact 2|E| ≤ (k−2)n tree-free edge bound. Lean 4.36.0 trust-zero build and independent ApexTargetSpec rfl check passed. License and upstream attribution included in source.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3bd0faf99fc52bc173eb41379bb2b325e3b0bece78a48a95c21a7486d85ba8cf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

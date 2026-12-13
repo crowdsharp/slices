@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tuza-triangle-cover-dag-small-graphs-up-to-four-tuza-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "52 LOC",
+  "value_display": "52 LOC (v4.36.0)",
+  "notes": "Partitions at most four vertices into the pairs {0,1} and {2,3}. All triangles contain an edge within one pair. Taking the existing within-pair edges gives a cover of size at most two, and any triangle gives the singleton packing.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7978f33bf5acde8202fd217a369827a0eb7979a776bc0b0e9b1a586c926023a7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

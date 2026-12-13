@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity

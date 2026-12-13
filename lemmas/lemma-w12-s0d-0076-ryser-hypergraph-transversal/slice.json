@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0076-ryser-hypergraph-transversal",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 51 lines (2481 to 2425 bytes). Refactors CrowdSharp record #5388 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d0cc4166de9ed64c0be60230588f2243b5cb6389e3cfef120b513d54791f95f1",
+  "proof_sha256": "83dc0eddbc852893206a6d1d4d1ccb83e7437c160d582b68a23bec5733cea936",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

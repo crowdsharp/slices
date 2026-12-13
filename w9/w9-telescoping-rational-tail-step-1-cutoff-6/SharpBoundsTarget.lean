@@ -1,0 +1,64 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under w9/w9-telescoping-rational-tail-step-1-cutoff-6/ (exclude .lake/) -/
+
+
+open scoped Classical
+
+namespace SharpBounds
+
+/-- Locked CrowdSharp Wave 9 Constant Specification (`w9-telescoping-rational-tail-step-1-cutoff-6` — Analytic Number Theory · Explicit Remainder Tails):
+    All-Horizon Shifted Reciprocal Tail Constant ∑_{m>6} 1/(m(m+1)) (Step r = 1).
+    Exact supremum over all M ∈ ℕ of ∑_{m=7}^M 1/(m(m+1)): partial-fraction telescoping yields (1/1)∑_{j=1}^1 1/(6+j) = 1/7, strictly sharpening the integral majorant 1/6. -/
+def target_pred (C : ℝ) : Prop :=
+  0 < C ∧ ∀ M : ℕ,
+    (∑ m ∈ Finset.Icc (7) M, (1 : ℝ) / (((m : ℝ)) * ((m : ℝ) + (1 : ℝ)))) ≤ C
+
+theorem target_bound : target_pred (1/7) := by
+  refine ⟨by norm_num, ?_⟩
+  intro M
+  have hI : Finset.Icc 7 M = Finset.Ico 7 (M+1) := by
+    ext m
+    simp only [Finset.mem_Icc, Finset.mem_Ico]
+    omega
+  by_cases hM : 7 ≤ M+1
+  · rw [hI]
+    let F (m : ℕ) : ℝ := -(1 : ℝ)/(m : ℝ)
+    calc
+      _ = ∑ m ∈ Finset.Ico 7 (M+1), (F (m+1) - F m) := by
+        apply Finset.sum_congr rfl
+        intro m hm
+        have hmpos : (0 : ℝ) < m := by
+          exact_mod_cast (show 0 < m by have := (Finset.mem_Ico.mp hm).1; omega)
+        have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+        simp only [F, Nat.cast_add, Nat.cast_one]
+        field_simp [ne_of_gt hmpos, ne_of_gt hm1]
+        ring
+      _ = F (M+1) - F 7 := Finset.sum_Ico_sub F hM
+      _ ≤ _ := by
+        have hn : F (M+1) ≤ 0 := by
+          dsimp only [F]
+          exact div_nonpos_of_nonpos_of_nonneg (by norm_num) (by positivity)
+        have hbase : -F 7 = (1/7 : ℝ) := by norm_num [F]
+        rw [sub_eq_add_neg, hbase]
+        exact add_le_of_nonpos_left hn
+  · have hempty : Finset.Icc 7 M = ∅ := Finset.Icc_eq_empty (by omega)
+    rw [hempty, Finset.sum_empty]
+    norm_num
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

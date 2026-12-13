@@ -1,0 +1,16 @@
+{
+  "slug": "mod-siegel-regular-primes-dag-primes7-and11-and13-regular-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Enumerates the sharp finite exponents for p=7, 11, and 13. Rewrites each summation domain as an explicit Finset and checks each specific integer power sum and nondivisibility in the kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6eb0e3dab556d7e084bb0d6d789785e5fb9e73f8084389dfe9d006d0046746b5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

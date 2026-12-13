@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lamport-byzantine-3f1-dag-explicit-max-quorum-arithmetic-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Derives the quorum size inequality in natural arithmetic directly from the three-fault threshold.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7de20f8ca10f2d58fbf0005a7185e0e7312623a64af3df92263543883a9e55ea",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

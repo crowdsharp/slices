@@ -6,7 +6,6 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 
 namespace SharpBounds

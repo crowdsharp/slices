@@ -1,17 +1,17 @@
 {
   "slug": "b156-ladder-spanning-trees-n15",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "109552575",
   "value_display": "109552575",
-  "notes": "Proved the locked predicate at 109552575 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 81 to 79 lines (2540 to 2481 bytes). Refactors CrowdSharp record #29717 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a66dc1441a764bfd66d21fe5790a25456fafc34d10908d445a996a13fffe9cbb",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "ff1cdd0355f080d3264ff979cdf19789ad6597157ec00b76c5a038ebeefa8f69",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 109552575.0
 }

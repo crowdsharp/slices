@@ -1,0 +1,16 @@
+{
+  "slug": "mod-schinzel-hypothesis-dag-simultaneous-positive-eval-threshold-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "Maps integer polynomials to the rationals to apply polynomial divergence, then takes the maximum of the finitely many thresholds.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7e04b86104bdcf8a56c81ebb59cf287f31ab587490fd7e9244bd378ccf34c274",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

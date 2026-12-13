@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0979-w16-harm-h6",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 51 lines (2582 to 2507 bytes). Refactors CrowdSharp record #5521 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "13f2653e0171e64e4bed88d65498b03d7b1fb6b091fe171a5686224b8214a6a5",
+  "proof_sha256": "492ef94aa569bd1680c6bd1bcd8fa2fb7c2b611215df93c1a7d20104cfae322b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

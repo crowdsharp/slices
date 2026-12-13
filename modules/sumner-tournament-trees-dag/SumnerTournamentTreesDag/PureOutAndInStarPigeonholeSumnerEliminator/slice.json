@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sumner-tournament-trees-dag-pure-out-and-in-star-pigeonhole-sumner-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "104 LOC",
+  "value_display": "104 LOC (v4.36.0)",
+  "notes": "Uses the verified tournament degree count in CrowdSharp #4929. Apply it after selecting the requested orientation, and place the leaves in distinct out-neighbors of the center in that orientation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bd723cc180992d681271c5bbb6e59cb8636de60b1aaa0b6780fb95215981dd99",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-massart-rademacher-dag-zero-radius-massart-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Each squared coordinate is bounded above by its nonpositive row sum, hence vanishes. The signed sum is then zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aecaa7b4da6d882a20b49bbdaee06528f3f85a2f384db72eae6f8bdbc48d6803",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,13 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

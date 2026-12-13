@@ -1,0 +1,16 @@
+{
+  "slug": "mod-conway-thrackle-dag-order-five-plus-conway-thrackle-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Splits the vertex count into orders three, four, and at least five, and applies the corresponding hypothesis in each case.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "51a14dd5ce4e6e53f06b367485e808eeffa0c9f1d0997958fbf4e06f580e5e23",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

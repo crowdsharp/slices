@@ -1,0 +1,16 @@
+{
+  "slug": "mod-steiner-collatz-1cycle-dag-single-shift-m1-forces-k1-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "For k ≥ 2, factor the inequality as 8·2^(k−2) ≤ 9·3^(k−2), contradicting the strict premise.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7c31eaf62e27b43a324776d01cdb7cd5b938b137d69308f0aeca9519362691b2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

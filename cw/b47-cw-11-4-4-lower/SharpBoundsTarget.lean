@@ -2,7 +2,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Bitwise
-import Mathlib.Tactic.NormNum
 
 open Classical
 

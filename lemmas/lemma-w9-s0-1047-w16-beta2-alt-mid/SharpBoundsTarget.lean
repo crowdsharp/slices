@@ -1,0 +1,36 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Structural Lemma Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Target:    CrowdSharp.Lemmas.w9_s0_1047_spec : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_lemma : w9_s0_1047_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w9-s0-1047-w16-beta2-alt-mid`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w9-s0-1047-w16-beta2-alt-mid/ (exclude .lake/) -/
+
+
+
+open scoped Classical
+
+namespace CrowdSharp.Lemmas
+
+/-- Stage 0 Structural Lemma (`lemma-w9-s0-1047-w16-beta2-alt-mid`) feeding `summit-w16-beta2-alt-mid` (Dirichlet Beta β(2) Partial Sums Mid-Scale Envelope Summit):
+    Weighted Hilbert–Sobolev Parallelogram & Energy Splitting Lemma (Weights (12, 11)) -/
+def w9_s0_1047_spec : Prop :=
+  ∀ (d : ℕ) (u v : Fin d → ℝ),
+    (∑ i : Fin d, (((12 : ℝ) * u i + (11 : ℝ) * v i) ^ 2 + ((12 : ℝ) * u i - (11 : ℝ) * v i) ^ 2)) =
+      2 * (∑ i : Fin d, ((144 : ℝ) * (u i) ^ 2 + (121 : ℝ) * (v i) ^ 2))
+
+theorem target_lemma : w9_s0_1047_spec := by
+  intro d u v
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+end CrowdSharp.Lemmas
+
+set_option pp.fullNames true in
+#print axioms CrowdSharp.Lemmas.target_lemma

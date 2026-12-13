@@ -1,11 +1,5 @@
 import Mathlib.Analysis.Real.Pi.Wallis
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

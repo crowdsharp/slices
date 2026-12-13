@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "600/191",
+  "value_display": "3.14136 (600/191)",
+  "notes": "Certifies a_17 = 11911997404064793 and 2^10200 <= a_17^191, giving the exact rational lower bound 600/191 for log2(a_17)/17.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "23c8452a5dd2f49e51b7545f3f2141c4c9a444c616bd65198dd5b12b8901a788",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.141361256544503
+}

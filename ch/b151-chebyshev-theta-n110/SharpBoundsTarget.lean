@@ -1,0 +1,106 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Algebra.BigOperators.Ring.Nat
+import Mathlib.Tactic.NormNum.Prime
+
+namespace SharpBounds
+
+/-- Chebyshev First Function ϑ(110) Lower Bound (N = 110). -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ∑ p ∈ Finset.filter Nat.Prime (Finset.Icc 1 110), Real.log (p : ℝ)
+
+end SharpBounds
+
+namespace SharpBounds
+
+private def primeFactor (n : ℕ) : ℕ := if n.Prime then n else 1
+
+private def primeProduct (n : ℕ) : ℕ := ∏ p ∈ Finset.Icc 1 n, primeFactor p
+
+private theorem productStep (n : ℕ) :
+    primeProduct (n+1) = primeProduct n * primeFactor (n+1) :=
+  Finset.prod_Icc_succ_top (by omega) _
+
+private theorem product0 : primeProduct 0 = 1 := by simp [primeProduct]
+
+private theorem thetaAsLog (N : ℕ) :
+    (∑ p ∈ Finset.filter Nat.Prime (Finset.Icc 1 N), Real.log (p : ℝ)) =
+      Real.log (primeProduct N : ℝ) := by
+  have hp : primeProduct N = ∏ p ∈ (Finset.Icc 1 N).filter Nat.Prime, p := by
+    simp [primeProduct, Finset.prod_filter, primeFactor]
+  rw [hp, Nat.cast_prod]
+  symm
+  apply Real.log_prod
+  intro p hp'
+  exact_mod_cast (Finset.mem_filter.mp hp').2.ne_zero
+
+private noncomputable def expansion (t : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range 10, t ^ (2*i+1) / (2*(i:ℝ)+1)
+
+private theorem logLower (m j : ℕ) (t L : ℝ) (h0 : 0 ≤ t) (h1 : t < 1)
+    (hfac : (2:ℝ)^j * ((1+t)/(1-t)) ≤ (m:ℝ))
+    (hnum : L ≤ j * (0.6931471803:ℝ) + 2*expansion t) :
+    L ≤ Real.log (m:ℝ) := by
+  have hL := Real.sum_range_le_log_div h0 h1 10
+  push_cast at hL
+  have jL := mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le (Nat.cast_nonneg (α := ℝ) j)
+  have ht : 0 < (1+t)/(1-t) := div_pos (by linarith) (by linarith)
+  have hlog := Real.log_le_log (by positivity : 0 < (2:ℝ)^j * ((1+t)/(1-t))) hfac
+  rw [Real.log_mul (by positivity) ht.ne', Real.log_pow] at hlog
+  unfold expansion at hnum
+  linarith only [hL,jL,hnum,hlog]
+
+private theorem product10 : primeProduct 10 = 210 := by
+  rw [productStep (9 : ℕ), productStep (8 : ℕ), productStep (7 : ℕ), productStep (6 : ℕ), productStep (5 : ℕ), productStep (4 : ℕ), productStep (3 : ℕ), productStep (2 : ℕ), productStep (1 : ℕ), productStep (0 : ℕ), product0]
+  norm_num [primeFactor]
+
+private theorem product20 : primeProduct 20 = 9699690 := by
+  rw [productStep (19 : ℕ), productStep (18 : ℕ), productStep (17 : ℕ), productStep (16 : ℕ), productStep (15 : ℕ), productStep (14 : ℕ), productStep (13 : ℕ), productStep (12 : ℕ), productStep (11 : ℕ), productStep (10 : ℕ), product10]
+  norm_num [primeFactor]
+
+private theorem product30 : primeProduct 30 = 6469693230 := by
+  rw [productStep (29 : ℕ), productStep (28 : ℕ), productStep (27 : ℕ), productStep (26 : ℕ), productStep (25 : ℕ), productStep (24 : ℕ), productStep (23 : ℕ), productStep (22 : ℕ), productStep (21 : ℕ), productStep (20 : ℕ), product20]
+  norm_num [primeFactor]
+
+private theorem product40 : primeProduct 40 = 7420738134810 := by
+  rw [productStep (39 : ℕ), productStep (38 : ℕ), productStep (37 : ℕ), productStep (36 : ℕ), productStep (35 : ℕ), productStep (34 : ℕ), productStep (33 : ℕ), productStep (32 : ℕ), productStep (31 : ℕ), productStep (30 : ℕ), product30]
+  norm_num [primeFactor]
+
+private theorem product50 : primeProduct 50 = 614889782588491410 := by
+  rw [productStep (49 : ℕ), productStep (48 : ℕ), productStep (47 : ℕ), productStep (46 : ℕ), productStep (45 : ℕ), productStep (44 : ℕ), productStep (43 : ℕ), productStep (42 : ℕ), productStep (41 : ℕ), productStep (40 : ℕ), product40]
+  norm_num [primeFactor]
+
+private theorem product60 : primeProduct 60 = 1922760350154212639070 := by
+  rw [productStep (59 : ℕ), productStep (58 : ℕ), productStep (57 : ℕ), productStep (56 : ℕ), productStep (55 : ℕ), productStep (54 : ℕ), productStep (53 : ℕ), productStep (52 : ℕ), productStep (51 : ℕ), productStep (50 : ℕ), product50]
+  norm_num [primeFactor]
+
+private theorem product70 : primeProduct 70 = 7858321551080267055879090 := by
+  rw [productStep (69 : ℕ), productStep (68 : ℕ), productStep (67 : ℕ), productStep (66 : ℕ), productStep (65 : ℕ), productStep (64 : ℕ), productStep (63 : ℕ), productStep (62 : ℕ), productStep (61 : ℕ), productStep (60 : ℕ), product60]
+  norm_num [primeFactor]
+
+private theorem product80 : primeProduct 80 = 3217644767340672907899084554130 := by
+  rw [productStep (79 : ℕ), productStep (78 : ℕ), productStep (77 : ℕ), productStep (76 : ℕ), productStep (75 : ℕ), productStep (74 : ℕ), productStep (73 : ℕ), productStep (72 : ℕ), productStep (71 : ℕ), productStep (70 : ℕ), product70]
+  norm_num [primeFactor]
+
+private theorem product90 : primeProduct 90 = 23768741896345550770650537601358310 := by
+  rw [productStep (89 : ℕ), productStep (88 : ℕ), productStep (87 : ℕ), productStep (86 : ℕ), productStep (85 : ℕ), productStep (84 : ℕ), productStep (83 : ℕ), productStep (82 : ℕ), productStep (81 : ℕ), productStep (80 : ℕ), product80]
+  norm_num [primeFactor]
+
+private theorem product100 : primeProduct 100 = 2305567963945518424753102147331756070 := by
+  rw [productStep (99 : ℕ), productStep (98 : ℕ), productStep (97 : ℕ), productStep (96 : ℕ), productStep (95 : ℕ), productStep (94 : ℕ), productStep (93 : ℕ), productStep (92 : ℕ), productStep (91 : ℕ), productStep (90 : ℕ), product90]
+  norm_num [primeFactor]
+
+private theorem product110 : primeProduct 110 = 279734996817854936178276161872067809674997230 := by
+  rw [productStep (109 : ℕ), productStep (108 : ℕ), productStep (107 : ℕ), productStep (106 : ℕ), productStep (105 : ℕ), productStep (104 : ℕ), productStep (103 : ℕ), productStep (102 : ℕ), productStep (101 : ℕ), productStep (100 : ℕ), product100]
+  norm_num [primeFactor]
+
+private theorem thetaLower :
+    (5117120829/50000000 : ℝ) ≤ ∑ p ∈ Finset.filter Nat.Prime (Finset.Icc 1 110), Real.log (p : ℝ) := by
+  rw [thetaAsLog, product110]
+  apply logLower 279734996817854936178276161872067809674997230 147 (221174364287/1000000000000 : ℝ) (5117120829/50000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+theorem target_bound : target_pred (5117120829/50000000 : ℝ) := thetaLower
+
+end SharpBounds
+
+#print axioms SharpBounds.target_bound

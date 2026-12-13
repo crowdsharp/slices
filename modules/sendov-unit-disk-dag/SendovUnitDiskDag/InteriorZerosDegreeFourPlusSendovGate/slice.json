@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sendov-unit-disk-dag-interior-zeros-degree-four-plus-sendov-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Separates degrees two and three, the origin, the unit circle, and the strictly interior nonzero case. In the origin case the derivative index set is nonempty since n >= 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a3640b302030dd2fbd26d505fbbce9d42ef2d0de80cc474284f759a0203d0b59",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

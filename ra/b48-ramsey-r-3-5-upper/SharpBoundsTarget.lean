@@ -43,8 +43,7 @@ private theorem existsEvenDegree {V : Type} [Fintype V] [DecidableEq V]
     exact and_congr ne_comm Iff.rfl
   by_contra! h
   have hodd (v : V) : Odd (G.degree v) := by
-    rw [hdeg]
-    exact h v
+    simpa only [hdeg] using h v
   have he := G.even_card_odd_degree_vertices
   rw [Finset.filter_true_of_mem (fun v _ => hodd v), Finset.card_univ] at he
   exact (Nat.not_even_iff_odd.mpr hV) he
@@ -77,10 +76,8 @@ private theorem around_partition {V : Type} [DecidableEq V] (c : V → V → Boo
     ext u
     simp only [around, Finset.mem_filter]
     cases c v u <;> simp
-  have hpart := Finset.card_filter_add_card_filter_not (s := S.erase v)
-    (fun u => c v u = true)
-  rw [he, Finset.card_erase_of_mem hv] at hpart
-  exact hpart
+  simpa only [he, around, Finset.card_erase_of_mem hv] using
+    Finset.card_filter_add_card_filter_not (s := S.erase v) (fun u => c v u = true)
 
 private theorem addCenter {V : Type} [DecidableEq V] {c : V → V → Bool}
     (hs : ∀ u v, c u v = c v u) {b : Bool} {k : ℕ} {S : Finset V}

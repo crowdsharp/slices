@@ -1,14 +1,10 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.IntervalCases
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.Ring
 
 @[expose] public section
 

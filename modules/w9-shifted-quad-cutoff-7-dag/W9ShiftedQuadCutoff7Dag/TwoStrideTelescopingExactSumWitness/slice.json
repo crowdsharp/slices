@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-shifted-quad-cutoff-7-dag-two-stride-telescoping-exact-sum-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Inducts on the upper interval endpoint and accounts for the two reciprocal terms that remain at each boundary.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e238552150c831cf99d2cc4bc8527b2d40ae9dd8c4b0703ae8b97ffd37067a1b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

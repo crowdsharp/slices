@@ -1,0 +1,16 @@
+{
+  "slug": "mod-totient-summatory-dag-beyond64-totient-summatory-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Combines the prefix and tail with the maximum coefficient. Each supplied absolute-value bound also gives the nonnegativity needed to enlarge its coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0b6d80b48ff7866fbcb802f3e151998eeba2dffc0d29310dcadae7512a9ea9d1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-banach-newton-rates-dag-banach-a-posteriori-residual-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38 LOC",
+  "value_display": "38 LOC (v4.36.0)",
+  "notes": "Use contractivity at the previous iterate and fixed point, then the Euclidean triangle inequality to relate that distance to the step residual plus the current error. Isolate the current error by dividing by positive 1−q.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cf92d9cf761546b927f29d280f0d56d4c75fb353b9b7efd298ad52d7a47d014f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

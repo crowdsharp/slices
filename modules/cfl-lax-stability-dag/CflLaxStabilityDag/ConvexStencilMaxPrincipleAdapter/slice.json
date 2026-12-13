@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cfl-lax-stability-dag-convex-stencil-max-principle-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Apply both pointwise sides of the input absolute-value bound after multiplying by the three nonnegative stencil weights. They sum to one for any allowed r.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e05ef604e2219ae91dabdef4bff7ec45a5a0a3ef732a15e343481dbfc89faf02",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

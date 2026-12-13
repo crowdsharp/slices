@@ -5,8 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pi/pit-2d-ilinear-form-nonzero-prob/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.Linarith
 

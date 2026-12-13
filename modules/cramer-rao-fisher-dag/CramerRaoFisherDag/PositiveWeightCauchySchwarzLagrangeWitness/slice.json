@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cramer-rao-fisher-dag-positive-weight-cauchy-schwarz-lagrange-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Uses Mathlib's finite Cauchy–Schwarz inequality directly in squared form. Both weighted squares are nonnegative and the pointwise cross-term square equals their product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "88743f3a2cf004112d4934d16bb9a2325846c50c3ed5a5e2a72ebe9890afd644",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

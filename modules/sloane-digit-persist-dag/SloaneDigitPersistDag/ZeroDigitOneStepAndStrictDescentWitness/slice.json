@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sloane-digit-persist-dag-zero-digit-one-step-and-strict-descent-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "Bounds the digit product by induction on division by ten. For n ≥ 10 the leading contribution is bounded by 9·(n/10), which is strictly below n. A zero digit makes the product zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a85c10aaea84cca4b47970a03386f95b6d8888ff72a6b5a40ec927cdfbe80a4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

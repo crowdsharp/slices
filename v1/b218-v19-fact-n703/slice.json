@@ -1,0 +1,17 @@
+{
+  "slug": "b218-v19-fact-n703",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38",
+  "value_display": "38",
+  "notes": "Legendre’s formula reduces the exact valuation of 703! to the two nonzero quotients floor(703/19)+floor(703/361).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "88a4bfca60152b62ebaccad05628546d2cd97d087f9c11610b03d135d8600359",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 38.0
+}

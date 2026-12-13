@@ -1,0 +1,16 @@
+{
+  "slug": "mod-elliott-halberstam-dag-bombieri-vinogradov-above-half-epsilon-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "47381 LOC",
+  "value_display": "47381 LOC (v4.36.0)",
+  "notes": "Reuses the previously kernel-checked Bombieri–Vinogradov proof underlying CrowdSharp records #31537 and #47117 and the published BoundedGaps Lean development. Transport from reduced residue representatives to the exact locked discrepancy preserves the sum. A finite correction supplies uniformity at every N>=10.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7e146796c86692b3a49540ce0f73c59378222924823659ac7507891e6592ad5f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lehmer-mahler-dag-linear-degree-one-lehmer-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Identifies the unique root of the monic linear polynomial and uses integrality of its norm to obtain Mahler measure at least two.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48e2075baa30d8c5f2fcb01675df1e25565a6c9f1a74978ce9e66dee68a0cadf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lychrel-196-orbit-dag-strict-growth196-reverse-add-orbit-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "The final ordinary digit of a nonzero input remains a nonzero member after reversal. Nat.digits_zero_of_eq_zero therefore shows the reversed value is positive, yielding strict growth at every positive iterate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bb78fa9df1011d80deb33f6b57be8934ecafa2d1aa081943f3f0bcb501447d53",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

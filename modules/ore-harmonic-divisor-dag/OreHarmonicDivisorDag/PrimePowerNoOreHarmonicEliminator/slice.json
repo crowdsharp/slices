@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ore-harmonic-divisor-dag-prime-power-no-ore-harmonic-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "The prime-power divisor sum is congruent to one modulo the prime and exceeds the divisor count, so coprime cancellation rules out harmonicity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e35ee4c95b4c39c28465edce1671698e80f7c7f5fd8442a9015c852b1b184938",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

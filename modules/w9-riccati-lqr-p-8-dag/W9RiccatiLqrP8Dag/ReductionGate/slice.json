@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-riccati-lqr-p-8-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Uses the state recurrence to apply completion of squares at each stage, then sums and telescopes the value drops.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b44544c8a26a2d6e21f4610b02b2518c54a91415f70091accc3179561acafd4c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w7-kummer-prime-power-exp",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Certifies the locked coefficient 1. The included choosePrimePowerBound proves the actual binomial prime-power ceiling for every positive top index, using Mathlib.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "557ea88b9dde296d6abfca5178f37ff1293df527161ead5082595368f34366b1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

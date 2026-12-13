@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-chebyshev-krylov-cond-4-dag-degree-two-chebyshev-unit-interval-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Use the nonnegative square and the product (1 − z)(1 + z) to bound the degree-two polynomial above and below.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "593e25c2522e445f4f6e746598bd1871e61e02a317184d46fb3f3ee00d696ca2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

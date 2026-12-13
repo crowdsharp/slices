@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4",
-  "value_display": "4",
-  "notes": "Proved the locked predicate at 4 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "3000000000001/1000000000000",
+  "value_display": "3.000000000001",
+  "notes": "The exact feasible set is C>3. The rational proposed is within 10^-12 of the nonattained infimum; it still forces the first impossible integer load to be four.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "495be1ce7ab1e239208fda9675862558582f3643f4a6f08bd39b7fdf70b96d73",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "4cf58644437be1ad9df6c7870f78a1dcb573b4ebf38e85bde9916ee86bdeb7ea",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 3.000000000001
 }

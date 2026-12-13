@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tverberg-radon-hull-dag-dim-zero-tverberg-singleton-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Uses the canonical Fin equivalence, singleton fibers with weight one, and elimination from Fin 0. Lean 4.36 trust=0; standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6d20d02aba4d7abc34ae143438e8a1a301b2d5d9e1275914d96c6f5db58807ae",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

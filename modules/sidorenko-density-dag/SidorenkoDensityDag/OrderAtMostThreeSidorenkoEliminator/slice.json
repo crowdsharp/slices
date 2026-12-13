@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sidorenko-density-dag-order-at-most-three-sidorenko-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "287 LOC",
+  "value_display": "287 LOC (v4.36.0)",
+  "notes": "Reuses the one-edge argument from verified module #8314. Every remaining bipartite graph on at most three vertices is a two-edge path. Counts its homomorphisms by the square of each row degree and applies Cauchy–Schwarz.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c47e9bc4cffb0a6c9a333f8b3be7f67ebd1dd534c5730488af6d42ef315d15f9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

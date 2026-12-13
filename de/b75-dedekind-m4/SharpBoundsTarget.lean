@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/de/b75-dedekind-m4/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Tactic.NormNum

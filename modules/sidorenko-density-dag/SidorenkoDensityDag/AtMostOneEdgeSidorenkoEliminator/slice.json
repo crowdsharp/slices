@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sidorenko-density-dag-at-most-one-edge-sidorenko-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "108 LOC",
+  "value_display": "108 LOC (v4.36.0)",
+  "notes": "Counts all maps in the empty-edge case. With one edge, splits each homomorphism into its admissible endpoint pair and independent values on the remaining vertices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67566dc7e941400d767962ad6bba0330ce0679a4a837938b35515da4253f879e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

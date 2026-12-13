@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euclid-equidistant-simplex-dag-equidistant-gram-matrix-half-identity-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Translated one point to the origin and polarized the known unit norms and pairwise unit differences to obtain the locked Gram matrix entries.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b73b9b97f5b516a72a6e04ae55e52b24f71406a87a3ed4485db26ef533cffff9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

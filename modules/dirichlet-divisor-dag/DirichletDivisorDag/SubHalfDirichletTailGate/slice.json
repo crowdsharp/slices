@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dirichlet-divisor-dag-sub-half-dirichlet-tail-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Combines the classical large-exponent bound, the prefix certificate, and the stipulated sub-quarter tail. The prefix estimate lifts by monotonicity of real powers for N at least one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5402733826d03416ab9ec46c48efbe57ab2031f70a59c320a9cc31aaaccb5c97",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

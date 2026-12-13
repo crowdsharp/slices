@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k6",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "61986963857/31250000000",
+  "value_display": "1.98358 (61986963857/31250000000)",
+  "notes": "Exact rational lower certificate for the k=6 polynomial. The rational value 61986963857/31250000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "259f8add889d80874fb40181b4dbf381977adc2e1cf6f8c46f10b49a0760c36b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.983582843424
+}

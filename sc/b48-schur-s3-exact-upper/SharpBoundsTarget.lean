@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.List.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
 

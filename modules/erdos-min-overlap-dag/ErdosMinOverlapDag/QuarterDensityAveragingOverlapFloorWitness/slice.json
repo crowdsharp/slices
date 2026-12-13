@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-min-overlap-dag-quarter-density-averaging-overlap-floor-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42 LOC",
+  "value_display": "42 LOC (v4.36.0)",
+  "notes": "Adapted the finite difference-fiber counting proof from accepted CrowdSharp lemma record #5175 (albenweeks). Bounding the number of shifts by 4*n lets us cancel n in the natural product inequality and derive the exact real quarter bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "37f0c32b3ce689251f118c351a3119bd73bb264f255d9aa8fc638f2825ea6d66",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

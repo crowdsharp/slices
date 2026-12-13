@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sendov-unit-disk-dag-degrees-two-and-three-sendov-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "125 LOC",
+  "value_display": "125 LOC (v4.36.0)",
+  "notes": "At degree two the sole critical point is the midpoint. At degree three evaluate the derivative identity at the chosen zero and one unit away to get the two symmetric relations. If both critical distances exceed one, the two other root distances exceed 3/2. The reciprocal real-part estimate from the unit disk then contradicts the symmetric relations.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b8553424a878ddc51d2d665ce586462a28828ccd7049419806f022024a5fc6f3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b189-hoeffding-eps14-n208",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10218178056126649439749/1000000000000000000000000000000000",
+  "value_display": "1.0218e-11",
+  "notes": "Checks a rational upper bound on the locked exponential ceiling from a certified 25-term lower Taylor bound on exp(1). Lean 4.36.0, trust zero, standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8ba1275a90d13fac819739d629263efad0817d39f5925df63bb2437e999a8d7e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.021817805612665e-11
+}

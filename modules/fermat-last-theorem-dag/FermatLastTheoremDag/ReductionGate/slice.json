@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fermat-last-theorem-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Lift a putative counterexample to the divisor exponent by raising its bases to the quotient power. Combine the supplied quartic descent, the cubic theorem, and the prime-five-plus hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6665739659f95699c431b21488b1a0b27c9862ec9b581dab781a4d4464a2c54d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

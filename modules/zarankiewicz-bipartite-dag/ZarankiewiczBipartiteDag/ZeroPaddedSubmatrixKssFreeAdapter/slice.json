@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zarankiewicz-bipartite-dag-zero-padded-submatrix-kss-free-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "52 LOC",
+  "value_display": "52 LOC (v4.36.0)",
+  "notes": "Embeds the original coordinates with zeros elsewhere. Every nonempty all-one submatrix lies inside the embedded coordinates, and the set of ones is in bijection with the original.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df5f6d9a3de94b183aa026b66bcb1686b92916f06bdfcf2a96ffb40330d9db18",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

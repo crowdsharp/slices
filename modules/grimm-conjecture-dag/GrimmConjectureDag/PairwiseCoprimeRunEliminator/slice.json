@@ -1,0 +1,16 @@
+{
+  "slug": "mod-grimm-conjecture-dag-pairwise-coprime-run-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Assigns each member of the run its least prime factor. Pairwise coprimality prevents any prime from occurring twice, proving the required injection.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a27c3616f0befa190837b3cc170b3824879b8a92502072f5fa03fd6628224ccc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

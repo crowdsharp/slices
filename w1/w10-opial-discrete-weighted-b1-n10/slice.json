@@ -1,0 +1,17 @@
+{
+  "slug": "w10-opial-discrete-weighted-b1-n10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7381/2520",
+  "value_display": "2.92897 (7381/2520)",
+  "notes": "Bounds the absolute increments by total variation, telescopes the squared variation and applies weighted Cauchy-Schwarz to certify 7381/2520.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bfcb9d92bf5ed1895ee437227b77c6b229c5a12d354fa6d5eb355ee2c63f9ce8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.9289682539682538
+}

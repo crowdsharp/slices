@@ -1,0 +1,43 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Structural Lemma Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Target:    CrowdSharp.Lemmas.w10_new_109_3_spec : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_lemma : w10_new_109_3_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w10-new-109-3-crouzeix-numerical-range-1-plus-`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w10-new-109-3-crouzeix-numerical-range-1-plus- (exclude .lake/) -/
+
+
+
+open scoped Classical
+
+namespace CrowdSharp.Lemmas
+
+/-- Stage 0 Structural Lemma (`lemma-w10-new-109-3-crouzeix-numerical-range-1-plus-`) feeding `summit-w10-crouzeix-numerical-range-1-plus-sqrt2-frontier` (Crouzeix's Conjecture ‖p(A)‖ ≤ 2 sup_{W(A)} |p(z)| (1 + √2 → 2) Constant Frontier):
+    Discrete Energy Difference-of-Squares Telescoping Lemma (Scale 24, Offset 23) -/
+def w10_new_109_3_spec : Prop :=
+  ∀ (N : ℕ) (u : ℕ → ℝ),
+    (∑ j ∈ Finset.range N, (24 : ℝ) * (u (j + 1) - u j) * (u (j + 1) + u j + (46 : ℝ))) =
+      (24 : ℝ) * ((u N) ^ 2 - (u 0) ^ 2 + (46 : ℝ) * (u N - u 0))
+
+theorem target_lemma : w10_new_109_3_spec := by
+  intro N u
+  let F (j : ℕ) : ℝ := (24 : ℝ) * ((u j)^2 + 46 * u j)
+  calc
+    _ = ∑ j ∈ Finset.range N, (F (j+1) - F j) := by
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      dsimp only [F]
+      ring
+    _ = _ := by
+      rw [Finset.sum_range_sub]
+      dsimp only [F]
+      ring
+
+end CrowdSharp.Lemmas
+
+set_option pp.fullNames true in
+#print axioms CrowdSharp.Lemmas.target_lemma

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gale-shapley-perm-dag-bijective-to-perm-stability-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Converts the finite bijective matching to a permutation and turns each alleged blocking pair into a blocking triple by using its inverse.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "76912df3ec60a2250a9823460c3ad5ec28d01bbd7c5aa003faeef2c70d77c177",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

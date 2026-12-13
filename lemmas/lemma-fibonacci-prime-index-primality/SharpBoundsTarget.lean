@@ -3,8 +3,6 @@
    Required Export:  CrowdSharp.Lemmas.target_lemma (replace template `sorry` with complete proof)
    Submit Proof:     POST /api/lemmas/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lemmas/spec_lemma_fibonacci_prime_index_primality/ -/
 
-import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.NatFib
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases

@@ -2,13 +2,6 @@ import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
 
 namespace SharpBounds
 

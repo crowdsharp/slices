@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hedge-regret-dag-hoeffding-unit-loss-cgf-eighth-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44 LOC",
+  "value_display": "44 LOC (v4.36.0)",
+  "notes": "Adapts accepted CrowdSharp record #5455 to the exact DAG predicate, including η = 0. Mathlib's bounded-variable sub-Gaussian MGF yields the coefficient 1/8 for the finite distribution.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48533f6359a36753df8ed083edc6ad2882ca55e86f8fd26f65476d1b091493d5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

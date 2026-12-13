@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-petrov-pz-m3-dag-shifted-half-mean-positive-tail-lower-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Use the normalized first moment to evaluate the full shifted sum. Every omitted term has a nonpositive shifted value and a nonnegative weight.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "91d095b57a8a607b0b042f652395917559d65b459f6daa93fe4adc62d206bcc3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

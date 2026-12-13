@@ -1,0 +1,16 @@
+{
+  "slug": "mod-p-neq-np-circuit-dag-sub-quadratic-input-support-circuit-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "184 LOC",
+  "value_display": "184 LOC (v4.36.0)",
+  "notes": "Expands demanded wires in reverse topological order. Each gate replaces one demanded wire by at most two, leaving at most S+1 input wires. Counting strict unordered pairs gives an edge unused in both orientations. A clique of exactly floor(n/2) vertices and the same graph with that edge deleted agree on all demanded inputs but have different locked clique outputs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "017f6769c3ecee7a501ffe964989b38baf85468fb5f27a914d145e7424ee2923",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

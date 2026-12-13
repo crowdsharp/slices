@@ -1,0 +1,16 @@
+{
+  "slug": "mod-shapley-scarf-ttc-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Combines the accepted top-trading-cycles strict-core existence witness #5479 with our Roth–Postlewaite strict-core uniqueness witness #5446 through the declared reduction gate. Replayed the official hashed imports at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "762af8a9c186f1a94218eac5416a4b7edb477805d93ae3595e9416f92b14ea72",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

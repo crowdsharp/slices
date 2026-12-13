@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadamard-det-23-dag-explicit-achieving-matrix-order23-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "129 LOC",
+  "value_display": "129 LOC (v4.36.0)",
+  "notes": "Reuses the exact rowwise triangular certificate from CrowdSharp record 58918, with Ali Uyar credited for the order-23 design data.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5d9ff67ac47b0f0ab10068dc0514e3de73e1493a83decbdc969e97f92f1477f3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

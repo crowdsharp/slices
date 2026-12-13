@@ -1,41 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.FieldTheory.IsRealClosed.Real
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Galois.Sylow
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.MvPolynomial
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Algebra.Order.Ring.Ordering.Basic
 import Mathlib.Algebra.Order.Ring.Cone
-import Mathlib.Data.List.Sort
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.Algebra.Ring.Semireal.Defs
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Data.Finsupp.Weight
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.ByContra
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Positivity
 
 
 abbrev MvRatFunc (σ : Type*) (R : Type*) [CommRing R] [IsDomain R] :=

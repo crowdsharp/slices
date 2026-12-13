@@ -1,0 +1,17 @@
+{
+  "slug": "w11-chebyshev-2step-krylov-mu5-l6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/241",
+  "value_display": "0.00415 (1/241)",
+  "notes": "Uses the rescaled degree-two Chebyshev polynomial and proves its signed interval bounds at radius 1/241.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4c355e9632d59c466da433a6fd23c6442f1ea6d1bbde609a193d7f94cdaddc60",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.004149377593360996
+}

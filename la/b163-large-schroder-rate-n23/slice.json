@@ -1,0 +1,17 @@
+{
+  "slug": "b163-large-schroder-rate-n23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "337/151",
+  "value_display": "2.23179 (337/151)",
+  "notes": "Verifies the exact Schröder sum at n=23: 2832923350929742. A natural power comparison gives the exact rational logarithmic lower bound 337/151.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "86b2aa386195e9eadab0507340ee4ec9c33800090c036b756b0f0b663514004e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.2317880794701987
+}

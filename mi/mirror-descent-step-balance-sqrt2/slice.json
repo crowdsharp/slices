@@ -1,17 +1,17 @@
 {
   "slug": "mirror-descent-step-balance-sqrt2",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1414213563/1000000000",
-  "value_display": "1.41421 (1414213563/1000000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "14142135623730950489/10000000000000000000",
+  "value_display": "1.4142135623730950489",
+  "notes": "Exact completion-of-squares identity proves the optimal step and sqrt(2) factor for positive A and B. The supplied rational upper bracket is certified by squaring.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6661de4427d8b12a1cb27013a4766c21dbf93d3897a506375c43667e5b5e2731",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "bdffe3ad2c2eaf0e5ef3dcc5239ac8732116272c1d20e3bebef72a8d46e8a62f",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.414213563
+  "value_float": 1.4142135623730951
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gale-shapley-matching-dag-small-order-up-to-one-stable-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Choose the identity matching and use the fact that there is at most one index.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "456828ec3def1ede3986b4d11426226341b27f02a928a9260bead97b4a7f9559",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

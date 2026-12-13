@@ -1,0 +1,16 @@
+{
+  "slug": "mod-leftover-hash-extractor-dag-two-universal-collision-l2-variance-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "127 LOC",
+  "value_display": "127 LOC (v4.36.0)",
+  "notes": "Adapts ChubbyChaCha's accepted CrowdSharp proof #2948. Expands finite bucket masses, bounds off-diagonal collision counts by S/M, and subtracts the uniform center term.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "78b0d2969e023cf543044c84fb43716aa1e6b5c807146c89f251b0887c43a21b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

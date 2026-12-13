@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gyarfas-lehel-trees-dag-largest-tree-star-inductive-step-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "81 LOC",
+  "value_display": "81 LOC (v4.36.0)",
+  "notes": "The top tree equals the star centered at its universal hub because it contains the star and has the same edge count. Swap the hub to the new last vertex and reuse the smaller packing in the initial segment.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b139bca9a5dce71ac724ef5456b9504c8d3e0a3c56f783387e099aa066686bd6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

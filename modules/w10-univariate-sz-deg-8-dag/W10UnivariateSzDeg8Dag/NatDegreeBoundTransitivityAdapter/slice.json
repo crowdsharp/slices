@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-univariate-sz-deg-8-dag-nat-degree-bound-transitivity-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Uses Nat.le_trans in the exact degree-eight predicate. Lean 4.36 trust=0; no axiomatic dependencies.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "38e53a1eb9ed49d49beda0e79ae6dea39b66b3018aa85d147bdde5f508a063bc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,12 @@
+import W11ProphetCapH4Dag.Specs
+
+namespace W11ProphetCapH4Dag.EqualityToInequalityProphetAdapter
+
+open Specs
+
+theorem eq_to_le_prophet_ok : EqualityToInequalityProphetAdapterSpec :=
+  fun _ _ h => h.le
+
+#print axioms eq_to_le_prophet_ok
+
+end W11ProphetCapH4Dag.EqualityToInequalityProphetAdapter

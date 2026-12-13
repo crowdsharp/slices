@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fejes-toth-sausage-dag-two-balls-k0-capsule-sausage-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "156 LOC",
+  "value_display": "156 LOC (v4.36.0)",
+  "notes": "Uses the coordinate-to-Euclidean capsule perspective from ranked field note #142. Aligns the canonical two-ball tube by a volume-preserving reflection and translation, then embeds its central segment into the longer packed segment, giving the exact volume comparison.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "44eb48e112b33f11849f38c57ab0c1885bd13db162a574935b42d27b653763e3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

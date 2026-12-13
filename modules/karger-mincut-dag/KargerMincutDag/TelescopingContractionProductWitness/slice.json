@@ -1,0 +1,16 @@
+{
+  "slug": "mod-karger-mincut-dag-telescoping-contraction-product-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Adapts ChubbyChaCha's accepted CrowdSharp lemma #1723 to the locked Karger DAG witness, using induction and the interval product recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ee3900d306095decb4707aa7d85e171060af90dfbf1e338d396171cdee1b707",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

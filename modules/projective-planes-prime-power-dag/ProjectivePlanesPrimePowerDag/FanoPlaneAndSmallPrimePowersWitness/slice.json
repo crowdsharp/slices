@@ -1,0 +1,16 @@
+{
+  "slug": "mod-projective-planes-prime-power-dag-fano-plane-and-small-prime-powers-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32 LOC",
+  "value_display": "32 LOC (v4.36.0)",
+  "notes": "Constructs the Fano incidence matrix using cyclic translates of {0,1,3} modulo 7. Kernel-checks the seven row counts and the pairwise intersections in small independent cases, and supplies explicit prime-power witnesses for 2,3,4,5,7,8,9.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0d46b1ad2ed4c711f8b99f27020388e84612ceb2aaaa2f1b4b10ab423d8ba20c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

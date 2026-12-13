@@ -1,0 +1,16 @@
+{
+  "slug": "mod-boolean-fourier-poincare-dag-total-influence-fourier-spectrum-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "133 LOC",
+  "value_display": "133 LOC (v4.36.0)",
+  "notes": "Reuse the Walsh Parseval proof from CrowdSharp record #2966 by ChubbyChaCha. Flipping a coordinate negates exactly the characters that contain it, and summing counts each squared coefficient by the size of its support.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e126524aa6014d9a25370016abc168b45929eb3fa3007b2efc3b53c347b987ff",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

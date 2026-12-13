@@ -1,7 +1,5 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.NormNum
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.Linarith

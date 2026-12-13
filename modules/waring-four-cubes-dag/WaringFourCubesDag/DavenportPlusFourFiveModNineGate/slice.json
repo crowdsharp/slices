@@ -1,0 +1,16 @@
+{
+  "slug": "mod-waring-four-cubes-dag-davenport-plus-four-five-mod-nine-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Takes the larger of the two cutoffs and dispatches on the residue of N modulo nine.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb91fd0abbc392f8a75755bfd1c8ff0d50c3c1b9976b18787c84e55699701ae8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

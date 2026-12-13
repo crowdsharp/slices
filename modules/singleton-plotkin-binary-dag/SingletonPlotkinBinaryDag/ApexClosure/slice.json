@@ -1,0 +1,16 @@
+{
+  "slug": "mod-singleton-plotkin-binary-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Combines the accepted indexed Singleton prefix argument #5432 and binary Plotkin double counting #5438 through the verified reduction gate. Audited all declared ancestors, including the integer parity arithmetic adapter #5420.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e4a53a90871640d6c5a8ad9df004232f91e407b7b5a3daa8bc74b8fa2f230fb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

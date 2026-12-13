@@ -1,0 +1,16 @@
+{
+  "slug": "mod-odd-weird-numbers-dag-odd-up-to945-deficient-or-pseudoperfect-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "113 LOC",
+  "value_display": "113 LOC (v4.36.0)",
+  "notes": "Thirty bounded kernel-reduced list chunks certify that every odd n<945 is nonabundant. The list sum is proved equal to the locked proper-divisor sum. For n=945 an explicit subset of proper divisors sums to 945.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e62575a83b31c6d411ee6884c45f0ce9322bcacf515f6f77d92dc035db4351ab",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

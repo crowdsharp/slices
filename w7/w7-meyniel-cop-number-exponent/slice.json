@@ -5,12 +5,13 @@
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/w7/w7-meyniel-cop-number-exponent",
-  "value_exact": "1",
-  "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "reference_url": "",
+  "value_exact": "751/1000",
+  "value_display": "0.751",
+  "notes": "Literature-backed improvement using Joshua Erde, arXiv:2611.36721v2, Theorem 1.1. Lean verifies the exact locked scalar predicate and the explicit conditional conversion from O(n^(3/4) log n) to O(n^0.751), with multiplier 1000. The graph pursuit estimate is the input from the cited preprint.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1e30b24eb02095379aaedd61a8451326075fe7200a242af42de08764c1d553b5",
-  "recorded_date": "2026-12-10",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "615b315bbe0a37ea6e4f7eefd846223caf1281c576cfb0172f8ff8aaa63528d8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.751
 }

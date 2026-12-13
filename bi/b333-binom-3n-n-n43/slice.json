@@ -1,0 +1,17 @@
+{
+  "slug": "b333-binom-3n-n-n43",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33986135441654521320591731302228800",
+  "value_display": "3.3986e+34",
+  "notes": "The kernel certifies the exact integer bound 33986135441654521320591731302228800 using the descending factorial formula for choose(129, 43).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "04f4d45e9bcde410a401c66b22fcf243f774fd1ff877c6d3d3c7d38bb40677e9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.398613544165452e+34
+}

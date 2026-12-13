@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-odd-cycle-maxcut-c19-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Use the edge dichotomy to cap every term at one, the parity witness to find an uncut edge, and the sum adapter to count at most one less than the cycle length.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "785baeae7dcb2f233b8b35b315607c8ca6e9fbdd2c37f5e31caef9e78a06feff",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

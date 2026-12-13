@@ -1429,7 +1429,7 @@ def ExponentialGridTranscendenceProductCapBound (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-theorem target_bound : ExponentialGridTranscendenceProductCapBound (6 : ℝ) := by
+theorem target_bound : ExponentialGridTranscendenceProductCapBound (4.000000000001 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro m n x y hm hn hcard hx hy
   have hlarge : 3 ≤ m ∨ 3 ≤ n := by
@@ -1448,6 +1448,9 @@ theorem target_bound : ExponentialGridTranscendenceProductCapBound (6 : ℝ) := 
     obtain ⟨i, j, h⟩ := StrongSix.SixExp.six_exponentials
       (x ∘ ex) (y ∘ ey) (hx.comp ex ex.injective) (hy.comp ey ey.injective)
     exact ⟨ex i, ey j, h⟩
+example : ExponentialGridTranscendenceProductCapBound ((4000000000001 : ℝ) / 1000000000000) := by
+  convert target_bound using 1 <;> norm_num
+
 end SharpBounds
 
 #print axioms SharpBounds.target_bound

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pte-ideal-powers-dag-orders-two-to-four-explicit-pte-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Uses the locked explicit tuples at orders 2, 3 and 4. Kernel evaluation checks the finite power sums for each relevant exponent, including inequality at the top exponent.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6998a07d8e6b28fc7e7602861d2b0a94e8d1c5aa8e2a82682bd6cdf0a4cafcfa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

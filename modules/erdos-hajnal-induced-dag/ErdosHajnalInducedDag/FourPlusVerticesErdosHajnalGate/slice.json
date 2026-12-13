@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-hajnal-induced-dag-four-plus-vertices-erdos-hajnal-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Applies the locked small-forbidden-graph eliminator through order three and the supplied order-four-and-up theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "547c63fd15318cb85439d1cc503ac84032a4c823b64757d28d426b165d8dad6d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

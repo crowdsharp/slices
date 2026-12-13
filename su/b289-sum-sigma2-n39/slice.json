@@ -1,0 +1,17 @@
+{
+  "slug": "b289-sum-sigma2-n39",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24566",
+  "value_display": "24566",
+  "notes": "Lean verifies the exact summatory squared-divisor value 24566 through 39 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f3519254b4fcb2b678c8a1d7ce8122f9e48ed1b9e805fa7fb8595ec8367d6ec7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 24566.0
+}

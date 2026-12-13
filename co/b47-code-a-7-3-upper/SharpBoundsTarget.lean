@@ -1,11 +1,5 @@
 import Mathlib.InformationTheory.Hamming
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

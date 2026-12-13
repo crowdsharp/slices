@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chvatal-downset-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1590 LOC",
+  "value_display": "1590 LOC (v4.36.0)",
+  "notes": "Unconditional proof of the locked Chvatal downset theorem. Ports the MIT-licensed proof at boonsuan/chvatal commit c19ed3aaac9e42d446f963a862d39d8a09eddbf9, credits Chang, Liu, and Liu (arXiv:2609.19123) and the original Lean formalization, and supplies the rank-three-and-higher premise to the verified reduction gate. Standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "077300bc27c1cc1a070f850b36a9fe9bed29402d1aae259f3cd75b8b319ac44b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

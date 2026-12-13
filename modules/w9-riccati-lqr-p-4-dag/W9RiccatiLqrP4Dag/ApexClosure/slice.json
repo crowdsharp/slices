@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-riccati-lqr-p-4-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Uses the currently verified Riccati Bellman, telescope, and stage-cost siblings to close the unchanged all-horizon LQR summit statement.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "328e7c1486c185d7c2e03dd7e1a8a9dcb3126c8d42c90709db2ab135e963240c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

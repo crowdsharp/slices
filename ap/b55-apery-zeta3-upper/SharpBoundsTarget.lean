@@ -1,10 +1,5 @@
 import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.FieldSimp
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brualdi-rainbow-trees-dag-six-vertices-three-rainbow-trees-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "387 LOC",
+  "value_display": "387 LOC (v4.36.0)",
+  "notes": "Normalize the five colors at vertex 0 and encode each residual perfect matching by one of three choices. The kernel checks the six surviving encodings, explicit rainbow partitions, and reachability from vertex 0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "36b8c37242c0c79a8e4142fdbadf7987de0c454e6f3a2abe42a86aae1145d308",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

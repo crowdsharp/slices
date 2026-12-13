@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chvatal-downset-dag-rank-at-most-two-graph-downset-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "76 LOC",
+  "value_display": "76 LOC (v4.36.0)",
+  "notes": "If no vertex is common to the nonempty intersecting family, use three pairwise intersections to obtain the triangle, then bound every member by one of its three edges. The downset contains the two incident edges and their common singleton.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b4e87adb96c02d39d8e2e8aa2eca96e832588746f562d5a42efac55c4f447f1e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

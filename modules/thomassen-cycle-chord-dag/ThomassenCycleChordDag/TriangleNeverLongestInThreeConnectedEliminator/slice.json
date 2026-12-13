@@ -1,0 +1,16 @@
+{
+  "slug": "mod-thomassen-cycle-chord-dag-triangle-never-longest-in-three-connected-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "135 LOC",
+  "value_display": "135 LOC (v4.36.0)",
+  "notes": "Finds a neighbor outside the triangle using two-vertex deletion connectivity, joins it to the next triangle vertex along a simple path avoiding the other two vertices, and closes that path with two triangle edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "82694f7f2d848448d433760e54ae5efd94859e89d159187f289116494410ac36",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

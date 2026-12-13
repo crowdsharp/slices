@@ -1,0 +1,16 @@
+{
+  "slug": "mod-agoh-giuga-primality-dag-even-composites-giuga-rejection-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44 LOC",
+  "value_display": "44 LOC (v4.36.0)",
+  "notes": "Pairs k with 2m−k in ZMod m, where the sole possible fixed point contributes zero, and contradicts the nonzero residue of 2m−1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ed097a055c33c2874293af6b7faaddecdb65507d3a2f674bf9836cca0ebcc244",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

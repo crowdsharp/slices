@@ -1,7 +1,4 @@
 import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000

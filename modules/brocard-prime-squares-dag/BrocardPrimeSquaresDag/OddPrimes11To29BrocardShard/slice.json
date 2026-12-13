@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brocard-prime-squares-dag-odd-primes11-to29-brocard-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48 LOC",
+  "value_display": "48 LOC (v4.36.0)",
+  "notes": "Extends the explicit prime-witness approach of CrowdSharp #2402. For each admissible p, four individual certified primes lie strictly between p^2 and (p+2)^2; any larger odd prime q has q >= p+2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "660bbec16d7a219965572b7dd9b4e92a34909bde355e0abd0df1367662b73e5c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

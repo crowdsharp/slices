@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-nesetril-strong-dag-greedy-two-delta-squared-strong-edge-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "131 LOC",
+  "value_display": "131 LOC (v4.36.0)",
+  "notes": "Injected the conflict neighborhood into directed adjacency slots at the two endpoint neighborhoods, with the original edge occupying one unused slot. Finite induction then gives the locked 2 Delta squared coloring.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e7e216a50419679a37ade8b06116127f817ea32d0f489774815c3d49ef3826f5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

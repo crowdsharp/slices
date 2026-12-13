@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kelly-portfolio-kkt-dag-positive-portfolio-return-denominator-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Unit mass provides a positive portfolio weight. Its state-return term is positive and every other summand is nonnegative.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "de70e1b1838d4116a42300aeac53e61c754b6b63353efe7810e3c94cdb21ed1e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

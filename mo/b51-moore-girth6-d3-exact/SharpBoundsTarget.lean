@@ -7,7 +7,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.NormNum
 
 open Classical
 
@@ -104,7 +103,7 @@ theorem target_bound : target_pred 14 := by
   have hb : (B r ∪ B u).card ≤ n := by
     simpa using Finset.card_le_univ (s := B r ∪ B u)
   rw [Finset.card_union_of_disjoint hdisj, hsize, hsize] at hb
-  exact_mod_cast hb
+  exact Nat.cast_le.mpr hb
 
 #print axioms target_bound
 

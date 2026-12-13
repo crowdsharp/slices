@@ -1,0 +1,16 @@
+{
+  "slug": "mod-toeplitz-inscribed-square-dag-origin-anchored-jordan-toeplitz-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Translates the parametrization to make its value at zero the origin, applies the anchored hypothesis, and translates the square back.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "381c99fb3fadb4a016441886b5d80cc169a85fc0efa83ffaa14746854b5a50fa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "par-b69-golomb-g4-vs-g5",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6,11",
+  "value_display": "(6, 11)",
+  "notes": "Explicit Golomb rulers {0,1,4,6} and {0,1,4,9,11} certify this feasible frontier point. The kernel checks all marks and pairwise differences.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "11ba04b23b37ca0a887d2f0ecc18ffccc54a6cc8d89a5e6d6783eb56dbdaae7b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "6",
+  "y_exact": "11"
+}

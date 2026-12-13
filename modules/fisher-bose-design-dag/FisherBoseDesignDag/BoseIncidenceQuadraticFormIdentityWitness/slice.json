@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fisher-bose-design-dag-bose-incidence-quadratic-form-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51 LOC",
+  "value_display": "51 LOC (v4.36.0)",
+  "notes": "Computes the Gram entries from the binary row intersections, expands the square into a double sum, and separates the constant and diagonal contributions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b7d97c73aab1fced643c2d230d5f5e7dfa227e4138ef2fdddb36071df60769ed",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

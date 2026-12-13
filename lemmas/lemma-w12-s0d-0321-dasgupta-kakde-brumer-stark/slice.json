@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0321-dasgupta-kakde-brumer-stark",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3194 to 3118 bytes). Refactors CrowdSharp record #5438 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bc64bf143ad324bf817ec3377f5f6d52e50c74334a0b44edbb5b9ff00b91fcbf",
+  "proof_sha256": "3cb64c2dc3f93d7b83561dc7357400be64807555b44adb058a31b0234fd2ac9a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

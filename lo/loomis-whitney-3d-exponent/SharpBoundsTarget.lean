@@ -4,11 +4,6 @@
    Required Export:  theorem target_bound : LoomisWhitney3dExponentBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lo/loomis-whitney-3d-exponent/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Positivity
 

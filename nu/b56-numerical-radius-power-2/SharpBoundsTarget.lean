@@ -1,11 +1,6 @@
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Data.Fin.VecNotation
 
 set_option maxHeartbeats 400000
 

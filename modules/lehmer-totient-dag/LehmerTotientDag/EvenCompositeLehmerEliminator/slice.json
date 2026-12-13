@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lehmer-totient-dag-even-composite-lehmer-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Euler's totient is even for n > 2, whereas n − 1 is odd for even n. Divisibility would force parity to agree.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "36e2d31987c5f2808ad082751de2fbfbb5c9589ad859f5ec6185a07c8b4a9c76",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

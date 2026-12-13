@@ -1,0 +1,17 @@
+{
+  "slug": "w10-count-min-bucket-quantile-width-17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/17",
+  "value_display": "0.05882 (1/17)",
+  "notes": "Summing the strict inequalities that would follow if every bucket exceeded the mean proves the sharp 1/17 ratio. Equal positive loads attain it.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b73ccd1e069115009e7abea15fb2f1853f6806399b22f717254e1e6a067177f5",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.058823529411764705
+}

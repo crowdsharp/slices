@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tihany-chromatic-split-dag-two-two-triangle-free-odd-cycle-tihany-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "96 LOC",
+  "value_display": "96 LOC (v4.36.0)",
+  "notes": "Adapts the verified two-disjoint-edges proof in CrowdSharp #4981 to the locked Fin 2 coloring obstruction and the Finset clique interface. The endpoints of the first edge give the split.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c09947954704e53798500a790aea1157751e1bc83fe5fa9715e72485da0c232f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

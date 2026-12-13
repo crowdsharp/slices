@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n19-node4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "60/19",
+  "value_display": "3.15789 (60/19)",
+  "notes": "Splits the edge energy at node 4 and applies Cauchy-Schwarz on both intervals to certify the Dirichlet trace constant 60/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c4528df80fa0084b00f80d467693bcedaecfc76bdbf9e3a762df018aa7a4435",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.1578947368421053
+}

@@ -5,11 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/he/b45-heegner-d19-ramanujan-almost-integer-deficit/ (exclude .lake/) -/
 
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.NormNum.BigOperators
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 

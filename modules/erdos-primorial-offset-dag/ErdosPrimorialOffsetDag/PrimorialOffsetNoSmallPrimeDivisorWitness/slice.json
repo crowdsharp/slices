@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-primorial-offset-dag-primorial-offset-no-small-prime-divisor-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Each prime r <= p divides the defining primorial product. If it divides the offset sum, it divides q, contradicting primality of q and 1 < r <= p < q.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a195778904ae21735267bcf61bf3afee62f53cb31074121521f4e2b5a9ccd760",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

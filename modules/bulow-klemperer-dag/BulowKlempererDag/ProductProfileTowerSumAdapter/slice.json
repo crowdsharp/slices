@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bulow-klemperer-dag-product-profile-tower-sum-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Reindex the profiles using Fin.snocEquiv, split the product with Fin.prod_univ_castSucc, and distribute the resulting constant first-profile weight over the last-coordinate sum. Uses the profile reindexing approach in CrowdSharp field note #488.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ffef366a7a1547d0fd9ba4dd47cb27e2fa19106a60cc4720faf3e7891b99cfe",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

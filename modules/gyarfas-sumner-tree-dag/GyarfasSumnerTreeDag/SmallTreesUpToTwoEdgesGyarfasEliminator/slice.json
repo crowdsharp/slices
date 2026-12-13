@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gyarfas-sumner-tree-dag-small-trees-up-to-two-edges-gyarfas-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "164 LOC",
+  "value_display": "164 LOC (v4.36.0)",
+  "notes": "Checks the forbidden singleton and edge cases directly. For two edges, an open wedge embeds the locked tree, forcing closed neighborhoods to be cliques. Vertex ranks within each clique give the proper coloring.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9eca3d0246b7641be5f25a638cada06ea5e5497e7a6a21b33d18dc6ed367dd05",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

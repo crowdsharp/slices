@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gauss-legendre-quad-dag-monic-division-degree-sub-n-decomposition-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Uses monic Euclidean quotient and remainder. The quotient degree is the difference of degrees and the monic nonconstant divisor bounds the remainder degree.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "be9db25bf78da5e640bac329f596b46dbf344409163f5012bfc71ef5a3ec52e2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

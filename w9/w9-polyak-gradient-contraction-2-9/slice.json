@@ -1,0 +1,17 @@
+{
+  "slug": "w9-polyak-gradient-contraction-2-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49/121",
+  "value_display": "0.40496 (49/121)",
+  "notes": "Expands the squared update and applies the locked co-coercivity inequality to obtain the exact contraction factor 49/121.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ed9310dfc5625f99be06d0f1321bd59b3773024bdbaf4c1b948e62c1e0729b7c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.4049586776859504
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-cassels-cauchy-1-10-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Apply the pointwise cone envelope, aggregate it with nonnegative weights, and transfer the result to the product of the two nonnegative moments.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aad33836e57f694d26b00cfdbe3b96f94eab3055ee29986580e72451ca09240a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

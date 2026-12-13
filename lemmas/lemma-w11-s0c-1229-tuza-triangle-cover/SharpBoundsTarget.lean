@@ -5,10 +5,8 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w11-s0c-1229-tuza-triangle-cover`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w11-s0c-1229-tuza-triangle-cover/ (exclude .lake/) -/
 
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 
 /-!
   CrowdSharp Wildcard Donor `affine-weight-finite-cauchy` (verified_donor, reused 3x)

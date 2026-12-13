@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m2-n3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean verifies the exact factorial quotient S(2,3) = 12 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c57b01d449cad279f89c4ecd225095e39f898d4fd1462c0ca692598c58260f86",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

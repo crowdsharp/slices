@@ -1,0 +1,16 @@
+{
+  "slug": "mod-singleton-plotkin-binary-dag-indexed-singleton-prefix-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Shows prefix restriction is injective. If two words agree on the retained prefix, every differing coordinate maps injectively into the removed suffix of d−1 positions, contradicting distance at least d.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6bcb1473fafb56125280c078afa75f6cc907073f85789b7851b7879f5d45da80",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

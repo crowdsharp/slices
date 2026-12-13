@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fano-data-processing-dag-fano-entropy-error-converse-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "59 LOC",
+  "value_display": "59 LOC (v4.36.0)",
+  "notes": "Adapted verified CrowdSharp lemma 4989 credited to albenweeks. Splits off the selected symbol, applies log-sum on the complement, and rewrites the locked error probability.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6eb10041db2a69549ddb23460cf68efae68a9c93d3eac5137b83579fe1a8753e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

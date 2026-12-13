@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-tarsi-latin-dag-order-four-plus-alon-tarsi-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Case split at m = 1. Use the supplied nonzero order-two sum there, and the supplied even-order tail for m at least 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "20438fd5d9f1272d4dd516eb4dcad978f5f805418d1f6c30e41658c7b1f428fc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

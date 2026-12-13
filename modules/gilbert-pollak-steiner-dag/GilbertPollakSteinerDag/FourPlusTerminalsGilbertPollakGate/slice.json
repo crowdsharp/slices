@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbert-pollak-steiner-dag-four-plus-terminals-gilbert-pollak-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Combines the locked zero-Steiner, two-terminal, and three-terminal cases, and applies the stipulated four-or-more-terminal result when at least one Steiner point is present.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "410fe8a64873769326d518b9a1dc6581a4834c3ff712f17e8c8dc347ed2db205",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w10-gruss-covariance-box-1-by-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/4",
+  "value_display": "1.25 (5/4)",
+  "notes": "Uses the interval variance caps and nonnegative variances of the sum and difference to certify the exact Gruss covariance cap 5/4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b03f82e58ab5a374d6f1757b43890a196a2747d7f771f6dedc914669a660ddee",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.25
+}

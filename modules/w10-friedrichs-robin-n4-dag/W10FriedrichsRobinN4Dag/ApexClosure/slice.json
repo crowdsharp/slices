@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-friedrichs-robin-n4-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Applies the kernel-accepted reduction gate to the accepted telescoping, Cauchy–Schwarz and substitution ancestors. The complete DAG and exact locked apex export were verified in Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "04ec2eefe3a7dcf7fd37140a9f7f18568cbe1a0847e89edd37227e9c8be462f9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

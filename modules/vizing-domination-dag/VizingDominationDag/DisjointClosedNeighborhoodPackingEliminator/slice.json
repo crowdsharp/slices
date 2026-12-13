@@ -1,0 +1,16 @@
+{
+  "slug": "mod-vizing-domination-dag-disjoint-closed-neighborhood-packing-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38 LOC",
+  "value_display": "38 LOC (v4.36.0)",
+  "notes": "Each closed-neighborhood slice of D projects to a dominating set of the other factor. Pairwise disjointness lets the proof add their cardinality lower bounds.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "85fe0c76c517936281a800fa6c356b40fc4bc8c4846b808d45f7c7878b770370",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

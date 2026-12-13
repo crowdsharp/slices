@@ -2,15 +2,15 @@
   "slug": "lemma-bhatia-davis-identity",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 55 to 51 lines (2342 to 2322 bytes). Refactors CrowdSharp record #5494 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ecbac264e9375f6f5ea0c3e6031836f74f7fb93cf6af03194082fa1e3ada2bb5",
+  "proof_sha256": "bb41aca15a88acf5a0c18202792ebfdbf3f775cb87302073e06f06b8d7392f1c",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

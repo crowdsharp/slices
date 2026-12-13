@@ -1,0 +1,17 @@
+{
+  "slug": "b163-large-schroder-rate-n21",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1382/625",
+  "value_display": "2.2112 (1382/625)",
+  "notes": "Verifies the exact Schröder sum at n=21: 95149655201962. A natural power comparison gives the exact rational logarithmic lower bound 1382/625.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4da55139690a0021aea38ef9ca7869163b792fbc3e3dc81d011b50c79f0a3d46",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.2112
+}

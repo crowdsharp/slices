@@ -1,0 +1,17 @@
+{
+  "slug": "b35-wagstaff-primes-count-p-le-50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9",
+  "value_display": "9",
+  "notes": "Uses kernel-checked Lucas primality certificates and finite exponent enumeration.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4856c999191872a728989dad4bbde90ac3b19d9b98b081dc2291ae4d1707f5dd",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.0
+}

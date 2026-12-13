@@ -1,0 +1,17 @@
+{
+  "slug": "w10-diaz-metcalf-slopes-3-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Sums the pointwise product (v-3u)(5u-v) >= 0 to certify the exact Diaz-Metcalf constant 8.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "729e36f2c57c7c5b9bf9ba80a4b3bc9ee972c563c60c6fa4800ab0adcd3f2a7b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
+}

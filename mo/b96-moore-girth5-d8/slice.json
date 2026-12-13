@@ -1,17 +1,17 @@
 {
   "slug": "b96-moore-girth5-d8",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "64",
-  "value_display": "64",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "65",
+  "value_display": "65",
+  "notes": "Exact value of the locked Moore expression d^2 + 1. Verified in Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c513f6240f17de26b301edddf148b674ab1dbed65c2a71ec234d4c5f36967f0f",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "8507c92f7a3c9a9704d2ff6b57763c7ba65f22c8edc7f3c78e88f84e9bb7410a",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 64.0
+  "value_float": 65.0
 }

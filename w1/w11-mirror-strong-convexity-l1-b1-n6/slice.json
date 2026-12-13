@@ -1,0 +1,17 @@
+{
+  "slug": "w11-mirror-strong-convexity-l1-b1-n6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20/49",
+  "value_display": "0.40816 (20/49)",
+  "notes": "Weighted Cauchy-Schwarz gives the inverse harmonic number 20/49 at dimension 6. Equality is attained at z(i)=1/(1+i).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2387bc2efc9b39b2049c964d31b497f8531d6c1c18c99eea064b304d8c4efd26",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.40816326530612246
+}

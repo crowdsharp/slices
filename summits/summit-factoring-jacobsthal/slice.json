@@ -1,0 +1,16 @@
+{
+  "slug": "summit-factoring-jacobsthal",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "Jason Davies and PrimeNumberTheoremAnd contributors",
+  "offsite_source": "Iwaniec linear sieve revision c8d0154, Apache 2.0",
+  "reference_url": "https://github.com/jasondavies/iwaniec-linear-sieve/tree/c8d0154",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Standalone proof of the unchanged Jacobsthal summit. Iwaniec gives the positive coprime shift with coefficient C times (omega(m)*log(omega(m)+2))^2. The elementary radical argument bounds omega(m)*log(omega(m)+2) by 4*log m. The final coefficient is 16*C and the proof applies to every modulus m>=2 and every offset. The full single file passes Lean 4.36 at trust zero with the three standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "21711f3681377bfbb5e1b4de5c1e070651f98e0d8a309b27aab8fdba34c24c2b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

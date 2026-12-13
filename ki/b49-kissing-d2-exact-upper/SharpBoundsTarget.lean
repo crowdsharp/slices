@@ -1,11 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Real.Archimedean
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

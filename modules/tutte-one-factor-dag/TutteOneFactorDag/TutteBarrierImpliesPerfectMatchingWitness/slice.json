@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tutte-one-factor-dag-tutte-barrier-implies-perfect-matching-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "66 LOC",
+  "value_display": "66 LOC (v4.36.0)",
+  "notes": "Uses the odd connected components of a vertex deletion as the locked disjoint pieces, applies Mathlib SimpleGraph.tutte, and turns unique matching neighbors into an involutive permutation. Lean 4.36 trust=0; standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "87c6d2f52d8fc3a77577c2b5d14f2ec3352ffa64e638ae62c8919a0c03a79a30",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

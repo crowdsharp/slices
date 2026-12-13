@@ -1,0 +1,13 @@
+import W11TrapezoidalPeanoN6Dag.Specs
+import Mathlib.Tactic.NormNum
+
+open scoped Classical
+
+namespace W11TrapezoidalPeanoN6Dag.PeanoKernelTotalMassExactEvaluationAdapter
+
+
+theorem peano_mass_eval_ok : W11TrapezoidalPeanoN6Dag.Specs.PeanoKernelTotalMassExactEvaluationAdapterSpec := by
+  unfold W11TrapezoidalPeanoN6Dag.Specs.PeanoKernelTotalMassExactEvaluationAdapterSpec
+  norm_num [Finset.sum_range_succ]
+
+end W11TrapezoidalPeanoN6Dag.PeanoKernelTotalMassExactEvaluationAdapter

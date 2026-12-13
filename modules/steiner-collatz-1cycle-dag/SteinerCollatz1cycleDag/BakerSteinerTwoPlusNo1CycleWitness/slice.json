@@ -1,0 +1,16 @@
+{
+  "slug": "mod-steiner-collatz-1cycle-dag-baker-steiner-two-plus-no1-cycle-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31134 LOC",
+  "value_display": "31134 LOC (v4.36.0)",
+  "notes": "Adapt Steiner.one_cycle from accepted CrowdSharp record #6005 by ChubbyChaCha. Replayed the Matveev bound, certified logarithm separation, and finite case check under Lean 4.36 with 30 explicit Mathlib leaf imports. The exact no-one-cycle witness follows from k = 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3b30aa47997039a4ab1d7c878e17b30bb38cdf16213f7eda1b4a08c512944fb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

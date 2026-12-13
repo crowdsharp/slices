@@ -1,17 +1,17 @@
 {
   "slug": "b88-motzkin-min-degree-6",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "6",
   "value_display": "6",
-  "notes": "Proved the locked predicate at 6 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 308 to 301 lines (13157 to 12889 bytes). Refactors CrowdSharp record #45920 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "dc4c7197c0f07987b9b92555ad9018bd94c90d9915a7120ddf8823fae1cb82a1",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "44286db85f677d596a9042f2c587e3d4097ddcf1c9ce20d9cbddb1f9144f2eb7",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 6.0
 }

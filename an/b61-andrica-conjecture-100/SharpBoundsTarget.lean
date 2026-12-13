@@ -1,20 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under an/b61-andrica-conjecture-100/ (exclude .lake/) -/
+
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Analysis.Real.Sqrt
-
-namespace SharpBounds
-
-/-- Andrica's conjecture on the first `50` primes: `√p_{n+1} - √p_n ≤ C` (`C = 1`). -/
-def target_pred (C : ℝ) : Prop :=
-  0 < C ∧ ∀ n : ℕ, n < 50 →
-    Real.sqrt (Nat.nth Nat.Prime (n + 1) : ℝ) - Real.sqrt (Nat.nth Nat.Prime n : ℝ) ≤ C
-
-end SharpBounds
 
 namespace SharpBounds
 private theorem count_start : Nat.count Nat.Prime 2 = 0 := by decide
@@ -363,7 +356,9 @@ private theorem prime_at_34 : Nat.nth Nat.Prime 34 = 149 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 149)
   rwa [count_at_34] at h
 
-set_option maxRecDepth 2400 in
+section PrimeCountTable
+set_option maxRecDepth 2400
+
 private theorem count_at_35 : Nat.count Nat.Prime 151 = 35 := by
   have h := Nat.count_add Nat.Prime 149 2
   rw [count_at_34,
@@ -374,7 +369,6 @@ private theorem prime_at_35 : Nat.nth Nat.Prime 35 = 151 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 151)
   rwa [count_at_35] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_36 : Nat.count Nat.Prime 157 = 36 := by
   have h := Nat.count_add Nat.Prime 151 6
   rw [count_at_35,
@@ -385,7 +379,6 @@ private theorem prime_at_36 : Nat.nth Nat.Prime 36 = 157 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 157)
   rwa [count_at_36] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_37 : Nat.count Nat.Prime 163 = 37 := by
   have h := Nat.count_add Nat.Prime 157 6
   rw [count_at_36,
@@ -396,7 +389,6 @@ private theorem prime_at_37 : Nat.nth Nat.Prime 37 = 163 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 163)
   rwa [count_at_37] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_38 : Nat.count Nat.Prime 167 = 38 := by
   have h := Nat.count_add Nat.Prime 163 4
   rw [count_at_37,
@@ -407,7 +399,6 @@ private theorem prime_at_38 : Nat.nth Nat.Prime 38 = 167 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 167)
   rwa [count_at_38] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_39 : Nat.count Nat.Prime 173 = 39 := by
   have h := Nat.count_add Nat.Prime 167 6
   rw [count_at_38,
@@ -418,7 +409,6 @@ private theorem prime_at_39 : Nat.nth Nat.Prime 39 = 173 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 173)
   rwa [count_at_39] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_40 : Nat.count Nat.Prime 179 = 40 := by
   have h := Nat.count_add Nat.Prime 173 6
   rw [count_at_39,
@@ -429,7 +419,6 @@ private theorem prime_at_40 : Nat.nth Nat.Prime 40 = 179 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 179)
   rwa [count_at_40] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_41 : Nat.count Nat.Prime 181 = 41 := by
   have h := Nat.count_add Nat.Prime 179 2
   rw [count_at_40,
@@ -440,7 +429,6 @@ private theorem prime_at_41 : Nat.nth Nat.Prime 41 = 181 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 181)
   rwa [count_at_41] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_42 : Nat.count Nat.Prime 191 = 42 := by
   have h := Nat.count_add Nat.Prime 181 10
   rw [count_at_41,
@@ -451,7 +439,6 @@ private theorem prime_at_42 : Nat.nth Nat.Prime 42 = 191 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 191)
   rwa [count_at_42] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_43 : Nat.count Nat.Prime 193 = 43 := by
   have h := Nat.count_add Nat.Prime 191 2
   rw [count_at_42,
@@ -462,7 +449,6 @@ private theorem prime_at_43 : Nat.nth Nat.Prime 43 = 193 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 193)
   rwa [count_at_43] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_44 : Nat.count Nat.Prime 197 = 44 := by
   have h := Nat.count_add Nat.Prime 193 4
   rw [count_at_43,
@@ -473,7 +459,6 @@ private theorem prime_at_44 : Nat.nth Nat.Prime 44 = 197 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 197)
   rwa [count_at_44] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_45 : Nat.count Nat.Prime 199 = 45 := by
   have h := Nat.count_add Nat.Prime 197 2
   rw [count_at_44,
@@ -484,7 +469,6 @@ private theorem prime_at_45 : Nat.nth Nat.Prime 45 = 199 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 199)
   rwa [count_at_45] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_46 : Nat.count Nat.Prime 211 = 46 := by
   have h := Nat.count_add Nat.Prime 199 12
   rw [count_at_45,
@@ -495,7 +479,6 @@ private theorem prime_at_46 : Nat.nth Nat.Prime 46 = 211 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 211)
   rwa [count_at_46] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_47 : Nat.count Nat.Prime 223 = 47 := by
   have h := Nat.count_add Nat.Prime 211 12
   rw [count_at_46,
@@ -506,7 +489,6 @@ private theorem prime_at_47 : Nat.nth Nat.Prime 47 = 223 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 223)
   rwa [count_at_47] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_48 : Nat.count Nat.Prime 227 = 48 := by
   have h := Nat.count_add Nat.Prime 223 4
   rw [count_at_47,
@@ -517,7 +499,6 @@ private theorem prime_at_48 : Nat.nth Nat.Prime 48 = 227 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 227)
   rwa [count_at_48] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_49 : Nat.count Nat.Prime 229 = 49 := by
   have h := Nat.count_add Nat.Prime 227 2
   rw [count_at_48,
@@ -528,7 +509,6 @@ private theorem prime_at_49 : Nat.nth Nat.Prime 49 = 229 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 229)
   rwa [count_at_49] at h
 
-set_option maxRecDepth 2400 in
 private theorem count_at_50 : Nat.count Nat.Prime 233 = 50 := by
   have h := Nat.count_add Nat.Prime 229 4
   rw [count_at_49,
@@ -539,8 +519,18 @@ private theorem prime_at_50 : Nat.nth Nat.Prime 50 = 233 := by
   have h := Nat.nth_count (by norm_num : Nat.Prime 233)
   rwa [count_at_50] at h
 
-set_option maxHeartbeats 1500000 in
-theorem target_bound : target_pred (670873479292/1000000000000) := by
+end PrimeCountTable
+
+end SharpBounds
+
+namespace SharpBounds
+
+/-- Andrica's conjecture on the first `50` primes: `√p_{n+1} - √p_n ≤ C` (`C = 1`). -/
+def target_pred (C : ℝ) : Prop :=
+  0 < C ∧ ∀ n : ℕ, n < 50 →
+    Real.sqrt (Nat.nth Nat.Prime (n + 1) : ℝ) - Real.sqrt (Nat.nth Nat.Prime n : ℝ) ≤ C
+
+theorem target_bound : target_pred (670873479290809258613317/1000000000000000000000000) := by
   refine ⟨by norm_num,?_⟩
   intro n hn
   interval_cases n
@@ -567,9 +557,9 @@ theorem target_bound : target_pred (670873479292/1000000000000) := by
     linarith only [hlow,hhigh]
 
   · rw [prime_at_3,prime_at_4]
-    have hlow : (2645751311064:ℝ)/1000000000000 ≤ Real.sqrt (7:ℕ) :=
+    have hlow : (26457513110645905905016157536:ℝ)/10000000000000000000000000000 ≤ Real.sqrt (7:ℕ) :=
       Real.le_sqrt_of_sq_le (by norm_num)
-    have hhigh : Real.sqrt (11:ℕ) ≤ (3316624790356:ℝ)/1000000000000 :=
+    have hhigh : Real.sqrt (11:ℕ) ≤ (33166247903553998491149327367:ℝ)/10000000000000000000000000000 :=
       (Real.sqrt_le_left (by norm_num)).mpr (by norm_num)
     linarith only [hlow,hhigh]
 

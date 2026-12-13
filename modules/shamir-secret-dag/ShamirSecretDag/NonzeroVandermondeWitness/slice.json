@@ -1,0 +1,16 @@
+{
+  "slug": "mod-shamir-secret-dag-nonzero-vandermonde-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Factor the nonzero interpolation coordinate from each shifted Vandermonde sum, then apply Mathlib's ordinary Vandermonde uniqueness. Injectivity implies surjectivity on the finite coefficient space. Credits the affine-fiber approach in CrowdSharp note #515 and ChubbyChaCha's Vandermonde argument.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ce796bd6dda8b4060ccf482ab137e8d4bcded3a4df201ff1835c6d2ed656227",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

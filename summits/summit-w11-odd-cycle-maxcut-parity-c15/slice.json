@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w11-odd-cycle-maxcut-parity-c15",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "If all 15 consecutive signs changed, induction would force the sign at 15 to be opposite the sign at 0. One edge is uncut and each other edge contributes at most one. Verified under the exact lock in Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "55ed5d8ab9cb20e95625543e9d5c9e25f48805abaaa5d66c2e83aed3b1ad40ed",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

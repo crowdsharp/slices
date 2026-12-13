@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-kantorovich-kappa-11-dag-weighted-linear-secant-aggregation-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Multiplies each secant inequality by its nonnegative weight and sums it through the finite alphabet.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b638f67d8c0fa874ba5c2c1eaeccf7d66886df56478def166a287620143ca1bf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

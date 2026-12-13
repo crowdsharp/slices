@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lll-babai-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Assembles the accepted Lovász geometric decay, top-index triangular change of basis, Gram–Schmidt Pythagorean bound and reduction gate from records #3651, #3650, #3646 and #3640. The locked predicate is definitionally equal to the verified apex specification.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb909504e146fd20197a8766ccf9608e452da56b1b7cd160591b5d597edae42a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

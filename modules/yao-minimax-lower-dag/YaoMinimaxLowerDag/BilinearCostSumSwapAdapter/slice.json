@@ -1,0 +1,16 @@
+{
+  "slug": "mod-yao-minimax-lower-dag-bilinear-cost-sum-swap-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Distribute the weights, commute the two finite sums, and reorder each real product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5a2ffe4f7feb06550b8dc23b0997859d9c3efa3e3c686a9a7dd89b577032f9b9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

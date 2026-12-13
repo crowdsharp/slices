@@ -1,0 +1,17 @@
+{
+  "slug": "w12-frank-wolfe-primal-gap-d1-l3-k4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13/15",
+  "value_display": "0.86667 (13/15)",
+  "notes": "Inducts on the weighted primal gap and specializes at horizon 4 to obtain 13/15.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "53484d23a064b3bfa9251d7f32f78546c55407ee6e6a8d452f8d6abe73668f9f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.8666666666666667
+}

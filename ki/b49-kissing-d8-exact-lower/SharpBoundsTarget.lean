@@ -1,11 +1,7 @@
-import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
 

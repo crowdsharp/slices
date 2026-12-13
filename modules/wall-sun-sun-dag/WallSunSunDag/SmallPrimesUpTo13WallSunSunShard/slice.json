@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wall-sun-sun-dag-small-primes-up-to13-wall-sun-sun-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "A finite prime check leaves p = 3, 7, 11, or 13. Lean evaluates the four Fibonacci indices and confirms each square fails to divide the corresponding value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e95b886862c881c3b9d43cf959658fd66d39e981461d98a7817092a79589d46",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg2-grid9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2/9",
+  "value_display": "0.22222 (2/9)",
+  "notes": "Counts the grid zeros as a subset of the polynomial roots and uses the degree bound to verify the rate 2/9.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "80986e305552a605a71833b7fafb16808aa55bf8685e5a788efa381b72534513",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.2222222222222222
+}

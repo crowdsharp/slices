@@ -1,0 +1,17 @@
+{
+  "slug": "b333-binom-3n-n-n36",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "58152371703925106867047535565",
+  "value_display": "5.8152e+28",
+  "notes": "The kernel certifies the exact integer bound 58152371703925106867047535565 using the descending factorial formula for choose(108, 36).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cad2e4e304530ad0e32debf4e2fd707a923512e64d6faeef315f0aca0242e9fe",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.81523717039251e+28
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gyarfas-lehel-trees-dag-small-orders-up-to-five-gyarfas-lehel-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "214 LOC",
+  "value_display": "214 LOC (v4.36.0)",
+  "notes": "Completes the small-order classification step identified in ChubbyChaCha's field note #632 with a separate finite checker. Reifies each graph as its sorted upper-edge list and proves the exact edge count by bijection with edgeFinset. The kernel verifies relabelings to representatives and edge-disjoint packing layouts for every representative family through five vertices; the soundness proof transfers these back to all labeled locked inputs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8ffa691b0936dbb0bdb81330fbfa2797a8c26169a08cbf89d370fa63817ba8f4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

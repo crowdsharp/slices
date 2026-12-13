@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-turan-basis-dag-high-multiplicity-three-plus-basis-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Uses the odd-target certificate at n = 1 for thresholds at most two and applies the stipulated high-multiplicity case to the remaining thresholds.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "53c456da7c4fd955f777726474f803ff554d2d9867a21c884ecd01516b7baa0c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

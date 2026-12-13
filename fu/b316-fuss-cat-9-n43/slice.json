@@ -1,0 +1,17 @@
+{
+  "slug": "b316-fuss-cat-9-n43",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7942830622686415655867968351647237000012445768324141200",
+  "value_display": "7.9428e+54",
+  "notes": "Evaluates the exact nine-ary Fuss-Catalan number at n=43 using choose(9n,n)/(8n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "950982bf6501f638f17fdd8e8f9377902965b8e2abd7f32f6f6d9ca4539bb52d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.942830622686415e+54
+}

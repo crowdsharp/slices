@@ -1,0 +1,16 @@
+{
+  "slug": "mod-andrews-curtis-dag-single-generator-n1-andrews-curtis-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49 LOC",
+  "value_display": "49 LOC (v4.36.0)",
+  "notes": "Adapts the unit-exponent reduction from CrowdSharp #2090 by ChubbyChaCha. Pulling back the cyclic subgroup of Multiplicative integers forces exponent +1 or -1, and the exact ACMove relation then needs at most one inv move.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e245f7f824ae145e05adffe0ffa3af152876edc39824a9acb550eb6545f9f7f8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

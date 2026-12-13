@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cfl-lax-stability-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "Assembles the four exact kernel-accepted sources #3608, #3625, #3616, #3602, including the independent sawtooth instability witness. The submitted locked proposition is definitionally identical to the imported specification.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "42fa0ce800f9aa5b83238a423d00487fbd099fae68f6d0a822e92a1889335207",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

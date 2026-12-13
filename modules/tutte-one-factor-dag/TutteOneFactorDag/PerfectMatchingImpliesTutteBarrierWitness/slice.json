@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tutte-one-factor-dag-perfect-matching-implies-tutte-barrier-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "61 LOC",
+  "value_display": "61 LOC (v4.36.0)",
+  "notes": "Pairs vertices inside any invariant piece to prove that its size is even, then injects the odd pieces into the barrier by matching one exiting vertex from each. Lean 4.36 trust=0; standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07fbc677527aea05ebeb870d9f2e7abc1aec7796af15ae0fd7f250fcd49624d4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

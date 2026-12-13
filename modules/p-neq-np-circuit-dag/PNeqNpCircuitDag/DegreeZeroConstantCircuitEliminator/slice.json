@@ -1,0 +1,16 @@
+{
+  "slug": "mod-p-neq-np-circuit-dag-degree-zero-constant-circuit-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Specializes the given support lower bound at ceil(C)+4. The degree-zero size bound then gives S <= n-2 and n*S < n*(n-1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0d4575befc5a573ec630426dd7fc521f9759cbd7f256e027a689e5ffdbff1afe",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cuckoo-hall-orient-dag-subset-density-to-hall-neighborhood-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Every edge in the given edge subset has both choices in its neighborhood, so its cardinality is bounded by the density count for that neighborhood.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d0a5a660442beaa012e1aa776ad1889dd9ea0106a9927981ad459ee08f65a846",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

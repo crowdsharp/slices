@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-shifted-quad-cutoff-5-dag-two-stride-telescoping-exact-sum-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Inserts the new right endpoint in each finite interval and cancels the two successive reciprocal tail terms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9142bb48282777e38ae554493a98748c10f981479de4cc55444f735bad26ff97",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

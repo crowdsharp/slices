@@ -1,17 +1,17 @@
 {
   "slug": "b61-firoozbakht-conjecture-50",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "9987/10000",
   "value_display": "0.9987 (9987/10000)",
-  "notes": "Proved the locked predicate at 9987/10000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 476 to 471 lines (16949 to 16783 bytes). Refactors CrowdSharp record #47519 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3e755a56d9c47bc37413ffd0bd25e3743151bf9b353df67dcb1a7e3f1cff8aea",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "acb9cca65f9c3d7ee9b71f1810ee0c1f5e598e388b98bad4e26d79f35c74b569",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.9987
 }

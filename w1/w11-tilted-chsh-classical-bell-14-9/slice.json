@@ -1,0 +1,17 @@
+{
+  "slug": "w11-tilted-chsh-classical-bell-14-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28",
+  "value_display": "28",
+  "notes": "Lean verifies the sharp classical bound 28 for the locked weighted CHSH expression. Taking a0=b0=b1=1 and a1=0 attains it. The bound uses |b0+b1|+|b0-b1| <= 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "63410133ae201e4b3654ffe2ce1ef24b11207626454a18d41bc6cd8be94d8b96",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 28.0
+}

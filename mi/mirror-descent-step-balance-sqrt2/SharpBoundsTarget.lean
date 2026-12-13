@@ -1,17 +1,49 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.MirrorDescentStepBalanceSqrt2Bound (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : MirrorDescentStepBalanceSqrt2Bound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/mi/mirror-descent-step-balance-sqrt2/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under mi/mirror-descent-step-balance-sqrt2/ (exclude .lake/) -/
 
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+namespace CrowdSharpSteps
+
+theorem square_defect {A B η : ℝ} (hA : 0 < A) (hB : 0 < B) (hη : 0 < η) :
+    (Real.sqrt 2 * A - η * Real.sqrt (A*B))^2 =
+      (2*η*A) * (A/η + (η/2)*B - Real.sqrt 2 * Real.sqrt (A*B)) := by
+  have hR : Real.sqrt (2:ℝ)^2 = 2 := Real.sq_sqrt (by norm_num)
+  have hS : Real.sqrt (A*B)^2 = A*B := Real.sq_sqrt (mul_nonneg hA.le hB.le)
+  calc
+    _ = Real.sqrt 2 ^ 2 * A^2 + η^2 * Real.sqrt (A*B)^2 -
+          2 * Real.sqrt 2 * A * η * Real.sqrt (A*B) := by ring
+    _ = _ := by rw [hR,hS]; field_simp
+
+theorem no_smaller_balance {A B η : ℝ} (hA : 0 < A) (hB : 0 < B) (hη : 0 < η) :
+    Real.sqrt 2 * Real.sqrt (A*B) ≤ A/η + (η/2)*B := by
+  have h := sq_nonneg (Real.sqrt 2 * A - η * Real.sqrt (A*B))
+  rw [square_defect hA hB hη] at h
+  exact sub_nonneg.1 ((mul_nonneg_iff_of_pos_left (by positivity)).1 h)
+
+theorem balance_attained {A B : ℝ} (hA : 0 < A) (hB : 0 < B) :
+    ∃ η : ℝ, 0 < η ∧ A/η + (η/2)*B = Real.sqrt 2 * Real.sqrt (A*B) := by
+  let η := Real.sqrt 2 * A / Real.sqrt (A*B)
+  have hη : 0 < η := by dsimp [η]; positivity
+  refine ⟨η,hη,?_⟩
+  have h := square_defect hA hB hη
+  have hz : Real.sqrt 2 * A - η * Real.sqrt (A*B) = 0 := by
+    dsimp [η]
+    rw [div_mul_cancel₀ _ (by positivity), sub_self]
+  rw [hz, zero_pow (by decide)] at h
+  rcases (mul_eq_zero.mp h.symm) with hh | hh
+  · exact ((by positivity : 0 < 2*η*A).ne' hh).elim
+  · exact sub_eq_zero.mp hh
+
+end CrowdSharpSteps
 
 open scoped Classical
 
@@ -23,29 +55,14 @@ def MirrorDescentStepBalanceSqrt2Bound (C : ℝ) : Prop :=
   ∀ A B : ℝ, 0 < A → 0 < B →
     ∃ η : ℝ, 0 < η ∧ (A / η) + (η / 2) * B ≤ C * Real.sqrt (A * B)
 
-theorem target_bound : MirrorDescentStepBalanceSqrt2Bound (1414213563/1000000000) := by
+theorem target_bound : MirrorDescentStepBalanceSqrt2Bound ((14142135623730950489 : ℝ)/10^19) := by
   intro A B hA hB
-  let q := Real.sqrt (2 * (A * B))
-  have hq : 0 < q := Real.sqrt_pos.mpr (by positivity)
-  have hs : q^2 = 2 * (A * B) := Real.sq_sqrt (by positivity)
-  let η := q / B
-  have hη : 0 < η := div_pos hq hB
-  have hηB : η * B = q := div_mul_cancel₀ _ hB.ne'
-  have hAη : A / η = q / 2 := by
-    apply (div_eq_iff hη.ne').mpr
-    calc
-      A = q^2 / (2 * B) := by rw [hs]; field_simp
-      _ = q / 2 * η := by simp only [η]; ring
-  have hroot : Real.sqrt 2 ≤ (1414213563 / 1000000000 : ℝ) := by
+  obtain ⟨eta, he, h⟩ := CrowdSharpSteps.balance_attained hA hB
+  have hu : Real.sqrt 2 ≤ (14142135623730950489 : ℝ)/10^19 := by
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by norm_num)).mp
     rw [Real.sq_sqrt (by norm_num)]
     norm_num
-  refine ⟨η, hη, ?_⟩
-  have hqb : η / 2 * B = q / 2 := by rw [div_mul_eq_mul_div, hηB]
-  rw [hAη, hqb, add_halves]
-  dsimp only [q]
-  rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
-  exact mul_le_mul_of_nonneg_right hroot (Real.sqrt_nonneg _)
+  exact ⟨eta, he, h.le.trans (mul_le_mul_of_nonneg_right hu (Real.sqrt_nonneg _))⟩
 
 end SharpBounds
 

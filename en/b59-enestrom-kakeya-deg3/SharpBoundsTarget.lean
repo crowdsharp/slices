@@ -1,10 +1,4 @@
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 

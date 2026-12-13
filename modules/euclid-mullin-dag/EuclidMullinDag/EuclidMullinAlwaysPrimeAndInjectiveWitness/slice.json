@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euclid-mullin-dag-euclid-mullin-always-prime-and-injective-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "43 LOC",
+  "value_display": "43 LOC (v4.36.0)",
+  "notes": "The running product is at least 2, so every later least factor is prime. Every earlier term divides the running product. A repeated term would divide the product and the product plus 1, forcing it to divide 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e79c5f421037ae24224133ef9fa187567eb58f78ef881a8f181ce022b84b74d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

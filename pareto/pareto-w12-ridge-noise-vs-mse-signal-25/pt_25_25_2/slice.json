@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-w12-ridge-noise-vs-mse-signal-25",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25,25/2",
+  "value_display": "(25, 25/2)",
+  "notes": "At equal noise and signal budgets, shrinkage by 1/2 has the listed exact MSE cap. The coordinatewise mean-zero assumption cancels the cross term.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b366f33f6680588d920207da52c1be251490ed983e145be0ad1af8f4df8aa582",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "25",
+  "y_exact": "25/2"
+}

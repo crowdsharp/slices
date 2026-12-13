@@ -1,0 +1,16 @@
+{
+  "slug": "mod-agoh-giuga-primality-dag-small-range-up-to35-agoh-giuga-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Kernel-checks the congruences and primality decisions separately for each integer from 2 through 35.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d38a4ded71f0a83c625f9e2c660726c7297fc19ccd91f86c55c8a638534d8d09",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

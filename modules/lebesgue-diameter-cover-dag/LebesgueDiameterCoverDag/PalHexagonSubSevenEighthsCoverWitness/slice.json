@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lebesgue-diameter-cover-dag-pal-hexagon-sub-seven-eighths-cover-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "226 LOC",
+  "value_display": "226 LOC (v4.36.0)",
+  "notes": "Credits CrowdSharp field note #407 for the support-midpoint rotation phase. An intermediate-value argument aligns three width-one strips; the real sandwich coefficient 12/7 gives an enclosing hexagon with exact area 7/8 by vertical slices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1dc5ca3f5b5460a4bbb2a4e686d9997cbb0fdfb53f6ef3885cc185f46152ea7f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

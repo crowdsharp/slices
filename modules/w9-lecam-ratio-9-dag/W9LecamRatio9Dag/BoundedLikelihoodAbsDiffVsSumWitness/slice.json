@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-lecam-ratio-9-dag-bounded-likelihood-abs-diff-vs-sum-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Splits the absolute difference according to which weight is larger and applies the corresponding likelihood inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "598683ac37fcb2e2b143307292cac5c34e116268a150d4252ec5c2d97ce84869",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

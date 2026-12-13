@@ -1,0 +1,16 @@
+{
+  "slug": "mod-rao-blackwell-dag-zero-mass-fiber-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "The mean is constant on each fiber. For positive mass the division cancels exactly, and for zero mass nonnegativity forces each probability in the fiber to vanish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "54797e666baa477648a13dbe693724e2b2e5c6df701a742eca56e0310e8b7431",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

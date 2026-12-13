@@ -1,0 +1,17 @@
+{
+  "slug": "b151-chebyshev-theta-n80",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7024620241/100000000",
+  "value_display": "70.24620 (7024620241/100000000)",
+  "notes": "Certified prime-product computation through 80 and a directed logarithm bound, using explicit arithmetic and Mathlib’s logarithm series. Exact submitted rational 7024620241/100000000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3593e1f5f6f34af95bd1ca7c69015911cd4fca80cd8f4ca59ecb20515b5c4abc",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 70.24620241
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b345-binom-sq-k3-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "627389564529054717117000",
+  "value_display": "6.2739e+23",
+  "notes": "Vandermonde reduces each of the three binomial-weighted components of the cubic sum, giving the exact result 627389564529054717117000 at n=35.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3d57ef4fe58d327ec0f9bfd18869c2e8a32b2af6edf0c1dbeb9775540ad0570",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.273895645290547e+23
+}

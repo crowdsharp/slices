@@ -1,0 +1,17 @@
+{
+  "slug": "b250-johnson-k3-edges-n40",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "548340",
+  "value_display": "548340",
+  "notes": "The kernel certifies the exact integer bound 548340 using the descending factorial formula for choose(40, 3).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7c000db81ce004942e4b41c32f2059af5b9259d17d5e0592c3d7061a24741b97",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 548340.0
+}

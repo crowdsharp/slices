@@ -1,0 +1,17 @@
+{
+  "slug": "w10-opial-discrete-weighted-b1-n3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11/6",
+  "value_display": "1.83333 (11/6)",
+  "notes": "Bounds the absolute increments by total variation, telescopes the squared variation and applies weighted Cauchy-Schwarz to certify 11/6.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df01fc695720f71fe8963614dee408a1fcf9a4a105c5c14318d5981cc4cd5d48",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.8333333333333333
+}

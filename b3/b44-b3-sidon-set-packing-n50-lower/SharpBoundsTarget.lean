@@ -5,8 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/b3/b44-b3-sidon-set-packing-n50-lower/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.List.Nodup
-import Mathlib.Data.Finset.Dedup
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
 

@@ -2,11 +2,8 @@ import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000

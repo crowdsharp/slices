@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bermond-thomassen-dicyc-dag-single-cycle-out-degree-one-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Adapts albenweeks' kernel-accepted auxiliary record #4987. Following chosen out-neighbors gives a finite orbit with a repeat. A doubly checked minimal-period slice produces the exact directed cycle, then its vertex image gives the locked Fin 1 family.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "659772ba8a2ad3366f5d2db6b2d767aa27f3d245899926e9a08ff5eed7530459",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-elliott-halberstam-dag-modulus-one-zero-discrepancy-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Reduction modulo 1 makes the residue test true for every prime, and totient 1 = 1 cancels the expected count in the exact locked discrepancy.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8b81cb88adf9e93959616c95aef0ea1fb7afdd158ddf9c4cddcf8f8d2886c50d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dim6-mub-three-dag-complex-hadamard-trio-reduction-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Normalizes the four bases by right multiplication with the adjoint of the first basis. Square matrix invertibility preserves all pairwise Gram products, and the overlaps with the first basis give the exact Hadamard entry norm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dc37236890a23957ab15836520c1d62cec8ca3969a61d213746d61bd8c6d0628",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

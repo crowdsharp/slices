@@ -1,0 +1,16 @@
+{
+  "slug": "mod-conway-99-graph-dag-rook-nine-srg9412-realization-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Defines adjacency by distinct squares in the same row or column of a 3 by 3 board. Kernel reduction checks all nine vertices and eighty-one ordered pairs for the exact strongly regular parameters.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e485cc62fa13ee7c752a6fbc53df091be5ffd106bd1030ec55e5a7cc4f77cf4b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

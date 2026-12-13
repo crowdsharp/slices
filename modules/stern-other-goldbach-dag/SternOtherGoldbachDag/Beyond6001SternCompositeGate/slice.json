@@ -1,0 +1,16 @@
+{
+  "slug": "mod-stern-other-goldbach-dag-beyond6001-stern-composite-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Uses parity to dispatch the two supplied prefix intervals without a gap, then applies the supplied tail beyond 6001.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb628f2ab7feda29578489d526bf465471024b30e5e0fe942be066de8ebb5c75",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

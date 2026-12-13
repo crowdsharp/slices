@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gauss-real-class-one-dag-prime-not-rational-square-field-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "A rational square root would make the natural prime a square by Rat.isSquare_natCast_iff, contradicting prime nonsquareness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "29b7e96fd0ea5639cec91fd639dc8f0c536086613dd4ba9aee28714e969362fe",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

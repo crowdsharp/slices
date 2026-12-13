@@ -1,0 +1,86 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
+
+namespace SharpBounds
+
+/-- Mertens First Sum ∑_{p≤30} (ln p)/p (N = 30). -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ∑ p ∈ Finset.filter Nat.Prime (Finset.Icc 1 30), Real.log (p : ℝ) / (p : ℝ)
+
+end SharpBounds
+
+namespace SharpBounds
+private noncomputable def expansion (t : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range 10, t ^ (2*i+1) / (2*(i:ℝ)+1)
+
+private theorem logLower (m j : ℕ) (t L : ℝ) (h0 : 0 ≤ t) (h1 : t < 1)
+    (hfac : (2:ℝ)^j * ((1+t)/(1-t)) ≤ (m:ℝ))
+    (hnum : L ≤ j * (0.6931471803:ℝ) + 2*expansion t) :
+    L ≤ Real.log (m:ℝ) := by
+  have hL := Real.sum_range_le_log_div h0 h1 10
+  push_cast at hL
+  have jL := mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le (Nat.cast_nonneg (α := ℝ) j)
+  have ht : 0 < (1+t)/(1-t) := div_pos (by linarith) (by linarith)
+  have hlog := Real.log_le_log (by positivity : 0 < (2:ℝ)^j * ((1+t)/(1-t))) hfac
+  rw [Real.log_mul (by positivity) ht.ne', Real.log_pow] at hlog
+  unfold expansion at hnum
+  linarith only [hL,jL,hnum,hlog]
+
+
+private theorem logDivLower (m j : ℕ) (t L R : ℝ)
+    (h0 : 0 ≤ t) (h1 : t < 1)
+    (hfac : (2 : ℝ)^j * ((1+t)/(1-t)) ≤ m)
+    (hnum : L ≤ j * (0.6931471803 : ℝ) + 2 * expansion t)
+    (hR : R ≤ L / m) : R ≤ Real.log (m : ℝ) / m :=
+  hR.trans (div_le_div_of_nonneg_right (logLower m j t L h0 h1 hfac hnum) (Nat.cast_nonneg _))
+
+private theorem term2 : (3465735901/10000000000 : ℝ) ≤ Real.log (2 : ℝ) / 2 := by
+  apply logDivLower 2 1 (0/1 : ℝ) (6931471803/10000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term3 : (3662040961/10000000000 : ℝ) ≤ Real.log (3 : ℝ) / 3 := by
+  apply logDivLower 3 1 (1/5 : ℝ) (2746530721/2500000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term5 : (3218875823/10000000000 : ℝ) ≤ Real.log (5 : ℝ) / 5 := by
+  apply logDivLower 5 2 (1/9 : ℝ) (16094379119/10000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term7 : (69496791/250000000 : ℝ) ≤ Real.log (7 : ℝ) / 7 := by
+  apply logDivLower 7 2 (3/11 : ℝ) (3891820297/2000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term11 : (272488099/1250000000 : ℝ) ≤ Real.log (11 : ℝ) / 11 := by
+  apply logDivLower 11 3 (3/19 : ℝ) (299736909/125000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term13 : (986518983/5000000000 : ℝ) ≤ Real.log (13 : ℝ) / 13 := by
+  apply logDivLower 13 3 (5/21 : ℝ) (12824746783/5000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term17 : (416649021/2500000000 : ℝ) ≤ Real.log (17 : ℝ) / 17 := by
+  apply logDivLower 17 4 (1/33 : ℝ) (2833213343/1000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term19 : (61988189/400000000 : ℝ) ≤ Real.log (19 : ℝ) / 19 := by
+  apply logDivLower 19 4 (3/35 : ℝ) (29444389781/10000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term23 : (681629177/5000000000 : ℝ) ≤ Real.log (23 : ℝ) / 23 := by
+  apply logDivLower 23 4 (7/39 : ℝ) (7838735537/2500000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+private theorem term29 : (290284123/2500000000 : ℝ) ≤ Real.log (29 : ℝ) / 29 := by
+  apply logDivLower 29 4 (13/45 : ℝ) (33672958289/10000000000 : ℝ)
+  all_goals norm_num [expansion, Finset.sum_range_succ]
+
+theorem target_bound : target_pred (11510081369/5000000000 : ℝ) := by
+  unfold target_pred
+  have checkedPrimes : (Finset.Icc (1 : ℕ) 30).filter Nat.Prime =
+      {2, 3, 5, 7, 11, 13, 17, 19, 23, 29} := by decide +kernel
+  rw [checkedPrimes]
+  simp (disch := decide) only [Finset.sum_insert, Finset.sum_singleton]
+  linarith only [term2, term3, term5, term7, term11, term13, term17, term19, term23, term29]
+
+end SharpBounds
+
+#print axioms SharpBounds.target_bound

@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-berlekamp-welch-to-rs-n7-k3-errors",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Simplified reusable proof from 108 to 102 lines (4375 to 4268 bytes). Refactors CrowdSharp record #11089 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ef243f35f0553e6f528ce23b68a7ad9eb6306b327fc3c4652b7a31c0b3bfc7d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-stern-other-goldbach-dag-stern-odd-composite-shard1",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "237 LOC",
+  "value_display": "237 LOC (v4.36.0)",
+  "notes": "Verifies exact representations for the entire odd-composite prefix. Finite chunks test only proper divisors through 77, covering the square roots of all candidates, then validate p + 2b² exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7fbd380093350cfae69b682f635932731480afbef182b6c4d024b7e31beb6a8c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-menger-duality-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "29 LOC",
+  "value_display": "29 LOC (v4.36.0)",
+  "notes": "Replays the source-hash-verified reachability, separator monotonicity, augmentation, and reduction modules. Applies their reduction to the unchanged directed Menger target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "78780065abf17ec0e5561bd958d988780a365824f7424d45f88ff233a4f1a09b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

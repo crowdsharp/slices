@@ -1,17 +1,17 @@
 {
   "slug": "b44-ramanujan-sixth-prime-r6-47-exact",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "47",
   "value_display": "47",
-  "notes": "Proved the locked predicate at 47 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 82 to 80 lines (3881 to 3812 bytes). Refactors CrowdSharp record #30300 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "03b00345f22518cea2b3a9777272de303c3b1b50eb25e769d18f0ba6ffe74b8d",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e5655b2229efdb42d252dead9abbdec43c8923659cfd979d66cea95e0e96638d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 47.0
 }

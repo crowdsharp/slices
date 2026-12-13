@@ -1,0 +1,17 @@
+{
+  "slug": "b163-large-schroder-rate-n14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1661/789",
+  "value_display": "2.10520 (1661/789)",
+  "notes": "Verifies the exact Schröder sum at n=14: 745387038. A natural power comparison gives the exact rational logarithmic lower bound 1661/789.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c2922451434466ed6e765f8827fd537f9aee1d9f9059fd6d36c1b3c12581d4c3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.1051964512040557
+}

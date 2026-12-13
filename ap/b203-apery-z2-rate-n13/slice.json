@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "844/275",
+  "value_display": "3.06909 (844/275)",
+  "notes": "Certifies a_13 = 1024622952993 and 2^10972 <= a_13^275, giving the exact rational lower bound 844/275 for log2(a_13)/13.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4214c4bb70e807dce85af313f5f77df95175c677f5ff4d6e041edf04a28c82a3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.069090909090909
+}

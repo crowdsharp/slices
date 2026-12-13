@@ -1,0 +1,16 @@
+{
+  "slug": "mod-manin-cubic-surface-dag-sub-cubic-manin-fermat-surface-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Combines the supplied large-exponent elimination with the sub-cubic tail. For 2 <= B <= 5 the zero-count shard supplies the required bound using the same positive tail constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e0a9c88e51970ab7f88b8e868981e7302f3b2c9438657648c93884e615e080a2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

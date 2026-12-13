@@ -1,8 +1,5 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.List.Chain
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.Ring.RingNF

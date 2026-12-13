@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/submit OR PR to https://github.com/crowdsharp/slices under slices/di/b35-dirichlet-hyperbola-identity-multiplier-2/ (exclude .lake/) -/
 
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
 
 namespace SharpBounds

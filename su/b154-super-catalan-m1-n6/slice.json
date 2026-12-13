@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m1-n6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "264",
+  "value_display": "264",
+  "notes": "Lean verifies the exact factorial quotient S(1,6) = 264 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9b3ef67fbdaabd815839eb4f6003ac2d1fd8982f7ebc45525565ccfe86e536be",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 264.0
+}

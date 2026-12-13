@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Group.End
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
 import Mathlib.Basic.Real.Basic
 

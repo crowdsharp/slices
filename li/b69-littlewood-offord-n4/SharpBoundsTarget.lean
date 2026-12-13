@@ -1,7 +1,4 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.NormNum
 import Mathlib.Combinatorics.SetFamily.LYM
 import Mathlib.Tactic.Linarith
 

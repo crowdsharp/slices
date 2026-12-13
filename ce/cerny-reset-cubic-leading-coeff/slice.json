@@ -1,17 +1,17 @@
 {
   "slug": "cerny-reset-cubic-leading-coeff",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1/3",
-  "value_display": "0.33333 (1/3)",
-  "notes": "Proved the locked predicate at 1/3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "1/6",
+  "value_display": "0.16667 (1/6)",
+  "notes": "Simplified reusable proof from 969 to 958 lines (44514 to 44102 bytes). Refactors CrowdSharp record #57778 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2d4c6f3123b5ab68b1a2a2cae91414919da6c77be7d74b75b83ecdfe7e0fbf7f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "d2a4e5fbb69c9554c3b7c813cfd9c733a37b267005681e44f0f29a818ff1aa42",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.3333333333333333
+  "value_float": 0.16666666666666666
 }

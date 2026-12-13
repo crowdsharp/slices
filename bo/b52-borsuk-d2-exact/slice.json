@@ -1,17 +1,17 @@
 {
   "slug": "b52-borsuk-d2-exact",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 384 to 377 lines (17698 to 17439 bytes). Refactors CrowdSharp record #47610 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b716600d7085f53275ff8b3cd5e2216a6926aad630962283f51c43e156f4642d",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "cb0af4075991ac4a57f142977607f49e663a11b8f2ad6258e1a87b54b1af9976",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

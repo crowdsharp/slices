@@ -1,0 +1,16 @@
+{
+  "slug": "summit-egorychev-falikman-van-der-waerden",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Formalizes the permanent lower bound by the Gurvits capacity method (arXiv:0711.3496), including a regularized derivative stability argument and real-rooted capacity contraction. Reuses the verified row-product, iteration, and factorial-factor modules.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a00bfea44a65bd57d9d615eeecd497f0b6fd13567444b7bea4da0d2dbe8e16a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

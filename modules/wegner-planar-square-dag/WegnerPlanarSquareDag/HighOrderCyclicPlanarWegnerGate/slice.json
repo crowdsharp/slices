@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wegner-planar-square-dag-high-order-cyclic-planar-wegner-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Dispatches small graphs using the supplied injection and graphs of maximum degree two using the supplied five-color witness, then applies the supplied high-order residual case.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8407b5ef4c98ed3097a0fb0eb13be107031697c853590f9d808be8d4734b8b1a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

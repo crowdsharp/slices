@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-w10-hoeffding-n-vs-tail",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "128,225070349438518229027550983/1000000000000000000000000000000000",
+  "value_display": "(128, 225070349438518229027550983/1000000000000000000000000000000000)",
+  "notes": "Improves the published frontier point at n = 128 using an exact rational upper bound on the locked exponential. Verified locally at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5391e9a9c01deffd167ac273662b6b7599f307d3def564cfc14f28063fd95d14",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "128",
+  "y_exact": "225070349438518229027550983/1000000000000000000000000000000000"
+}

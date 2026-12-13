@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-turan-c4-vertex-edge",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31,13/25",
+  "value_display": "(31, 13/25)",
+  "notes": "Kernel-checked the orthogonal polarity graph of PG(2,5) on 31 vertices with 90 edges and at most one common neighbor per pair. The edge ratio is at least 13/25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aa4f7549296735bc035513d9ca4689b544199f4dd105ad0acd94d909f7fd56f7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "31",
+  "y_exact": "13/25"
+}

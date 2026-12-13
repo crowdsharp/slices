@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "3/2",
+  "value_display": "1.5 (3/2, via the list Shannon bound)",
+  "notes": "Formalized the Borodin–Kostochka–Woodall local bipartite bound and cut argument, obtaining floor(3 Delta/2) list edge colorability and the locked multiplier 3/2. Reuses the accepted ChubbyChaCha Galvin kernel coloring argument. Lean 4.36.0 --trust=0, standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0b5840b2b4b28667b7d8990e3a5ca8c65e5ba98c0fd38179e3e6524ac4cfcfff",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "a335bfe2edcea6eb1f1c80e3102ab51010a31b36552cf24433a947b87acafb63",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 1.5
 }

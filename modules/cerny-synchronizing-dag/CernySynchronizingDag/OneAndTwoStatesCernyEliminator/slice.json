@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cerny-synchronizing-dag-one-and-two-states-cerny-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37 LOC",
+  "value_display": "37 LOC (v4.36.0)",
+  "notes": "Checks the one-state case with the empty word and the two-state case by showing a synchronizing word must contain a noninjective letter, which identifies both states.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0d088dd0372e83c7a7a1fc4cd04d256521821eaa6649422a493176d98a9a5d55",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

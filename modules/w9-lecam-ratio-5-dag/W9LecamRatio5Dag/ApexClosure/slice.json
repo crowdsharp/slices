@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-lecam-ratio-5-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Combines the kernel-accepted Le Cam modules #5676, #5682, #5670, #5644 and checks definitional equality with the locked target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "81fe969e3b365200f9f203413eb75063194190122a3d1dc1a0bef2f8634aef64",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

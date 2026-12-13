@@ -1,17 +1,17 @@
 {
   "slug": "b31-brahmagupta-two-squares-count-100",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "43",
   "value_display": "43",
-  "notes": "Proved the locked predicate at 43 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 85 to 83 lines (4520 to 4456 bytes). Refactors CrowdSharp record #32382 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ef8833aa016f8075a0faaeb99456ea7fa0e6c0322b548d8c080902224660fe1c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "c0099e7e5741bbf487a2ddb6944b3507047a5c652588634db6b4bd979274d9cc",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 43.0
 }

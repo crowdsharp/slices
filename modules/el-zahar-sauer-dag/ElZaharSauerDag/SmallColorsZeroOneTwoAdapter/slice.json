@@ -1,0 +1,16 @@
+{
+  "slug": "mod-el-zahar-sauer-dag-small-colors-zero-one-two-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "97 LOC",
+  "value_display": "97 LOC (v4.36.0)",
+  "notes": "Ports the zero, one, and two-color cases from CrowdSharp record 55555. Equal odd closed-walk periods in the two factors prevent alternating two colors around the product walk. Standard Lean axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e811f367d5219f12cc5ca3323a7eaef327bd9d43f6c3f80801f51de2a53a2c57",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

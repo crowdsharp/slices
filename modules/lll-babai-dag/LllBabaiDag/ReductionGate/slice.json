@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lll-babai-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Combined the three locked adapters. Nonnegativity controls the projected norm bound and the top index is at most n - 1. Audited at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bcbfae56db5bcfbc0ce820966c2b8a008c8aba1eeda82b2a9428fd8f9e75b797",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

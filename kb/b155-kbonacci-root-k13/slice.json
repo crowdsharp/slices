@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k13",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1999877832711/1000000000000",
+  "value_display": "1.99988",
+  "notes": "Exact rational lower certificate for the k=13 polynomial. The rational value 1999877832711/1000000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d0fa60b6407e9ea3d6cb9e579455953c5d8991ba0b9c65358602c6b23c9016c4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.999877832711
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-magic-square-squares-dag-semi-magic-nine-distinct-squares-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Lean verifies Lee Sallows's nine distinct squares. All row and column sums equal 21609.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ef18d0f4edb9122465a5ab29197bae7b09b1b79da2f4db321d0000693d93e3a9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

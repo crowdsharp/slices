@@ -1,0 +1,16 @@
+{
+  "slug": "mod-woodall-dicut-dijoin-dag-three-plus-dicut-woodall-packing-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Convert the locked cut-size premise to the sub-DAG form. With a dicut, dispatch to the supplied cases of one, two, or at least three colors. Apply the supplied vacuity case when no dicut exists.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ac19368c901a3b21d945ee3b29f4aad0f45cbea9128f4c72469fb2c8ca6cf21",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tutte-5flow-dag-two-ternary-flows-to-four-flow-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Forms the conserved integer flow f+2g. The ternary bounds imply magnitude at most three, and simultaneous cancellation would force both inputs to vanish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ef92a7ad64848470a23802e5ec7e0cfcc274a5898c73983948b22eb0f5f72bea",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

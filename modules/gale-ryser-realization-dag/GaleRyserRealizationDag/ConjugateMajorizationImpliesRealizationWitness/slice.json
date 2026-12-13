@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gale-ryser-realization-dag-conjugate-majorization-implies-realization-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "234 LOC",
+  "value_display": "234 LOC (v4.36.0)",
+  "notes": "Starts with the Ferrers matrix and balances rows by moving a one from the first excess row to the first deficient row in a shared column. Each transfer preserves the binary entries, column sums, and all prefix inequalities, while strictly decreasing the total row excess.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb6b822d5f031577c32c1f5291a79d14bc0978736c8f87c2c53605f8f65db3bf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

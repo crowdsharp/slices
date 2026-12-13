@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n10-node1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/10",
+  "value_display": "0.9 (9/10)",
+  "notes": "Splits at the chosen node and applies Cauchy-Schwarz to each telescoping side, giving the exact Dirichlet trace coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c8a96e1ffe87c8ac43bfd75683a5f907ca70481df00b8efad78a41eef48182d7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9
+}

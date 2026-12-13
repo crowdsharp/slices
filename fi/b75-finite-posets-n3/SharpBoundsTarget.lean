@@ -1,6 +1,5 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Finset.Card
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

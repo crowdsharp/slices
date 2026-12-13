@@ -1,17 +1,7 @@
-import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.FieldSimp
 import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
 

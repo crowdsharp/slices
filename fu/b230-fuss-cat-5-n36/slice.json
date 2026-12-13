@@ -1,0 +1,17 @@
+{
+  "slug": "b230-fuss-cat-5-n36",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "671046009581505182229214389578781255",
+  "value_display": "6.7105e+35",
+  "notes": "Evaluates the exact 5-ary Fuss-Catalan number at n=36 via choose(5n,n)/(4n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9bf237d433c807cf80624a4c8f3b069af6f7026010882686078a6a183c4af8f4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.710460095815051e+35
+}

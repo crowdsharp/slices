@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n18-node17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17/18",
+  "value_display": "0.94444 (17/18)",
+  "notes": "Splits the edge energy at node 17 and applies Cauchy-Schwarz on both intervals to certify the Dirichlet trace constant 17/18.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d61af3a7b2cf4f8357b65a5f43edde4a83fe9f5c7b2cb892ae5bea732e4f4e1e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9444444444444444
+}

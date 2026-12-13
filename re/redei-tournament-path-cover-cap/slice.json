@@ -1,17 +1,17 @@
 {
   "slug": "redei-tournament-path-cover-cap",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 117 to 115 lines (4796 to 4727 bytes). Refactors CrowdSharp record #30689 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "24c91b782126e5477deae2d0b56cc185bed19a79948403f2c6961eba2c73a0db",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "1e8d0c75928ca790bb9f50b38f4e5760397d38f7f47ed77d6dd0875d6267b587",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

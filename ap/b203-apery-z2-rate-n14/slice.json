@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1471/476",
+  "value_display": "3.09034 (1471/476)",
+  "notes": "Certifies a_14 = 10567623342519 and 2^1471 <= a_14^34, giving the exact rational lower bound 1471/476 for log2(a_14)/14.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8a920feea4cf2adb242827e29e1265d901772eff3f7df79fc6ecd049fc0c7f46",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0903361344537816
+}

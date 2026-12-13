@@ -1,0 +1,16 @@
+{
+  "slug": "mod-benjamini-hochberg-dag-zeroed-coordinate-dominance-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "47 LOC",
+  "value_display": "47 LOC (v4.36.0)",
+  "notes": "The updated coordinate passes the first nonnegative threshold. Every formerly eligible coordinate remains eligible, and every tested rejection count lies in the finite index interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f333a00a0532d102a306bde83389bd2e893b4e6b538c390c6bdc9cc19bba517",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,17 @@
 {
   "slug": "bretagnolle-huber-kl-at-tv-nine-tenths",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/br/bretagnolle-huber-kl-at-tv-nine-tenths",
-  "value_exact": "166073119/100000000",
-  "value_display": "1.66073 (166073119/100000000)",
-  "notes": "Proved the locked predicate at 166073119/100000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "reference_url": "",
+  "value_exact": "415182801705412727/250000000000000000",
+  "value_display": "1.660731206821650908",
+  "notes": "Simplified reusable proof from 108 to 103 lines (4699 to 4541 bytes). Refactors CrowdSharp record #48767 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bb1e68c95bf8b4941f29345808f8351f4cbf0810e729d48436e9451975d2196a",
-  "recorded_date": "2026-12-10",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "9383c52eeb3502d0f558cb27a8c5b81128954c3ae48c91d7e26aa331ebce4051",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.6607312068216509
 }

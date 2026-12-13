@@ -1,8 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000

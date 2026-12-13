@@ -1,10 +1,4 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Order.Ring.Abs
 
 set_option maxHeartbeats 400000
 

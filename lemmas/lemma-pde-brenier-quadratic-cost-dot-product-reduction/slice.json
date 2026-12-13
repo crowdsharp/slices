@@ -1,16 +1,16 @@
 {
   "slug": "lemma-pde-brenier-quadratic-cost-dot-product-reduction",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 55 to 52 lines (2516 to 2425 bytes). Refactors CrowdSharp record #5826 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7397c8b5408174e8d2c754cf75df9ecca521f8e844cbe753b72db829b19d72a8",
+  "proof_sha256": "960f3777f0f58af11f78b41c8158b0e8c00f772e5ed9ebb5ba32cb53fd2e5e07",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

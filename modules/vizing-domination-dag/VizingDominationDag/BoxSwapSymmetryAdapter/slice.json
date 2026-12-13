@@ -1,0 +1,16 @@
+{
+  "slug": "mod-vizing-domination-dag-box-swap-symmetry-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Exchanges the two coordinate domination alternatives and uses injectivity of pair swapping to preserve cardinality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5e5bf6738ef3886f19463db3e8871430da080fa0a99cc25a5d751c9c88d54639",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

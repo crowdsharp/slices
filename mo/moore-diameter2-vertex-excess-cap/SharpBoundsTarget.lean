@@ -1,10 +1,6 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Union
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
@@ -78,7 +74,7 @@ theorem target_bound : MooreDiameter2VertexExcessCapBound (1) := by
   intro n d adj hn _ hSym hdeg hdist
   have h := moore_bound n d adj hn hSym hdeg hdist
   have hr : (n : ℝ) ≤ (d : ℝ)^2 + 1 := by exact_mod_cast h
-  linarith only [hr]
+  exact sub_le_iff_le_add.mpr (by simpa only [add_comm] using hr)
 
 end SharpBounds
 

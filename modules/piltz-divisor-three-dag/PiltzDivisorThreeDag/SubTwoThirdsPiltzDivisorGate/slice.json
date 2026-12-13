@@ -1,0 +1,16 @@
+{
+  "slug": "mod-piltz-divisor-three-dag-sub-two-thirds-piltz-divisor-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Splits the exponent range at ε=1/3 and carries the coefficients and estimate from the applicable locked hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "741f5d53420fef826b256b1d1dc094e81adbb3ef4dcccc4a3a9a3f43e03bfc08",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

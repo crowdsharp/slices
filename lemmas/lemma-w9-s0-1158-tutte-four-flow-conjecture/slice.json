@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1158-tutte-four-flow-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3256 to 3135 bytes). Refactors CrowdSharp record #5610 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d548ef57b56ef0b5a13fedb954546b4d3d6e78a6e7b81708ef75c3f3f77a72f9",
+  "proof_sha256": "8e5c3a03d4b1bad480659bd3bfbd19b07b6e43b35ec9cc30372b2fae9f1b559a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

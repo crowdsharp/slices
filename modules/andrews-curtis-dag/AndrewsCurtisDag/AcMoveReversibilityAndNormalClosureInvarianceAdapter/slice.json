@@ -1,0 +1,16 @@
+{
+  "slug": "mod-andrews-curtis-dag-ac-move-reversibility-and-normal-closure-invariance-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "76 LOC",
+  "value_display": "76 LOC (v4.36.0)",
+  "notes": "Inversion is self-inverse. A right multiplication reverses by inverting the other relator, right-multiplying, and restoring that relator. Conjugation reverses by the inverse conjugator. Every primitive move is contained in the original normal closure, and the reverse path supplies the opposite inclusion.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5039ab28084fc895b9d3cd78d010a7b273698080865ae2201077a0950fb44819",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

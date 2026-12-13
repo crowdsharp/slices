@@ -1,0 +1,16 @@
+{
+  "slug": "mod-splay-dynamic-opt-dag-full-grid-arborally-satisfied-small-dim-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "The full grid is arborally satisfied by taking a mixed corner of each rectangle. The constant full-grid online policy meets the bound when either dimension is at most two.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4594c5cf07679a49ad0ff0ea1dd5c294c74ab3f84ce96733edef1ef1465c4586",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

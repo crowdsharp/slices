@@ -1,0 +1,16 @@
+{
+  "slug": "mod-welch-frame-coherence-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Uses the Gram–frame identity and the diagonal trace lower bound to instantiate the off-diagonal extraction witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b6d1e71acc1c9d090c0a9a012106bc0308efbce75571ad2f5c1ef04a5dcbcc22",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

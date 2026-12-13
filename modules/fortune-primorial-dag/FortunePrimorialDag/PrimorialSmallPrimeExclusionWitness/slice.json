@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fortune-primorial-dag-primorial-small-prime-exclusion-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Every prime q≤p divides the primorial and cannot divide the prime offset sum. Applying this to the least prime factor of m gives p<m.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d0ff861fc14faca637de97daf88d0d6521030933ea181a1cd43195a90e3b96d8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

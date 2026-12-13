@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mirsky-erdos-szekeres-dag-erdos-szekeres-monotone-subsequence-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "90 LOC",
+  "value_display": "90 LOC (v4.36.0)",
+  "notes": "Adapts the verified Mirsky rank coloring from record #4983 to increasing and decreasing index-value orders. The finite product pigeonhole theorem forces an ordered pair sharing both colors, which contradicts injectivity of the values.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa78fca8caa171ec56da4949bd7aa6a6eea75ea0fc713a2fc18b0dc4a824ef89",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

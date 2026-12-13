@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-wallis-truncation-order-vs-pi-half-rational-lower-bound",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2,64/45",
+  "value_display": "(2, 64/45)",
+  "notes": "Exact 2-factor product 64/45 and reusable strict bounds around π/2 for every positive truncation. Verified on Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "303cd8ae8bfd771bdf09c761ac28fcad21a20baf66cba0f99bf33b3d33419782",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "2",
+  "y_exact": "64/45"
+}

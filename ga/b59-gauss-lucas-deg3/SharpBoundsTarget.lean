@@ -1,16 +1,8 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Analysis.Complex.Polynomial.GaussLucas
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Complex.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -42,11 +34,9 @@ theorem target_bound : target_pred (1) := by
   have hd : P.natDegree = 3 := by
     simp only [P, Polynomial.natDegree_mul (mul_ne_zero h1 h2) h3,
       Polynomial.natDegree_mul h1 h2, Polynomial.natDegree_X_sub_C]
-  have hd0 : 0 < P.degree := Polynomial.natDegree_pos_iff_degree_pos.mp (by rw [hd]; decide)
-  have hdne : P.derivative ≠ 0 := by
-    intro he
-    have h0 := Polynomial.derivative_eq_zero.mp he
-    omega
+  have hdeg : 0 < P.natDegree := by rw [hd]; decide
+  have hd0 := Polynomial.natDegree_pos_iff_degree_pos.mp hdeg
+  have hdne := Polynomial.derivative_ne_zero.mpr (ne_of_gt hdeg)
   have hEval : P.derivative.eval w = 0 := by
     simp only [P, Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
       Polynomial.derivative_C, sub_zero, one_mul, mul_one, Polynomial.eval_add,

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pte-ideal-powers-dag-affine-shift-scale-pte-invariance-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49 LOC",
+  "value_display": "49 LOC (v4.36.0)",
+  "notes": "Expands the transformed sums by the binomial theorem. Lower powers cancel, and at the top exponent nonzero m^n preserves the unequal sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da331ebb1c0e22f10b68bc190dfca63194f9e23c454d0881b80d1fb2564761e5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w9-bhatia-davis-skew-var-2-12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24",
+  "value_display": "24",
+  "notes": "Sums the secant-line bound on x^2 over [-2, 12] to certify the exact variance cap 24.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a8c8c8c365f891f560c0c339b1ed8c4c8e231765f2fc59564e8812764cd990ec",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 24.0
+}

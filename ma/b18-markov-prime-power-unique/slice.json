@@ -1,0 +1,17 @@
+{
+  "slug": "b18-markov-prime-power-unique",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Adapts Tyler B. Hughes's Apache-2.0 prime-power unicity proof (mathdiscoveries/markov-unicity at eb10afeca120429bfac8472602568df59680e027). The locked finset bound follows from unicity of the normalized ordered pair. Verified locally at Lean 4.36.0, trust 0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f2b7fa0c82a85b390afc02a91b61a9464ccd40c93c83e28de95c7fe34d510301",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

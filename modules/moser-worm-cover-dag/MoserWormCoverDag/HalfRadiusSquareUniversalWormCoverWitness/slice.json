@@ -1,0 +1,16 @@
+{
+  "slug": "mod-moser-worm-cover-dag-half-radius-square-universal-worm-cover-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "68 LOC",
+  "value_display": "68 LOC (v4.36.0)",
+  "notes": "Telescopes coordinate differences along each worm, bounds each coordinate diameter by the worm length, and translates the coordinate minima into the unit square.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e8bbd8e83e5eb5c49c90475b195c955c6de52f993eccffc15c1428654868399b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

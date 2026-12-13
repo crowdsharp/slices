@@ -1,17 +1,17 @@
 {
   "slug": "b44-imaginary-quadratic-class-gt1-disc-le-100",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "23",
   "value_display": "23",
-  "notes": "Kernel-certified lower count using 23 explicit discriminants in the locked filter. Each squarefreeness and residue condition is checked individually.",
+  "notes": "Simplified reusable proof from 84 to 83 lines (5375 to 5333 bytes). Refactors CrowdSharp record #47235 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f593b65ea03f9782d7e02e37248df1e6dcabe8c6e96d632e7451f9ea1cd0d813",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "37c983e6beaaeedfc980cdc61f67aff8545f42875b63ba509560d1e089fb45e5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 23.0
 }

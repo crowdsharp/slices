@@ -1,0 +1,17 @@
+{
+  "slug": "w9-polyak-gradient-contraction-6-17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "121/529",
+  "value_display": "0.22873 (121/529)",
+  "notes": "Expands the squared gradient step and substitutes the locked co-coercivity estimate at the optimal step to prove the exact squared contraction factor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d85a13e67e428b9027ffee41a1751881e941729d677f1e64b72bd230b459adc8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.22873345935727787
+}

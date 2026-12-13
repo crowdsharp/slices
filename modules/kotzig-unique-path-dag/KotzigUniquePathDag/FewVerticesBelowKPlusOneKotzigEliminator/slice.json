@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kotzig-unique-path-dag-few-vertices-below-k-plus-one-kotzig-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "A pair of distinct endpoints supplies a path from the singleton path finset. Its injectivity forces k+1 <= n by Fintype.card_le_of_injective, contradicting n <= k.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "61c076af7f3e614b3d866ad0867df90e42d8005e91bd9e5dacec6d2f14028bb8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

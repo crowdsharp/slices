@@ -1,8 +1,6 @@
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

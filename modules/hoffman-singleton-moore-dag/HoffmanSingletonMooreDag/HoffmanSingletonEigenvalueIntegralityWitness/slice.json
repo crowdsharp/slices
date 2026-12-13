@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hoffman-singleton-moore-dag-hoffman-singleton-eigenvalue-integrality-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "78 LOC",
+  "value_display": "78 LOC (v4.36.0)",
+  "notes": "Apart from degree two, the trace equation expresses the eigenvalue discriminant square root as a rational. Mathlib forces an integer square root, and the verified divisor-of-fifteen argument classifies its degree.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dc7d52afd1bb5a52de5392d238a8920fb5d3514855969ee91fa715d65d7f2073",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

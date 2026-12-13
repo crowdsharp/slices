@@ -1,17 +1,17 @@
 {
   "slug": "b40-bv-l1-discrepancy-x100-q10",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "139/12",
   "value_display": "11.58333 (139/12)",
-  "notes": "Proved the locked predicate at 139/12 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 77 to 73 lines (4633 to 4474 bytes). Refactors CrowdSharp record #30218 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a3840a76ab367366245d26d033876b530e5c9a3467d9781cc6491083469fbe09",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "952f105cdc5a27ed1295ed4affcd25fff51e606f27d37892bf6cd86e26cc70e3",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 11.583333333333334
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "w8-pick-primitive-triangle-area",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Certifies the locked coefficient 1/2, with actual lattice determinant lower bound and a unit triangle attaining equality included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f1f9e63f2c061cd3c6c0b545ca5ae1067ce1c446e5e1df883ebd88c945e31f1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

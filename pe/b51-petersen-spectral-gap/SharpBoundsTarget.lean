@@ -6,10 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Nat.Bitwise
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
@@ -72,9 +69,8 @@ theorem target_bound : target_pred (2) := by
       rw [hN, hT, hA] <;> dsimp only [C] <;> ring
     have h : 0 ≤ A - C * N + (1 / 5 : ℝ) * T ^ 2 := certificate.symm ▸ (by positivity)
     change T = 0 at hmean
-    rw [hmean] at h
-    change C * N ≤ A
-    linarith only [h]
+    simp only [hmean, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, add_zero] at h
+    exact sub_nonneg.mp h
 
 end SharpBounds
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-paz-matrix-length-dag-quadratic-dim-minus-one-paz-ceiling-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "90 LOC",
+  "value_display": "90 LOC (v4.36.0)",
+  "notes": "Reuses the verified one-step stabilization argument from #8270. Until stabilization, each extra word length strictly increases the span dimension, starting from the identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f5ef011938fb7544e380a3feb8c1269e78ff115aad1b1967dde459f9c3269189",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

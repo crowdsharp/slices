@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-zmod-energy-n12-dag-zero-shift-l2-floor-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Isolate the zero residue, apply finite Cauchy–Schwarz to the other 11 masses, and expand the resulting quadratic around the half-mass endpoint.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c0db53cc534e5c6405dc92c8a01446378c9ccfb785b57c0ce8c972e621094f3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

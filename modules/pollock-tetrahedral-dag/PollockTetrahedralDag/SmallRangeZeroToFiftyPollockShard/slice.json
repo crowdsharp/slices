@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pollock-tetrahedral-dag-small-range-zero-to-fifty-pollock-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "59 LOC",
+  "value_display": "59 LOC (v4.36.0)",
+  "notes": "Gives an explicit five-term witness for each natural number 0 through 50. Every equality is reduced directly by the Lean kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bdff5cdd0f7e4da3db3d64c196886ac62e54ec154a1d11aa4d719005587393ec",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

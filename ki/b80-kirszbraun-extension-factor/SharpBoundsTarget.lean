@@ -1,11 +1,4 @@
-import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.Zorn
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

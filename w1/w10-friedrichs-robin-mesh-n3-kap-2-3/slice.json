@@ -1,0 +1,17 @@
+{
+  "slug": "w10-friedrichs-robin-mesh-n3-kap-2-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/2",
+  "value_display": "4.5 (9/2)",
+  "notes": "Completing squares gives the exact trace constant 9/2 for 3 cells and Robin stiffness 2/3. Equality occurs for u(j)=j+3/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "36b37690e9d4658aa49d8cbe4d6897b4eb262031ee0ecba0780cd16e52d3bce8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.5
+}

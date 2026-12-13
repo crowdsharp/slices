@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brualdi-rainbow-trees-dag-color-matching-bijection-edge-count-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56 LOC",
+  "value_display": "56 LOC (v4.36.0)",
+  "notes": "Pair each vertex with its unique partner of the fixed color. The ordered color edges times Bool are in bijection with the vertices by choosing either endpoint, giving exactly m color edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bd803b084f18f926e67b1e774af17ad4f3c2a536d062b39d0a3b479c829c2422",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

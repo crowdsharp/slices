@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-shamir-general-to-2of3-secrecy",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Simplified reusable proof from 56 to 44 lines (2547 to 2104 bytes). Refactors CrowdSharp record #10815 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "195d0b2448f896ae532e070633a74813bab081d641918d251bca0a816b5bf99d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

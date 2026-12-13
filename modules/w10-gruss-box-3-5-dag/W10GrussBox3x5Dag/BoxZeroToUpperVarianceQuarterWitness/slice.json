@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-gruss-box-3-5-dag-box-zero-to-upper-variance-quarter-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Expands the weighted variance into the second moment and squared mean, then bounds the second moment using the interval condition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cab250d36add4fcfc371bcc7cdf478846ec37d33d5778ae68d6e4b3469ecd2c2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-odd-weird-numbers-dag-prime-power-deficient-not-weird-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Indexes the proper divisors of p^k by exponents j<k. A geometric-sum induction using 2 <= p shows their sum is strictly less than p^k, ruling out abundance.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71a7367232c89d29b35aac39e97adce0b2d10f496d2794318301a549aecb42f7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

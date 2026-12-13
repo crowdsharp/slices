@@ -1,0 +1,16 @@
+{
+  "slug": "mod-siegel-zeros-dag-induced-to-primitive-strip-zeros-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "36 LOC",
+  "value_display": "36 LOC (v4.36.0)",
+  "notes": "Uses Mathlib's conductor and changeLevel formula. Euler correction factors have 1 minus a term of norm strictly below one since Re(s)>0, so a strip zero must lift to the inducing primitive character.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b198e41ca5c53e98863c1b3341481a38c37d8dd3becdc14947b07fc7c31d0d79",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -5,11 +5,8 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under tt/ttc-strict-core-cardinality-exact/ (exclude .lake/) -/
 
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Basic.Real.Basic
-import Mathlib.Order.WellFounded
 import Mathlib.Data.Fintype.Powerset
 
 open scoped Classical

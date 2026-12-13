@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-lecam-ratio-4-dag-pointwise-triangular-quotient-from-linear-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Uses the positive sum of the weights to clear the denominator, then multiplies the likelihood envelope by the nonnegative absolute difference.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "420341e79b8985d9137f1cce1fcc4106d252db0edf03634c5628bdf5851d9b19",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

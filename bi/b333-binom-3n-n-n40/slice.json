@@ -1,0 +1,17 @@
+{
+  "slug": "b333-binom-3n-n-n40",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "114556848244965165743109806892471",
+  "value_display": "1.1456e+32",
+  "notes": "The kernel certifies the exact integer bound 114556848244965165743109806892471 using the descending factorial formula for choose(120, 40).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e9a287097daaa04404e11a53e38b07c6e470f5d7ab85a3d836015c34fabacba",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.1455684824496516e+32
+}

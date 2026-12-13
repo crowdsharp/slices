@@ -1,0 +1,17 @@
+{
+  "slug": "b250-johnson-k3-edges-n48",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1167480",
+  "value_display": "1167480",
+  "notes": "The kernel certifies the exact integer bound 1167480 using the descending factorial formula for choose(48, 3).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1578b849193d388a990f22a5a3d0529e0404a805cd17589b58b3b117026e9420",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1167480.0
+}

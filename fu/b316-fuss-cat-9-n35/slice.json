@@ -1,0 +1,17 @@
+{
+  "slug": "b316-fuss-cat-9-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "133626235188620121035466495582405532944088191",
+  "value_display": "1.3363e+44",
+  "notes": "Evaluates the exact nine-ary Fuss-Catalan number at n=35 using choose(9n,n)/(8n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6eb369796679640f98457cffd6c43245b194a55c4ab5841aa55ae0470bc57022",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.3362623518862012e+44
+}

@@ -1,9 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 open Classical
 
@@ -48,7 +43,9 @@ private theorem cutBound1 : cutLog 1 ≤ (56401331/62500000:ℝ) * (1:ℝ) := by
   norm_num [cutLog, show cut 1 = ∅ by decide]
 
 
-set_option maxRecDepth 4500 in
+section PrimeProductBounds
+set_option maxRecDepth 4500
+
 private theorem cutBound2 : cutLog 2 ≤ (56401331/62500000:ℝ)*2 := by
   rw [cutLog_eq,show (∏ p ∈ cut 2, p) = 2 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (0:ℝ))
@@ -64,7 +61,6 @@ private theorem cutBound2 : cutLog 2 ≤ (56401331/62500000:ℝ)*2 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound3 : cutLog 4 ≤ (56401331/62500000:ℝ)*3 := by
   rw [cutLog_eq,show (∏ p ∈ cut 4, p) = 6 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (1/5:ℝ))
@@ -80,7 +76,6 @@ private theorem cutBound3 : cutLog 4 ≤ (56401331/62500000:ℝ)*3 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound5 : cutLog 6 ≤ (56401331/62500000:ℝ)*5 := by
   rw [cutLog_eq,show (∏ p ∈ cut 6, p) = 30 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (7/23:ℝ))
@@ -96,7 +91,6 @@ private theorem cutBound5 : cutLog 6 ≤ (56401331/62500000:ℝ)*5 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound7 : cutLog 10 ≤ (56401331/62500000:ℝ)*7 := by
   rw [cutLog_eq,show (∏ p ∈ cut 10, p) = 210 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (41/169:ℝ))
@@ -112,7 +106,6 @@ private theorem cutBound7 : cutLog 10 ≤ (56401331/62500000:ℝ)*7 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound11 : cutLog 12 ≤ (56401331/62500000:ℝ)*11 := by
   rw [cutLog_eq,show (∏ p ∈ cut 12, p) = 2310 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (131/2179:ℝ))
@@ -128,7 +121,6 @@ private theorem cutBound11 : cutLog 12 ≤ (56401331/62500000:ℝ)*11 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound13 : cutLog 16 ≤ (56401331/62500000:ℝ)*13 := by
   rw [cutLog_eq,show (∏ p ∈ cut 16, p) = 30030 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (6823/23207:ℝ))
@@ -144,7 +136,6 @@ private theorem cutBound13 : cutLog 16 ≤ (56401331/62500000:ℝ)*13 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound17 : cutLog 18 ≤ (56401331/62500000:ℝ)*17 := by
   rw [cutLog_eq,show (∏ p ∈ cut 18, p) = 510510 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (124183/386327:ℝ))
@@ -160,7 +151,6 @@ private theorem cutBound17 : cutLog 18 ≤ (56401331/62500000:ℝ)*17 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound19 : cutLog 22 ≤ (56401331/62500000:ℝ)*19 := by
   rw [cutLog_eq,show (∏ p ∈ cut 22, p) = 9699690 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (655541/9044149:ℝ))
@@ -176,7 +166,6 @@ private theorem cutBound19 : cutLog 22 ≤ (56401331/62500000:ℝ)*19 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound23 : cutLog 28 ≤ (56401331/62500000:ℝ)*23 := by
   rw [cutLog_eq,show (∏ p ∈ cut 28, p) = 223092870 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (44437571/178655299:ℝ))
@@ -192,7 +181,6 @@ private theorem cutBound23 : cutLog 28 ≤ (56401331/62500000:ℝ)*23 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound29 : cutLog 30 ≤ (56401331/62500000:ℝ)*29 := by
   rw [cutLog_eq,show (∏ p ∈ cut 30, p) = 6469693230 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (1087362967/5382330263:ℝ))
@@ -208,7 +196,6 @@ private theorem cutBound29 : cutLog 30 ≤ (56401331/62500000:ℝ)*29 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound31 : cutLog 36 ≤ (56401331/62500000:ℝ)*31 := by
   rw [cutLog_eq,show (∏ p ∈ cut 36, p) = 200560490130 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (31560768329/168999721801:ℝ))
@@ -224,7 +211,6 @@ private theorem cutBound31 : cutLog 36 ≤ (56401331/62500000:ℝ)*31 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound37 : cutLog 40 ≤ (56401331/62500000:ℝ)*37 := by
   rw [cutLog_eq,show (∏ p ∈ cut 40, p) = 7420738134810 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (94459113241/369337020185:ℝ))
@@ -240,7 +226,6 @@ private theorem cutBound37 : cutLog 40 ≤ (56401331/62500000:ℝ)*37 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound41 : cutLog 42 ≤ (56401331/62500000:ℝ)*41 := by
   rw [cutLog_eq,show (∏ p ∈ cut 42, p) = 304250263527210 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (2780186379/71499663115:ℝ))
@@ -256,7 +241,6 @@ private theorem cutBound41 : cutLog 42 ≤ (56401331/62500000:ℝ)*41 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound43 : cutLog 46 ≤ (56401331/62500000:ℝ)*43 := by
   rw [cutLog_eq,show (∏ p ∈ cut 46, p) = 13082761331670030 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (62188142043/337066048987:ℝ))
@@ -272,7 +256,6 @@ private theorem cutBound43 : cutLog 46 ≤ (56401331/62500000:ℝ)*43 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound47 : cutLog 52 ≤ (56401331/62500000:ℝ)*47 := by
   rw [cutLog_eq,show (∏ p ∈ cut 52, p) = 614889782588491410 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (9162194797/284040101741:ℝ))
@@ -288,7 +271,6 @@ private theorem cutBound47 : cutLog 52 ≤ (56401331/62500000:ℝ)*47 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound53 : cutLog 58 ≤ (56401331/62500000:ℝ)*53 := by
   rw [cutLog_eq,show (∏ p ∈ cut 58, p) = 32589158477190044730 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (210738396697/760494210585:ℝ))
@@ -304,7 +286,6 @@ private theorem cutBound53 : cutLog 58 ≤ (56401331/62500000:ℝ)*53 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound59 : cutLog 60 ≤ (56401331/62500000:ℝ)*59 := by
   rw [cutLog_eq,show (∏ p ∈ cut 60, p) = 1922760350154212639070 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (172799622975/722555436863:ℝ))
@@ -320,7 +301,6 @@ private theorem cutBound59 : cutLog 60 ≤ (56401331/62500000:ℝ)*59 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound61 : cutLog 66 ≤ (56401331/62500000:ℝ)*61 := by
   rw [cutLog_eq,show (∏ p ∈ cut 66, p) = 117288381359406970983270 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (18976842345/87696319081:ℝ))
@@ -336,7 +316,6 @@ private theorem cutBound61 : cutLog 66 ≤ (56401331/62500000:ℝ)*61 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound67 : cutLog 70 ≤ (56401331/62500000:ℝ)*67 := by
   rw [cutLog_eq,show (∏ p ∈ cut 70, p) = 7858321551080267055879090 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (171815956527/721571770415:ℝ))
@@ -352,7 +331,6 @@ private theorem cutBound67 : cutLog 70 ≤ (56401331/62500000:ℝ)*67 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound71 : cutLog 72 ≤ (56401331/62500000:ℝ)*71 := by
   rw [cutLog_eq,show (∏ p ∈ cut 72, p) = 557940830126698960967415390 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (220673097845/770428911733:ℝ))
@@ -368,7 +346,6 @@ private theorem cutBound71 : cutLog 72 ≤ (56401331/62500000:ℝ)*71 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound73 : cutLog 78 ≤ (56401331/62500000:ℝ)*73 := by
   rw [cutLog_eq,show (∏ p ∈ cut 78, p) = 40729680599249024150621323470 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (7741025475/557496839363:ℝ))
@@ -384,7 +361,6 @@ private theorem cutBound73 : cutLog 78 ≤ (56401331/62500000:ℝ)*73 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound79 : cutLog 82 ≤ (56401331/62500000:ℝ)*79 := by
   rw [cutLog_eq,show (∏ p ∈ cut 82, p) = 3217644767340672907899084554130 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (1155934965/9745869557:ℝ))
@@ -400,7 +376,6 @@ private theorem cutBound79 : cutLog 82 ≤ (56401331/62500000:ℝ)*79 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound83 : cutLog 88 ≤ (56401331/62500000:ℝ)*83 := by
   rw [cutLog_eq,show (∏ p ∈ cut 88, p) = 267064515689275851355624017992790 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (177546980719/727302794607:ℝ))
@@ -416,7 +391,6 @@ private theorem cutBound83 : cutLog 88 ≤ (56401331/62500000:ℝ)*83 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound89 : cutLog 96 ≤ (56401331/62500000:ℝ)*89 := by
   rw [cutLog_eq,show (∏ p ∈ cut 96, p) = 23768741896345550770650537601358310 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (39698772759/589454586647:ℝ))
@@ -432,7 +406,6 @@ private theorem cutBound89 : cutLog 96 ≤ (56401331/62500000:ℝ)*89 := by
   linarith only [h2, hratio, hb]
 
 
-set_option maxRecDepth 4500 in
 private theorem cutBound97 : cutLog 100 ≤ (56401331/62500000:ℝ)*97 := by
   rw [cutLog_eq,show (∏ p ∈ cut 100, p) = 2305567963945518424753102147331756070 by decide]
   have hratio := Real.log_div_le_sum_range_add (x := (201902373231/751658187119:ℝ))
@@ -446,6 +419,8 @@ private theorem cutBound97 : cutLog 100 ≤ (56401331/62500000:ℝ)*97 := by
   have h2 := logTwoUpper
   norm_num at h2 ⊢
   linarith only [h2, hratio, hb]
+
+end PrimeProductBounds
 
 
 theorem target_bound : target_pred (56401331/62500000) := by

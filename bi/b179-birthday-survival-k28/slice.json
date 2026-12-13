@@ -1,0 +1,17 @@
+{
+  "slug": "b179-birthday-survival-k28",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33618922707494384720056420118393660334605373667236517238336913408/97294281293019477268418786019347361812163628014324665069580078125",
+  "value_display": "0.34554",
+  "notes": "Exact no-collision product for 28 draws from 365 days. The finite product evaluates to the submitted rational by a certified recurrence, with no rounding. Lean 4.36.0 standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "20bf97b0766240c67448a14531c980d4e26c143f025471588ddcda5d202702cd",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.3455385276576006
+}

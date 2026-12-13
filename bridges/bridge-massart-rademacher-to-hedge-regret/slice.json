@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-massart-rademacher-to-hedge-regret",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Simplified reusable proof from 47 to 41 lines (1784 to 1572 bytes). Refactors CrowdSharp record #6103 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "638576525f235a2584ed724c881782fa78df37ea2bcf79b3da03666705010150",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
+}

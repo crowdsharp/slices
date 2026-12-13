@@ -5,10 +5,11 @@
    Submit Proof:     POST /api/summits/submit (JSON `summit_id`: `summit-courant-fischer-weyl-perturbation`, single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under summits/summit-courant-fischer-weyl-perturbation/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 open scoped Classical
 
@@ -39,77 +40,49 @@ def target_conjecture : Prop :=
      (∑ i : Fin n, ∑ j : Fin n, v i * A i j * v j)| ≤ M ∧
     |(∑ i : Fin n, ∑ j : Fin n, v i * A i j * v j)| ≤ R
 
-/- @donor: symmetric-matrix-row-quadratic | An absolute row-sum bound controls unit-vector quadratic forms for symmetric matrices. -/
-theorem matrix_row_quadratic {n : ℕ} (A : Fin n → Fin n → ℝ) (v : Fin n → ℝ) (R : ℝ)
-    (hA : ∀ i j, A i j = A j i) (hv : ∑ i, (v i)^2 = 1)
-    (hR : ∀ i, ∑ j, |A i j| ≤ R) :
-    |∑ i, ∑ j, v i*A i j*v j| ≤ R := by
-  have hterm (i j : Fin n) : |v i*A i j*v j| ≤ |A i j| * ((v i)^2+(v j)^2)/2 := by
-    have h := sq_nonneg (|v i| - |v j|)
-    simp only [sub_sq, sq_abs] at h
-    simp only [abs_mul]
-    have hh : |v i| * |v j| ≤ ((v i)^2+(v j)^2)/2 := by linarith only [h]
-    calc
-      _ = |A i j| * (|v i| * |v j|) := by ring
-      _ ≤ _ := by
-        rw [mul_div_assoc]
-        exact mul_le_mul_of_nonneg_left hh (abs_nonneg _)
-  let Q := ∑ i : Fin n, ∑ j : Fin n, |A i j| * (v i)^2
-  have hQ : Q ≤ R := by
-    have h (i : Fin n) : (∑ j : Fin n, |A i j| * (v i)^2) ≤ R*(v i)^2 := by
-      rw [← Finset.sum_mul]
-      exact mul_le_mul_of_nonneg_right (hR i) (sq_nonneg _)
-    calc
-      _ ≤ ∑ i : Fin n, R*(v i)^2 := Finset.sum_le_sum fun i _ => h i
-      _ = _ := by rw [← Finset.mul_sum,hv,mul_one]
-  have hflip : (∑ i : Fin n, ∑ j : Fin n, |A i j| * (v j)^2) = Q := by
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [hA j i]
-  calc
-    _ ≤ ∑ i : Fin n, |∑ j : Fin n, v i*A i j*v j| :=
-      Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ i : Fin n, ∑ j : Fin n, |v i*A i j*v j| :=
-      Finset.sum_le_sum fun _ _ => Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ i : Fin n, ∑ j : Fin n, |A i j| * ((v i)^2+(v j)^2)/2 :=
-      Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
-    _ = ((∑ i : Fin n, ∑ j : Fin n, |A i j| * ((v i)^2+(v j)^2))/2) := by
-      simp only [Finset.sum_div]
-    _ = Q := by
-      simp only [mul_add, Finset.sum_add_distrib]
-      change (Q + (∑ i : Fin n, ∑ j : Fin n, |A i j| * (v j)^2))/2=Q
-      rw [hflip]
-      ring
-    _ ≤ _ := hQ
-
-example : |∑ i : Fin 1, ∑ j : Fin 1, (1:ℝ)*1*1| ≤ 1 :=
-  matrix_row_quadratic (fun _ _ : Fin 1 => 1) (fun _ => 1) 1
-    (by simp) (by simp) (by simp)
-
-/- @end_donor -/
-
 theorem target_theorem : target_conjecture := by
-  intro n A E u v M R hn hM hR hsym hu hv hup hvp he hr
-  let Q := fun (T : Fin n → Fin n → ℝ) (x : Fin n → ℝ) => ∑ i, ∑ j, x i*T i j*x j
-  have hsplit (x : Fin n → ℝ) : (∑ i, ∑ j, x i*(A i j+E i j)*x j) = Q A x + Q E x := by
-    simp [Q, mul_add, add_mul, Finset.sum_add_distrib]
-  have h₁ := hup v hv
-  have h₂ := hvp u hu
-  have hm₁ := abs_le.mp (he u hu)
-  have hm₂ := abs_le.mp (he v hv)
-  rw [hsplit,hsplit] at h₁
-  change Q A u ≤ Q A v at h₂
-  change -M ≤ Q E u ∧ Q E u ≤ M at hm₁
-  change -M ≤ Q E v ∧ Q E v ≤ M at hm₂
+  intro n A E u v M R hn hM hR hsym hu hv hu_max hv_max hE hrows
+  have hadd (x : Fin n → ℝ) :
+      (∑ i, ∑ j, x i * (A i j + E i j) * x j) =
+        (∑ i, ∑ j, x i * A i j * x j) + (∑ i, ∑ j, x i * E i j * x j) := by
+    simp_rw [mul_add, add_mul, Finset.sum_add_distrib]
+  have hup := hv_max u hu
+  have hlo := hu_max v hv
+  have huE := (abs_le.mp (hE u hu)).2
+  have hvE := (abs_le.mp (hE v hv)).1
   constructor
-  · rw [hsplit, abs_le]
-    change -M ≤ Q A u+Q E u-Q A v ∧ Q A u+Q E u-Q A v ≤ M
-    constructor <;> linarith
-  · exact matrix_row_quadratic A v R hsym hv hr
-
-#print axioms target_theorem
+  · rw [hadd]
+    rw [hadd, hadd] at hlo
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  · let w (i j : Fin n) := |A i j| * (v i)^2
+    have hterm (i j : Fin n) : |v i * A i j * v j| ≤ (w i j + w j i) / 2 := by
+      have h : |v i| * |v j| ≤ ((v i)^2 + (v j)^2) / 2 := by
+        nlinarith [sq_nonneg (|v i| - |v j|), sq_abs (v i), sq_abs (v j)]
+      calc
+        |v i * A i j * v j| = |A i j| * (|v i| * |v j|) := by simp only [abs_mul]; ring
+        _ ≤ |A i j| * (((v i)^2 + (v j)^2) / 2) :=
+          mul_le_mul_of_nonneg_left h (abs_nonneg _)
+        _ = _ := by simp only [w, hsym j i]; ring
+    have hsum : (∑ i, ∑ j, (w i j + w j i) / 2) = ∑ i, ∑ j, w i j := by
+      simp_rw [add_div, Finset.sum_add_distrib, div_eq_mul_inv, ← Finset.sum_mul]
+      rw [Finset.sum_comm (f := fun i j => w j i)]
+      ring
+    calc
+      |∑ i, ∑ j, v i * A i j * v j| ≤ ∑ i, |∑ j, v i * A i j * v j| :=
+        Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ i, ∑ j, |v i * A i j * v j| :=
+        Finset.sum_le_sum (fun i _ => Finset.abs_sum_le_sum_abs _ _)
+      _ ≤ ∑ i, ∑ j, (w i j + w j i) / 2 :=
+        Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hterm i j))
+      _ = ∑ i, ∑ j, w i j := hsum
+      _ ≤ ∑ i, R * (v i)^2 := by
+        apply Finset.sum_le_sum
+        intro i hi
+        rw [show (∑ j, w i j) = (∑ j, |A i j|) * (v i)^2 by simp [w, Finset.sum_mul]]
+        exact mul_le_mul_of_nonneg_right (hrows i) (sq_nonneg _)
+      _ = R := by rw [← Finset.mul_sum, hv, mul_one]
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_theorem

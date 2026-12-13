@@ -1,16 +1,16 @@
 {
   "slug": "lemma-repunit-prime-requires-prime-index",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 46 to 44 lines (2038 to 1966 bytes). Refactors CrowdSharp record #2473 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6d0f6ba2c68f8ef3aa3f2bdfe2c1f3dbab9bc315c86558dfc37b34228a7354ff",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "1b792dfee8db82b46034a8e8d4939dbec913868155a6e2edcb2aca9daa094c4d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

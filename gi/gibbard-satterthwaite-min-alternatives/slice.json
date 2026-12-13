@@ -1,17 +1,17 @@
 {
   "slug": "gibbard-satterthwaite-min-alternatives",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "3",
   "value_display": "3",
-  "notes": "Proved the locked predicate at 3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 429 to 425 lines (19181 to 19050 bytes). Refactors CrowdSharp record #30669 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "00f3ab4880222ee20464b8d4a23aa163630944bb000b47b070e76734bdddb3c1",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e09a3014a9fdd5bc22e6eec562526ee3e898cb42c6e0df997e86b483c5d4f439",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 3.0
 }

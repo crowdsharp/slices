@@ -1,0 +1,17 @@
+{
+  "slug": "w10-binomial-skew-variance-n3-p-1-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/16",
+  "value_display": "0.5625 (9/16)",
+  "notes": "Evaluates the defining finite sum at n=3 and p=1/4 to its exact variance 9/16.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48d1dd3754a1d504d33de9d88c6e74f20e016bb46334019c8450deec253bf28c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5625
+}

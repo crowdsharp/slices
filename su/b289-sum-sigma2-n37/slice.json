@@ -1,0 +1,17 @@
+{
+  "slug": "b289-sum-sigma2-n37",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21056",
+  "value_display": "21056",
+  "notes": "Lean verifies the exact summatory squared-divisor value 21056 through 37 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a69c04d57ac84d1040be233f29cca9a5a75582c410d39dc9be37d9e11e648b26",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 21056.0
+}

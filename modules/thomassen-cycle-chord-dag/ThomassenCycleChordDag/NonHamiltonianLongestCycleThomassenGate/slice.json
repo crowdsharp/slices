@@ -1,0 +1,16 @@
+{
+  "slug": "mod-thomassen-cycle-chord-dag-non-hamiltonian-longest-cycle-thomassen-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Eliminates length three via a longer cycle and invokes the Hamiltonian lemma when the cycle spans the graph.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "97dedadf9de8195fef80770f186f3ffb3c769c7cb2cc87bad4ab9e134e4d913e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

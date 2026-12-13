@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-kac-dag-turan-kubilius-omega-variance-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1294 LOC",
+  "value_display": "1294 LOC (v4.36.0)",
+  "notes": "Uses the accepted reciprocal-prime-centered Turán–Kubilius bound by albenweeks, CrowdSharp #31750, and the elementary Mertens proofs by Thomas Lince (teal-sea/zeta-lab revision c892d73e, Mertensstheorems.lean and MertensSecond.lean, MIT notice retained). The centered variance with coefficient 3/2 and |μ−log log N| ≤ 9 give K₀ = 381 on N≥16 via (x+y)^2 ≤ 2(x²+y²). All bundled sources and the locked export replay under Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "defd0c6f941b84fd35694f4b89cd071d7c60392127c942630c796c31caf5bf50",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

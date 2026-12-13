@@ -1,0 +1,17 @@
+{
+  "slug": "b346-binom-pow5-n47",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4453779302858249646576713633300227999231007358951589957340128544768",
+  "value_display": "4.4538e+66",
+  "notes": "Kernel-checks the exact sum of fifth powers of binomial coefficients at n=47 using fast_choose and natural-number arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b7acac477cf5044c9c9a3307743c67cf3c8e705a89d44b31bf5aab9ef7c2f9b0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.453779302858249e+66
+}

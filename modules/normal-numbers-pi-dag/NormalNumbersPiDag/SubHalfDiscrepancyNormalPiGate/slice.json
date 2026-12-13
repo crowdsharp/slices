@@ -1,0 +1,16 @@
+{
+  "slug": "mod-normal-numbers-pi-dag-sub-half-discrepancy-normal-pi-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Exact conditional assembly gate. Splits positive epsilon below, at, and above one half, with the corresponding threshold witnesses.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0c8918b2022868af8fe38577612c7e3ad40e55f47eb620aea5f34c227a420cd",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

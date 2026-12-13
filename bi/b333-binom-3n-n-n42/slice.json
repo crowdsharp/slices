@@ -1,0 +1,17 @@
+{
+  "slug": "b333-binom-3n-n-n42",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5094296466504563460743224159680375",
+  "value_display": "5.0943e+33",
+  "notes": "The kernel certifies the exact integer bound 5094296466504563460743224159680375 using the descending factorial formula for choose(126, 42).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aebc97b697f2f3592cda1710f85ddd8661a4e2575ae442675af4762d2a63c6a6",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.094296466504563e+33
+}

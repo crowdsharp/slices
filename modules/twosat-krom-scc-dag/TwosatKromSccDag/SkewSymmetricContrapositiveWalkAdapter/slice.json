@@ -1,0 +1,16 @@
+{
+  "slug": "mod-twosat-krom-scc-dag-skew-symmetric-contrapositive-walk-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Swaps the two implication edges for each clause and reverses a walk by reflexive-transitive induction. Lean 4.36 trust=0; standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ae1b2104ba43ea2ce0f40d36bfe3f8a53fac783d5a852a22b57f32f64d77afdb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-scholz-addition-chains-dag-powers-of-two-exact-scholz-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "62 LOC",
+  "value_display": "62 LOC (v4.36.0)",
+  "notes": "Constructs the chain recursively by doubling the previous endpoint 2^m times and adding it once. The doubling ceiling for the original chain supplies m ≤ h, proving the locked length bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "20b4e361e3d1c88e0dc902ca813d0825a6ce3ee6b50d5c94b26d6ec070018828",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

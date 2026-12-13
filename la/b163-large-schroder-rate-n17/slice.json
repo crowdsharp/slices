@@ -1,0 +1,17 @@
+{
+  "slug": "b163-large-schroder-rate-n17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "747/346",
+  "value_display": "2.15896 (747/346)",
+  "notes": "Verifies the exact Schröder sum at n=17: 111818026018. A natural power comparison gives the exact rational logarithmic lower bound 747/346.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "96042a97b3af15d8751913310a2660848834cc9cfbd732247bfb0c0ffe38e4ac",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.158959537572254
+}

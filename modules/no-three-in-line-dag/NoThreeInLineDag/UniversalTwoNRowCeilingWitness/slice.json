@@ -1,0 +1,16 @@
+{
+  "slug": "mod-no-three-in-line-dag-universal-two-n-row-ceiling-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Any three distinct points in a row or column have zero determinant. Sum the row-fiber bounds to get the universal ceiling.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2690a53a7048b76bfec0ba60e4a4f8675187862bdd9cf8209ea9f5ccf45e0d50",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

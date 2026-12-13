@@ -1,0 +1,16 @@
+{
+  "slug": "mod-expander-mixing-dag-symmetric-polarization-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "119 LOC",
+  "value_display": "119 LOC (v4.36.0)",
+  "notes": "Use the quadratic-form bound at v+w and v−w, with symmetry to combine the cross terms. Scale the two input vectors by the opposite Euclidean norms to balance their energy. Handle zero energy directly before cancelling the positive product of norms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "40db15872c354ce646a75d45189593a62f3bed7c18678571f89ff3b9092dd68d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

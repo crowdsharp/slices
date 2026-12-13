@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-paxos-quorum-fraction-to-replication-slope",
+  "item_kind": "bridge",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b0678f45818dde28fed295adf297fa5ed36a34102384555aec60677ea96ce97",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
+}

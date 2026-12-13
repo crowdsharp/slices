@@ -1,0 +1,16 @@
+{
+  "slug": "mod-compressed-sensing-coherence-dag-support-reverse-triangle-l1-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Sums a pointwise reverse-triangle bound with a correction only on the support of x, then uses the strict half-mass inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3b8839f3a6e45f6c3a0b828d4ddfacbc8ea014648e8070513c6007128f97e408",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

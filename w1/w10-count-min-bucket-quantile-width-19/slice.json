@@ -1,0 +1,17 @@
+{
+  "slug": "w10-count-min-bucket-quantile-width-19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/19",
+  "value_display": "0.05263 (1/19)",
+  "notes": "Summing the strict inequalities that would follow if every bucket exceeded the mean proves the sharp 1/19 ratio. Equal positive loads attain it.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ebc260b1fe6d4b9326f834cae87bd1c419d3ff2f0946a7e21c6d5fa3680733a8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.05263157894736842
+}

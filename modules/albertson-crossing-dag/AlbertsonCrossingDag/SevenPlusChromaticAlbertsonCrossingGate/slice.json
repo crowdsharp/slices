@@ -1,0 +1,16 @@
+{
+  "slug": "mod-albertson-crossing-dag-seven-plus-chromatic-albertson-crossing-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Apply the supplied five-color and six-color lower bounds at r = 5 and r = 6; use the supplied tail for r at least 7. The locked crossing filter is definitionally equal to straightLineCrossings.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e6aa25493b518d6f958f0e69c48b327a4e256489984b0466968b3977c67546de",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-plunnecke-ruzsa-dag-ruzsa-direct-self-difference-bound-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Uses the Mathlib sub-add-add Ruzsa triangle inequality with B, A, B, transports the locked product-image cardinalities, squares the given sumset bound, and cancels positive A.card. Lean 4.36 trust=0; standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa3646fa7c9056ffabf9f6b4b3e9897f1b6dca981148fe354a5f7da8bb394dcf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

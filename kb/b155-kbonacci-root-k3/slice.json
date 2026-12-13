@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k3",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "919643377607/500000000000",
+  "value_display": "1.83929 (919643377607/500000000000)",
+  "notes": "Exact rational lower certificate for the k=3 polynomial. The rational value 919643377607/500000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ad9b074f9acf73473ea788c09b24b42ffecdb25230a65dd29d002ca57edd10bf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.839286755214
+}

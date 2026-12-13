@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg5-grid17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/17",
+  "value_display": "0.29412 (5/17)",
+  "notes": "Counts the grid zeros as a subset of the polynomial roots and uses the degree bound to verify the rate 5/17.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "77f3b760514d0a67bdb2affba586124d52b07347841d1cb3e1b4da51d4f7b653",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.29411764705882354
+}

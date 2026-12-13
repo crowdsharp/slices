@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-primorial-offset-dag-bertrand-prime-inside-primorial-window-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "The prime subset {2,p} gives 2*p dividing the positive primorial. Mathlib Nat.exists_prime_lt_and_le_two_mul supplies q, and primality excludes q=2*p.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "75ffd58b790c4a6a6c7ae45ff9ce69544a8acb469b60b9b0deba35dbb533332e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

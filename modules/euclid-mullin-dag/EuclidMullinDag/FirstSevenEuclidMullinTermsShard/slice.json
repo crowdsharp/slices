@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euclid-mullin-dag-first-seven-euclid-mullin-terms-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Mathlib's certified Nat.minFac evaluator checks the exact first seven Euclid–Mullin terms 2, 3, 7, 43, 13, 53, and 5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3fdaf87a10178aadff5c46c57e1dd58c6ea9842c308c8947d97654218f8a987a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

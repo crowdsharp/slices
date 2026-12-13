@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pte-ideal-powers-dag-orders-five-to-ten-known-pte-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Uses the published integer witness tuples compiled by Chen Shuwen at https://eslpower.org/TarryPrb.htm. Lean checks power-sum equality at every lower exponent and strict inequality at the top exponent for each order 5 through 10.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a81900031a6f49245157ee5745a0d35c4a75bc2ed634881eadbc7ef9c9732fde",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

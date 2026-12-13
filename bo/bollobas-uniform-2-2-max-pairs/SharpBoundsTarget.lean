@@ -5,13 +5,10 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bo/bollobas-uniform-2-2-max-pairs/ (exclude .lake/) -/
 
 import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Perm
 import Mathlib.GroupTheory.Perm.ViaEmbedding
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -206,8 +203,7 @@ private def pair (i : Fin 6) : Finset (Fin 4) :=
 private def comp (i : Fin 6) : Finset (Fin 4) := Finset.univ \ pair i
 
 theorem coefficient_floor {C : ℝ} (h : BollobasUniform22MaxPairsBound C) : 6 ≤ C := by
-  have hc := h 4 6 pair comp (by decide +kernel) (by decide +kernel)
-  exact hc
+  exact h 4 6 pair comp (by decide +kernel) (by decide +kernel)
 
 theorem target_bound : BollobasUniform22MaxPairsBound 6 := by
   intro N m A B h hc

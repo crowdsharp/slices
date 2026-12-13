@@ -1,0 +1,17 @@
+{
+  "slug": "b151-chebyshev-theta-n60",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4900804877/100000000",
+  "value_display": "49.00805 (4900804877/100000000)",
+  "notes": "Certified prime-product computation through 60 and a directed logarithm bound, using explicit arithmetic and Mathlib’s logarithm series. Exact submitted rational 4900804877/100000000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0ba195fcec3c7bdf798759622bd3de9eb434d013aae95131184eaf8ee3db0ed1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 49.00804877
+}

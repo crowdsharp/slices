@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bhatia-davis-samuelson-dag-samuelson-sample-outlier-bound-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38 LOC",
+  "value_display": "38 LOC (v4.36.0)",
+  "notes": "Uses the revised locked spec and Cauchy-Schwarz on the n residuals outside the selected index, whose sum is the negative of that residual.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "55ad3e3105ef884581da85e8376b6bf9ffd1db5045e7f969324cb3b357e59eca",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -5,17 +5,9 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/kr/kraft-prefix-sum-ceiling/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
@@ -65,8 +57,8 @@ private theorem kraftNat (M L : ℕ) (ℓ : Fin M → ℕ) (code : ∀ i : Fin M
 
 theorem target_bound : KraftPrefixSumCeilingBound 1 := by
   intro M L ℓ code hL hP
-  have h := kraftNat M L ℓ code hL hP
-  have h' : (∑ i : Fin M, (2 : ℝ) ^ (L - ℓ i)) ≤ (2 : ℝ) ^ L := by exact_mod_cast h
+  have h' : (∑ i : Fin M, (2 : ℝ) ^ (L - ℓ i)) ≤ (2 : ℝ) ^ L := by
+    exact_mod_cast kraftNat M L ℓ code hL hP
   have he (i : Fin M) : (2 : ℝ)^(L-ℓ i) = (2 : ℝ)^L * (1/2 : ℝ)^(ℓ i) := by
     rw [one_div, inv_pow, ← div_eq_mul_inv]
     apply (eq_div_iff (pow_ne_zero _ (by norm_num : (2:ℝ) ≠ 0))).2

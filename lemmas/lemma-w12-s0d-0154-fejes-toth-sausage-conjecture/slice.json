@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0154-fejes-toth-sausage-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 64 lines (3135 to 3080 bytes). Refactors CrowdSharp record #5721 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0b3d2d5bfc6a231888ce9954d3db9844d8555b19fba703cead86ca0be680855b",
+  "proof_sha256": "a5c80815d9fc98eb7f050d97d736c9fe7562d40e852f8c7f2159282ce71634f2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,10 +1,5 @@
 import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

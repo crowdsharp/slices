@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-vdw-permanent-decay",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16,638512875/562949953421312",
+  "value_display": "(16, 638512875/562949953421312)",
+  "notes": "Certifies the exact dimension-16 minimum using the general stable-polynomial proof of van der Waerden theorem from the accepted n=4 CrowdSharp slice. The inlined source retains its Apache-2.0 notice and LordMike/contributor credit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7feaa2405aff378c154b944369b977dca6b158449b36f350d2d58c93f19731e2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "16",
+  "y_exact": "638512875/562949953421312"
+}

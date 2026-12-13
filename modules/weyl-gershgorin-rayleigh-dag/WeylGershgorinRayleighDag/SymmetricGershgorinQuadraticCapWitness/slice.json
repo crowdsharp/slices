@@ -1,0 +1,16 @@
+{
+  "slug": "mod-weyl-gershgorin-rayleigh-dag-symmetric-gershgorin-quadratic-cap-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41 LOC",
+  "value_display": "41 LOC (v4.36.0)",
+  "notes": "Bounds each absolute mixed term by the average of the diagonal square weights. Symmetry exchanges the two weighted sums; the row cap and unit norm finish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e4b7516aad19d70922bbcd9ce98504ebce3f46f1f4255e7a611bd7d4dad0e106",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

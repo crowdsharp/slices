@@ -1,0 +1,17 @@
+{
+  "slug": "b218-v19-fact-n665",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "36",
+  "value_display": "36",
+  "notes": "Legendre’s formula reduces the exact valuation of 665! to the two nonzero quotients floor(665/19)+floor(665/361).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0cc1f5cfebf4686a047f6e45bffd13d8005a9ac93fd1005e5e727fab325335d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 36.0
+}

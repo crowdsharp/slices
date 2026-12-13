@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mersenne-infinitude-dag-euler-safe-prime-composite-mersenne-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Uses the supplement for 2 at the prime modulus q≡7 mod 8, Euler's criterion, and a strict size inequality to certify a proper divisor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b7609017f065d7dca3260bbdaf58a42d508d96e963e104b1f7de22085fccdf91",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gallai-milgram-path-dag-head-arc-path-merge-step-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Adapts albenweeks's lemma #2063, using Fin.cons for the fresh head and Fin.cases for the old arcs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0ae642e739b678280731aa077e2ceb07d0a6d10dc90517fb71bb970d379411e2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

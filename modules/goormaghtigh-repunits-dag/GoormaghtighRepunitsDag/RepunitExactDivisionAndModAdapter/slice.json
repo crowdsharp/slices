@@ -1,0 +1,16 @@
+{
+  "slug": "mod-goormaghtigh-repunits-dag-repunit-exact-division-and-mod-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Uses the natural geometric sum identity for exact division. After subtracting the leading 1 from the repunit sum, every remaining term is a multiple of the base.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "240ea513dfd33e4ee17b0b2803348343faad719cefb120542c30e726ea9d42ab",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

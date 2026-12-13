@@ -1,17 +1,17 @@
 {
   "slug": "b46-fermat-two-squares-primes-count-le-500-exact-45",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "45",
   "value_display": "45",
-  "notes": "Proved the locked predicate at 45 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 88 to 86 lines (4968 to 4904 bytes). Refactors CrowdSharp record #32375 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b49d1fa771f1b678bf2a6e4aa20e055af4e405a160c902c1ed29c2699f48dacb",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "0b52b429811eee820035757ff934d0617f8943f00a05fd03a57b020a8f65e53b",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 45.0
 }

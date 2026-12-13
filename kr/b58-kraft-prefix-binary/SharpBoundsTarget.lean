@@ -1,7 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.List.Basic
-import Mathlib.Data.Finset.Image
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith

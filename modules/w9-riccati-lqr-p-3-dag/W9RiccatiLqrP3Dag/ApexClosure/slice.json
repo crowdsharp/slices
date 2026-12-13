@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-riccati-lqr-p-3-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Combines the kernel-accepted Riccati dependencies #5861, #5888, #5880, #5869. Definitional equality checks the locked finite-horizon theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "179be434f59171f0c362b1150279937ed72cc73c5819b886c15f50f1793db9c3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

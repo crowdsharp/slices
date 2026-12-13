@@ -3,11 +3,6 @@
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.Linarith.Frontend
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-petrov-pz-m2-dag-subset-weighted-cauchy-schwarz-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Apply squared finite Cauchy–Schwarz to the weighted terms on the subset, then enlarge the nonnegative second-moment sum to all indices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ebac79c3269d349c64b9f5dbe46a31edaf8a7d1a5b89baf46527aa37ba0f0a8e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

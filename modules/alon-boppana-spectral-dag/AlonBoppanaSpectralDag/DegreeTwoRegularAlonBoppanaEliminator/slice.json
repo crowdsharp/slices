@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-boppana-spectral-dag-degree-two-regular-alon-boppana-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "158 LOC",
+  "value_display": "158 LOC (v4.36.0)",
+  "notes": "Grow a set by adjacent vertices to size m > 4/ε, or stop earlier at a nonempty closed component union. Growth gives at least 2(|S|−1) directed internal edges. For n≥2m, the centered indicator has a squared norm of |S|(1−|S|/n), and degree-two regularity gives its exact energy. Reuses the centered-expansion approach from CrowdSharp #3631.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0372aa2461348a7efd02ac363e92e2f97cbcfd6eaa69d45d6bfa552379dfa692",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

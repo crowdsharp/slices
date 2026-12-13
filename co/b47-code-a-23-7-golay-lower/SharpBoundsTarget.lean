@@ -1,10 +1,7 @@
 import Mathlib.InformationTheory.Hamming
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 
@@ -92,134 +89,75 @@ private theorem encode_xor (g : List ℕ) (a b : ℕ) :
 private def codeMask (i : ℕ) : ℕ := xorEncode [2787, 5574, 11148, 22296, 44592, 89184, 178368, 356736, 713472, 1426944, 2853888, 5707776] i
 
 private def good (i : ℕ) : Bool := (i==0) || Nat.ble 7 (popCount (codeMask i) 23)
-set_option maxRecDepth 8192 in
+section CodeWeightChecks
+set_option maxRecDepth 8192
+
 private theorem checkChunk0 : scan good (0*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk1 : scan good (1*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk2 : scan good (2*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk3 : scan good (3*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk4 : scan good (4*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk5 : scan good (5*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk6 : scan good (6*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk7 : scan good (7*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk8 : scan good (8*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk9 : scan good (9*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk10 : scan good (10*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk11 : scan good (11*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk12 : scan good (12*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk13 : scan good (13*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk14 : scan good (14*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk15 : scan good (15*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk16 : scan good (16*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk17 : scan good (17*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk18 : scan good (18*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk19 : scan good (19*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk20 : scan good (20*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk21 : scan good (21*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk22 : scan good (22*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk23 : scan good (23*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk24 : scan good (24*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk25 : scan good (25*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk26 : scan good (26*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk27 : scan good (27*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk28 : scan good (28*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk29 : scan good (29*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk30 : scan good (30*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk31 : scan good (31*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk32 : scan good (32*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk33 : scan good (33*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk34 : scan good (34*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk35 : scan good (35*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk36 : scan good (36*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk37 : scan good (37*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk38 : scan good (38*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk39 : scan good (39*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk40 : scan good (40*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk41 : scan good (41*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk42 : scan good (42*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk43 : scan good (43*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk44 : scan good (44*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk45 : scan good (45*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk46 : scan good (46*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk47 : scan good (47*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk48 : scan good (48*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk49 : scan good (49*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk50 : scan good (50*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk51 : scan good (51*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk52 : scan good (52*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk53 : scan good (53*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk54 : scan good (54*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk55 : scan good (55*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk56 : scan good (56*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk57 : scan good (57*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk58 : scan good (58*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk59 : scan good (59*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk60 : scan good (60*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk61 : scan good (61*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk62 : scan good (62*64) 64 = true := rfl
-set_option maxRecDepth 8192 in
 private theorem checkChunk63 : scan good (63*64) 64 = true := rfl
+end CodeWeightChecks
+
 private theorem weightChunks (i : Fin 64) : scan good (i.val*64) 64 = true := by
   fin_cases i
   · exact checkChunk0

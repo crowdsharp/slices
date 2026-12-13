@@ -1,0 +1,17 @@
+{
+  "slug": "w11-odd-cycle-maxcut-ratio-c41",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40/41",
+  "value_display": "0.97561 (40/41)",
+  "notes": "Uses odd parity to force an uncut edge, then bounds the remaining 40 edge contributions by one each.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1b7c7e76d57a9b52fea3c46fcbb09c0d63ed07dd803eabed59c2933033bd395b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.975609756097561
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-smale-mean-value-dag-degree-two-and-three-smale-mean-value-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "111 LOC",
+  "value_display": "111 LOC (v4.36.0)",
+  "notes": "Adapts the exact quadratic witness from CrowdSharp #5762. For cubic critical points u and v, select the one with smaller norm and use P(u)/u = u(3v-u)/2 and P'(0) = 3uv for the 2/3 bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3bda58100cb884c79839c0ce30bc896c9404cc2d7aa194ccb1babeaea48b18e6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

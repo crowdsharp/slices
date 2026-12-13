@@ -1,0 +1,16 @@
+{
+  "slug": "mod-rotas-basis-dag-identical-bases-cyclic-latin-rota-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "The cyclic Latin square uses addition in Fin n, and each transversal is a row permutation of the original invertible matrix.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "789813d3fb31d59869fc7c5405fab79fb85849c01453105aee627c3ac22a2abf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

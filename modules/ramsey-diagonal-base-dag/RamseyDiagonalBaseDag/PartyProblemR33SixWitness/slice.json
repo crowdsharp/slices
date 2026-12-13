@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ramsey-diagonal-base-dag-party-problem-r33-six-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "76 LOC",
+  "value_display": "76 LOC (v4.36.0)",
+  "notes": "Formalizes the classical R(3,3) ≤ 6 argument. At least three edges at a chosen vertex share one color. A matching edge among their endpoints completes a triangle through the pivot; otherwise their endpoints form a triangle in the other color. Also proves the locked two-vertex witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3205635f00825161c632585a94760b5f899002737986b27e6e0fbde0260d7431",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

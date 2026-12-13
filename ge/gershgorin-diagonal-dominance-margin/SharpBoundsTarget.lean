@@ -5,13 +5,9 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ge/gershgorin-diagonal-dominance-margin/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -35,8 +31,7 @@ private theorem disk {n : ℕ} (A : Fin n → Fin n → ℝ) (v : Fin n → ℝ)
   have hs (k : Fin n) : |v k| ≤ |v i| := hm k (Finset.mem_univ _)
   have heq : (lam - A i i) * v i = ∑ k ∈ Finset.univ.erase i, A i k * v k := by
     rw [sub_mul, ← he i]
-    have h := Finset.sum_erase_add (s := (Finset.univ : Finset (Fin n))) (f := fun k => A i k * v k) hi
-    linarith
+    exact (eq_sub_of_add_eq (Finset.sum_erase_add _ _ hi)).symm
   refine ⟨i, le_of_mul_le_mul_right ?_ hv⟩
   calc
     |lam - A i i| * |v i| = |∑ k ∈ Finset.univ.erase i, A i k * v k| := by rw [← abs_mul, heq]

@@ -2,12 +2,8 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 

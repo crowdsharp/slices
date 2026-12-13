@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euclid-mullin-dag-uncovered-primes-from11-euclid-mullin-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "For p below 11, the locked finite coverage discharges p=2,3,7 and the exceptions handle 5. For p at least 11, apply the supplied coverage hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "27c7c17c83c13e1543435b7fb00480838f83b864ada6e1ad68d9c929218b6606",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

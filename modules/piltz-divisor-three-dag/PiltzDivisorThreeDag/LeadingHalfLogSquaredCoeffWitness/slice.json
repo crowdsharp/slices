@@ -1,0 +1,16 @@
+{
+  "slug": "mod-piltz-divisor-three-dag-leading-half-log-squared-coeff-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "337 LOC",
+  "value_display": "337 LOC (v4.36.0)",
+  "notes": "Reuses the ternary hyperbola count from #8269. Harmonic and integral bounds give D₃(N)/N = (log N)^2/2 with an explicit error at most 2(1+log N), forcing the locked leading coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ec6de6ab62343c1ec29abf0a9e1b5f958e3e31594463867dacb46bd7b09c09ab",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

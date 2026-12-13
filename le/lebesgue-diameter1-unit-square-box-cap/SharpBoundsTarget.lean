@@ -35,8 +35,8 @@ private theorem translate_one {ι : Type} [Fintype ι] [Nonempty ι] (f : ι →
   exact abs_le.2 ⟨by linarith [ha i (Finset.mem_univ i)],
     by linarith [hb i (Finset.mem_univ i)]⟩
 
-theorem target_bound : LebesgueDiameter1UnitSquareBoxCapBound (4330127019/5000000000) := by
-  have hsharp : Real.sqrt 3 ≤ (4330127019/2500000000 : ℝ) :=
+theorem target_bound : LebesgueDiameter1UnitSquareBoxCapBound (0.86602540378443864676373) := by
+  have hsharp : Real.sqrt 3 ≤ (2 * 0.86602540378443864676373 : ℝ) :=
     Real.sqrt_le_iff.2 ⟨by norm_num, by norm_num⟩
   refine ⟨by linarith,?_⟩
   intro m S h
@@ -47,6 +47,9 @@ theorem target_bound : LebesgueDiameter1UnitSquareBoxCapBound (4330127019/500000
   obtain ⟨tx,htx⟩ := translate_one (fun i => S i 0) hx
   obtain ⟨ty,hty⟩ := translate_one (fun i => S i 1) hy
   exact ⟨tx,ty,fun i => ⟨htx i,hty i⟩⟩
+
+example : LebesgueDiameter1UnitSquareBoxCapBound ((86602540378443864676373 : ℝ) / 100000000000000000000000) := by
+  convert target_bound using 1 <;> norm_num
 
 #print axioms target_bound
 

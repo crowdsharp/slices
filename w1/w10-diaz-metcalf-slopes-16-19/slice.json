@@ -1,0 +1,17 @@
+{
+  "slug": "w10-diaz-metcalf-slopes-16-19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Sums the pointwise product (v-16u)(19u-v) >= 0 to certify the exact Diaz-Metcalf constant 35.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "923fa2988a1e810769cea6dd7e1ce3c22d962a16eb247e91ff740968d693317b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 35.0
+}

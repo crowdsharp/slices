@@ -1,0 +1,16 @@
+{
+  "slug": "mod-rao-blackwell-dag-fiber-tower-expectation-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41 LOC",
+  "value_display": "41 LOC (v4.36.0)",
+  "notes": "Partitions the finite sum by statistic fibers and proves mass balance on each fiber, including fibers of mass zero. Lean 4.36.0 at trust zero with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b06d257e4e3179fb8ff3b8d89b09e7c1f1e0a3d08e453d7651558ee40968ca1a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

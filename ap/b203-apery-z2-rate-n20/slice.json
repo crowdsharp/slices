@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1259/396",
+  "value_display": "3.17929 (1259/396)",
+  "notes": "Certifies a_20 = 13844511065506477501 and 2^6295 <= a_20^99, giving the exact rational lower bound 1259/396 for log2(a_20)/20.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "10b95f00445fd84b779c481ddf2a4241959778445f91f9758aaad43af32df815",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.1792929292929295
+}

@@ -1,7 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.Linarith.Frontend
 
 set_option maxHeartbeats 400000

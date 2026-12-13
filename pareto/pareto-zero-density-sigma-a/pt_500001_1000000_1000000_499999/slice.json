@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-zero-density-sigma-a",
+  "item_kind": "pareto",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "500001/1000000,1000000/499999",
+  "value_display": "(500001/1000000, 1000000/499999)",
+  "notes": "Exact rational frontier point. Checked against the locked specification in Lean 4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "845f07261ee11e2e259b18b99a16a0cb86d255b1ca648123c1af4561cd3a1fb0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "500001/1000000",
+  "y_exact": "1000000/499999"
+}

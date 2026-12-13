@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0203-hypergraph-property-b-steiner",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 51 lines (2664 to 2589 bytes). Refactors CrowdSharp record #5706 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "224306a16c96df2d8cbbbc22f35fc5cea1c9d828d79bcf9749e7be60a9777804",
+  "proof_sha256": "a4829e98d218a119eea2a83e3f3b1d62cb2ae221b5905f4640166747f3980ca8",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

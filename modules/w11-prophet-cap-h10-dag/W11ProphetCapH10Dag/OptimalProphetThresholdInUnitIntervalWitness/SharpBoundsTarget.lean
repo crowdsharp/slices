@@ -1,0 +1,12 @@
+import W11ProphetCapH10Dag.Specs
+import Mathlib.Tactic.NormNum
+
+open scoped Classical
+
+namespace W11ProphetCapH10Dag.OptimalProphetThresholdInUnitIntervalWitness
+
+
+theorem prophet_theta_unit_ok : W11ProphetCapH10Dag.Specs.OptimalProphetThresholdInUnitIntervalWitnessSpec := by
+  norm_num [Specs.OptimalProphetThresholdInUnitIntervalWitnessSpec]
+
+end W11ProphetCapH10Dag.OptimalProphetThresholdInUnitIntervalWitness

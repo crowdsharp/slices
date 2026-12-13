@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-wardrop-poa-beta-6-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Apply the locked reduction gate to its three kernel-accepted inputs. Verified against the server's Gold sources for #7728 by albenweeks, #7747 by albenweeks, #7750 by albenweeks, #7751 by albenweeks.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d013fc8b84a306c0daa3f69ce56a06f8a75977010b5b2c44435aedc7d0c5d116",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wall-sun-sun-dag-prime-three-linear-divisibility-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "The locked index legendreFiveIndex 3 reduces to 4, and Nat.fib 4 reduces to 3. Exact divisibility checks show 3 divides 3 and 9 does not.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c17be82c0f2106d04727dc4941e53f14b29a718a59c258e075bb8cb8c3823158",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

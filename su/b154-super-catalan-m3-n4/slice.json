@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m3-n4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Lean verifies the exact factorial quotient S(3,4) = 40 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8523d6293e9954444a80dc9281cbc22386d87f034226087853d680aa06f66670",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 40.0
+}

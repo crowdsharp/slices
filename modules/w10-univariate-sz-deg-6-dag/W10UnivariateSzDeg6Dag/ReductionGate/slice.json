@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-univariate-sz-deg-6-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Instantiates the verified degree-four gate argument at the identical degree-six inference shape. Lean 4.36 trust=0; standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f21fa02814cd20c421ff9097477c30e5570951f6c24c3ddab292d0720614fcf3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

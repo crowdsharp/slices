@@ -1,0 +1,16 @@
+{
+  "slug": "mod-azuma-hoeffding-mgf-dag-exp-secant-chord-bounded-interval-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "Expresses u as a convex combination of the endpoints using nonnegative barycentric weights and applies convexity of the exponential.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49c0b7ca57748b25faed2e59f1a58143adf61dedd7554e872ecb3cd31f0f1b3e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

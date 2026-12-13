@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bhatia-davis-samuelson-dag-centered-sample-residual-zero-sum-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Uses the revised locked spec verbatim. The centered residuals sum to zero; splitting out the selected coordinate gives the required identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "153c358ee0c17cfb2c8a57b1db1bdb33b8edd2a255c3cada82f654df26b8fe95",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

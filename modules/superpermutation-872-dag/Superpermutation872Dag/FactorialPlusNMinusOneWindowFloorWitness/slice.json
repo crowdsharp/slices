@@ -1,0 +1,16 @@
+{
+  "slug": "mod-superpermutation-872-dag-factorial-plus-n-minus-one-window-floor-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Maps each permutation to a chosen occurrence start. Equality of starts identifies the permutations pointwise, so the factorial count is bounded by the number of legal starts.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "074bd884efc91f171d5403de5f426272b09eba308073064510cb67d9c6776733",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

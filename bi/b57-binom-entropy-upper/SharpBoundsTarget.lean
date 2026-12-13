@@ -1,10 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 

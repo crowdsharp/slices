@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ryser-hypergraph-dag-konig-bipartite-two-partite-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "112 LOC",
+  "value_display": "112 LOC (v4.36.0)",
+  "notes": "Proves the edge-indexed König bound using Mathlib's finite Hall theorem. A maximum-deficiency left set gives the cover. Adding one dummy right vertex per unit of deficiency produces an injection, whose real assignments lift to disjoint indexed edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a4c18844646dc56e085503a90c710ba1fe4a2d1492690622d79a03b4f0535c7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

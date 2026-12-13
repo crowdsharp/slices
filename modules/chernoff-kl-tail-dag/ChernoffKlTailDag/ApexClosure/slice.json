@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chernoff-kl-tail-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Replays all four accepted sources by hash. Applies the reduction gate to the exact optimizing tilt identity and the quadratic KL lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "213bb6f002b51ac69eabbddfcc6de9e8ea5fdac7b3968cfb7e38797dca422d80",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

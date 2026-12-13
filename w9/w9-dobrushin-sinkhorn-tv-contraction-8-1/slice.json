@@ -1,0 +1,17 @@
+{
+  "slug": "w9-dobrushin-sinkhorn-tv-contraction-8-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/9",
+  "value_display": "0.77778 (7/9)",
+  "notes": "For a mass-preserving difference vector (x,-x), the binary symmetric kernel maps the coordinates to (7/9 x, -7/9 x). Lean checks the exact total-variation coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "295ad3786071cf137e0f4afcca851c583cc1ab1b9b70b08964c37408226e1715",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7777777777777778
+}

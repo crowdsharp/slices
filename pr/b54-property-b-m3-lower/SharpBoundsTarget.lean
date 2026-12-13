@@ -1,7 +1,5 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Order.BigOperators.Group.Finset

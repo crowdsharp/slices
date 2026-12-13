@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lonely-runner-dag-lacunary-speed-ratio-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "198 LOC",
+  "value_display": "198 LOC (v4.36.0)",
+  "notes": "Builds nested safe intervals by taking the ceiling of the next endpoint phase, using the supplied speed ratios to fit each interval. Uses the verified one- and two-runner construction from record #9178 for the small cases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a21c79fe392c3053ec2a0981e3d1bdd71051106ab1e9b2fe5d1ad82ae5f625e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

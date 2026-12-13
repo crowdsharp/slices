@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fano-data-processing-dag-markov-channel-kl-data-processing-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "60 LOC",
+  "value_display": "60 LOC (v4.36.0)",
+  "notes": "Reuses the checked local Fano summit argument. Derive the positive log-sum inequality from log u ≤ u−1, apply it to each output column, cancel the positive channel entry in each ratio, and sum along the stochastic rows.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1d56964a8d91a6d914397845f82a373674e19c34707269ccbfe2c921d1ea4e54",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

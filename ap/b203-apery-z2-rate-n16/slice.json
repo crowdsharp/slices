@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "347/111",
+  "value_display": "3.12613 (347/111)",
+  "notes": "Certifies a_16 = 1140076177397091 and 2^5552 <= a_16^111, giving the exact rational lower bound 347/111 for log2(a_16)/16.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4fc527a75cfa3904ed4633766ec5003f461944a7fbd1471c4a6bbb755101595c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.126126126126126
+}

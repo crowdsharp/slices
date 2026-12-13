@@ -1,0 +1,16 @@
+{
+  "slug": "mod-landau-ramanujan-dag-small-n-log-calibration-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40 LOC",
+  "value_display": "40 LOC (v4.36.0)",
+  "notes": "Reuses the finite-prefix calibration argument from the local summit reduction. Extend the 4 ≤ N estimate one index at a time by enlarging the error coefficient using max; preserve the original main-term constant. Lean 4.36.0 at trust zero, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "87a104737fee444b3b5664686c50171113848ea376a83b0f941628e9039973e3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

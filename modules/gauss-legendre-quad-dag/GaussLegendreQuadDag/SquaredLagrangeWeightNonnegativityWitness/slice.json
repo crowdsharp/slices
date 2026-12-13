@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gauss-legendre-quad-dag-squared-lagrange-weight-nonnegativity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Applies exactness to the square of the Lagrange basis polynomial for the chosen node. Its evaluations select the corresponding weight, and its integral is nonnegative.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "26e67ab6541d58ece9955a7c7d75f935c4f7f3af9ffa1bba74832fdbbc3450c3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

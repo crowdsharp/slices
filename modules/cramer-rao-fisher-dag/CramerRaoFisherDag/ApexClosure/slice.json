@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cramer-rao-fisher-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Replays all four kernel-accepted ancestors by hash and applies the reduction gate to the centered covariance, weighted Cauchy–Schwarz and score cancellation interfaces.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "11bf2c9d1d7d211b956390d8b1314fe0647e7468ad12763c7391686f1620b86e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

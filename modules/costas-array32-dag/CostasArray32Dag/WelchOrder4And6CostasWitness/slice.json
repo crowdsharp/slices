@@ -1,0 +1,16 @@
+{
+  "slug": "mod-costas-array32-dag-welch-order4-and6-costas-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Gives the Welch permutations obtained from powers of 2 modulo 5 and powers of 3 modulo 7, shifted to zero-based indices. Lean computes both finite bijections and all 6 or 15 distinct displacement vectors.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "02afede99d9c3d24c1bc4befc1012ae2d6e806c2901fa45ceafc4c4360b7198c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

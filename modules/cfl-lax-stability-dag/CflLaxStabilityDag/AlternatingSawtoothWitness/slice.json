@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cfl-lax-stability-dag-alternating-sawtooth-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Uses a bounded grid vector with value one at zero and minus one at both neighboring indices. The stencil at zero equals one minus four r, whose absolute value exceeds one for r greater than one half.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3ae64047200951bce8a4afc039fa21d10f922a53b3125b827211129cb38f3f85",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

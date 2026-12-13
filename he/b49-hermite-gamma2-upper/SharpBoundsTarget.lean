@@ -1,9 +1,4 @@
 import Mathlib.NumberTheory.Modular
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

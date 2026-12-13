@@ -1,0 +1,17 @@
+{
+  "slug": "w12-zmod-difference-energy-n3-alpha-5-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "971/2401",
+  "value_display": "0.40441 (971/2401)",
+  "notes": "Applies the Cauchy-Schwarz square floor to the mass function and then to its difference convolution, giving the exact value 971/2401.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "185b9cf552599c466d9fe64d0e00af744109b47dc81c0eed21c21e3100ce8688",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.40441482715535193
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "summit-w12-calibrated-wardrop-congestion-poa-ratio-9",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Used the sharp pointwise square bound and the slope-cap inequality b*x ≤ 9*a. Summing and applying the locked Wardrop comparison gives 40/31. Lean v4.36.0 trust-zero verification passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1e6e6911163efe306272e670de3dc54627fac40348615ee27a8fd3a3a9321bc5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

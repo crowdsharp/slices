@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hlp-majorization-dag-majorization-implies-doubly-stochastic-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "124 LOC",
+  "value_display": "124 LOC (v4.36.0)",
+  "notes": "Adapted the majorization-to-matrix direction of verified summit record #381 by ChubbyChaCha, with offsite credit to Winston Yin and Frank Koppens (Axiomatic_AI / LeanPool, Apache-2.0). Abel summation and rearrangement give a separating-hyperplane contradiction, and a convex mixture of permutation matrices supplies the witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9d69dd2abd6729cfcfd1fb14a97d81384d2c711529474336cfd454abb4d81327",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

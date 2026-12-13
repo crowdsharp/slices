@@ -1,5 +1,4 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.SuccPred
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

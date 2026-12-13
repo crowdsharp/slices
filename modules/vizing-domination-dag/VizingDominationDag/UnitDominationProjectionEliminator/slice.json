@@ -1,0 +1,16 @@
+{
+  "slug": "mod-vizing-domination-dag-unit-domination-projection-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "43 LOC",
+  "value_display": "43 LOC (v4.36.0)",
+  "notes": "Projects onto the other factor when one bound is at most one. The zero and empty-factor cases follow directly from the locked domination lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3933b4dd29e318a71766d68d811e936dafa42544c1d617742d5d241551637b1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

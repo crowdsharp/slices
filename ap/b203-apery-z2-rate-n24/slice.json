@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1052/327",
+  "value_display": "3.21713 (1052/327)",
+  "notes": "Certifies a_24 = 174924168566476732188751 and 2^8416 <= a_24^109, giving the exact rational lower bound 1052/327 for log2(a_24)/24.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb2b87e86ac4bf17d98f8e2bf537b4c00ada317044aa1a2d765dd956d382aba0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.217125382262997
+}

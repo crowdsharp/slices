@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-lasota-opial-n6-dag-clamped-prefix-triangle-step-bound-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Bounds each prefix by the sum of absolute differences, then applies the triangle inequality to the adjacent pair.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "85d60bd07bcb37650e6801528d39f7d357c843cc3d88910ccbe09cffe0c61968",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b88-sos-degree4-maxcut-gw",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1098209/1250000",
   "value_display": "0.87857 (1098209/1250000)",
-  "notes": "Certified rational floor 0.8785672 for the locked scalar Goemans–Williamson formula. Taylor's theorem gives the trigonometric bound, and exact Bernstein coefficients certify the polynomial on 12 intervals.",
+  "notes": "Simplified reusable proof from 582 to 571 lines (65463 to 64394 bytes). Refactors CrowdSharp record #45923 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9fbcf10090272335e8291e02c2fa40bcf2b8fea5a3b7038dd7f2b881645ff82a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "6943248d9d5cecc19599d455a502e60347618bece672cb30be6ed9129172acfd",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.8785672
 }

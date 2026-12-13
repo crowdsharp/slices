@@ -1,8 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.IntervalCases
 
 namespace SharpBounds
 
@@ -12,67 +12,24 @@ def target_pred (C : ℝ) : Prop :=
 
 end SharpBounds
 namespace SharpBounds
-private def witnesses : ℕ → Finset ℕ
-  | 2 => {3}
-  | 3 => {7}
-  | 4 => {13}
-  | 5 => {23}
-  | 6 => {31}
-  | 7 => {43}
-  | 8 => {59}
-  | 9 => {73}
-  | 10 => {97}
-  | 11 => {113}
-  | 12 => {137}
-  | 13 => {157}
-  | 14 => {191}
-  | 15 => {211}
-  | 16 => {241}
-  | 17 => {277}
-  | 18 => {307}
-  | 19 => {347}
-  | 20 => {383}
-  | 21 => {421}
-  | 22 => {463}
-  | 23 => {509}
-  | 24 => {557}
-  | 25 => {601}
-  | 26 => {653}
-  | 27 => {709}
-  | 28 => {757}
-  | 29 => {821}
-  | 30 => {877}
-  | 31 => {937}
-  | 32 => {997}
-  | 33 => {1061}
-  | 34 => {1123}
-  | 35 => {1193}
-  | 36 => {1277}
-  | 37 => {1361}
-  | 38 => {1409}
-  | 39 => {1483}
-  | 40 => {1567}
-  | 41 => {1657}
-  | 42 => {1723}
-  | 43 => {1811}
-  | 44 => {1901}
-  | 45 => {1987}
-  | 46 => {2081}
-  | 47 => {2179}
-  | 48 => {2267}
-  | 49 => {2357}
-  | 50 => {2459}
-  | _ => ∅
+/-- A prime in the lower half-interval for each n from 2 through 50. -/
+private def primeTable : Array ℕ := #[
+  3, 7, 13, 23, 31, 43, 59,
+  73, 97, 113, 137, 157, 191, 211,
+  241, 277, 307, 347, 383, 421, 463,
+  509, 557, 601, 653, 709, 757, 821,
+  877, 937, 997, 1061, 1123, 1193, 1277,
+  1361, 1409, 1483, 1567, 1657, 1723, 1811,
+  1901, 1987, 2081, 2179, 2267, 2357, 2459
+]
 
-set_option maxRecDepth 65536 in
+private def lowerPrime (n : ℕ) : ℕ := primeTable.getD (n - 2) 0
+
 theorem lower_half_count : ∀ n ∈ Finset.Icc 2 50, 1 ≤ ((Finset.Icc (n * (n - 1) + 1) (n ^ 2 - 1)).filter Nat.Prime).card := by
-  have cert : ∀ n ∈ Finset.Icc 2 50, (witnesses n).card = 1 ∧ ∀ p ∈ witnesses n,
-      n*(n-1)+1 ≤ p ∧ p ≤ n^2-1 ∧ Nat.Prime p := by decide +kernel
   intro n hn
-  apply le_trans (le_of_eq (cert n hn).1.symm)
-  exact Finset.card_le_card (fun p hp => by
-    obtain ⟨hl,hu,pp⟩ := (cert n hn).2 p hp
-    exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hl,hu⟩,pp⟩)
+  refine Finset.card_pos.mpr ⟨lowerPrime n, ?_⟩
+  obtain ⟨hl, hu⟩ := Finset.mem_Icc.mp hn
+  interval_cases n <;> norm_num [lowerPrime, primeTable, Finset.mem_filter, Finset.mem_Icc]
 
 theorem target_bound : target_pred 1 := by
   intro n hn

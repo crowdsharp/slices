@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wasserstein-duality-dag-diameter-transport-diagonal-cap-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Bounds each row by the diameter times its off-diagonal mass, then uses the total unit mass to express the cost bound in terms of diagonal mass.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "78576ae31495d0fc56be8fcf71df44a844aedbb00067b1f63b8f86fa77b5ba28",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

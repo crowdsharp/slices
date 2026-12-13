@@ -1,0 +1,17 @@
+{
+  "slug": "b316-fuss-cat-9-n34",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6042775330755648746586154003846346316488175",
+  "value_display": "6.0428e+42",
+  "notes": "Evaluates the exact nine-ary Fuss-Catalan number at n=34 using choose(9n,n)/(8n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "19b2428d7ca73ddc99520ba5f8e95372d8dc1d80405868650b01a5dc7495858a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.042775330755648e+42
+}

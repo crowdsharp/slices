@@ -1,0 +1,17 @@
+{
+  "slug": "w9-telescoping-rational-tail-step-1-cutoff-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/11",
+  "value_display": "0.09091 (1/11)",
+  "notes": "Uses the adjacent reciprocal identity and telescopes the partial sum to get the exact bound 1/11.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "af70cad38ba3a1b3b33e9f3d800d88fc12e48b7f5ac2f01a3ae05626ce8a514b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.09090909090909091
+}

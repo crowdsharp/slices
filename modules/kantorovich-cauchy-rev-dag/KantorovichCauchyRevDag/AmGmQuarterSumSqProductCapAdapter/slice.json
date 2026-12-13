@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kantorovich-cauchy-rev-dag-am-gm-quarter-sum-sq-product-cap-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Uses the nonnegative square of twice the weighted mean minus the sum of the bounds, then divides by the positive endpoint product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ac47a152db87a403e652f578abec50a02290ef0ebc6b1f546055874595cb8e0c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

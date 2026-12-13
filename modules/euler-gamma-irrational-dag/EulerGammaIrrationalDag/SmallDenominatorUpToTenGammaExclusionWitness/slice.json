@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euler-gamma-irrational-dag-small-denominator-up-to-ten-gamma-exclusion-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "79 LOC",
+  "value_display": "79 LOC (v4.36.0)",
+  "notes": "Kernel-certifies 4/7 < gamma < 3/5 by harmonic sums at 127 and 32 and rational log-series bounds for log 2. For any intervening p/q, the positive integer cross differences imply q >= 5 + 7 = 12. This excludes all denominators through 10, including unreduced fractions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "29b9ff9de0da5e0329f1dbce52039e4523ac19cd7414dc62fbd2d958057d3743",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

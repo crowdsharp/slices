@@ -1,0 +1,16 @@
+{
+  "slug": "mod-manin-cubic-surface-dag-small-height-up-to-five-zero-non-line-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "45 LOC",
+  "value_display": "45 LOC (v4.36.0)",
+  "notes": "Uses eleven separate kernel-reduced list slices for the first coordinate in [-5,5]. The soundness lemma transfers the empty-box result to the exact locked point predicate for every B <= 5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6c98b5ae793fe738228f3fdc1bad2453c8ea71eb428356c65d2a5346ea56b4fb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

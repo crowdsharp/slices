@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dilworth-erdos-szekeres-dag-zero-parameter-singleton-subseq-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Selects the first index for the singleton subsequence. A strict comparison within Fin 1 is impossible, and the weak comparison is reflexive.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a129416e883a4d64e3675eeca273380c07b41fde38a5bfcfff56cb0db402554f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

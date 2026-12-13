@@ -1,0 +1,16 @@
+{
+  "slug": "mod-squarefree-gaps-dag-small-n-squarefree-gap-four-shard500",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "77 LOC",
+  "value_display": "77 LOC (v4.36.0)",
+  "notes": "Covers the prefix with ten structural certificates. Each entry checks divisors from 2 through 22 by remainder and covers an interval of length at most five. Larger divisors have squares above the verified size cap 504. All certificate evaluations reduce in the kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2c0f253cbae8dec8f0813f5f593837caf7f217e78ecd3378c167987962c728de",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

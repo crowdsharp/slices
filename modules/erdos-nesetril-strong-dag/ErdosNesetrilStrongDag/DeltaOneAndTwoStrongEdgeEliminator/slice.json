@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-nesetril-strong-dag-delta-one-and-two-strong-edge-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "162 LOC",
+  "value_display": "162 LOC (v4.36.0)",
+  "notes": "Count conflicting edges in the two endpoint stars and the two families of additional neighbor stars. Erasing the known edge in each star yields at most 2Δ(Δ−1) conflicts. A finite greedy coloring then fits the exact one- and five-color bounds.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "392428c28b07c447a8b542a4faebd0688af46435a508dd5e5775d23017b0f96f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

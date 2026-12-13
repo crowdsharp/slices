@@ -1,6 +1,4 @@
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases
 

@@ -1,0 +1,17 @@
+{
+  "slug": "weeks-b8p5-p2-net-margin",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "349/1000000",
+  "value_display": "3.49e-04 (349/1000000)",
+  "notes": "Certifies the numerical positivity margin in the catalog predicate. Verified locally on Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a732eb4a308650d47cfda187e24d952c7b1e058d0dd22124daeed7725a63df8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.000349
+}

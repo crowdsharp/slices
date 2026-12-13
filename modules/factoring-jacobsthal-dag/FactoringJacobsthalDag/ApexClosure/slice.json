@@ -1,0 +1,16 @@
+{
+  "slug": "mod-factoring-jacobsthal-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Combines the accepted standalone prime-factor logarithm bound from DusartThetaTail with the accepted coprime-shift sieve from IwaniecSieveBridge, squaring the factor of 4. Retains the required DAG imports and exports the exact locked ApexTargetSpec. Passed Lake, direct Lean, the compiled type check, and the standard axiom audit under Lean v4.36.0.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "757a323abff3a1f85c559bdbd7786e2c223dc4032b57ccae27e6b8737d9b1496",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

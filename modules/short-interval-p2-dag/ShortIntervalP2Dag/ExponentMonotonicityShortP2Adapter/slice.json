@@ -1,0 +1,16 @@
+{
+  "slug": "mod-short-interval-p2-dag-exponent-monotonicity-short-p2-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "For N >= 1 real powers are monotone in the exponent. Nat.ceil_mono transfers this to the integer interval endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eafd127de87d1d0b3ce035608e4e6522c453e936806c6751cfbce87d2692be8c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

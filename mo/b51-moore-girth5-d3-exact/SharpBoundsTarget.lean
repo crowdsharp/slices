@@ -7,7 +7,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.NormNum
 
 open Classical
 
@@ -105,7 +104,7 @@ private theorem moore_order (n d : ℕ) (adj : Fin n → Fin n → Bool) (hn : 1
 
 theorem target_bound : target_pred 10 := by
   intro n adj hn hloop hsym hreg htri hcycle
-  exact_mod_cast moore_order n 3 adj hn hloop hsym hreg htri hcycle
+  exact Nat.cast_le.mpr (moore_order n 3 adj hn hloop hsym hreg htri hcycle)
 
 #print axioms target_bound
 

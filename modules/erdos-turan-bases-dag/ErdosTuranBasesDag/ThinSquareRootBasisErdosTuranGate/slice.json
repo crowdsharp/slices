@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-turan-bases-dag-thin-square-root-basis-erdos-turan-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Uses the given small-threshold and super-root certificates, then reduces all other cases to the stipulated uniform square-root bound for the basis prefix.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0bf07a540ccdee23f0eccc540d474583054c55e5d6d7ccb35aed888725ecbe5e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

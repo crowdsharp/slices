@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sendov-unit-disk-dag-gauss-lucas-origin-zero-sendov-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "46 LOC",
+  "value_display": "46 LOC (v4.36.0)",
+  "notes": "Builds the locked polynomial as the product of its linear factors and derives the given product-rule expression. Mathlib's Gauss-Lucas theorem puts each declared derivative root in the convex hull of the original roots, which lies in the closed unit disk.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b227acd710af1a8be0505484214da85f4cc1e8c21e07a2276233afc52b645993",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

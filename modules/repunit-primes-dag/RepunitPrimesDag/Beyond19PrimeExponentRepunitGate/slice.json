@@ -1,0 +1,16 @@
+{
+  "slug": "mod-repunit-primes-dag-beyond19-prime-exponent-repunit-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Uses the R19 primality witness for N <= 19 and takes the supplied prime-exponent repunit witness for N >= 20.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6cfcfbbbc5ce74b71571eb87a13fc484fc67eef1f9e975dfad882f6f09c746d5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

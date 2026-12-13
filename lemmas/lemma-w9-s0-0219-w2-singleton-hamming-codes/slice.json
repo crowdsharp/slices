@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-0219-w2-singleton-hamming-codes",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3246 to 3125 bytes). Refactors CrowdSharp record #5509 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9c1b3b44306a67ef77351e93b3099bbe83647f54bcc9992374feb40fdc8b0a64",
+  "proof_sha256": "e696feec0ff8ae733af478e5be370012f252f9c318fb9a879fb4ff71463ebf21",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

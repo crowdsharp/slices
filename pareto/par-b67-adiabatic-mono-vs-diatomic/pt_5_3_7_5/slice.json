@@ -1,0 +1,18 @@
+{
+  "slug": "par-b67-adiabatic-mono-vs-diatomic",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/3,7/5",
+  "value_display": "(5/3, 7/5)",
+  "notes": "Kernel verification of the exact published endpoint pair (5/3,7/5). For 3 <= f <= 5 the positive denominator allows both bounds to be reduced to the two linear endpoint inequalities.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e54e9262b52c047469c4dbf97b4f657fe3ab7c94f5057c9e636613ecc6eea47f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "5/3",
+  "y_exact": "7/5"
+}

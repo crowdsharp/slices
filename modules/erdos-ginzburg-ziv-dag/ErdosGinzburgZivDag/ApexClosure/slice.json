@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ginzburg-ziv-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "525 LOC",
+  "value_display": "525 LOC (v4.36.0)",
+  "notes": "Formalizes the Han-Zhang prime-modulus group algebra argument (arXiv:2610.40095) and assembles it with the verified CrowdSharp modulus-lifting sub-DAG. The bound on the number of low-degree binomial moments suffices for the exact locked 4^d coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "60858ac7ae8fbdf2d510829f8c4a14e20cdc1e9c1032780663cc7238935c7a7b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

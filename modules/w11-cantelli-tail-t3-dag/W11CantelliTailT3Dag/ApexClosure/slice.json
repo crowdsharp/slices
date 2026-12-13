@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-cantelli-tail-t3-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Apply the verified Cantelli reduction gate to its three verified inputs. Reuses CrowdSharp records #7419, #7388, #7371, #7416 including ChubbyChaCha's tail dominance witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5f09c72634ccbbc0b873957200f8aa5a9635971618442b20e3998918eef1722f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

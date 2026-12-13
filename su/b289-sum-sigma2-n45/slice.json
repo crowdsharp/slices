@@ -1,0 +1,17 @@
+{
+  "slug": "b289-sum-sigma2-n45",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37736",
+  "value_display": "37736",
+  "notes": "Lean verifies the exact summatory squared-divisor value 37736 through 45 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b2603a3c6ef5667ce947e70df825c2f2cd15feb7938f20d122cebf27fac98c61",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 37736.0
+}

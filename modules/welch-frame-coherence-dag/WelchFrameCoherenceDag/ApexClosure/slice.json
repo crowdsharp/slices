@@ -1,0 +1,16 @@
+{
+  "slug": "mod-welch-frame-coherence-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Assembles the exact Welch frame coherence bound from accepted Gram/Frobenius identity #6073, diagonal Cauchy-Schwarz #6121, off-diagonal extraction #6140, and reduction #5759.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e239c7efb1cf910526a80b0e1b515f6013085c49bbbdb838d2700caf2de03fd1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,7 +1,5 @@
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Linarith
 
 open Classical
 

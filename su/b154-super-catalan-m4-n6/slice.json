@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m4-n6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "308",
+  "value_display": "308",
+  "notes": "Lean verifies the exact factorial quotient S(4,6) = 308 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6f110ec43b5b1aabf1f5e0a44ccc33cd261270f3a33ec2789aafe7c805c3de26",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 308.0
+}

@@ -1,6 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -37,10 +37,7 @@ private theorem coveringPlus (n : ℕ) : ∃ p ∈ primesPlus, p ∣ (3316923598
   exact Nat.modEq_zero_iff_dvd.mp ((e.add_right 1).trans val)
 private theorem compositePlus (n : ℕ) : ¬ Nat.Prime (3316923598096294713661*2^n+1) := by
   obtain ⟨p,hm,hd⟩ := coveringPlus n
-  have limits : ∀ p ∈ primesPlus, 2 ≤ p ∧ p ≤ 673 := by
-    intro p h
-    simp only [primesPlus,Finset.mem_insert,Finset.mem_singleton] at h
-    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  have limits : ∀ p ∈ primesPlus, 2 ≤ p ∧ p ≤ 673 := by decide
   obtain ⟨hl,hu⟩ := limits p hm
   have powpos : 0 < (2:ℕ)^n := pow_pos (by decide) _
   intro hp
@@ -60,10 +57,7 @@ private theorem coveringMinus (n : ℕ) : ∃ p ∈ primesMinus, p ∣ (33169235
   exact (e.trans val).symm.dvd'
 private theorem compositeMinus (n : ℕ) : ¬ Nat.Prime (3316923598096294713661*2^n-1) := by
   obtain ⟨p,hm,hd⟩ := coveringMinus n
-  have limits : ∀ p ∈ primesMinus, 2 ≤ p ∧ p ≤ 1321 := by
-    intro p h
-    simp only [primesMinus,Finset.mem_insert,Finset.mem_singleton] at h
-    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  have limits : ∀ p ∈ primesMinus, 2 ≤ p ∧ p ≤ 1321 := by decide
   obtain ⟨hl,hu⟩ := limits p hm
   have powpos : 0 < (2:ℕ)^n := pow_pos (by decide) _
   intro hp

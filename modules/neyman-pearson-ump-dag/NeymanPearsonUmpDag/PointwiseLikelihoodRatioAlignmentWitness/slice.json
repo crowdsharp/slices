@@ -1,0 +1,16 @@
+{
+  "slug": "mod-neyman-pearson-ump-dag-pointwise-likelihood-ratio-alignment-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "The two strict likelihood-ratio branches align both factors by threshold saturation, and equality makes the second factor vanish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "45cf215f0546369114c4d32d8d1a65a43ec1c5d22f14e4c586a03eeb415f8b67",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

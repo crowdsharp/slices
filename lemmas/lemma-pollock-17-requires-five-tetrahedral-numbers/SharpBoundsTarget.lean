@@ -1,4 +1,3 @@
-import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Tactic.IntervalCases
 
 set_option maxHeartbeats 400000

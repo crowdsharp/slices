@@ -1,0 +1,17 @@
+{
+  "slug": "w10-ski-rental-minimax-k2-b-2-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4/3",
+  "value_display": "1.33333 (4/3)",
+  "notes": "Checks the exact buy-time distribution (1/3, 2/3) against every short horizon and the terminal constraint for 4/3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c68c46d84bf4b2a6d52db485aa937fc392afbd2d3ffda671729be65cb1a210b1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.3333333333333333
+}

@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 
 open Classical

@@ -1,0 +1,17 @@
+{
+  "slug": "b163-large-schroder-rate-n24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "688/307",
+  "value_display": "2.24104 (688/307)",
+  "notes": "Verifies the exact Schröder sum at n=24: 15521467648875090. A natural power comparison gives the exact rational logarithmic lower bound 688/307.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "26d51db484b1120fe20da6d96d228493e9d8a0c390c3bf80c54d1560922c2ced",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.241042345276873
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kummer-vandiver-dag-prime-three-integer-subalgebra-pid-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Reuses the cosine calculation from accepted lemma #2115. The algebra adjoined by -1 is the bottom integer subalgebra, and its algebra equivalence with Z transports the principal-ideal-ring instance.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "de4c66f8ba47f218cbdc4b8030c629d2aef6a8d639bdc5d508d7f9db025cda45",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chvatal-downset-dag-dim-four-plus-rank-three-chvatal-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Dispatch the empty family to the first witness, dimensions up to three to the small-dimension witness, and rank at most two to the graph proof. Apply the remaining input to nonempty higher-rank families in dimension at least four.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd4c46cb070363fb49d9c21c314a42015ec0035bcf3f470cdcf9301eeb81fe3e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

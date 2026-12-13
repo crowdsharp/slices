@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n19-node3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48/19",
+  "value_display": "2.52632 (48/19)",
+  "notes": "Splits the edge energy at node 3 and applies Cauchy-Schwarz on both intervals to certify the Dirichlet trace constant 48/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "03fe27afc92e1f3979c8561727ef3a7d197fccb133c1f576a3be6c5b33488f7b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.526315789473684
+}

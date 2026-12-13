@@ -1,0 +1,16 @@
+{
+  "slug": "mod-repunit-primes-dag-nine-mul-repunit-identity-and-r2-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Uses 10^n congruent to 1 modulo 9 to show the defining quotient is exact. The n=2 value reduces to 11, whose primality is checked by norm_num.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "417d0a6eb74b46dd51259a0111d24cd1299881e70172def57804a421cb97454b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

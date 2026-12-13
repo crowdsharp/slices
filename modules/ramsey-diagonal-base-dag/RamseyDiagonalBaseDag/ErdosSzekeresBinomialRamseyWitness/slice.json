@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ramsey-diagonal-base-dag-erdos-szekeres-binomial-ramsey-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "96 LOC",
+  "value_display": "96 LOC (v4.36.0)",
+  "notes": "Proves the asymmetric binomial Ramsey bound by induction on both clique parameters over a finite vertex set. The two color classes at a pivot partition the remaining vertices; Pascal's identity supplies one of the smaller thresholds. Specializes the result to the locked diagonal bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ff5a604e50e41d867b758a1435138b7ac2e683ae864d844f061061f70d29ab4d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

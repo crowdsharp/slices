@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hoffman-singleton-moore-dag-odd-discriminant-divides-fifteen-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Eliminates d from the divisibility expression using 4d = s² + 3. This forces s to divide 15, and the four divisors give the three possible degrees when d ≥ 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "30f734d1d4ac0b171f7927182218b31f03a531bfcf6e1d499033e9c3cabdbcdc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

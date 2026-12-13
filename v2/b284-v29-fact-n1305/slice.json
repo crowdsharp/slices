@@ -1,0 +1,17 @@
+{
+  "slug": "b284-v29-fact-n1305",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "46",
+  "value_display": "46",
+  "notes": "Legendre s formula reduces the exact valuation of 1305! to the two nonzero quotients floor(1305/29)+floor(1305/841).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b6283c2f62b34d002881ca0428f634f801c997ea3590e7b073a16689cfc3967",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 46.0
+}

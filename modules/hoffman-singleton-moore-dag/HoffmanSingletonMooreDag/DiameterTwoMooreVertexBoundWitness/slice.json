@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hoffman-singleton-moore-dag-diameter-two-moore-vertex-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42 LOC",
+  "value_display": "42 LOC (v4.36.0)",
+  "notes": "Covers the graph by a root, its d neighbors, and the union of their neighborhoods with the root erased. Symmetry makes each erased list have d−1 vertices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7bd598130c4ad7789e8c2eea8baf0ca796e018385d21b9a524be9a36dfa86c0c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

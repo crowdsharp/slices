@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-hypergraph-matching-dag-graph-case-k2-erdos-gallai-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "483 LOC",
+  "value_display": "483 LOC (v4.36.0)",
+  "notes": "Adapts the cardinality- and matching-preserving compression lemmas of Daniel-Antoniu Bence-Muk, arXiv:2612.17085v1, Erdos1020R4K3.lean, under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The new argument finds a missing diagonal edge, counts the remaining allowed edges in the shifted graph, and proves the exact two-endpoint bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2e0d6185f59da60cc5b426cbdcf83a5b8ecc19fa3f47ab21ef0ebdf51838bd75",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

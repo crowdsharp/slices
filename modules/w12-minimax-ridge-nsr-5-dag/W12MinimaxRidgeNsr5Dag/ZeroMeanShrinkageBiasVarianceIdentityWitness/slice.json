@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-minimax-ridge-nsr-5-dag-zero-mean-shrinkage-bias-variance-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Expand coordinatewise and use zero weighted noise mean to remove the cross term. Reorder the finite sums to recover the locked variance and bias terms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9f7132077bf481fe176b47cdd7f89b77ef5c8d27d82f42a1269534ad12ed3632",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

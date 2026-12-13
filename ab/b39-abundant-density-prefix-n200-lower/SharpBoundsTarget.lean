@@ -1,11 +1,7 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.FactorisationProperties
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
 
@@ -42,28 +38,6 @@ private theorem divisorTotal_filter (n : ℕ) :
     divisorTotal n n = ((Icc 1 n).filter (fun d => d ∣ n)).sum id := by
   rw [divisorTotal_sum, sum_filter]
   rfl
-
-private theorem divisors_as_filter {n : ℕ} (hn : 0 < n) :
-    n.divisors = (Icc 1 n).filter (fun d => d ∣ n) := by
-  ext d
-  simp only [Nat.mem_divisors, mem_filter, mem_Icc]
-  exact ⟨fun h => ⟨⟨Nat.pos_of_dvd_of_pos h.1 hn,(Nat.le_of_dvd hn h.1)⟩,h.1⟩,
-    fun h => ⟨h.2,hn.ne'⟩⟩
-
-private theorem divisorTotal_divisors {n : ℕ} (hn : 0 < n) :
-    divisorTotal n n = n.divisors.sum id := by rw [divisors_as_filter hn, divisorTotal_filter]
-
-private theorem proper_as_filter (n : ℕ) :
-    n.properDivisors = (Icc 1 (n-1)).filter (fun d => d ∣ n) := by
-  ext d
-  simp only [Nat.mem_properDivisors, mem_filter, mem_Icc]
-  constructor
-  · intro h
-    have hn : 0 < n := by omega
-    exact ⟨⟨Nat.pos_of_dvd_of_pos h.1 hn,by omega⟩,h.1⟩
-  · intro h
-    have hn : n ≠ 0 := by omega
-    exact ⟨h.2,by omega⟩
 
 theorem target_bound : target_pred (23/100) := by
   unfold target_pred

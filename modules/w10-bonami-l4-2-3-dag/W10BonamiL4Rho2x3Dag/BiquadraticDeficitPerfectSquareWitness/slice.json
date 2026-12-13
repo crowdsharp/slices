@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-bonami-l4-2-3-dag-biquadratic-deficit-perfect-square-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Uses the exact rational perfect-square factorization from the locked specification and divides its nonnegative square by a positive rational constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d53c4acf19f43adb359ab5f486bb0f8b47a116939580125171b6e194d73b45d6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

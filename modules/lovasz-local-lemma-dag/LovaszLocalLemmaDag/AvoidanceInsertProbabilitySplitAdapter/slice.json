@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lovasz-local-lemma-dag-avoidance-insert-probability-split-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Partitions the avoidance set into its new bad event and the complementary subset, using finite filtered-sum additivity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49aba24eaa59bdc86eed66ee41ca4295c20f5bf7f7f670c1bd1f2fd249cada27",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

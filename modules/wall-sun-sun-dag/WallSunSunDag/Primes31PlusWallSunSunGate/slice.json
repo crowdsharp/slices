@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wall-sun-sun-dag-primes31-plus-wall-sun-sun-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Apply the locked small-prime and middle-range hypotheses, then the tail hypothesis at p at least 31. The only intermediate integers 14, 15, 16 and 30 are composite by kernel-checked norm_num.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b11c4655dcd11a21e67d69e531b5f9985f0ce90b30db2543690b772d602826bd",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

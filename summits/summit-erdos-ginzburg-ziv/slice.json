@@ -1,0 +1,16 @@
+{
+  "slug": "summit-erdos-ginzburg-ziv",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Formalizes the Han-Zhang prime-modulus group algebra argument (arXiv:2610.40095) and assembles it with the verified CrowdSharp modulus-lifting sub-DAG. The bound on the number of low-degree binomial moments suffices for the exact locked 4^d coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "59a7f03a8e1735bb25757a0caf68fb404b26908c3ff3027298c05f73555e0fcf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b49-equiangular-d23-exact",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "276",
   "value_display": "276",
-  "notes": "Proved the locked predicate at 276 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 166 to 161 lines (6608 to 6438 bytes). Refactors CrowdSharp record #26992 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "79c6a5c051726af7cb0a870d55fcf8535f8442b8504054d70391111559f6d315",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "c2603139df702dd459ea0b746e0d0b839f49118af34353dde09147005cd367a1",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 276.0
 }

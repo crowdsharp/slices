@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-mollin-walsh-dag-prefix1000-and-twin-powerful-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "402 LOC",
+  "value_display": "402 LOC (v4.36.0)",
+  "notes": "Certifies 8 and 9 as powerful and eliminates all triples starting through 1,000. The mod-4 argument from sibling #9127 reduces the table to 250 starts, each checked by a prime divisor that occurs exactly once.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5d0e39d8c027f67dd826212441a11f38fe39a3f82dee69df690c55ab5b6440b6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

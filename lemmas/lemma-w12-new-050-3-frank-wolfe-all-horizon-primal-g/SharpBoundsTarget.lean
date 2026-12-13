@@ -1,0 +1,36 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Structural Lemma Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Target:    CrowdSharp.Lemmas.w12_new_050_3_spec : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_lemma : w12_new_050_3_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w12-new-050-3-frank-wolfe-all-horizon-primal-g`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w12-new-050-3-frank-wolfe-all-horizon-primal-g/ (exclude .lake/) -/
+
+
+
+open scoped Classical
+
+namespace CrowdSharp.Lemmas
+
+/-- Stage 0 Structural Lemma (`lemma-w12-new-050-3-frank-wolfe-all-horizon-primal-g`) feeding `summit-w12-frank-wolfe-all-horizon-primal-gap-l10` (Frank–Wolfe All-Horizon Conditional-Gradient Primal-Gap Telescoping Theorem (Curvature C_f = 10)):
+    Chen–Teboulle Three-Point Euclidean Bregman Identity (Step Ratio 16/6) -/
+def w12_new_050_3_spec : Prop :=
+  ∀ (d : ℕ) (x y z : Fin d → ℝ),
+    ((16 : ℝ) / (6 : ℝ)) * (∑ i : Fin d, (x i - y i) * (z i - y i)) =
+      ((16 : ℝ) / (12 : ℝ)) * ((∑ i : Fin d, (x i - y i) ^ 2) + (∑ i : Fin d, (z i - y i) ^ 2) - (∑ i : Fin d, (x i - z i) ^ 2))
+
+theorem target_lemma : w12_new_050_3_spec := by
+  intro d x y z
+  simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+end CrowdSharp.Lemmas
+
+set_option pp.fullNames true in
+#print axioms CrowdSharp.Lemmas.target_lemma

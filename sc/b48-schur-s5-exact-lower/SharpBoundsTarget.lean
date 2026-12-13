@@ -31,45 +31,31 @@ private def rowValid (a : ℕ) : Bool :=
     !(decide (colorNumber a = colorNumber b) &&
       decide (colorNumber b = colorNumber (a+b+1)))
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
+section ColoringCertificate
+set_option maxRecDepth 3600
+set_option maxHeartbeats 3200000
+
 private theorem block0 : (List.range' 0 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block16 : (List.range' 16 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block32 : (List.range' 32 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block48 : (List.range' 48 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block64 : (List.range' 64 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block80 : (List.range' 80 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block96 : (List.range' 96 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block112 : (List.range' 112 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block128 : (List.range' 128 16).all rowValid = true := by rfl
 
-set_option maxRecDepth 3600 in
-set_option maxHeartbeats 3200000 in
 private theorem block144 : (List.range' 144 16).all rowValid = true := by rfl
+
+end ColoringCertificate
 
 private theorem allRows (a : ℕ) (ha : a < 160) : rowValid a = true := by
   rcases (show 0 ≤ a ∧ a < 16 ∨ 16 ≤ a ∧ a < 32 ∨ 32 ≤ a ∧ a < 48 ∨ 48 ≤ a ∧ a < 64 ∨ 64 ≤ a ∧ a < 80 ∨ 80 ≤ a ∧ a < 96 ∨ 96 ≤ a ∧ a < 112 ∨ 112 ≤ a ∧ a < 128 ∨ 128 ≤ a ∧ a < 144 ∨ 144 ≤ a ∧ a < 160

@@ -1,8 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Analysis.Real.Sqrt
 

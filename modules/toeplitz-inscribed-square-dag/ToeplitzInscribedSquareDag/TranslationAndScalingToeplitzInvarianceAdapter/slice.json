@@ -1,0 +1,16 @@
+{
+  "slug": "mod-toeplitz-inscribed-square-dag-translation-and-scaling-toeplitz-invariance-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Verifies the square equations after translating and scaling each coordinate and uses positive scale to preserve distinct vertices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b04c51e2dba2bf19f9dfe1928e516f160fe342abb8cbbc8a94a21a2a040868f1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

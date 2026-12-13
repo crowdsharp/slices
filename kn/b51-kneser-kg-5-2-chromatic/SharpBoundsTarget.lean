@@ -61,36 +61,24 @@ theorem target_bound : target_pred 3 := by
   by_contra! hbad
   have hcolor (v : {s : Finset (Fin 5) // s.card = 2}) : (col v).val < 2 :=
     (col v).isLt.trans_le hk'
-  have e0_1 : (col (vertex 0 1 (by decide))).val ≠ (col (vertex 2 3 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e1_2 : (col (vertex 2 3 (by decide))).val ≠ (col (vertex 0 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e2_3 : (col (vertex 0 4 (by decide))).val ≠ (col (vertex 1 2 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e0_4 : (col (vertex 0 1 (by decide))).val ≠ (col (vertex 3 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e3_4 : (col (vertex 1 2 (by decide))).val ≠ (col (vertex 3 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e4_5 : (col (vertex 3 4 (by decide))).val ≠ (col (vertex 0 2 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e2_6 : (col (vertex 0 4 (by decide))).val ≠ (col (vertex 1 3 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e5_6 : (col (vertex 0 2 (by decide))).val ≠ (col (vertex 1 3 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e1_7 : (col (vertex 2 3 (by decide))).val ≠ (col (vertex 1 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e5_7 : (col (vertex 0 2 (by decide))).val ≠ (col (vertex 1 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e3_8 : (col (vertex 1 2 (by decide))).val ≠ (col (vertex 0 3 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e7_8 : (col (vertex 1 4 (by decide))).val ≠ (col (vertex 0 3 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e0_9 : (col (vertex 0 1 (by decide))).val ≠ (col (vertex 2 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e6_9 : (col (vertex 1 3 (by decide))).val ≠ (col (vertex 2 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
-  have e8_9 : (col (vertex 0 3 (by decide))).val ≠ (col (vertex 2 4 (by decide))).val :=
-    fun he => (hbad _ _ (by decide)) (Fin.ext he)
+  have disjointColors (a b : {s : Finset (Fin 5) // s.card = 2})
+      (h : Disjoint a.1 b.1) : (col a).val ≠ (col b).val :=
+    fun he => hbad a b h (Fin.ext he)
+  have e0_1 := disjointColors (vertex 0 1 (by decide)) (vertex 2 3 (by decide)) (by decide)
+  have e1_2 := disjointColors (vertex 2 3 (by decide)) (vertex 0 4 (by decide)) (by decide)
+  have e2_3 := disjointColors (vertex 0 4 (by decide)) (vertex 1 2 (by decide)) (by decide)
+  have e0_4 := disjointColors (vertex 0 1 (by decide)) (vertex 3 4 (by decide)) (by decide)
+  have e3_4 := disjointColors (vertex 1 2 (by decide)) (vertex 3 4 (by decide)) (by decide)
+  have e4_5 := disjointColors (vertex 3 4 (by decide)) (vertex 0 2 (by decide)) (by decide)
+  have e2_6 := disjointColors (vertex 0 4 (by decide)) (vertex 1 3 (by decide)) (by decide)
+  have e5_6 := disjointColors (vertex 0 2 (by decide)) (vertex 1 3 (by decide)) (by decide)
+  have e1_7 := disjointColors (vertex 2 3 (by decide)) (vertex 1 4 (by decide)) (by decide)
+  have e5_7 := disjointColors (vertex 0 2 (by decide)) (vertex 1 4 (by decide)) (by decide)
+  have e3_8 := disjointColors (vertex 1 2 (by decide)) (vertex 0 3 (by decide)) (by decide)
+  have e7_8 := disjointColors (vertex 1 4 (by decide)) (vertex 0 3 (by decide)) (by decide)
+  have e0_9 := disjointColors (vertex 0 1 (by decide)) (vertex 2 4 (by decide)) (by decide)
+  have e6_9 := disjointColors (vertex 1 3 (by decide)) (vertex 2 4 (by decide)) (by decide)
+  have e8_9 := disjointColors (vertex 0 3 (by decide)) (vertex 2 4 (by decide)) (by decide)
   have hvalid : valid 2 graphRows []
       [(col (vertex 0 1 (by decide))).val,
        (col (vertex 2 3 (by decide))).val,

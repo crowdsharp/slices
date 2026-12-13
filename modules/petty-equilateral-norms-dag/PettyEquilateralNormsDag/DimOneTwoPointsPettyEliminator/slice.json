@@ -1,0 +1,16 @@
+{
+  "slug": "mod-petty-equilateral-norms-dag-dim-one-two-points-petty-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Takes zero and the constant vector scaled by the reciprocal of the norm of the all-ones vector in dimension one. Only the two locked norm hypotheses are used.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "021bdb88ea62c8dac2f86eddc6ae6698dc326eb565bded13d8a3e6523de69696",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b87-max-coverage-1-minus-inv-e",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "15803/25000",
-  "value_display": "15803/25000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "395075349267848549/625000000000000000",
+  "value_display": "0.63212055882855767840",
+  "notes": "Transfers the certified enclosure of 1 - exp(-1) from the submodular greedy cone to the exact maximum-coverage scalar predicate. Lean 4.36.0 --trust=0, standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "94dcbd3832f7e97875bdc5df1c7b8429e980cf351ab002e19e58ccf9e1ba32a7",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "2719d63b7413ebbbcfd3530b851ae1d88f5edf080e7fd988dee14b9862b24e06",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.63212
+  "value_float": 0.6321205588285577
 }

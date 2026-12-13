@@ -1,0 +1,11 @@
+import W10DpChi2Ratio8Dag.Specs
+
+namespace W10DpChi2Ratio8Dag.ReductionGate
+
+theorem reduction_gate_ok : Specs.ReductionGateSpec := by
+  intro prodBound termBound aggregate n p q h hmass _
+  exact aggregate n p q (fun i =>
+    termBound (p i) (q i) (h i).2.1 (prodBound (p i) (q i) (h i).2.2.1 (h i).2.2.2)) hmass
+
+#print axioms reduction_gate_ok
+end W10DpChi2Ratio8Dag.ReductionGate

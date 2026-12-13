@@ -1,6 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Fin
 import Mathlib.GroupTheory.Perm.Basic
 

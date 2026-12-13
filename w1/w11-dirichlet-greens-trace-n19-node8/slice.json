@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n19-node8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "88/19",
+  "value_display": "4.63158 (88/19)",
+  "notes": "Splits the edge energy at node 8 and applies Cauchy-Schwarz on both intervals to certify the Dirichlet trace constant 88/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ae90ffe0621477507cb5aaecb457064483874dee1500798abf03122c823bb8e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.631578947368421
+}

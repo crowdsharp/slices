@@ -1,0 +1,17 @@
+{
+  "slug": "w11-cantelli-onesided-tail-sig8-t23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "64/593",
+  "value_display": "0.10793 (64/593)",
+  "notes": "Squares the optimally shifted threshold, bounds the tail moment by the total shifted moment and uses zero mean to obtain the exact Cantelli coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7be861c399f7280efae46b411898f1a5dc9b99293a7f153b6b924caa09d83103",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.10792580101180438
+}

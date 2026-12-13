@@ -1,0 +1,16 @@
+{
+  "slug": "mod-seymour-second-nhd-dag-min-out-degree-two-kaneko-locke-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Reuses the verified degree-two argument from the small-order module. Among the pivot's two out-neighbors, one sends no arc to the other and none back to the pivot. Its two or more out-neighbors lie in the pivot's second neighborhood.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48cd3fdfd0f523a2fb2df4cda5ae44c86567ede73bdcabfe8fbf31477f076abb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

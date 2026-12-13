@@ -1,0 +1,16 @@
+{
+  "slug": "mod-weyl-gershgorin-rayleigh-dag-weyl-upper-perturbation-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Splits the perturbed quadratic form into the original and perturbing forms, then applies maximality and the upper absolute bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e215fd81728590121533d60f8d642c524d77c58151f132e6ed7ced856007f546",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -5,11 +5,9 @@
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under w1/w12-minimax-ridge-shrinkage-nsr-6-1/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
 
 /- @donor: centered-ridge-risk | Bias and second-moment upper bound for scalar ridge shrinkage.
 -/
@@ -45,9 +43,9 @@ private theorem ridge_risk {d n : ℕ} (θ : Fin d → ℝ) (prob : Fin n → �
         ← Finset.mul_sum, ← Finset.mul_sum, hprob, hcross]
       ring
     _ ≤ _ := by
-      have hb := mul_le_mul_of_nonneg_left hθ (sq_nonneg (w-1))
-      have hv := mul_le_mul_of_nonneg_left hnoise (sq_nonneg w)
-      linarith only [hb, hv]
+      simpa only [mul_one] using add_le_add
+        (mul_le_mul_of_nonneg_left hθ (sq_nonneg (w-1)))
+        (mul_le_mul_of_nonneg_left hnoise (sq_nonneg w))
 
 example {d n : ℕ} (θ : Fin d → ℝ) (prob : Fin n → ℝ) (ξ : Fin n → Fin d → ℝ)
     (hθ : (∑ i, (θ i)^2) ≤ 1) (hp : (∑ s, prob s) = 1)

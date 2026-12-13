@@ -1,0 +1,16 @@
+{
+  "slug": "mod-shapley-scarf-ttc-dag-roth-postlewaite-strict-core-uniqueness-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "83 LOC",
+  "value_display": "83 LOC (v4.36.0)",
+  "notes": "Generalizes the first-cycle rigidity idea of accepted record #2148. In a remaining market, each agent chooses its best available house. A smallest nonempty subset closed under that choice map carries a permutation. Both strict-core allocations must agree there, and preserve the complement, permitting strong induction on the remaining market.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da70457ef33b9e4393b1c6b95fd80858ea65f803f1e1f581032b775a6f1fc5f8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

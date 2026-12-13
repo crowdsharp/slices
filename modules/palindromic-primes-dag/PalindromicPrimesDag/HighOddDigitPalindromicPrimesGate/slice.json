@@ -1,0 +1,16 @@
+{
+  "slug": "mod-palindromic-primes-dag-high-odd-digit-palindromic-primes-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Feeds the cofinality adapter the witness at L=max(2,K), then transfers the decimal lower bound by monotonicity of natural powers.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e719432f4d44fb519a8b1b5cabfec62b5b24ebfa8461057eb759f8326d2fdd2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

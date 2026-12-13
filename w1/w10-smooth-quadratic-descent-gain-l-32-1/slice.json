@@ -1,0 +1,17 @@
+{
+  "slug": "w10-smooth-quadratic-descent-gain-l-32-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/64",
+  "value_display": "0.01562 (1/64)",
+  "notes": "Completes the square pointwise and sums the resulting bound at the exact coefficient 1/64.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "153d762587f59b3ccfcb5285075953f0e3241195e868aa81f8f0061ab8d5f118",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.015625
+}

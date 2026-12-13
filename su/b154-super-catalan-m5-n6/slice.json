@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m5-n6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "504",
+  "value_display": "504",
+  "notes": "Lean verifies the exact factorial quotient S(5,6) = 504 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f7a330121347dc744311bd42a443f336ebd766eef71d26475647d0c6b0d9c2f4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 504.0
+}

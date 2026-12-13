@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wilson-primes-dag-non-wilson-small-primes-up-to23-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Exhaust the locked integers through 23. Kernel-checked arithmetic excludes primality or Wilson divisibility at every index other than 5 and 13.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e7cb801d88e78053557cf5fc6eaaff69529391921a84ca64a9b71bff966c5412",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

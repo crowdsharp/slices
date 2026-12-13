@@ -1,0 +1,17 @@
+{
+  "slug": "b316-fuss-cat-9-n49",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "990646374508181613512704830977705485063743643268097474145100175",
+  "value_display": "9.9065e+62",
+  "notes": "Evaluates the exact nine-ary Fuss-Catalan number at n=49 using choose(9n,n)/(8n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6b1053be6d160c334c21aa379e5d5953325446fa29d681ce909b6afb79eaea49",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.906463745081816e+62
+}

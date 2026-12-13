@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m7-n7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3432",
+  "value_display": "3432",
+  "notes": "Lean verifies the exact factorial quotient S(7,7) = 3432 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a835e7ca2fd2535c942dd7e29ba0ee5a3efc6c59fe932c3806d893081104f7ca",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3432.0
+}

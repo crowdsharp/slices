@@ -1,0 +1,16 @@
+{
+  "slug": "mod-plunnecke-ruzsa-dag-ruzsa-difference-triangle-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Identifies the locked Cartesian-product difference images with Mathlib pointwise subtraction, then applies the difference triangle and negates the reversed difference set without changing cardinality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3d045a7d45df66fb1ff2e445fcefd71f0b64f7670d273658caef034bccbf8f3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

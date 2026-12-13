@@ -1,0 +1,16 @@
+{
+  "slug": "mod-recaman-surjective-dag-nineteen-plus-recaman-surjectivity-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Splits at 18, then drops the index bound from the supplied prefix witness and applies the given tail for every larger value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3da6b66c80ea133fb12146534a2373ca7974aa197d54ab03a43dd5987d9d76bf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-christofides-tsp-matching-dag-parity-edge-sum-partition-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "29 LOC",
+  "value_display": "29 LOC (v4.36.0)",
+  "notes": "Adapt the parity equivalence from CrowdSharp record #2046 by albenweeks and remove the modulo on each bounded edge index.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b52dddcbae47a082b673af824880272591aa5632f1d9cf024170e8fa68682060",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

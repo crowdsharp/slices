@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-monotone-resolvent-step-2-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Combines the exact residual identity with nonnegative square and monotonicity terms, then applies the scaling inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7e89f6664ed46dc2dd848bb188e3e94b919dc094fdd569058d1f3d2ba4cba696",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

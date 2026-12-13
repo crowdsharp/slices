@@ -5,9 +5,6 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-opt-john-contact-decomposition-trace-identity`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-opt-john-contact-decomposition-trace-identity/ (exclude .lake/) -/
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.Fin

@@ -1,0 +1,17 @@
+{
+  "slug": "b230-fuss-cat-5-n49",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56613245502134702303141693521338219911629495783275",
+  "value_display": "5.6613e+49",
+  "notes": "Evaluates the exact 5-ary Fuss-Catalan number at n=49 via choose(5n,n)/(4n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3b7fd68c5191a8b34c66b732abeb87ae2da38ae7230fc9b6af4d2753b9e7a63",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.66132455021347e+49
+}

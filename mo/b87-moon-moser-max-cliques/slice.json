@@ -1,17 +1,17 @@
 {
   "slug": "b87-moon-moser-max-cliques",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1442249570307409/1000000000000000",
-  "value_display": "1.44225",
-  "notes": "Cubing the rational upper enclosure gives at least three. Lean checks the cube-root inequality and the locked finite sum.",
+  "value_exact": "1442249570307408383/1000000000000000000",
+  "value_display": "1.442249570307408383",
+  "notes": "The exact locked real root is certified by a rational integer power comparison. This tightens the scalar enclosure.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bdd64ded36d1d39f23103c95bfddd8820142d8f40cf7fe547df237494536e169",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9efab8acb6e96a7891f29a401231b14f1c79773fb93eb6cbed921841f98a84f9",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.442249570307409
+  "value_float": 1.4422495703074083
 }

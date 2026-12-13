@@ -6,10 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Nat.Bitwise
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
@@ -52,15 +49,10 @@ theorem target_bound : target_pred (-2) := by
   · intro x
     let C : ℝ := (-2 : ℝ)
     let N := ∑ i : Fin 10, (x i) ^ 2
-    let T := ∑ i : Fin 10, x i
     let A := (∑ u : Fin 10, ∑ v : Fin 10, if adj u v = true then x u * x v else 0)
     have hN : N = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 + x 6 ^ 2 + x 7 ^ 2 + x 8 ^ 2 + x 9 ^ 2 := by
       simp only [N, Fin.sum_univ_succ, Fin.sum_univ_zero]
       change (x 0 ^ 2 + (x 1 ^ 2 + (x 2 ^ 2 + (x 3 ^ 2 + (x 4 ^ 2 + (x 5 ^ 2 + (x 6 ^ 2 + (x 7 ^ 2 + (x 8 ^ 2 + (x 9 ^ 2 + (0))))))))))) = _
-      ring
-    have hT : T = x 0 + x 1 + x 2 + x 3 + x 4 + x 5 + x 6 + x 7 + x 8 + x 9 := by
-      simp only [T, Fin.sum_univ_succ, Fin.sum_univ_zero]
-      change (x 0 + (x 1 + (x 2 + (x 3 + (x 4 + (x 5 + (x 6 + (x 7 + (x 8 + (x 9 + (0))))))))))) = _
       ring
     have hA : A = (((0 + (0 + (0 + (0 + (0 + (0 + (0 + (x 0 * x 7 + (x 0 * x 8 + (x 0 * x 9 + (0))))))))))) + ((0 + (0 + (0 + (0 + (0 + (x 1 * x 5 + (x 1 * x 6 + (0 + (0 + (x 1 * x 9 + (0))))))))))) + ((0 + (0 + (0 + (0 + (x 2 * x 4 + (0 + (x 2 * x 6 + (0 + (x 2 * x 8 + (0 + (0))))))))))) + ((0 + (0 + (0 + (0 + (x 3 * x 4 + (x 3 * x 5 + (0 + (x 3 * x 7 + (0 + (0 + (0))))))))))) + ((0 + (0 + (x 4 * x 2 + (x 4 * x 3 + (0 + (0 + (0 + (0 + (0 + (x 4 * x 9 + (0))))))))))) + ((0 + (x 5 * x 1 + (0 + (x 5 * x 3 + (0 + (0 + (0 + (0 + (x 5 * x 8 + (0 + (0))))))))))) + ((0 + (x 6 * x 1 + (x 6 * x 2 + (0 + (0 + (0 + (0 + (x 6 * x 7 + (0 + (0 + (0))))))))))) + ((x 7 * x 0 + (0 + (0 + (x 7 * x 3 + (0 + (0 + (x 7 * x 6 + (0 + (0 + (0 + (0))))))))))) + ((x 8 * x 0 + (0 + (x 8 * x 2 + (0 + (0 + (x 8 * x 5 + (0 + (0 + (0 + (0 + (0))))))))))) + ((x 9 * x 0 + (x 9 * x 1 + (0 + (0 + (x 9 * x 4 + (0 + (0 + (0 + (0 + (0 + (0))))))))))) + (0)))))))))))) := by
       simp only [A, Fin.sum_univ_succ, Fin.sum_univ_zero]
@@ -75,7 +67,7 @@ theorem target_bound : target_pred (-2) := by
       rw [hN, hA] <;> dsimp only [C] <;> ring
     have h : 0 ≤ A - C * N := certificate.symm ▸ (by positivity)
     change C * N ≤ A
-    linarith only [h]
+    exact sub_nonneg.mp h
 
 end SharpBounds
 

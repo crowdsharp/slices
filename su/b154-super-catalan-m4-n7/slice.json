@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m4-n7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "728",
+  "value_display": "728",
+  "notes": "Lean verifies the exact factorial quotient S(4,7) = 728 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "176acba574199c55eda6587226347f652e99735546aa0e687fa10b4b1bd19012",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 728.0
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gale-shapley-perm-dag-deferred-acceptance-bijective-stability-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "123 LOC",
+  "value_display": "123 LOC (v4.36.0)",
+  "notes": "Reuse the finite proposal-history proof from accepted CrowdSharp module #5325. Rechecked the same bijection and blocking-triple statement against the permutation DAG lock.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f681a453ae163870f137023bbac9056ae2a3082cf6dd5ce55c8fe1ead5c16e66",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

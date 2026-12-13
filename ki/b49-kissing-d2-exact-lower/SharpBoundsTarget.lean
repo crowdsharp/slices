@@ -4,11 +4,8 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -40,23 +37,18 @@ theorem target_bound : target_pred (6) := by
   have hii : ∀ i : Fin 6, (∑ k : Fin 2, R i k * R i k * (W k : ℤ)) = 4 := by decide
   have hij : ∀ i j : Fin 6, i ≠ j →
       (∑ k : Fin 2, R i k * R j k * (W k : ℤ)) ≤ 2 := by
-    intro i
-    fin_cases i <;> decide
+    decide
   let t := Real.sqrt 4
   have hs : t^2 = 4 := Real.sq_sqrt (by norm_num)
   let v (i : Fin 6) (k : Fin 2) : ℝ := (R i k : ℝ) * Real.sqrt (W k : ℝ) / t
   have dot (i j : Fin 6) :
       (∑ k : Fin 2, v i k * v j k) = (∑ k : Fin 2, (R i k : ℝ) * (R j k : ℝ) * (W k : ℝ))/4 := by
+    have hmul (k : Fin 2) :
+        ((R i k : ℝ) * Real.sqrt (W k : ℝ)) * ((R j k : ℝ) * Real.sqrt (W k : ℝ)) =
+        (R i k : ℝ) * (R j k : ℝ) * (W k : ℝ) := by
+      rw [mul_mul_mul_comm, Real.mul_self_sqrt (Nat.cast_nonneg (W k))]
+    simp only [v, div_mul_div_comm, ← pow_two t, hs, hmul]
     simp only [div_eq_mul_inv, Finset.sum_mul]
-    apply Finset.sum_congr rfl
-    intro k _
-    change v i k * v j k = ((R i k : ℝ) * (R j k : ℝ) * (W k : ℝ)) / 4
-    dsimp only [v]
-    rw [div_mul_div_comm,←pow_two t,hs]
-    congr 1
-    calc
-      _ = (R i k : ℝ) * (R j k : ℝ) * (Real.sqrt (W k : ℝ))^2 := by ring
-      _ = _ := by rw [Real.sq_sqrt (by positivity)]
   refine ⟨6,v,by norm_num,?_,?_⟩
   · intro i
     simp only [pow_two]

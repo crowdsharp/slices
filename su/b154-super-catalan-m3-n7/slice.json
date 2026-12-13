@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m3-n7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "572",
+  "value_display": "572",
+  "notes": "Lean verifies the exact factorial quotient S(3,7) = 572 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0302f295dfde289d3db3a3fd16d5908f69f6596c41b42ca188b753933d83c9e7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 572.0
+}

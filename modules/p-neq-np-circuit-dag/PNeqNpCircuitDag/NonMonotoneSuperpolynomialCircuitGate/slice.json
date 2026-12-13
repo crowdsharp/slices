@@ -1,0 +1,16 @@
+{
+  "slug": "mod-p-neq-np-circuit-dag-non-monotone-superpolynomial-circuit-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "74 LOC",
+  "value_display": "74 LOC (v4.36.0)",
+  "notes": "For k >= 1, append one unused NOT gate to any candidate while preserving its input and output semantics and topological ordering. The padded size is bounded at constant C+1. Apply the stated lower bound for circuits containing a NOT gate at that constant. Degree zero uses the supplied constant-size eliminator.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "65777887284e5101c3975606a8d13a74d902b6dc38f48afe21c09056641ddaa7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

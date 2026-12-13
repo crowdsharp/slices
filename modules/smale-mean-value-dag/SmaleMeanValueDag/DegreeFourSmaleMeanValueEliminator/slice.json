@@ -1,0 +1,16 @@
+{
+  "slug": "mod-smale-mean-value-dag-degree-four-smale-mean-value-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "145 LOC",
+  "value_display": "145 LOC (v4.36.0)",
+  "notes": "Proves the locked quartic 3/4 inequality. A factored cubic derivative yields three exact critical-value quotients. A squared-norm identity for the three complementary products and a quadratic bound on the sum prove at least one quotient has the required size.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3fd0dd85b12cf066f83f56da4aea13a9b193c84621e7bae511d7d0541b88d872",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

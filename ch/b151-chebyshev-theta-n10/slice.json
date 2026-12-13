@@ -1,0 +1,17 @@
+{
+  "slug": "b151-chebyshev-theta-n10",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16709711/3125000",
+  "value_display": "5.34711 (16709711/3125000)",
+  "notes": "Certified prime-product computation through 10 and a directed logarithm bound, using explicit arithmetic and Mathlib’s logarithm series. Exact submitted rational 16709711/3125000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a2748182cfe94514e1e7d430b6db701959e43cddc90dab8edb851a3cebae1390",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.34710752
+}

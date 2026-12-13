@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-rennie-cauchy-1-5-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Apply the locked pointwise inequality on [1, 5], sum with nonnegative weights, and normalize the total weight to one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8423b1680da44cbf4d5dc0dae78fda7eac6c6e4e326f3533b6037c672ab215ae",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

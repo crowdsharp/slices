@@ -1,0 +1,17 @@
+{
+  "slug": "w10-friedrichs-robin-mesh-n2-kap-2-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/2",
+  "value_display": "2.5 (5/2)",
+  "notes": "Completing squares gives the exact trace constant 5/2 for 2 cells and Robin stiffness 2. Equality occurs for u(j)=j+1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a68a9618358427abba91579eaa2e6ae6948b60f61051da6ca96c9baac0cff4b3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.5
+}

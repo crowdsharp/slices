@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.List.Nodup
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 

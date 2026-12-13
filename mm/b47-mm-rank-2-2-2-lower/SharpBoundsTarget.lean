@@ -1,12 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring.RingNF
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Push
 import Mathlib.Tactic.LinearCombination
 
 set_option maxHeartbeats 400000

@@ -6,10 +6,8 @@
 
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 open scoped Classical

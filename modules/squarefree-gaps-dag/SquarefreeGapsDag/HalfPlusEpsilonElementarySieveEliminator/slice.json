@@ -1,0 +1,16 @@
+{
+  "slug": "mod-squarefree-gaps-dag-half-plus-epsilon-elementary-sieve-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "158 LOC",
+  "value_display": "158 LOC (v4.36.0)",
+  "notes": "Proves the elementary squarefree short-interval bound with C₀=128. Counts multiples of each square, sums the reciprocal-square estimates using the telescoping bound from 1/(j(j−1)), and compares the count of excluded integers with the full interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7635345228a7c3e6b65ba53dd028d9b8823c1c67da519bc0d7ad6cbc08d92943",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

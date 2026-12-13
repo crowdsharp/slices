@@ -1,0 +1,17 @@
+{
+  "slug": "b218-v19-fact-n760",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Legendre’s formula reduces the exact valuation of 760! to the two nonzero quotients floor(760/19)+floor(760/361).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1df84fe82bc3d5ac95d82c584cab4d767bcb66f3c0052436a84f29a2b0c4f6c5",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 42.0
+}

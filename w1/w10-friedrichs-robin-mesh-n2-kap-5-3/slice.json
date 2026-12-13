@@ -1,0 +1,17 @@
+{
+  "slug": "w10-friedrichs-robin-mesh-n2-kap-5-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13/5",
+  "value_display": "2.6 (13/5)",
+  "notes": "Completing squares gives the exact trace constant 13/5 for 2 cells and Robin stiffness 5/3. Equality occurs for u(j)=j+3/5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3810083559de637a15fb74d5ebbfd3b1f87238e6782f52dca4cb9f0ae335199",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.6
+}

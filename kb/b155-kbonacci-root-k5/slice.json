@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k5",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "393189647329/200000000000",
+  "value_display": "1.96595 (393189647329/200000000000)",
+  "notes": "Exact rational lower certificate for the k=5 polynomial. The rational value 393189647329/200000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ed71450f2ef2fc7808d02282bb3b704a64b679c5468b4ea6923cfbc0c6d27bf0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.965948236645
+}

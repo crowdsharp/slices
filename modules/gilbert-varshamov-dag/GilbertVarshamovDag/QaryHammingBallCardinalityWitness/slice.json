@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbert-varshamov-dag-qary-hamming-ball-cardinality-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "64 LOC",
+  "value_display": "64 LOC (v4.36.0)",
+  "notes": "Partition words by the coordinates where they differ from the center. Count each fiber as a product and regroup the supports by cardinality using powersetCard.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "28d032d744712ea429f9b12e167bc73981f0ff64dd5af3e133a57950ebb08904",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

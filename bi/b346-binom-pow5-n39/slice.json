@@ -1,0 +1,17 @@
+{
+  "slug": "b346-binom-pow5-n39",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5862403068293729637527085443752513807506037088309850368",
+  "value_display": "5.8624e+54",
+  "notes": "Kernel-checks the exact sum of fifth powers of binomial coefficients at n=39 using fast_choose and natural-number arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d5be429c8fcb12c6869773b2fc7ead3eec26dce4e4ffe5d0f0f378875c3c8baf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.8624030682937295e+54
+}

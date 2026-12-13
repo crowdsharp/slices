@@ -1,0 +1,16 @@
+{
+  "slug": "mod-siegel-zeros-dag-upper-half-strip-to-full-strip-symmetry-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Reflects a left-of-center strip zero by applying Mathlib's primitive completed L-function functional equation at 1-s. The gamma factor and root number are nonzero, so the reflected primitive inverse character contradicts the assumed right-half-strip nonvanishing.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9b039a9ec0885f7f0ef62e048bd454926e2408ba3587c76636fc9ec9d24e770a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

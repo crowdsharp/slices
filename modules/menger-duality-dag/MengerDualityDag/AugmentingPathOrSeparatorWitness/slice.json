@@ -1,0 +1,16 @@
+{
+  "slug": "mod-menger-duality-dag-augmenting-path-or-separator-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1298 LOC",
+  "value_display": "1298 LOC (v4.36.0)",
+  "notes": "Lean 4.36 trust=0. Ports the directed vertex-splitting proof from cslib-community/cslib-frontier (Apache-2.0, pinned commit 475f7e0432519773d2c0640a8f48506afcaa7f35; original attribution in source). Converts locked finite walks to simple paths by loop removal, transports the cut and internally disjoint packing, and restricts the resulting packing to k+1. Locked Specs preserved. Export uses propext, Classical.choice, and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "727488e43a83b77784e9d5083b653972b7c4e78671772231d78f8c8e64dc819d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

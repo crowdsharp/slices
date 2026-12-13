@@ -1,9 +1,7 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
@@ -25,55 +23,25 @@ noncomputable def target_pred (C : ℝ) : Prop :=
 
 theorem target_bound : target_pred (37 / 500) := by
   unfold target_pred
-  let t : ℝ := 2 * Real.pi / 1472
-  have hL : (157079632679489661923 / 36800000000000000000000 : ℝ) ≤ t := by dsimp only [t]; linarith [Real.pi_gt_d20]
-  have hU : t ≤ (314159265358979323847 / 73600000000000000000000 : ℝ) := by dsimp only [t]; linarith [Real.pi_lt_d20]
-  have ht : 0 ≤ t := le_trans (by norm_num) hL
-  have ht1 : |t| ≤ 1 := by rw [abs_of_nonneg ht]; exact hU.trans (by norm_num)
+  let t : ℝ := 2 * Real.pi / 23
+  have hlo : (273181969 / 1000000000 : ℝ) ≤ t := by
+    dsimp only [t]
+    linarith only [Real.pi_gt_d20]
+  have hhi : t ≤ (273181970 / 1000000000 : ℝ) := by
+    dsimp only [t]
+    linarith only [Real.pi_lt_d20]
+  have ht : 0 ≤ t := (by norm_num : (0 : ℝ) ≤ 273181969 / 1000000000).trans hlo
+  have ht1 : |t| ≤ 1 := by
+    rw [abs_of_nonneg ht]
+    exact hhi.trans (by norm_num)
   have hcos := (abs_le.mp (Real.cos_bound ht1)).2
   rw [abs_of_nonneg ht] at hcos
-  have hsq := pow_le_pow_left₀ (by norm_num) hL 2
-  have hpow := pow_le_pow_left₀ ht hU 4
-  have h0 : Real.cos (2 * Real.pi / 1472) ≤ (499995445053281921 / 500000000000000000 : ℝ) := by
+  have hsq := pow_le_pow_left₀ (by norm_num) hlo 2
+  have hpow := pow_le_pow_left₀ ht hhi 4
+  have h0 : Real.cos (2 * Real.pi / 23) ≤ (962975880 / 1000000000 : ℝ) := by
     change Real.cos t ≤ _
     linarith only [hcos, hsq, hpow]
-  have hnon1 : 0 ≤ Real.cos (2 * Real.pi / 1472) :=
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have hpow1 := pow_le_pow_left₀ hnon1 h0 2
-  have h1 : Real.cos (2 * Real.pi / 736) ≤ (199992712118447137 / 200000000000000000 : ℝ) := by
-    rw [show (2 * Real.pi / 736) = 2 * (2 * Real.pi / 1472) by ring, Real.cos_two_mul]
-    linarith only [hpow1]
-  have hnon2 : 0 ≤ Real.cos (2 * Real.pi / 736) :=
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have hpow2 := pow_le_pow_left₀ hnon2 h1 2
-  have h2 : Real.cos (2 * Real.pi / 368) ≤ (999854245024603617 / 1000000000000000000 : ℝ) := by
-    rw [show (2 * Real.pi / 368) = 2 * (2 * Real.pi / 736) by ring, Real.cos_two_mul]
-    linarith only [hpow2]
-  have hnon3 : 0 ≤ Real.cos (2 * Real.pi / 368) :=
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have hpow3 := pow_le_pow_left₀ hnon3 h2 2
-  have h3 : Real.cos (2 * Real.pi / 184) ≤ (499708511293720087 / 500000000000000000 : ℝ) := by
-    rw [show (2 * Real.pi / 184) = 2 * (2 * Real.pi / 368) by ring, Real.cos_two_mul]
-    linarith only [hpow3]
-  have hnon4 : 0 ≤ Real.cos (2 * Real.pi / 184) :=
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have hpow4 := pow_le_pow_left₀ hnon4 h3 2
-  have h4 : Real.cos (2 * Real.pi / 92) ≤ (498834385037543903 / 500000000000000000 : ℝ) := by
-    rw [show (2 * Real.pi / 92) = 2 * (2 * Real.pi / 184) by ring, Real.cos_two_mul]
-    linarith only [hpow4]
-  have hnon5 : 0 ≤ Real.cos (2 * Real.pi / 92) :=
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have hpow5 := pow_le_pow_left₀ hnon5 h4 2
-  have h5 : Real.cos (2 * Real.pi / 46) ≤ (990685949566276837 / 1000000000000000000 : ℝ) := by
-    rw [show (2 * Real.pi / 46) = 2 * (2 * Real.pi / 92) by ring, Real.cos_two_mul]
-    linarith only [hpow5]
-  have hnon6 : 0 ≤ Real.cos (2 * Real.pi / 46) :=
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have hpow6 := pow_le_pow_left₀ hnon6 h5 2
-  have h6 : Real.cos (2 * Real.pi / 23) ≤ (481458650668035613 / 500000000000000000 : ℝ) := by
-    rw [show (2 * Real.pi / 23) = 2 * (2 * Real.pi / 46) by ring, Real.cos_two_mul]
-    linarith only [hpow6]
-  linarith only [h6]
+  linarith only [h0]
 
 end SharpBounds
 

@@ -1,8 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Basic.Real.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
 
 set_option maxHeartbeats 400000
 

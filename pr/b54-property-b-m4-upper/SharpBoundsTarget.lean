@@ -1,4 +1,3 @@
-import Mathlib.Data.Finset.Dedup
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fin.Basic
 import Mathlib.Basic.Real.Basic

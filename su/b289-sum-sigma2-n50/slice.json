@@ -1,0 +1,17 @@
+{
+  "slug": "b289-sum-sigma2-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51712",
+  "value_display": "51712",
+  "notes": "Lean verifies the exact summatory squared-divisor value 51712 through 50 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c90437d400339619d290b4150100dc8f37c92086a454d41f4193dea16eb60904",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 51712.0
+}

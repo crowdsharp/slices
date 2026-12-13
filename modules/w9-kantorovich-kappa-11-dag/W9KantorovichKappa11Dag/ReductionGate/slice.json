@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-kantorovich-kappa-11-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Applies the pointwise secant envelope, aggregates against nonnegative weights, and uses the scaled product bound with nonnegative finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "97d885d85c69c6862bec8854789c079e03d92d56c2514ab1d99c75e35eda1316",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

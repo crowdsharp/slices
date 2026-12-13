@@ -1,0 +1,17 @@
+{
+  "slug": "b314-fuss-cat-7-n45",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30132108960572227136446745459039243789451479144850140",
+  "value_display": "3.0132e+52",
+  "notes": "Evaluates the exact seven-ary Fuss-Catalan number at n=45 using choose(7n,n)/(6n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b5b6baa23c9796c62c15a3ff78887aec1b84d10ef8950a1344c50009e0899a22",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0132108960572226e+52
+}

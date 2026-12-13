@@ -1,0 +1,16 @@
+{
+  "slug": "mod-shapley-scarf-ttc-dag-top-trading-cycles-strict-core-existence-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "138 LOC",
+  "value_display": "138 LOC (v4.36.0)",
+  "notes": "Strong induction removes a cycle of top choices, extends its permutation, and uses invariance of the coalition cycle members to apply strict-core induction on the remaining market.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1f0fae2b05386a7e5cb17ba073e3f39eb3efafccbc854445318e6bfbbe69390a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

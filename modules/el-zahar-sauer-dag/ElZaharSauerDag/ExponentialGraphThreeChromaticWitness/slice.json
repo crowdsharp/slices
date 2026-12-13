@@ -1,0 +1,16 @@
+{
+  "slug": "mod-el-zahar-sauer-dag-exponential-graph-three-chromatic-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "310 LOC",
+  "value_display": "310 LOC (v4.36.0)",
+  "notes": "Ports the signed odd-walk construction from CrowdSharp record 55555 and applies the supplied currying adapter. Credits El-Zahar and Sauer and Argento, Charbit, and Newman (DOI 10.1002/jgt.70094). Standard Lean axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "919cdcff39dfa45d518ea41b503ebafbb63079710a55e3690cd5634c0179ce35",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

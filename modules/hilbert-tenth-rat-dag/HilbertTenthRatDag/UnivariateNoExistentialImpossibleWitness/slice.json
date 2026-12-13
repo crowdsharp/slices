@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hilbert-tenth-rat-dag-univariate-no-existential-impossible-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30 LOC",
+  "value_display": "30 LOC (v4.36.0)",
+  "notes": "Transfers to an ordinary rational polynomial, uses its infinitely many distinct integer roots to force the zero polynomial, then excludes the resulting acceptance of 1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "352bcb9547496313b3ca21f140935488893f2a0d1a04485d43f690f20d3d32de",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

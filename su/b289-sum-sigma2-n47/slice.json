@@ -1,0 +1,17 @@
+{
+  "slug": "b289-sum-sigma2-n47",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42596",
+  "value_display": "42596",
+  "notes": "Lean verifies the exact summatory squared-divisor value 42596 through 47 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "295429f0751860231dffc57974c41a95edf18cf72655a4daa6f8fe9ca788ad25",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 42596.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b34-erdos-straus-mordell-mod840-uncovered",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Verifies the exact six coprime square residues modulo 840 via 28 exhaustive 30-element blocks and explicit roots for the reverse inclusion.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a48fc6189a84c6acee7fdb0658782a733938501c3d313a01b3f919e8e03a5b86",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

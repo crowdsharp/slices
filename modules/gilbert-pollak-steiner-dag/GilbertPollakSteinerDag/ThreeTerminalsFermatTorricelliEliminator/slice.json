@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbert-pollak-steiner-dag-three-terminals-fermat-torricelli-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "354 LOC",
+  "value_display": "354 LOC (v4.36.0)",
+  "notes": "Proves the exact three-terminal ratio. A simple path and a first-hit path give three edge-disjoint routes from a common vertex. Separately, a minimizer of the sum of three Euclidean distances is either a terminal or has balanced unit directions, which yields the 120-degree inequality. Reuses albenweeks' CrowdSharp record #6604 for the terminal walk-to-edge-set helper.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4f10ef6c117ef461f14955a618c6af4bcc08d6f25426471e99d901a9a8ff8375",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

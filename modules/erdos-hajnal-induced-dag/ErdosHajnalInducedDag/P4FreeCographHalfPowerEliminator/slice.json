@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-hajnal-induced-dag-p4-free-cograph-half-power-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "240 LOC",
+  "value_display": "240 LOC (v4.36.0)",
+  "notes": "Proves the cograph union-or-join decomposition by enlarging a maximal join: the outside vertex's adjacent and nonadjacent parts give a larger join unless there is an induced P4. Induction then gives clique-times-independent-cardinality at least the graph order, yielding exponent 1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "be0457b68b192e6a8922490d02e2150ade9e1e5c03fa1305c546a37c7d3e239a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

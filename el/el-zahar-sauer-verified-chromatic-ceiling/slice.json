@@ -2,16 +2,16 @@
   "slug": "el-zahar-sauer-verified-chromatic-ceiling",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "3",
-  "value_display": "3",
-  "notes": "Certifies the baseline C=3. The k=1 case uses one edge in each factor, and k=2 uses synchronized odd closed walks. The C=4 case also requires the 3-colorability implication.",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Simplified reusable proof from 461 to 457 lines (21415 to 20848 bytes). Refactors CrowdSharp record #55555 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "41b5ef40a17f351bfca58ccf40d3a1c89acd72d3e580f3fcd7833e30765a32bc",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "38b3e21309f435f676f9c2e8c8ba90e31bf129095876692f93fd1a19c7346345",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 3.0
+  "value_float": 4.0
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-friedrichs-robin-n5-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Verified with the exact accepted source hashes for all four ancestors, including reduction gate #6105 in a separate .olean directory. Applies that accepted gate to the three corresponding locked ancestors. Lean 4.36.0, trust zero, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "363f37e0836645e07f11ff03b85fce77cfcabbe861cdc4784e278443ec89e009",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

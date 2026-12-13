@@ -1,11 +1,5 @@
 import Mathlib.Analysis.Real.Pi.Wallis
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -69,7 +63,7 @@ private theorem from_square {n C R t : ℝ} (hn : 0 < n) (hR : 0 ≤ R) (hC : 0 
   apply (sq_le_sq₀ (mul_nonneg hR (Real.sqrt_nonneg _)) hC).1
   rw [mul_pow, Real.sq_sqrt hn.le]
   apply le_of_mul_le_mul_left _ Real.pi_pos
-  nlinarith only [hm.trans hc]
+  simpa only [mul_assoc, mul_comm (R ^ 2) n] using hm.trans hc
 
 theorem target_bound : target_pred (564189584/1000000000 : ℝ) := by
   refine ⟨by norm_num, ?_⟩

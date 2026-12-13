@@ -1,0 +1,18 @@
+{
+  "slug": "par-b61-central-binom-squeeze",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/2,1",
+  "value_display": "(3/2, 1)",
+  "notes": "Uses the binomial recurrence for the sharp square-root envelope with c₂ = 1. The exact n = 1 constraint also gives the sharp lower multiplier c₁ = 3/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9810891ae43129a2b78a260b61cc92996efe7e61a1b16130e875901b292992f1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "3/2",
+  "y_exact": "1"
+}

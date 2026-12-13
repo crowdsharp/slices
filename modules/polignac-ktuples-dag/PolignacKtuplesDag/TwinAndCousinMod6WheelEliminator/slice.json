@@ -1,0 +1,16 @@
+{
+  "slug": "mod-polignac-ktuples-dag-twin-and-cousin-mod6-wheel-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "43 LOC",
+  "value_display": "43 LOC (v4.36.0)",
+  "notes": "Uses primality of the endpoints to exclude divisibility by 2 and 3, leaving the claimed unique residue modulo 6 for each gap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6146df6ce1f00bf9055c5aebccb2ae0fa796768188ddf1e666d98ed90cb2f36e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

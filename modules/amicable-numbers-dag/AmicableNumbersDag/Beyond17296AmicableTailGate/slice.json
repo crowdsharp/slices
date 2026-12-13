@@ -1,0 +1,16 @@
+{
+  "slug": "mod-amicable-numbers-dag-beyond17296-amicable-tail-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Use the supplied prefix for thresholds through 17296 and the supplied tail above 17296. The locked amicable-pair predicate is the required divisor-sum condition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b71c3f4c1e04bbfff713ba8b8c143d9bb4c6e98be24b58d6b4a7260418c025e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

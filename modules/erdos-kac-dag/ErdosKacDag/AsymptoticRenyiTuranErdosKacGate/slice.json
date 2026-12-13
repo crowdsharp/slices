@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-kac-dag-asymptotic-renyi-turan-erdos-kac-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Split at N = 65536. The asymptotic hypothesis already supplies C ≥ 2, which dominates the verified bounded-range constant because the square-root denominator is nonnegative.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "db73b7481dcf81a9bff9aa9006d2106f1fbe07e9bd914e550c22d0b0b8cfe9de",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

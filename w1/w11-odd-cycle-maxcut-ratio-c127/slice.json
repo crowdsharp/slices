@@ -1,0 +1,17 @@
+{
+  "slug": "w11-odd-cycle-maxcut-ratio-c127",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "126/127",
+  "value_display": "0.99213 (126/127)",
+  "notes": "Simplified reusable proof from 126 to 113 lines (5355 to 5029 bytes). Refactors CrowdSharp record #59043 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e8c967c770f274d5b71667a9ececcf77d0bd346217869c82406967f175e72169",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9921259842519685
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-selfridge-sierpinski-dag-odd-multipliers21-to49-proth-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "93 LOC",
+  "value_display": "93 LOC (v4.36.0)",
+  "notes": "Provides positive exponents for all 15 odd multipliers. For multiplier 47, the 589-bit prime 47*2^583+1 is checked by a Lucas certificate with base 3 and exact factors 2 and 47 of p-1. The modular-power checker adapts Steve Hubbard (GoldbachLean), PrattCertificates.lean at 93b86c05bb441be2ac0b3f06cc4c8624f8e8d0eb.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "103152b2793fb23cb30c1bdd65fafd0940d3c088db3ed41953406d2fc67183e0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

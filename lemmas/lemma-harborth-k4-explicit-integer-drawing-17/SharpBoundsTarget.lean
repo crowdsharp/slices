@@ -1,7 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum.Pow
 
 set_option maxHeartbeats 400000
 

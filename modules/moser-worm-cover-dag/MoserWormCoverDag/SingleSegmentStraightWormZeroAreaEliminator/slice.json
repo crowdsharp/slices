@@ -1,0 +1,16 @@
+{
+  "slug": "mod-moser-worm-cover-dag-single-segment-straight-worm-zero-area-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48 LOC",
+  "value_display": "48 LOC (v4.36.0)",
+  "notes": "Uses the horizontal axis as a convex zero-area cover. Rotates the endpoint difference by the negative complex argument and translates its ordinate to zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1b04bc216cec2c2723e44fc8a612d29dd0467e759998da58f3cc388d2242725f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

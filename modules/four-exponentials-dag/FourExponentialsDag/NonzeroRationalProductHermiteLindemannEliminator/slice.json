@@ -1,0 +1,16 @@
+{
+  "slug": "mod-four-exponentials-dag-nonzero-rational-product-hermite-lindemann-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "155 LOC",
+  "value_display": "155 LOC (v4.36.0)",
+  "notes": "Proves transcendence of exp(1) using Mathlib's Lindemann–Weierstrass analytic approximation and an integer divisibility argument. If exp(q) were algebraic, raising it to the denominator of q would make the nonzero integer power exp(q.num) algebraic, contradicting the base theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "69eda1cd7aa1f4bcc4a08ec62f8644abdbadb8e9e2291a8e4c0f47bc2a2ab427",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

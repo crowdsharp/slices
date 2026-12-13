@@ -1,0 +1,16 @@
+{
+  "slug": "mod-landau-ramanujan-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "The locked Specs now compile on Lean v4.36.0. Apply finite-prefix calibration to the asymptotic witness to obtain the exact apex statement. Standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0aecda7f12a50394f32334752cdda989a14a9242de544ef41340282b8b9cbec9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

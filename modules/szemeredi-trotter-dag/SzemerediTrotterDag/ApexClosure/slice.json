@@ -1,0 +1,16 @@
+{
+  "slug": "mod-szemeredi-trotter-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Assembled the locked ApexTargetSpec through the reduction gate. From the verified crossing bridge (summit record 405), the two required SharpBounds exports are inherited and explicitly type-checked. Lean 4.36.0 at trust zero with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5de31acee819ca56e9344a67af99ac8cb6fca86c645270a78041a590baa54c49",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -6,6 +6,9 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Field
 
 set_option maxHeartbeats 400000
 
@@ -97,14 +100,77 @@ private theorem hesseSIC :
         try ring_nf
         nlinarith only [ha, hb, ha4, hb4, hab]
 
-theorem target_bound : ZaunerSicPovmVerifiedDimPrefixBound (3) := by
+/- Benoist, Equiangle, Lemma 9.19. The displayed coordinates use an
+   orthogonal basis whose four vectors have the same squared norm. -/
+private def sic4Raw (x : ℝ) : Fin 16 → Fin 4 → ℂ :=
+  ![![(x : ℂ),1,1,1], ![(x : ℂ),1,-1,-1],
+    ![(x : ℂ),-1,1,-1], ![(x : ℂ),-1,-1,1],
+    ![Complex.I,(x : ℂ),1,-Complex.I], ![-Complex.I,(x : ℂ),1,Complex.I],
+    ![Complex.I,(x : ℂ),-1,Complex.I], ![-Complex.I,(x : ℂ),-1,-Complex.I],
+    ![Complex.I,-Complex.I,(x : ℂ),1], ![-Complex.I,Complex.I,(x : ℂ),1],
+    ![Complex.I,Complex.I,(x : ℂ),-1], ![-Complex.I,-Complex.I,(x : ℂ),-1],
+    ![Complex.I,1,-Complex.I,(x : ℂ)], ![-Complex.I,1,Complex.I,(x : ℂ)],
+    ![Complex.I,-1,Complex.I,(x : ℂ)], ![-Complex.I,-1,-Complex.I,(x : ℂ)]]
+
+private theorem sic4Raw_unit (x : ℝ) (i : Fin 16) :
+    (∑ k : Fin 4, ‖sic4Raw x i k‖ ^ 2) = x^2+3 := by
+  fin_cases i <;>
+    simp [sic4Raw, Fin.sum_univ_succ, Complex.sq_norm, Complex.normSq_apply] <;> ring
+
+set_option maxHeartbeats 1600000 in
+private theorem sic4Raw_pair (x : ℝ) (hx : x^4 = 4*x^2+1)
+    (i j : Fin 16) (hij : i ≠ j) :
+    ‖∑ k : Fin 4, (starRingEnd ℂ (sic4Raw x i k)) * sic4Raw x j k‖ ^ 2 =
+      (x^2+3)^2 / 5 := by
+  fin_cases i <;> fin_cases j
+  all_goals
+    first
+    | exact (hij rfl).elim
+    | simp [sic4Raw, Fin.sum_univ_succ, Complex.sq_norm, Complex.normSq_apply, Complex.mul_re,
+        Complex.mul_im, Complex.add_re, Complex.add_im]
+      ring_nf
+      nlinarith only [hx]
+
+private theorem sic4 :
+    ∃ v : Fin 16 → Fin 4 → ℂ,
+      (∀ i : Fin 16, (∑ k : Fin 4, ‖v i k‖ ^ 2) = 1) ∧
+      (∀ i j : Fin 16, i ≠ j →
+        ‖∑ k : Fin 4, (starRingEnd ℂ (v i k)) * v j k‖ ^ 2 = (1 / 5 : ℝ)) := by
+  let x := Real.sqrt (Real.sqrt 5 + 2)
+  let s := Real.sqrt (x^2+3)
+  have hx2 : x^2 = Real.sqrt 5 + 2 := Real.sq_sqrt (by positivity)
+  have hx4 : x^4 = 4*x^2+1 := by
+    rw [show x^4 = (x^2)^2 by ring, hx2]
+    nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  have hx3 : 0 < x^2+3 := by positivity
+  have hs : 0 < s := Real.sqrt_pos.mpr hx3
+  have hs2 : s^2 = x^2+3 := Real.sq_sqrt hx3.le
+  let v (i : Fin 16) (k : Fin 4) : ℂ := sic4Raw x i k / (s : ℂ)
+  refine ⟨v, ?_, ?_⟩
+  · intro i
+    simp only [v, norm_div, div_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hs]
+    rw [← Finset.sum_div, sic4Raw_unit, hs2, div_self hx3.ne']
+  · intro i j hij
+    have he :
+        (∑ k : Fin 4, (starRingEnd ℂ (v i k)) * v j k) =
+          (∑ k : Fin 4, (starRingEnd ℂ (sic4Raw x i k)) * sic4Raw x j k) / (s : ℂ)^2 := by
+      rw [Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro k _
+      simp [v, map_div₀, Complex.conj_ofReal, div_mul_div_comm, pow_two]
+    rw [he, norm_div, norm_pow, div_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hs,
+      sic4Raw_pair x hx4 i j hij, hs2]
+    field_simp
+
+theorem target_bound : ZaunerSicPovmVerifiedDimPrefixBound (4 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
-  intro d hd hd3
-  have hd' : d ≤ 3 := by exact_mod_cast hd3
-  have hs : d = 2 ∨ d = 3 := by omega
-  rcases hs with rfl | rfl
+  intro d hd hd4
+  have hd' : d ≤ 4 := by exact_mod_cast hd4
+  have hs : d = 2 ∨ d = 3 ∨ d = 4 := by omega
+  rcases hs with rfl | rfl | rfl
   · simpa only [Nat.reducePow, Nat.cast_ofNat, show (2 : ℝ) + 1 = 3 by norm_num] using qubitSIC
   · simpa only [Nat.reducePow, Nat.cast_ofNat, show (3 : ℝ) + 1 = 4 by norm_num] using hesseSIC
+  · simpa only [Nat.reducePow, Nat.cast_ofNat, show (4 : ℝ) + 1 = 5 by norm_num] using sic4
 
 end SharpBounds
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bermond-thomassen-dicyc-dag-two-cycles-out-degree-three-thomassen-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "508 LOC",
+  "value_display": "508 LOC (v4.36.0)",
+  "notes": "Formalizes Thomassen's two-cycle theorem following Matija Bucic, An improved bound for disjoint directed cycles, Lemma 2.1 (arXiv:1701.06364). Inlines the one-cycle proof from CrowdSharp #6346 and specializes the verified arc contraction of field note #640. After arc domination and a degree count, apply the same contraction reduction to the reversed digraph and find disjoint cycles in a vertex's two neighborhoods.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dffbb60e23d4f3f29f1eea7d6060594cc44c17ea2ad61e9b8412112d1b2babfd",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

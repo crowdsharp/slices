@@ -1,0 +1,17 @@
+{
+  "slug": "b230-fuss-cat-5-n39",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1083305521248854078216863231895202503760",
+  "value_display": "1.0833e+39",
+  "notes": "Evaluates the exact 5-ary Fuss-Catalan number at n=39 via choose(5n,n)/(4n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c5ab0c67d2a8037f3458a9ac6a5cfb4b2e30781e7c4988b348b03ff9a630a039",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.083305521248854e+39
+}

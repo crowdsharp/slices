@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-lasota-opial-n11-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Sums the pointwise prefix triangle bound against the absolute increments, rewrites the triangle sum as a square, and uses the finite-difference ceiling.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4cae66785421fe21435d7a1cc3f167e692a851170ceb0c40345e1f59b38f57b7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

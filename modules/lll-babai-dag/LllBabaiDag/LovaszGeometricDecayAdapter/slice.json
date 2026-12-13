@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lll-babai-dag-lovasz-geometric-decay-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41 LOC",
+  "value_display": "41 LOC (v4.36.0)",
+  "notes": "Reuse the local summit decay argument. The size-reduction bound gives μ²≤1/4, so each adjacent Lovász bound costs at most a factor two. Induct along indices from the first vector, which equals its Gram–Schmidt vector.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9032d812fe8c41bc3dc6d8d33087e0c779944f00986c9cd9acc9a94ad6dd8d16",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bulow-klemperer-dag-zero-mean-convex-max-lower-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Compare the expectation pointwise to both the zero-mean weighted virtual value and the constant threshold. Apply the finite-sum order and the given mass normalization.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4081b5348938e0f29bc68fb326fcf3ae5746178aa9e2ebcceaacbf818e0a40a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

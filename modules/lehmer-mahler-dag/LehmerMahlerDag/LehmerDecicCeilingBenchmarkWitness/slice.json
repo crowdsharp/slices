@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lehmer-mahler-dag-lehmer-decic-ceiling-benchmark-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "193 LOC",
+  "value_display": "193 LOC (v4.36.0)",
+  "notes": "Certifies Lehmer's specified decic itself. The reciprocal quintic has four isolated roots in (−2,2) and one between 2 and 59/50+50/59. Four quadratic factors each have Mahler measure 1 and the remaining factor has Mahler measure < 59/50.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f59603de5a8f6d40070813cc1498bcd76ad4a2d386f1316dbfb17804d14e979e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lll-babai-dag-gram-schmidt-pythagorean-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42 LOC",
+  "value_display": "42 LOC (v4.36.0)",
+  "notes": "Expand the squared norm as a double sum of inner products, use pairwise orthogonality to retain the diagonal, and bound one nonnegative diagonal contribution by their total.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c1819f554e8dcd524ef157ddc550235bbe37f978945cb37afade0557977be7ad",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b343-binom-sq-k1-n34",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "483701705079089804580",
+  "value_display": "4.837e+20",
+  "notes": "By reflection and Vandermonde the weighted square sum equals n*choose(2n,n)/2, giving exactly 483701705079089804580 at n=34.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f8c37b4c3c578e5fa3f8051cd2d2bc21572ac592914aab7b57fdddd19a0c0397",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.837017050790898e+20
+}

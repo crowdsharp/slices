@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-688-covering-dag-union-bound-covering-density-obstruction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Each covered residue class injects via integer division by its modulus into the quotients 0 through n/p. The finite union bound then gives the density obstruction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a60af167d208737eb8e4db78217963aea29d1ed2538dacb4ef60714f8228eab3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

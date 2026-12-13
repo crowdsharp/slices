@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lychrel-196-orbit-dag-pre196-seeds89-and195-palindrome-contrast-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6 LOC",
+  "value_display": "6 LOC (v4.36.0)",
+  "notes": "Kernel reduction checks that the exact locked reverse-and-add iterates for seeds 195 and 89 are decimal palindromes.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "53619ab0991f7476d09afc064ba385614137f705d4e87852f4d19e29600c3031",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

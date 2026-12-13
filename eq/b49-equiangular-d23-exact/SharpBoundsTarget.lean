@@ -1,11 +1,6 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FinCases
 
 namespace SharpBounds
 
@@ -21,307 +16,102 @@ def target_pred (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-private def A : Fin 12 → Fin 23 → ℤ :=
-  ![![44, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2], ![16, 16, -7, -7, -7, 16, 16, 16, -7, 16, -7, 16, -7, -7, -7, -7, -7, -7, -7, -7, -7, -7, -7], ![16, -7, -7, 16, -7, 16, -7, 16, -7, -7, 16, -7, 16, 16, -7, -7, -7, -7, -7, -7, -7, -7, -7], ![16, -7, 16, 16, 16, 16, -7, -7, -7, -7, -7, 16, -7, -7, 16, -7, -7, -7, -7, -7, -7, -7, -7], ![16, -7, 16, -7, 16, -7, -7, -7, 16, -7, -7, -7, 16, 16, -7, 16, -7, -7, -7, -7, -7, -7, -7], ![16, -7, -7, -7, -7, -7, -7, 16, 16, -7, 16, 16, -7, -7, 16, 16, -7, -7, -7, -7, -7, -7, -7], ![16, -7, 16, -7, -7, -7, 16, -7, 16, 16, -7, -7, -7, -7, 16, -7, 16, -7, -7, -7, -7, -7, -7], ![16, 16, 16, -7, -7, 16, -7, -7, -7, -7, 16, -7, -7, -7, -7, 16, 16, -7, -7, -7, -7, -7, -7], ![16, 16, -7, -7, 16, -7, -7, -7, -7, -7, 16, 16, 16, -7, -7, -7, -7, 16, -7, -7, -7, -7, -7], ![16, -7, -7, 16, 16, -7, 16, -7, -7, 16, -7, -7, -7, 16, -7, -7, -7, 16, -7, -7, -7, -7, -7], ![16, -7, -7, -7, -7, 16, -7, -7, 16, -7, -7, 16, -7, 16, -7, -7, 16, 16, -7, -7, -7, -7, -7], ![16, -7, -7, -7, 16, 16, -7, -7, -7, 16, -7, -7, 16, -7, -7, -7, 16, -7, 16, -7, -7, -7, -7]]
-private def B : Fin 12 → ℤ := ![3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+private def mask : ℕ → ℕ
+  | 1 => 2787
+  | 2 => 13481
+  | 3 => 18493
+  | 4 => 45333
+  | 5 => 52609
+  | 6 => 82757
+  | 7 => 99367
+  | 8 => 138259
+  | 9 => 139865
+  | 10 => 207137
+  | 11 => 332337
+  | _ => 0
+
+private def coeff (a k : ℕ) : ℤ :=
+  if a=0 then (if k=0 then 44 else -2)
+  else if (mask a).testBit k then 16 else -7
+
+private def offset (a : ℕ) : ℤ := if a=0 then 3 else -1
+private def A (a : Fin 12) (k : Fin 23) := coeff a.val k.val
+private def B (a : Fin 12) := offset a.val
 private def corr (a b : Fin 12) (s : Fin 23) : ℤ :=
   (∑ k, A a k * A b (k+s)) + 69*B a*B b
 
 private def Good (a b : Fin 12) (s : Fin 23) : Prop :=
   if a=b ∧ s=0 then corr a b s = 2645 else corr a b s = 529 ∨ corr a b s = -529
 
-private instance (a b : Fin 12) (s : Fin 23) : Decidable (Good a b s) := by unfold Good; infer_instance
 
-private theorem c_0_0 : ∀ s, Good 0 0 s := by decide
-private theorem c_0_1 : ∀ s, Good 0 1 s := by decide
-private theorem c_0_2 : ∀ s, Good 0 2 s := by decide
-private theorem c_0_3 : ∀ s, Good 0 3 s := by decide
-private theorem c_0_4 : ∀ s, Good 0 4 s := by decide
-private theorem c_0_5 : ∀ s, Good 0 5 s := by decide
-private theorem c_0_6 : ∀ s, Good 0 6 s := by decide
-private theorem c_0_7 : ∀ s, Good 0 7 s := by decide
-private theorem c_0_8 : ∀ s, Good 0 8 s := by decide
-private theorem c_0_9 : ∀ s, Good 0 9 s := by decide
-private theorem c_0_10 : ∀ s, Good 0 10 s := by decide
-private theorem c_0_11 : ∀ s, Good 0 11 s := by decide
-private theorem c_1_0 : ∀ s, Good 1 0 s := by decide
-private theorem c_1_1 : ∀ s, Good 1 1 s := by decide
-private theorem c_1_2 : ∀ s, Good 1 2 s := by decide
-private theorem c_1_3 : ∀ s, Good 1 3 s := by decide
-private theorem c_1_4 : ∀ s, Good 1 4 s := by decide
-private theorem c_1_5 : ∀ s, Good 1 5 s := by decide
-private theorem c_1_6 : ∀ s, Good 1 6 s := by decide
-private theorem c_1_7 : ∀ s, Good 1 7 s := by decide
-private theorem c_1_8 : ∀ s, Good 1 8 s := by decide
-private theorem c_1_9 : ∀ s, Good 1 9 s := by decide
-private theorem c_1_10 : ∀ s, Good 1 10 s := by decide
-private theorem c_1_11 : ∀ s, Good 1 11 s := by decide
-private theorem c_2_0 : ∀ s, Good 2 0 s := by decide
-private theorem c_2_1 : ∀ s, Good 2 1 s := by decide
-private theorem c_2_2 : ∀ s, Good 2 2 s := by decide
-private theorem c_2_3 : ∀ s, Good 2 3 s := by decide
-private theorem c_2_4 : ∀ s, Good 2 4 s := by decide
-private theorem c_2_5 : ∀ s, Good 2 5 s := by decide
-private theorem c_2_6 : ∀ s, Good 2 6 s := by decide
-private theorem c_2_7 : ∀ s, Good 2 7 s := by decide
-private theorem c_2_8 : ∀ s, Good 2 8 s := by decide
-private theorem c_2_9 : ∀ s, Good 2 9 s := by decide
-private theorem c_2_10 : ∀ s, Good 2 10 s := by decide
-private theorem c_2_11 : ∀ s, Good 2 11 s := by decide
-private theorem c_3_0 : ∀ s, Good 3 0 s := by decide
-private theorem c_3_1 : ∀ s, Good 3 1 s := by decide
-private theorem c_3_2 : ∀ s, Good 3 2 s := by decide
-private theorem c_3_3 : ∀ s, Good 3 3 s := by decide
-private theorem c_3_4 : ∀ s, Good 3 4 s := by decide
-private theorem c_3_5 : ∀ s, Good 3 5 s := by decide
-private theorem c_3_6 : ∀ s, Good 3 6 s := by decide
-private theorem c_3_7 : ∀ s, Good 3 7 s := by decide
-private theorem c_3_8 : ∀ s, Good 3 8 s := by decide
-private theorem c_3_9 : ∀ s, Good 3 9 s := by decide
-private theorem c_3_10 : ∀ s, Good 3 10 s := by decide
-private theorem c_3_11 : ∀ s, Good 3 11 s := by decide
-private theorem c_4_0 : ∀ s, Good 4 0 s := by decide
-private theorem c_4_1 : ∀ s, Good 4 1 s := by decide
-private theorem c_4_2 : ∀ s, Good 4 2 s := by decide
-private theorem c_4_3 : ∀ s, Good 4 3 s := by decide
-private theorem c_4_4 : ∀ s, Good 4 4 s := by decide
-private theorem c_4_5 : ∀ s, Good 4 5 s := by decide
-private theorem c_4_6 : ∀ s, Good 4 6 s := by decide
-private theorem c_4_7 : ∀ s, Good 4 7 s := by decide
-private theorem c_4_8 : ∀ s, Good 4 8 s := by decide
-private theorem c_4_9 : ∀ s, Good 4 9 s := by decide
-private theorem c_4_10 : ∀ s, Good 4 10 s := by decide
-private theorem c_4_11 : ∀ s, Good 4 11 s := by decide
-private theorem c_5_0 : ∀ s, Good 5 0 s := by decide
-private theorem c_5_1 : ∀ s, Good 5 1 s := by decide
-private theorem c_5_2 : ∀ s, Good 5 2 s := by decide
-private theorem c_5_3 : ∀ s, Good 5 3 s := by decide
-private theorem c_5_4 : ∀ s, Good 5 4 s := by decide
-private theorem c_5_5 : ∀ s, Good 5 5 s := by decide
-private theorem c_5_6 : ∀ s, Good 5 6 s := by decide
-private theorem c_5_7 : ∀ s, Good 5 7 s := by decide
-private theorem c_5_8 : ∀ s, Good 5 8 s := by decide
-private theorem c_5_9 : ∀ s, Good 5 9 s := by decide
-private theorem c_5_10 : ∀ s, Good 5 10 s := by decide
-private theorem c_5_11 : ∀ s, Good 5 11 s := by decide
-private theorem c_6_0 : ∀ s, Good 6 0 s := by decide
-private theorem c_6_1 : ∀ s, Good 6 1 s := by decide
-private theorem c_6_2 : ∀ s, Good 6 2 s := by decide
-private theorem c_6_3 : ∀ s, Good 6 3 s := by decide
-private theorem c_6_4 : ∀ s, Good 6 4 s := by decide
-private theorem c_6_5 : ∀ s, Good 6 5 s := by decide
-private theorem c_6_6 : ∀ s, Good 6 6 s := by decide
-private theorem c_6_7 : ∀ s, Good 6 7 s := by decide
-private theorem c_6_8 : ∀ s, Good 6 8 s := by decide
-private theorem c_6_9 : ∀ s, Good 6 9 s := by decide
-private theorem c_6_10 : ∀ s, Good 6 10 s := by decide
-private theorem c_6_11 : ∀ s, Good 6 11 s := by decide
-private theorem c_7_0 : ∀ s, Good 7 0 s := by decide
-private theorem c_7_1 : ∀ s, Good 7 1 s := by decide
-private theorem c_7_2 : ∀ s, Good 7 2 s := by decide
-private theorem c_7_3 : ∀ s, Good 7 3 s := by decide
-private theorem c_7_4 : ∀ s, Good 7 4 s := by decide
-private theorem c_7_5 : ∀ s, Good 7 5 s := by decide
-private theorem c_7_6 : ∀ s, Good 7 6 s := by decide
-private theorem c_7_7 : ∀ s, Good 7 7 s := by decide
-private theorem c_7_8 : ∀ s, Good 7 8 s := by decide
-private theorem c_7_9 : ∀ s, Good 7 9 s := by decide
-private theorem c_7_10 : ∀ s, Good 7 10 s := by decide
-private theorem c_7_11 : ∀ s, Good 7 11 s := by decide
-private theorem c_8_0 : ∀ s, Good 8 0 s := by decide
-private theorem c_8_1 : ∀ s, Good 8 1 s := by decide
-private theorem c_8_2 : ∀ s, Good 8 2 s := by decide
-private theorem c_8_3 : ∀ s, Good 8 3 s := by decide
-private theorem c_8_4 : ∀ s, Good 8 4 s := by decide
-private theorem c_8_5 : ∀ s, Good 8 5 s := by decide
-private theorem c_8_6 : ∀ s, Good 8 6 s := by decide
-private theorem c_8_7 : ∀ s, Good 8 7 s := by decide
-private theorem c_8_8 : ∀ s, Good 8 8 s := by decide
-private theorem c_8_9 : ∀ s, Good 8 9 s := by decide
-private theorem c_8_10 : ∀ s, Good 8 10 s := by decide
-private theorem c_8_11 : ∀ s, Good 8 11 s := by decide
-private theorem c_9_0 : ∀ s, Good 9 0 s := by decide
-private theorem c_9_1 : ∀ s, Good 9 1 s := by decide
-private theorem c_9_2 : ∀ s, Good 9 2 s := by decide
-private theorem c_9_3 : ∀ s, Good 9 3 s := by decide
-private theorem c_9_4 : ∀ s, Good 9 4 s := by decide
-private theorem c_9_5 : ∀ s, Good 9 5 s := by decide
-private theorem c_9_6 : ∀ s, Good 9 6 s := by decide
-private theorem c_9_7 : ∀ s, Good 9 7 s := by decide
-private theorem c_9_8 : ∀ s, Good 9 8 s := by decide
-private theorem c_9_9 : ∀ s, Good 9 9 s := by decide
-private theorem c_9_10 : ∀ s, Good 9 10 s := by decide
-private theorem c_9_11 : ∀ s, Good 9 11 s := by decide
-private theorem c_10_0 : ∀ s, Good 10 0 s := by decide
-private theorem c_10_1 : ∀ s, Good 10 1 s := by decide
-private theorem c_10_2 : ∀ s, Good 10 2 s := by decide
-private theorem c_10_3 : ∀ s, Good 10 3 s := by decide
-private theorem c_10_4 : ∀ s, Good 10 4 s := by decide
-private theorem c_10_5 : ∀ s, Good 10 5 s := by decide
-private theorem c_10_6 : ∀ s, Good 10 6 s := by decide
-private theorem c_10_7 : ∀ s, Good 10 7 s := by decide
-private theorem c_10_8 : ∀ s, Good 10 8 s := by decide
-private theorem c_10_9 : ∀ s, Good 10 9 s := by decide
-private theorem c_10_10 : ∀ s, Good 10 10 s := by decide
-private theorem c_10_11 : ∀ s, Good 10 11 s := by decide
-private theorem c_11_0 : ∀ s, Good 11 0 s := by decide
-private theorem c_11_1 : ∀ s, Good 11 1 s := by decide
-private theorem c_11_2 : ∀ s, Good 11 2 s := by decide
-private theorem c_11_3 : ∀ s, Good 11 3 s := by decide
-private theorem c_11_4 : ∀ s, Good 11 4 s := by decide
-private theorem c_11_5 : ∀ s, Good 11 5 s := by decide
-private theorem c_11_6 : ∀ s, Good 11 6 s := by decide
-private theorem c_11_7 : ∀ s, Good 11 7 s := by decide
-private theorem c_11_8 : ∀ s, Good 11 8 s := by decide
-private theorem c_11_9 : ∀ s, Good 11 9 s := by decide
-private theorem c_11_10 : ∀ s, Good 11 10 s := by decide
-private theorem c_11_11 : ∀ s, Good 11 11 s := by decide
+private def total (f : ℕ → ℤ) : ℕ → ℤ
+  | 0 => 0
+  | k+1 => total f k + f k
+
+private theorem total_eq (f : ℕ → ℤ) (k : ℕ) : (∑ i ∈ Finset.range k, f i) = total f k := by
+  induction k with
+  | zero => simp [total]
+  | succ k ih => rw [Finset.sum_range_succ, ih, total]
+
+private def score (a b s : ℕ) : ℤ :=
+  total (fun k => coeff a k * coeff b ((k+s)%23)) 23 + 69*offset a*offset b
+
+private theorem corr_score (a b : Fin 12) (s : Fin 23) : corr a b s = score a.val b.val s.val := by
+  unfold corr score
+  congr 1
+  change (∑ i : Fin 23, (fun k : ℕ => coeff a.val k * coeff b.val ((k+s.val)%23)) i.val) = _
+  exact (Fin.sum_univ_eq_sum_range (fun k => coeff a.val k * coeff b.val ((k+s.val)%23)) 23).trans (total_eq _ _)
+
+private def check (a b s : ℕ) : Bool :=
+  decide (if a=b ∧ s=0 then score a b s=2645 else score a b s=529 ∨ score a b s= -529)
+
+private def every (f : ℕ → Bool) : ℕ → Bool
+  | 0 => true
+  | n+1 => every f n && f n
+
+private theorem every_at {f : ℕ → Bool} {n : ℕ} (h : every f n = true) (k : ℕ) (hk : k < n) :
+    f k = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    change (every f n && f n) = true at h
+    have both := Bool.and_eq_true_iff.mp h
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk) with v|v
+    · exact ih both.1 v
+    · simpa only [v] using both.2
+
+private def rowOK (a : ℕ) := every (fun b => every (check a b) 23) 12
+private theorem row0 : rowOK 0 = true := rfl
+private theorem row1 : rowOK 1 = true := rfl
+private theorem row2 : rowOK 2 = true := rfl
+private theorem row3 : rowOK 3 = true := rfl
+private theorem row4 : rowOK 4 = true := rfl
+private theorem row5 : rowOK 5 = true := rfl
+private theorem row6 : rowOK 6 = true := rfl
+private theorem row7 : rowOK 7 = true := rfl
+private theorem row8 : rowOK 8 = true := rfl
+private theorem row9 : rowOK 9 = true := rfl
+private theorem row10 : rowOK 10 = true := rfl
+private theorem row11 : rowOK 11 = true := rfl
 private theorem cert (a b : Fin 12) (s : Fin 23) : Good a b s := by
-  fin_cases a <;> fin_cases b
-  · exact c_0_0 s
-  · exact c_0_1 s
-  · exact c_0_2 s
-  · exact c_0_3 s
-  · exact c_0_4 s
-  · exact c_0_5 s
-  · exact c_0_6 s
-  · exact c_0_7 s
-  · exact c_0_8 s
-  · exact c_0_9 s
-  · exact c_0_10 s
-  · exact c_0_11 s
-  · exact c_1_0 s
-  · exact c_1_1 s
-  · exact c_1_2 s
-  · exact c_1_3 s
-  · exact c_1_4 s
-  · exact c_1_5 s
-  · exact c_1_6 s
-  · exact c_1_7 s
-  · exact c_1_8 s
-  · exact c_1_9 s
-  · exact c_1_10 s
-  · exact c_1_11 s
-  · exact c_2_0 s
-  · exact c_2_1 s
-  · exact c_2_2 s
-  · exact c_2_3 s
-  · exact c_2_4 s
-  · exact c_2_5 s
-  · exact c_2_6 s
-  · exact c_2_7 s
-  · exact c_2_8 s
-  · exact c_2_9 s
-  · exact c_2_10 s
-  · exact c_2_11 s
-  · exact c_3_0 s
-  · exact c_3_1 s
-  · exact c_3_2 s
-  · exact c_3_3 s
-  · exact c_3_4 s
-  · exact c_3_5 s
-  · exact c_3_6 s
-  · exact c_3_7 s
-  · exact c_3_8 s
-  · exact c_3_9 s
-  · exact c_3_10 s
-  · exact c_3_11 s
-  · exact c_4_0 s
-  · exact c_4_1 s
-  · exact c_4_2 s
-  · exact c_4_3 s
-  · exact c_4_4 s
-  · exact c_4_5 s
-  · exact c_4_6 s
-  · exact c_4_7 s
-  · exact c_4_8 s
-  · exact c_4_9 s
-  · exact c_4_10 s
-  · exact c_4_11 s
-  · exact c_5_0 s
-  · exact c_5_1 s
-  · exact c_5_2 s
-  · exact c_5_3 s
-  · exact c_5_4 s
-  · exact c_5_5 s
-  · exact c_5_6 s
-  · exact c_5_7 s
-  · exact c_5_8 s
-  · exact c_5_9 s
-  · exact c_5_10 s
-  · exact c_5_11 s
-  · exact c_6_0 s
-  · exact c_6_1 s
-  · exact c_6_2 s
-  · exact c_6_3 s
-  · exact c_6_4 s
-  · exact c_6_5 s
-  · exact c_6_6 s
-  · exact c_6_7 s
-  · exact c_6_8 s
-  · exact c_6_9 s
-  · exact c_6_10 s
-  · exact c_6_11 s
-  · exact c_7_0 s
-  · exact c_7_1 s
-  · exact c_7_2 s
-  · exact c_7_3 s
-  · exact c_7_4 s
-  · exact c_7_5 s
-  · exact c_7_6 s
-  · exact c_7_7 s
-  · exact c_7_8 s
-  · exact c_7_9 s
-  · exact c_7_10 s
-  · exact c_7_11 s
-  · exact c_8_0 s
-  · exact c_8_1 s
-  · exact c_8_2 s
-  · exact c_8_3 s
-  · exact c_8_4 s
-  · exact c_8_5 s
-  · exact c_8_6 s
-  · exact c_8_7 s
-  · exact c_8_8 s
-  · exact c_8_9 s
-  · exact c_8_10 s
-  · exact c_8_11 s
-  · exact c_9_0 s
-  · exact c_9_1 s
-  · exact c_9_2 s
-  · exact c_9_3 s
-  · exact c_9_4 s
-  · exact c_9_5 s
-  · exact c_9_6 s
-  · exact c_9_7 s
-  · exact c_9_8 s
-  · exact c_9_9 s
-  · exact c_9_10 s
-  · exact c_9_11 s
-  · exact c_10_0 s
-  · exact c_10_1 s
-  · exact c_10_2 s
-  · exact c_10_3 s
-  · exact c_10_4 s
-  · exact c_10_5 s
-  · exact c_10_6 s
-  · exact c_10_7 s
-  · exact c_10_8 s
-  · exact c_10_9 s
-  · exact c_10_10 s
-  · exact c_10_11 s
-  · exact c_11_0 s
-  · exact c_11_1 s
-  · exact c_11_2 s
-  · exact c_11_3 s
-  · exact c_11_4 s
-  · exact c_11_5 s
-  · exact c_11_6 s
-  · exact c_11_7 s
-  · exact c_11_8 s
-  · exact c_11_9 s
-  · exact c_11_10 s
-  · exact c_11_11 s
+  have ha : rowOK a.val = true := by
+    fin_cases a
+    · exact row0
+    · exact row1
+    · exact row2
+    · exact row3
+    · exact row4
+    · exact row5
+    · exact row6
+    · exact row7
+    · exact row8
+    · exact row9
+    · exact row10
+    · exact row11
+  have hb := every_at (f := fun b => every (check a.val b) 23) ha b.val b.isLt
+  have hs := every_at hb s.val s.isLt
+  unfold check at hs
+  simpa only [Good,corr_score,Fin.ext_iff,Fin.val_zero] using of_decide_eq_true hs
 
 private noncomputable def w (a : Fin 12) (k : Fin 23) : ℝ := (A a k : ℝ) + (B a : ℝ)*Real.sqrt 3
 

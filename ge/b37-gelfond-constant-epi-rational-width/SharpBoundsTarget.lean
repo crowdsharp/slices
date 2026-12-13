@@ -5,11 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ge/b37-gelfond-constant-epi-rational-width/ (exclude .lake/) -/
 
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.NormNum.BigOperators
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 
@@ -18,10 +14,10 @@ def target_pred (C : ℝ) : Prop :=
   ∃ lo hi : ℚ, (lo : ℝ) ≤ Real.exp Real.pi ∧ Real.exp Real.pi ≤ (hi : ℝ) ∧ ((hi : ℝ) - (lo : ℝ)) ≤ C
 
 private noncomputable def expSeries (r : ℝ) : ℝ :=
-  ∑ j ∈ Finset.range 16, r ^ j / (Nat.factorial j : ℝ)
+  ∑ j ∈ Finset.range 12, r ^ j / (Nat.factorial j : ℝ)
 
 private noncomputable def expError (r : ℝ) : ℝ :=
-  r ^ (16 : ℕ) * ((Nat.succ 16 : ℝ) / ((Nat.factorial 16 : ℝ) * 16))
+  r ^ (12 : ℕ) * ((Nat.succ 12 : ℝ) / ((Nat.factorial 12 : ℝ) * 12))
 
 set_option maxRecDepth 4096 in
 private theorem exp_split_bracket (m : ℕ) (r : ℝ) (hr : 0 ≤ r) (hr₁ : r ≤ 1) :
@@ -35,7 +31,7 @@ private theorem exp_split_bracket (m : ℕ) (r : ℝ) (hr : 0 ≤ r) (hr₁ : r 
   have hEU : Real.exp 1 ≤ (2.71828182845904523537 : ℝ) := by
     linarith only [hE.2]
   have hrabs : |r| ≤ 1 := by rwa [abs_of_nonneg hr]
-  have h := Real.exp_bound (n := 16) hrabs (by decide)
+  have h := Real.exp_bound (n := 12) hrabs (by decide)
   rw [abs_of_nonneg hr] at h
   have h' : |Real.exp r - expSeries r| ≤ expError r := by
     simpa only [expSeries, expError, Nat.cast_ofNat] using h

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-twosat-krom-scc-dag-satisfiable-implies-no-contradictory-scc-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "A satisfying assignment propagates truth along each implication edge and then along each reflexive transitive walk. The value at a literal forbids mutually reachable complements.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8691d25df346b339189020009b08472f3e3fd91721b5d4edc9439885836819f6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

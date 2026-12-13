@@ -1,0 +1,16 @@
+{
+  "slug": "mod-magic-square-squares-dag-seven-of-eight-lines-distinct-squares-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Uses Lee Sallows's nine distinct square entries as displayed in equation (1) of Andrew Bremner, On squares of squares, Acta Arith. 88 (1999), https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf . The common sum 21609 is verified for the three rows, three columns and principal diagonal. The nine roots are 58, 46, 127; 94, 113, 2; 97, 82, 74.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "934fbf07198f9e3ffbe9e88fd5e663b9077f7464a45e5d1dec51bfeb546cd4ae",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

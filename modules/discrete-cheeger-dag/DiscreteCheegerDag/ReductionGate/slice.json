@@ -1,0 +1,16 @@
+{
+  "slug": "mod-discrete-cheeger-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Use the easy-direction Rayleigh witness for each small cut, and feed the nonnegative support and energy bound from eigenvector truncation into the hard-direction sweep witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8fc6f966d54155aa248d760daf7cd4bc55a7b7d72dc4f046a0d266b1585b6a47",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

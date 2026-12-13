@@ -1,0 +1,16 @@
+{
+  "slug": "mod-arrow-impossibility-dag-single-voter-unanimity-dictator-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Every voter index equals the sole index, so unanimity supplies the dictator condition.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "376584c58296bf66894a39f9f65f40ffe2fd73116c4baaad208998a797b864b1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

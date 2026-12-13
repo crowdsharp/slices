@@ -1,0 +1,16 @@
+{
+  "slug": "mod-scholz-addition-chains-dag-non-dyadic-nine-plus-scholz-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Assembles the locked conditional Scholz reduction by applying the prefix and dyadic witnesses, then passing the remaining exponents to the non-dyadic tail.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "68b0e2ed0d724d5e22b964af4d8bcc8b313d214e6850d948d80642ffa526cde3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

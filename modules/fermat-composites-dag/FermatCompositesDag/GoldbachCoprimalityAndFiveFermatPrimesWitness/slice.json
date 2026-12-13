@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fermat-composites-dag-goldbach-coprimality-and-five-fermat-primes-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42 LOC",
+  "value_display": "42 LOC (v4.36.0)",
+  "notes": "Uses 2^(2^m)≡−1 modulo Fₘ and even exponent 2^(n−m) to prove Fₘ∣Fₙ−2, then excludes a shared prime divisor and certifies the first five Fermat primes.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e6709d881d4af91be4e22f4a29848afbc6aeb4457e080735e2714347b3503bba",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

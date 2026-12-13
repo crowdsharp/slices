@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gauss-real-class-one-dag-primes13-and17-norm-euclidean-class-one-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "179 LOC",
+  "value_display": "179 LOC (v4.36.0)",
+  "notes": "Proves the exact p=13 and p=17 integral-closure principal-ideal statements. A nearest-integer rounding argument supplies remainder norm strictly below 1, switching the nearest first coordinate when the discriminant contribution is at least 1. A least absolute norm argument gives principal ideals in the integral quadratic order, and Mathlib's fundamental-discriminant equivalence transports this to the locked integral closure. Lean 4.36.0, trust 0, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1331a98e5a89e280a3ee5db2ed390a719c134c662832f4b708cb9e4921d69be5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

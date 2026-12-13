@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gl3-subconvexity-dag-bounded-analytic-conductor-box-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56 LOC",
+  "value_display": "56 LOC (v4.36.0)",
+  "notes": "Bounds each L-function on the same compact height interval, then takes a finite sum over characters and over conductors up to floor Q.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "68bd7e529e5f69dec70ba67c540e7b2852b3b86e45072c98fab2a9d926e0fb39",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

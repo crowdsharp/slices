@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mcdiarmid-concentration-dag-hoeffding-discrete-coordinate-mgf-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32 LOC",
+  "value_display": "32 LOC (v4.36.0)",
+  "notes": "Realizes the finite weights as a probability mass function. The smallest coordinate value and oscillation bound give a closed interval of width C, so Mathlib's bounded-variable MGF estimates the centered sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9fbc734454ecfdd7f814bae1e4f93fdf5cf70fd467380554b83927ce17796e1d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-short-ap-primes-dag-one-plus-epsilon-dirichlet-interval-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56 LOC",
+  "value_display": "56 LOC (v4.36.0)",
+  "notes": "Chebyshev's form of Mathlib's prime number theorem in arithmetic progressions gives a prime in the dyadic interval (N, 2N] for every sufficiently large N. The exact locked interval contains it for every exponent at least one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "68cac12658300926856cd6100398892fb25e4848be92edafef49b35bcfa0dc08",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

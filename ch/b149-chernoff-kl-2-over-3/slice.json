@@ -1,0 +1,17 @@
+{
+  "slug": "b149-chernoff-kl-2-over-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2831650613/50000000000",
+  "value_display": "0.05663 (2831650613/50000000000)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "655eb8e57d5d870cab78fd1f95d8f26e8f49d7896008d48e897a8e3c8bafb43e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.05663301226
+}

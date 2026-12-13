@@ -1,0 +1,16 @@
+{
+  "slug": "mod-palindromic-primes-dag-odd-digit-length-cofinality-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Takes K=N in the supplied witnesses and uses N < 10^N <= 10^(2*N) to obtain the required cofinal bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e5e28061328d522a675f37f0556eb6654ac9b21694725362fa0b485c8157a7ba",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

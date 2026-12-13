@@ -1,0 +1,16 @@
+{
+  "slug": "mod-count-min-sketch-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Use the pointwise lower count and expected collision bound with the finite Markov adapter. The row-error threshold and the original overestimate threshold define the same filtered rows.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "464996af8c2d90bd159fde7285d4e857d95f4cbad6ed3804a7d221e3bd5f0b20",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

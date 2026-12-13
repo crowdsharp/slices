@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chowla-correlations-dag-single-point-prime-number-theorem-chowla-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "323 LOC",
+  "value_display": "323 LOC (v4.36.0)",
+  "notes": "Unconditional one-point Chowla. Credits teorth and Mathlib PR #45844 for the Möbius-form PNT via Mathlib's Wiener–Ikehara theorem, and Sky (ChironTheCentaur), LittlewoodMod4, for the square-supported Liouville convolution lemmas. The proof transfers Mertens little-o to Liouville prefix sums and then shifts to the exact locked single-point statement. Apache-2.0 notices included.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7c0542d0d9cfb123907bb0c15e726579ce91e5f884aeb84928991e61fee48dfa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

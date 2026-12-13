@@ -1,17 +1,17 @@
 {
   "slug": "b61-sum-two-squares-density-100",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "43",
   "value_display": "43",
-  "notes": "Proved the locked predicate at 43 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 80 to 79 lines (5497 to 5466 bytes). Refactors CrowdSharp record #47510 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1caac63215d20a015d56316784a0052bf957a0a695e05dcd7af2672c1bcdd097",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "b568b642f9f8443a0bbbe044cc55fa698ce699b3d708103ffa1cd263bf4f8291",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 43.0
 }

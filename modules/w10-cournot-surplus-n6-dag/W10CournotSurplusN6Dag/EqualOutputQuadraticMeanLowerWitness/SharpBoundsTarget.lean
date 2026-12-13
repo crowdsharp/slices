@@ -1,0 +1,14 @@
+import W10CournotSurplusN6Dag.Specs
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+open scoped Classical
+
+namespace W10CournotSurplusN6Dag.EqualOutputQuadraticMeanLowerWitness
+
+
+theorem qm_cost_lower_ok : W10CournotSurplusN6Dag.Specs.EqualOutputQuadraticMeanLowerWitnessSpec := by
+  intro q
+  have h := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin 6)) q (fun _ => (1 : ℝ))
+  simpa [nsmul_eq_mul, mul_comm] using h
+
+end W10CournotSurplusN6Dag.EqualOutputQuadraticMeanLowerWitness

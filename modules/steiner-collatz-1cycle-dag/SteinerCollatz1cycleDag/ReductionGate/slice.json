@@ -1,0 +1,16 @@
+{
+  "slug": "mod-steiner-collatz-1cycle-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Eliminate k ≥ 2 with the Baker–Steiner contract and apply the window squeeze at k = 1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0dc1c3e5df96425779b084f10f7d777a2353d0f2f9a5c13aa31b4b7cd8c22198",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

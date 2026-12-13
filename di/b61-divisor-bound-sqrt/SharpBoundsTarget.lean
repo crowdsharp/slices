@@ -1,9 +1,5 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 
@@ -84,7 +80,7 @@ theorem target_bound : target_pred (866025403784438647/500000000000000000) := by
       _ = (∏ p ∈ n.primeFactors, primeWeight p) * n := by
         rw [Finset.prod_mul_distrib,hfactor]
       _ ≤ _ := mul_le_mul_of_nonneg_right (prodWeights _) (Nat.cast_nonneg _)
-  apply (sq_le_sq₀ (Nat.cast_nonneg _) (by positivity)).mp
+  apply (sq_le_sq₀ (Nat.cast_nonneg _) (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))).mp
   rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
   exact hp.trans (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg _))
 

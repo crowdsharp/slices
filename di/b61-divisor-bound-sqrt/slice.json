@@ -1,17 +1,17 @@
 {
   "slug": "b61-divisor-bound-sqrt",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "866025403784438647/500000000000000000",
   "value_display": "1.73205",
-  "notes": "Proved the locked predicate at 866025403784438647/500000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 93 to 89 lines (4286 to 4146 bytes). Refactors CrowdSharp record #47458 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "159e277b920eebd238347622e42a230abee9fa23bc78230c85038dd8bd5b9cb3",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "85aca97ff8efa8bf92a7c890fd4bbbb9de2c0eb35f9539231353178d63111d47",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.7320508075688772
 }

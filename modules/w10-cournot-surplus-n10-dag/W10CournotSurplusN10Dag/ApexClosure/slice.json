@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-cournot-surplus-n10-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Assembles CrowdSharp's kernel-accepted Cournot modules: quadratic-mean witness #5491, aggregate envelope #5472, aggregate-output reduction #5486, and reduction gate #5478. Definitional equality checks the locked Apex target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "41b57994b3de2f381ad4f59177451b837206b94dbefe36a050ec5da67249443a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

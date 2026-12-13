@@ -1,9 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 

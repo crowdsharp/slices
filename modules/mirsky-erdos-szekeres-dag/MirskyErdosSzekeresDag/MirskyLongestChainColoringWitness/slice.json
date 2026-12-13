@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mirsky-erdos-szekeres-dag-mirsky-longest-chain-coloring-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "57 LOC",
+  "value_display": "57 LOC (v4.36.0)",
+  "notes": "Adapts accepted CrowdSharp record #4983. The largest length of a predecessor chain strictly increases across each strict comparison and is bounded by the locked chain cap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a33f7564185e8d9ad18ddbc1c326a453b9686aaadbef5a57e1ceb7270c2c264d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

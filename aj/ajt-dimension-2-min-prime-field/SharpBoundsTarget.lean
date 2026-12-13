@@ -1,10 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Card
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 

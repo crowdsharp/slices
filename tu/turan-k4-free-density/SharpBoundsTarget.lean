@@ -6,7 +6,6 @@
 
 import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 open scoped Classical

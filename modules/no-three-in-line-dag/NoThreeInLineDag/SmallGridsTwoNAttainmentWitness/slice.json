@@ -1,0 +1,16 @@
+{
+  "slug": "mod-no-three-in-line-dag-small-grids-two-n-attainment-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Explicit four-, six-, and eight-point configurations. The kernel checks the determinant tests over the three small grids.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d9ec68fcb952d10ee67d15c0f9fd1f65b38bc284f7bca9ec583364a7f4d74a16",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

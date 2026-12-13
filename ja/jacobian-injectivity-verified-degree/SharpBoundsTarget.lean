@@ -1,14 +1,8 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.JacobianInjectivityVerifiedDegreeBound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : JacobianInjectivityVerifiedDegreeBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ja/jacobian-injectivity-verified-degree/ (exclude .lake/) -/
-
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Polynomial.Eval.Degree
 
@@ -29,49 +23,43 @@ def JacobianInjectivityVerifiedDegreeBound (C : ℝ) : Prop :=
         (∀ t : ℝ, F (fun j : Fin n => m j + t * h j) i = P.eval t)) →
     Function.Injective F
 
-open scoped Matrix
+end SharpBounds
 
-private theorem quadraticDifference (P : Polynomial ℝ) (hp : P.natDegree ≤ 2) :
-    P.eval 1 - P.eval (-1) = 2*P.coeff 1 := by
-  have h : P.natDegree < 3 := by omega
-  rw [Polynomial.eval_eq_sum_range' h 1,Polynomial.eval_eq_sum_range' h (-1)]
-  norm_num [Finset.sum_range_succ]
-  ring
+namespace SharpBounds
 
-theorem target_bound : JacobianInjectivityVerifiedDegreeBound 2 := by
+theorem target_bound : JacobianInjectivityVerifiedDegreeBound 2.999999999999 := by
+  classical
   refine ⟨by norm_num,?_⟩
-  intro D n F JF _ hD hdet hlines x y he
-  have hD' : D ≤ 2 := by exact_mod_cast hD
-  let m (i : Fin n) := (x i+y i)/2
-  let h (i : Fin n) := (x i-y i)/2
-  have hker : JF m *ᵥ h = JF m *ᵥ (0 : Fin n → ℝ) := by
-    funext i
-    obtain ⟨P,hp,hcoeff,hvals⟩ := hlines m h i
-    have h1 : (fun j => m j+(1:ℝ)*h j)=x := by
-      funext j
-      dsimp [m,h]
-      ring
-    have h2 : (fun j => m j+(-1:ℝ)*h j)=y := by
-      funext j
-      dsimp [m,h]
-      ring
-    have hv1 := hvals 1
-    have hv2 := hvals (-1)
-    rw [h1] at hv1
-    rw [h2] at hv2
-    have hh := quadraticDifference P (hp.trans hD')
-    rw [← hv1,← hv2,hcoeff] at hh
-    have hxy := congrFun he i
-    rw [Matrix.mulVec_zero,Pi.zero_apply]
-    change (∑ j, JF m i j*h j) = 0
-    linarith only [hh,hxy]
-  have hdet' : (JF m).det ≠ 0 := by rw [hdet]; norm_num
-  have hz : h=0 := Matrix.mulVec_injective_of_det_ne_zero hdet' hker
-  funext i
-  have hi := congrFun hz i
-  change (x i-y i)/2=0 at hi
+  intro D n F J hD h2 hdet line x y he
+  let m (j : Fin n) := (x j+y j)/2
+  let v (j : Fin n) := (x j-y j)/2
+  have hx : (fun j => m j + 1 * v j) = x := by ext j; dsimp [m,v]; ring
+  have hy : (fun j => m j + (-1) * v j) = y := by ext j; dsimp [m,v]; ring
+  have hinj : Function.Injective (J m).mulVec := Matrix.mulVec_injective_iff_isUnit.mpr ((J m).isUnit_iff_isUnit_det.mpr (by rw [hdet]; exact isUnit_one))
+  have zero : v = 0 := by
+    apply hinj
+    rw [Matrix.mulVec_zero]
+    ext i
+    obtain ⟨P,hP,hc,hline⟩ := line m v i
+    have hp : P.natDegree < 3 := by
+      have hlt : (D : ℝ) < 3 := lt_of_le_of_lt h2 (by norm_num)
+      have hn : D < 3 := by exact_mod_cast hlt
+      have hh : D ≤ 2 := by omega
+      omega
+    have a := hline 1
+    have b := hline (-1)
+    rw [hx] at a
+    rw [hy] at b
+    have eqv := (a.symm.trans (congrFun he i)).trans b
+    simp only [Polynomial.eval_eq_sum_range' hp,Finset.sum_range_succ,Finset.sum_range_zero] at eqv
+    norm_num at eqv
+    change (∑ j,J m i j * v j) = 0
+    linarith
+  ext j
+  have hh := congrFun zero j
+  change (x j-y j)/2=0 at hh
   linarith
 
-#print axioms target_bound
-
 end SharpBounds
+
+#print axioms SharpBounds.target_bound

@@ -1,11 +1,8 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Logic.Function.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 
@@ -54,84 +51,55 @@ theorem target_bound : target_pred (173205080756887729/100000000000000000) := by
   have quad_3_0_1 := Enflo3347.quadrilateral f (v 1) (v 2) (v 5) (v 6)
   have quad_2_0_0 := Enflo3347.quadrilateral f (v 0) (v 1) (v 2) (v 3)
   have quad_2_4_0 := Enflo3347.quadrilateral f (v 4) (v 5) (v 6) (v 7)
-  have flip_0_1 : Function.update (v 0) (0 : Fin 3) (!(v 0) 0) = v 1 := by
-    funext j
-    fin_cases j <;> decide
+  have vertex_eq (x y : Fin 3 → Bool)
+      (h : decide (∀ i, x i = y i) = true) : x = y :=
+    funext (of_decide_eq_true h)
+  have flip_0_1 : Function.update (v 0) (0 : Fin 3) (!(v 0) 0) = v 1 := vertex_eq _ _ rfl
   have edge_0_1 : E (v 0) (v 1) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_0_1] using hEdge (v 0) (0 : Fin 3)
-  have flip_0_2 : Function.update (v 0) (1 : Fin 3) (!(v 0) 1) = v 2 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_0_2 : Function.update (v 0) (1 : Fin 3) (!(v 0) 1) = v 2 := vertex_eq _ _ rfl
   have edge_0_2 : E (v 0) (v 2) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_0_2] using hEdge (v 0) (1 : Fin 3)
-  have flip_0_4 : Function.update (v 0) (2 : Fin 3) (!(v 0) 2) = v 4 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_0_4 : Function.update (v 0) (2 : Fin 3) (!(v 0) 2) = v 4 := vertex_eq _ _ rfl
   have edge_0_4 : E (v 0) (v 4) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_0_4] using hEdge (v 0) (2 : Fin 3)
-  have flip_1_3 : Function.update (v 1) (1 : Fin 3) (!(v 1) 1) = v 3 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_1_3 : Function.update (v 1) (1 : Fin 3) (!(v 1) 1) = v 3 := vertex_eq _ _ rfl
   have edge_1_3 : E (v 1) (v 3) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_1_3] using hEdge (v 1) (1 : Fin 3)
-  have flip_1_5 : Function.update (v 1) (2 : Fin 3) (!(v 1) 2) = v 5 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_1_5 : Function.update (v 1) (2 : Fin 3) (!(v 1) 2) = v 5 := vertex_eq _ _ rfl
   have edge_1_5 : E (v 1) (v 5) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_1_5] using hEdge (v 1) (2 : Fin 3)
-  have flip_2_3 : Function.update (v 2) (0 : Fin 3) (!(v 2) 0) = v 3 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_2_3 : Function.update (v 2) (0 : Fin 3) (!(v 2) 0) = v 3 := vertex_eq _ _ rfl
   have edge_2_3 : E (v 2) (v 3) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_2_3] using hEdge (v 2) (0 : Fin 3)
-  have flip_2_6 : Function.update (v 2) (2 : Fin 3) (!(v 2) 2) = v 6 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_2_6 : Function.update (v 2) (2 : Fin 3) (!(v 2) 2) = v 6 := vertex_eq _ _ rfl
   have edge_2_6 : E (v 2) (v 6) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_2_6] using hEdge (v 2) (2 : Fin 3)
-  have flip_3_7 : Function.update (v 3) (2 : Fin 3) (!(v 3) 2) = v 7 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_3_7 : Function.update (v 3) (2 : Fin 3) (!(v 3) 2) = v 7 := vertex_eq _ _ rfl
   have edge_3_7 : E (v 3) (v 7) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_3_7] using hEdge (v 3) (2 : Fin 3)
-  have flip_4_5 : Function.update (v 4) (0 : Fin 3) (!(v 4) 0) = v 5 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_4_5 : Function.update (v 4) (0 : Fin 3) (!(v 4) 0) = v 5 := vertex_eq _ _ rfl
   have edge_4_5 : E (v 4) (v 5) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_4_5] using hEdge (v 4) (0 : Fin 3)
-  have flip_4_6 : Function.update (v 4) (1 : Fin 3) (!(v 4) 1) = v 6 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_4_6 : Function.update (v 4) (1 : Fin 3) (!(v 4) 1) = v 6 := vertex_eq _ _ rfl
   have edge_4_6 : E (v 4) (v 6) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_4_6] using hEdge (v 4) (1 : Fin 3)
-  have flip_5_7 : Function.update (v 5) (1 : Fin 3) (!(v 5) 1) = v 7 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_5_7 : Function.update (v 5) (1 : Fin 3) (!(v 5) 1) = v 7 := vertex_eq _ _ rfl
   have edge_5_7 : E (v 5) (v 7) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_5_7] using hEdge (v 5) (1 : Fin 3)
-  have flip_6_7 : Function.update (v 6) (0 : Fin 3) (!(v 6) 0) = v 7 := by
-    funext j
-    fin_cases j <;> decide
+  have flip_6_7 : Function.update (v 6) (0 : Fin 3) (!(v 6) 0) = v 7 := vertex_eq _ _ rfl
   have edge_6_7 : E (v 6) (v 7) ≤ L^2 := by
     simpa only [E, Enflo3347.energy, flip_6_7] using hEdge (v 6) (0 : Fin 3)
-  have comp_0 : (fun i => !(v 0) i) = v 7 := by
-    funext j
-    fin_cases j <;> decide
+  have comp_0 : (fun i => !(v 0) i) = v 7 := vertex_eq _ _ rfl
   have anti_0 : (3 : ℝ)^2 ≤ E (v 0) (v 7) := by
     simpa only [E, Enflo3347.energy, comp_0] using hAnti (v 0)
-  have comp_1 : (fun i => !(v 1) i) = v 6 := by
-    funext j
-    fin_cases j <;> decide
+  have comp_1 : (fun i => !(v 1) i) = v 6 := vertex_eq _ _ rfl
   have anti_1 : (3 : ℝ)^2 ≤ E (v 1) (v 6) := by
     simpa only [E, Enflo3347.energy, comp_1] using hAnti (v 1)
-  have comp_2 : (fun i => !(v 2) i) = v 5 := by
-    funext j
-    fin_cases j <;> decide
+  have comp_2 : (fun i => !(v 2) i) = v 5 := vertex_eq _ _ rfl
   have anti_2 : (3 : ℝ)^2 ≤ E (v 2) (v 5) := by
     simpa only [E, Enflo3347.energy, comp_2] using hAnti (v 2)
-  have comp_3 : (fun i => !(v 3) i) = v 4 := by
-    funext j
-    fin_cases j <;> decide
+  have comp_3 : (fun i => !(v 3) i) = v 4 := vertex_eq _ _ rfl
   have anti_3 : (3 : ℝ)^2 ≤ E (v 3) (v 4) := by
     simpa only [E, Enflo3347.energy, comp_3] using hAnti (v 3)
   have hsq : (3 : ℝ) ≤ L^2 := by

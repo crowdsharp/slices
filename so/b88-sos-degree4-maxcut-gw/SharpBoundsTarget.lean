@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -41,7 +37,9 @@ private noncomputable def cosineTaylor (x : ℝ) : ℝ :=
     (-1 / 6402373705728000 : ℝ) * x^18
 
 
-set_option maxHeartbeats 800000 in
+section GapIntervalBounds
+set_option maxHeartbeats 800000
+
 private theorem gapInterval0 (x : ℝ) (h₁ : (0 : ℝ) ≤ x) (h₂ : x ≤ (13 / 8 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (0 : ℝ) := sub_nonneg.mpr h₁
@@ -72,7 +70,6 @@ private theorem gapInterval0 (x : ℝ) (h₁ : (0 : ℝ) ≤ x) (h₂ : x ≤ (1
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval1 (x : ℝ) (h₁ : (13 / 8 : ℝ) ≤ x) (h₂ : x ≤ (65 / 32 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (13 / 8 : ℝ) := sub_nonneg.mpr h₁
@@ -103,7 +100,6 @@ private theorem gapInterval1 (x : ℝ) (h₁ : (13 / 8 : ℝ) ≤ x) (h₂ : x �
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval2 (x : ℝ) (h₁ : (65 / 32 : ℝ) ≤ x) (h₂ : x ≤ (143 / 64 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (65 / 32 : ℝ) := sub_nonneg.mpr h₁
@@ -134,7 +130,6 @@ private theorem gapInterval2 (x : ℝ) (h₁ : (65 / 32 : ℝ) ≤ x) (h₂ : x 
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval3 (x : ℝ) (h₁ : (143 / 64 : ℝ) ≤ x) (h₂ : x ≤ (585 / 256 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (143 / 64 : ℝ) := sub_nonneg.mpr h₁
@@ -165,7 +160,6 @@ private theorem gapInterval3 (x : ℝ) (h₁ : (143 / 64 : ℝ) ≤ x) (h₂ : x
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval4 (x : ℝ) (h₁ : (585 / 256 : ℝ) ≤ x) (h₂ : x ≤ (1183 / 512 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (585 / 256 : ℝ) := sub_nonneg.mpr h₁
@@ -196,7 +190,6 @@ private theorem gapInterval4 (x : ℝ) (h₁ : (585 / 256 : ℝ) ≤ x) (h₂ : 
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval5 (x : ℝ) (h₁ : (1183 / 512 : ℝ) ≤ x) (h₂ : x ≤ (2379 / 1024 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (1183 / 512 : ℝ) := sub_nonneg.mpr h₁
@@ -227,7 +220,6 @@ private theorem gapInterval5 (x : ℝ) (h₁ : (1183 / 512 : ℝ) ≤ x) (h₂ :
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval6 (x : ℝ) (h₁ : (2379 / 1024 : ℝ) ≤ x) (h₂ : x ≤ (4771 / 2048 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (2379 / 1024 : ℝ) := sub_nonneg.mpr h₁
@@ -258,7 +250,6 @@ private theorem gapInterval6 (x : ℝ) (h₁ : (2379 / 1024 : ℝ) ≤ x) (h₂ 
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval7 (x : ℝ) (h₁ : (4771 / 2048 : ℝ) ≤ x) (h₂ : x ≤ (19097 / 8192 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (4771 / 2048 : ℝ) := sub_nonneg.mpr h₁
@@ -289,7 +280,6 @@ private theorem gapInterval7 (x : ℝ) (h₁ : (4771 / 2048 : ℝ) ≤ x) (h₂ 
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval8 (x : ℝ) (h₁ : (19097 / 8192 : ℝ) ≤ x) (h₂ : x ≤ (9555 / 4096 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (19097 / 8192 : ℝ) := sub_nonneg.mpr h₁
@@ -320,7 +310,6 @@ private theorem gapInterval8 (x : ℝ) (h₁ : (19097 / 8192 : ℝ) ≤ x) (h₂
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval9 (x : ℝ) (h₁ : (9555 / 4096 : ℝ) ≤ x) (h₂ : x ≤ (299 / 128 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (9555 / 4096 : ℝ) := sub_nonneg.mpr h₁
@@ -351,7 +340,6 @@ private theorem gapInterval9 (x : ℝ) (h₁ : (9555 / 4096 : ℝ) ≤ x) (h₂ 
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval10 (x : ℝ) (h₁ : (299 / 128 : ℝ) ≤ x) (h₂ : x ≤ (39 / 16 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (299 / 128 : ℝ) := sub_nonneg.mpr h₁
@@ -382,7 +370,6 @@ private theorem gapInterval10 (x : ℝ) (h₁ : (299 / 128 : ℝ) ≤ x) (h₂ :
   positivity
 
 
-set_option maxHeartbeats 800000 in
 private theorem gapInterval11 (x : ℝ) (h₁ : (39 / 16 : ℝ) ≤ x) (h₂ : x ≤ (13 / 4 : ℝ)) :
     0 ≤ gapPolynomial x := by
   have hL : 0 ≤ x - (39 / 16 : ℝ) := sub_nonneg.mpr h₁
@@ -411,6 +398,8 @@ private theorem gapInterval11 (x : ℝ) (h₁ : (39 / 16 : ℝ) ≤ x) (h₂ : x
     ring
   rw [hf]
   positivity
+
+end GapIntervalBounds
 
 
 private theorem gap_nonnegative (x : ℝ) (hx : 0 ≤ x) (hX : x ≤ 13/4) :

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-count-min-sketch-dag-expected-collision-double-sum-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40 LOC",
+  "value_display": "40 LOC (v4.36.0)",
+  "notes": "Adapt the checked local Count-Min summit proof. Remove the queried item from each row, interchange the two finite sums, then apply the collision frequency bound to each item with its nonnegative weight.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd19a9ec67a14671f1c1149dbdcafefb830c4e7a2097c5213d4c9eb868c1a6a4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

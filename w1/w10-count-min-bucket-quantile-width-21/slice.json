@@ -1,0 +1,17 @@
+{
+  "slug": "w10-count-min-bucket-quantile-width-21",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/21",
+  "value_display": "0.04762 (1/21)",
+  "notes": "Summing the strict inequalities that would follow if every bucket exceeded the mean proves the sharp 1/21 ratio. Equal positive loads attain it.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d4e512a4dd4cdbbe91bff660677713d9cdaec6468898b4df353b51ce6614ab92",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.047619047619047616
+}

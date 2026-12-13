@@ -1,0 +1,16 @@
+{
+  "slug": "mod-totient-summatory-dag-triangular-totient-envelope-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Uses the first two totients for the lower bound and termwise φ(n) ≤ n followed by the triangular-sum identity for the upper bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b253d81503c7199787c7a371ca99f89c40349a98844785313d1b1efefe7d1f9d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-emirp-primes-dag-emirp-reversal-involution-symmetry-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "Reversal preserves a canonical base-ten digit list because a prime >=11 has a nonzero final digit. Applying digits_ofDigits and double list reversal gives the locked involution.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "512856b544976db96a8543a8ef0bae0cc8387b109ac27f8f4d7b7ea3f2d2f3ae",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

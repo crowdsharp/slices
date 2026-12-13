@@ -1,0 +1,17 @@
+{
+  "slug": "b154-super-catalan-m3-n5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "90",
+  "value_display": "90",
+  "notes": "Lean verifies the exact factorial quotient S(3,5) = 90 with the locked predicate at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "09cc8dd7cd5f65030525cefd8aeb7bca22118a288371bda2e4a8748a08460667",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 90.0
+}

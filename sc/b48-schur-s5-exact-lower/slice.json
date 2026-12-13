@@ -1,17 +1,17 @@
 {
   "slug": "b48-schur-s5-exact-lower",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "160",
   "value_display": "160",
-  "notes": "Lean certificate for Geoffrey Exoo's published Schur coloring of 1 through 160. Coloring data transcribed from the Leaps in Bounds certificate. The kernel checks each row of the addition table in short blocks and derives the locked lower bound 160.",
+  "notes": "Simplified reusable proof from 122 to 108 lines (4887 to 4210 bytes). Refactors CrowdSharp record #47525 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "081b3c127e1d770e309b955a021d9d75d307a67d47d96f462aa0a1906a47d69a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9d688540464044c28dc81b8d48371c840f34d5c20f92967769a6402a5c8b935f",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 160.0
 }

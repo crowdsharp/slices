@@ -1,17 +1,17 @@
 {
   "slug": "b61-lagarias-rh-criterion-small",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 641 to 637 lines (40335 to 40163 bytes). Refactors CrowdSharp record #47499 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "21cf7ee150fb63b2d1b5e615989aa2dfd7f04aec8e6fcc7ac930cd94c329be5a",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "e6f5253a72341616dca23eb4fa0e92d0a73473aafb49296766b5b3cbb9c9bb82",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

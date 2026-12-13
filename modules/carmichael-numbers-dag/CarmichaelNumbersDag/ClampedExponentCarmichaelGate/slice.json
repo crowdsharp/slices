@@ -1,0 +1,16 @@
+{
+  "slug": "mod-carmichael-numbers-dag-clamped-exponent-carmichael-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Clamps ε at one half and compares the real exponents at bases at least one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9d75f35ee19243044a2da0e8ad3e9524c27db3e0a4eaa36fc657f52b4285dac1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

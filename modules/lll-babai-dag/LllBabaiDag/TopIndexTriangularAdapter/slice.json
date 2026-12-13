@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lll-babai-dag-top-index-triangular-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "Reuse the local summit argument for the maximum nonzero coefficient. Define the full Gram–Schmidt coefficient vector by the triangular change of basis and show its top coefficient equals the nonzero integer.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4d0e7baca4c3241199e978971213a95be2b42285b12bd2f31fe965c947dbca5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

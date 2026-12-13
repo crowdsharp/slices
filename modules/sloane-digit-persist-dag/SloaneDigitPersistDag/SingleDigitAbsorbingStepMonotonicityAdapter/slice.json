@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sloane-digit-persist-dag-single-digit-absorbing-step-monotonicity-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "The digit product fixes every single digit. The iterate-add law writes step 11 as the known step followed by an iterate of that fixed point.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d931f48911c2e808e598650db01d4c9ee5231023a0fae1e0a3406aed4c122977",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

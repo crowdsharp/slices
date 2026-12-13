@@ -1,0 +1,16 @@
+{
+  "slug": "mod-repunit-primes-dag-repunit-prime-requires-prime-exponent-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "Adapts accepted CrowdSharp lemma #5917 to the exact locked repunit definition. A proper nontrivial divisor of the index yields a strictly intermediate repunit divisor after cancelling the common factor nine.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ef869212ec2dc30a615f4217f9b7d2c1820d753a951deb3d22d61057aeafa1d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

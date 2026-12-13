@@ -1,6 +1,5 @@
 import Mathlib.Data.Finset.NAry
 import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 

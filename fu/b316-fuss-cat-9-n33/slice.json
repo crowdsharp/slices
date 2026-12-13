@@ -1,0 +1,17 @@
+{
+  "slug": "b316-fuss-cat-9-n33",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "273615262548275001840879265796379392602533",
+  "value_display": "2.7362e+41",
+  "notes": "Evaluates the exact nine-ary Fuss-Catalan number at n=33 using choose(9n,n)/(8n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e0c38e08bc4a1ed320a110def1bf80d953cd65146761cc17e3c35b4bfc91df52",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.73615262548275e+41
+}

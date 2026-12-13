@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pollock-tetrahedral-dag-seventeen-requires-five-tetrahedral-sharpness-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Adapts accepted donor lemma #5918 to the locked module. Tetrahedral terms at most 17 are 0, 1, 4 or 10, and four such terms cannot sum to 17. The five-term witness is 10+4+1+1+1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a8616d0755a1a22b806ca240b83fca21813d847485155f44c1b8fe9a4f98d25c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

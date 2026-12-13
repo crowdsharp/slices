@@ -1,17 +1,17 @@
 {
   "slug": "b79-lovasz-theta-c5",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2236067977499789/1000000000000000",
-  "value_display": "2.23607",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "17469281074217107/7812500000000000",
+  "value_display": "2.236067977499789696",
+  "notes": "Lean computes the rational square comparison at 18 decimal places for the exact locked spectral expression.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b406c524dde355ca795123877f655a929b9bbf3d3e6dcebbe3f782792e87c5e8",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "dea7ce016140d177e03f8330ee12cc7a653d0c707517212eb188fe85e83fefe2",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.236067977499789
+  "value_float": 2.23606797749979
 }

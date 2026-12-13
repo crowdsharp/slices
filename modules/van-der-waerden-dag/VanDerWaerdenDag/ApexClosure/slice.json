@@ -1,0 +1,16 @@
+{
+  "slug": "mod-van-der-waerden-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Formalizes the permanent lower bound by the Gurvits capacity method (arXiv:0711.3496), including a regularized derivative stability argument and real-rooted capacity contraction. Reuses the verified row-product, iteration, and factorial-factor modules.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "749919d7b436a26444551ebb4665f623c00f158aa4bea58e72271f69dd60e44b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b218-v19-fact-n893",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49",
+  "value_display": "49",
+  "notes": "Legendre’s formula reduces the exact valuation of 893! to the two nonzero quotients floor(893/19)+floor(893/361).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b1e369e141128c91a620c7038dbc1b1512606e7c82dcfb641f69651e95060f26",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 49.0
+}

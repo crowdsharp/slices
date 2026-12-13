@@ -1,13 +1,4 @@
 import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 set_option maxHeartbeats 400000
 

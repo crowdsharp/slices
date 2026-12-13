@@ -1,17 +1,17 @@
 {
   "slug": "zarankiewicz-k44-lower-exponent",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "3/2",
-  "value_display": "1.5 (3/2)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "5/3",
+  "value_display": "1.66667 (5/3)",
+  "notes": "Formalizes the quadratic projective norm graph of Alon–Rónyai–Szabó. Two translated norm circles have at most two common points, ruling out K3,3. The graph has p^2(p-1) vertices per side and row degree p^2-1. Bertrand and block averaging produce a K4,4-free n by n matrix with at least n^(5/3)/16 entries for every n >= 4. Lean v4.36.0 trust=0, standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cc67dae097a3a2619f704c7e0d5b8ebab99a97b65eaf9276d3df87ff2ddd516f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "7eb459918b14134a19a64d7386e3305db90c5c6a2bfa69bcb946b07a0e1a3906",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.5
+  "value_float": 1.6666666666666667
 }

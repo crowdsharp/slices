@@ -1,0 +1,17 @@
+{
+  "slug": "w9-popoviciu-interval-var-3-to-13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "Sums the secant-line bound on x^2 over [3, 13] to certify the exact variance cap 25.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7302c679cf8cfc4659e0e9143ac0418d8845d81b21a04f82d09c5ff410e1be47",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 25.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w10-count-min-bucket-quantile-width-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/5",
+  "value_display": "0.2 (1/5)",
+  "notes": "Summing the strict inequalities that would follow if every bucket exceeded the mean proves the sharp 1/5 ratio. Equal positive loads attain it.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a19ba7e05cadb96ce3ea468858f2a39866c1e0f9f4596927968b7f881c918cc7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.2
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1435/453",
+  "value_display": "3.16777 (1435/453)",
+  "notes": "Certifies a_19 = 1313106114867738897 and 2^27265 <= a_19^453, giving the exact rational lower bound 1435/453 for log2(a_19)/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f78786e6a4df5490aeb73f59b51ce6ecfeb9f12c2fe3a42656ea9156c3938912",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.1677704194260485
+}

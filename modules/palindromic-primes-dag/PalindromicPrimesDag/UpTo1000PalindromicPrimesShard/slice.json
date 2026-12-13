@@ -1,0 +1,16 @@
+{
+  "slug": "mod-palindromic-primes-dag-up-to1000-palindromic-primes-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Uses 10301 uniformly for all N <= 1000, with the decimal palindrome checked by kernel reduction and primality by norm_num.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4dda6c50a37e9b8d050f46baf584bca0584f460f95c4ca14e16dbbc865b9c8d9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

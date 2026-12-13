@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-primorial-offset-dag-small-primes-up-to23-erdos779-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "168 LOC",
+  "value_display": "168 LOC (v4.36.0)",
+  "notes": "Checks all eight locked prime-offset witnesses. Uses finite primorial products and Lucas certificates with binary modular powering for the three largest values. The certificate helper adapts Steve Hubbard (GoldbachLean), PrattCertificates.lean at 93b86c05bb441be2ac0b3f06cc4c8624f8e8d0eb, via the local CubicPrimeGapsDag.CubeBoundaryShard adaptation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "20eade3f92af31142b155ddf50b3ef27a706039c26d29aa4bbac74acc97cbb5e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

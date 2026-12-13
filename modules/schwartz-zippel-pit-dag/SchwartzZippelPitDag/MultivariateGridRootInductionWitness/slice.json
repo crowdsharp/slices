@@ -1,0 +1,16 @@
+{
+  "slug": "mod-schwartz-zippel-pit-dag-multivariate-grid-root-induction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48 LOC",
+  "value_display": "48 LOC (v4.36.0)",
+  "notes": "Transport the locked subtype grid to Mathlib's finite-function grid, specialize Schwartz–Zippel to total degree, and clear the positive cardinality denominator. The zero-variable branch uses the empty-variable polynomial equivalence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da8c1f129a10615683cb8a012f0c6e05715ead4620e07f43cc876c644c378fc9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-cantelli-tail-t9-dag-cantelli-shifted-quadratic-tail-dominance-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Apply monotonicity of the square on nonnegative reals at t = 9, then extend the sum using nonnegative weights.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "79eff0894caddd670e7d46bcf1266edaa6776349e537daf92cd7aa78bdedb441",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

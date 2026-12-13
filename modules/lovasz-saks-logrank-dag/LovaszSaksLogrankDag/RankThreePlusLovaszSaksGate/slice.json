@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lovasz-saks-logrank-dag-rank-three-plus-lovasz-saks-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30 LOC",
+  "value_display": "30 LOC (v4.36.0)",
+  "notes": "Reuse the exact empty-matrix and rank-two premises, compare the nonnegative logarithmic bases and exponents, and use the supplied rank-three-plus bound in the remaining branch.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b67b58574c14f05d29c802e66eb1b408273e6dcbb85b7e840f4d448a5dd5c72",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

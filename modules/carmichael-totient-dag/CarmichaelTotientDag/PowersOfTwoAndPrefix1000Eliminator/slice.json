@@ -1,0 +1,16 @@
+{
+  "slug": "mod-carmichael-totient-dag-powers-of-two-and-prefix1000-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "237 LOC",
+  "value_display": "237 LOC (v4.36.0)",
+  "notes": "Proved the power-of-two branch by multiplicativity and Euler prime powers. A proved-correct structural least-factor recursion checks ten lists of 100 explicit totient partners by kernel reflexivity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4cfd350e470aab84fd833d7646b52c47342510a32704a8b62ab8c92be906d81b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

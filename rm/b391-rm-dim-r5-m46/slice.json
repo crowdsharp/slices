@@ -1,0 +1,17 @@
+{
+  "slug": "b391-rm-dim-r5-m46",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1550201",
+  "value_display": "1550201",
+  "notes": "Evaluates the exact Reed-Muller dimension for order 5 and 46 variables by summing the first six binomial coefficients.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "404512f85cc8acd003c6f107c5d309888cc5159d9d6472975f9a01b4b3b91dab",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1550201.0
+}

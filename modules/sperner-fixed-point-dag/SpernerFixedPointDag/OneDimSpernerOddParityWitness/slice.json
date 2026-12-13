@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sperner-fixed-point-dag-one-dim-sperner-odd-parity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Adapts ChubbyChaCha's accepted record #1709. Inductively counts adjacent color changes and identifies their parity with whether the endpoints differ.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ca9c14ad28ef64a6f9a927dff73ea7f0c9ec10a21fe080de7967fbf2a306f5a5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

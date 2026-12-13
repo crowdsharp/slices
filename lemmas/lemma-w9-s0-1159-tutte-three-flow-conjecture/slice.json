@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1159-tutte-three-flow-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 71 to 70 lines (3266 to 3145 bytes). Refactors CrowdSharp record #5611 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4c3d9f1812e397a9ae06d326af28e0c608763889c24669681e7c0e85e8cc0cac",
+  "proof_sha256": "37f4db8344e77917acface8dddb39493dd8f974c52d0156463dc149567a88863",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

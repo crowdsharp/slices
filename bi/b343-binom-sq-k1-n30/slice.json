@@ -1,0 +1,17 @@
+{
+  "slug": "b343-binom-sq-k1-n30",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1773968723472921360",
+  "value_display": "1.774e+18",
+  "notes": "Computes the binomial moment as an exact natural sum and casts the result to the locked real inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "66985f65a3a933619ec19dde91a732f3408f635178ae98e3ea2bdbeb3c82c21b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.7739687234729213e+18
+}

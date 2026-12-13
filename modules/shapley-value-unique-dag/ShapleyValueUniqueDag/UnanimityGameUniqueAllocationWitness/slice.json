@@ -1,0 +1,16 @@
+{
+  "slug": "mod-shapley-value-unique-dag-unanimity-game-unique-allocation-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "46 LOC",
+  "value_display": "46 LOC (v4.36.0)",
+  "notes": "The null-player rule kills all allocations outside the unanimity coalition. Symmetry makes allocations equal inside, and efficiency normalizes their sum to one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d4162bd4359797f715951d2e4bab7b37df2cf7fa8d00edfe84615d8c9f6e1b10",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

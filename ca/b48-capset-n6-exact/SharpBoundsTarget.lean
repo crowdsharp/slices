@@ -5,8 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ca/b48-capset-n6-exact/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 

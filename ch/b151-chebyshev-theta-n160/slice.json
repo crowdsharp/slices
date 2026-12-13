@@ -1,0 +1,17 @@
+{
+  "slug": "b151-chebyshev-theta-n160",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "354302789/2500000",
+  "value_display": "141.72112 (354302789/2500000)",
+  "notes": "Simplified reusable proof from 133 to 126 lines (8823 to 8549 bytes). Refactors CrowdSharp record #48788 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a528e9a8fb85774aea50b1579354e324bb69b5dca59cf263436eb7329999296",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 141.7211156
+}

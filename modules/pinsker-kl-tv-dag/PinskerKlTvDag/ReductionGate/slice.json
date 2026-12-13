@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pinsker-kl-tv-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44 LOC",
+  "value_display": "44 LOC (v4.36.0)",
+  "notes": "Combines Scheffé's identity with binary Pinsker and log-sum coarsening. The empty-event coarsening supplies KL nonnegativity in the endpoint cases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "708f4f17e54bb9aafe3e01c936dc1804cb5ab19dba334c61c366159fa625b13d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

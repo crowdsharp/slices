@@ -1,17 +1,17 @@
 {
   "slug": "b61-waring-g3-nine-cubes-50",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "9",
   "value_display": "9",
-  "notes": "Proved the locked predicate at 9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 76 to 75 lines (3716 to 3685 bytes). Refactors CrowdSharp record #47515 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6510482b3ff2b7bc12c1c8e9814d30e9d16b7f5becfc1cd4bbb9500bc1d8bc5c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "f0ca55cde494d9beec153bec7a1ce259201b7345e8c70e0dc0573fc76fc99eba",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 9.0
 }

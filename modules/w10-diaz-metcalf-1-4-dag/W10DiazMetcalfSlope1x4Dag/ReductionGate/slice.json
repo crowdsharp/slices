@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-diaz-metcalf-1-4-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Applies pointwise factorization, aggregates the inequalities, and rewrites the split quadratic sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7d75a318b8527703565ff6a4699819a043c199b70087d18554159921711bec96",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-minimax-ridge-shrinkage-nsr-23-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23/25",
+  "value_display": "0.92 (23/25)",
+  "notes": "Expands the expected square, cancels the centered-noise cross term and uses the exact shrinkage coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e38ac44f89268d85726c0ece30974f3481fcd65fb93d3756bc9a208c3cd02b3c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.92
+}

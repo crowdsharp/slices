@@ -1,13 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.Positivity
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
 
 open scoped Classical
 

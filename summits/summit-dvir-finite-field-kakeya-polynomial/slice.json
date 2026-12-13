@@ -1,0 +1,16 @@
+{
+  "slug": "summit-dvir-finite-field-kakeya-polynomial",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Simplified reusable proof from 412 to 339 lines (18320 to 14611 bytes). Refactors CrowdSharp record #382 by albenweeks. Verified with Lean v4.36.0 at trust zero. Baseline reconstructed from SHA-verified CrowdSharp module records #2169, #2173, #2175, #2191, #2197, and #2202. The five published proof modules total 15127 source bytes without the root specification. This 14611-byte single file includes that specification, shares monomial lemmas, and uses Mathlib coefficient identities. Credits to the DAG authors and to Luke Sernau and Levent Alpöge (lsernau/grh-lean).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c5485f41af4c1e448729bfa03f67d40f6dacff47ffd0d5f71dd1037c80af282c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
+}

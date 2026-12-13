@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w8-legendre-sq-dag-small-range1-to30-legendre-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39 LOC",
+  "value_display": "39 LOC (v4.36.0)",
+  "notes": "A finite table supplies one prime strictly between consecutive squares for each n from 1 to 30. Lean checks each primality certificate and both strict inequalities.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "67a8ef8b066fb54437d4875fc4f3fcb5f9609204197d3ef07bef318f9a83ebda",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

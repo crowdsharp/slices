@@ -1,0 +1,16 @@
+{
+  "slug": "mod-projective-planes-prime-power-dag-dual-column-regularity-double-count-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "75 LOC",
+  "value_display": "75 LOC (v4.36.0)",
+  "notes": "Counts the incidence total and the sum of squared column counts using the locked diagonal/off-diagonal row intersection data. The sum of the squared deviations from q+1 is zero, forcing every column count to equal q+1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f73ed70c3b9777a6d1390dde95bcc573a0076d9f0af533763277fc06288a733e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

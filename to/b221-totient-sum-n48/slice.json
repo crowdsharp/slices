@@ -1,0 +1,17 @@
+{
+  "slug": "b221-totient-sum-n48",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "712",
+  "value_display": "712",
+  "notes": "Verified recursive totient computation and summation give 712 at cutoff 48.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "81c5f46f37dc17abd6a568725eb3cb7b13d449c7d5d4612ecc7e23472a8e9661",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 712.0
+}

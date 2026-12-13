@@ -32,18 +32,14 @@ theorem target_lemma : lemma_bhatia_davis_identity_spec := by
       (∑ i : Fin n, w i * (x i)^2) - 2*z*m + z^2 := by
     calc
       _ = ∑ i : Fin n, (w i * (x i)^2 - (2*z)*(w i*x i) + z^2*w i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+        exact Finset.sum_congr rfl (fun i _ => by ring)
       _ = _ := by
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hw, mul_one]
   have hcov : (∑ i : Fin n, w i * (b-x i) * (x i-a)) =
       (b+a)*m - (∑ i : Fin n, w i * (x i)^2) - b*a := by
     calc
       _ = ∑ i : Fin n, ((b+a)*(w i*x i) - w i*(x i)^2 - (b*a)*w i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+        exact Finset.sum_congr rfl (fun i _ => by ring)
       _ = _ := by
         rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hw, mul_one]
   rw [hcov, hexpand m]

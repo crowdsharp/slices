@@ -1,0 +1,49 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic.NormNum
+
+namespace SharpBounds
+
+/-- Kneser Graph KG(n, 3) Edge Count at n = 54 -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ (((Nat.choose 54 3) : ℝ) * ((Nat.choose (54 - 3) 3) : ℝ) / 2)
+
+end SharpBounds
+
+namespace SharpBounds
+
+private theorem chooseStep (n k a b : ℕ) (ha : n.choose k = a)
+    (hb : a * (n-k) = b * (k+1)) : n.choose (k+1) = b := by
+  apply Nat.eq_of_mul_eq_mul_right (Nat.succ_pos k)
+  rw [Nat.choose_succ_right_eq, ha, hb]
+
+private theorem choose_54_0 : Nat.choose 54 0 = 1 := Nat.choose_zero_right 54
+
+private theorem choose_54_1 : Nat.choose 54 1 = 54 :=
+  chooseStep 54 0 1 54 choose_54_0 (by decide +kernel)
+
+private theorem choose_54_2 : Nat.choose 54 2 = 1431 :=
+  chooseStep 54 1 54 1431 choose_54_1 (by decide +kernel)
+
+private theorem choose_54_3 : Nat.choose 54 3 = 24804 :=
+  chooseStep 54 2 1431 24804 choose_54_2 (by decide +kernel)
+
+private theorem choose_51_0 : Nat.choose 51 0 = 1 := Nat.choose_zero_right 51
+
+private theorem choose_51_1 : Nat.choose 51 1 = 51 :=
+  chooseStep 51 0 1 51 choose_51_0 (by decide +kernel)
+
+private theorem choose_51_2 : Nat.choose 51 2 = 1275 :=
+  chooseStep 51 1 51 1275 choose_51_1 (by decide +kernel)
+
+private theorem choose_51_3 : Nat.choose 51 3 = 20825 :=
+  chooseStep 51 2 1275 20825 choose_51_2 (by decide +kernel)
+
+theorem target_bound : target_pred (258271650 : ℝ) := by
+  change (258271650 : ℝ) ≤ ((Nat.choose 54 3 : ℝ) * (Nat.choose 51 3 : ℝ)) / 2
+  rw [choose_54_3, choose_51_3]
+  norm_num
+
+end SharpBounds
+
+#print axioms SharpBounds.target_bound

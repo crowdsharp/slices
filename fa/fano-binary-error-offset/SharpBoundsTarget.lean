@@ -5,11 +5,6 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/fa/fano-binary-error-offset/ (exclude .lake/) -/
 
 import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.BigOperators.Fin
 
 open scoped Classical
 

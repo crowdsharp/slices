@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-lecam-ratio-5-dag-bounded-likelihood-abs-diff-vs-sum-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Splits on the sign of the difference and applies the corresponding locked likelihood ratio bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e2c69a917b4cd6aeff23867636e50ccd8d7520e777824178daec411e705c9b34",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b284-v29-fact-n1160",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41",
+  "value_display": "41",
+  "notes": "Legendre s formula reduces the exact valuation of 1160! to the two nonzero quotients floor(1160/29)+floor(1160/841).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48f852a86adaa3e096779dbf76938cc77a7de4e5fdbf0db2d80432838149b85b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 41.0
+}

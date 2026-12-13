@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z2-rate-n18",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "183/58",
+  "value_display": "3.15517 (183/58)",
+  "notes": "Certifies a_18 = 124879633548031009 and 2^1647 <= a_18^29, giving the exact rational lower bound 183/58 for log2(a_18)/18.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8a5ac98e06069ff5439a2859770c15f351876d43ad1526c27a51abc5944f8219",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.1551724137931036
+}

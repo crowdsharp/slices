@@ -1,0 +1,17 @@
+{
+  "slug": "b179-birthday-survival-k12",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "510403422184450400098741248/612747432750702555423828125",
+  "value_display": "0.83298",
+  "notes": "Exact no-collision product for 12 draws from 365 days. The finite product evaluates to the submitted rational by a certified recurrence, with no rounding. Lean 4.36.0 standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f5a9a309688776241a57e1b5d1a05e513e79dddb3552001cf3fc6b21e8b27223",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.8329752111619356
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-cantelli-tail-t8-dag-cantelli-shifted-quadratic-tail-dominance-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Apply monotonicity of the square on nonnegative reals at t = 8, then extend the sum using nonnegative weights.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "730e52ced70041b3c24fe22ef967078126dfe20e06016344df6de58b56f65a16",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

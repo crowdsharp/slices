@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n19-node9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "90/19",
+  "value_display": "4.73684 (90/19)",
+  "notes": "Splits the edge energy at node 9 and applies Cauchy-Schwarz on both intervals to certify the Dirichlet trace constant 90/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "baa71303d5cb0b8759f44a2fed42e84337f465193c4acd45f36382d1d1859680",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.7368421052631575
+}

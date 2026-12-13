@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gale-shapley-matching-dag-deferred-acceptance-multi-agent-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "123 LOC",
+  "value_display": "123 LOC (v4.36.0)",
+  "notes": "Maximize the number of proposals in an admissible partial state. An unmatched proposer can extend the history by one proposal, contradicting maximality. The best-held and prefix invariants exclude blocking pairs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "46d20849b428e5fc355defc8e1a189227673e1364e1006f83fa0e8f5f3e074f7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

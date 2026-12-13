@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k4",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "963780987741/500000000000",
+  "value_display": "1.92756 (963780987741/500000000000)",
+  "notes": "Exact rational lower certificate for the k=4 polynomial. The rational value 963780987741/500000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "84bb0b000a5cb40b7b182aa4201e863ba8ed77fb0bf5dd3a146a44c0879e4117",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.927561975482
+}

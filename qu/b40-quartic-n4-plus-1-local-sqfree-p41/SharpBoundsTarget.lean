@@ -2,9 +2,7 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum.Inv
 import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Pow
 
 set_option maxHeartbeats 400000
 

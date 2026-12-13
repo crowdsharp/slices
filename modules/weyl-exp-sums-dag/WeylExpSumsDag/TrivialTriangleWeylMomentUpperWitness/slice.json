@@ -1,0 +1,16 @@
+{
+  "slug": "mod-weyl-exp-sums-dag-trivial-triangle-weyl-moment-upper-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35 LOC",
+  "value_display": "35 LOC (v4.36.0)",
+  "notes": "Each exponential has norm one, so the triangle inequality bounds the integrand by the constant N^(k(k+1)). The closed unit interval has real measure one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "47fa620569eafa3a93a97afeb8517fc23fa9d121a188032a3015a761d86bedff",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

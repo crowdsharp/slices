@@ -1,5 +1,14 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_prop (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_prop (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under cr/crouzeix-palencia-universal-upper-constant/ (exclude .lake/) -/
+
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -10,16 +19,13 @@ namespace SharpBounds
 def target_prop (C : ℝ) : Prop :=
   1 + Real.sqrt 2 ≤ C
 
+theorem target_bound : target_prop (2414213562373095049/1000000000000000000) := by
+  change 1 + Real.sqrt 2 ≤ _
+  have hs : Real.sqrt 2 ≤ 1414213562373095049 / 1000000000000000000 :=
+    Real.sqrt_le_iff.mpr (by constructor <;> norm_num)
+  linarith
+
 end SharpBounds
 
-namespace SharpBounds
-theorem target_bound : target_prop (241421356237309505 / 100000000000000000) := by
-  have hs : Real.sqrt 2 ≤ (141421356237309505 : ℝ) / 100000000000000000 :=
-    Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
-  unfold target_prop
-  calc
-    _ ≤ 1 + (141421356237309505 : ℝ) / 100000000000000000 := add_le_add le_rfl hs
-    _ = _ := by norm_num
-end SharpBounds
-
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

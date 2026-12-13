@@ -1,0 +1,17 @@
+{
+  "slug": "b314-fuss-cat-7-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44109263301361060620806278720039087681181666090729322480666",
+  "value_display": "4.4109e+58",
+  "notes": "Evaluates the exact seven-ary Fuss-Catalan number at n=50 using choose(7n,n)/(6n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d823f6d9d113e6c5313c54a85bb30142e5ce102c919c963cf6c22fcae1aa7283",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.410926330136106e+58
+}

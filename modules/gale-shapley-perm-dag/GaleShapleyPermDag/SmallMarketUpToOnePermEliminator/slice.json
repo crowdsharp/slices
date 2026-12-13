@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gale-shapley-perm-dag-small-market-up-to-one-perm-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Use the identity permutation, since with at most one participant the strict proposer preference is impossible.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f3f53a1bcd26b7ee09b55c47082b246497625bf601c440aec8feb0ea4d4d6c36",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

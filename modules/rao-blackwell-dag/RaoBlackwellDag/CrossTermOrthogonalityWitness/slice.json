@@ -1,0 +1,16 @@
+{
+  "slug": "mod-rao-blackwell-dag-cross-term-orthogonality-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "Reuses the prior summit proof's grouping by fibers. Each weighted residual sum vanishes, including zero-mass fibers by nonnegativity; the fiber-constant coefficient can then be factored out.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d2daa5b7aba4b9e202c9cd5edadd9a16bae132fe232e79c6649dd495b08af172",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b56-bottcher-wenzel-3x3",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Sharp factor 2 for the real 3×3 Frobenius commutator. Adapts the nonnegative-weight subproof from @tmarkovich, Left to Solve PR #141891 (Apache-2.0), and proves the undeformed real specialization at the exact locked predicate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "308339b570d95fe51d3fbfb4fd5e2f6c1f1812e9d2f2c78f68791b9540c40fc0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

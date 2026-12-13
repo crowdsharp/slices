@@ -1,0 +1,17 @@
+{
+  "slug": "b178-hamming-rate-delta-22-32",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "71637929/1000000000",
+  "value_display": "0.07164 (71637929/1000000000)",
+  "notes": "Outward-rounded Hamming ceiling for delta=22/32 using certified lower bounds for both reciprocal logarithms and an upper bound for log 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f3ac22033ac7d2d452391c4f38fcc8eda1ebb536cd3d4061eb21fe3839292c66",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.071637929
+}

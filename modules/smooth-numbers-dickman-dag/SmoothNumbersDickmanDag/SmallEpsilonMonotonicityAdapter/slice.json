@@ -1,0 +1,16 @@
+{
+  "slug": "mod-smooth-numbers-dickman-dag-small-epsilon-monotonicity-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Clamps epsilon to min epsilon (1/4) and transports both the natural-floor interval and prime-factor bound by exponent monotonicity. Lean v4.36.0 trust zero and standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6107ea4982538c5351e82a2eda68696de4e60fd5266abdb2283055323a54c92",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

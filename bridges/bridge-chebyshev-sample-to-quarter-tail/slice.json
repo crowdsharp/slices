@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-chebyshev-sample-to-quarter-tail",
+  "item_kind": "bridge",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ceb677ce860a3fd0298696568ef0ed02e1926aaa6720db965a3d149eca3312bf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
+}

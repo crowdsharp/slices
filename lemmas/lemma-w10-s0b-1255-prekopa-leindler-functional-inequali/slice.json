@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1255-prekopa-leindler-functional-inequali",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 62 lines (3080 to 3027 bytes). Refactors CrowdSharp record #5719 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3ff1192d96802b9baa5acae04fe8122d0ac8e3381ed15dc584a9ad8d927366db",
+  "proof_sha256": "fda5b76c1741c0d2272002498e0f9bc3313f56ba8b21a76b63816f5b5f92ef4e",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

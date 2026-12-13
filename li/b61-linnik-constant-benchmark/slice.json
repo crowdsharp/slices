@@ -1,17 +1,17 @@
 {
   "slug": "b61-linnik-constant-benchmark",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "31/20",
   "value_display": "1.55 (31/20)",
-  "notes": "Proved the locked predicate at 31/20 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 286 to 281 lines (20360 to 20162 bytes). Refactors CrowdSharp record #47516 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "25867b5e9c75c7267d4c07b2263d35a7d6ab6242f12cc971870368228e7032d4",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "bb766495d15116c3ce5eef06827a769fff8f960ceda406610e0142832ace8862",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.55
 }

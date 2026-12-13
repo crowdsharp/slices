@@ -1,0 +1,16 @@
+{
+  "slug": "mod-christofides-tsp-matching-dag-min-of-two-half-sum-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Either the first cost is at most half the total or the sum equality forces the second cost below half.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1a3c6a491503d17554e2e93a233c55538d3d60fe24e6ebcda6e8d05d8dc1a5b4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

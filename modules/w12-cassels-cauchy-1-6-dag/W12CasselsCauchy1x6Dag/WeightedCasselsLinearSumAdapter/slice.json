@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-cassels-cauchy-1-6-dag-weighted-cassels-linear-sum-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Multiply each cone inequality by its nonnegative weight, sum over all indices, and pull the fixed coefficients out of the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6424462246ec86239d9536d112ac92cba12eac97dc21287cfacd418423eeca2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

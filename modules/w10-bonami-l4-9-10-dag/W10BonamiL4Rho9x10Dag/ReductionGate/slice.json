@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-bonami-l4-9-10-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Combines the quartic identity with the biquadratic deficit at the squared arguments and then applies the substitution inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d2489bd307b9c16c5ce6282f0d13f1fb8200ac5e5599ff76d03cc7b8f129b42",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}
