@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chowla-liouville-dag-unit-or-larger-epsilon-chowla-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Every Liouville product on the summation interval has absolute value one. The triangle inequality gives the bound N, which is at most εN for ε≥1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9298b078eea54c15dcf507f65c0c29b59b3c9e887a995aa1c94bd99b088a79d6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

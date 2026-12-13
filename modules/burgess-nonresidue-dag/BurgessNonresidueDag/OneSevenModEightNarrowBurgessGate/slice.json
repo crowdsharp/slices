@@ -1,0 +1,16 @@
+{
+  "slug": "mod-burgess-nonresidue-dag-one-seven-mod-eight-narrow-burgess-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Uses the supplied half-exponent estimate and small-prime witnesses. For larger primes in the sub-half regime, the mod-eight supplement covers residues 3 and 5 and the supplied tail covers 1 and 7.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "020ad7569a0e1335ec721ec87683ce0599d0e6beb2c3c96f4b34ba64ff2f7085",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mahler-volume-product-dag-positive-scaling-mahler-product-invariance-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "54 LOC",
+  "value_display": "54 LOC (v4.36.0)",
+  "notes": "Scaling the body by c scales its polar by the reciprocal. Haar scaling supplies paired volume factors c^d and (c^d)⁻¹, which cancel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "da98b5e93138e7f3e7c9c4035e3cc2ffa49f2cb3cd38c31e5072a762f44c10c6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

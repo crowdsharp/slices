@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-w-trick-coprime-progression",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Pick one residue missing from the image of H modulo each prime, negate it, and combine the results by the finite Chinese remainder theorem. Modular cancellation rules out every forbidden divisor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9caa7b2e234c2f40f819d767cdbda01df509c7f65a6f43d9cd12b10153f17f6b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

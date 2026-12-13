@@ -1,0 +1,16 @@
+{
+  "slug": "mod-burgess-nonresidue-dag-small-primes-nonresidue-shard100",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "140 LOC",
+  "value_display": "140 LOC (v4.36.0)",
+  "notes": "Checks the prime interval in seven small groups. For each prime, an explicit n≤7 has a verified nontrivial Euler residue.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2573c4125d2b7ad5df8a4a500fc6926cb1e4cc567a99947f1297fa776c2f9426",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

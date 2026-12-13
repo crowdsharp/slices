@@ -6,11 +6,11 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "95 LOC",
-  "value_display": "95 LOC (v4.36.0)",
-  "notes": "Solved Eliminator AmbidextrousSofaDag.EndpointBoundingBoxAreaFourCeilingEliminator. Locally built under --trust=0 with the locked Specs module.",
+  "value_exact": "130 LOC",
+  "value_display": "130 LOC (v4.36.0)",
+  "notes": "Applies the elementary moving-strip argument. If the rotation reaches an intermediate angle with absolute sine 1/2, the initial strip intersects each arm strip in area at most two by a determinant estimate. Otherwise the initial and final strips already confine the area to at most two. The arguments give area at most four for the revised locked right-turn specification.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2c03b353d68aaf75f78d6fa76d6f9b99a397d74104daf2359a922b6f56f9910a",
+  "proof_sha256": "bf3d4c7344927486592263d0a0650e9d8b7fa9e9414c1b83db5b9079dabf9c19",
   "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

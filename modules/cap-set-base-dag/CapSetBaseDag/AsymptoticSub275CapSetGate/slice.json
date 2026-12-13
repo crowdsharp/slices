@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cap-set-base-dag-asymptotic-sub275-cap-set-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Absorbs the finite prefix into max(K₁,3^N₀), using the supplied fiber ceiling and β≥2. The same constant dominates the supplied asymptotic bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "797c32e0c15f218e7d706c5d207105366869a9fd6f0cada4cd5a91f758a505bf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}
