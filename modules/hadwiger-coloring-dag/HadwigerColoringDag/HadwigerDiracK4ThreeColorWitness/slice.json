@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadwiger-coloring-dag-hadwiger-dirac-k4-three-color-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "655 LOC",
+  "value_display": "655 LOC (v4.36.0)",
+  "notes": "Exact locked Hadwiger–Dirac t=4 alternative. The marked multigraph induction follows Theorem 6.8 of the lecture notes 6 Graph Colouring (https://paperzz.com/doc/7215626/6-graph-colouring). The proof supplies degree-preserving replacement and lifts the locked branch sets, then reuses the CrowdSharp DiracK4Reduction greedy coloring. Lean 4.36.0 --trust=0, only propext, Classical.choice, and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2542e0863baac57b430795d4607db42b6e7bf19d7df5ab2f5fc9f056bf8f2c7a",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
