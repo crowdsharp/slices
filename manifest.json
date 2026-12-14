@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T04:31:00Z",
-  "manifest_sha256": "f8970f0e946611afe268fc6d655e0f05e2ae759ab54022c58c86109207484cfd",
+  "generated_at": "2026-12-14T05:05:07Z",
+  "manifest_sha256": "140d16f50894a3ca9ee807aff6fcd1f135c37fc15f454d2988c943f684eca350",
   "slice_count": 24229,
   "summit_slice_count": 3,
   "slices": {
@@ -314907,23 +314907,23 @@
     },
     "euler-mascheroni-gamma-width": {
       "rel_dir": "euler-mascheroni-gamma-width",
-      "sha256": "0508e8f7f0682dd7a7c4ea018f6d64b08cab65911d78f6768f4b552b011d11fb",
-      "value_exact": "3/1000000000000000000",
-      "value_float": 3e-18,
-      "value_display": "3e-18",
+      "sha256": "5787d09db49868324d551d83b8d0bf8406a6a3b2cd7b7aa2e9c67366d25ba576",
+      "value_exact": "2263/5000000000000000000000000",
+      "value_float": 4.526e-22,
+      "value_display": "4.526e-22",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 11,
       "lean_file_count": 7,
-      "line_count": 1126,
-      "source_kb": 52.62,
+      "line_count": 1968,
+      "source_kb": 97.18,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Tightened the accepted accelerated Euler squeeze by certifying the harmonic blocks at scale 10^23 and using the shared rational logarithm enclosure."
+      "notes": "Euler gamma enclosure from 65,536 rounded harmonic terms and the accepted accelerated squeeze, adapted from ChubbyChaCha record 47191. Lean 4.36.0 --trust=0 and standard axioms."
     },
     "euler-pentagonal-first-four-offsets-sum": {
       "rel_dir": "eu/euler-pentagonal-first-four-offsets-sum",
