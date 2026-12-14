@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T08:29:14Z",
-  "manifest_sha256": "6fdf36e95b395ae3ec5eec32ac3fc81f72f8c358a2049bbc95f31cd11a4006a6",
-  "slice_count": 24230,
+  "generated_at": "2026-12-14T08:34:23Z",
+  "manifest_sha256": "63b3e8ac9f6cbede88a22e47769bb8ad04950c17edcced320bbfa71956d6d44a",
+  "slice_count": 24232,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484604,6 +484604,46 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Unconditional exact all-real-x bound. The period-30 Chebyshev factorial identity yields psi(n) <= 1.1064*n + 11*sqrt(n), and explicit Abel summation bounds pi(floor x) above one million. Below one million, the kernel verifies an OR of structural divisor bitmasks, exact survivor counts in contiguous blocks, and rational logarithm upper bounds. Only the three standard axioms on Lean 4.36.0 at trust zero."
+    },
+    "b23-egz-high-d-naslund-3-55": {
+      "rel_dir": "eg/b23-egz-high-d-naslund-3-55",
+      "sha256": "f94fbcb212db39cf8bc23301208e461f0cda988c0eb6dd57474e527f4cc47224",
+      "value_exact": "551021/200000",
+      "value_float": 2.755105,
+      "value_display": "2.755105",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1566,
+      "source_kb": 83.42,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Sharpens the literature upper bound using Cramer weight 593/1000, the Ellenberg-Gijswijt cap-set proof, and the exact sequence transfer. Uses only Mathlib tactics, trust zero, and standard axioms."
+    },
+    "b18-egz-slice-rank-base": {
+      "rel_dir": "eg/b18-egz-slice-rank-base",
+      "sha256": "695dc157876de3e712780bf5103a313022850aa4a0642000590410773f049b5b",
+      "value_exact": "275510463/100000000",
+      "value_float": 2.75510463,
+      "value_display": "2.75510463",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1556,
+      "source_kb": 82.89,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "The rational slice-rank weight 593/1000 gives base 2.75510463. The cap-set bound transfers to arbitrary sequences with the constant 3 in the locked prefactor. Uses only Mathlib tactics, Lean 4.36 trust zero, and standard axioms."
     }
   },
   "summit_slices": {
