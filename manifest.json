@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T01:32:23Z",
-  "manifest_sha256": "1840b232906071a73c6c027c544844815a0a0361550b6f5ba9f7d172c8c62395",
-  "slice_count": 24220,
+  "generated_at": "2026-12-14T02:44:10Z",
+  "manifest_sha256": "2292762f10642d30acfd598b4f994c6dca71538a2e642fdee73f2bb4f83c3a57",
+  "slice_count": 24222,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484404,6 +484404,46 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Sharpens my accepted 17/100000. In the exceptional-multiplier double count, contributing divisors must be coprime to 30. Split by quotient and the eight coprime residues mod 30; the resulting reciprocal-square tail is at most 8/(900*99). Retain the exact 3/50 totient factor and inject good multipliers by m -> 70m. The coefficient holds above the explicit threshold 1000000*3000!."
+    },
+    "sidon-set-upper-const": {
+      "rel_dir": "si/sidon-set-upper-const",
+      "sha256": "0328b422784f71d477d4e0187c5641b01ed1d004a6355d3dc5ef67b69e2ed49b",
+      "value_exact": "12389/12500",
+      "value_float": 0.99112,
+      "value_display": "0.99112 (12389/12500)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4416,
+      "source_kb": 230.32,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "All N >= 1. Integer windows of length ceil(N^(3/4)) give sqrt(N)+N^(1/4)+1/2, covering N below 10^7. Above that threshold, the direct Sidon-set form of the explicit 2*sqrt(2)/3 bound by Nakamoto Umaru gives the locked inequality. This version removes the upstream Finset namespace wrapper and verifies the exact CrowdSharp lock."
+    },
+    "b23-thin-basis-sidon-erdos-turan": {
+      "rel_dir": "th/b23-thin-basis-sidon-erdos-turan",
+      "sha256": "5084f32983ae1247073dbaafb1e332daabbb054d121471bfd294a3afd480a902",
+      "value_exact": "12389/12500",
+      "value_float": 0.99112,
+      "value_display": "0.99112 (12389/12500)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4416,
+      "source_kb": 230.37,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "All N >= 1. Integer windows of length ceil(N^(3/4)) give sqrt(N)+N^(1/4)+1/2, covering N below 10^7. Above that threshold, the direct Sidon-set form of the explicit 2*sqrt(2)/3 bound by Nakamoto Umaru gives the locked inequality. This version removes the upstream Finset namespace wrapper and verifies the exact CrowdSharp lock."
     }
   },
   "summit_slices": {
