@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T04:25:47Z",
-  "manifest_sha256": "21e0245f401bc3800a2490e2ec982b7fd1d697c2adf1937de0d1fee3389759ae",
-  "slice_count": 24228,
+  "generated_at": "2026-12-14T04:31:00Z",
+  "manifest_sha256": "f8970f0e946611afe268fc6d655e0f05e2ae759ab54022c58c86109207484cfd",
+  "slice_count": 24229,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484564,6 +484564,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "The exact height-20 argument-principle count yields at most one root with multiplicity. The critical-line root in (14.13,14.14) is therefore the earliest positive root in the strip. Standalone Lean 4.36.0 at trust zero."
+    },
+    "b31-zeta-strip-zero-count-t20": {
+      "rel_dir": "ze/b31-zeta-strip-zero-count-t20",
+      "sha256": "1da9ad412697136f6d9a8ff77dcb2e9b262b4d2123e03a35db3ce5bcc8650d64",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 13837,
+      "source_kb": 667.07,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Seven certified rational horizontal boxes at height 20 and a folded argument-principle estimate give fewer than two zeros counted with multiplicity. The earlier critical-line sign certificate supplies one, so every finite set from the exact locked strip has cardinal at most one. Standalone Lean 4.36.0 at trust zero."
     }
   },
   "summit_slices": {
