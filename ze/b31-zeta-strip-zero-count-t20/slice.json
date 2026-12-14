@@ -1,0 +1,17 @@
+{
+  "slug": "b31-zeta-strip-zero-count-t20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Thomas Lince and zeta-lab contributors",
+  "offsite_source": "zeta-lab, via the RSBounds compatibility port",
+  "reference_url": "https://github.com/teal-sea/zeta-lab",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Seven certified rational horizontal boxes at height 20 and a folded argument-principle estimate give fewer than two zeros counted with multiplicity. The earlier critical-line sign certificate supplies one, so every finite set from the exact locked strip has cardinal at most one. Standalone Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1da9ad412697136f6d9a8ff77dcb2e9b262b4d2123e03a35db3ce5bcc8650d64",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

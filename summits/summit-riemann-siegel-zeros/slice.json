@@ -1,0 +1,16 @@
+{
+  "slug": "summit-riemann-siegel-zeros",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "porter",
+  "offsite_author": "Salvatore Mercuri",
+  "offsite_source": "smmercuri/zeta, 4704234df2d97563936adcaf0b89e2f8955389f9, Apache-2.0",
+  "reference_url": "https://github.com/smmercuri/zeta",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Standalone Lean 4.36 port of the first-order Riemann-Siegel chain, with the rectangle-residue import reduced to its actual ingredients. The correction is bounded by one using a sine comparison and the derivative at removable zeros. For T=t/(2*pi)>=25, the first-order remainder and the leading-theta phase error jointly fit the exact 2*T^(-1/4) envelope. Hardy-Z modulus agrees with zeta modulus. The locked definition precedes the supporting lemmas and matches the published text. The trust-zero export uses only the three standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f2ea359a1eb9a7ddcc79571361eff38ebc0ecfe0b137acf8c5344e34f944a742",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
