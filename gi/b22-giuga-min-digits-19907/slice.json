@@ -1,0 +1,17 @@
+{
+  "slug": "b22-giuga-min-digits-19907",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Tyler B. Hughes",
+  "offsite_source": "https://github.com/mathdiscoveries/giuga-conjecture-counterexample/tree/a09f71155ebfe10277546ddc91e1b755fe3afd24",
+  "reference_url": "",
+  "value_exact": "40747",
+  "value_display": "40747",
+  "notes": "Ports the Hughes theorem at 40748 digits to Lean 4.36 and the exact CrowdSharp modular power-sum and logarithmic predicate. All computations are checked by the standard kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "558e8887a4bb8bf392303a940610ddb759efa85eb36293e8847c6d880e6170b7",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 40747.0
+}
