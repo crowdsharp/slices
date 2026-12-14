@@ -1,0 +1,17 @@
+{
+  "slug": "b23-erdos-straus-vaughan-exceptional",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Dmytro Trybushnyi",
+  "offsite_source": "https://zenodo.org/records/24976623",
+  "reference_url": "https://arxiv.org/abs/2611.14167",
+  "value_exact": "3/4",
+  "value_display": "0.75 (3/4)",
+  "notes": "Ports Trybushnyi Corollary E.2 from the public v3 formalization to Lean 4.36. The proof checks the exact exceptional-set count and absorbs the finite range into a uniform multiplier.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "601d0efa49380ea7b31f3bea3b3e1ec5ba65507ce2f875e6849358aa6578ae05",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.75
+}
