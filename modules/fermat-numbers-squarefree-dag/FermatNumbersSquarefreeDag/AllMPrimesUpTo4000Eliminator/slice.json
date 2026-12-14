@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fermat-numbers-squarefree-dag-all-m-primes-up-to4000-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "92 LOC",
+  "value_display": "92 LOC (v4.36.0)",
+  "notes": "Ports albenweeks CrowdSharp record #30772 (fermat-squarefree-wieferich-exclusion-bound) to the exact locked natural-number DAG export. Uses the Euler–Lucas order reduction and a kernel-checked modular-power certificate, then eliminates the two Wieferich candidates for all exponents. Verified with Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "041b913b62dc7cadbce2595e70132332791ffbfc91895471bc7445b4b77d1b95",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
