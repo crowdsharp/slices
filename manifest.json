@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T23:11:21Z",
-  "manifest_sha256": "9b70819180fc6465d71a143771262869cebbf1c79997770809e579df4c0249f5",
-  "slice_count": 24243,
+  "generated_at": "2026-12-14T23:17:33Z",
+  "manifest_sha256": "fb0d4f9a3cacd91da207c88ea38c1fc767026a0dee83daa61a762a39913fd388",
+  "slice_count": 24244,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484864,6 +484864,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Formal proof of the locked Pomerance exponent with explicit constant 78 for x ≥ 2. It uses a coprime-factor bound, multiplicative divisor spacing, the exact fixed-divisor CRT count, and an elementary odd-integer product bound for the Euler ratio."
+    },
+    "b19-giuga-min-digits-19907": {
+      "rel_dir": "gi/b19-giuga-min-digits-19907",
+      "sha256": "fe16911c4ad6204ddc56634ae35908b1f0d8acb0e8f116fbf6d4a85b744948e6",
+      "value_exact": "40747",
+      "value_float": 40747.0,
+      "value_display": "40747",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 7579,
+      "source_kb": 945.54,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Ports the Hughes prime certificate to Lean 4.36 and proves the exact locked strict bound 10^40747 < n from the modular power sum."
     }
   },
   "summit_slices": {
