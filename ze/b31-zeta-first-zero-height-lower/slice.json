@@ -1,0 +1,17 @@
+{
+  "slug": "b31-zeta-first-zero-height-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Thomas Lince and zeta-lab contributors",
+  "offsite_source": "zeta-lab, via the RSBounds compatibility port",
+  "reference_url": "https://github.com/teal-sea/zeta-lab",
+  "value_exact": "1413/100",
+  "value_display": "14.13",
+  "notes": "The exact height-20 argument-principle count yields at most one root with multiplicity. The critical-line root in (14.13,14.14) is therefore the earliest positive root in the strip. Standalone Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "949324bfa0cc8fa1e97597ca0d37b3f6e0c3b1e887b220a8e5661434cfbfd339",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 14.13
+}
