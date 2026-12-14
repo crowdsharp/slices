@@ -1,0 +1,16 @@
+{
+  "slug": "mod-seymour-second-nhd-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "porter",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/openai/math",
+  "value_exact": "4207 LOC",
+  "value_display": "4207 LOC (v4.36.0)",
+  "notes": "Seymour second-neighborhood theorem for the exact locked Bool-graph predicate, from OpenAI math commit 0a7d702ba75db81ba09de7600adeefcd637588c1 (Apache-2.0). Flattened the 43 Lean dependencies with leaf Mathlib imports and proved the CrowdSharp adapter. Lean v4.36.0, trust zero, standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e599b10227260eb5e4491559963e6b6d325fd97d1b48cf090a74f79ed719fca8",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
