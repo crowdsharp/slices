@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tutte-3flow-4edge-dag-jaeger-four-flow-on-four-edge-connected-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1007 LOC",
+  "value_display": "1007 LOC (v4.36.0)",
+  "notes": "Exact Jaeger four-flow witness. Reuses Juan Pablo Traverso Gianini (LeanPool, Apache-2.0, commit 2622fb7de35f9736108310277c36018a83d3b1e6) for Nash-Williams–Tutte tree packing and the verified CrowdSharp Hall-based modular flow lift. Two fundamental-cycle sums yield ZMod 2 supports covering all edges; each lifts to an integer unit circulation, and f+2g is the required 4-flow. Replayed with Lean 4.36.0 at trust zero, with only the three standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c80d611eae86f9da1ea5af6854c5884d1b8c401e60b6fa2aa27e5c283cbe7df",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
