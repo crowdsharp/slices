@@ -1,0 +1,16 @@
+{
+  "slug": "mod-akr-evasiveness-dag-two-and-three-vertices-akr-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "127 LOC",
+  "value_display": "127 LOC (v4.36.0)",
+  "notes": "Reduces every nontrivial monotone symmetric property on three vertices to one of three edge-count thresholds. A small kernel-checked certificate gives two simple graphs with the same adaptive transcript and opposite verdicts after any two queries, including diagonal and repeated queries. The two-vertex case follows from nontriviality. Verified with Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c7fa8e53904d908a5c1b84c44b487b5999c30abd64cd152378c39ffadab46c8b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

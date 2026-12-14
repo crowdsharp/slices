@@ -1,0 +1,17 @@
+{
+  "slug": "seymour-bridgeless-nowhere-zero-6flow-cap",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "IIIS Lean; Matt DeVos and Kathryn Nurse",
+  "offsite_source": "https://github.com/iiis-lean/SeymourSixFlow/tree/fd1ef4da389dbc6c2d35d9ebe48ffd3e07262312",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean 4.36.0 port of the Apache-2.0 IIIS Lean group-valued proof, following DeVos and Nurse. New ordered-edge cut and matrix adapters and a Hall-matching integral lift give the exact integer bound 1 <= |f| < 6. Attribution and license included. Source: https://github.com/iiis-lean/SeymourSixFlow/tree/fd1ef4da389dbc6c2d35d9ebe48ffd3e07262312",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9f7be63b544cdd496aca215a34f4604d36d012299dff0f8587c5138641dfdb0d",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}
