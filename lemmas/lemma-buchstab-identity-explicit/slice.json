@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-buchstab-identity-explicit",
+  "item_kind": "lemma",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Verified on Lean 4.36.0 with --trust=0 and standard axioms. Partition the filtered set by whether the next prime divides each integer, then telescope over the thresholds.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2fe7956ce925cc0a4b4da2bba9202b069b20ad7d13f0fc3b1c7a8d60b1d704af",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
