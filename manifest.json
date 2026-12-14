@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T12:29:20Z",
-  "manifest_sha256": "3e16286112abaaf1e9eca4c1f342b05e53fecba297179f0b9085fa0b434ada97",
-  "slice_count": 24234,
+  "generated_at": "2026-12-14T12:34:31Z",
+  "manifest_sha256": "29d0a3b7847e09a147adc63eb55d30e29d85c2ee4aa4d040448d17b693dda2f4",
+  "slice_count": 24235,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484684,6 +484684,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Standalone Lean v4.36.0 port of the conditional Schoenfeld estimate. The exact predicate is declared before the vendored namespaces. The finite interval is checked with the structural lcm walk, and the large range uses the smoothed formula. The locked critical-strip hypothesis is equivalent to Mathlib RH. The verified 1/(8*pi) coefficient implies 39789/1000000."
+    },
+    "b32-dirichlet-chi3-partial-sum-1": {
+      "rel_dir": "di/b32-dirichlet-chi3-partial-sum-1",
+      "sha256": "65559c8ca686d5b3617058dfe4e91e662e733721cbd777554a7847bdd0948d96",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1 (exact)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.54,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "The character is the first difference of a periodic indicator taking only 0 and 1. Every interval sum is the difference of its endpoint indicator values."
     }
   },
   "summit_slices": {
