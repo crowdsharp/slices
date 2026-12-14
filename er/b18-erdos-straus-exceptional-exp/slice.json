@@ -1,0 +1,17 @@
+{
+  "slug": "b18-erdos-straus-exceptional-exp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Dmytro Trybushnyi",
+  "offsite_source": "https://zenodo.org/records/24976623",
+  "reference_url": "https://arxiv.org/abs/2611.14167",
+  "value_exact": "3/4",
+  "value_display": "0.75 (3/4)",
+  "notes": "Ports the kernel-verified Corollary E.2 and transfers its rational solution count to the exact all-range integer-count predicate at exponent 3/4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b49986abca15416404812dd3c95d2819ce4b2e74930388f0e568501fe7a9ff01",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.75
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b28-erdos-straus-exceptional-exp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Dmytro Trybushnyi",
+  "offsite_source": "https://zenodo.org/records/24976623",
+  "reference_url": "https://arxiv.org/abs/2611.14167",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Ports Trybushnyi Corollary E.2 to the frozen complementary exponent C = 1/4. Its power 1-C equals 3/4, and the proof checks all N starting at the locked cutoff 10.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1eac882d68fa4cc12b2c662f10accc552aa07bb0215271e45f0384a48cd0b217",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}
