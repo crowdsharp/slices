@@ -1,9 +1,9 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T23:22:44Z",
-  "manifest_sha256": "7bafd0ddf8c77510eb4af74b179ed7d36ec4fdcea0e4fe98b4c46a3e0a1a62b6",
-  "slice_count": 24245,
-  "summit_slice_count": 4,
+  "generated_at": "2026-12-14T23:27:55Z",
+  "manifest_sha256": "fbde9f7a315f8f4d21cce4c398e0000a310eb7582a30d8d8b5d70490f0c39765",
+  "slice_count": 24246,
+  "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
       "rel_dir": "ab/abc-effective-baker-exp",
@@ -484904,6 +484904,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Ports the Hughes prime-support certificate to Lean 4.36 and proves the exact locked 8138 distinct prime factors from the modular power sum."
+    },
+    "b22-giuga-min-digits-19907": {
+      "rel_dir": "gi/b22-giuga-min-digits-19907",
+      "sha256": "b92a50eee1f969c772170e2f96de5f168942783452954b0e6055039aeb56b277",
+      "value_exact": "40747",
+      "value_float": 40747.0,
+      "value_display": "40747",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 7580,
+      "source_kb": 945.69,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Ports the Hughes theorem at 40748 digits to Lean 4.36 and the exact CrowdSharp modular power-sum and logarithmic predicate. All computations are checked by the standard kernel."
     }
   },
   "summit_slices": {
@@ -484974,6 +484994,23 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Apache-2.0 Axiom Math formalization by Kenny Lau and collaborators of Aabir Fauzan's proof of zeta(5) irrationality, source commit ac05f15d9eb58a190361f7461e794f539db041ff. Ported to Lean and Mathlib v4.36.0 and switched the prime-number-theorem dependency to Mathlib WeakPNT. The exact locked real-series predicate comes before the source declarations. The complete standalone file passed lake build SharpBoundsTarget at trust zero with only propext, Classical.choice, and Quot.sound."
+    },
+    "summit-explicit-mertens-pnt": {
+      "rel_dir": "summits/summit-explicit-mertens-pnt",
+      "sha256": "5b857fce28eb3a96d41ab4564e0cd8562fc4c19461b50767f2ef482e16180794",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 6741,
+      "source_kb": 319.29,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Closes the exact explicit Mertens third-product summit for every natural N at least 2. Exact structural finite certificates through 36287 and an inclusive endpoint transfer of the unconditional EulerCellRH logarithmic estimate thereafter. The locked predicate text is identical and Lean v4.36.0 trust-zero audit lists only the three standard axioms."
     }
   }
 }
