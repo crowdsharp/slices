@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-w12-s0d-0239-wall-sun-sun-fibonacci-primes",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Induct on the range length and simplify the added endpoint term, which telescopes the first and second differences.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "15c98e65b7932d2c79e342b583a99b709b9510e794467163996c9a3f0eeda56e",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
