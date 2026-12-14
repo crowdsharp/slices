@@ -1,0 +1,17 @@
+{
+  "slug": "b14-schoenfeld-psi-rh",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Andrew Sutherland and the SchoenfeldRH contributors",
+  "offsite_source": "schoenfeld-rh-lean 0e52d7b1, Apache-2.0, with PrimeNumberTheoremAnd a4fb6989",
+  "reference_url": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1",
+  "value_exact": "39789/1000000",
+  "value_display": "0.039789",
+  "notes": "Standalone Lean v4.36.0 port of the conditional Schoenfeld estimate. The exact predicate is declared before the vendored namespaces. The finite interval is checked with the structural lcm walk, and the large range uses the smoothed formula. The locked critical-strip hypothesis is equivalent to Mathlib RH. The verified 1/(8*pi) coefficient implies 39789/1000000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b48da672c70131cad1933f33559b3fb52903214d7500af5ac011de5afa6e082a",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.039789
+}
