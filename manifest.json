@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T12:49:18Z",
-  "manifest_sha256": "8247aa94d384ce7ad5949551fe09915b3af5041a2a762437a87c53e73b643ccb",
-  "slice_count": 24239,
+  "generated_at": "2026-12-14T12:54:29Z",
+  "manifest_sha256": "c974e9cb68de4752ec2b02efd829afd8722d90940daa9435afccc90cb20224b9",
+  "slice_count": 24240,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484784,6 +484784,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "A rational upper bracket for the positive root of seven and Mathlib Real.pi_gt_d20 give the exact proposed lower bound."
+    },
+    "b45-dirichlet-l1-chi8-silver-regulator-lower": {
+      "rel_dir": "di/b45-dirichlet-l1-chi8-silver-regulator-lower",
+      "sha256": "8bdfb1dd3ce821fb41f28ac5368c2d1189bbbce23371caabb937d797c6992c32",
+      "value_exact": "6232252401/10000000000",
+      "value_float": 0.6232252401,
+      "value_display": "0.6232252401",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 47,
+      "source_kb": 5.65,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "A finite positive log series bounds log(1+sqrt(2)) below, then a rational upper bracket for sqrt(2) proves the exact proposed bound."
     }
   },
   "summit_slices": {
