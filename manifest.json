@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T03:51:05Z",
-  "manifest_sha256": "e05800a91aa48be090e5de3173b370974ceb9033602ab9486bf4259c66aae106",
+  "generated_at": "2026-12-14T03:55:44Z",
+  "manifest_sha256": "5e80a18a247570b678631ff04fb8ac623520bc047f1db6b39c6922b228cd7d1b",
   "slice_count": 24226,
   "summit_slice_count": 3,
   "slices": {
@@ -323287,23 +323287,23 @@
     },
     "tuza-triangle-cover-ratio": {
       "rel_dir": "tu/tuza-triangle-cover-ratio",
-      "sha256": "7742198b01551be64ef1ccfcc914f3c63cd099c196fddd5e9b49fa23ea850470",
-      "value_exact": "3",
-      "value_float": 3.0,
-      "value_display": "3",
+      "sha256": "fb40a45e7e151ce2b7f409b79c5479cab8bb462b18271ace12a07706b0b5dfc5",
+      "value_exact": "81/29",
+      "value_float": 2.793103448275862,
+      "value_display": "2.79310 (81/29)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 146,
-      "source_kb": 10.66,
+      "line_count": 8388,
+      "source_kb": 378.54,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Lean 4.36.0 port and standalone adapter of the published Hughes-Wang 81/29 theorem. Transfers sorted triangle packings and edge covers into the exact CrowdSharp lock. Lake trust-zero build and standard-axiom audit passed."
     },
     "tv-positive-excess-fraction": {
       "rel_dir": "tv/tv-positive-excess-fraction",
