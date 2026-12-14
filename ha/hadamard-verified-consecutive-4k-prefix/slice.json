@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "22",
-  "value_display": "22",
-  "notes": "The two Paley constructions over finite fields give the odd indices through 21, and Sylvester doubling provides all even indices through 22.",
+  "value_exact": "67",
+  "value_display": "67",
+  "notes": "Extends ChubbyChaCha's verified prefix from k=64 to k=67 (order 268), using Djokovic's order-65 and order-67 difference-family data as tabulated by SageMath. The mixed-shift Goethals–Seidel correlations are checked in the kernel. Order 264 doubles the Paley order-132 construction.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bd1f5622b1a14f265b75d1ae11b07500961d02e8099562469ffed4408d9e48c3",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "0d1e1fdc88a8943bb25f24c806c183d2f0e985dd71c248c29d30e9de7569d53a",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 22.0
+  "value_float": 67.0
 }

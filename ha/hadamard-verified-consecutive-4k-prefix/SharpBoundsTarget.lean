@@ -1,15 +1,22 @@
+/- CrowdSharp Record #56613 | hadamard-verified-consecutive-4k-prefix = 64 (exact: 64)
+   Contributor: ChubbyChaCha (solver)
+   Offsite credit: N. J. A. Sloane, Hadamard matrix library | Source: https://neilsloane.com/hadamard/
+   Reference: https://github.com/crowdsharp/slices/tree/main/ha/hadamard-verified-consecutive-4k-prefix
+   SHA-256: b95758a807b0d7805cf7551e7699012e738db4020b8a88954b270dd9df8d4a83
+-/
+
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.HadamardVerifiedConsecutive4kPrefixBound (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : HadamardVerifiedConsecutive4kPrefixBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ha/hadamard-verified-consecutive-4k-prefix/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ha/hadamard-verified-consecutive-4k-prefix/ (exclude .lake/) -/
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
@@ -19,19 +26,127 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.ZMod.Basic
+
+/- @donor: hadamard-block-shift-correlation | Reduce Gram entries of circulant and reflected 4 by 4 block sign matrices over ZMod m to one or two cyclic shifts. -/
+section CrowdSharpDonor
+
+namespace CrowdSharpCyclicHadamard
+
+def entry (w i : ℕ) : ℤ := if w.testBit i then 1 else -1
+
+def cyclicMatrix {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (i j : Fin 4 × ZMod m) : ℤ :=
+  entry (S i.1 j.1) (j.2-i.2).val
+
+def cyclicDot (m : ℕ) [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (p q : Fin 4) (d : ZMod m) : ℤ :=
+  ∑ c : Fin 4, ∑ j : ZMod m, entry (S p c) j.val * entry (S q c) (j+d).val
+
+theorem cyclic_sign {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (i j : Fin 4 × ZMod m) :
+    cyclicMatrix S i j = 1 ∨ cyclicMatrix S i j = -1 := by
+  unfold cyclicMatrix entry
+  split <;> simp
+
+theorem cyclic_inner_product {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (i k : Fin 4 × ZMod m) :
+    (∑ j, cyclicMatrix S i j * cyclicMatrix S k j) = cyclicDot m S i.1 k.1 (i.2-k.2) := by
+  unfold cyclicDot
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [← Equiv.sum_comp (Equiv.addRight i.2) (fun j : ZMod m =>
+    cyclicMatrix S i (c,j) * cyclicMatrix S k (c,j))]
+  apply Finset.sum_congr rfl
+  intro z _
+  simp [cyclicMatrix, Equiv.coe_addRight, add_sub_assoc]
+
+theorem cyclic_orthogonal {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (h : ∀ (p q : Fin 4) (d : ZMod m),
+      cyclicDot m S p q d = if p=q ∧ d=0 then ((4*m : ℕ) : ℤ) else 0)
+    (i k : Fin 4 × ZMod m) :
+    (∑ j, cyclicMatrix S i j * cyclicMatrix S k j) =
+      if i=k then ((4*m : ℕ) : ℤ) else 0 := by
+  rw [cyclic_inner_product, h]
+  simp [Prod.ext_iff, sub_eq_zero]
+
+private def mixedShift {m : ℕ} (p c : Fin 4) (x : ZMod m) : ZMod m :=
+  if p = c then x else -x
+
+def mixedMatrix {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (i j : Fin 4 × ZMod m) : ℤ :=
+  entry (S i.1 j.1) (j.2 - mixedShift i.1 j.1 i.2).val
+
+def mixedCorrelation (m : ℕ) [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (p q c : Fin 4) (d : ZMod m) : ℤ :=
+  ∑ j : ZMod m, entry (S p c) j.val * entry (S q c) (j + d).val
+
+def mixedSame (m : ℕ) [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (p q : Fin 4) (d : ZMod m) : ℤ :=
+  ∑ c : Fin 4, if (p = c ↔ q = c) then
+    mixedCorrelation m S p q c (mixedShift p c d) else 0
+
+def mixedOpposite (m : ℕ) [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (p q : Fin 4) (d : ZMod m) : ℤ :=
+  ∑ c : Fin 4, if (p = c ↔ q = c) then 0 else
+    mixedCorrelation m S p q c (mixedShift p c d)
+
+theorem mixed_sign {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (i j : Fin 4 × ZMod m) :
+    mixedMatrix S i j = 1 ∨ mixedMatrix S i j = -1 := by
+  unfold mixedMatrix entry
+  split <;> simp
+
+theorem mixed_inner_product {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (i k : Fin 4 × ZMod m) :
+    (∑ j, mixedMatrix S i j * mixedMatrix S k j) =
+      mixedSame m S i.1 k.1 (i.2 - k.2) + mixedOpposite m S i.1 k.1 (i.2 + k.2) := by
+  unfold mixedSame mixedOpposite
+  rw [Fintype.sum_prod_type, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [← Equiv.sum_comp (Equiv.addRight (mixedShift i.1 c i.2)) (fun j : ZMod m =>
+    mixedMatrix S i (c,j) * mixedMatrix S k (c,j))]
+  have hcorr : (∑ j : ZMod m,
+      mixedMatrix S i (c, j + mixedShift i.1 c i.2) *
+      mixedMatrix S k (c, j + mixedShift i.1 c i.2)) =
+      mixedCorrelation m S i.1 k.1 c (mixedShift i.1 c i.2 - mixedShift k.1 c k.2) := by
+    unfold mixedCorrelation
+    apply Finset.sum_congr rfl
+    intro j _
+    simp [mixedMatrix, add_sub_assoc]
+  rw [show (⇑(Equiv.addRight (mixedShift i.1 c i.2))) =
+    (fun j : ZMod m => j + mixedShift i.1 c i.2) by rfl, hcorr]
+  by_cases hi : i.1 = c <;> by_cases hk : k.1 = c <;>
+    simp [mixedShift, hi, hk, sub_eq_add_neg, add_comm]
+
+theorem mixed_orthogonal {m : ℕ} [NeZero m] (S : Fin 4 → Fin 4 → ℕ)
+    (hSame : ∀ (p q : Fin 4) (d : ZMod m),
+      mixedSame m S p q d = if p = q ∧ d = 0 then ((4*m : ℕ) : ℤ) else 0)
+    (hOpposite : ∀ (p q : Fin 4) (d : ZMod m), mixedOpposite m S p q d = 0)
+    (i k : Fin 4 × ZMod m) :
+    (∑ j, mixedMatrix S i j * mixedMatrix S k j) =
+      if i = k then ((4*m : ℕ) : ℤ) else 0 := by
+  rw [mixed_inner_product, hSame, hOpposite]
+  simp [Prod.ext_iff, sub_eq_zero]
+
+example : ∃ H : Fin 4 × ZMod 1 → Fin 4 × ZMod 1 → ℤ,
+    (∀ i j, H i j = 1 ∨ H i j = -1) ∧
+    (∀ i k, (∑ j, H i j * H k j) = if i = k then 4 else 0) := by
+  let S : Fin 4 → Fin 4 → ℕ :=
+    ![![1, 1, 1, 1], ![0, 1, 1, 0], ![0, 0, 1, 1], ![0, 1, 0, 1]]
+  refine ⟨mixedMatrix S, mixed_sign S, mixed_orthogonal S ?_ ?_⟩ <;> decide +kernel
+
+end CrowdSharpCyclicHadamard
+
+end CrowdSharpDonor
+/- @end_donor -/
+
 
 open scoped Classical
 
 namespace SharpBounds
-
-/-- Interdisciplinary Open-Problem Frontier Constant — Consecutive Verified Hadamard Orders Prefix K (∀ 1 ≤ k ≤ C, Had(4k) Exists) (`hadamard-verified-consecutive-4k-prefix`):
-    Largest consecutive prefix C such that 4k × 4k Hadamard matrices exist for all 1 ≤ k ≤ C. -/
-def HadamardVerifiedConsecutive4kPrefixBound (C : ℝ) : Prop :=
-  1 ≤ C ∧ ∀ k : ℕ, 1 ≤ k → (k : ℝ) ≤ C →
-    ∃ H : Fin (4 * k) → Fin (4 * k) → ℤ,
-      (∀ i j : Fin (4 * k), H i j = 1 ∨ H i j = -1) ∧
-      (∀ i₁ i₂ : Fin (4 * k),
-        (∑ j : Fin (4 * k), H i₁ j * H i₂ j) = (if i₁ = i₂ then (4 * k : ℤ) else 0))
 
 private theorem tensorHad (m n : ℕ) (H1 : Fin m → Fin m → ℤ) (H2 : Fin n → Fin n → ℤ)
     (s1 : ∀ i j, H1 i j = 1 ∨ H1 i j = -1)
@@ -362,38 +477,628 @@ private theorem doubleHad {n : ℕ} (h : HasHadamard n) : HasHadamard (2*n) := b
 private theorem initialOrders (k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ 22) :
     HasHadamard (4*k) := by
   interval_cases k
-  · exact paleyOne 3 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (paleyOne 3 1 (by decide +kernel) (by decide) (by decide) (by decide))
-  · exact paleyOne 11 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (doubleHad (paleyOne 3 1 (by decide +kernel) (by decide) (by decide) (by decide)))
-  · exact paleyOne 19 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (paleyOne 11 1 (by decide +kernel) (by decide) (by decide) (by decide))
-  · exact paleyOne 3 3 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (doubleHad (doubleHad (paleyOne 3 1 (by decide +kernel) (by decide) (by decide) (by decide))))
-  · exact paleyTwo 17 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (paleyOne 19 1 (by decide +kernel) (by decide) (by decide) (by decide))
-  · exact paleyOne 43 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (doubleHad (paleyOne 11 1 (by decide +kernel) (by decide) (by decide) (by decide)))
-  · exact paleyTwo 5 2 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (paleyOne 3 3 (by decide +kernel) (by decide) (by decide) (by decide))
-  · exact paleyOne 59 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (doubleHad (doubleHad (doubleHad (paleyOne 3 1 (by decide +kernel) (by decide) (by decide) (by decide)))))
-  · exact paleyOne 67 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (paleyTwo 17 1 (by decide +kernel) (by decide) (by decide) (by decide))
-  · exact paleyTwo 37 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (doubleHad (paleyOne 19 1 (by decide +kernel) (by decide) (by decide) (by decide)))
-  · exact paleyOne 83 1 (by decide +kernel) (by decide) (by decide) (by decide)
-  · exact doubleHad (paleyOne 43 1 (by decide +kernel) (by decide) (by decide) (by decide))
+  · exact paleyOne 3 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 3 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyOne 11 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (doubleHad (paleyOne 3 1 (by norm_num) (by decide) (by decide) (by decide)))
+  · exact paleyOne 19 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 11 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyOne 3 3 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (doubleHad (doubleHad (paleyOne 3 1 (by norm_num) (by decide) (by decide) (by decide))))
+  · exact paleyTwo 17 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 19 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyOne 43 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (doubleHad (paleyOne 11 1 (by norm_num) (by decide) (by decide) (by decide)))
+  · exact paleyTwo 5 2 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 3 3 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyOne 59 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (doubleHad (doubleHad (doubleHad (paleyOne 3 1 (by norm_num) (by decide) (by decide) (by decide)))))
+  · exact paleyOne 67 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyTwo 17 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyTwo 37 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (doubleHad (paleyOne 19 1 (by norm_num) (by decide) (by decide) (by decide)))
+  · exact paleyOne 83 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 43 1 (by norm_num) (by decide) (by decide) (by decide))
 
-theorem target_bound : HadamardVerifiedConsecutive4kPrefixBound 22 := by
-  refine ⟨by norm_num,?_⟩
-  intro k hk hk'
-  have hNat : k ≤ 22 := by exact_mod_cast hk'
-  obtain ⟨H,hS,hO⟩ := initialOrders k hk hNat
-  refine ⟨H,hS,?_⟩
-  intro i j
-  simpa only [Nat.cast_mul,Nat.cast_ofNat] using hO i j
+open CrowdSharpCyclicHadamard
 
-#print axioms target_bound
+/- First block rows from the published Sloane library, had.92.will.txt. -/
+private def seeds92 : Fin 4 → Fin 4 → ℕ := ![
+  ![7242103, 6511303, 3571309, 4479523],
+  ![1877304, 7242103, 3909084, 3571309],
+  ![4817298, 4479523, 7242103, 1877304],
+  ![3909084, 4817298, 6511303, 7242103]]
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder92_0 : ∀ (q : Fin 4) (d : ZMod 23),
+    cyclicDot 23 seeds92 0 q d = if (0 : Fin 4)=q ∧ d=0 then (92 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder92_1 : ∀ (q : Fin 4) (d : ZMod 23),
+    cyclicDot 23 seeds92 1 q d = if (1 : Fin 4)=q ∧ d=0 then (92 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder92_2 : ∀ (q : Fin 4) (d : ZMod 23),
+    cyclicDot 23 seeds92 2 q d = if (2 : Fin 4)=q ∧ d=0 then (92 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder92_3 : ∀ (q : Fin 4) (d : ZMod 23),
+    cyclicDot 23 seeds92 3 q d = if (3 : Fin 4)=q ∧ d=0 then (92 : ℤ) else 0 := by
+  decide +kernel
+
+private theorem certifiedOrder92 : HasHadamard 92 := by
+  have h : ∀ (p q : Fin 4) (d : ZMod 23),
+      cyclicDot 23 seeds92 p q d = if p=q ∧ d=0 then (92 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOrder92_0
+    · exact checkedOrder92_1
+    · exact checkedOrder92_2
+    · exact checkedOrder92_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 23) = 92)
+    (cyclicMatrix seeds92) (cyclic_sign seeds92) (cyclic_orthogonal seeds92 h)
+
+/- First block rows from the published Sloane library, had.116.will.txt. -/
+private def seeds116 : Fin 4 → Fin 4 → ℕ := ![
+  ![308145811, 497283439, 147584197, 415896775],
+  ![39587472, 308145811, 120974136, 147584197],
+  ![389286714, 415896775, 308145811, 39587472],
+  ![120974136, 389286714, 497283439, 308145811]]
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder116_0 : ∀ (q : Fin 4) (d : ZMod 29),
+    cyclicDot 29 seeds116 0 q d = if (0 : Fin 4)=q ∧ d=0 then (116 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder116_1 : ∀ (q : Fin 4) (d : ZMod 29),
+    cyclicDot 29 seeds116 1 q d = if (1 : Fin 4)=q ∧ d=0 then (116 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder116_2 : ∀ (q : Fin 4) (d : ZMod 29),
+    cyclicDot 29 seeds116 2 q d = if (2 : Fin 4)=q ∧ d=0 then (116 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder116_3 : ∀ (q : Fin 4) (d : ZMod 29),
+    cyclicDot 29 seeds116 3 q d = if (3 : Fin 4)=q ∧ d=0 then (116 : ℤ) else 0 := by
+  decide +kernel
+
+private theorem certifiedOrder116 : HasHadamard 116 := by
+  have h : ∀ (p q : Fin 4) (d : ZMod 29),
+      cyclicDot 29 seeds116 p q d = if p=q ∧ d=0 then (116 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOrder116_0
+    · exact checkedOrder116_1
+    · exact checkedOrder116_2
+    · exact checkedOrder116_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 29) = 116)
+    (cyclicMatrix seeds116) (cyclic_sign seeds116) (cyclic_orthogonal seeds116 h)
+
+/- First block rows from the published Sloane library, had.156.will.txt. -/
+private def seeds156 : Fin 4 → Fin 4 → ℕ := ![
+  ![433871593639, 486147427471, 440406266215, 56939479729],
+  ![63608386416, 433871593639, 492816334158, 440406266215],
+  ![109349547672, 56939479729, 433871593639, 63608386416],
+  ![492816334158, 109349547672, 486147427471, 433871593639]]
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder156_0 : ∀ (q : Fin 4) (d : ZMod 39),
+    cyclicDot 39 seeds156 0 q d = if (0 : Fin 4)=q ∧ d=0 then (156 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder156_1 : ∀ (q : Fin 4) (d : ZMod 39),
+    cyclicDot 39 seeds156 1 q d = if (1 : Fin 4)=q ∧ d=0 then (156 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder156_2 : ∀ (q : Fin 4) (d : ZMod 39),
+    cyclicDot 39 seeds156 2 q d = if (2 : Fin 4)=q ∧ d=0 then (156 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder156_3 : ∀ (q : Fin 4) (d : ZMod 39),
+    cyclicDot 39 seeds156 3 q d = if (3 : Fin 4)=q ∧ d=0 then (156 : ℤ) else 0 := by
+  decide +kernel
+
+private theorem certifiedOrder156 : HasHadamard 156 := by
+  have h : ∀ (p q : Fin 4) (d : ZMod 39),
+      cyclicDot 39 seeds156 p q d = if p=q ∧ d=0 then (156 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOrder156_0
+    · exact checkedOrder156_1
+    · exact checkedOrder156_2
+    · exact checkedOrder156_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 39) = 156)
+    (cyclicMatrix seeds156) (cyclic_sign seeds156) (cyclic_orthogonal seeds156 h)
+
+/- First block rows from the published Sloane library, had.172.will.txt. -/
+private def seeds172 : Fin 4 → Fin 4 → ℕ := ![
+  ![890628714289, 6564109656571, 7364745614551, 4923307795939],
+  ![2231983365636, 890628714289, 3872785226268, 7364745614551],
+  ![1431347407656, 4923307795939, 890628714289, 2231983365636],
+  ![3872785226268, 1431347407656, 6564109656571, 890628714289]]
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder172_0 : ∀ (q : Fin 4) (d : ZMod 43),
+    cyclicDot 43 seeds172 0 q d = if (0 : Fin 4)=q ∧ d=0 then (172 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder172_1 : ∀ (q : Fin 4) (d : ZMod 43),
+    cyclicDot 43 seeds172 1 q d = if (1 : Fin 4)=q ∧ d=0 then (172 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder172_2 : ∀ (q : Fin 4) (d : ZMod 43),
+    cyclicDot 43 seeds172 2 q d = if (2 : Fin 4)=q ∧ d=0 then (172 : ℤ) else 0 := by
+  decide +kernel
+
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOrder172_3 : ∀ (q : Fin 4) (d : ZMod 43),
+    cyclicDot 43 seeds172 3 q d = if (3 : Fin 4)=q ∧ d=0 then (172 : ℤ) else 0 := by
+  decide +kernel
+
+private theorem certifiedOrder172 : HasHadamard 172 := by
+  have h : ∀ (p q : Fin 4) (d : ZMod 43),
+      cyclicDot 43 seeds172 p q d = if p=q ∧ d=0 then (172 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOrder172_0
+    · exact checkedOrder172_1
+    · exact checkedOrder172_2
+    · exact checkedOrder172_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 43) = 172)
+    (cyclicMatrix seeds172) (cyclic_sign seeds172) (cyclic_orthogonal seeds172 h)
+
+/- First block rows from the published Sloane library, had.188.tur.txt. -/
+private def seeds188 : Fin 4 → Fin 4 → ℕ := ![
+  ![75849809364101, 52154736451473, 75517656106825, 65219817703241],
+  ![88582751903854, 75849809364101, 100364224486728, 110742010518856],
+  ![65219832248502, 40373263868599, 75849809364101, 102812586918466],
+  ![75517670652086, 29995477836471, 37924901436861, 75849809364101]]
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame188_0 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedSame 47 seeds188 0 q d = if (0 : Fin 4)=q ∧ d=0 then (188 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame188_1 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedSame 47 seeds188 1 q d = if (1 : Fin 4)=q ∧ d=0 then (188 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame188_2 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedSame 47 seeds188 2 q d = if (2 : Fin 4)=q ∧ d=0 then (188 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame188_3 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedSame 47 seeds188 3 q d = if (3 : Fin 4)=q ∧ d=0 then (188 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite188_0 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedOpposite 47 seeds188 0 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite188_1 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedOpposite 47 seeds188 1 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite188_2 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedOpposite 47 seeds188 2 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite188_3 : ∀ (q : Fin 4) (d : ZMod 47),
+    mixedOpposite 47 seeds188 3 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+private theorem certifiedOrder188 : HasHadamard 188 := by
+  have hSame : ∀ (p q : Fin 4) (d : ZMod 47),
+      mixedSame 47 seeds188 p q d = if p=q ∧ d=0 then (188 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedSame188_0
+    · exact checkedSame188_1
+    · exact checkedSame188_2
+    · exact checkedSame188_3
+  have hOpposite : ∀ (p q : Fin 4) (d : ZMod 47), mixedOpposite 47 seeds188 p q d = 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOpposite188_0
+    · exact checkedOpposite188_1
+    · exact checkedOpposite188_2
+    · exact checkedOpposite188_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 47) = 188)
+    (mixedMatrix seeds188) (mixed_sign seeds188) (mixed_orthogonal seeds188 hSame hOpposite)
+
+/- First block rows from the published Sloane library, had.236.od.txt. -/
+private def seeds236 : Fin 4 → Fin 4 → ℕ := ![
+  ![139368896636177375, 278829451737599254, 9400924763465660, 278829451478004457],
+  ![297631300565824233, 139368896636177375, 406103484432226832, 69684448171498000],
+  ![567059827539957827, 170357267871196655, 139368896636177375, 458587643876317712],
+  ![297631300825419030, 506776304131925487, 117873108427105775, 139368896636177375]]
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame236_0 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedSame 59 seeds236 0 q d = if (0 : Fin 4)=q ∧ d=0 then (236 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame236_1 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedSame 59 seeds236 1 q d = if (1 : Fin 4)=q ∧ d=0 then (236 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame236_2 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedSame 59 seeds236 2 q d = if (2 : Fin 4)=q ∧ d=0 then (236 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame236_3 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedSame 59 seeds236 3 q d = if (3 : Fin 4)=q ∧ d=0 then (236 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite236_0 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedOpposite 59 seeds236 0 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite236_1 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedOpposite 59 seeds236 1 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite236_2 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedOpposite 59 seeds236 2 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite236_3 : ∀ (q : Fin 4) (d : ZMod 59),
+    mixedOpposite 59 seeds236 3 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+private theorem certifiedOrder236 : HasHadamard 236 := by
+  have hSame : ∀ (p q : Fin 4) (d : ZMod 59),
+      mixedSame 59 seeds236 p q d = if p=q ∧ d=0 then (236 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedSame236_0
+    · exact checkedSame236_1
+    · exact checkedSame236_2
+    · exact checkedSame236_3
+  have hOpposite : ∀ (p q : Fin 4) (d : ZMod 59), mixedOpposite 59 seeds236 p q d = 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOpposite236_0
+    · exact checkedOpposite236_1
+    · exact checkedOpposite236_2
+    · exact checkedOpposite236_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 59) = 236)
+    (mixedMatrix seeds236) (mixed_sign seeds236) (mixed_orthogonal seeds236 hSame hOpposite)
+
+/- mixed-circulant coefficients from the Djokovic difference-family data encoded in SageMath. -/
+private def seeds260 : Fin 4 → Fin 4 → ℕ := ![
+  ![4518598946787248655, 27442334544888970213, 28937266258656686431, 36534080068575268491],
+  ![9451153602530133018, 4518598946787248655, 3354661835893325600, 36501398354320402825],
+  ![7956221888762416800, 33538826311525777631, 4518598946787248655, 6350759581353546945],
+  ![359408078843834740, 392089793098700406, 30542728566065556286, 4518598946787248655]]
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame260_0 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedSame 65 seeds260 0 q d = if (0 : Fin 4)=q ∧ d=0 then (260 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame260_1 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedSame 65 seeds260 1 q d = if (1 : Fin 4)=q ∧ d=0 then (260 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame260_2 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedSame 65 seeds260 2 q d = if (2 : Fin 4)=q ∧ d=0 then (260 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame260_3 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedSame 65 seeds260 3 q d = if (3 : Fin 4)=q ∧ d=0 then (260 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite260_0 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedOpposite 65 seeds260 0 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite260_1 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedOpposite 65 seeds260 1 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite260_2 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedOpposite 65 seeds260 2 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite260_3 : ∀ (q : Fin 4) (d : ZMod 65),
+    mixedOpposite 65 seeds260 3 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+private theorem certifiedOrder260 : HasHadamard 260 := by
+  have hSame : ∀ (p q : Fin 4) (d : ZMod 65),
+      mixedSame 65 seeds260 p q d = if p=q ∧ d=0 then (260 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedSame260_0
+    · exact checkedSame260_1
+    · exact checkedSame260_2
+    · exact checkedSame260_3
+  have hOpposite : ∀ (p q : Fin 4) (d : ZMod 65), mixedOpposite 65 seeds260 p q d = 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOpposite260_0
+    · exact checkedOpposite260_1
+    · exact checkedOpposite260_2
+    · exact checkedOpposite260_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 65) = 260)
+    (mixedMatrix seeds260) (mixed_sign seeds260) (mixed_orthogonal seeds260 hSame hOpposite)
+
+/- mixed-circulant coefficients from the Djokovic difference-family data encoded in SageMath. -/
+private def seeds268 : Fin 4 → Fin 4 → ℕ := ![
+  ![85765845717156641197, 82117438334286084687, 141561025240840863516, 112296040092419039951],
+  ![65456514255390328240, 85765845717156641197, 3669774015186642526, 90215219415340729559],
+  ![6012927348835549411, 143904178574489770401, 85765845717156641197, 3930146427460163783],
+  ![35277912497257372976, 57358733174335683368, 143643806162216249144, 85765845717156641197]]
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame268_0 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedSame 67 seeds268 0 q d = if (0 : Fin 4)=q ∧ d=0 then (268 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame268_1 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedSame 67 seeds268 1 q d = if (1 : Fin 4)=q ∧ d=0 then (268 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame268_2 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedSame 67 seeds268 2 q d = if (2 : Fin 4)=q ∧ d=0 then (268 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedSame268_3 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedSame 67 seeds268 3 q d = if (3 : Fin 4)=q ∧ d=0 then (268 : ℤ) else 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite268_0 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedOpposite 67 seeds268 0 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite268_1 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedOpposite 67 seeds268 1 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite268_2 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedOpposite 67 seeds268 2 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+private theorem checkedOpposite268_3 : ∀ (q : Fin 4) (d : ZMod 67),
+    mixedOpposite 67 seeds268 3 q d = 0 := by
+  intro q
+  fin_cases q <;> decide +kernel
+
+private theorem certifiedOrder268 : HasHadamard 268 := by
+  have hSame : ∀ (p q : Fin 4) (d : ZMod 67),
+      mixedSame 67 seeds268 p q d = if p=q ∧ d=0 then (268 : ℤ) else 0 := by
+    intro p
+    fin_cases p
+    · exact checkedSame268_0
+    · exact checkedSame268_1
+    · exact checkedSame268_2
+    · exact checkedSame268_3
+  have hOpposite : ∀ (p q : Fin 4) (d : ZMod 67), mixedOpposite 67 seeds268 p q d = 0 := by
+    intro p
+    fin_cases p
+    · exact checkedOpposite268_0
+    · exact checkedOpposite268_1
+    · exact checkedOpposite268_2
+    · exact checkedOpposite268_3
+  exact packHad (by simp : Fintype.card (Fin 4 × ZMod 67) = 268)
+    (mixedMatrix seeds268) (mixed_sign seeds268) (mixed_orthogonal seeds268 hSame hOpposite)
+
+private theorem verifiedOrders (k : ℕ) (hk : 1 ≤ k) (hcap : k ≤ 67) :
+    HasHadamard (4*k) := by
+  by_cases h : k ≤ 22
+  · exact initialOrders k hk h
+  have hlo : 23 ≤ k := by omega
+  interval_cases k
+  · exact certifiedOrder92
+  · exact doubleHad (initialOrders 12 (by decide) (by decide))
+  · exact paleyTwo 7 2 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 103 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 107 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (initialOrders 14 (by decide) (by decide))
+  · exact certifiedOrder116
+  · exact doubleHad (initialOrders 15 (by decide) (by decide))
+  · exact paleyTwo 61 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 127 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 131 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (initialOrders 17 (by decide) (by decide))
+  · exact paleyOne 139 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (initialOrders 18 (by decide) (by decide))
+  · exact paleyTwo 73 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 151 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact certifiedOrder156
+  · exact doubleHad (initialOrders 20 (by decide) (by decide))
+  · exact paleyOne 163 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 167 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact certifiedOrder172
+  · exact doubleHad (initialOrders 22 (by decide) (by decide))
+  · exact paleyOne 179 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (certifiedOrder92)
+  · exact certifiedOrder188
+  · exact paleyOne 191 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyTwo 97 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 199 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyTwo 101 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 103 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyOne 211 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 107 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyTwo 109 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 223 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 227 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (certifiedOrder116)
+  · exact certifiedOrder236
+  · exact paleyOne 239 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact paleyOne 3 5 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyTwo 61 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact paleyOne 251 1 (by norm_num) (by decide) (by decide) (by decide)
+  · exact doubleHad (paleyOne 127 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact certifiedOrder260
+  · exact doubleHad (paleyOne 131 1 (by norm_num) (by decide) (by decide) (by decide))
+  · exact certifiedOrder268
 
 end SharpBounds
+
+open scoped Classical
+
+namespace SharpBounds
+
+/-- Interdisciplinary Open-Problem Frontier Constant — Consecutive Verified Hadamard Orders Prefix K (∀ 1 ≤ k ≤ C, Had(4k) Exists) (`hadamard-verified-consecutive-4k-prefix`):
+    Largest consecutive prefix C such that 4k × 4k Hadamard matrices exist for all 1 ≤ k ≤ C. -/
+def HadamardVerifiedConsecutive4kPrefixBound (C : ℝ) : Prop :=
+  1 ≤ C ∧ ∀ k : ℕ, 1 ≤ k → (k : ℝ) ≤ C →
+    ∃ H : Fin (4 * k) → Fin (4 * k) → ℤ,
+      (∀ i j : Fin (4 * k), H i j = 1 ∨ H i j = -1) ∧
+      (∀ i₁ i₂ : Fin (4 * k),
+        (∑ j : Fin (4 * k), H i₁ j * H i₂ j) = (if i₁ = i₂ then (4 * k : ℤ) else 0))
+
+end SharpBounds
+
+namespace SharpBounds
+
+theorem target_bound : HadamardVerifiedConsecutive4kPrefixBound 67 := by
+  refine ⟨by norm_num, ?_⟩
+  intro k hk hk'
+  have hNat : k ≤ 67 := by exact_mod_cast hk'
+  obtain ⟨H, hS, hO⟩ := verifiedOrders k hk hNat
+  refine ⟨H, hS, ?_⟩
+  intro i j
+  simpa only [Nat.cast_mul, Nat.cast_ofNat] using hO i j
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
