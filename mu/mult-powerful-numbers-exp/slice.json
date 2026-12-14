@@ -1,0 +1,17 @@
+{
+  "slug": "mult-powerful-numbers-exp",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Skyler Niedzielski",
+  "offsite_source": "https://github.com/ChironTheCentaur/rh-lab-powerful-numbers/tree/b16a9dce9de046cf2315befd0ddccb1a9b547361",
+  "reference_url": "https://delphi.science/r/palomar/PALOMAR-2026-12-11-000054",
+  "value_exact": "1/6",
+  "value_display": "0.16667 (1/6)",
+  "notes": "Standalone Lean 4.36.0 port of the unconditional Bateman-Grosswald proof by Skyler Niedzielski, adapted to the frozen positive-powerful filter at exponent 1/6. Lake build and standard axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a7413617a8f863c40aedf91d2c42cdbaf1e6eb0c36068567665e865ad5910d77",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.16666666666666666
+}
