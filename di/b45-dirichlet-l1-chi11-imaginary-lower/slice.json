@@ -1,0 +1,17 @@
+{
+  "slug": "b45-dirichlet-l1-chi11-imaginary-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37889033/40000000",
+  "value_display": "0.947225825",
+  "notes": "A rational upper bound for sqrt(11) and Mathlib Real.pi_gt_d20 give the locked lower bound 0.947225825 by exact rational multiplication.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dbcac0b27989b67f96600b850d118173839628afb62cdbad1ca73e08208e3d4f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.947225825
+}
