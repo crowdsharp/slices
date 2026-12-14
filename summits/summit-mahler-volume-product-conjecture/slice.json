@@ -1,0 +1,16 @@
+{
+  "slug": "summit-mahler-volume-product-conjecture",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "OpenAI symmetric Mahler inequality formalization, Apache-2.0 (openai/math commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a). Ported to Lean and Mathlib v4.36.0, flattened to one file, and applied to the exact CrowdSharp coordinate polar and volume product. Local Lake build at trust zero and axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a355d189f801f349420352a33712a05101098ed3c0af8f994844d5d28224d86",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
