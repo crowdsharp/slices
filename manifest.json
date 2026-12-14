@@ -1,9 +1,9 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T05:53:40Z",
-  "manifest_sha256": "21c3a7cbe03ea5689f91fb72f24941e4e7c1d0669baf6ce3405348cf5bf1573f",
+  "generated_at": "2026-12-14T06:16:45Z",
+  "manifest_sha256": "ced8ddbff01bd8955a9e88786db955fdd9be51e6db07b4e5188484666c19a6ab",
   "slice_count": 24230,
-  "summit_slice_count": 3,
+  "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
       "rel_dir": "ab/abc-effective-baker-exp",
@@ -484657,6 +484657,23 @@
       "recorded_date": "2026-12-13",
       "git_commit": "",
       "notes": "Standalone proof of the unchanged Jacobsthal summit. Iwaniec gives the positive coprime shift with coefficient C times (omega(m)*log(omega(m)+2))^2. The elementary radical argument bounds omega(m)*log(omega(m)+2) by 4*log m. The final coefficient is 16*C and the proof applies to every modulus m>=2 and every offset. The full single file passes Lean 4.36 at trust zero with the three standard axioms."
+    },
+    "summit-irrationality-zeta": {
+      "rel_dir": "summits/summit-irrationality-zeta",
+      "sha256": "e1b59b5277c98a50e4b86b1a10c88fb833fa6fd0f35e0e76f0853274ec7fdc50",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 52712,
+      "source_kb": 2199.68,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Apache-2.0 Axiom Math formalization by Kenny Lau and collaborators of Aabir Fauzan's proof of zeta(5) irrationality, source commit ac05f15d9eb58a190361f7461e794f539db041ff. Ported to Lean and Mathlib v4.36.0 and switched the prime-number-theorem dependency to Mathlib WeakPNT. The exact locked real-series predicate comes before the source declarations. The complete standalone file passed lake build SharpBoundsTarget at trust zero with only propext, Classical.choice, and Quot.sound."
     }
   }
 }
