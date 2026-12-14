@@ -2,16 +2,16 @@
   "slug": "fermat-squarefree-wieferich-exclusion-bound",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4000",
-  "value_display": "4000",
-  "notes": "Simplified reusable proof from 121 to 120 lines (5638 to 5569 bytes). Refactors CrowdSharp record #30772 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
+  "value_exact": "4194304",
+  "value_display": "4,194,304",
+  "notes": "Extends ChubbyChaCha's modular reduction and certified prefix (record 49954) from 2^20 through 2^22. Every possible p=64k+1 with 1 <= k <= 65535 is excluded by kernel-checked base-2 Wieferich residue tests. Small Fermat numbers use prime certificates.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1ccbaa0c539bf1f11e533b377c5d007c0daf6a5165f37c7a320e38e3cba8355f",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "faf93ff6eeb931f088c8dfe221cae14df4580b92b23a614c24e01c5bc30596e7",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4000.0
+  "value_float": 4194304.0
 }
