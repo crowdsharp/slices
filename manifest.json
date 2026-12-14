@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T12:34:31Z",
-  "manifest_sha256": "29d0a3b7847e09a147adc63eb55d30e29d85c2ee4aa4d040448d17b693dda2f4",
-  "slice_count": 24235,
+  "generated_at": "2026-12-14T12:39:42Z",
+  "manifest_sha256": "afec75f1343959896879a1985dc7f9af3652d467cbee84bc7b80b7024e88fccf",
+  "slice_count": 24237,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484699,6 +484699,46 @@
       "lean_file_count": 2,
       "line_count": 56,
       "source_kb": 5.54,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "The character is the first difference of a periodic indicator taking only 0 and 1. Every interval sum is the difference of its endpoint indicator values."
+    },
+    "b45-dirichlet-l1-chi11-imaginary-lower": {
+      "rel_dir": "di/b45-dirichlet-l1-chi11-imaginary-lower",
+      "sha256": "dbcac0b27989b67f96600b850d118173839628afb62cdbad1ca73e08208e3d4f",
+      "value_exact": "37889033/40000000",
+      "value_float": 0.947225825,
+      "value_display": "0.947225825",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 38,
+      "source_kb": 5.05,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "A rational upper bound for sqrt(11) and Mathlib Real.pi_gt_d20 give the locked lower bound 0.947225825 by exact rational multiplication."
+    },
+    "b32-dirichlet-chi4-partial-sum-1": {
+      "rel_dir": "di/b32-dirichlet-chi4-partial-sum-1",
+      "sha256": "e1dc7842089035d590595a46a3a038a3825dffa1fcf6129fa305b5389fc3c072",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1 (exact)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 56,
+      "source_kb": 5.57,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-14",
