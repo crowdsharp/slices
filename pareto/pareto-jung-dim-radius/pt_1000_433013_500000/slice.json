@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-jung-dim-radius",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1000,433013/500000",
+  "value_display": "(1000, 433013/500000)",
+  "notes": "The midpoint of a diametral pair in a finite unit-diameter Euclidean set gives a squared covering radius at most 3/4 by the parallelogram identity. This proves the stated radius at dimension 1000. The theorem uses the exact reduced rational coordinate 433013/500000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48c4a54a9b424a0963cbd14b96f1270063971ac984faef07cb0554508c109ce5",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1000",
+  "y_exact": "433013/500000"
+}
