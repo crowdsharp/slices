@@ -1,0 +1,16 @@
+{
+  "slug": "mod-reed-coloring-dag-brooks-diagonal-delta-equals-omega-plus-one-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "porter",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/Deicyde/atlas-lean/tree/035e1808ca0c8983682b74153a02628d616d77ce",
+  "value_exact": "1098 LOC",
+  "value_display": "1098 LOC (v4.36.0)",
+  "notes": "Exact locked Reed next-diagonal coloring via the Apache-2.0 Brooks proof from Deicyde/atlas-lean at 035e1808ca0c8983682b74153a02628d616d77ce, originally published with Meta Platforms, Inc. copyright. Source retains the license and credits. The adapter colors each SimpleGraph connected component, transports its local coloring, and rewrites (Delta + omega + 2)/2 = Delta. Verified on Lean 4.36.0 at trust 0 with only propext, Classical.choice and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "30c286fa3a0606f1f5c87ab372efe106a30eab49ea5c3d19280944da286521db",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
