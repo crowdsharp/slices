@@ -1,7 +1,152 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.Variables
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Basic.Real.Basic
+import Mathlib.Combinatorics.Derangements.Finite
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Data.ENat.Basic
+import Mathlib.Data.Fin.Basic
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finsupp.BigOperators
+import Mathlib.Data.Finsupp.Fintype
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Fintype.Sigma
+import Mathlib.Data.Int.Order.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Factorial.BigOperators
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Log
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.GroupTheory.PGroup
+import Mathlib.GroupTheory.Perm.Cycle.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Concrete
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.GroupTheory.Perm.Support
+import Mathlib.GroupTheory.Sylow
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.Permanent
+import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.NumberTheory.Wilson
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Lattice.Nat
+import Mathlib.Order.Partition.Finpartition
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Exp
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Substitution
+import Mathlib.RingTheory.PowerSeries.WellKnown
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.Basic
+
+/- CrowdSharp Locked Root Specification Module: `AlonTarsiLatinDag.Specs`
+   Parent Summit: `summit-alon-tarsi-even-latin-squares` (Alon–Tarsi 1992 Even-Order Latin Square Sign-Imbalance Conjecture `AT(2m) ≠ 0`)
+   Read-only 0-sorry specification proving `m = 1` (`2 × 2`, `AT(2) = +2 ≠ 0`) Exact Resolution, Odd-Order `n = 3` Contrast (`AT(3) = 0`), Top-Row `(2m)!` Equivariance Factorization, and `m ≥ 2` Normalized Gate! -/
+
+open scoped Classical
+
+namespace AlonTarsiLatinDag.Specs
+
+noncomputable def alonTarsiSum (n : ℕ) : ℤ :=
+  ∑ r : Fin n → Equiv.Perm (Fin n),
+    if h : ∀ j : Fin n, Function.Bijective (fun i : Fin n => r i j) then
+      (∏ i : Fin n, (Equiv.Perm.sign (r i) : ℤ)) *
+      (∏ j : Fin n, (Equiv.Perm.sign (Equiv.ofBijective _ (h j)) : ℤ))
+    else 0
+
+/-- Order-Two (`m = 1`, `n = 2`) Exact Resolution Witness: `alonTarsiSum 2 = 2 ≠ 0`! -/
+def OrderTwoAlonTarsiExactWitnessSpec : Prop :=
+  alonTarsiSum 2 = 2 ∧ alonTarsiSum 2 ≠ 0
+
+/-- Odd-Order (`n = 3`) Vanishing Contrast Witness: `alonTarsiSum 3 = 0` (demonstrating why Alon–Tarsi holds ONLY for even orders `2m`)! -/
+def OrderThreeOddVanishingContrastWitnessSpec : Prop :=
+  alonTarsiSum 3 = 0
+
+/-- Top-Row Identity Normalization Adapter: for every `m ≥ 1`, factoring out the `(2m)!` choices of `r 0 : Equiv.Perm (Fin (2 * m))` proves `alonTarsiSum (2 * m) = (Nat.factorial (2 * m) : ℤ) * (normalized sum with r 0 = 1)`! -/
+def TopRowFactorialNormalizationAdapterSpec : Prop :=
+  ∀ (m : ℕ) (hm : 1 ≤ m),
+    alonTarsiSum (2 * m) =
+      (Nat.factorial (2 * m) : ℤ) *
+      (∑ r : Fin (2 * m) → Equiv.Perm (Fin (2 * m)),
+        if h : (r ⟨0, Nat.mul_pos (Nat.zero_lt_succ 1) (Nat.lt_of_lt_of_le Nat.zero_lt_one hm)⟩ = Equiv.refl _) ∧
+               (∀ j : Fin (2 * m), Function.Bijective (fun i : Fin (2 * m) => r i j)) then
+          (∏ i : Fin (2 * m), (Equiv.Perm.sign (r i) : ℤ)) *
+          (∏ j : Fin (2 * m), (Equiv.Perm.sign (Equiv.ofBijective _ (h.2 j)) : ℤ))
+        else 0)
+
+/-- Exact Summit Target Conjecture (`summit-alon-tarsi-even-latin-squares`). -/
+def ApexTargetSpec : Prop :=
+  ∀ m : ℕ, 1 ≤ m →
+      (∑ r : Fin (2 * m) → Equiv.Perm (Fin (2 * m)),
+        if h : ∀ j : Fin (2 * m), Function.Bijective (fun i : Fin (2 * m) => r i j) then
+          (∏ i : Fin (2 * m), (Equiv.Perm.sign (r i) : ℤ)) *
+          (∏ j : Fin (2 * m), (Equiv.Perm.sign (Equiv.ofBijective _ (h j)) : ℤ))
+        else 0) ≠ 0
+
+/-- Conditional Sufficiency Gate: closes `m = 1` (`2 × 2`) unconditionally and reduces `ApexTargetSpec` strictly to `m ≥ 2` (`4 × 4` and above)! -/
+def OrderFourPlusAlonTarsiGateSpec : Prop :=
+  OrderTwoAlonTarsiExactWitnessSpec →
+  OrderThreeOddVanishingContrastWitnessSpec →
+  (∀ m : ℕ, 2 ≤ m → alonTarsiSum (2 * m) ≠ 0) →
+  ApexTargetSpec
+
+end AlonTarsiLatinDag.Specs
+
+/- CrowdSharp Record #56581 | alon-tarsi-even-verified-prefix = 4 (exact: 4)
+   Contributor: ChubbyChaCha (solver)
+   Offsite credit: Arthur A. Drisko (theorem); paper_alon-tarsi-1992-congruences v1.60 contributors (Lean proof) | Source: https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60/lean
+   Reference: https://github.com/crowdsharp/slices/tree/main/al/alon-tarsi-even-verified-prefix
+   SHA-256: 2d65e7f599f0d67a4772180392d21f88db6405c49c735a5e4d51a445211d912b
+-/
+
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.AlonTarsiEvenVerifiedPrefixBound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : AlonTarsiEvenVerifiedPrefixBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Required Export:  theorem prior_prefix_four : AlonTarsiEvenVerifiedPrefixBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under al/alon-tarsi-even-verified-prefix/ (exclude .lake/) -/
 
 /-
@@ -213,44 +358,6 @@ Flattened dependency modules and added CrowdSharp row-permutation and prefix ada
    limitations under the License.
 -/
 
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ENat.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.ZMod.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Concrete
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.GroupTheory.Sylow
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 
 private theorem crowdsharp_pow_multiplicity_dvd {p n : ℕ} :
@@ -12525,7 +12632,7 @@ def AlonTarsiEvenVerifiedPrefixBound (C : ℝ) : Prop :=
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 800000 in
-theorem target_bound : AlonTarsiEvenVerifiedPrefixBound 4 := by
+theorem prior_prefix_four : AlonTarsiEvenVerifiedPrefixBound 4 := by
   refine ⟨by norm_num, ?_⟩
   intro m hm hM
   have hk : m ≤ 4 := by exact_mod_cast hM
@@ -12546,4 +12653,16405 @@ theorem target_bound : AlonTarsiEvenVerifiedPrefixBound 4 := by
 end SharpBounds
 
 set_option pp.fullNames true in
+#print axioms SharpBounds.prior_prefix_four
+
+namespace Mode5AlonTarsi
+
+open AlonTarsiLatinDag.Specs
+
+private theorem sum_eq_delta (n : ℕ) : alonTarsiSum n = AlonTarsi.delta n := by
+  unfold alonTarsiSum
+  rw [← CrowdSharpAlonTarsi.signed_sum_eq_delta]
+  apply Finset.sum_congr rfl
+  intro r _
+  by_cases h : ∀ j : Fin n, Function.Bijective (fun i : Fin n => r i j)
+  · have h' : CrowdSharpAlonTarsi.ColumnsBijective r := h
+    simp only [CrowdSharpAlonTarsi.signedTerm, dite_eq_left h, dite_eq_left h']
+  · have h' : ¬ CrowdSharpAlonTarsi.ColumnsBijective r := h
+    simp only [CrowdSharpAlonTarsi.signedTerm, dite_eq_right h, dite_eq_right h']
+
+theorem drisko_order_twelve : alonTarsiSum 12 ≠ 0 := by
+  rw [sum_eq_delta]
+  intro hz
+  have h := AlonTarsi.Proofs.drisko_1997_proved 11 (by decide +kernel : Nat.Prime 11) (by decide)
+  change Int.ModEq 1331 (AlonTarsi.delta 12) 121 at h
+  rw [hz] at h
+  norm_num [Int.ModEq] at h
+
+
+end Mode5AlonTarsi
+
+
+
+
+
+/- Begin AlonTarsiOrders.CircuitPolynomial -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The circuit partition polynomial
+
+This file sets up the circuit partition polynomial of Section 2 of the paper "The Alon-Tarsi
+conjecture at orders 26, 94 and 118" and proves Lemma 2.1 (loops).
+
+A directed multigraph `G` (loops and parallel arcs allowed) is given by maps `tail head : E → V`
+on a finite arc type `E`. A transition system is a permutation `T` of `E` with
+`tail (T e) = head e` for all `e`; for an Eulerian graph these are the choices, at every vertex, of
+a bijection from the entering to the leaving arcs. Its cycles are closed trails partitioning the
+arcs, and `numCycles T` is their number. The circuit partition polynomial is
+`j(G; t) = ∑_T t ^ c(T)`. We write `j_n = j(K_n^*)` and `J_n = j(K_n°)` for the complete directed
+graphs on `n` vertices without and with loops.
+
+## Main definitions
+
+* `AlonTarsiOrders.numCycles`: the number of cycles of a permutation, fixed points included.
+* `AlonTarsiOrders.Multidigraph`, `Multidigraph.IsTransitionSystem`,
+  `Multidigraph.transitionSystems`, `Multidigraph.circuitPoly`.
+* `AlonTarsiOrders.circuitPolyStar n` (`j_n`) and `AlonTarsiOrders.circuitPolyLoops n` (`J_n`).
+
+## Main results
+
+* `Multidigraph.circuitPoly_eq_mul_deleteArc`: Lemma 2.1, `j(G; t) = (t + d - 1) j(G - ℓ; t)` for a
+  loop `ℓ` at a vertex of in-degree `d`.
+* `circuitPolyLoops_eq`: Lemma 2.1, second statement, `J_n(t) = (t + n - 1) ^ n j_n(t)`.
+* `Multidigraph.card_transitionSystems`: an Eulerian graph has `∏_v (deg v)!` transition systems;
+  `circuitPolyStar_eval_one`: `j_n(1) = ((n - 1)!) ^ n`, equation (2.1).
+* `natDegree_circuitPolyStar`: `deg j_n = n (n - 1) / 2`.
+* `Multidigraph.circuitPoly_congr`, `numCycles_conj`, `sign_eq_neg_one_pow_numCycles`,
+  `numCycles_eq_card_cycleType_add`: invariance and comparison with Mathlib's cycle type.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Polynomial Equiv
+open scoped Nat
+
+/-! ### Number of cycles of a permutation -/
+
+section NumCycles
+
+variable {α β : Type*}
+
+/-- The number of cycles of a permutation, fixed points included: the number of classes of the
+relation `Equiv.Perm.SameCycle`. -/
+noncomputable def numCycles (σ : Perm α) : ℕ :=
+  Nat.card (Quotient (Perm.SameCycle.setoid σ))
+
+/-- Transport of the relation `SameCycle` along a bijection. -/
+theorem sameCycle_permCongr (e : α ≃ β) (σ : Perm α) (x y : α) :
+    (e.permCongr σ).SameCycle (e x) (e y) ↔ σ.SameCycle x y := by
+  have hpow : ∀ i : ℤ, (e.permCongr σ) ^ i = e.permCongr (σ ^ i) := fun i =>
+    (map_zpow e.permCongrHom σ i).symm
+  refine exists_congr fun i => ?_
+  rw [hpow, Equiv.permCongr_apply, Equiv.symm_apply_apply, e.apply_eq_iff_eq]
+
+/-- The number of cycles is invariant under transport of a permutation along a bijection. -/
+theorem numCycles_permCongr (e : α ≃ β) (σ : Perm α) :
+    numCycles (e.permCongr σ) = numCycles σ :=
+  (Nat.card_congr (Quotient.congr e fun x y => (sameCycle_permCongr e σ x y).symm)).symm
+
+/-- The number of cycles is invariant under conjugation. -/
+theorem numCycles_conj (g σ : Perm α) : numCycles (g * σ * g⁻¹) = numCycles σ := by
+  rw [← Equiv.permCongr_eq_mul, numCycles_permCongr]
+
+variable [DecidableEq α]
+
+/-- The permutation of `{x // x ≠ a}` obtained from `σ` by skipping `a`: it sends `x` to `σ x`,
+unless `σ x = a`, in which case it sends `x` to `σ a`. -/
+def skip (σ : Perm α) (a : α) : Perm {x // x ≠ a} :=
+  (swap a (σ a) * σ).subtypePerm (fun x => by
+    simp only [Perm.mul_apply, ne_eq]
+    constructor
+    · intro h hx
+      subst hx
+      simp at h
+    · intro hx h
+      rw [swap_apply_eq_iff, swap_apply_left] at h
+      exact hx (σ.injective h))
+
+/-- The explicit formula for `skip`. -/
+theorem skip_apply (σ : Perm α) (a : α) (x : {x // x ≠ a}) :
+    (skip σ a x : α) = if σ x = a then σ a else σ x := by
+  simp only [skip, Perm.subtypePerm_apply, Perm.mul_apply, swap_apply_def]
+  split_ifs with h1 h2 <;> try rfl
+  exact absurd (σ.injective h2) x.2
+
+/-- Two elements different from `a` lie in the same cycle of `skip σ a` if and only if they lie in
+the same cycle of `σ`. -/
+theorem sameCycle_skip_iff [Finite α] (σ : Perm α) (a : α) (x y : {x // x ≠ a}) :
+    (skip σ a).SameCycle x y ↔ σ.SameCycle x y := by
+  constructor
+  · intro h
+    obtain ⟨n, rfl⟩ := h.exists_nat_pow_eq
+    clear h
+    induction n with
+    | zero => exact Perm.SameCycle.refl _ _
+    | succ n ih =>
+      rw [pow_succ', Perm.mul_apply, skip_apply]
+      split_ifs with hz
+      · have h2 := Perm.sameCycle_apply_right.2 (Perm.sameCycle_apply_right.2 ih)
+        rwa [hz] at h2
+      · exact Perm.sameCycle_apply_right.2 ih
+  · intro h
+    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+    suffices key : ∀ n : ℕ, ∀ hn : (σ ^ n) x ≠ a, (skip σ a).SameCycle x ⟨(σ ^ n) x, hn⟩ by
+      have := key n (by rw [hn]; exact y.2)
+      convert this using 1
+      exact Subtype.ext hn.symm
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro hn
+      rcases n with _ | n
+      · exact Perm.SameCycle.refl _ _
+      by_cases hz : (σ ^ n) x = a
+      · rcases n with _ | m
+        · exact absurd hz x.2
+        have hw : (σ ^ m) x ≠ a := by
+          intro hw
+          have hfix : σ a = a := by
+            rw [pow_succ', Perm.mul_apply, hw] at hz
+            exact hz
+          have : (σ ^ (m + 1)) x = (σ ^ (m + 1)) a := by
+            rw [hz, Perm.pow_apply_eq_self_of_apply_eq_self hfix]
+          exact x.2 ((σ ^ (m + 1)).injective this)
+        have h1 := ih m (by omega) hw
+        have hσw : σ ((σ ^ m) x) = a := by rw [pow_succ', Perm.mul_apply] at hz; exact hz
+        have h2 := (Perm.sameCycle_apply_right (f := skip σ a)).2 h1
+        convert h2 using 1
+        apply Subtype.ext
+        rw [skip_apply]
+        simp only [hσw, ↓reduceIte]
+        rw [pow_succ', Perm.mul_apply, pow_succ', Perm.mul_apply, hσw]
+      · have h1 := ih n (by omega) hz
+        have h2 := (Perm.sameCycle_apply_right (f := skip σ a)).2 h1
+        convert h2 using 1
+        apply Subtype.ext
+        rw [skip_apply]
+        have : σ ((σ ^ n) x) ≠ a := by rw [← Perm.mul_apply, ← pow_succ']; exact hn
+        simp only [this, ↓reduceIte]
+        rw [pow_succ', Perm.mul_apply]
+
+/-- Skipping `a` removes one cycle if `a` is a fixed point of `σ` and keeps the number of cycles
+otherwise. -/
+theorem numCycles_eq_numCycles_skip_add [Finite α] (σ : Perm α) (a : α) :
+    numCycles σ = numCycles (skip σ a) + if σ a = a then 1 else 0 := by
+  classical
+  let Φ : Quotient (Perm.SameCycle.setoid (skip σ a)) → Quotient (Perm.SameCycle.setoid σ) :=
+    Quotient.map' (fun x => (x : α)) (fun x y h => (sameCycle_skip_iff σ a x y).1 h)
+  have hΦ : ∀ x, Φ (Quotient.mk _ x) = Quotient.mk _ (x : α) := fun _ => rfl
+  have hinj : Function.Injective Φ := by
+    intro p q h
+    induction p using Quotient.inductionOn
+    induction q using Quotient.inductionOn
+    rw [hΦ, hΦ] at h
+    exact Quotient.sound ((sameCycle_skip_iff σ a _ _).2 (Quotient.exact h))
+  split_ifs with hfix
+  · let Ψ : Option (Quotient (Perm.SameCycle.setoid (skip σ a))) →
+        Quotient (Perm.SameCycle.setoid σ) := fun o => o.elim (Quotient.mk _ a) Φ
+    have hbij : Function.Bijective Ψ := by
+      constructor
+      · have hne : ∀ y, Φ y ≠ Quotient.mk _ a := by
+          intro y h
+          induction y using Quotient.inductionOn with
+          | h y =>
+            rw [hΦ] at h
+            exact y.2 ((Quotient.exact h).eq_of_right hfix)
+        rintro (_ | p) (_ | q) h
+        · rfl
+        · exact absurd h.symm (hne q)
+        · exact absurd h (hne p)
+        · exact congrArg some (hinj h)
+      · intro q
+        induction q using Quotient.inductionOn with
+        | h y =>
+          by_cases hy : y = a
+          · exact ⟨none, by subst hy; rfl⟩
+          · exact ⟨some (Quotient.mk _ ⟨y, hy⟩), rfl⟩
+    rw [numCycles, numCycles, ← Nat.card_congr (Equiv.ofBijective Ψ hbij), Finite.card_option]
+  · have hbij : Function.Bijective Φ := by
+      refine ⟨hinj, fun q => ?_⟩
+      induction q using Quotient.inductionOn with
+      | h y =>
+        by_cases hy : y = a
+        · refine ⟨Quotient.mk _ ⟨σ a, fun h => hfix h⟩, ?_⟩
+          rw [hΦ]
+          subst hy
+          exact Quotient.sound (Perm.sameCycle_apply_right.2 (Perm.SameCycle.refl _ _)).symm
+        · exact ⟨Quotient.mk _ ⟨y, hy⟩, rfl⟩
+    rw [numCycles, numCycles, Nat.card_congr (Equiv.ofBijective Φ hbij), add_zero]
+
+/-- `Perm.ofSubtype` on an element different from `a`. -/
+theorem ofSubtype_apply_of_ne {a : α} (τ : Perm {x // x ≠ a}) {x : α} (hx : x ≠ a) :
+    Perm.ofSubtype τ x = τ ⟨x, hx⟩ :=
+  Perm.ofSubtype_apply_of_mem τ hx
+
+/-- `Perm.ofSubtype` fixes the omitted point `a`. -/
+theorem ofSubtype_apply_self (a : α) (τ : Perm {x // x ≠ a}) : Perm.ofSubtype τ a = a :=
+  Perm.ofSubtype_apply_of_not_mem τ (p := fun x => x ≠ a) (by simp)
+
+/-- Skipping the fixed point of an extension by the identity gives back the permutation. -/
+theorem skip_ofSubtype (a : α) (τ : Perm {x // x ≠ a}) : skip (Perm.ofSubtype τ) a = τ := by
+  ext x
+  simp only [skip_apply, Perm.ofSubtype_apply_coe, (τ x).2, ↓reduceIte]
+
+/-- If `σ` fixes `a`, then `σ` is the extension of `skip σ a` by the identity. -/
+theorem ofSubtype_skip_of_apply_eq (σ : Perm α) {a : α} (h : σ a = a) :
+    Perm.ofSubtype (skip σ a) = σ := by
+  ext x
+  by_cases hx : x = a
+  · rw [hx, ofSubtype_apply_self, h]
+  · rw [ofSubtype_apply_of_ne _ hx, skip_apply]
+    have : σ x ≠ a := fun h' => hx (σ.injective (h'.trans h.symm))
+    simp [this]
+
+/-- Inserting `a` after `e`: the image of `a` is the old image of `e`. -/
+theorem ofSubtype_mul_swap_apply_self (a : α) (τ : Perm {x // x ≠ a}) (e : {x // x ≠ a}) :
+    (Perm.ofSubtype τ * swap (e : α) a) a = τ e := by
+  rw [Perm.mul_apply, swap_apply_right, Perm.ofSubtype_apply_coe]
+
+/-- Inserting `a` after `e`: the image of `e` is `a`. -/
+theorem ofSubtype_mul_swap_apply_arc (a : α) (τ : Perm {x // x ≠ a}) (e : {x // x ≠ a}) :
+    (Perm.ofSubtype τ * swap (e : α) a) e = a := by
+  rw [Perm.mul_apply, swap_apply_left, ofSubtype_apply_self]
+
+/-- Inserting `a` after `e` does not change the images of the other elements. -/
+theorem ofSubtype_mul_swap_apply_of_ne (a : α) (τ : Perm {x // x ≠ a}) (e : {x // x ≠ a})
+    (x : {x // x ≠ a}) (hx : x ≠ e) :
+    (Perm.ofSubtype τ * swap (e : α) a) x = τ x := by
+  rw [Perm.mul_apply, swap_apply_of_ne_of_ne (fun h => hx (Subtype.ext h)) x.2,
+    Perm.ofSubtype_apply_coe]
+
+/-- Inserting `a` after `e` and then skipping `a` gives back the permutation. -/
+theorem skip_ofSubtype_mul_swap (a : α) (τ : Perm {x // x ≠ a}) (e : {x // x ≠ a}) :
+    skip (Perm.ofSubtype τ * swap (e : α) a) a = τ := by
+  ext x
+  rw [skip_apply]
+  by_cases hx : x = e
+  · subst hx
+    simp only [ofSubtype_mul_swap_apply_arc, ↓reduceIte, ofSubtype_mul_swap_apply_self]
+  · simp only [ofSubtype_mul_swap_apply_of_ne a τ e x hx, (τ x).2, ↓reduceIte]
+
+/-- If `σ` moves `a`, then `σ` is obtained from `skip σ a` by inserting `a` after `σ⁻¹ a`. -/
+theorem ofSubtype_skip_mul_swap (σ : Perm α) {a : α} (h : σ a ≠ a) :
+    Perm.ofSubtype (skip σ a) * swap (σ⁻¹ a) a = σ := by
+  have he : σ⁻¹ a ≠ a := fun h' => h (by rw [Perm.inv_eq_iff_eq] at h'; exact h'.symm)
+  ext x
+  rw [Perm.mul_apply]
+  by_cases hx : x = a
+  · rw [hx, swap_apply_right, ofSubtype_apply_of_ne _ he, skip_apply]
+    simp
+  · by_cases hx' : x = σ⁻¹ a
+    · rw [hx', swap_apply_left, ofSubtype_apply_self]
+      simp
+    · rw [swap_apply_of_ne_of_ne hx' hx, ofSubtype_apply_of_ne _ hx, skip_apply]
+      have : σ x ≠ a := fun h' => hx' (by rw [← h']; simp)
+      simp [this]
+
+section CycleType
+
+variable [Fintype α]
+
+/-- The cycles of `σ` of length at least `2` together with the fixed points of `σ` are in
+bijection with the classes of `SameCycle σ`. -/
+theorem numCycles_eq_card_cycleType_add (σ : Perm α) :
+    numCycles σ = Multiset.card σ.cycleType + (Fintype.card α - #σ.support) := by
+  classical
+  let f : α → {c // c ∈ σ.cycleFactorsFinset} ⊕ Function.fixedPoints σ := fun x =>
+    if h : σ x = x then Sum.inr ⟨x, h⟩
+    else Sum.inl ⟨σ.cycleOf x, Perm.cycleOf_mem_cycleFactorsFinset_iff.2 (Perm.mem_support.2 h)⟩
+  have hf : ∀ x y, σ.SameCycle x y → f x = f y := by
+    intro x y h
+    by_cases hx : σ x = x
+    · have := h.eq_of_left hx
+      subst this
+      rfl
+    · have hy : σ y ≠ y := fun hy => hx (h.apply_eq_self_iff.2 hy)
+      simp only [f, hx, hy, dite_false, Sum.inl.injEq, Subtype.mk.injEq]
+      exact h.cycleOf_eq
+  let F : Quotient (Perm.SameCycle.setoid σ) → {c // c ∈ σ.cycleFactorsFinset} ⊕
+      Function.fixedPoints σ := Quotient.lift f hf
+  have hF : Function.Bijective F := by
+    constructor
+    · intro p q hpq
+      induction p using Quotient.inductionOn with
+      | h x =>
+      induction q using Quotient.inductionOn with
+      | h y =>
+      change f x = f y at hpq
+      apply Quotient.sound
+      change σ.SameCycle x y
+      by_cases hx : σ x = x <;> by_cases hy : σ y = y <;>
+        simp only [f, hx, hy, dite_true, dite_false, reduceCtorEq, Sum.inl.injEq,
+          Sum.inr.injEq, Subtype.mk.injEq] at hpq
+      · obtain rfl : x = y := congrArg Subtype.val hpq
+        exact Perm.SameCycle.refl _ _
+      · have hmem : y ∈ (σ.cycleOf y).support := Perm.mem_support_cycleOf_iff.2
+          ⟨Perm.SameCycle.refl _ _, Perm.mem_support.2 hy⟩
+        rw [← hpq] at hmem
+        exact (Perm.mem_support_cycleOf_iff.1 hmem).1
+    · rintro (⟨c, hc⟩ | ⟨x, hx⟩)
+      · obtain ⟨a, ha⟩ := (Perm.mem_cycleFactorsFinset_iff.1 hc).1.nonempty_support
+        have haσ : σ a ≠ a := Perm.mem_support.1 (Perm.mem_cycleFactorsFinset_support_le hc ha)
+        refine ⟨Quotient.mk _ a, ?_⟩
+        change f a = _
+        simp only [f, haσ, dite_false, Sum.inl.injEq, Subtype.mk.injEq]
+        exact (Perm.cycle_is_cycleOf ha hc).symm
+      · refine ⟨Quotient.mk _ x, ?_⟩
+        change f x = _
+        have hx' : σ x = x := hx
+        simp [f, hx']
+  rw [numCycles, Nat.card_congr (Equiv.ofBijective F hF), Nat.card_sum, Nat.card_eq_fintype_card,
+    Nat.card_eq_fintype_card, Fintype.card_coe, Perm.card_fixedPoints, Perm.sum_cycleType,
+    Perm.cycleType_def, Multiset.card_map]
+  rfl
+
+/-- The sign of a permutation in terms of its number of cycles. -/
+theorem sign_eq_neg_one_pow_numCycles (σ : Perm α) :
+    (Perm.sign σ : ℤ) = (-1) ^ (Fintype.card α + numCycles σ) := by
+  classical
+  rw [Perm.sign_of_cycleType, numCycles_eq_card_cycleType_add, Perm.sum_cycleType]
+  obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (card_le_univ σ.support)
+  rw [hk, Nat.add_sub_cancel_left]
+  have : #σ.support + k + (Multiset.card σ.cycleType + k) =
+      (#σ.support + Multiset.card σ.cycleType) + 2 * k := by ring
+  rw [this, pow_add (-1 : ℤ), pow_mul]
+  simp
+
+/-- A permutation without fixed points has at most `|α| / 2` cycles. -/
+theorem two_mul_numCycles_le (σ : Perm α) (hσ : ∀ x, σ x ≠ x) :
+    2 * numCycles σ ≤ Fintype.card α := by
+  classical
+  have hsupp : σ.support = univ := by
+    ext x; simp [hσ x]
+  rw [numCycles_eq_card_cycleType_add, hsupp, card_univ, Nat.sub_self, add_zero]
+  have h1 : Multiset.card σ.cycleType • 2 ≤ σ.cycleType.sum :=
+    Multiset.card_nsmul_le_sum fun x hx => Perm.two_le_of_mem_cycleType hx
+  rw [Perm.sum_cycleType, hsupp, card_univ, smul_eq_mul] at h1
+  omega
+
+/-- A fixed-point-free involution has exactly `|α| / 2` cycles. -/
+theorem two_mul_numCycles_of_involutive (σ : Perm α) (h2 : σ * σ = 1) (hσ : ∀ x, σ x ≠ x) :
+    2 * numCycles σ = Fintype.card α := by
+  classical
+  have hsupp : σ.support = univ := by
+    ext x; simp [hσ x]
+  have hord : orderOf σ ∣ 2 := orderOf_dvd_of_pow_eq_one (by rw [sq, h2])
+  have hall : ∀ m ∈ σ.cycleType, m = 2 := fun m hm =>
+    Nat.le_antisymm (Nat.le_of_dvd two_pos ((Perm.dvd_of_mem_cycleType hm).trans hord))
+      (Perm.two_le_of_mem_cycleType hm)
+  have hrep : σ.cycleType = Multiset.replicate (Multiset.card σ.cycleType) 2 :=
+    Multiset.eq_replicate.2 ⟨rfl, hall⟩
+  have hsum := Perm.sum_cycleType σ
+  rw [hrep, Multiset.sum_replicate, smul_eq_mul, hsupp, card_univ] at hsum
+  rw [numCycles_eq_card_cycleType_add, hsupp, card_univ, Nat.sub_self, add_zero]
+  linarith
+
+end CycleType
+
+end NumCycles
+
+/-! ### Directed multigraphs, transition systems and the circuit partition polynomial -/
+
+/-- A directed multigraph with vertex type `V` and arc type `E`: each arc `e` runs from `tail e` to
+`head e`. Loops and parallel arcs are allowed. -/
+structure Multidigraph (V E : Type*) where
+  /-- The vertex an arc leaves. -/
+  tail : E → V
+  /-- The vertex an arc enters. -/
+  head : E → V
+
+namespace Multidigraph
+
+variable {V E : Type*} (G : Multidigraph V E)
+
+/-- A transition system is a permutation `T` of the arcs such that each arc `e` is followed by an
+arc `T e` leaving the head of `e`. For an Eulerian graph these are the choices, at every vertex `v`,
+of a bijection from the arcs entering `v` to the arcs leaving `v`. -/
+def IsTransitionSystem (T : Perm E) : Prop :=
+  ∀ e, G.tail (T e) = G.head e
+
+/-- The graph with the arc `ℓ` removed. -/
+def deleteArc (ℓ : E) : Multidigraph V {e // e ≠ ℓ} where
+  tail e := G.tail e
+  head e := G.head e
+
+variable [Fintype E] [DecidableEq V]
+
+/-- The in-degree of a vertex: the number of arcs entering it (a loop counts once). -/
+def inDeg (v : V) : ℕ := #(univ.filter fun e => G.head e = v)
+
+/-- The out-degree of a vertex: the number of arcs leaving it (a loop counts once). -/
+def outDeg (v : V) : ℕ := #(univ.filter fun e => G.tail e = v)
+
+/-- A directed multigraph is Eulerian if every vertex has equal in-degree and out-degree. -/
+def IsEulerian : Prop := ∀ v, G.inDeg v = G.outDeg v
+
+/-- Being a transition system is decidable. -/
+instance : DecidablePred G.IsTransitionSystem := fun _ => Fintype.decidableForallFintype
+
+variable [DecidableEq E]
+
+/-- The finite set of transition systems. -/
+def transitionSystems : Finset (Perm E) := univ.filter G.IsTransitionSystem
+
+/-- Membership in `transitionSystems`. -/
+@[simp]
+theorem mem_transitionSystems {T : Perm E} :
+    T ∈ G.transitionSystems ↔ ∀ e, G.tail (T e) = G.head e := by
+  simp [transitionSystems, IsTransitionSystem]
+
+/-- The circuit partition polynomial `j(G; t) = ∑_T t ^ c(T)`, the sum over all transition systems
+`T` of `G`, where `c(T)` is the number of closed trails (cycles of `T`). -/
+noncomputable def circuitPoly : ℤ[X] :=
+  ∑ T ∈ G.transitionSystems, X ^ numCycles T
+
+/-- The value at `1` is the number of transition systems. -/
+theorem circuitPoly_eval_one : G.circuitPoly.eval 1 = #G.transitionSystems := by
+  simp [circuitPoly, eval_finsetSum]
+
+/-- The coefficient of `t ^ k` in `j(G; t)` is the number of transition systems with `k` closed
+trails. -/
+theorem coeff_circuitPoly (k : ℕ) :
+    G.circuitPoly.coeff k = #{T ∈ G.transitionSystems | numCycles T = k} := by
+  simp [circuitPoly, coeff_X_pow, sum_boole, eq_comm]
+
+/-! ### Counting transition systems -/
+
+section Count
+
+/-- Transition systems are the same as families of bijections, at every vertex `v`, from the arcs
+entering `v` to the arcs leaving `v`. -/
+def transitionSystemEquiv :
+    {T : Perm E // G.IsTransitionSystem T} ≃
+      ∀ v, {e // G.head e = v} ≃ {e // G.tail e = v} where
+  toFun T v := (T : Perm E).subtypeEquiv fun e => by rw [T.2 e]
+  invFun F := ⟨Equiv.ofFiberEquiv F, fun e => Equiv.ofFiberEquiv_map F e⟩
+  left_inv T := by
+    apply Subtype.ext
+    ext e
+    simp [Equiv.ofFiberEquiv]
+  right_inv F := by
+    funext v
+    ext ⟨e, he⟩
+    subst he
+    rfl
+
+variable [Fintype V]
+
+/-- The number of transition systems of an Eulerian graph is `∏_v (deg v)!`. -/
+theorem card_transitionSystems (hG : G.IsEulerian) :
+    #G.transitionSystems = ∏ v, (G.inDeg v)! := by
+  classical
+  have h1 : #G.transitionSystems = Fintype.card {T : Perm E // G.IsTransitionSystem T} := by
+    rw [Fintype.card_subtype]
+    rfl
+  rw [h1, Fintype.card_congr (transitionSystemEquiv G), Fintype.card_pi]
+  refine prod_congr rfl fun v _ => ?_
+  have hin : Fintype.card {e // G.head e = v} = G.inDeg v := by
+    rw [Fintype.card_subtype]; rfl
+  have hout : Fintype.card {e // G.tail e = v} = G.outDeg v := by
+    rw [Fintype.card_subtype]; rfl
+  rw [Fintype.card_equiv (Fintype.equivOfCardEq (by rw [hin, hout, hG v])), hin]
+
+/-- The value of the circuit partition polynomial of an Eulerian graph at `1` is
+`∏_v (deg v)!`. -/
+theorem circuitPoly_eval_one_of_isEulerian (hG : G.IsEulerian) :
+    G.circuitPoly.eval 1 = ∏ v, ((G.inDeg v)! : ℤ) := by
+  rw [circuitPoly_eval_one, card_transitionSystems G hG]
+  push_cast
+  rfl
+
+end Count
+
+/-! ### Lemma 2.1: removing a loop -/
+
+section Loop
+
+variable {G} {ℓ : E} {v : V}
+
+/-- Skipping a loop in a transition system of `G` gives a transition system of `G - ℓ`. -/
+theorem skip_mem_transitionSystems (hloop : G.tail ℓ = G.head ℓ) {T : Perm E}
+    (hT : T ∈ G.transitionSystems) : skip T ℓ ∈ (G.deleteArc ℓ).transitionSystems := by
+  rw [mem_transitionSystems] at hT ⊢
+  intro e
+  change G.tail (skip T ℓ e : E) = G.head e
+  rw [skip_apply]
+  split_ifs with h
+  · have := hT e
+    rw [h] at this
+    rw [hT, ← hloop, this]
+  · exact hT e
+
+/-- A transition system of `G - ℓ`, extended by `ℓ ↦ ℓ`, is a transition system of `G`. -/
+theorem ofSubtype_mem_transitionSystems (hloop : G.tail ℓ = G.head ℓ) {τ : Perm {e // e ≠ ℓ}}
+    (hτ : τ ∈ (G.deleteArc ℓ).transitionSystems) :
+    Perm.ofSubtype τ ∈ G.transitionSystems := by
+  rw [mem_transitionSystems] at hτ ⊢
+  intro e
+  by_cases he : e = ℓ
+  · rw [he, ofSubtype_apply_self, hloop]
+  · rw [ofSubtype_apply_of_ne _ he]
+    exact hτ ⟨e, he⟩
+
+/-- Inserting the loop `ℓ` after an arc `f` entering its vertex turns a transition system of
+`G - ℓ` into a transition system of `G`. -/
+theorem ofSubtype_mul_swap_mem_transitionSystems (hloop : G.tail ℓ = G.head ℓ)
+    {τ : Perm {e // e ≠ ℓ}} (hτ : τ ∈ (G.deleteArc ℓ).transitionSystems) {f : {e // e ≠ ℓ}}
+    (hf : G.head f = G.head ℓ) :
+    Perm.ofSubtype τ * swap (f : E) ℓ ∈ G.transitionSystems := by
+  rw [mem_transitionSystems] at hτ ⊢
+  intro e
+  by_cases he : e = ℓ
+  · rw [he, ofSubtype_mul_swap_apply_self]
+    exact (hτ f).trans hf
+  · by_cases hef : (⟨e, he⟩ : {e // e ≠ ℓ}) = f
+    · have : e = f := congrArg Subtype.val hef
+      rw [this, ofSubtype_mul_swap_apply_arc, hloop, hf]
+    · rw [show e = ((⟨e, he⟩ : {e // e ≠ ℓ}) : E) from rfl,
+        ofSubtype_mul_swap_apply_of_ne _ _ _ _ hef]
+      exact hτ ⟨e, he⟩
+
+/-- The number of arcs other than `ℓ` entering the head of `ℓ` is one less than its in-degree. -/
+theorem card_filter_head_deleteArc (ℓ : E) :
+    #{f : {e // e ≠ ℓ} | G.head f = G.head ℓ} = G.inDeg (G.head ℓ) - 1 := by
+  rw [inDeg, ← card_erase_of_mem (s := {e | G.head e = G.head ℓ}) (a := ℓ) (by simp),
+    ← card_map (Function.Embedding.subtype _)]
+  congr 1
+  ext e
+  simp [and_comm]
+
+/-- **Lemma 2.1** (loops). If `ℓ` is a loop at `v` and `v` has in-degree `d` (counting `ℓ`), then
+`j(G; t) = (t + d - 1) j(G - ℓ; t)`. No Eulerian hypothesis is needed: for a graph that is not
+Eulerian both sides vanish. -/
+theorem circuitPoly_eq_mul_deleteArc (htail : G.tail ℓ = v) (hhead : G.head ℓ = v) :
+    G.circuitPoly = (X + (G.inDeg v : ℤ[X]) - 1) * (G.deleteArc ℓ).circuitPoly := by
+  have hloop : G.tail ℓ = G.head ℓ := htail.trans hhead.symm
+  have hd : 1 ≤ G.inDeg v := by
+    rw [inDeg, Nat.one_le_iff_ne_zero, Ne, card_eq_zero, eq_empty_iff_forall_notMem]
+    intro h
+    exact h ℓ (by simp [hhead])
+  rw [circuitPoly, ← sum_filter_add_sum_filter_not _ (fun T : Perm E => T ℓ = ℓ)]
+  -- systems fixing the loop
+  have hA : ∑ T ∈ G.transitionSystems with T ℓ = ℓ, (X : ℤ[X]) ^ numCycles T =
+      X * (G.deleteArc ℓ).circuitPoly := by
+    rw [circuitPoly, mul_sum]
+    refine sum_nbij' (fun T => skip T ℓ) (fun τ => Perm.ofSubtype τ) ?_ ?_ ?_ ?_ ?_
+    · intro T hT
+      rw [mem_filter] at hT
+      exact skip_mem_transitionSystems hloop hT.1
+    · intro τ hτ
+      rw [mem_filter]
+      exact ⟨ofSubtype_mem_transitionSystems hloop hτ, ofSubtype_apply_self ℓ τ⟩
+    · intro T hT
+      rw [mem_filter] at hT
+      exact ofSubtype_skip_of_apply_eq T hT.2
+    · intro τ _
+      exact skip_ofSubtype ℓ τ
+    · intro T hT
+      rw [mem_filter] at hT
+      simp only [numCycles_eq_numCycles_skip_add T ℓ, hT.2, ↓reduceIte, pow_succ, mul_comm]
+  -- systems passing through the loop
+  have hB : ∑ T ∈ G.transitionSystems with ¬T ℓ = ℓ, (X : ℤ[X]) ^ numCycles T =
+      ((G.inDeg v - 1 : ℕ) : ℤ[X]) * (G.deleteArc ℓ).circuitPoly := by
+    have hcard := card_filter_head_deleteArc (G := G) ℓ
+    rw [hhead] at hcard
+    have hprod : ∑ p ∈ (G.deleteArc ℓ).transitionSystems ×ˢ
+        ({f : {e // e ≠ ℓ} | G.head f = v} : Finset _), (X : ℤ[X]) ^ numCycles p.1 =
+        ((G.inDeg v - 1 : ℕ) : ℤ[X]) * (G.deleteArc ℓ).circuitPoly := by
+      rw [sum_product, circuitPoly, mul_sum]
+      refine sum_congr rfl fun τ _ => ?_
+      dsimp only
+      rw [sum_const, nsmul_eq_mul, hcard]
+    rw [← hprod]
+    refine sum_bij' (fun T hT => (skip T ℓ, ⟨T⁻¹ ℓ, fun h => (mem_filter.1 hT).2
+        (by rw [Perm.inv_eq_iff_eq] at h; exact h.symm)⟩))
+      (fun p _ => Perm.ofSubtype p.1 * swap (p.2 : E) ℓ) ?_ ?_ ?_ ?_ ?_
+    · intro T hT
+      rw [mem_filter] at hT
+      refine mem_product.2 ⟨skip_mem_transitionSystems hloop hT.1, ?_⟩
+      have h1 := (mem_transitionSystems G).1 hT.1 (T⁻¹ ℓ)
+      rw [← Perm.mul_apply, mul_inv_cancel, Perm.one_apply] at h1
+      simp only [mem_filter, mem_univ, true_and]
+      exact (h1.symm.trans hloop).trans hhead
+    · intro p hp
+      rw [mem_product] at hp
+      refine mem_filter.2 ⟨ofSubtype_mul_swap_mem_transitionSystems hloop hp.1
+        ((mem_filter.1 hp.2).2.trans hhead.symm), ?_⟩
+      rw [ofSubtype_mul_swap_apply_self]
+      exact (p.1 p.2).2
+    · intro T hT
+      exact ofSubtype_skip_mul_swap T (mem_filter.1 hT).2
+    · intro p _
+      refine Prod.ext (skip_ofSubtype_mul_swap ℓ p.1 p.2) (Subtype.ext ?_)
+      exact Perm.inv_eq_iff_eq.2 (ofSubtype_mul_swap_apply_arc ℓ p.1 p.2).symm
+    · intro T hT
+      simp only [numCycles_eq_numCycles_skip_add T ℓ, (mem_filter.1 hT).2, ↓reduceIte, add_zero]
+  rw [hA, hB, Nat.cast_sub hd, Nat.cast_one]
+  ring
+
+end Loop
+
+/-! ### Degree bound for loopless graphs -/
+
+section Degree
+
+variable {G}
+
+/-- In a graph without loops every closed trail has at least two arcs, so a transition system has
+at most `|E| / 2` closed trails. -/
+theorem two_mul_numCycles_le_of_loopless (hG : ∀ e, G.tail e ≠ G.head e) {T : Perm E}
+    (hT : T ∈ G.transitionSystems) : 2 * numCycles T ≤ Fintype.card E := by
+  refine two_mul_numCycles_le T fun e he => hG e ?_
+  have := (mem_transitionSystems G).1 hT e
+  rwa [he] at this
+
+/-- For a graph without loops, `deg j(G; t) ≤ |E| / 2`. -/
+theorem natDegree_circuitPoly_le_of_loopless (hG : ∀ e, G.tail e ≠ G.head e) :
+    G.circuitPoly.natDegree ≤ Fintype.card E / 2 := by
+  refine natDegree_sum_le_of_forall_le _ _ fun T hT => ?_
+  rw [natDegree_X_pow]
+  have := two_mul_numCycles_le_of_loopless hG hT
+  omega
+
+end Degree
+
+/-! ### Invariance under isomorphism -/
+
+section Congr
+
+variable {V' E' : Type*} [Fintype E'] [DecidableEq E'] [DecidableEq V'] {G}
+  {G' : Multidigraph V' E'}
+
+/-- Transport of transition systems along an arc bijection `ε` compatible with an injective vertex
+map `f`. -/
+theorem permCongr_mem_transitionSystems_iff {f : V → V'} (hf : Function.Injective f) (ε : E ≃ E')
+    (htail : ∀ e, G'.tail (ε e) = f (G.tail e)) (hhead : ∀ e, G'.head (ε e) = f (G.head e))
+    (T : Perm E) : ε.permCongr T ∈ G'.transitionSystems ↔ T ∈ G.transitionSystems := by
+  simp only [mem_transitionSystems, Equiv.permCongr_apply]
+  constructor
+  · intro h e
+    have := h (ε e)
+    rw [htail, ε.symm_apply_apply, hhead] at this
+    exact hf this
+  · intro h e'
+    rw [htail, h, ← hhead, ε.apply_symm_apply]
+
+/-- The circuit partition polynomial is invariant under isomorphism (more generally under an arc
+bijection compatible with an injective map of vertices). -/
+theorem circuitPoly_congr {f : V → V'} (hf : Function.Injective f) (ε : E ≃ E')
+    (htail : ∀ e, G'.tail (ε e) = f (G.tail e)) (hhead : ∀ e, G'.head (ε e) = f (G.head e)) :
+    G'.circuitPoly = G.circuitPoly := by
+  rw [circuitPoly, circuitPoly]
+  refine sum_nbij' (fun T' => ε.symm.permCongr T') (fun T => ε.permCongr T) ?_ ?_ ?_ ?_ ?_
+  · intro T' hT'
+    rw [← permCongr_mem_transitionSystems_iff hf ε htail hhead]
+    convert hT'
+    ext; simp
+  · intro T hT
+    exact (permCongr_mem_transitionSystems_iff hf ε htail hhead T).2 hT
+  · intro T' _
+    ext; simp
+  · intro T _
+    ext; simp
+  · intro T' _
+    have := numCycles_permCongr ε (ε.symm.permCongr T')
+    rw [← this]
+    congr 2
+    ext; simp
+
+end Congr
+
+end Multidigraph
+
+/-! ### The complete directed graphs `K_n^*` and `K_n°` -/
+
+section Complete
+
+open Multidigraph
+
+/-- The complete directed graph `K_n^*` on `Fin n` without loops: one arc `(u, v)` for each ordered
+pair of distinct vertices. -/
+def completeStar (n : ℕ) : Multidigraph (Fin n) {p : Fin n × Fin n // p.1 ≠ p.2} where
+  tail p := p.1.1
+  head p := p.1.2
+
+/-- The complete directed graph `K_n°` on `Fin n` with loops: one arc `(u, v)` for each ordered pair
+of vertices. -/
+def completeLoops (n : ℕ) : Multidigraph (Fin n) (Fin n × Fin n) where
+  tail := Prod.fst
+  head := Prod.snd
+
+/-- The complete directed graph on `Fin n` with loops exactly at the vertices of `S`. It
+interpolates between `K_n^*` (`S = ∅`) and `K_n°` (`S = univ`). -/
+def completeLoopsOn (n : ℕ) (S : Finset (Fin n)) :
+    Multidigraph (Fin n) {p : Fin n × Fin n // p.1 ≠ p.2 ∨ p.1 ∈ S} where
+  tail p := p.1.1
+  head p := p.1.2
+
+/-- `j_n(t) = j(K_n^*; t)`. -/
+noncomputable def circuitPolyStar (n : ℕ) : ℤ[X] := (completeStar n).circuitPoly
+
+/-- `J_n(t) = j(K_n°; t)`. -/
+noncomputable def circuitPolyLoops (n : ℕ) : ℤ[X] := (completeLoops n).circuitPoly
+
+/-- A vertex carrying a loop has in-degree `n`. -/
+theorem completeLoopsOn_inDeg_of_mem (n : ℕ) {S : Finset (Fin n)} {v : Fin n} (hv : v ∈ S) :
+    (completeLoopsOn n S).inDeg v = n := by
+  rw [inDeg]
+  refine Eq.trans ?_ (Finset.card_fin n)
+  refine card_bij' (fun e _ => e.1.1) (fun u _ => ⟨(u, v), ?_⟩) (fun _ _ => mem_univ _)
+    (fun u _ => Finset.mem_filter.2 ⟨mem_univ _, rfl⟩) (fun e he => ?_) (fun u _ => rfl)
+  · by_cases huv : u = v
+    · exact Or.inr (huv ▸ hv)
+    · exact Or.inl huv
+  · have he' : e.1.2 = v := (Finset.mem_filter.1 he).2
+    apply Subtype.ext
+    exact Prod.ext rfl he'.symm
+
+/-- Every vertex of `K_n^*` has in-degree `n - 1`. -/
+theorem completeStar_inDeg (n : ℕ) (v : Fin n) : (completeStar n).inDeg v = n - 1 := by
+  have hn : n - 1 = #(univ.erase v) := by
+    rw [card_erase_of_mem (mem_univ v), card_univ, Fintype.card_fin]
+  rw [inDeg, hn]
+  refine card_bij' (fun e _ => e.1.1) (fun u hu => ⟨(u, v), (mem_erase.1 hu).1⟩) (fun e he => ?_)
+    (fun u _ => Finset.mem_filter.2 ⟨mem_univ _, rfl⟩) (fun e he => ?_) (fun u _ => rfl)
+  · have he' : e.1.2 = v := (Finset.mem_filter.1 he).2
+    exact mem_erase.2 ⟨fun h => e.2 (h.trans he'.symm), mem_univ _⟩
+  · have he' : e.1.2 = v := (Finset.mem_filter.1 he).2
+    apply Subtype.ext
+    exact Prod.ext rfl he'.symm
+
+/-- Every vertex of `K_n^*` has out-degree `n - 1`. -/
+theorem completeStar_outDeg (n : ℕ) (v : Fin n) : (completeStar n).outDeg v = n - 1 := by
+  have hn : n - 1 = #(univ.erase v) := by
+    rw [card_erase_of_mem (mem_univ v), card_univ, Fintype.card_fin]
+  rw [outDeg, hn]
+  refine card_bij' (fun e _ => e.1.2) (fun u hu => ⟨(v, u), Ne.symm (mem_erase.1 hu).1⟩)
+    (fun e he => ?_) (fun u _ => Finset.mem_filter.2 ⟨mem_univ _, rfl⟩) (fun e he => ?_)
+    (fun u _ => rfl)
+  · have he' : e.1.1 = v := (Finset.mem_filter.1 he).2
+    exact mem_erase.2 ⟨fun h => e.2 (he'.trans h.symm), mem_univ _⟩
+  · have he' : e.1.1 = v := (Finset.mem_filter.1 he).2
+    apply Subtype.ext
+    exact Prod.ext he'.symm rfl
+
+/-- `K_n^*` is Eulerian. -/
+theorem completeStar_isEulerian (n : ℕ) : (completeStar n).IsEulerian := fun v => by
+  rw [completeStar_inDeg, completeStar_outDeg]
+
+/-- One step of Lemma 2.1 for the complete graphs: removing the loop at `v`. -/
+theorem circuitPoly_completeLoopsOn_insert (n : ℕ) {S : Finset (Fin n)} {v : Fin n} (hv : v ∉ S) :
+    (completeLoopsOn n (insert v S)).circuitPoly =
+      (X + (n : ℤ[X]) - 1) * (completeLoopsOn n S).circuitPoly := by
+  set ℓ : {p : Fin n × Fin n // p.1 ≠ p.2 ∨ p.1 ∈ insert v S} :=
+    ⟨(v, v), Or.inr (mem_insert_self v S)⟩
+  rw [circuitPoly_eq_mul_deleteArc (ℓ := ℓ) (v := v) rfl rfl,
+    completeLoopsOn_inDeg_of_mem n (mem_insert_self v S)]
+  congr 1
+  let ε : {p : Fin n × Fin n // p.1 ≠ p.2 ∨ p.1 ∈ S} ≃ {e // e ≠ ℓ} :=
+    { toFun := fun p => ⟨⟨p.1, p.2.imp id (mem_insert_of_mem)⟩, fun h => by
+          have h1 : p.1 = (v, v) := congrArg Subtype.val h
+          rcases p.2 with hp | hp
+          · exact hp (by rw [h1])
+          · exact hv (by rw [h1] at hp; exact hp)⟩
+      invFun := fun e => ⟨e.1.1, by
+          rcases e.1.2 with he | he
+          · exact Or.inl he
+          · by_cases h : e.1.1.1 = e.1.1.2
+            · right
+              rcases mem_insert.1 he with he' | he'
+              · exact absurd (Subtype.ext (Prod.ext he' (h.symm.trans he'))) e.2
+              · exact he'
+            · exact Or.inl h⟩
+      left_inv := fun p => rfl
+      right_inv := fun e => rfl }
+  exact circuitPoly_congr (G := completeLoopsOn n S)
+    (G' := (completeLoopsOn n (insert v S)).deleteArc ℓ) (f := id) Function.injective_id ε
+    (fun _ => rfl) (fun _ => rfl)
+
+/-- Removing the loops at the vertices of `S` one at a time. -/
+theorem circuitPoly_completeLoopsOn (n : ℕ) (S : Finset (Fin n)) :
+    (completeLoopsOn n S).circuitPoly = (X + (n : ℤ[X]) - 1) ^ #S * circuitPolyStar n := by
+  induction S using Finset.induction_on with
+  | empty =>
+    rw [card_empty, pow_zero, one_mul, circuitPolyStar]
+    exact circuitPoly_congr (f := id) Function.injective_id
+      (Equiv.subtypeEquivRight fun p => by simp) (fun _ => rfl) (fun _ => rfl)
+  | insert v S hv ih =>
+    rw [circuitPoly_completeLoopsOn_insert n hv, ih, card_insert_of_notMem hv, pow_succ]
+    ring
+
+/-- **Lemma 2.1**, second statement: `J_n(t) = (t + n - 1) ^ n j_n(t)`. -/
+theorem circuitPolyLoops_eq (n : ℕ) :
+    circuitPolyLoops n = (X + (n : ℤ[X]) - 1) ^ n * circuitPolyStar n := by
+  have h := circuitPoly_completeLoopsOn n univ
+  rw [card_univ, Fintype.card_fin] at h
+  rw [← h, circuitPolyLoops]
+  exact circuitPoly_congr (f := id) Function.injective_id
+    (Equiv.subtypeUnivEquiv fun p => Or.inr (mem_univ _)) (fun _ => rfl) (fun _ => rfl)
+
+/-- `j_n(1) = ((n - 1)!) ^ n`, the number of transition systems of `K_n^*`. -/
+theorem circuitPolyStar_eval_one (n : ℕ) : (circuitPolyStar n).eval 1 = ((n - 1)! : ℤ) ^ n := by
+  rw [circuitPolyStar, circuitPoly_eval_one_of_isEulerian _ (completeStar_isEulerian n)]
+  simp [completeStar_inDeg]
+
+/-- `J_0 = 1`. -/
+theorem circuitPolyLoops_zero : circuitPolyLoops 0 = 1 := by
+  have h1 : ∀ T : Perm (Fin 0 × Fin 0), numCycles T = 0 := fun T => by
+    rw [numCycles, Nat.card_eq_zero]
+    left
+    constructor
+    rintro ⟨⟨u, _⟩⟩
+    exact u.elim0
+  have h2 : (completeLoops 0).transitionSystems = univ := by
+    ext T
+    simp only [mem_transitionSystems, mem_univ, iff_true]
+    rintro ⟨u, _⟩
+    exact u.elim0
+  rw [circuitPolyLoops, circuitPoly, h2]
+  simp [h1]
+
+/-- `K_n^*` has `n (n - 1)` arcs. -/
+theorem card_arcs_completeStar (n : ℕ) :
+    Fintype.card {p : Fin n × Fin n // p.1 ≠ p.2} = n * (n - 1) := by
+  rw [Fintype.card_subtype_compl, Fintype.card_prod, Fintype.card_fin]
+  have : Fintype.card {p : Fin n × Fin n // p.1 = p.2} = n := by
+    refine Eq.trans ?_ (Fintype.card_fin n)
+    exact Fintype.card_congr
+      { toFun := fun p => p.1.1
+        invFun := fun i => ⟨(i, i), rfl⟩
+        left_inv := fun p => Subtype.ext (Prod.ext rfl p.2)
+        right_inv := fun i => rfl }
+  rw [this, Nat.mul_sub_one]
+
+/-- `deg j_n ≤ n (n - 1) / 2`. -/
+theorem natDegree_circuitPolyStar_le (n : ℕ) :
+    (circuitPolyStar n).natDegree ≤ n * (n - 1) / 2 := by
+  rw [circuitPolyStar, ← card_arcs_completeStar]
+  exact natDegree_circuitPoly_le_of_loopless fun e => e.2
+
+/-- The reversal `(u, v) ↦ (v, u)` of the arcs of `K_n^*`, a transition system whose closed trails
+are the `n (n - 1) / 2` pairs of opposite arcs. -/
+def reversal (n : ℕ) : Perm {p : Fin n × Fin n // p.1 ≠ p.2} :=
+  (Equiv.prodComm (Fin n) (Fin n)).subtypeEquiv fun _ => ne_comm
+
+/-- The reversal is a transition system of `K_n^*`. -/
+theorem reversal_mem_transitionSystems (n : ℕ) :
+    reversal n ∈ (completeStar n).transitionSystems := by
+  rw [mem_transitionSystems]
+  intro e
+  rfl
+
+/-- The reversal has `n (n - 1) / 2` cycles. -/
+theorem two_mul_numCycles_reversal (n : ℕ) :
+    2 * numCycles (reversal n) = n * (n - 1) := by
+  rw [← card_arcs_completeStar]
+  refine two_mul_numCycles_of_involutive _ ?_ fun e h => e.2 ?_
+  · ext e <;> rfl
+  · have := congrArg (fun p => p.1.1) h
+    exact this.symm
+
+/-- `deg j_n = n (n - 1) / 2`. -/
+theorem natDegree_circuitPolyStar (n : ℕ) :
+    (circuitPolyStar n).natDegree = n * (n - 1) / 2 := by
+  refine natDegree_eq_of_le_of_coeff_ne_zero (natDegree_circuitPolyStar_le n) ?_
+  rw [circuitPolyStar, coeff_circuitPoly, Nat.cast_ne_zero, ← pos_iff_ne_zero, card_pos]
+  refine ⟨reversal n, mem_filter.2 ⟨reversal_mem_transitionSystems n, ?_⟩⟩
+  have := two_mul_numCycles_reversal n
+  omega
+
+end Complete
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.CircuitPolynomial -/
+
+
+/- Begin Common.LatinSquare -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Latin arrays
+
+A Latin array is a map `L : ι → κ → σ` whose rows and columns are injective. For `Fin n` index and symbol types
+these are the Latin squares of order `n`.
+-/
+
+namespace LatinSquare
+
+variable {ι κ σ : Type*}
+
+/-- A Latin array: every row and every column is injective. -/
+structure IsLatin (L : ι → κ → σ) : Prop where
+  row_inj : ∀ i, Function.Injective (L i)
+  col_inj : ∀ j, Function.Injective (fun i => L i j)
+
+namespace IsLatin
+
+variable {L : ι → κ → σ}
+
+/-- If columns and symbols have the same cardinality, every row is a bijection. -/
+lemma row_bij [Fintype κ] [Fintype σ] (hL : IsLatin L) (h : Fintype.card κ = Fintype.card σ) (i : ι) :
+    Function.Bijective (L i) :=
+  (Fintype.bijective_iff_injective_and_card _).2 ⟨hL.row_inj i, h⟩
+
+/-- If rows and symbols have the same cardinality, every column is a bijection. -/
+lemma col_bij [Fintype ι] [Fintype σ] (hL : IsLatin L) (h : Fintype.card ι = Fintype.card σ) (j : κ) :
+    Function.Bijective (fun i => L i j) :=
+  (Fintype.bijective_iff_injective_and_card _).2 ⟨hL.col_inj j, h⟩
+
+end IsLatin
+
+end LatinSquare
+
+end
+/- End Common.LatinSquare -/
+
+
+/- Begin Common.PermanentFormula -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Permanent formula for the number of Latin squares (Lemma 2.1)
+
+`L_n = (-1)^(n^2) Σ_A (-1)^|A| per(A)^n`, summed over all `n × n` matrices `A` over `F_2` (read as 0/1 integer
+matrices, `liftZ`), `|A|` the number of ones (`weight`). The `(1,-1)` form is [McKay and Wanless, Ann. Comb. 9
+(2005), Theorem 3].
+
+Proof outline:
+1. `lpf_perm_pow`: `per(A)^n` counts the `n`-tuples `f` of permutations whose graphs (cells `(f k j, j)`) lie in
+   the ones of `A`.
+2. Exchange the sums. For fixed `f`, `Σ_A (-1)^|A| [graph f ⊆ A]` factors over the cells (`lpf_term_eq`); a cell
+   outside the union gives `1 - 1 = 0`, a cell inside gives `-1` (`lpf_cellFactor_sum`). Only covering tuples
+   remain, with value `(-1)^(n^2)` (`Covers`, `lpf_inner`).
+3. Covering tuples correspond bijectively to Latin squares, symbol `k` in the cells `(f k j, j)` (`latinEquiv`,
+   `lpf_card_eq`).
+
+`latinCount n` is the number of maps `Fin n → Fin n → Fin n` with injective rows and columns; the `Fintype`
+instance comes from `open Classical`.
+-/
+
+namespace PermanentFormula
+
+open Finset
+
+variable {n : ℕ}
+
+/-- The 0/1 integer lift of a matrix over `F_2`. -/
+def liftZ (A : Matrix (Fin n) (Fin n) (ZMod 2)) : Matrix (Fin n) (Fin n) ℤ :=
+  fun i j => ((A i j).val : ℤ)
+
+/-- Number of ones of a matrix over `F_2`. -/
+def weight (A : Matrix (Fin n) (Fin n) (ZMod 2)) : ℕ :=
+  (Finset.univ.filter (fun ij : Fin n × Fin n => A ij.1 ij.2 = 1)).card
+
+open Classical in
+/-- The number of Latin squares of order `n`. -/
+noncomputable def latinCount (n : ℕ) : ℕ :=
+  Fintype.card {L : Fin n → Fin n → Fin n // LatinSquare.IsLatin L}
+
+/-- A tuple of `n` permutations (column `j` to row `f k j`) covers all cells. -/
+def Covers (f : Fin n → Equiv.Perm (Fin n)) : Prop := ∀ i j, ∃ k, f k j = i
+
+instance (f : Fin n → Equiv.Perm (Fin n)) : Decidable (Covers f) := by
+  unfold Covers; infer_instance
+
+/-- The lift is the indicator function of the ones. -/
+lemma lpf_liftZ_eq (A : Matrix (Fin n) (Fin n) (ZMod 2)) (i j : Fin n) :
+    liftZ A i j = if A i j = 1 then 1 else 0 := by
+  unfold liftZ
+  generalize A i j = x
+  fin_cases x <;> rfl
+
+/-- Sum over `F_2`. -/
+lemma lpf_sum_zmod2 (φ : ZMod 2 → ℤ) : ∑ x, φ x = φ 0 + φ 1 := Fin.sum_univ_two φ
+
+/-- A double product of indicators is the indicator of the conjunction. -/
+lemma lpf_prod_prod_boole {α β : Type*} [Fintype α] [Fintype β] (p : α → β → Prop)
+    [∀ a b, Decidable (p a b)] [Decidable (∀ a b, p a b)] :
+    ∏ a, ∏ b, (if p a b then (1 : ℤ) else 0) = if ∀ a b, p a b then 1 else 0 := by
+  classical
+  simp only [Fintype.prod_boole]
+  congr 1
+
+/-- `per(A)^n` counts the `n`-tuples of permutations whose graphs lie in the ones of `A`. -/
+lemma lpf_perm_pow (A : Matrix (Fin n) (Fin n) (ZMod 2)) :
+    (liftZ A).permanent ^ n = ∑ f : Fin n → Equiv.Perm (Fin n),
+      if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0 := by
+  classical
+  rw [Matrix.permanent, Fintype.sum_pow]
+  refine Finset.sum_congr rfl fun f _ => ?_
+  simp only [lpf_liftZ_eq]
+  exact lpf_prod_prod_boole (fun k j => A (f k j) j = 1)
+
+/-- The sign `(-1)^|A|` as a product over the cells. -/
+lemma lpf_sign (A : Fin n → Fin n → ZMod 2) :
+    (-1 : ℤ) ^ weight A = ∏ i, ∏ j, (if A i j = 1 then (-1 : ℤ) else 1) := by
+  show (-1 : ℤ) ^ (Finset.univ.filter (fun ij : Fin n × Fin n => A ij.1 ij.2 = 1)).card = _
+  rw [← Finset.prod_const, Finset.prod_filter, ← Fintype.prod_prod_type']
+
+/-- Cell factor of the factorization: `cov` says whether the cell is hit by some `f k`. -/
+def cellFactor (cov : Prop) [Decidable cov] (x : ZMod 2) : ℤ :=
+  if cov then (if x = 1 then -1 else 0) else (if x = 1 then -1 else 1)
+
+/-- Sum of the cell factor: `-1` for covered cells, `0` for free cells. -/
+lemma lpf_cellFactor_sum (cov : Prop) [Decidable cov] :
+    ∑ x, cellFactor cov x = if cov then -1 else 0 := by
+  rw [lpf_sum_zmod2]
+  unfold cellFactor
+  split_ifs <;> simp_all
+
+/-- The term `(-1)^|A| [graph f ⊆ A]` factors over the cells. -/
+lemma lpf_term_eq (f : Fin n → Equiv.Perm (Fin n)) (A : Fin n → Fin n → ZMod 2) :
+    (-1 : ℤ) ^ weight A * (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0) =
+      ∏ i, ∏ j, cellFactor (∃ k, f k j = i) (A i j) := by
+  have h : (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0) =
+      ∏ i, ∏ j, (if (∃ k, f k j = i) → A i j = 1 then (1 : ℤ) else 0) := by
+    refine Eq.trans ?_ (lpf_prod_prod_boole (fun i j => (∃ k, f k j = i) → A i j = 1)).symm
+    apply if_congr _ rfl rfl
+    constructor
+    · rintro h i j ⟨k, rfl⟩
+      exact h k j
+    · intro h k j
+      exact h _ j ⟨k, rfl⟩
+  rw [h, lpf_sign, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun j _ => ?_
+  unfold cellFactor
+  split_ifs <;> simp_all
+
+/-- The cell product is `(-1)^(n*n)` for a covering tuple and `0` otherwise. -/
+lemma lpf_prod_cover (f : Fin n → Equiv.Perm (Fin n)) :
+    ∏ i, ∏ j, (if ∃ k, f k j = i then (-1 : ℤ) else 0) =
+      if Covers f then (-1 : ℤ) ^ (n * n) else 0 := by
+  simp only [Fintype.prod_ite_zero, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+    ← pow_mul]
+  rfl
+
+/-- The signed sum over all `A` containing the graphs of `f` is `(-1)^(n*n)` if `f` covers all cells and `0`
+otherwise. -/
+lemma lpf_inner (f : Fin n → Equiv.Perm (Fin n)) :
+    ∑ A : Matrix (Fin n) (Fin n) (ZMod 2),
+        (-1 : ℤ) ^ weight A * (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0) =
+      if Covers f then (-1 : ℤ) ^ (n * n) else 0 := by
+  calc _ = ∑ A : Fin n → Fin n → ZMod 2, ∏ i, ∏ j, cellFactor (∃ k, f k j = i) (A i j) :=
+        Finset.sum_congr rfl fun A _ => lpf_term_eq f A
+    _ = ∏ i, ∑ r : Fin n → ZMod 2, ∏ j, cellFactor (∃ k, f k j = i) (r j) :=
+        (Fintype.prod_sum (fun i (r : Fin n → ZMod 2) =>
+          ∏ j, cellFactor (∃ k, f k j = i) (r j))).symm
+    _ = ∏ i, ∏ j, ∑ x, cellFactor (∃ k, f k j = i) x := by
+        refine Finset.prod_congr rfl fun i _ => ?_
+        exact (Fintype.prod_sum (fun j x => cellFactor (∃ k, f k j = i) x)).symm
+    _ = ∏ i, ∏ j, (if ∃ k, f k j = i then (-1 : ℤ) else 0) := by
+        simp only [lpf_cellFactor_sum]
+    _ = _ := lpf_prod_cover f
+
+section Bijection
+
+open LatinSquare
+
+/-- Column `j` of a Latin square as a bijection row ↦ symbol. -/
+noncomputable def colEquiv {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (j : Fin n) :
+    Fin n ≃ Fin n :=
+  Equiv.ofBijective (fun i => L i j) (hL.col_bij rfl j)
+
+/-- The inverse of `colEquiv` gives the row of a symbol. -/
+lemma lpf_colEquiv_symm_apply {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (j k : Fin n) :
+    L ((colEquiv hL j).symm k) j = k :=
+  (colEquiv hL j).apply_symm_apply k
+
+/-- The inverse of `colEquiv` at an entry gives its row. -/
+lemma lpf_colEquiv_symm_L {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (i j : Fin n) :
+    (colEquiv hL j).symm (L i j) = i :=
+  (colEquiv hL j).symm_apply_apply i
+
+/-- The cells of symbol `k` of a Latin square as a permutation column ↦ row. -/
+noncomputable def symbolPerm {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (k : Fin n) :
+    Equiv.Perm (Fin n) :=
+  Equiv.ofBijective (fun j => (colEquiv hL j).symm k) (Finite.injective_iff_bijective.mp
+    (by
+      intro j j' h
+      have h' : (colEquiv hL j).symm k = (colEquiv hL j').symm k := h
+      apply hL.row_inj ((colEquiv hL j).symm k)
+      show L _ j = L _ j'
+      rw [lpf_colEquiv_symm_apply hL, h', lpf_colEquiv_symm_apply hL]))
+
+/-- Evaluation of `symbolPerm`. -/
+lemma lpf_symbolPerm_apply {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (k j : Fin n) :
+    symbolPerm hL k j = (colEquiv hL j).symm k := rfl
+
+/-- The symbol classes of a Latin square cover all cells. -/
+lemma lpf_symbolPerm_covers {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    Covers (symbolPerm hL) := fun i j => ⟨L i j, by
+  rw [lpf_symbolPerm_apply, lpf_colEquiv_symm_L]⟩
+
+/-- Column `j` of a covering tuple as a bijection symbol ↦ row. -/
+noncomputable def rowEquiv {f : Fin n → Equiv.Perm (Fin n)} (hf : Covers f) (j : Fin n) :
+    Fin n ≃ Fin n :=
+  Equiv.ofBijective (fun k => f k j) (Function.Surjective.bijective_of_finite fun i => hf i j)
+
+/-- The inverse of `rowEquiv` gives the symbol of a row. -/
+lemma lpf_rowEquiv_symm_apply {f : Fin n → Equiv.Perm (Fin n)} (hf : Covers f) (i j : Fin n) :
+    f ((rowEquiv hf j).symm i) j = i :=
+  (rowEquiv hf j).apply_symm_apply i
+
+/-- The inverse of `rowEquiv` at `f k j` gives `k`. -/
+lemma lpf_rowEquiv_symm_f {f : Fin n → Equiv.Perm (Fin n)} (hf : Covers f) (k j : Fin n) :
+    (rowEquiv hf j).symm (f k j) = k :=
+  (rowEquiv hf j).symm_apply_apply k
+
+/-- The Latin square of a covering tuple: symbol `k` in cell `(f k j, j)`. -/
+noncomputable def squareOf {f : Fin n → Equiv.Perm (Fin n)} (hf : Covers f) :
+    Fin n → Fin n → Fin n :=
+  fun i j => (rowEquiv hf j).symm i
+
+/-- The square of a covering tuple is Latin. -/
+lemma lpf_squareOf_latin {f : Fin n → Equiv.Perm (Fin n)} (hf : Covers f) :
+    IsLatin (squareOf hf) where
+  row_inj i j j' h := by
+    have h1 := lpf_rowEquiv_symm_apply hf i j
+    have h2 := lpf_rowEquiv_symm_apply hf i j'
+    unfold squareOf at h
+    rw [h] at h1
+    exact (f _).injective (h1.trans h2.symm)
+  col_inj j := (rowEquiv hf j).symm.injective
+
+/-- Latin squares correspond to `n`-tuples of permutations covering all cells. -/
+noncomputable def latinEquiv (n : ℕ) :
+    {L : Fin n → Fin n → Fin n // IsLatin L} ≃
+      {f : Fin n → Equiv.Perm (Fin n) // Covers f} where
+  toFun L := ⟨symbolPerm L.2, lpf_symbolPerm_covers L.2⟩
+  invFun f := ⟨squareOf f.2, lpf_squareOf_latin f.2⟩
+  left_inv L := by
+    apply Subtype.ext
+    funext i j
+    change (rowEquiv _ j).symm i = L.1 i j
+    rw [Equiv.symm_apply_eq]
+    change i = symbolPerm L.2 (L.1 i j) j
+    rw [lpf_symbolPerm_apply, lpf_colEquiv_symm_L]
+  right_inv f := by
+    apply Subtype.ext
+    funext k
+    refine Equiv.ext fun j => ?_
+    change (colEquiv (lpf_squareOf_latin f.2) j).symm k = f.1 k j
+    rw [Equiv.symm_apply_eq]
+    change k = squareOf f.2 (f.1 k j) j
+    unfold squareOf
+    rw [lpf_rowEquiv_symm_f]
+
+/-- Latin squares correspond bijectively to the `n`-tuples of permutations whose graphs cover all cells. -/
+lemma lpf_card_eq (n : ℕ) :
+    latinCount n = Fintype.card {f : Fin n → Equiv.Perm (Fin n) // Covers f} := by
+  classical
+  unfold latinCount
+  exact Fintype.card_congr (latinEquiv n)
+
+end Bijection
+
+/-- Permanent formula: the number of Latin squares of order `n` is `(-1)^(n^2) Σ_A (-1)^|A| per(A)^n`, summed
+over all 0/1 matrices `A`. -/
+theorem lpf_latinCount_eq (n : ℕ) :
+    (latinCount n : ℤ) = (-1 : ℤ) ^ (n * n) *
+      ∑ A : Matrix (Fin n) (Fin n) (ZMod 2), (-1 : ℤ) ^ weight A * (liftZ A).permanent ^ n := by
+  have hsum : ∑ A : Matrix (Fin n) (Fin n) (ZMod 2), (-1 : ℤ) ^ weight A * (liftZ A).permanent ^ n
+      = (-1 : ℤ) ^ (n * n) * (Fintype.card {f : Fin n → Equiv.Perm (Fin n) // Covers f} : ℤ) := by
+    calc _ = ∑ A : Matrix (Fin n) (Fin n) (ZMod 2), ∑ f : Fin n → Equiv.Perm (Fin n),
+          (-1 : ℤ) ^ weight A * (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0) := by
+          refine Finset.sum_congr rfl fun A _ => ?_
+          rw [lpf_perm_pow, Finset.mul_sum]
+      _ = ∑ f : Fin n → Equiv.Perm (Fin n), ∑ A : Matrix (Fin n) (Fin n) (ZMod 2),
+          (-1 : ℤ) ^ weight A * (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0) :=
+          Finset.sum_comm
+      _ = ∑ f : Fin n → Equiv.Perm (Fin n), if Covers f then (-1 : ℤ) ^ (n * n) else 0 :=
+          Finset.sum_congr rfl fun f _ => lpf_inner f
+      _ = _ := by
+          rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul,
+            Fintype.card_subtype, mul_comm]
+  rw [hsum, lpf_card_eq, ← mul_assoc, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow,
+    one_mul]
+
+end PermanentFormula
+
+end
+/- End Common.PermanentFormula -/
+
+
+/- Begin Common.WeightedPermanent -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Weighted permanents
+
+For a weight `w : Perm (Fin n) → ℤ` the weighted permanent is `wper w M = ∑_σ w σ ∏_i M (σ i) i`. The permanent
+is the case `w = 1` (`wper_one`), the determinant the case `w = sign` (`wper_sign`). Every weighted permanent is
+linear in each column (`wper_col_split`); this is the only property of `per` and `det` used by the XOR expansion
+of the orbit sums.
+-/
+
+namespace WeightedPermanent
+
+open Matrix Equiv Finset
+
+variable {n : ℕ}
+
+/-- The weighted permanent `∑_σ w σ ∏_i M (σ i) i`. -/
+def wper (w : Perm (Fin n) → ℤ) (M : Matrix (Fin n) (Fin n) ℤ) : ℤ :=
+  ∑ σ : Perm (Fin n), w σ * ∏ i, M (σ i) i
+
+/-- The sign weight. -/
+def sgnW (σ : Perm (Fin n)) : ℤ := ((Perm.sign σ : ℤˣ) : ℤ)
+
+/-- The permanent is the weighted permanent with weight `1`. -/
+theorem wper_one (M : Matrix (Fin n) (Fin n) ℤ) : wper 1 M = M.permanent := by
+  simp [wper, Matrix.permanent]
+
+/-- The determinant is the weighted permanent with the sign weight. -/
+theorem wper_sign (M : Matrix (Fin n) (Fin n) ℤ) : wper sgnW M = M.det := by
+  simp [wper, sgnW, Matrix.det_apply']
+
+/-- Expansion of a weighted permanent along column `a`. -/
+theorem wper_col_expand (w : Perm (Fin n) → ℤ) (M : Matrix (Fin n) (Fin n) ℤ) (a : Fin n) :
+    wper w M = ∑ σ : Perm (Fin n), M (σ a) a * (w σ * ∏ i ∈ univ.erase a, M (σ i) i) := by
+  unfold wper
+  refine sum_congr rfl (fun σ _ => ?_)
+  rw [← Finset.mul_prod_erase univ (fun i => M (σ i) i) (mem_univ a)]
+  ring
+
+/-- Linearity in one column: if column `a` equals `∑ c_l u_l + 2 x`, the weighted permanent splits
+accordingly. -/
+theorem wper_col_split (w : Perm (Fin n) → ℤ) (M : Matrix (Fin n) (Fin n) ℤ) (a : Fin n) {m : ℕ}
+    (u : Fin m → Fin n → ℤ) (c : Fin m → ℤ) (x : Fin n → ℤ)
+    (h : ∀ i, M i a = ∑ l, c l * u l i + 2 * x i) :
+    wper w M = ∑ l, c l * wper w (M.updateCol a (u l)) + 2 * wper w (M.updateCol a x) := by
+  have key : ∀ v : Fin n → ℤ, wper w (M.updateCol a v) =
+      ∑ σ : Perm (Fin n), v (σ a) * (w σ * ∏ i ∈ univ.erase a, M (σ i) i) := by
+    intro v
+    rw [wper_col_expand]
+    refine sum_congr rfl (fun σ _ => ?_)
+    rw [updateCol_self]
+    congr 2
+    refine prod_congr rfl (fun i hi => ?_)
+    rw [updateCol_ne (ne_of_mem_erase hi)]
+  rw [wper_col_expand w M a]
+  simp_rw [key, h, add_mul, sum_add_distrib, sum_mul, mul_sum, mul_assoc]
+  rw [sum_comm]
+
+end WeightedPermanent
+
+end
+/- End Common.WeightedPermanent -/
+
+
+/- Begin Common.DeterminantFormula -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Determinant formula for the signed number of Latin squares
+
+For a Latin square `L` of order `n` and a symbol `k`, let `σ_k` be the permutation sending row `i` to the column of
+symbol `k` in row `i` (`symbolRowPerm`). The signed count is `D_n = ∑_L ∏_k sgn(σ_k)` (`signedLatinCount`), and
+
+  `D_n = (-1)^(n^2) Σ_A (-1)^|A| det(A)^n`,
+
+summed over all `n × n` matrices `A` over `F_2` read as 0/1 integer matrices (`ldf_signedLatinCount_eq`). This is
+Stones' formula [Kotlar, arXiv:1204.5276, Theorem 1.5]; the proof is that of the permanent formula
+(`PermanentFormula.lpf_latinCount_eq`) with the sign weights carried along:
+1. `ldf_det_pow`: `det(A)^n` is the sum of `∏_k sgn(f k)` over the `n`-tuples `f` of permutations whose graphs
+   (cells `(f k j, j)`) lie in the ones of `A`.
+2. Exchange the sums; the inner sum over `A` is `PermanentFormula.lpf_inner`: only covering tuples remain.
+3. Covering tuples are Latin squares (`PermanentFormula.latinEquiv`), and `f k` is the inverse of `σ_k`.
+
+By conjugation, `D_n` equals `L_n^re - L_n^ro`, the number of row-even minus the number of row-odd Latin squares
+(`ldf_signedLatinCount_eq_alonTarsi`); this is the difference in the Alon–Tarsi conjecture up to sign.
+-/
+
+namespace DeterminantFormula
+
+open Finset PermanentFormula LatinSquare WeightedPermanent
+
+variable {n : ℕ}
+
+/-- The cells of symbol `k` of a Latin square as a permutation row ↦ column. -/
+noncomputable def symbolRowPerm {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (k : Fin n) :
+    Equiv.Perm (Fin n) :=
+  (symbolPerm hL k).symm
+
+/-- `symbolRowPerm hL k i` is the column of symbol `k` in row `i`. -/
+lemma ldf_symbolRowPerm_spec {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (k i : Fin n) :
+    L i (symbolRowPerm hL k i) = k := by
+  have h : symbolPerm hL k (symbolRowPerm hL k i) = i := (symbolPerm hL k).apply_symm_apply i
+  calc L i (symbolRowPerm hL k i) = L (symbolPerm hL k (symbolRowPerm hL k i)) (symbolRowPerm hL k i) := by
+        rw [h]
+    _ = k := lpf_colEquiv_symm_apply hL _ k
+
+open Classical in
+/-- The signed number of Latin squares of order `n`: the sum over all Latin squares of the product over the symbols
+of the sign of the permutation row ↦ column of that symbol. -/
+noncomputable def signedLatinCount (n : ℕ) : ℤ :=
+  ∑ L : {L : Fin n → Fin n → Fin n // IsLatin L}, ∏ k, ((Equiv.Perm.sign (symbolRowPerm L.2 k) : ℤˣ) : ℤ)
+
+/-- `det(A)^n` is the signed count of the `n`-tuples of permutations whose graphs lie in the ones of `A`. -/
+lemma ldf_det_pow (A : Matrix (Fin n) (Fin n) (ZMod 2)) :
+    (liftZ A).det ^ n = ∑ f : Fin n → Equiv.Perm (Fin n),
+      (∏ k, sgnW (f k)) * if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0 := by
+  classical
+  rw [← wper_sign, wper, Fintype.sum_pow]
+  refine Finset.sum_congr rfl fun f _ => ?_
+  rw [prod_mul_distrib]
+  simp only [lpf_liftZ_eq]
+  rw [lpf_prod_prod_boole (fun k j => A (f k j) j = 1)]
+
+/-- Determinant formula: the signed number of Latin squares of order `n` is `(-1)^(n^2) Σ_A (-1)^|A| det(A)^n`,
+summed over all 0/1 matrices `A`. -/
+theorem ldf_signedLatinCount_eq (n : ℕ) :
+    signedLatinCount n = (-1 : ℤ) ^ (n * n) *
+      ∑ A : Matrix (Fin n) (Fin n) (ZMod 2), (-1 : ℤ) ^ weight A * (liftZ A).det ^ n := by
+  classical
+  set P : (Fin n → Equiv.Perm (Fin n)) → ℤ := fun f => ∏ k, sgnW (f k) with hP
+  have hsum : ∑ A : Matrix (Fin n) (Fin n) (ZMod 2), (-1 : ℤ) ^ weight A * (liftZ A).det ^ n
+      = (-1 : ℤ) ^ (n * n) * ∑ f : {f : Fin n → Equiv.Perm (Fin n) // Covers f}, P f.1 := by
+    calc _ = ∑ A : Matrix (Fin n) (Fin n) (ZMod 2), ∑ f : Fin n → Equiv.Perm (Fin n),
+          P f * ((-1 : ℤ) ^ weight A * (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0)) := by
+          refine Finset.sum_congr rfl fun A _ => ?_
+          rw [ldf_det_pow, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun f _ => ?_
+          ring
+      _ = ∑ f : Fin n → Equiv.Perm (Fin n), P f * ∑ A : Matrix (Fin n) (Fin n) (ZMod 2),
+          (-1 : ℤ) ^ weight A * (if ∀ k j, A (f k j) j = 1 then (1 : ℤ) else 0) := by
+          rw [Finset.sum_comm]
+          simp only [Finset.mul_sum]
+      _ = ∑ f : Fin n → Equiv.Perm (Fin n), P f * (if Covers f then (-1 : ℤ) ^ (n * n) else 0) :=
+          Finset.sum_congr rfl fun f _ => by rw [lpf_inner f]
+      _ = (-1 : ℤ) ^ (n * n) * ∑ f ∈ univ.filter Covers, P f := by
+          rw [Finset.mul_sum, Finset.sum_filter]
+          refine Finset.sum_congr rfl fun f _ => ?_
+          split_ifs <;> ring
+      _ = _ := by
+          congr 1
+          exact (Finset.sum_subtype _ (by simp) P)
+  have hL : signedLatinCount n = ∑ f : {f : Fin n → Equiv.Perm (Fin n) // Covers f}, P f.1 := by
+    unfold signedLatinCount
+    refine Fintype.sum_equiv (latinEquiv n) _ _ fun L => ?_
+    simp only [hP, sgnW, symbolRowPerm, Equiv.Perm.sign_symm]
+    rfl
+  rw [hL, hsum, ← mul_assoc, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
+
+/-! ## The signed count is the Alon–Tarsi difference `L_n^re - L_n^ro` (row-even minus row-odd Latin squares) -/
+
+/-- Row `i` of a Latin square as a permutation column ↦ symbol. -/
+noncomputable def rowPerm {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (i : Fin n) : Equiv.Perm (Fin n) :=
+  Equiv.ofBijective (L i) (hL.row_bij rfl i)
+
+open Classical in
+/-- The Alon–Tarsi difference `L_n^re - L_n^ro`: the sum over all Latin squares of the product of the signs of the rows
+(each row a permutation column ↦ symbol). -/
+noncomputable def alonTarsiNumber (n : ℕ) : ℤ :=
+  ∑ L : {L : Fin n → Fin n → Fin n // IsLatin L}, ∏ i, ((Equiv.Perm.sign (rowPerm L.2 i) : ℤˣ) : ℤ)
+
+/-- `symbolRowPerm hL k i = j` iff `L i j = k`. -/
+lemma ldf_symbolRowPerm_eq_iff {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (k i j : Fin n) :
+    symbolRowPerm hL k i = j ↔ L i j = k := by
+  constructor
+  · rintro rfl; exact ldf_symbolRowPerm_spec hL k i
+  · intro h
+    exact hL.row_inj i ((ldf_symbolRowPerm_spec hL k i).trans h.symm)
+
+/-- The conjugate `(k, i) ↦ column of symbol `k` in row `i`` of a Latin square is Latin. -/
+lemma ldf_conj_latin {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    IsLatin (fun k i => symbolRowPerm hL k i) where
+  row_inj k := (symbolRowPerm hL k).injective
+  col_inj i k k' h := by
+    have h1 := ldf_symbolRowPerm_spec hL k i
+    have h2 := ldf_symbolRowPerm_spec hL k' i
+    simp only at h
+    rw [h] at h1
+    exact h1.symm.trans h2
+
+/-- The signed count equals the Alon–Tarsi number: `D_n = L_n^re - L_n^ro`. The conjugation
+`L ↦ ((k, i) ↦ column of symbol k in row i)` is a bijection of Latin squares whose rows are the permutations
+`σ_k` of `L`. -/
+theorem ldf_signedLatinCount_eq_alonTarsi (n : ℕ) : signedLatinCount n = alonTarsiNumber n := by
+  classical
+  let conj : {L : Fin n → Fin n → Fin n // IsLatin L} → {L : Fin n → Fin n → Fin n // IsLatin L} :=
+    fun L => ⟨fun k i => symbolRowPerm L.2 k i, ldf_conj_latin L.2⟩
+  have hinj : Function.Injective conj := by
+    intro L1 L2 h
+    apply Subtype.ext
+    funext i j
+    have h1 : symbolRowPerm L1.2 (L1.1 i j) i = j := (ldf_symbolRowPerm_eq_iff L1.2 _ i j).2 rfl
+    have h2 : symbolRowPerm L2.2 (L1.1 i j) i = j := by
+      have : symbolRowPerm L1.2 (L1.1 i j) i = symbolRowPerm L2.2 (L1.1 i j) i :=
+        congrFun (congrFun (congrArg Subtype.val h) (L1.1 i j)) i
+      rw [← this, h1]
+    exact ((ldf_symbolRowPerm_eq_iff L2.2 _ i j).1 h2).symm
+  have hbij : Function.Bijective conj := (Fintype.bijective_iff_injective_and_card conj).2 ⟨hinj, rfl⟩
+  unfold signedLatinCount alonTarsiNumber
+  refine Fintype.sum_bijective conj hbij _ _ fun L => ?_
+  refine prod_congr rfl fun k _ => ?_
+  congr 3
+  ext i
+  rfl
+
+end DeterminantFormula
+
+end
+/- End Common.DeterminantFormula -/
+
+
+/- Begin AlonTarsiOrders.Unipotent -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Normalising Latin squares: `D_n`, the diagonal count and `U_n` (Lemma 2.4 (2), (3))
+
+Symbols, rows and columns are `Fin n`; the symbol `1` of the paper is `0 : Fin n`. For a Latin square `L` the
+symbol sign is `∏_k sgn(σ_k)`, where `σ_k` (`DeterminantFormula.symbolRowPerm`) sends row `i` to the column of
+symbol `k` in row `i` (`symbolSign`). The signed count `D_n = DeterminantFormula.signedLatinCount n` is the sum of
+the symbol signs over all Latin squares. We define
+
+* `diagSignedCount n`: the same sum over the Latin squares with `L i i = 0` for all `i`, i.e. with `σ_0 = id`
+  (the signed count of ordered decompositions of `J - I` into `n - 1` permutation matrices);
+* `unipotentSignedCount n`: the sum over the Latin squares with `L i i = 0` for all `i` and first row
+  `(0, 1, ..., n - 1)`; this is `U_n` of the paper.
+
+Main results:
+
+* `signedLatinCount_eq_zero_of_odd`: `D_n = 0` for odd `n > 1` (Section 1). Swapping two columns is an involution
+  on Latin squares that multiplies each `sgn(σ_k)` by `-1`, hence the symbol sign by `(-1)^n = -1`.
+* `signedLatinCount_eq_factorial_mul_diag` (Lemma 2.4 (3)): for even `n`, `D_n = n! * diagSignedCount n`.
+  Permuting the columns by `σ_0` gives a bijection between Latin squares and pairs (permutation `π`, square with
+  `σ_0 = id`); it multiplies the symbol sign by `sgn(π)^n = 1`.
+* `diagSignedCount_eq` (Lemma 2.4 (2)): `diagSignedCount n = (n - 1)! * U_n`. Relabelling the symbols by a
+  permutation fixing `0` keeps the diagonal and the symbol sign; every square with zero diagonal is the
+  relabelling of exactly one square with first row `(0, 1, ..., n - 1)`, by the permutation given by its first row.
+* `signedLatinCount_eq_unipotent`: for even `n`, `D_n = n! * (n - 1)! * U_n`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset LatinSquare DeterminantFormula Equiv Nat
+
+variable {n : ℕ}
+
+/-! ## The symbol sign -/
+
+/-- The symbol sign of a Latin square: the product over all symbols `k` of the sign of the permutation
+row ↦ column of `k`. -/
+noncomputable def symbolSign {L : Fin n → Fin n → Fin n} (hL : IsLatin L) : ℤ :=
+  ∏ k, ((Perm.sign (symbolRowPerm hL k) : ℤˣ) : ℤ)
+
+open Classical in
+/-- `D_n` is the sum of the symbol signs. -/
+lemma signedLatinCount_eq_sum_symbolSign (n : ℕ) :
+    signedLatinCount n = ∑ L : {L : Fin n → Fin n → Fin n // IsLatin L}, symbolSign L.2 := rfl
+
+/-- An even power of a sign is one: `sgn(τ)^m = 1` for even `m`. -/
+lemma sign_pow_of_even (τ : Perm (Fin n)) {m : ℕ} (hm : Even m) :
+    ((Perm.sign τ : ℤˣ) : ℤ) ^ m = 1 := by
+  rcases Int.units_eq_one_or (Perm.sign τ) with h | h <;> simp [h, hm.neg_one_pow]
+
+/-- A sum over pairs of a function of the second component. -/
+lemma sum_prod_snd {α β : Type*} [Fintype α] [Fintype β] (f : β → ℤ) :
+    ∑ p : α × β, f p.2 = Fintype.card α * ∑ b, f b := by
+  rw [Fintype.sum_prod_type]
+  simp
+
+/-! ## Permuting the columns -/
+
+/-- Permuting the columns of a square: column `j` of the new square is column `τ j` of `L`. -/
+def permCols (L : Fin n → Fin n → Fin n) (τ : Perm (Fin n)) : Fin n → Fin n → Fin n :=
+  fun i j => L i (τ j)
+
+/-- Permuting the columns of a Latin square gives a Latin square. -/
+lemma isLatin_permCols {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (τ : Perm (Fin n)) :
+    IsLatin (permCols L τ) where
+  row_inj i := (hL.row_inj i).comp τ.injective
+  col_inj j := hL.col_inj (τ j)
+
+/-- After permuting the columns by `τ`, the permutation row ↦ column of symbol `k` is `τ⁻¹ * σ_k`. -/
+lemma symbolRowPerm_permCols {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (τ : Perm (Fin n)) (k : Fin n) :
+    symbolRowPerm (isLatin_permCols hL τ) k = τ⁻¹ * symbolRowPerm hL k := by
+  refine Equiv.ext fun i => ?_
+  rw [ldf_symbolRowPerm_eq_iff]
+  simp [permCols, ldf_symbolRowPerm_spec]
+
+/-- Permuting the columns by `τ` multiplies the symbol sign by `sgn(τ)^n`. -/
+lemma symbolSign_permCols {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (τ : Perm (Fin n)) :
+    symbolSign (isLatin_permCols hL τ) = ((Perm.sign τ : ℤˣ) : ℤ) ^ n * symbolSign hL := by
+  unfold symbolSign
+  simp only [symbolRowPerm_permCols hL τ, map_mul, Perm.sign_inv, Units.val_mul, prod_mul_distrib, prod_const,
+    Finset.card_fin]
+
+/-- Permuting the columns by `τ`, as a bijection of the Latin squares. -/
+def permColsEquiv (n : ℕ) (τ : Perm (Fin n)) :
+    {L : Fin n → Fin n → Fin n // IsLatin L} ≃ {L : Fin n → Fin n → Fin n // IsLatin L} where
+  toFun L := ⟨permCols L.1 τ, isLatin_permCols L.2 τ⟩
+  invFun L := ⟨permCols L.1 τ⁻¹, isLatin_permCols L.2 τ⁻¹⟩
+  left_inv L := by
+    apply Subtype.ext
+    funext i j
+    simp [permCols]
+  right_inv L := by
+    apply Subtype.ext
+    funext i j
+    simp [permCols]
+
+/-- **Section 1.** For odd `n > 1` the signed count vanishes: `D_n = 0`. Swapping two columns is a bijection of the
+Latin squares that changes the sign of every `σ_k`, hence multiplies the symbol sign by `(-1)^n = -1`. (For `n = 1`
+the single Latin square gives `D_1 = 1`.) -/
+theorem signedLatinCount_eq_zero_of_odd (hn : Odd n) (h1 : 1 < n) : signedLatinCount n = 0 := by
+  classical
+  have hab : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, h1⟩ := by simp [Fin.ext_iff]
+  have h : signedLatinCount n = -signedLatinCount n := by
+    rw [signedLatinCount_eq_sum_symbolSign, ← Finset.sum_neg_distrib]
+    refine Fintype.sum_equiv (permColsEquiv n (swap ⟨0, by omega⟩ ⟨1, h1⟩)) _ _ fun L => ?_
+    show symbolSign L.2 = -symbolSign (isLatin_permCols L.2 (swap ⟨0, by omega⟩ ⟨1, h1⟩))
+    rw [symbolSign_permCols L.2, Perm.sign_swap hab]
+    simp [hn.neg_one_pow]
+  linarith
+
+/-! ## Normalising the symbol `0` to the diagonal (Lemma 2.4 (3)) -/
+
+/-- `σ_0 = id` iff the symbol `0` fills the diagonal. -/
+lemma symbolRowPerm_zero_eq_one_iff [NeZero n] {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    symbolRowPerm hL 0 = 1 ↔ ∀ i, L i i = 0 := by
+  rw [Perm.ext_iff]
+  simp only [Perm.one_apply, ldf_symbolRowPerm_eq_iff]
+
+open Classical in
+/-- The signed count of the Latin squares with `L i i = 0` for all `i` (equivalently `σ_0 = id`): the sum of their
+symbol signs. -/
+noncomputable def diagSignedCount (n : ℕ) [NeZero n] : ℤ :=
+  ∑ L : {L : Fin n → Fin n → Fin n // IsLatin L ∧ ∀ i, L i i = 0}, symbolSign L.2.1
+
+/-- A Latin square corresponds to the pair `(σ_0, L')`, where `L'` is `L` with columns permuted by `σ_0`; the
+square `L'` has the symbol `0` on the diagonal. -/
+noncomputable def diagEquiv (n : ℕ) [NeZero n] :
+    {L : Fin n → Fin n → Fin n // IsLatin L} ≃
+      Perm (Fin n) × {L : Fin n → Fin n → Fin n // IsLatin L ∧ ∀ i, L i i = 0} where
+  toFun L := (symbolRowPerm L.2 0, ⟨permCols L.1 (symbolRowPerm L.2 0), isLatin_permCols L.2 _,
+    fun i => ldf_symbolRowPerm_spec L.2 0 i⟩)
+  invFun p := ⟨permCols p.2.1 p.1⁻¹, isLatin_permCols p.2.2.1 _⟩
+  left_inv L := by
+    apply Subtype.ext
+    funext i j
+    simp [permCols]
+  right_inv p := by
+    obtain ⟨π, M, hM, hd⟩ := p
+    have h1 : symbolRowPerm (isLatin_permCols hM π⁻¹) 0 = π := by
+      rw [symbolRowPerm_permCols hM π⁻¹, (symbolRowPerm_zero_eq_one_iff hM).2 hd, inv_inv, mul_one]
+    refine Prod.ext h1 (Subtype.ext ?_)
+    show permCols (permCols M π⁻¹) (symbolRowPerm (isLatin_permCols hM π⁻¹) 0) = M
+    rw [h1]
+    funext i j
+    simp [permCols]
+
+/-- **Lemma 2.4 (3).** For even `n`, `D_n = n! * diagSignedCount n`. Permuting the columns of a Latin square by
+its permutation `σ_0` moves the symbol `0` to the diagonal and multiplies the symbol sign by `sgn(σ_0)^n = 1`; each
+of the `n!` permutations occurs as `σ_0` equally often. -/
+theorem signedLatinCount_eq_factorial_mul_diag (n : ℕ) [NeZero n] (hn : Even n) :
+    signedLatinCount n = n ! * diagSignedCount n := by
+  classical
+  have h := Fintype.sum_equiv (diagEquiv n) (fun L => symbolSign L.2)
+    (fun p => (fun M : {L : Fin n → Fin n → Fin n // IsLatin L ∧ ∀ i, L i i = 0} => symbolSign M.2.1) p.2)
+    (fun L => by
+      show symbolSign L.2 = symbolSign (isLatin_permCols L.2 _)
+      rw [symbolSign_permCols L.2, sign_pow_of_even _ hn, one_mul])
+  rw [signedLatinCount_eq_sum_symbolSign, h]
+  refine (sum_prod_snd (α := Perm (Fin n))
+    (fun M : {L : Fin n → Fin n → Fin n // IsLatin L ∧ ∀ i, L i i = 0} => symbolSign M.2.1)).trans ?_
+  rw [Fintype.card_perm, Fintype.card_fin]
+  rfl
+
+/-! ## Relabelling the symbols (Lemma 2.4 (2)) -/
+
+/-- Relabelling the symbols of a square by `ρ`. -/
+def relabel (ρ : Perm (Fin n)) (L : Fin n → Fin n → Fin n) : Fin n → Fin n → Fin n :=
+  fun i j => ρ (L i j)
+
+/-- Relabelling the symbols of a Latin square gives a Latin square. -/
+lemma isLatin_relabel (ρ : Perm (Fin n)) {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    IsLatin (relabel ρ L) where
+  row_inj i := ρ.injective.comp (hL.row_inj i)
+  col_inj j := ρ.injective.comp (hL.col_inj j)
+
+/-- After relabelling by `ρ`, the symbol `k` sits where `ρ⁻¹ k` sat. -/
+lemma symbolRowPerm_relabel (ρ : Perm (Fin n)) {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (k : Fin n) :
+    symbolRowPerm (isLatin_relabel ρ hL) k = symbolRowPerm hL (ρ⁻¹ k) := by
+  refine Equiv.ext fun i => ?_
+  rw [ldf_symbolRowPerm_eq_iff]
+  simp [relabel, ldf_symbolRowPerm_spec]
+
+/-- Relabelling the symbols permutes the factors of the symbol sign, so it keeps the symbol sign. -/
+lemma symbolSign_relabel (ρ : Perm (Fin n)) {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    symbolSign (isLatin_relabel ρ hL) = symbolSign hL := by
+  unfold symbolSign
+  simp only [symbolRowPerm_relabel ρ hL]
+  exact Equiv.prod_comp ρ⁻¹ (fun k => ((Perm.sign (symbolRowPerm hL k) : ℤˣ) : ℤ))
+
+/-- There are `(n - 1)!` permutations of `Fin n` fixing `0`. -/
+lemma card_perm_fix_zero [NeZero n] : Fintype.card {ρ : Perm (Fin n) // ρ 0 = 0} = (n - 1)! := by
+  classical
+  have e : {ρ : Perm (Fin n) // ρ 0 = 0} ≃ Perm {a : Fin n // a ≠ 0} :=
+    (Equiv.subtypeEquivRight (fun ρ => by simp)).trans
+      (Perm.subtypeEquivSubtypePerm (fun a : Fin n => a ≠ 0)).symm
+  rw [Fintype.card_congr e, Fintype.card_perm, Fintype.card_subtype_compl, Fintype.card_fin,
+    Fintype.card_unique]
+
+open Classical in
+/-- `U_n`: the signed count of the unipotent Latin squares with first row in order, i.e. the sum of the symbol
+signs of the Latin squares with `L i i = 0` for all `i` and `L 0 j = j` for all `j`. -/
+noncomputable def unipotentSignedCount (n : ℕ) [NeZero n] : ℤ :=
+  ∑ L : {L : Fin n → Fin n → Fin n // IsLatin L ∧ (∀ i, L i i = 0) ∧ ∀ j, L 0 j = j}, symbolSign L.2.1
+
+/-- A Latin square with zero diagonal corresponds to the pair (its first row `ρ`, which fixes `0`; the square
+relabelled by `ρ⁻¹`, which has first row `(0, 1, ..., n - 1)`). -/
+noncomputable def unipotentEquiv (n : ℕ) [NeZero n] :
+    {L : Fin n → Fin n → Fin n // IsLatin L ∧ ∀ i, L i i = 0} ≃
+      {ρ : Perm (Fin n) // ρ 0 = 0} ×
+        {L : Fin n → Fin n → Fin n // IsLatin L ∧ (∀ i, L i i = 0) ∧ ∀ j, L 0 j = j} where
+  toFun M := (⟨rowPerm M.2.1 0, M.2.2 0⟩,
+    ⟨relabel (rowPerm M.2.1 0)⁻¹ M.1, isLatin_relabel _ M.2.1,
+      fun i => by
+        show (rowPerm M.2.1 0)⁻¹ (M.1 i i) = 0
+        rw [M.2.2 i, Perm.inv_eq_iff_eq]
+        exact (M.2.2 0).symm,
+      fun j => Perm.inv_eq_iff_eq.2 rfl⟩)
+  invFun p := ⟨relabel p.1.1 p.2.1, isLatin_relabel _ p.2.2.1, fun i => by
+    show p.1.1 (p.2.1 i i) = 0
+    rw [p.2.2.2.1 i, p.1.2]⟩
+  left_inv M := by
+    apply Subtype.ext
+    funext i j
+    simp [relabel]
+  right_inv p := by
+    obtain ⟨⟨ρ, hρ⟩, U, hU, hd, hr⟩ := p
+    have h1 : rowPerm (isLatin_relabel ρ hU) 0 = ρ :=
+      Equiv.ext fun j => by
+        show ρ (U 0 j) = ρ j
+        rw [hr]
+    refine Prod.ext (Subtype.ext h1) (Subtype.ext ?_)
+    show relabel (rowPerm (isLatin_relabel ρ hU) 0)⁻¹ (relabel ρ U) = U
+    rw [h1]
+    funext i j
+    simp [relabel]
+
+/-- **Lemma 2.4 (2).** `diagSignedCount n = (n - 1)! * U_n`. The permutations of the symbols fixing `0` act freely
+on the Latin squares with zero diagonal and keep the symbol sign; each orbit has `(n - 1)!` elements and contains
+exactly one square with first row `(0, 1, ..., n - 1)`. -/
+theorem diagSignedCount_eq (n : ℕ) [NeZero n] :
+    diagSignedCount n = (n - 1)! * unipotentSignedCount n := by
+  classical
+  have h := Fintype.sum_equiv (unipotentEquiv n) (fun M => symbolSign M.2.1)
+    (fun p => (fun L : {L : Fin n → Fin n → Fin n // IsLatin L ∧ (∀ i, L i i = 0) ∧ ∀ j, L 0 j = j} =>
+      symbolSign L.2.1) p.2)
+    (fun M => by
+      show symbolSign M.2.1 = symbolSign (isLatin_relabel _ M.2.1)
+      rw [symbolSign_relabel _ M.2.1])
+  rw [diagSignedCount, h]
+  refine (sum_prod_snd (α := {ρ : Perm (Fin n) // ρ 0 = 0})
+    (fun L : {L : Fin n → Fin n → Fin n // IsLatin L ∧ (∀ i, L i i = 0) ∧ ∀ j, L 0 j = j} =>
+      symbolSign L.2.1)).trans ?_
+  rw [card_perm_fix_zero]
+  rfl
+
+/-- **Lemma 2.4 (2), (3).** For even `n ≥ 1`, `D_n = n! * (n - 1)! * U_n`. -/
+theorem signedLatinCount_eq_unipotent (n : ℕ) [NeZero n] (hn : Even n) :
+    signedLatinCount n = n ! * (n - 1)! * unipotentSignedCount n := by
+  rw [signedLatinCount_eq_factorial_mul_diag n hn, diagSignedCount_eq, mul_assoc]
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.Unipotent -/
+
+
+/- Begin AlonTarsiOrders.CircuitDet -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The determinant formula for `j_n` and the forced roots (Lemmas 2.2, 2.3, 2.4)
+
+This file proves Lemma 2.2 (determinant formula), Lemma 2.3 (forced roots) and the link of
+Lemma 2.4 between `U_n`, `D_n` and the ladder polynomial `g_n`, from Section 2 of the paper "The
+Alon-Tarsi conjecture at orders 26, 94 and 118".
+
+Let `E` be the arc set of `K_n^*` (`StarArc n`), `x_e` (`e ∈ E`) indeterminates over `ℤ`, and `X` the
+`n × n` matrix with `X_uu = 0` and `X_uv = x_(u,v)` (`arcMatrix n`). For `F ⊆ E` let `x^F` be the
+squarefree monomial `∏_{e ∈ F} x_e` (exponent vector `arcExponent F`) and `j(F; t)` the circuit
+partition polynomial of the subdigraph of `K_n^*` with arc set `F` (`subStar n F`).
+
+## Proof of Lemma 2.2
+
+The paper works in `ℚ[x]/(x_e^2)` with `log` and `exp`. Here the proof is combinatorial:
+
+1. `det(I - X) = ∑_σ sgn(σ) (-1)^|σ| x^σ` over all permutations `σ` of the vertices, where `x^σ` is
+   the product over the arcs `(u, σ u)`, `σ u ≠ u` (`det_one_sub_arcMatrix`, equation (2.2)). Hence
+   `[x^F] det(I - X)^a` is the signed count of the `a`-tuples `(π_1, ..., π_a)` whose arc sets
+   partition `F` (`coeff_det_pow_eq_sum`, `IsArcPartition`).
+2. `(-a)^c(T) = (-1)^|F| sgn(T) a^c(T)`, and `a^c(T)` counts the colourings of the arcs with `a`
+   colours that are constant on the closed trails of `T` (`card_filter_invariant`). For a colouring
+   with two arcs of the same colour and the same tail, exchanging their successors in `T` is a
+   sign-reversing involution (`Multidigraph.sum_sign_eq_zero_of_not_proper`). For a proper
+   colouring `κ` the pairs `(κ, T)` correspond to the partitioning tuples: `π_c` maps the tail of
+   each arc of colour `c` to its head, and `sgn(T) = ∏_c sgn(π_c)` because `T` is conjugate to the
+   restriction of `(c, u) ↦ (c, π_c u)` to the pairs `(κ e, tail e)` (`toTuple`,
+   `sum_arcPartitions`).
+
+## Main results
+
+* `coeff_det_pow`: Lemma 2.2 for every arc set, `[x^F] det(I - X)^a = j(F; -a)`;
+  `coeff_det_pow_univ`: `[x^E] det(I - X)^a = j_n(-a)`.
+* `circuitPolyStar_eval_neg_eq_zero`: Lemma 2.3, `j_n(-a) = 0` for `0 ≤ a ≤ n - 2`.
+* `ladderPoly n` (`g_n`), `circuitPolyStar_eq_mul_ladderPoly`: `j_n = t (t + 1) ... (t + n - 2) g_n`;
+  `natDegree_ladderPoly`: `deg g_n = binom(n - 1, 2)`.
+* `circuitPolyStar_eval_one_sub`: `j_n(1 - n) = c_{n-1}(J - I)`, the signed count of the Latin
+  squares with constant diagonal (`diagSignedCount n`); `diagSignedCount_eq_ladderPoly`:
+  `c_{n-1}(J - I) = (-1)^(n-1) (n - 1)! g_n(1 - n)`.
+* `unipotentSignedCount_eq_ladderPoly`: Lemma 2.4 (2), `U_n = (-1)^(n-1) g_n(1 - n)`.
+* `signedLatinCount_eq_ladderPoly`: Lemma 2.4 (3), `D_n = n! (n - 1)! (-1)^(n-1) g_n(1 - n)` for even
+  `n`.
+* For Lemma 5.1: `circuitPoly_eval_neg_add` (`j(E₀; -(a + b)) = ∑_{F ⊆ E₀} j(F; -a) j(E₀ \ F; -b)`),
+  `circuitPoly_comp_sub`, `derivative_circuitPolyStar_eval_neg`
+  (`j_n'(-k) = ∑_F [x^F] det(I - X)^k ec(K_n^* - F)`) and
+  `derivative_circuitPolyStar_eval_neg_eq_sum` (the same as a sum over `k`-tuples of arc-disjoint
+  partial derangements), with `ec(H)` = `eulerCircuitCount H`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Polynomial Equiv
+open scoped Nat
+
+/-! ### Colourings constant on the cycles of a permutation -/
+
+section Colourings
+
+variable {α β : Type*} [Fintype α]
+
+/-- A map constant along `T` is constant on the cycles of `T`. -/
+theorem eq_of_sameCycle {T : Perm α} {κ : α → β} (hκ : ∀ x, κ (T x) = κ x) {x y : α}
+    (h : T.SameCycle x y) : κ x = κ y := by
+  obtain ⟨i, -, rfl⟩ := h.exists_pow_eq'
+  clear h
+  induction i with
+  | zero => rfl
+  | succ i ih => rw [pow_succ', Perm.mul_apply, hκ, ih]
+
+/-- The number of colourings `κ : α → β` constant along `T` is `|β| ^ c(T)`. -/
+theorem card_filter_invariant [DecidableEq α] [Fintype β] [DecidableEq β] (T : Perm α) :
+    #(univ.filter fun κ : α → β => ∀ x, κ (T x) = κ x) = Fintype.card β ^ numCycles T := by
+  classical
+  let e : {κ : α → β // ∀ x, κ (T x) = κ x} ≃ (Quotient (Perm.SameCycle.setoid T) → β) :=
+    { toFun := fun κ => Quotient.lift κ.1 fun _ _ h => eq_of_sameCycle κ.2 h
+      invFun := fun f => ⟨fun x => f (Quotient.mk _ x), fun x =>
+        congrArg f (Quotient.sound (Perm.sameCycle_apply_left.2 (Perm.SameCycle.refl T x)))⟩
+      left_inv := fun κ => rfl
+      right_inv := fun f => funext fun q => Quotient.inductionOn q fun _ => rfl }
+  rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card, Nat.card_congr e, Nat.card_fun,
+    Nat.card_eq_fintype_card, numCycles]
+
+end Colourings
+
+/-! ### Permutations of a product preserving the first coordinate -/
+
+section Fibre
+
+variable {γ β : Type*}
+
+/-- The inverse of a permutation preserving the first coordinate preserves it. -/
+theorem inv_fst_of_fst {Q : Perm (γ × β)} (hQ : ∀ p, (Q p).1 = p.1) (p : γ × β) :
+    (Q⁻¹ p).1 = p.1 := by
+  conv_rhs => rw [← Q.apply_symm_apply p]
+  exact (hQ _).symm
+
+/-- The restriction of a permutation of `γ × β` preserving the first coordinate to the fibre over
+`c`. -/
+def fibrePerm (Q : Perm (γ × β)) (hQ : ∀ p, (Q p).1 = p.1) (c : γ) : Perm β where
+  toFun b := (Q (c, b)).2
+  invFun b := (Q⁻¹ (c, b)).2
+  left_inv b := by
+    have h1 : Q (c, b) = (c, (Q (c, b)).2) := Prod.ext (hQ _) rfl
+    simp only
+    rw [← h1]
+    simp
+  right_inv b := by
+    have h1 : Q⁻¹ (c, b) = (c, (Q⁻¹ (c, b)).2) := Prod.ext (inv_fst_of_fst hQ _) rfl
+    simp only
+    rw [← h1]
+    simp
+
+/-- A permutation preserving the first coordinate is the product of its fibre permutations. -/
+theorem prodCongrRight_fibrePerm (Q : Perm (γ × β)) (hQ : ∀ p, (Q p).1 = p.1) :
+    prodCongrRight (fibrePerm Q hQ) = Q := by
+  ext p
+  · exact (hQ p).symm
+  · rfl
+
+end Fibre
+
+/-! ### Proper colourings and the cancellation of improper ones -/
+
+namespace Multidigraph
+
+variable {V E C : Type*} [Fintype E] [DecidableEq E] [DecidableEq V] (G : Multidigraph V E)
+
+/-- A colouring of the arcs is proper if distinct arcs of the same colour have distinct tails. -/
+def IsProperColouring (κ : E → C) : Prop :=
+  ∀ e f, κ e = κ f → G.tail e = G.tail f → e = f
+
+/-- For an improper colouring `κ`, the signs of the transition systems along which `κ` is constant
+cancel: exchanging the successors of two arcs `e₁ ≠ e₂` of the same colour and with the same tail
+(`T ↦ (e₁ e₂) T`) is a sign-reversing involution. -/
+theorem sum_sign_eq_zero_of_not_proper [DecidableEq C] (κ : E → C) (hκ : ¬ G.IsProperColouring κ) :
+    ∑ T ∈ G.transitionSystems.filter (fun T => ∀ e, κ (T e) = κ e), (Perm.sign T : ℤ) = 0 := by
+  simp only [IsProperColouring, not_forall] at hκ
+  obtain ⟨e₁, e₂, hc, ht, hne⟩ := hκ
+  have hκs : ∀ x, κ (swap e₁ e₂ x) = κ x := fun x => by
+    rcases eq_or_ne x e₁ with rfl | h1
+    · rw [swap_apply_left, hc]
+    rcases eq_or_ne x e₂ with rfl | h2
+    · rw [swap_apply_right, hc]
+    · rw [swap_apply_of_ne_of_ne h1 h2]
+  have hts : ∀ x, G.tail (swap e₁ e₂ x) = G.tail x := fun x => by
+    rcases eq_or_ne x e₁ with rfl | h1
+    · rw [swap_apply_left, ht]
+    rcases eq_or_ne x e₂ with rfl | h2
+    · rw [swap_apply_right, ht]
+    · rw [swap_apply_of_ne_of_ne h1 h2]
+  refine sum_involution (fun T _ => swap e₁ e₂ * T) (fun T _ => ?_) (fun T _ _ h => ?_)
+    (fun T hT => ?_) (fun T _ => swap_mul_self_mul e₁ e₂ T)
+  · rw [Perm.sign_mul, Perm.sign_swap hne]
+    simp
+  · have := congrArg (fun S : Perm E => S (T⁻¹ e₁)) h
+    simp at this
+    exact hne this.symm
+  · simp only [mem_filter, mem_transitionSystems, Perm.mul_apply] at hT ⊢
+    exact ⟨fun e => by rw [hts, hT.1 e], fun e => by rw [hκs, hT.2 e]⟩
+
+end Multidigraph
+
+/-! ### Subdigraphs of `K_n^*` and tuples of permutations partitioning their arcs -/
+
+/-- The arcs of `K_n^*`: ordered pairs of distinct vertices. -/
+abbrev StarArc (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}
+
+/-- The subdigraph of `K_n^*` with arc set `F`. -/
+def subStar (n : ℕ) (F : Finset (StarArc n)) : Multidigraph (Fin n) F where
+  tail e := e.1.1.1
+  head e := e.1.1.2
+
+variable {n a : ℕ}
+
+/-- A tuple `π = (π_1, ..., π_a)` of permutations of the vertices partitions the arc set `F` if every
+arc `(u, v)` of `F` is of the form `(u, π_c u)` for exactly one `c`, and every other arc for none.
+Equivalently, the arc sets of the partial derangements `π_c` (their non-trivial cycles) are
+pairwise disjoint with union `F`. -/
+def IsArcPartition (F : Finset (StarArc n)) (π : Fin a → Perm (Fin n)) : Prop :=
+  ∀ e : StarArc n, #(univ.filter fun c => π c e.1.1 = e.1.2) = if e ∈ F then 1 else 0
+
+/-- Being a partitioning tuple is decidable. -/
+instance (F : Finset (StarArc n)) : DecidablePred (IsArcPartition (a := a) F) :=
+  fun _ => Fintype.decidableForallFintype
+
+section ArcPartition
+
+variable {F : Finset (StarArc n)} {π : Fin a → Perm (Fin n)}
+
+/-- A moved point of some `π_c` gives an arc of `F`. -/
+theorem IsArcPartition.mem (hπ : IsArcPartition F π) {c : Fin a} {u : Fin n} (h : π c u ≠ u) :
+    (⟨(u, π c u), Ne.symm h⟩ : StarArc n) ∈ F := by
+  by_contra hF
+  have := hπ ⟨(u, π c u), Ne.symm h⟩
+  rw [ite_eq_right_of_eq_false _ _ (eq_false hF), card_eq_zero, filter_eq_empty_iff] at this
+  exact this (mem_univ c) rfl
+
+/-- Every arc of `F` is covered by some `π_c`. -/
+theorem IsArcPartition.exists (hπ : IsArcPartition F π) {e : StarArc n} (he : e ∈ F) :
+    ∃ c, π c e.1.1 = e.1.2 := by
+  have := hπ e
+  rw [ite_eq_left_of_eq_true _ _ (eq_true he), card_eq_one] at this
+  obtain ⟨c, hc⟩ := this
+  have hc' : c ∈ ({c} : Finset (Fin a)) := mem_singleton_self c
+  rw [← hc, mem_filter] at hc'
+  exact ⟨c, hc'.2⟩
+
+/-- Every arc of `F` is covered by only one `π_c`. -/
+theorem IsArcPartition.unique (hπ : IsArcPartition F π) {e : StarArc n} (he : e ∈ F) {c c' : Fin a}
+    (h : π c e.1.1 = e.1.2) (h' : π c' e.1.1 = e.1.2) : c = c' := by
+  have := hπ e
+  rw [ite_eq_left_of_eq_true _ _ (eq_true he)] at this
+  exact card_le_one.1 this.le c (mem_filter.2 ⟨mem_univ _, h⟩) c' (mem_filter.2 ⟨mem_univ _, h'⟩)
+
+end ArcPartition
+
+/-! ### From a proper colouring and a transition system to a tuple of permutations -/
+
+section Tuple
+
+variable {F : Finset (StarArc n)}
+
+/-- The tail of an arc of `subStar n F`. -/
+@[simp]
+theorem subStar_tail (e : F) : (subStar n F).tail e = e.1.1.1 := rfl
+
+/-- The head of an arc of `subStar n F`. -/
+@[simp]
+theorem subStar_head (e : F) : (subStar n F).head e = e.1.1.2 := rfl
+
+/-- The pair (colour, tail) of an arc. For a proper colouring it determines the arc. -/
+def colourTail (κ : F → Fin a) (e : F) : Fin a × Fin n := (κ e, e.1.1.1)
+
+/-- For a proper colouring, colour and tail determine the arc. -/
+theorem colourTail_injective {κ : F → Fin a} (hκ : (subStar n F).IsProperColouring κ) :
+    Function.Injective (colourTail κ) := fun e f h =>
+  hκ e f (congrArg Prod.fst h) (congrArg Prod.snd h)
+
+variable {κ : F → Fin a} (hκ : (subStar n F).IsProperColouring κ) (T : Perm F)
+
+/-- The permutation of `Fin a × Fin n` that maps `(κ e, tail e)` to `(κ (T e), tail (T e))` and fixes
+the pairs that are not of this form. -/
+noncomputable def extendedPerm : Perm (Fin a × Fin n) :=
+  @Perm.extendDomain _ _ T _ (Classical.decPred _)
+    (ofInjective (colourTail κ) (colourTail_injective hκ))
+
+/-- The extended permutation on the pairs `(κ e, tail e)`. -/
+theorem extendedPerm_colourTail (e : F) :
+    extendedPerm hκ T (colourTail κ e) = colourTail κ (T e) := by
+  have := @Perm.extendDomain_apply_image _ _ T _ (Classical.decPred _)
+    (ofInjective (colourTail κ) (colourTail_injective hκ)) e
+  simp only [ofInjective_apply] at this
+  exact this
+
+/-- The extended permutation fixes the pairs that are not of the form `(κ e, tail e)`. -/
+theorem extendedPerm_of_notMem {p : Fin a × Fin n} (h : p ∉ Set.range (colourTail κ)) :
+    extendedPerm hκ T p = p :=
+  @Perm.extendDomain_apply_not_subtype _ _ T _ (Classical.decPred _)
+    (ofInjective (colourTail κ) (colourTail_injective hκ)) _ h
+
+variable {T} (hT : ∀ e, κ (T e) = κ e)
+
+include hT in
+/-- If `κ` is constant along `T`, the extended permutation preserves the colour. -/
+theorem extendedPerm_fst (p : Fin a × Fin n) : (extendedPerm hκ T p).1 = p.1 := by
+  by_cases h : p ∈ Set.range (colourTail κ)
+  · obtain ⟨e, rfl⟩ := h
+    rw [extendedPerm_colourTail]
+    exact hT e
+  · rw [extendedPerm_of_notMem hκ T h]
+
+/-- The tuple of permutations `π_c` of the vertices determined by a proper colouring `κ` and a
+transition system `T` constant on the colours: `π_c` maps the tail of each arc `e` of colour `c` to
+the tail of `T e` (the head of `e`), and fixes the vertices without an arc of colour `c` leaving. -/
+noncomputable def toTuple : Fin a → Perm (Fin n) :=
+  fibrePerm (extendedPerm hκ T) (extendedPerm_fst hκ hT)
+
+/-- `π_c u` is the second coordinate of the image of `(c, u)`. -/
+theorem toTuple_apply (c : Fin a) (u : Fin n) :
+    toTuple hκ hT c u = (extendedPerm hκ T (c, u)).2 := rfl
+
+/-- `π_(κ e)` maps the tail of `e` to the tail of `T e`. -/
+theorem toTuple_colour_tail (e : F) : toTuple hκ hT (κ e) e.1.1.1 = (T e).1.1.1 :=
+  congrArg Prod.snd (extendedPerm_colourTail hκ T e)
+
+/-- `π_c` fixes the vertices without an arc of colour `c` leaving them. -/
+theorem toTuple_of_not {c : Fin a} {u : Fin n} (h : ∀ e : F, ¬(κ e = c ∧ e.1.1.1 = u)) :
+    toTuple hκ hT c u = u := by
+  rw [toTuple_apply, extendedPerm_of_notMem]
+  rintro ⟨e, he⟩
+  exact h e (Prod.ext_iff.1 he)
+
+/-- The product of the signs of the `π_c` is the sign of `T`. -/
+theorem prod_sign_toTuple : ∏ c, (Perm.sign (toTuple hκ hT c) : ℤ) = Perm.sign T := by
+  classical
+  have h := Perm.sign_prodCongrRight (toTuple hκ hT)
+  have h2 : Perm.sign (extendedPerm hκ T) = Perm.sign T :=
+    @Perm.sign_extendDomain _ _ _ _ _ _ T _ (Classical.decPred _) _
+  rw [toTuple, prodCongrRight_fibrePerm, h2] at h
+  rw [h, Units.coe_prod]
+  rfl
+
+variable (hTS : T ∈ (subStar n F).transitionSystems)
+
+include hTS in
+/-- `π_c u = v` for an arc `(u, v)` iff it is an arc of `F` of colour `c`. -/
+theorem toTuple_apply_eq_iff (e₀ : StarArc n) (c : Fin a) :
+    toTuple hκ hT c e₀.1.1 = e₀.1.2 ↔ ∃ h : e₀ ∈ F, κ ⟨e₀, h⟩ = c := by
+  rw [Multidigraph.mem_transitionSystems] at hTS
+  constructor
+  · intro h
+    by_cases hex : ∃ e : F, κ e = c ∧ e.1.1.1 = e₀.1.1
+    · obtain ⟨e, rfl, hu⟩ := hex
+      rw [← hu, toTuple_colour_tail] at h
+      have h2 := hTS e
+      simp only [subStar_tail, subStar_head] at h2
+      have he : e.1 = e₀ := Subtype.ext (Prod.ext hu (h2.symm.trans h))
+      subst he
+      exact ⟨e.2, rfl⟩
+    · rw [toTuple_of_not hκ hT (fun e he => hex ⟨e, he⟩)] at h
+      exact absurd h e₀.2
+  · rintro ⟨h, rfl⟩
+    rw [toTuple_colour_tail]
+    exact hTS ⟨e₀, h⟩
+
+include hTS in
+/-- The tuple partitions the arcs of `F`. -/
+theorem isArcPartition_toTuple : IsArcPartition F (toTuple hκ hT) := by
+  intro e₀
+  simp_rw [toTuple_apply_eq_iff hκ hT hTS]
+  by_cases h : e₀ ∈ F
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true h), card_eq_one]
+    refine ⟨κ ⟨e₀, h⟩, ?_⟩
+    ext c
+    simp [h, eq_comm]
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false h), card_eq_zero, filter_eq_empty_iff]
+    rintro c - ⟨h', -⟩
+    exact h h'
+
+end Tuple
+
+/-! ### From a tuple of permutations to a proper colouring and a transition system -/
+
+section FromTuple
+
+variable {F : Finset (StarArc n)} {π : Fin a → Perm (Fin n)} (hπ : IsArcPartition F π)
+
+/-- The colour of an arc of `F`: the index `c` with `π_c (tail e) = head e`. -/
+noncomputable def colourOf (e : F) : Fin a := (hπ.exists e.2).choose
+
+/-- The defining property of `colourOf`. -/
+theorem colourOf_spec (e : F) : π (colourOf hπ e) e.1.1.1 = e.1.1.2 :=
+  (hπ.exists e.2).choose_spec
+
+omit hπ in
+/-- If `π_c` maps the tail of an arc to its head, it moves the head. -/
+theorem apply_head_ne {c : Fin a} {e : StarArc n} (h : π c e.1.1 = e.1.2) : π c e.1.2 ≠ e.1.2 := by
+  intro h'
+  exact e.2 ((π c).injective (h.trans h'.symm))
+
+/-- The successor of an arc `e` of colour `c`: the arc `(head e, π_c (head e))`. -/
+noncomputable def succArc (e : F) : F :=
+  ⟨⟨(e.1.1.2, π (colourOf hπ e) e.1.1.2), Ne.symm (apply_head_ne (colourOf_spec hπ e))⟩,
+    hπ.mem (apply_head_ne (colourOf_spec hπ e))⟩
+
+/-- An arc and its successor have the same colour. -/
+theorem colourOf_succArc (e : F) : colourOf hπ (succArc hπ e) = colourOf hπ e :=
+  hπ.unique (succArc hπ e).2 (colourOf_spec hπ (succArc hπ e)) rfl
+
+/-- The colouring by `colourOf` is proper. -/
+theorem colourOf_isProper : (subStar n F).IsProperColouring (colourOf hπ) := by
+  intro e f hc ht
+  simp only [subStar_tail] at ht
+  have hh : e.1.1.2 = f.1.1.2 := by
+    rw [← colourOf_spec hπ e, ← colourOf_spec hπ f, hc, ht]
+  exact Subtype.ext (Subtype.ext (Prod.ext ht hh))
+
+/-- Distinct arcs have distinct successors. -/
+theorem succArc_injective : Function.Injective (succArc hπ) := by
+  intro e f h
+  have h1 : e.1.1.2 = f.1.1.2 := congrArg (fun x : F => x.1.1.1) h
+  have hc : colourOf hπ e = colourOf hπ f := by
+    rw [← colourOf_succArc hπ e, ← colourOf_succArc hπ f, h]
+  have ht : e.1.1.1 = f.1.1.1 := by
+    apply (π (colourOf hπ e)).injective
+    rw [colourOf_spec hπ e, hc, colourOf_spec hπ f, h1]
+  exact Subtype.ext (Subtype.ext (Prod.ext ht h1))
+
+/-- The transition system determined by the tuple: each arc is followed by its successor of the
+same colour. -/
+noncomputable def succPerm : Perm F :=
+  Equiv.ofBijective (succArc hπ) (Finite.injective_iff_bijective.1 (succArc_injective hπ))
+
+/-- `succPerm` is a transition system. -/
+theorem succPerm_mem : succPerm hπ ∈ (subStar n F).transitionSystems := by
+  rw [Multidigraph.mem_transitionSystems]
+  intro e
+  rfl
+
+/-- The colouring by `colourOf` is constant along `succPerm`. -/
+theorem colourOf_succPerm (e : F) : colourOf hπ (succPerm hπ e) = colourOf hπ e :=
+  colourOf_succArc hπ e
+
+/-- The tuple is recovered from its colouring and transition system. -/
+theorem toTuple_colourOf :
+    toTuple (colourOf_isProper hπ) (colourOf_succPerm hπ) = π := by
+  funext c
+  refine Equiv.ext fun u => ?_
+  by_cases hex : ∃ e : F, colourOf hπ e = c ∧ e.1.1.1 = u
+  · obtain ⟨e, rfl, rfl⟩ := hex
+    rw [toTuple_colour_tail, colourOf_spec]
+    rfl
+  · rw [toTuple_of_not _ _ fun e he => hex ⟨e, he⟩]
+    by_contra hne
+    have hmem := hπ.mem (Ne.symm hne)
+    refine hex ⟨⟨_, hmem⟩, ?_, rfl⟩
+    exact hπ.unique hmem (colourOf_spec hπ ⟨_, hmem⟩) rfl
+
+end FromTuple
+
+/-! ### The combinatorial identity -/
+
+/-- The tuples of `a` permutations of the vertices partitioning the arc set `F`. -/
+def arcPartitions (F : Finset (StarArc n)) (a : ℕ) : Finset (Fin a → Perm (Fin n)) :=
+  univ.filter (IsArcPartition F)
+
+/-- **Combinatorial core of Lemma 2.2.** The signed count of the `a`-tuples of permutations
+partitioning the arc set `F` of `K_n^*` is `(-1)^|F| j(F; -a)`.
+
+Writing `(-a)^c(T) = (-1)^|F| sgn(T) a^c(T)` and `a^c(T)` as the number of colourings of the closed
+trails of `T` with `a` colours, `(-1)^|F| j(F; -a)` is the sum of `sgn(T)` over the pairs (arc
+colouring `κ`, transition system `T` constant on colours). For an improper `κ` (two arcs of the same
+colour with the same tail) these cancel (`Multidigraph.sum_sign_eq_zero_of_not_proper`); the pairs
+with proper `κ` correspond bijectively to the partitioning tuples, with `sgn(T) = ∏ sgn(π_c)`. -/
+theorem sum_arcPartitions (F : Finset (StarArc n)) (a : ℕ) :
+    ∑ π ∈ arcPartitions F a, ∏ c, (Perm.sign (π c) : ℤ) =
+      (-1) ^ #F * (subStar n F).circuitPoly.eval (-(a : ℤ)) := by
+  classical
+  set G := subStar n F
+  -- Step 1: `(-1)^|F| j(F; -a) = ∑_T sgn(T) a^c(T)`.
+  have h1 : (-1) ^ #F * G.circuitPoly.eval (-(a : ℤ)) =
+      ∑ T ∈ G.transitionSystems, (Perm.sign T : ℤ) * (a : ℤ) ^ numCycles T := by
+    rw [Multidigraph.circuitPoly, eval_finsetSum, mul_sum]
+    refine sum_congr rfl fun T _ => ?_
+    rw [eval_pow, eval_X, sign_eq_neg_one_pow_numCycles, Fintype.card_coe, neg_pow, pow_add]
+    ring_nf
+  -- Step 2: expand `a^c(T)` as a sum over colourings and exchange the sums.
+  have h2 : ∑ T ∈ G.transitionSystems, (Perm.sign T : ℤ) * (a : ℤ) ^ numCycles T =
+      ∑ κ : F → Fin a, ∑ T ∈ G.transitionSystems.filter (fun T => ∀ e, κ (T e) = κ e),
+        (Perm.sign T : ℤ) := by
+    have : ∀ T : Perm F, (a : ℤ) ^ numCycles T =
+        #(univ.filter fun κ : F → Fin a => ∀ e, κ (T e) = κ e) := fun T => by
+      rw [card_filter_invariant, Fintype.card_fin, Nat.cast_pow]
+    simp_rw [this, mul_comm (Perm.sign _ : ℤ), ← nsmul_eq_mul, ← sum_const]
+    refine sum_comm' fun T κ => ?_
+    simp only [mem_filter, mem_univ, true_and]
+    tauto
+  -- Step 3: only proper colourings contribute.
+  have h3 : ∑ κ : F → Fin a, ∑ T ∈ G.transitionSystems.filter (fun T => ∀ e, κ (T e) = κ e),
+        (Perm.sign T : ℤ) =
+      ∑ x ∈ (univ.filter (G.IsProperColouring (C := Fin a))).sigma
+        (fun κ => G.transitionSystems.filter (fun T => ∀ e, κ (T e) = κ e)),
+        (Perm.sign x.2 : ℤ) := by
+    rw [sum_sigma, sum_filter_of_ne]
+    intro κ _ hne
+    by_contra hκ
+    exact hne (G.sum_sign_eq_zero_of_not_proper κ hκ)
+  rw [h1, h2, h3]
+  -- Step 4: the bijection with the partitioning tuples.
+  symm
+  refine sum_bij (fun x hx => toTuple (mem_filter.1 (mem_sigma.1 hx).1).2
+      (mem_filter.1 (mem_sigma.1 hx).2).2) (fun x hx => ?_) (fun x hx y hy hxy => ?_)
+      (fun π hπ => ?_) (fun x hx => ?_)
+  · exact mem_filter.2 ⟨mem_univ _, isArcPartition_toTuple _ _ (mem_filter.1 (mem_sigma.1 hx).2).1⟩
+  · obtain ⟨κ, T⟩ := x
+    obtain ⟨κ', T'⟩ := y
+    simp only [mem_sigma, mem_filter, mem_univ, true_and] at hx hy
+    have hP := isArcPartition_toTuple hx.1 hx.2.2 hx.2.1
+    have hT := (Multidigraph.mem_transitionSystems _).1 hx.2.1
+    have hT' := (Multidigraph.mem_transitionSystems _).1 hy.2.1
+    have hκκ : κ = κ' := by
+      funext e
+      refine hP.unique e.2 ((toTuple_colour_tail hx.1 hx.2.2 e).trans (hT e)) ?_
+      have h' := (toTuple_colour_tail hy.1 hy.2.2 e).trans (hT' e)
+      have hxy' := congrArg (fun π : Fin a → Perm (Fin n) => π (κ' e) e.1.1.1) hxy
+      simp only at hxy'
+      exact hxy'.trans h'
+    subst hκκ
+    have hTT : T = T' := by
+      ext1 e
+      refine hx.1 _ _ ((hx.2.2 e).trans (hy.2.2 e).symm) ?_
+      exact (hT e).trans (hT' e).symm
+    subst hTT
+    rfl
+  · have hπ' : IsArcPartition F π := (mem_filter.1 hπ).2
+    refine ⟨⟨colourOf hπ', succPerm hπ'⟩, ?_, toTuple_colourOf hπ'⟩
+    simp only [mem_sigma, mem_filter, mem_univ, true_and]
+    exact ⟨colourOf_isProper hπ', succPerm_mem hπ', colourOf_succPerm hπ'⟩
+  · exact (prod_sign_toTuple _ _).symm
+
+/-! ### The determinant `det(I - X)` (equation (2.2)) and its powers -/
+
+/-- The matrix `X` of the arc variables of `K_n^*`: `X_uu = 0` and `X_uv = x_(u,v)` for `u ≠ v`. -/
+noncomputable def arcMatrix (n : ℕ) : Matrix (Fin n) (Fin n) (MvPolynomial (StarArc n) ℤ) :=
+  Matrix.of fun u v => if h : u = v then 0 else MvPolynomial.X ⟨(u, v), h⟩
+
+/-- The exponent vector of the squarefree monomial `x^F = ∏_{e ∈ F} x_e`. -/
+noncomputable def arcExponent (F : Finset (StarArc n)) : StarArc n →₀ ℕ :=
+  ∑ e ∈ F, Finsupp.single e 1
+
+/-- `x^F` is the monomial with exponent vector `arcExponent F`. -/
+theorem monomial_arcExponent (F : Finset (StarArc n)) :
+    MvPolynomial.monomial (arcExponent F) (1 : ℤ) = ∏ e ∈ F, MvPolynomial.X e := by
+  rw [arcExponent, MvPolynomial.monomial_sum_one]
+  rfl
+
+/-- The exponent of `x_e` in `x^F`. -/
+theorem arcExponent_apply (F : Finset (StarArc n)) (e : StarArc n) :
+    arcExponent F e = if e ∈ F then 1 else 0 := by
+  classical
+  simp [arcExponent, Finsupp.finsetSum_apply, Finsupp.single_apply]
+
+/-- The arc set `{(u, σ u) : σ u ≠ u}` of a permutation, i.e. of the partial derangement given by its
+non-trivial cycles. -/
+def derangementArcs (σ : Perm (Fin n)) : Finset (StarArc n) :=
+  univ.filter fun e => σ e.1.1 = e.1.2
+
+/-- Membership in the arc set of a permutation. -/
+@[simp]
+theorem mem_derangementArcs {σ : Perm (Fin n)} {e : StarArc n} : e ∈ derangementArcs σ ↔ σ e.1.1 = e.1.2 := by
+  simp [derangementArcs]
+
+/-- The term of a permutation `σ` in the expansion of `det(I - X)`. -/
+theorem prod_one_sub_arcMatrix (σ : Perm (Fin n)) :
+    ∏ i, (1 - arcMatrix n) i (σ i) =
+      MvPolynomial.monomial (arcExponent (derangementArcs σ)) ((-1 : ℤ) ^ #(derangementArcs σ)) := by
+  classical
+  have hf : ∀ i, (1 - arcMatrix n) i (σ i) =
+      if h : i = σ i then 1 else -MvPolynomial.X ⟨(i, σ i), h⟩ := fun i => by
+    generalize σ i = j
+    by_cases h : i = j
+    · subst h
+      simp [arcMatrix]
+    · simp [arcMatrix, h, Matrix.one_apply_ne h]
+  simp_rw [hf]
+  rw [← prod_filter_of_ne (p := fun i => σ i ≠ i) (fun i _ hi h => hi (dite_eq_left_of_eq_true (eq_true h.symm)))]
+  have : ∏ i ∈ univ.filter (fun i => σ i ≠ i),
+      (if h : i = σ i then (1 : MvPolynomial (StarArc n) ℤ) else -MvPolynomial.X ⟨(i, σ i), h⟩) =
+      ∏ e ∈ derangementArcs σ, -MvPolynomial.X e := by
+    symm
+    refine prod_bij (fun e _ => e.1.1) (fun e he => ?_) (fun e he f hf h => ?_)
+      (fun i hi => ?_) (fun e he => ?_)
+    · rw [mem_derangementArcs] at he
+      rw [mem_filter, he]
+      exact ⟨mem_univ _, Ne.symm e.2⟩
+    · rw [mem_derangementArcs] at he hf
+      exact Subtype.ext (Prod.ext h (by rw [← he, ← hf, h]))
+    · simp only [mem_filter, mem_univ, true_and] at hi
+      exact ⟨⟨(i, σ i), Ne.symm hi⟩, mem_derangementArcs.2 rfl, rfl⟩
+    · obtain ⟨⟨u, v⟩, huv⟩ := e
+      rw [mem_derangementArcs] at he
+      simp only at he huv ⊢
+      subst he
+      split_ifs with h
+      · exact absurd h huv
+      · rfl
+  rw [this, prod_neg, arcExponent, MvPolynomial.monomial_sum_index]
+  congr 1
+  simp
+
+/-- Equation (2.2): `det(I - X) = ∑_σ sgn(σ) (-1)^|σ| x^σ`, the sum over all permutations `σ` of the
+vertices, where `x^σ` is the product of the variables of the arcs `(u, σ u)`, `σ u ≠ u`. Since
+`sgn(σ) (-1)^|σ| = (-1)^c(σ)` for the number `c(σ)` of non-trivial cycles, this is the sum of
+`(-1)^c(σ) x^σ` over the partial derangements. -/
+theorem det_one_sub_arcMatrix :
+    (1 - arcMatrix n).det = ∑ σ : Perm (Fin n),
+      MvPolynomial.monomial (arcExponent (derangementArcs σ))
+        ((Perm.sign σ : ℤ) * (-1) ^ #(derangementArcs σ)) := by
+  rw [← Matrix.det_transpose, Matrix.det_apply]
+  refine sum_congr rfl fun σ _ => ?_
+  simp only [Matrix.transpose_apply]
+  rw [prod_one_sub_arcMatrix, Units.smul_def, MvPolynomial.smul_monomial, smul_eq_mul]
+
+/-- The expansion of `det(I - X)^a` over `a`-tuples of permutations. -/
+theorem det_pow (a : ℕ) :
+    (1 - arcMatrix n).det ^ a = ∑ π : Fin a → Perm (Fin n),
+      MvPolynomial.monomial (∑ c, arcExponent (derangementArcs (π c)))
+        (∏ c, (Perm.sign (π c) : ℤ) * (-1) ^ #(derangementArcs (π c))) := by
+  classical
+  rw [det_one_sub_arcMatrix, ← Fin.prod_const, Fintype.prod_sum]
+  refine sum_congr rfl fun π _ => ?_
+  rw [MvPolynomial.monomial_sum_prod]
+
+/-- A tuple partitions `F` iff the product of its monomials is `x^F`. -/
+theorem sum_arcExponent_eq_iff (F : Finset (StarArc n)) (π : Fin a → Perm (Fin n)) :
+    ∑ c, arcExponent (derangementArcs (π c)) = arcExponent F ↔ IsArcPartition F π := by
+  classical
+  rw [Finsupp.ext_iff]
+  refine forall_congr' fun e => ?_
+  rw [Finsupp.finsetSum_apply, arcExponent_apply]
+  simp_rw [arcExponent_apply, mem_derangementArcs]
+  rw [sum_boole]
+  simp only [Nat.cast_id]
+
+/-- For a partitioning tuple the arc sets have `|F|` elements in total. -/
+theorem sum_card_derangementArcs {F : Finset (StarArc n)} {π : Fin a → Perm (Fin n)}
+    (hπ : IsArcPartition F π) : ∑ c, #(derangementArcs (π c)) = #F := by
+  classical
+  calc ∑ c, #(derangementArcs (π c))
+      = ∑ c, ∑ e : StarArc n, if π c e.1.1 = e.1.2 then 1 else 0 := by simp_rw [derangementArcs, card_filter]
+    _ = ∑ e : StarArc n, ∑ c, if π c e.1.1 = e.1.2 then 1 else 0 := sum_comm
+    _ = ∑ e : StarArc n, if e ∈ F then 1 else 0 := by
+        refine sum_congr rfl fun e _ => ?_
+        rw [← card_filter]
+        exact hπ e
+    _ = #F := by simp
+
+/-- The coefficient of `x^F` in `det(I - X)^a` is the signed count of the `a`-tuples of partial
+derangements partitioning `F`, each counted with `∏_c sgn(π_c) (-1)^|π_c|`. -/
+theorem coeff_det_pow_eq_sum (F : Finset (StarArc n)) (a : ℕ) :
+    ((1 - arcMatrix n).det ^ a).coeff (arcExponent F) =
+      (-1) ^ #F * ∑ π ∈ arcPartitions F a, ∏ c, (Perm.sign (π c) : ℤ) := by
+  classical
+  rw [det_pow, MvPolynomial.coeff_sum, mul_sum]
+  simp_rw [MvPolynomial.coeff_monomial]
+  rw [← sum_filter]
+  refine sum_congr ?_ fun π hπ => ?_
+  · ext π
+    simp [arcPartitions, sum_arcExponent_eq_iff]
+  · rw [arcPartitions, mem_filter] at hπ
+    rw [prod_mul_distrib, prod_pow_eq_pow_sum, sum_card_derangementArcs hπ.2, mul_comm]
+
+/-- **Lemma 2.2** (coefficient form, for every arc set `F` of `K_n^*`). For every integer `a ≥ 0` the
+coefficient of `x^F = ∏_{e ∈ F} x_e` in `det(I - X)^a` is `j(F; -a)`, the circuit partition
+polynomial of the subdigraph with arc set `F` at `-a`. -/
+theorem coeff_det_pow (F : Finset (StarArc n)) (a : ℕ) :
+    ((1 - arcMatrix n).det ^ a).coeff (arcExponent F) =
+      (subStar n F).circuitPoly.eval (-(a : ℤ)) := by
+  rw [coeff_det_pow_eq_sum, sum_arcPartitions, ← mul_assoc, ← pow_add, ← two_mul, pow_mul,
+    neg_one_sq, one_pow, one_mul]
+
+/-- The subdigraph of `K_n^*` with all arcs is `K_n^*`. -/
+theorem circuitPoly_subStar_univ (n : ℕ) :
+    (subStar n univ).circuitPoly = circuitPolyStar n :=
+  (Multidigraph.circuitPoly_congr (G := subStar n univ) (G' := completeStar n) (f := id)
+    Function.injective_id (Equiv.subtypeUnivEquiv mem_univ) (fun _ => rfl) (fun _ => rfl)).symm
+
+/-- **Lemma 2.2.** For every integer `a ≥ 0` the coefficient of the product `x^E` of all arc
+variables of `K_n^*` in `det(I - X)^a` is `j_n(-a)`. -/
+theorem coeff_det_pow_univ (n a : ℕ) :
+    ((1 - arcMatrix n).det ^ a).coeff (arcExponent (univ : Finset (StarArc n))) =
+      (circuitPolyStar n).eval (-(a : ℤ)) := by
+  rw [coeff_det_pow, circuitPoly_subStar_univ]
+
+/-! ### Partitions of all arcs of `K_n^*` -/
+
+section Complete
+
+variable {π : Fin a → Perm (Fin n)} (hπ : IsArcPartition (univ : Finset (StarArc n)) π)
+
+/-- The index `c` of the permutation covering the arc `(u, v)`. -/
+noncomputable def outColour (u : Fin n) (v : {v // v ≠ u}) : Fin a :=
+  (hπ.exists (e := ⟨(u, v.1), Ne.symm v.2⟩) (mem_univ _)).choose
+
+/-- The defining property of `outColour`. -/
+theorem outColour_spec (u : Fin n) (v : {v // v ≠ u}) : π (outColour hπ u v) u = v.1 :=
+  (hπ.exists (e := ⟨(u, v.1), Ne.symm v.2⟩) (mem_univ _)).choose_spec
+
+/-- Distinct arcs leaving `u` are covered by distinct permutations. -/
+theorem outColour_injective (u : Fin n) : Function.Injective (outColour hπ u) := fun v w h =>
+  Subtype.ext ((outColour_spec hπ u v).symm.trans (h ▸ outColour_spec hπ u w))
+
+/-- There are `n - 1` vertices different from `u`. -/
+theorem card_subtype_ne_eq (u : Fin n) : Fintype.card {v // v ≠ u} = n - 1 := by
+  rw [Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_unique]
+
+include hπ in
+/-- The `n - 1` arcs leaving a vertex need `n - 1` distinct permutations. -/
+theorem sub_one_le_of_isArcPartition_univ (u : Fin n) : n - 1 ≤ a := by
+  have := Fintype.card_le_of_injective _ (outColour_injective hπ u)
+  rwa [card_subtype_ne_eq, Fintype.card_fin] at this
+
+include hπ in
+/-- For `a = n - 1` every `π_c` is a derangement. -/
+theorem apply_ne_of_isArcPartition_univ (ha : a = n - 1) (c : Fin a) (u : Fin n) : π c u ≠ u := by
+  have hbij := (Fintype.bijective_iff_injective_and_card (outColour hπ u)).2
+    ⟨outColour_injective hπ u, by rw [card_subtype_ne_eq, Fintype.card_fin, ha]⟩
+  obtain ⟨v, hv⟩ := hbij.2 c
+  rw [← hv, outColour_spec]
+  exact v.2
+
+end Complete
+
+/-! ### Lemma 2.3: forced roots, the ladder polynomial `g_n` and `j_n(1 - n)` -/
+
+/-- **Lemma 2.3** (forced roots). `j_n(-a) = 0` for `0 ≤ a ≤ n - 2`: a partition of the arcs of `K_n^*`
+into `a` partial derangements needs `a ≥ n - 1`, since the `n - 1` arcs leaving a vertex lie in
+distinct partial derangements. -/
+theorem circuitPolyStar_eval_neg_eq_zero {a : ℕ} (ha : a + 2 ≤ n) :
+    (circuitPolyStar n).eval (-(a : ℤ)) = 0 := by
+  have h := sum_arcPartitions (univ : Finset (StarArc n)) a
+  have hempty : arcPartitions (univ : Finset (StarArc n)) a = ∅ := by
+    rw [eq_empty_iff_forall_notMem]
+    intro π hπ
+    have := sub_one_le_of_isArcPartition_univ (mem_filter.1 hπ).2 ⟨0, by omega⟩
+    omega
+  rw [hempty, sum_empty, circuitPoly_subStar_univ] at h
+  exact (mul_eq_zero.1 h.symm).resolve_left (pow_ne_zero _ (by norm_num))
+
+/-- If `p(-i) = 0` for `0 ≤ i < k`, then `t (t + 1) ... (t + k - 1)` divides `p` in `ℤ[t]`. -/
+theorem ascPochhammer_dvd_of_eval_neg {p : ℤ[X]} {k : ℕ}
+    (h : ∀ i < k, p.eval (-(i : ℤ)) = 0) : ascPochhammer ℤ k ∣ p := by
+  induction k generalizing p with
+  | zero => simp
+  | succ k ih =>
+    obtain ⟨q, rfl⟩ := ih fun i hi => h i (by omega)
+    rw [ascPochhammer_succ_right]
+    refine mul_dvd_mul_left _ ?_
+    have hk := h k (by omega)
+    rw [eval_mul] at hk
+    have hne : (ascPochhammer ℤ k).eval (-(k : ℤ)) ≠ 0 := by
+      rw [Ne, ascPochhammer_eval_eq_zero_iff]
+      rintro ⟨i, hi, hik⟩
+      rw [neg_neg] at hik
+      exact absurd (Nat.cast_injective hik) (by omega)
+    have hq : q.IsRoot (-(k : ℤ)) := (mul_eq_zero.1 hk).resolve_left hne
+    have : (X + (k : ℤ[X])) = X - C (-(k : ℤ)) := by simp
+    rw [this]
+    exact dvd_iff_isRoot.2 hq
+
+/-- `t (t + 1) ... (t + n - 2)` divides `j_n` in `ℤ[t]`. -/
+theorem ascPochhammer_dvd_circuitPolyStar (n : ℕ) :
+    ascPochhammer ℤ (n - 1) ∣ circuitPolyStar n :=
+  ascPochhammer_dvd_of_eval_neg fun i hi => circuitPolyStar_eval_neg_eq_zero (by omega)
+
+/-- The ladder polynomial `g_n = j_n / (t (t + 1) ... (t + n - 2))`. -/
+noncomputable def ladderPoly (n : ℕ) : ℤ[X] :=
+  circuitPolyStar n /ₘ ascPochhammer ℤ (n - 1)
+
+/-- **Lemma 2.3.** `j_n(t) = t (t + 1) ... (t + n - 2) g_n(t)`. -/
+theorem circuitPolyStar_eq_mul_ladderPoly (n : ℕ) :
+    circuitPolyStar n = ascPochhammer ℤ (n - 1) * ladderPoly n := by
+  have h := modByMonic_add_div (circuitPolyStar n) (ascPochhammer ℤ (n - 1))
+  rw [(modByMonic_eq_zero_iff_dvd (monic_ascPochhammer ℤ (n - 1))).2
+    (ascPochhammer_dvd_circuitPolyStar n), zero_add] at h
+  exact h.symm
+
+/-- `j_n ≠ 0`, since `j_n(1) = ((n - 1)!)^n`. -/
+theorem circuitPolyStar_ne_zero (n : ℕ) : circuitPolyStar n ≠ 0 := by
+  intro h
+  have := circuitPolyStar_eval_one n
+  rw [h, eval_zero] at this
+  exact (pow_ne_zero n (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero (n - 1)))) this.symm
+
+/-- **Lemma 2.3.** `deg g_n = binom(n - 1, 2)`. -/
+theorem natDegree_ladderPoly (n : ℕ) : (ladderPoly n).natDegree = (n - 1).choose 2 := by
+  have hg : ladderPoly n ≠ 0 := by
+    intro h
+    apply circuitPolyStar_ne_zero n
+    rw [circuitPolyStar_eq_mul_ladderPoly, h, mul_zero]
+  have h := congrArg natDegree (circuitPolyStar_eq_mul_ladderPoly n)
+  rw [(monic_ascPochhammer ℤ (n - 1)).natDegree_mul' hg, ascPochhammer_natDegree,
+    natDegree_circuitPolyStar] at h
+  rcases n with _ | m
+  · simpa using h.symm
+  · have h1 := Nat.triangle_succ m
+    rw [Nat.add_sub_cancel] at h1
+    rw [Nat.add_sub_cancel, Nat.choose_two_right]
+    rw [Nat.add_sub_cancel] at h
+    omega
+
+/-- `(1 - n) (2 - n) ... (-1) = (-1)^(n - 1) (n - 1)!`. -/
+theorem ascPochhammer_eval_neg_self (k : ℕ) :
+    (ascPochhammer ℤ k).eval (-(k : ℤ)) = (-1) ^ k * k ! := by
+  rw [ascPochhammer_eval_neg_eq_descPochhammer, descPochhammer_eval_eq_descFactorial,
+    Nat.descFactorial_self]
+
+/-! ### Latin squares with constant diagonal and partitions into `n - 1` derangements -/
+
+section Latin
+
+open LatinSquare DeterminantFormula
+
+variable {m : ℕ}
+
+/-- The permutations `σ_1, ..., σ_m` (row ↦ column of the symbol) of the non-zero symbols of a Latin
+square of order `m + 1`. -/
+noncomputable def symbolTuple {L : Fin (m + 1) → Fin (m + 1) → Fin (m + 1)} (hL : IsLatin L) :
+    Fin m → Perm (Fin (m + 1)) :=
+  fun c => symbolRowPerm hL c.succ
+
+/-- For a Latin square with the symbol `0` on the diagonal, the permutations of the other symbols
+partition the arcs of `K_n^*`. -/
+theorem isArcPartition_symbolTuple {L : Fin (m + 1) → Fin (m + 1) → Fin (m + 1)} (hL : IsLatin L)
+    (hd : ∀ i, L i i = 0) : IsArcPartition (univ : Finset (StarArc (m + 1))) (symbolTuple hL) := by
+  intro e
+  rw [ite_eq_left_of_eq_true _ _ (eq_true (mem_univ e))]
+  have hne : L e.1.1 e.1.2 ≠ 0 := fun h => e.2 (hL.row_inj e.1.1 (h.trans (hd e.1.1).symm)).symm
+  obtain ⟨c₀, hc₀⟩ := Fin.exists_succ_eq.2 hne
+  rw [card_eq_one]
+  refine ⟨c₀, ?_⟩
+  ext c
+  rw [mem_filter, mem_singleton]
+  simp only [mem_univ, true_and, symbolTuple]
+  rw [ldf_symbolRowPerm_eq_iff, ← hc₀, Fin.succ_inj, eq_comm]
+
+variable {π : Fin m → Perm (Fin (m + 1))} (hπ : IsArcPartition (univ : Finset (StarArc (m + 1))) π)
+
+/-- The square with `0` on the diagonal and the symbol `c + 1` in the cells `(u, π_c u)`. -/
+noncomputable def tupleSquare : Fin (m + 1) → Fin (m + 1) → Fin (m + 1) :=
+  fun u v => if h : v = u then 0 else (outColour hπ u ⟨v, h⟩).succ
+
+/-- The diagonal of `tupleSquare` is `0`. -/
+theorem tupleSquare_self (u : Fin (m + 1)) : tupleSquare hπ u u = 0 := by
+  simp [tupleSquare]
+
+/-- `0` occurs in `tupleSquare` only on the diagonal. -/
+theorem tupleSquare_eq_zero_iff (u v : Fin (m + 1)) : tupleSquare hπ u v = 0 ↔ v = u := by
+  unfold tupleSquare
+  split_ifs with h
+  · simp [h]
+  · simp [h, Fin.succ_ne_zero]
+
+/-- The symbol `c + 1` sits in the cells `(u, π_c u)`. -/
+theorem tupleSquare_eq_succ_iff (u v : Fin (m + 1)) (c : Fin m) :
+    tupleSquare hπ u v = c.succ ↔ π c u = v := by
+  unfold tupleSquare
+  constructor
+  · intro h
+    split_ifs at h with hvu
+    · exact absurd h.symm (Fin.succ_ne_zero c)
+    · rw [← Fin.succ_inj.1 h]
+      exact outColour_spec hπ u ⟨v, hvu⟩
+  · intro h
+    have hvu : v ≠ u := h ▸ apply_ne_of_isArcPartition_univ hπ (by simp) c u
+    rw [dite_eq_right hvu, Fin.succ_inj]
+    exact hπ.unique (e := ⟨(u, v), Ne.symm hvu⟩) (mem_univ _) (outColour_spec hπ u ⟨v, hvu⟩) h
+
+/-- Off the diagonal, `tupleSquare` has a non-zero symbol. -/
+theorem tupleSquare_exists (u v : Fin (m + 1)) (h : v ≠ u) :
+    ∃ c, tupleSquare hπ u v = Fin.succ c := by
+  unfold tupleSquare
+  exact ⟨_, dite_eq_right h⟩
+
+/-- `tupleSquare` is a Latin square. -/
+theorem isLatin_tupleSquare : IsLatin (tupleSquare hπ) where
+  row_inj u v w h := by
+    by_cases hv : v = u
+    · subst hv
+      rw [tupleSquare_self, eq_comm, tupleSquare_eq_zero_iff] at h
+      exact h.symm
+    · obtain ⟨c, hc⟩ := tupleSquare_exists hπ u v hv
+      rw [hc, eq_comm, tupleSquare_eq_succ_iff] at h
+      rw [tupleSquare_eq_succ_iff] at hc
+      exact hc.symm.trans h
+  col_inj v u w h := by
+    simp only at h
+    by_cases hu : v = u
+    · subst hu
+      rw [tupleSquare_self, eq_comm, tupleSquare_eq_zero_iff] at h
+      exact h
+    · obtain ⟨c, hc⟩ := tupleSquare_exists hπ u v hu
+      rw [hc, eq_comm, tupleSquare_eq_succ_iff] at h
+      rw [tupleSquare_eq_succ_iff] at hc
+      exact (π c).injective (hc.trans h.symm)
+
+/-- The symbol permutations of `tupleSquare` are the `π_c`. -/
+theorem symbolTuple_tupleSquare : symbolTuple (isLatin_tupleSquare hπ) = π := by
+  funext c
+  refine Equiv.ext fun u => ?_
+  rw [symbolTuple, ldf_symbolRowPerm_eq_iff, tupleSquare_eq_succ_iff]
+
+/-- The signed count of the Latin squares with `0` on the diagonal is the signed count of the
+partitions of the arcs of `K_n^*` into `n - 1` derangements. -/
+theorem diagSignedCount_eq_sum_arcPartitions (m : ℕ) :
+    diagSignedCount (m + 1) =
+      ∑ π ∈ arcPartitions (univ : Finset (StarArc (m + 1))) m, ∏ c, (Perm.sign (π c) : ℤ) := by
+  classical
+  rw [diagSignedCount]
+  refine sum_bij (fun L _ => symbolTuple L.2.1) (fun L _ => ?_) (fun L₁ _ L₂ _ h => ?_)
+    (fun π hπ => ?_) (fun L _ => ?_)
+  · exact mem_filter.2 ⟨mem_univ _, isArcPartition_symbolTuple L.2.1 L.2.2⟩
+  · apply Subtype.ext
+    funext u v
+    by_cases hv : u = v
+    · subst hv
+      rw [L₁.2.2, L₂.2.2]
+    · have hne : L₁.1 u v ≠ 0 := fun h => hv (L₁.2.1.row_inj _ (h.trans (L₁.2.2 u).symm)).symm
+      obtain ⟨c, hc⟩ := Fin.exists_succ_eq.2 hne
+      have h1 : symbolRowPerm L₁.2.1 c.succ u = v := (ldf_symbolRowPerm_eq_iff _ _ _ _).2 hc.symm
+      have h2 : symbolRowPerm L₂.2.1 c.succ u = v := by
+        have := congrArg (fun π : Fin m → Perm (Fin (m + 1)) => π c u) h
+        exact this.symm.trans h1
+      rw [← hc, ← (ldf_symbolRowPerm_eq_iff _ _ _ _).1 h2]
+  · have hπ' := (mem_filter.1 hπ).2
+    exact ⟨⟨tupleSquare hπ', isLatin_tupleSquare hπ', tupleSquare_self hπ'⟩, mem_univ _,
+      symbolTuple_tupleSquare hπ'⟩
+  · rw [symbolSign, Fin.prod_univ_succ, (symbolRowPerm_zero_eq_one_iff L.2.1).2 L.2.2]
+    simp [symbolTuple]
+
+end Latin
+
+/-- **Lemma 2.3.** `j_n(1 - n) = c_{n-1}(J - I)`, the signed count of the Latin squares with the
+symbol `0` on the diagonal (equivalently, of the ordered decompositions of `J - I` into `n - 1`
+permutation matrices). -/
+theorem circuitPolyStar_eval_one_sub (n : ℕ) [NeZero n] :
+    (circuitPolyStar n).eval (1 - n : ℤ) = diagSignedCount n := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, (Nat.succ_pred_eq_of_ne_zero (NeZero.ne n)).symm⟩
+  rw [diagSignedCount_eq_sum_arcPartitions, sum_arcPartitions, circuitPoly_subStar_univ, card_univ,
+    card_arcs_completeStar, Nat.add_sub_cancel, mul_comm (m + 1) m,
+    (Nat.even_mul_succ_self m).neg_one_pow, one_mul]
+  congr 1
+  push_cast
+  ring
+
+/-- **Lemma 2.3.** `c_{n-1}(J - I) = (-1)^(n - 1) (n - 1)! g_n(1 - n)`. -/
+theorem diagSignedCount_eq_ladderPoly (n : ℕ) [NeZero n] :
+    diagSignedCount n = (-1) ^ (n - 1) * (n - 1)! * (ladderPoly n).eval (1 - n : ℤ) := by
+  rw [← circuitPolyStar_eval_one_sub, circuitPolyStar_eq_mul_ladderPoly, eval_mul]
+  have h : (1 - n : ℤ) = -((n - 1 : ℕ) : ℤ) := by
+    have := NeZero.pos n
+    rw [Nat.cast_sub (by omega), Nat.cast_one]
+    ring
+  rw [h, ascPochhammer_eval_neg_self]
+
+/-- **Lemma 2.4 (2).** `U_n = (-1)^(n - 1) g_n(1 - n)`. -/
+theorem unipotentSignedCount_eq_ladderPoly (n : ℕ) [NeZero n] :
+    unipotentSignedCount n = (-1) ^ (n - 1) * (ladderPoly n).eval (1 - n : ℤ) := by
+  have h := diagSignedCount_eq_ladderPoly n
+  rw [diagSignedCount_eq] at h
+  have hf : ((n - 1)! : ℤ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  apply mul_left_cancel₀ hf
+  rw [h]
+  ring
+
+/-- **Lemma 2.4 (3)** with Lemma 2.3. For even `n ≥ 2`,
+`D_n = n! (n - 1)! (-1)^(n - 1) g_n(1 - n)`. -/
+theorem signedLatinCount_eq_ladderPoly (n : ℕ) [NeZero n] (hn : Even n) :
+    DeterminantFormula.signedLatinCount n =
+      n ! * (n - 1)! * (-1) ^ (n - 1) * (ladderPoly n).eval (1 - n : ℤ) := by
+  rw [signedLatinCount_eq_unipotent n hn, unipotentSignedCount_eq_ladderPoly]
+  ring
+
+/-! ### Splitting tuples: a convolution identity and the derivative of `j_n` (for Lemma 5.1) -/
+
+/-- The number of permutations of a tuple covering an arc. -/
+def arcCount (π : Fin a → Perm (Fin n)) (e : StarArc n) : ℕ :=
+  #(univ.filter fun c => π c e.1.1 = e.1.2)
+
+/-- The covering count of a concatenated tuple is the sum of the counts. -/
+theorem arcCount_append {b : ℕ} (π₁ : Fin a → Perm (Fin n)) (π₂ : Fin b → Perm (Fin n))
+    (e : StarArc n) : arcCount (Fin.append π₁ π₂) e = arcCount π₁ e + arcCount π₂ e := by
+  simp only [arcCount, card_filter]
+  rw [Fin.sum_univ_add]
+  simp only [Fin.append_left, Fin.append_right]
+
+/-- An `(a + b)`-tuple partitions `E₀` iff its first `a` permutations partition some `F ⊆ E₀` and its
+last `b` permutations partition `E₀ \ F`. -/
+theorem sum_arcPartitions_add (E₀ : Finset (StarArc n)) (a b : ℕ) :
+    ∑ π ∈ arcPartitions E₀ (a + b), ∏ c, (Perm.sign (π c) : ℤ) =
+      ∑ F ∈ E₀.powerset, (∑ π ∈ arcPartitions F a, ∏ c, (Perm.sign (π c) : ℤ)) *
+        ∑ π ∈ arcPartitions (E₀ \ F) b, ∏ c, (Perm.sign (π c) : ℤ) := by
+  classical
+  simp_rw [sum_mul_sum, ← sum_product', sum_sigma']
+  symm
+  refine sum_bij (fun x _ => Fin.append x.2.1 x.2.2) (fun x hx => ?_) (fun x hx y hy h => ?_)
+    (fun π hπ => ?_) (fun x _ => ?_)
+  · obtain ⟨F, π₁, π₂⟩ := x
+    simp only [mem_sigma, mem_powerset, mem_product, arcPartitions, mem_filter, mem_univ,
+      true_and] at hx ⊢
+    intro e
+    have h := arcCount_append π₁ π₂ e
+    simp only [arcCount] at h
+    rw [h, hx.2.1 e, hx.2.2 e]
+    by_cases he : e ∈ F
+    · simp [he, hx.1 he]
+    · by_cases he' : e ∈ E₀ <;> simp [he, he']
+  · obtain ⟨F, π₁, π₂⟩ := x
+    obtain ⟨F', π₁', π₂'⟩ := y
+    simp only [mem_sigma, mem_powerset, mem_product, arcPartitions, mem_filter, mem_univ,
+      true_and] at hx hy
+    have h1 : π₁ = π₁' := funext fun i => by
+      have := congrFun h (Fin.castAdd b i)
+      simpa only [Fin.append_left] using this
+    have h2 : π₂ = π₂' := funext fun i => by
+      have := congrFun h (Fin.natAdd a i)
+      simpa only [Fin.append_right] using this
+    subst h1 h2
+    have hF : F = F' := by
+      ext e
+      have h3 := hx.2.1 e
+      have h4 := hy.2.1 e
+      by_cases he : e ∈ F <;> by_cases he' : e ∈ F' <;> simp_all
+    subst hF
+    rfl
+  · have hπ' : IsArcPartition E₀ π := (mem_filter.1 hπ).2
+    set π₁ : Fin a → Perm (Fin n) := fun i => π (Fin.castAdd b i)
+    set π₂ : Fin b → Perm (Fin n) := fun i => π (Fin.natAdd a i)
+    have hsum : ∀ e, arcCount π₁ e + arcCount π₂ e = if e ∈ E₀ then 1 else 0 := fun e => by
+      rw [← arcCount_append, Fin.append_castAdd_natAdd]
+      exact hπ' e
+    refine ⟨⟨E₀.filter fun e => arcCount π₁ e = 1, π₁, π₂⟩, ?_, Fin.append_castAdd_natAdd⟩
+    simp only [mem_sigma, mem_powerset, mem_product, arcPartitions, mem_filter, mem_univ,
+      true_and]
+    refine ⟨filter_subset _ _, fun e => ?_, fun e => ?_⟩
+    · have h := hsum e
+      change arcCount π₁ e = _
+      by_cases he : e ∈ E₀ <;> simp only [he, mem_filter, true_and, false_and, ite_true,
+        ite_false] at h ⊢ <;> (try split_ifs) <;> omega
+    · have h := hsum e
+      change arcCount π₂ e = _
+      by_cases he : e ∈ E₀ <;> simp only [he, mem_sdiff, mem_filter, true_and, false_and,
+        ite_true, ite_false] at h ⊢ <;> (try split_ifs) <;> omega
+  · rw [Fin.prod_univ_add]
+    simp only [Fin.append_left, Fin.append_right]
+
+/-- Convolution identity: `j(E₀; -(a + b)) = ∑_{F ⊆ E₀} j(F; -a) j(E₀ \ F; -b)` for integers
+`a, b ≥ 0`. -/
+theorem circuitPoly_eval_neg_add (E₀ : Finset (StarArc n)) (a b : ℕ) :
+    (subStar n E₀).circuitPoly.eval (-((a + b : ℕ) : ℤ)) =
+      ∑ F ∈ E₀.powerset, (subStar n F).circuitPoly.eval (-(a : ℤ)) *
+        (subStar n (E₀ \ F)).circuitPoly.eval (-(b : ℤ)) := by
+  have h := sum_arcPartitions_add E₀ a b
+  simp_rw [sum_arcPartitions] at h
+  have hsign : ((-1 : ℤ) ^ #E₀) * (-1) ^ #E₀ = 1 := by
+    rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
+  calc (subStar n E₀).circuitPoly.eval (-((a + b : ℕ) : ℤ))
+      = (-1) ^ #E₀ * ((-1) ^ #E₀ * (subStar n E₀).circuitPoly.eval (-((a + b : ℕ) : ℤ))) := by
+        rw [← mul_assoc, hsign, one_mul]
+    _ = _ := by
+        rw [h, mul_sum]
+        refine sum_congr rfl fun F hF => ?_
+        rw [mem_powerset] at hF
+        have hc : #E₀ = #F + #(E₀ \ F) := by
+          have := card_le_card hF
+          rw [card_sdiff_of_subset hF]
+          omega
+        rw [hc, pow_add]
+        have h1 : ((-1 : ℤ) ^ #F) * (-1) ^ #F = 1 := by
+          rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
+        have h2 : ((-1 : ℤ) ^ #(E₀ \ F)) * (-1) ^ #(E₀ \ F) = 1 := by
+          rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
+        linear_combination (subStar n F).circuitPoly.eval (-(a : ℤ)) *
+          (subStar n (E₀ \ F)).circuitPoly.eval (-(b : ℤ)) *
+          ((-1) ^ #(E₀ \ F) * (-1) ^ #(E₀ \ F) * h1 + h2)
+
+/-- Convolution identity as polynomials in `t`:
+`j(E₀; t - a) = ∑_{F ⊆ E₀} j(F; -a) j(E₀ \ F; t)`. -/
+theorem circuitPoly_comp_sub (E₀ : Finset (StarArc n)) (a : ℕ) :
+    (subStar n E₀).circuitPoly.comp (X - C (a : ℤ)) =
+      ∑ F ∈ E₀.powerset, C ((subStar n F).circuitPoly.eval (-(a : ℤ))) *
+        (subStar n (E₀ \ F)).circuitPoly := by
+  refine eq_of_infinite_eval_eq _ _ (Set.Infinite.mono ?_ (Set.infinite_range_of_injective
+    (f := fun b : ℕ => -(b : ℤ)) fun b c h => by simpa using h))
+  rintro _ ⟨b, rfl⟩
+  simp only [Set.mem_ofPred_eq, eval_comp, eval_sub, eval_X, eval_C, eval_finsetSum, eval_mul]
+  rw [show -(b : ℤ) - a = -((a + b : ℕ) : ℤ) by push_cast; ring, circuitPoly_eval_neg_add]
+
+/-- The number `ec(H)` of Eulerian circuits of a subdigraph `H` of `K_n^*` (as cyclic arc
+sequences), i.e. of its transition systems with a single closed trail. -/
+noncomputable def eulerCircuitCount (H : Finset (StarArc n)) : ℕ :=
+  #((subStar n H).transitionSystems.filter fun T => numCycles T = 1)
+
+/-- The derivative of `j(H)` at `0` is `ec(H)`. -/
+theorem derivative_circuitPoly_eval_zero (H : Finset (StarArc n)) :
+    (derivative (subStar n H).circuitPoly).eval 0 = eulerCircuitCount H := by
+  rw [← coeff_zero_eq_eval_zero, coeff_derivative, Multidigraph.coeff_circuitPoly]
+  simp [eulerCircuitCount]
+
+/-- `j(E₀)'(-a) = ∑_{F ⊆ E₀} j(F; -a) ec(E₀ \ F)`. -/
+theorem derivative_circuitPoly_eval_neg (E₀ : Finset (StarArc n)) (a : ℕ) :
+    (derivative (subStar n E₀).circuitPoly).eval (-(a : ℤ)) =
+      ∑ F ∈ E₀.powerset, (subStar n F).circuitPoly.eval (-(a : ℤ)) * eulerCircuitCount (E₀ \ F) := by
+  have h := congrArg (fun p => (derivative p).eval 0) (circuitPoly_comp_sub E₀ a)
+  simp only [derivative_comp, derivative_sub, derivative_X, derivative_C, sub_zero, one_mul,
+    eval_comp, eval_sub, eval_X, eval_C, zero_sub, derivative_sum, derivative_C_mul,
+    eval_finsetSum, eval_mul] at h
+  rw [h]
+  simp_rw [derivative_circuitPoly_eval_zero]
+
+/-- **Derivative form of Lemma 2.2** (used in Lemma 5.1). For every integer `k ≥ 0`,
+`j_n'(-k) = ∑_F [x^F] det(I - X)^k · ec(K_n^* - F)`, the sum over all arc sets `F` of `K_n^*`. -/
+theorem derivative_circuitPolyStar_eval_neg (n k : ℕ) :
+    (derivative (circuitPolyStar n)).eval (-(k : ℤ)) =
+      ∑ F : Finset (StarArc n), ((1 - arcMatrix n).det ^ k).coeff (arcExponent F) *
+        eulerCircuitCount Fᶜ := by
+  rw [← circuitPoly_subStar_univ, derivative_circuitPoly_eval_neg, powerset_univ]
+  refine sum_congr rfl fun F _ => ?_
+  rw [coeff_det_pow, compl_eq_univ_sdiff]
+
+/-- **Derivative form of Lemma 2.2, expanded** (the form used in Lemma 5.1).
+`j_n'(-k) = ∑_{(σ_1, ..., σ_k)} ∏_i (-1)^c(σ_i) · ec(K_n^* - F)`, the sum over the `k`-tuples of
+pairwise arc-disjoint partial derangements with union `F`; here a partial derangement is the
+permutation `π_c`, and `sgn(π_c) (-1)^|π_c| = (-1)^c(π_c)` with `|π_c|` its number of arcs. -/
+theorem derivative_circuitPolyStar_eval_neg_eq_sum (n k : ℕ) :
+    (derivative (circuitPolyStar n)).eval (-(k : ℤ)) =
+      ∑ F : Finset (StarArc n), ∑ π ∈ arcPartitions F k,
+        (∏ c, (Perm.sign (π c) : ℤ) * (-1) ^ #(derangementArcs (π c))) * eulerCircuitCount Fᶜ := by
+  rw [derivative_circuitPolyStar_eval_neg]
+  refine sum_congr rfl fun F _ => ?_
+  rw [coeff_det_pow_eq_sum, mul_sum, sum_mul]
+  refine sum_congr rfl fun π hπ => ?_
+  rw [arcPartitions, mem_filter] at hπ
+  rw [prod_mul_distrib, prod_pow_eq_pow_sum, sum_card_derangementArcs hπ.2]
+  ring
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.CircuitDet -/
+
+
+/- Begin AlonTarsiOrders.ForestExpansion -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Forest expansion of `det (c I - L_F)`
+
+This file proves Lemma 5.3 of the paper (forest expansion). Let `F` be a directed multigraph without loops on a
+finite vertex set `V`, with parallel arcs distinguished, and let `L_F = D_F - A_F` be its out-degree Laplacian
+(`D_F` the diagonal matrix of out-degrees, `A_F` the adjacency matrix counting parallel arcs). Then for every
+element `c` of a commutative ring
+`det (c I - L_F) = ∑_Φ (-1)^{|Φ|} c^{|V| - |Φ|}`,
+where `Φ` runs over the forests of `F`: sets of arcs with at most one arc leaving each vertex and no directed cycle.
+
+## Representation
+
+* The multigraph is given by a type family `arc : V → Type*` (the arcs leaving `v`) together with a head map
+  `head : (v : V) → arc v → V`; it has no loops if `head v a ≠ v` for all `v` and `a`.
+* A set of arcs with at most one arc leaving each vertex is an `ArcChoice arc`, a map `φ : (v : V) → Option (arc v)`;
+  `φ v = some a` means that `a` is the chosen arc leaving `v`, and `φ v = none` that no arc leaving `v` is chosen.
+* `choiceNext head φ : V → V` sends `v` to the head of its chosen arc, and fixes `v` if no arc leaving `v` is chosen.
+  The choice `φ` is a forest (`IsForest head φ`) if every vertex that returns to itself after at least one step of
+  `choiceNext head φ` has no chosen arc, i.e. the chosen arcs contain no directed cycle.
+* `numChosen φ` is the number of chosen arcs `|Φ|`.
+
+## Main results
+
+* `AlonTarsiOrders.det_smul_one_sub_outLaplacian`: the forest expansion (Lemma 5.3) for multigraphs.
+* `AlonTarsiOrders.det_smul_one_sub_outLaplacian_arcSet`: the same for a set of arcs `F : Finset (V × V)`, with the
+  forests as subsets `Φ ⊆ F` (`IsArcForest`).
+* `AlonTarsiOrders.det_natCast_smul_one_sub_outLaplacian_arcSet`: the special case of a set of arcs on `Fin n` and
+  `c = n`, in the form used in the paper.
+
+## Proof
+
+Row `v` of `c I - L_F` is `c e_v + ∑_{arcs (v, w)} (e_w - e_v)`. Expanding the determinant multilinearly in the rows
+gives a sum over all choices `φ`. If the chosen arcs contain a directed cycle, the rows of its vertices sum to zero.
+Otherwise every permutation other than the identity meets a zero entry in the Leibniz formula, and the diagonal
+entries are `c` (no arc chosen) and `-1` (arc chosen).
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Matrix
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {arc : V → Type*} [∀ v, Fintype (arc v)]
+  {R : Type*} [CommRing R]
+
+section Defs
+
+variable (R) in
+/-- The adjacency matrix `A_F` of a multigraph: the entry `(v, w)` is the number of arcs from `v` to `w`. -/
+def adjMatrix (head : (v : V) → arc v → V) : Matrix V V R :=
+  Matrix.of fun v w => ((univ.filter fun a => head v a = w).card : R)
+
+variable (R) in
+/-- The out-degree Laplacian `L_F = D_F - A_F` of a multigraph, where `D_F` is the diagonal matrix of
+out-degrees. -/
+def outLaplacian (head : (v : V) → arc v → V) : Matrix V V R :=
+  diagonal (fun v => (Fintype.card (arc v) : R)) - adjMatrix R head
+
+variable (arc) in
+/-- A choice of at most one out-arc at every vertex: `φ v = some a` chooses the arc `a` leaving `v`,
+`φ v = none` chooses no arc at `v`. -/
+abbrev ArcChoice : Type _ := (v : V) → Option (arc v)
+
+/-- The successor map of a choice: the head of the chosen arc, or the vertex itself if no arc is chosen. -/
+def choiceNext (head : (v : V) → arc v → V) (φ : ArcChoice arc) (v : V) : V :=
+  (φ v).elim v (head v)
+
+/-- A choice of out-arcs is a forest if the chosen arcs contain no directed cycle: every vertex that is mapped
+to itself by an iterate `(choiceNext head φ)^[k + 1]` has no chosen arc. -/
+def IsForest (head : (v : V) → arc v → V) (φ : ArcChoice arc) : Prop :=
+  ∀ (v : V) (k : ℕ), (choiceNext head φ)^[k + 1] v = v → φ v = none
+
+/-- The number of chosen arcs of a choice. -/
+def numChosen (φ : ArcChoice arc) : ℕ :=
+  #(univ.filter fun v => (φ v).isSome)
+
+end Defs
+
+section Proof
+
+variable (head : (v : V) → arc v → V) (c : R)
+
+/-- The row of `c I - L_F` at `v` contributed by the option `o`: `c e_v` for `o = none`, and `e_w - e_v` for an
+arc from `v` to `w`. -/
+def choiceRow (v : V) : Option (arc v) → V → R
+  | none => Pi.single v c
+  | some a => Pi.single (head v a) 1 - Pi.single v 1
+
+/-- The matrix whose row `v` is `choiceRow head c v (φ v)`. -/
+def choiceMatrix (φ : ArcChoice arc) : Matrix V V R :=
+  Matrix.of fun v => choiceRow head c v (φ v)
+
+omit [Fintype V] in
+lemma row_eq_sum_choiceRow (v : V) :
+    (c • (1 : Matrix V V R) - outLaplacian R head) v = ∑ o, choiceRow head c v o := by
+  ext w
+  simp [Fintype.sum_option, choiceRow, outLaplacian, adjMatrix, Matrix.one_apply, diagonal_apply,
+    Pi.single_apply, Finset.sum_sub_distrib, Finset.sum_boole, eq_comm]
+  ring
+
+/-- Multilinear expansion of the determinant in the rows. -/
+lemma det_eq_sum_choiceMatrix :
+    (c • (1 : Matrix V V R) - outLaplacian R head).det =
+      ∑ φ : ArcChoice arc, (choiceMatrix head c φ).det := by
+  have h : (c • (1 : Matrix V V R) - outLaplacian R head) = fun v => ∑ o, choiceRow head c v o :=
+    funext (row_eq_sum_choiceRow head c)
+  unfold Matrix.det
+  rw [h]
+  exact (detRowAlternating : (V → R) [⋀^V]→ₗ[R] R).toMultilinearMap.map_sum
+    fun v o => choiceRow head c v o
+
+variable {head c}
+
+omit [Fintype V] [∀ v, Fintype (arc v)] in
+lemma choiceMatrix_apply_eq_zero {φ : ArcChoice arc} {v w : V} (h1 : w ≠ v) (h2 : w ≠ choiceNext head φ v) :
+    choiceMatrix head c φ v w = 0 := by
+  cases hφ : φ v with
+  | none => simp [choiceMatrix, choiceRow, hφ, h1]
+  | some a =>
+    simp only [choiceNext, hφ, Option.elim] at h2
+    simp [choiceMatrix, choiceRow, hφ, h1, h2]
+
+omit [Fintype V] [∀ v, Fintype (arc v)] in
+lemma choiceMatrix_apply_self (hhead : ∀ v a, head v a ≠ v) (φ : ArcChoice arc) (v : V) :
+    choiceMatrix head c φ v v = if (φ v).isSome then -1 else c := by
+  cases hφ : φ v with
+  | none => simp [choiceMatrix, choiceRow, hφ]
+  | some a => simp [choiceMatrix, choiceRow, hφ, (hhead v a).symm]
+
+omit [Fintype V] [∀ v, Fintype (arc v)] in
+lemma choiceMatrix_apply_of_some {φ : ArcChoice arc} {v : V} {a : arc v} (hφ : φ v = some a) :
+    choiceMatrix head c φ v = Pi.single (choiceNext head φ v) 1 - Pi.single v 1 := by
+  show choiceRow head c v (φ v) = _
+  rw [hφ]
+  simp [choiceRow, choiceNext, hφ]
+
+omit [∀ v, Fintype (arc v)] in
+/-- For a forest the matrix is triangular after reordering the vertices; only the identity permutation contributes
+to the Leibniz formula. -/
+lemma det_choiceMatrix_of_isForest (hhead : ∀ v a, head v a ≠ v) {φ : ArcChoice arc}
+    (hφ : IsForest head φ) :
+    (choiceMatrix head c φ).det = (-1) ^ numChosen φ * c ^ (Fintype.card V - numChosen φ) := by
+  rw [det_apply, Finset.sum_eq_single (1 : Equiv.Perm V)]
+  · simp only [Equiv.Perm.sign_one, Equiv.Perm.coe_one, id_eq, one_smul, choiceMatrix_apply_self hhead,
+      Finset.prod_ite, Finset.prod_const, numChosen]
+    congr 2
+    have := Finset.card_filter_add_card_filter_not (s := (univ : Finset V))
+      (fun v => (φ v).isSome = true)
+    rw [Finset.card_univ] at this
+    omega
+  · intro σ _ hσ
+    have : ∃ i, choiceMatrix head c φ (σ i) i = 0 := by
+      by_contra hne
+      push Not at hne
+      have key : ∀ u, σ u ≠ u → choiceNext head φ u = σ⁻¹ u := by
+        intro u hu
+        by_contra hne'
+        apply hne (σ⁻¹ u)
+        apply choiceMatrix_apply_eq_zero
+        · rw [show σ (σ⁻¹ u) = u from σ.apply_symm_apply u]
+          intro h
+          exact hu (by simpa using (congrArg σ h).symm)
+        · rw [show σ (σ⁻¹ u) = u from σ.apply_symm_apply u]
+          exact fun h => hne' h.symm
+      have iter : ∀ k u, σ u ≠ u → (choiceNext head φ)^[k] u = (σ⁻¹ ^ k) u := by
+        intro k
+        induction k with
+        | zero => simp
+        | succ k ih =>
+          intro u hu
+          have hu' : σ (σ⁻¹ u) ≠ σ⁻¹ u := by
+            rw [show σ (σ⁻¹ u) = u from σ.apply_symm_apply u]
+            intro h
+            exact hu (by simpa using (congrArg σ h.symm).symm)
+          rw [Function.iterate_succ_apply, key u hu, ih _ hu', pow_succ, Equiv.Perm.mul_apply]
+      obtain ⟨u, hu⟩ : ∃ u, σ u ≠ u := by
+        by_contra h
+        push Not at h
+        exact hσ (Equiv.ext h)
+      have hpos : 0 < orderOf σ⁻¹ := orderOf_pos σ⁻¹
+      have hret : (choiceNext head φ)^[(orderOf σ⁻¹ - 1) + 1] u = u := by
+        rw [Nat.sub_add_cancel hpos, iter _ u hu, pow_orderOf_eq_one]
+        rfl
+      have hnone := hφ u _ hret
+      have hfix : choiceNext head φ u = u := by simp [choiceNext, hnone]
+      rw [key u hu] at hfix
+      apply hu
+      conv_lhs => rw [← hfix]
+      simp
+    obtain ⟨i, hi⟩ := this
+    rw [Finset.prod_eq_zero (f := fun j => choiceMatrix head c φ (σ j) j) (mem_univ i) hi, smul_zero]
+  · simp
+
+omit [∀ v, Fintype (arc v)] in
+/-- If the chosen arcs contain a directed cycle, the rows of its vertices sum to zero. -/
+lemma det_choiceMatrix_of_not_isForest {φ : ArcChoice arc} (hφ : ¬ IsForest head φ) :
+    (choiceMatrix head c φ).det = 0 := by
+  simp only [IsForest, not_forall] at hφ
+  obtain ⟨v, k, hk, hv⟩ := hφ
+  have hfix : ∀ u, φ u = none → choiceNext head φ u = u := fun u hu => by simp [choiceNext, hu]
+  generalize hf : choiceNext head φ = f at hk hfix
+  have hper : Function.IsPeriodicPt f (k + 1) v := hk
+  have hp : 0 < Function.minimalPeriod f v := hper.minimalPeriod_pos (Nat.succ_pos k)
+  have hpv : Function.IsPeriodicPt f (Function.minimalPeriod f v) v :=
+    Function.isPeriodicPt_minimalPeriod f v
+  have hinj' : Set.InjOn (fun j => f^[j] v) (Set.Iio (Function.minimalPeriod f v)) :=
+    Function.iterate_injOn_Iio_minimalPeriod
+  generalize Function.minimalPeriod f v = p at hp hpv hinj'
+  have hchosen : ∀ j, φ (f^[j] v) ≠ none := by
+    intro j hj
+    have h1 : f^[p * (j + 1)] v = v := (hpv.mul_const (j + 1)).eq
+    have h2 : p * (j + 1) = (p * (j + 1) - j) + j := by
+      have : j ≤ p * (j + 1) := by nlinarith
+      omega
+    rw [h2, Function.iterate_add_apply, Function.iterate_fixed (hfix _ hj)] at h1
+    exact hv (h1 ▸ hj)
+  have hrow : ∀ j, choiceMatrix head c φ (f^[j] v) =
+      Pi.single (f^[j + 1] v) 1 - Pi.single (f^[j] v) 1 := by
+    intro j
+    obtain ⟨a, ha⟩ := Option.ne_none_iff_exists'.mp (hchosen j)
+    rw [choiceMatrix_apply_of_some ha, Function.iterate_succ_apply', hf]
+  have hsum : ∑ u ∈ (range p).image (fun j => f^[j] v), choiceMatrix head c φ u = 0 := by
+    rw [Finset.sum_image (f := fun u => (choiceMatrix head c φ u : V → R)) (s := range p)
+      fun i hi j hj h => hinj' (by simpa using hi) (by simpa using hj) h]
+    simp_rw [hrow]
+    rw [Finset.sum_range_sub (fun j => (Pi.single (f^[j] v) (1 : R) : V → R)), hpv.eq]
+    simp
+  have hvS : v ∈ (range p).image (fun j => f^[j] v) :=
+    Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr hp, rfl⟩
+  have hz : (∑ u, (if u ∈ (range p).image (fun j => f^[j] v) then (1 : R) else 0) •
+      (choiceMatrix head c φ u : V → R)) = 0 := by
+    rw [← hsum, ← Finset.sum_filter_of_ne (p := (· ∈ (range p).image (fun j => f^[j] v)))
+      (fun u _ hu => by by_contra h; simp [h] at hu)]
+    refine Finset.sum_congr (by ext; simp) fun u hu => ?_
+    simp only [hu, ↓reduceIte, one_smul]
+  have h := det_updateRow_sum (choiceMatrix head c φ) v
+    (fun u => if u ∈ (range p).image (fun j => f^[j] v) then 1 else 0)
+  rw [hz] at h
+  simp only [hvS, ↓reduceIte, one_smul] at h
+  rw [← h]
+  exact det_eq_zero_of_row_eq_zero v (by simp)
+
+end Proof
+
+open scoped Classical in
+/-- **Forest expansion** (Lemma 5.3 of the paper). Let `F` be a directed multigraph without loops on the finite
+vertex set `V`, given by the arcs `arc v` leaving each vertex `v` and their heads `head v a ≠ v`, and let
+`L_F = outLaplacian R head` be its out-degree Laplacian. Then for every `c` in a commutative ring
+`det (c I - L_F) = ∑_Φ (-1)^{|Φ|} c^{|V| - |Φ|}`, where `Φ` runs over the forests of `F`, i.e. the choices of at
+most one out-arc at every vertex without a directed cycle. -/
+theorem det_smul_one_sub_outLaplacian (head : (v : V) → arc v → V) (hhead : ∀ v a, head v a ≠ v) (c : R) :
+    (c • (1 : Matrix V V R) - outLaplacian R head).det =
+      ∑ φ ∈ univ.filter (IsForest head),
+        (-1) ^ numChosen φ * c ^ (Fintype.card V - numChosen φ) := by
+  rw [det_eq_sum_choiceMatrix, ← Finset.sum_filter_add_sum_filter_not univ (IsForest head)]
+  rw [Finset.sum_eq_zero (s := univ.filter fun φ => ¬ IsForest head φ)
+    (fun φ hφ => det_choiceMatrix_of_not_isForest (mem_filter.mp hφ).2), add_zero]
+  exact Finset.sum_congr rfl fun φ hφ => det_choiceMatrix_of_isForest hhead (mem_filter.mp hφ).2
+
+section ArcSet
+
+/-! ### Sets of arcs
+
+A set of arcs `F : Finset (V × V)` is the multigraph without parallel arcs whose arcs leaving `v` are the `w` with
+`(v, w) ∈ F`. Its forests are the subsets `Φ ⊆ F` with at most one arc leaving each vertex and no directed
+cycle. -/
+
+variable (F : Finset (V × V))
+
+/-- The head map of a set of arcs `F`: the arcs leaving `v` are the vertices `w` with `(v, w) ∈ F`. -/
+def arcSetHead : (v : V) → {w // (v, w) ∈ F} → V := fun _ a => a.1
+
+/-- A set of arcs `Φ` is a forest if at most one arc of `Φ` leaves each vertex and `Φ` contains no directed
+cycle. -/
+def IsArcForest (Φ : Finset (V × V)) : Prop :=
+  (∀ e ∈ Φ, ∀ e' ∈ Φ, e.1 = e'.1 → e = e') ∧
+    ∀ v, ¬ Relation.TransGen (fun u w => (u, w) ∈ Φ) v v
+
+/-- The adjacency matrix of a set of arcs `F` is its indicator matrix. -/
+lemma adjMatrix_arcSetHead_apply (v w : V) :
+    adjMatrix R (arcSetHead F) v w = if (v, w) ∈ F then 1 else 0 := by
+  simp only [adjMatrix, Matrix.of_apply]
+  split_ifs with h
+  · rw [Finset.card_eq_one.mpr ⟨⟨w, h⟩, ?_⟩, Nat.cast_one]
+    ext a
+    rw [Finset.mem_filter, Finset.mem_singleton, Subtype.ext_iff]
+    simp [arcSetHead]
+  · rw [Finset.card_eq_zero.mpr ?_, Nat.cast_zero]
+    exact filter_eq_empty_iff.mpr fun a _ ha => h (by simp only [arcSetHead] at ha; exact ha ▸ a.2)
+
+variable {F}
+
+/-- The set of arcs chosen by a choice of out-arcs of `F`. -/
+def choiceArcs (φ : ArcChoice fun v => {w // (v, w) ∈ F}) : Finset (V × V) :=
+  F.filter fun e => (φ e.1).map Subtype.val = some e.2
+
+omit [Fintype V] in
+lemma mem_choiceArcs {φ : ArcChoice fun v => {w // (v, w) ∈ F}} {v w : V} :
+    (v, w) ∈ choiceArcs φ ↔ ∃ a, φ v = some a ∧ a.1 = w := by
+  constructor
+  · intro h
+    simp only [choiceArcs, mem_filter, Option.map_eq_some_iff] at h
+    obtain ⟨_, a, ha, rfl⟩ := h
+    exact ⟨a, ha, rfl⟩
+  · rintro ⟨a, ha, rfl⟩
+    simp [choiceArcs, ha, a.2]
+
+omit [Fintype V] in
+lemma mem_choiceArcs_iff_next {φ : ArcChoice fun v => {w // (v, w) ∈ F}} {v w : V} :
+    (v, w) ∈ choiceArcs φ ↔ φ v ≠ none ∧ choiceNext (arcSetHead F) φ v = w := by
+  rw [mem_choiceArcs]
+  cases h : φ v <;> simp [choiceNext, arcSetHead, h]
+
+omit [Fintype V] in
+lemma reflTransGen_iterate_next (φ : ArcChoice fun v => {w // (v, w) ∈ F}) (u : V) (j : ℕ) :
+    Relation.ReflTransGen (fun a b => (a, b) ∈ choiceArcs φ) u ((choiceNext (arcSetHead F) φ)^[j] u) := by
+  induction j with
+  | zero => exact Relation.ReflTransGen.refl
+  | succ j ih =>
+    rw [Function.iterate_succ_apply']
+    by_cases h : φ ((choiceNext (arcSetHead F) φ)^[j] u) = none
+    · rwa [show choiceNext (arcSetHead F) φ ((choiceNext (arcSetHead F) φ)^[j] u) =
+        (choiceNext (arcSetHead F) φ)^[j] u by
+        simp [choiceNext, h]]
+    · exact ih.tail (mem_choiceArcs_iff_next.mpr ⟨h, rfl⟩)
+
+omit [Fintype V] in
+lemma isForest_arcSetHead_iff (φ : ArcChoice fun v => {w // (v, w) ∈ F}) :
+    IsForest (arcSetHead F) φ ↔ ∀ v, ¬ Relation.TransGen (fun a b => (a, b) ∈ choiceArcs φ) v v := by
+  constructor
+  · intro hφ v hv
+    have key : ∀ b, Relation.TransGen (fun a b => (a, b) ∈ choiceArcs φ) v b →
+        φ v ≠ none ∧ ∃ k, (choiceNext (arcSetHead F) φ)^[k + 1] v = b := by
+      intro b hb
+      induction hb with
+      | single h => exact ⟨(mem_choiceArcs_iff_next.mp h).1, 0, (mem_choiceArcs_iff_next.mp h).2⟩
+      | tail _ h ih =>
+        obtain ⟨hne, k, hk⟩ := ih
+        exact ⟨hne, k + 1, by rw [Function.iterate_succ_apply', hk]; exact (mem_choiceArcs_iff_next.mp h).2⟩
+    obtain ⟨hne, k, hk⟩ := key v hv
+    exact hne (hφ v k hk)
+  · intro h v k hk
+    by_contra hne
+    apply h v
+    have h1 : (v, choiceNext (arcSetHead F) φ v) ∈ choiceArcs φ := mem_choiceArcs_iff_next.mpr ⟨hne, rfl⟩
+    have h2 := reflTransGen_iterate_next φ (choiceNext (arcSetHead F) φ v) k
+    rw [← Function.iterate_succ_apply, hk] at h2
+    exact Relation.TransGen.head' h1 h2
+
+lemma card_choiceArcs (φ : ArcChoice fun v => {w // (v, w) ∈ F}) : #(choiceArcs φ) = numChosen φ := by
+  unfold numChosen
+  refine Finset.card_bij (fun e _ => e.1) ?_ ?_ ?_
+  · rintro ⟨v, w⟩ he
+    obtain ⟨a, ha, -⟩ := mem_choiceArcs.mp he
+    simp [ha]
+  · rintro ⟨v, w⟩ he ⟨v', w'⟩ he' hvv
+    simp only at hvv
+    subst hvv
+    obtain ⟨a, ha, rfl⟩ := mem_choiceArcs.mp he
+    obtain ⟨a', ha', rfl⟩ := mem_choiceArcs.mp he'
+    rw [ha] at ha'
+    cases ha'
+    rfl
+  · intro v hv
+    simp only [mem_filter, mem_univ, true_and, Option.isSome_iff_exists] at hv
+    obtain ⟨a, ha⟩ := hv
+    exact ⟨(v, a.1), mem_choiceArcs.mpr ⟨a, ha, rfl⟩, rfl⟩
+
+omit [Fintype V] in
+lemma choiceArcs_injective : Function.Injective (choiceArcs (F := F)) := by
+  have key : ∀ φ ψ : ArcChoice (fun v => {w // (v, w) ∈ F}), choiceArcs φ ⊆ choiceArcs ψ →
+      ∀ v a, φ v = some a → ψ v = some a := by
+    intro φ ψ h v a ha
+    obtain ⟨b, hb, hab⟩ := mem_choiceArcs.mp (h (mem_choiceArcs.mpr ⟨a, ha, rfl⟩))
+    rw [hb, Subtype.ext hab]
+  intro φ ψ h
+  funext v
+  cases hφ : φ v with
+  | some a => exact (key φ ψ h.le v a hφ).symm
+  | none =>
+    cases hψ : ψ v with
+    | none => rfl
+    | some b => rw [key ψ φ h.ge v b hψ] at hφ; cases hφ
+
+omit [Fintype V] in
+lemma exists_choiceArcs_eq {Φ : Finset (V × V)} (hΦ : Φ ⊆ F)
+    (hone : ∀ e ∈ Φ, ∀ e' ∈ Φ, e.1 = e'.1 → e = e') :
+    ∃ φ : ArcChoice (fun v => {w // (v, w) ∈ F}), choiceArcs φ = Φ := by
+  classical
+  refine ⟨fun v => if h : ∃ w, (v, w) ∈ Φ then some ⟨h.choose, hΦ h.choose_spec⟩ else none, ?_⟩
+  ext ⟨v, w⟩
+  rw [mem_choiceArcs]
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    split_ifs at ha with h
+    cases ha
+    exact h.choose_spec
+  · intro hvw
+    have h : ∃ w, (v, w) ∈ Φ := ⟨w, hvw⟩
+    refine ⟨⟨h.choose, hΦ h.choose_spec⟩, by simp [h], ?_⟩
+    exact congrArg Prod.snd (hone _ h.choose_spec _ hvw rfl)
+
+end ArcSet
+
+open scoped Classical in
+/-- **Forest expansion for a set of arcs** (Lemma 5.3 of the paper, for a digraph without parallel arcs). Let
+`F` be a set of arcs without loops on the finite vertex set `V`, and `L_F = D_F - A_F` its out-degree Laplacian. Then
+`det (c I - L_F) = ∑_Φ (-1)^{|Φ|} c^{|V| - |Φ|}`, where `Φ` runs over the forests contained in `F`. -/
+theorem det_smul_one_sub_outLaplacian_arcSet (F : Finset (V × V)) (hF : ∀ e ∈ F, e.1 ≠ e.2) (c : R) :
+    (c • (1 : Matrix V V R) - outLaplacian R (arcSetHead F)).det =
+      ∑ Φ ∈ F.powerset.filter IsArcForest, (-1) ^ #Φ * c ^ (Fintype.card V - #Φ) := by
+  rw [det_smul_one_sub_outLaplacian (arcSetHead F) (fun v a => (hF (v, a.1) a.2).symm) c]
+  refine Finset.sum_bij (fun φ _ => choiceArcs φ) ?_ ?_ ?_ ?_
+  · intro φ hφ
+    have hφ' := (isForest_arcSetHead_iff φ).mp (mem_filter.mp hφ).2
+    refine mem_filter.mpr ⟨mem_powerset.mpr (filter_subset _ _), ?_, hφ'⟩
+    rintro ⟨v, w⟩ he ⟨v', w'⟩ he' hvv
+    simp only at hvv
+    subst hvv
+    obtain ⟨a, ha, rfl⟩ := mem_choiceArcs.mp he
+    obtain ⟨a', ha', rfl⟩ := mem_choiceArcs.mp he'
+    rw [ha] at ha'
+    cases ha'
+    rfl
+  · intro φ _ ψ _ h
+    exact choiceArcs_injective h
+  · intro Φ hΦ
+    obtain ⟨hsub, hone, hacyc⟩ := mem_filter.mp hΦ
+    obtain ⟨φ, rfl⟩ := exists_choiceArcs_eq (mem_powerset.mp hsub) hone
+    exact ⟨φ, mem_filter.mpr ⟨mem_univ _, (isForest_arcSetHead_iff φ).mpr hacyc⟩, rfl⟩
+  · intro φ _
+    rw [card_choiceArcs]
+
+open scoped Classical in
+/-- **Forest expansion at `c = n`** (Lemma 5.3 of the paper, in the form used there). For a set `F` of arcs
+without loops on `Fin n`, `det (n I - L_F) = ∑_Φ (-1)^{|Φ|} n^{n - |Φ|}`, where `Φ` runs over the forests
+contained in `F`. -/
+theorem det_natCast_smul_one_sub_outLaplacian_arcSet {n : ℕ} (F : Finset (Fin n × Fin n))
+    (hF : ∀ e ∈ F, e.1 ≠ e.2) :
+    ((n : R) • (1 : Matrix (Fin n) (Fin n) R) - outLaplacian R (arcSetHead F)).det =
+      ∑ Φ ∈ F.powerset.filter IsArcForest, (-1) ^ #Φ * (n : R) ^ (n - #Φ) := by
+  simpa using det_smul_one_sub_outLaplacian_arcSet F hF (n : R)
+
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ForestExpansion -/
+
+
+/- Begin AlonTarsiOrders.MatrixTree -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The matrix-tree theorem for digraphs and Lemma 5.2
+
+This file proves the matrix-tree theorem for directed multigraphs (Tutte) and Lemma 5.2 of the paper: for an
+Eulerian set of arcs `F` in the complete digraph `K_n^*`, the number `t(K_n^* - F)` of spanning arborescences of
+the complement oriented towards any vertex satisfies `n^2 t(K_n^* - F) = det (n I - L_F)`.
+
+## Representation
+
+Multigraphs are represented as in `AlonTarsiOrders.ForestExpansion`: the arcs leaving `v` form a finite type
+`arc v`, with heads `head v a`. A spanning arborescence oriented towards `r` (`IsArborescence head r φ`) is an
+`ArcChoice` `φ` choosing exactly one out-arc at every vertex `v ≠ r` and none at `r`, such that following the chosen
+arcs from any vertex reaches `r`; equivalently (`isArborescence_iff_isForest`) the chosen arcs contain no directed
+cycle. The number of spanning arborescences towards `r` is `#(univ.filter (IsArborescence head r))`.
+
+## Main results
+
+* `AlonTarsiOrders.det_submatrix_outLaplacian`: the **matrix-tree theorem for digraphs**: the `(r, r)` minor of the
+  out-degree Laplacian `L = D_out - A` of a multigraph without loops is the number of spanning arborescences
+  oriented towards `r`. Equivalent forms: `det_updateRow_outLaplacian` (row `r` replaced by `e_r`) and
+  `adjugate_outLaplacian_apply_self` (the diagonal entry `(r, r)` of the adjugate).
+* `AlonTarsiOrders.adjugate_apply_eq_of_rowSum_colSum`: if all row sums and column sums of a square matrix over a
+  commutative ring vanish, then all entries of its adjugate are equal.
+* `AlonTarsiOrders.card_isArborescence_eq_of_isBalanced`: in a balanced multigraph without loops the number of
+  spanning arborescences towards `r` does not depend on `r`.
+* `AlonTarsiOrders.natCast_sq_mul_card_isArborescence_eq_det_fin`: **Lemma 5.2**: for an Eulerian set of arcs `F`
+  without loops on `Fin n` and every vertex `r`, `n^2 t(K_n^* - F) = det (n I - L_F)`, where `t(K_n^* - F)` counts
+  the spanning arborescences of `K_n^* - F` oriented towards `r`. The version for a general finite vertex set is
+  `natCast_sq_mul_card_isArborescence_eq_det`.
+
+## Proofs
+
+*Matrix-tree theorem.* Replace row `r` of `L` by `e_r`; this does not change the `(r, r)` minor. Row `v ≠ r` is
+`∑_{arcs (v, w)} (e_v - e_w)`, so expanding the determinant multilinearly in the rows gives a sum over the choices
+of one out-arc at every `v ≠ r`. Each such matrix is the negative of the matrix of the forest expansion at `c = -1`
+(`AlonTarsiOrders.ForestExpansion`): if the chosen arcs contain a directed cycle, its rows sum to zero; otherwise
+only the identity permutation contributes and the determinant is `1`.
+
+*All cofactors equal.* If the rows of `A` sum to zero, then `adj(A)_{ij} - adj(A)_{i'j}` is the determinant of `A`
+with row `j` replaced by `e_i - e_{i'}`, a matrix whose rows still sum to zero, hence it vanishes. Column sums are
+handled by transposition.
+
+*Lemma 5.2.* With `G = K_n^* - F`, `L_G = n I - J - L_F` (`J` the all-ones matrix) has zero row sums and, since `F`
+is Eulerian, zero column sums. So all entries of `adj(L_G)` equal `t(G)`. The matrix determinant lemma for `J`,
+`det (L_G + J) = n ∑_j adj(L_G)_{jr}` for `L_G` with zero column sums, gives `det (n I - L_F) = n^2 t(G)`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Matrix
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {arc : V → Type*} [∀ v, Fintype (arc v)]
+  {R : Type*} [CommRing R]
+
+section Arborescence
+
+/-- A spanning arborescence oriented towards `r`: a choice of exactly one out-arc at every vertex `v ≠ r` and of
+no arc at `r`, such that following the chosen arcs from any vertex reaches `r`. -/
+def IsArborescence (head : (v : V) → arc v → V) (r : V) (φ : ArcChoice arc) : Prop :=
+  φ r = none ∧ (∀ v, v ≠ r → φ v ≠ none) ∧ ∀ v, ∃ k, (choiceNext head φ)^[k] v = r
+
+omit [∀ v, Fintype (arc v)] in
+/-- A choice of one out-arc at every vertex other than `r` (and none at `r`) is an arborescence towards `r` if and
+only if the chosen arcs contain no directed cycle. -/
+lemma isArborescence_iff_isForest (head : (v : V) → arc v → V) (r : V) (φ : ArcChoice arc) :
+    IsArborescence head r φ ↔ φ r = none ∧ (∀ v, v ≠ r → φ v ≠ none) ∧ IsForest head φ := by
+  have hfix : ∀ u, φ u = none → choiceNext head φ u = u := fun u hu => by simp [choiceNext, hu]
+  constructor
+  · rintro ⟨hr, hne, hreach⟩
+    refine ⟨hr, hne, fun v k hk => ?_⟩
+    by_contra hv
+    obtain ⟨j, hj⟩ := hreach v
+    have hper : Function.IsPeriodicPt (choiceNext head φ) (k + 1) v := hk
+    have h1 : (choiceNext head φ)^[(k + 1) * (j + 1)] v = v := (hper.mul_const (j + 1)).eq
+    have h2 : (k + 1) * (j + 1) = ((k + 1) * (j + 1) - j) + j := by
+      have : j ≤ (k + 1) * (j + 1) := by nlinarith
+      omega
+    rw [h2, Function.iterate_add_apply, hj, Function.iterate_fixed (hfix r hr)] at h1
+    exact hv (h1 ▸ hr)
+  · rintro ⟨hr, hne, hfor⟩
+    refine ⟨hr, hne, fun v => ?_⟩
+    obtain ⟨a, b, hab, h⟩ := Finite.exists_ne_map_eq_of_infinite fun k : ℕ => (choiceNext head φ)^[k] v
+    have key : ∀ a b, a < b → (choiceNext head φ)^[a] v = (choiceNext head φ)^[b] v →
+        ∃ k, (choiceNext head φ)^[k] v = r := by
+      intro a b hab h
+      refine ⟨a, ?_⟩
+      by_contra hu
+      apply hne _ hu
+      apply hfor _ (b - a - 1)
+      rw [← Function.iterate_add_apply, show b - a - 1 + 1 + a = b by omega]
+      exact h.symm
+    rcases lt_or_gt_of_ne hab with hlt | hlt
+    · exact key a b hlt h
+    · exact key b a hlt h.symm
+
+end Arborescence
+
+section MatrixTree
+
+variable (head : (v : V) → arc v → V) (r : V)
+
+variable (R) in
+/-- The row of the reduced Laplacian (row `r` replaced by `e_r`) at `v` contributed by the option `o`: `e_r` for
+`v = r` and `o = none`, `e_v - e_w` for `v ≠ r` and an arc from `v` to `w`, and `0` otherwise. -/
+def treeRow (v : V) : Option (arc v) → V → R
+  | none => if v = r then Pi.single r 1 else 0
+  | some a => if v = r then 0 else Pi.single v 1 - Pi.single (head v a) 1
+
+variable (R) in
+/-- The matrix whose row `v` is `treeRow R head r v (φ v)`. -/
+def treeMatrix (φ : ArcChoice arc) : Matrix V V R :=
+  Matrix.of fun v => treeRow R head r v (φ v)
+
+omit [Fintype V] in
+lemma updateRow_outLaplacian_eq_sum_treeRow (v : V) :
+    ((outLaplacian R head).updateRow r (Pi.single r 1)) v = ∑ o, treeRow R head r v o := by
+  by_cases hv : v = r
+  · subst hv
+    simp [Fintype.sum_option, treeRow]
+  · rw [updateRow_ne hv]
+    ext w
+    simp [Fintype.sum_option, treeRow, hv, outLaplacian, adjMatrix, diagonal_apply, Pi.single_apply,
+      Finset.sum_sub_distrib, Finset.sum_boole, eq_comm]
+
+/-- Multilinear expansion of the reduced Laplacian in the rows. -/
+lemma det_updateRow_outLaplacian_eq_sum :
+    ((outLaplacian R head).updateRow r (Pi.single r 1)).det =
+      ∑ φ : ArcChoice arc, (treeMatrix R head r φ).det := by
+  have h : (outLaplacian R head).updateRow r (Pi.single r 1) = fun v => ∑ o, treeRow R head r v o :=
+    funext (updateRow_outLaplacian_eq_sum_treeRow head r)
+  unfold Matrix.det
+  rw [h]
+  exact (detRowAlternating : (V → R) [⋀^V]→ₗ[R] R).toMultilinearMap.map_sum
+    fun v o => treeRow R head r v o
+
+omit [Fintype V] [∀ v, Fintype (arc v)] in
+lemma treeMatrix_eq_neg_choiceMatrix {φ : ArcChoice arc} (hr : φ r = none)
+    (hne : ∀ v, v ≠ r → φ v ≠ none) :
+    treeMatrix R head r φ = -choiceMatrix head (-1 : R) φ := by
+  ext v w
+  by_cases hv : v = r
+  · subst hv
+    show treeRow R head v v (φ v) w = -(choiceRow head (-1) v (φ v) w)
+    rw [hr]
+    simp only [treeRow, choiceRow, Pi.single_apply, ite_true]
+    split_ifs <;> simp
+  · obtain ⟨a, ha⟩ := Option.ne_none_iff_exists'.mp (hne v hv)
+    simp [treeMatrix, choiceMatrix, treeRow, choiceRow, ha, hv]
+
+omit [∀ v, Fintype (arc v)] in
+lemma det_treeMatrix_of_not_shape {φ : ArcChoice arc}
+    (h : ¬ (φ r = none ∧ ∀ v, v ≠ r → φ v ≠ none)) :
+    (treeMatrix R head r φ).det = 0 := by
+  rw [not_and_or] at h
+  rcases h with h | h
+  · obtain ⟨a, ha⟩ := Option.ne_none_iff_exists'.mp h
+    exact det_eq_zero_of_row_eq_zero r fun w => by simp [treeMatrix, treeRow, ha]
+  · push Not at h
+    obtain ⟨v, hv, hφ⟩ := h
+    exact det_eq_zero_of_row_eq_zero v fun w => by simp [treeMatrix, treeRow, hφ, hv]
+
+omit [∀ v, Fintype (arc v)] in
+lemma det_treeMatrix (hhead : ∀ v a, head v a ≠ v) (φ : ArcChoice arc) [Decidable (IsArborescence head r φ)] :
+    (treeMatrix R head r φ).det = if IsArborescence head r φ then 1 else 0 := by
+  by_cases hs : φ r = none ∧ ∀ v, v ≠ r → φ v ≠ none
+  · rw [treeMatrix_eq_neg_choiceMatrix head r hs.1 hs.2, det_neg]
+    by_cases hf : IsForest head φ
+    · have harb : IsArborescence head r φ :=
+        (isArborescence_iff_isForest head r φ).mpr ⟨hs.1, hs.2, hf⟩
+      rw [ite_eq_left harb, det_choiceMatrix_of_isForest hhead hf, ← mul_assoc, ← pow_add, ← pow_add]
+      have hle : numChosen φ ≤ Fintype.card V := (card_filter_le _ _).trans (card_univ (α := V)).le
+      rw [show Fintype.card V + numChosen φ + (Fintype.card V - numChosen φ) = 2 * Fintype.card V by omega,
+        pow_mul]
+      simp
+    · have harb : ¬ IsArborescence head r φ := fun h =>
+        hf ((isArborescence_iff_isForest head r φ).mp h).2.2
+      rw [ite_eq_right harb, det_choiceMatrix_of_not_isForest hf, mul_zero]
+  · have harb : ¬ IsArborescence head r φ := fun h => hs ⟨h.1, h.2.1⟩
+    rw [ite_eq_right harb, det_treeMatrix_of_not_shape head r hs]
+
+open scoped Classical in
+/-- **Matrix-tree theorem for digraphs** (Tutte), in the form with row `r` of the Laplacian replaced by `e_r`.
+For a directed multigraph without loops and a vertex `r`, the determinant of the out-degree Laplacian with row
+`r` replaced by the unit vector `e_r` is the number of spanning arborescences oriented towards `r`. -/
+theorem det_updateRow_outLaplacian (hhead : ∀ v a, head v a ≠ v) :
+    ((outLaplacian R head).updateRow r (Pi.single r 1)).det =
+      (#(univ.filter (IsArborescence head r)) : R) := by
+  rw [det_updateRow_outLaplacian_eq_sum, Finset.natCast_card_filter]
+  exact Finset.sum_congr rfl fun φ _ => det_treeMatrix head r hhead φ
+
+open scoped Classical in
+/-- **Matrix-tree theorem for digraphs** (Tutte), adjugate form: the diagonal entry `(r, r)` of the adjugate of
+the out-degree Laplacian is the number of spanning arborescences oriented towards `r`. -/
+theorem adjugate_outLaplacian_apply_self (hhead : ∀ v a, head v a ≠ v) :
+    adjugate (outLaplacian R head) r r = (#(univ.filter (IsArborescence head r)) : R) := by
+  rw [adjugate_apply, det_updateRow_outLaplacian head r hhead]
+
+open scoped Classical in
+/-- **Matrix-tree theorem for digraphs** (Tutte). For a directed multigraph without loops on a finite vertex set
+`V` and a vertex `r`, the `(r, r)` minor of the out-degree Laplacian `L = D_out - A`, i.e. the determinant of `L`
+restricted to the vertices `v ≠ r`, is the number of spanning arborescences oriented towards `r`. -/
+theorem det_submatrix_outLaplacian (hhead : ∀ v a, head v a ≠ v) :
+    ((outLaplacian R head).submatrix (Subtype.val : {v // v ≠ r} → V) Subtype.val).det =
+      (#(univ.filter (IsArborescence head r)) : R) := by
+  rw [← det_updateRow_outLaplacian head r hhead,
+    twoBlockTriangular_det _ (fun v => v ≠ r) fun i hi j hj => by
+      rw [not_not] at hi
+      subst hi
+      simp [hj]]
+  have hU : (((outLaplacian R head).updateRow r (Pi.single r 1)).toSquareBlockProp
+      fun i => ¬i ≠ r).det = 1 := by
+    have : Unique {v // ¬ v ≠ r} :=
+      ⟨⟨⟨r, by simp⟩⟩, fun ⟨v, hv⟩ => Subtype.ext (not_not.mp hv)⟩
+    rw [det_unique]
+    have h1 : (default : {v // ¬ v ≠ r}).1 = r := not_not.mp (default : {v // ¬ v ≠ r}).2
+    simp [toSquareBlockProp, toBlock_apply, h1]
+  rw [hU, mul_one]
+  congr 1
+  ext i j
+  simp [toSquareBlockProp, toBlock_apply, updateRow_ne i.2]
+
+/-- The rows of an out-degree Laplacian sum to zero. -/
+lemma outLaplacian_mulVec_one : outLaplacian R head *ᵥ 1 = 0 := by
+  ext v
+  have h := Finset.card_eq_sum_card_fiberwise (s := univ) (t := univ) (f := head v) (by simp)
+  rw [Finset.card_univ] at h
+  simp [outLaplacian, adjMatrix, mulVec, dotProduct, diagonal_apply, Finset.sum_sub_distrib, h]
+
+/-- A multigraph is balanced (Eulerian in the sense of degrees) if at every vertex the out-degree equals the
+in-degree. -/
+def IsBalanced : Prop :=
+  ∀ w, Fintype.card (arc w) = ∑ v, #(univ.filter fun a : arc v => head v a = w)
+
+variable {head} in
+/-- The columns of the out-degree Laplacian of a balanced multigraph sum to zero. -/
+lemma one_vecMul_outLaplacian (h : IsBalanced head) : 1 ᵥ* outLaplacian R head = 0 := by
+  ext w
+  simp [outLaplacian, adjMatrix, vecMul, dotProduct, diagonal_apply, Finset.sum_sub_distrib, h w]
+
+end MatrixTree
+
+section Cofactors
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- A square matrix over a commutative ring whose rows sum to zero has determinant zero. -/
+lemma det_eq_zero_of_mulVec_one_eq_zero [Nonempty n] {A : Matrix n n R} (h : A *ᵥ 1 = 0) : A.det = 0 :=
+  det_eq_zero_of_mulVec_eq_zero_of_mem_nonZeroDivisors h (i := Classical.arbitrary n)
+    (by simp [one_mem])
+
+/-- If all row sums of a square matrix over a commutative ring vanish, then every column of its adjugate is
+constant. -/
+theorem adjugate_apply_eq_of_mulVec_one_eq_zero {A : Matrix n n R} (h : A *ᵥ 1 = 0) (i i' j : n) :
+    adjugate A i j = adjugate A i' j := by
+  have : Nonempty n := ⟨i⟩
+  rw [adjugate_apply, adjugate_apply]
+  have hsplit : (Pi.single i 1 : n → R) = (Pi.single i 1 - Pi.single i' 1) + Pi.single i' 1 := by abel
+  rw [hsplit, det_updateRow_add, add_eq_right]
+  apply det_eq_zero_of_mulVec_one_eq_zero
+  ext k
+  by_cases hk : k = j
+  · subst hk
+    simp [mulVec, dotProduct, Finset.sum_sub_distrib]
+  · have := congrFun h k
+    simpa [mulVec, updateRow_ne hk] using this
+
+/-- If all column sums of a square matrix over a commutative ring vanish, then every row of its adjugate is
+constant. -/
+theorem adjugate_apply_eq_of_one_vecMul_eq_zero {A : Matrix n n R} (h : 1 ᵥ* A = 0) (i j j' : n) :
+    adjugate A i j = adjugate A i j' := by
+  have h' : Aᵀ *ᵥ 1 = 0 := by rw [mulVec_transpose]; exact h
+  have := adjugate_apply_eq_of_mulVec_one_eq_zero h' j j' i
+  rw [← adjugate_transpose] at this
+  simpa using this
+
+/-- **All cofactors are equal.** If all row sums and all column sums of a square matrix over a commutative ring
+vanish, then all entries of its adjugate are equal. -/
+theorem adjugate_apply_eq_of_rowSum_colSum {A : Matrix n n R} (h₁ : A *ᵥ 1 = 0) (h₂ : 1 ᵥ* A = 0)
+    (i j i' j' : n) : adjugate A i j = adjugate A i' j' :=
+  (adjugate_apply_eq_of_mulVec_one_eq_zero h₁ i i' j).trans
+    (adjugate_apply_eq_of_one_vecMul_eq_zero h₂ i' j j')
+
+/-- The matrix determinant lemma for the all-ones matrix `J`, for a matrix whose columns sum to zero:
+`det (A + J) = |n| ∑_j adj(A)_{j r}`. -/
+lemma det_add_ones_of_one_vecMul_eq_zero {A : Matrix n n R} (h : 1 ᵥ* A = 0) (r : n) :
+    (A + Matrix.of fun _ _ => (1 : R)).det = (Fintype.card n : R) * ∑ j, adjugate A j r := by
+  set M := A + Matrix.of fun _ _ => (1 : R)
+  have hsum : ∑ k, (fun _ => (1 : R)) k • M k = (Fintype.card n : R) • (1 : n → R) := by
+    ext l
+    have := congrFun h l
+    simp only [vecMul, dotProduct, Pi.one_apply, one_mul, Pi.zero_apply] at this
+    rw [Finset.sum_apply]
+    simp [M, Finset.sum_add_distrib, this]
+  have e1 : M.det = (M.updateRow r ((Fintype.card n : R) • (1 : n → R))).det := by
+    rw [← hsum, det_updateRow_sum, smul_eq_mul, one_mul]
+  rw [e1, det_updateRow_smul]
+  congr 1
+  let T : Matrix n n R :=
+    1 + replicateCol Unit ((1 : n → R) - Pi.single r 1) * replicateRow Unit (Pi.single r (1 : R))
+  have hT : T.det = 1 := by
+    rw [det_one_add_replicateCol_mul_replicateRow]
+    simp [dotProduct_sub]
+  have hTapply : ∀ k m,
+      T k m = (if k = m then 1 else 0) + (if k = r then 0 else 1) * (if m = r then 1 else 0) := by
+    intro k m
+    simp [T, Matrix.mul_apply, Matrix.one_apply, Pi.single_apply]
+    split_ifs <;> simp_all
+  have e2 : M.updateRow r 1 = T * A.updateRow r 1 := by
+    ext k l
+    rw [Matrix.mul_apply]
+    simp only [hTapply, add_mul, Finset.sum_add_distrib, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    by_cases hk : k = r
+    · subst hk
+      simp [M]
+    · simp [M, hk]
+  rw [e2, det_mul, hT, one_mul, det_eq_sum_mul_adjugate_row _ r]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [updateRow_self, Pi.one_apply, one_mul, adjugate_apply, adjugate_apply, updateRow_idem]
+
+end Cofactors
+
+open scoped Classical in
+/-- In a balanced multigraph without loops the number of spanning arborescences oriented towards `r` does not
+depend on `r`. -/
+theorem card_isArborescence_eq_of_isBalanced {head : (v : V) → arc v → V} (hhead : ∀ v a, head v a ≠ v)
+    (h : IsBalanced head) (r r' : V) :
+    #(univ.filter (IsArborescence head r)) = #(univ.filter (IsArborescence head r')) := by
+  have := adjugate_apply_eq_of_rowSum_colSum (outLaplacian_mulVec_one (R := ℤ) head)
+    (one_vecMul_outLaplacian h) r r r' r'
+  rw [adjugate_outLaplacian_apply_self head r hhead, adjugate_outLaplacian_apply_self head r' hhead] at this
+  exact_mod_cast this
+
+section CompleteDigraph
+
+/-! ### Complements in the complete digraph -/
+
+variable (V) in
+/-- The arcs of the complete digraph `K_V^*` on `V`: all pairs `(v, w)` with `v ≠ w`. -/
+def completeArcs : Finset (V × V) := univ.filter fun e => e.1 ≠ e.2
+
+/-- A set of arcs `F` is Eulerian (balanced) if at every vertex the out-degree equals the in-degree. -/
+def IsEulerianArcSet (F : Finset (V × V)) : Prop :=
+  ∀ v, #(univ.filter fun w => (v, w) ∈ F) = #(univ.filter fun u => (u, v) ∈ F)
+
+/-- The columns of the out-degree Laplacian of an Eulerian set of arcs sum to zero. -/
+lemma one_vecMul_outLaplacian_arcSet {F : Finset (V × V)} (hF : IsEulerianArcSet F) :
+    1 ᵥ* outLaplacian R (arcSetHead F) = 0 := by
+  ext w
+  simp [outLaplacian, vecMul, dotProduct, diagonal_apply, adjMatrix_arcSetHead_apply,
+    Finset.sum_sub_distrib, Fintype.card_subtype, Finset.sum_boole, hF w]
+
+lemma isBalanced_arcSetHead {F : Finset (V × V)} (hF : IsEulerianArcSet F) : IsBalanced (arcSetHead F) := by
+  intro w
+  rw [Fintype.card_subtype, hF w, Finset.card_filter]
+  refine Finset.sum_congr rfl fun v _ => ?_
+  by_cases hvw : (v, w) ∈ F
+  · simp only [hvw, ite_true]
+    rw [eq_comm, Finset.card_eq_one]
+    refine ⟨⟨w, hvw⟩, ?_⟩
+    ext a
+    rw [Finset.mem_filter, Finset.mem_singleton]
+    simp [arcSetHead, Subtype.ext_iff]
+  · simp only [hvw, ite_false]
+    rw [eq_comm, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    rintro ⟨x, hx⟩ _ h
+    simp only [arcSetHead] at h
+    exact hvw (h ▸ hx)
+
+/-- The out-degree Laplacian of the complement `K_V^* - F` of a set of arcs `F` without loops is
+`|V| I - J - L_F`, where `J` is the all-ones matrix. -/
+lemma outLaplacian_completeArcs_sdiff {F : Finset (V × V)} (hF : ∀ e ∈ F, e.1 ≠ e.2) :
+    outLaplacian R (arcSetHead (completeArcs V \ F)) =
+      (Fintype.card V : R) • (1 : Matrix V V R) - (Matrix.of fun _ _ => (1 : R)) -
+        outLaplacian R (arcSetHead F) := by
+  ext v w
+  simp only [outLaplacian, Matrix.sub_apply, Matrix.smul_apply, diagonal_apply, adjMatrix_arcSetHead_apply,
+    of_apply, one_apply, smul_eq_mul]
+  simp only [Fintype.card_subtype]
+  by_cases hvw : v = w
+  · subst hvw
+    have h1 : ∑ x : V, (if x = v then (1 : R) else 0) = 1 := by simp
+    have hdeg : (#(univ.filter fun x => (v, x) ∈ completeArcs V \ F) : R) +
+        #(univ.filter fun x => (v, x) ∈ F) + 1 = Fintype.card V := by
+      rw [Finset.natCast_card_filter, Finset.natCast_card_filter, ← h1, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib, ← Finset.card_univ, Finset.cast_card]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      have := hF (v, x)
+      by_cases hx : x = v <;> by_cases hF' : (v, x) ∈ F <;> simp_all [completeArcs, eq_comm]
+    have h2 : (v, v) ∉ completeArcs V \ F := by simp [completeArcs]
+    have h3 : (v, v) ∉ F := fun h => hF _ h rfl
+    simp only [h2, h3, ite_true, ite_false, Matrix.one_apply_eq, mul_one]
+    linear_combination hdeg
+  · have h : (v, w) ∈ completeArcs V \ F ↔ (v, w) ∉ F := by simp [completeArcs, hvw]
+    by_cases hF' : (v, w) ∈ F <;> simp [hvw, hF', h]
+
+open scoped Classical in
+/-- **Spanning arborescences of `K_V^* - F`** (Lemma 5.2 of the paper, for a general finite vertex set). Let `F` be
+an Eulerian set of arcs without loops on `V` and `G = K_V^* - F` the complement of `F` in the complete digraph.
+Then for every vertex `r` the number `t(G)` of spanning arborescences of `G` oriented towards `r` satisfies
+`|V|^2 t(G) = det (|V| I - L_F)`. -/
+theorem natCast_sq_mul_card_isArborescence_eq_det {F : Finset (V × V)} (hF : ∀ e ∈ F, e.1 ≠ e.2)
+    (hE : IsEulerianArcSet F) (r : V) :
+    (Fintype.card V : R) ^ 2 * #(univ.filter (IsArborescence (arcSetHead (completeArcs V \ F)) r)) =
+      ((Fintype.card V : R) • (1 : Matrix V V R) - outLaplacian R (arcSetHead F)).det := by
+  set G := completeArcs V \ F
+  set L := outLaplacian R (arcSetHead G)
+  set t : R := (#(univ.filter (IsArborescence (arcSetHead G) r)) : R)
+  have hG : ∀ v (a : {w // (v, w) ∈ G}), arcSetHead G v a ≠ v := fun v a h => by
+    have := a.2
+    simp only [arcSetHead] at h
+    simp [G, completeArcs, h] at this
+  have hL : L = (Fintype.card V : R) • (1 : Matrix V V R) - (Matrix.of fun _ _ => (1 : R)) -
+      outLaplacian R (arcSetHead F) := outLaplacian_completeArcs_sdiff hF
+  have h₁ : L *ᵥ 1 = 0 := outLaplacian_mulVec_one _
+  have h₂ : 1 ᵥ* L = 0 := by
+    rw [hL, vecMul_sub, vecMul_sub, one_vecMul_outLaplacian_arcSet hE, vecMul_smul, vecMul_one]
+    ext w
+    simp [vecMul, dotProduct]
+  have hadj : ∀ j, adjugate L j r = t := fun j =>
+    (adjugate_apply_eq_of_rowSum_colSum h₁ h₂ j r r r).trans
+      (adjugate_outLaplacian_apply_self (arcSetHead G) r hG)
+  have hM : L + (Matrix.of fun _ _ => (1 : R)) =
+      (Fintype.card V : R) • (1 : Matrix V V R) - outLaplacian R (arcSetHead F) := by
+    rw [hL]
+    abel
+  rw [← hM, det_add_ones_of_one_vecMul_eq_zero h₂ r, Finset.sum_congr rfl fun j _ => hadj j,
+    Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  ring
+
+open scoped Classical in
+/-- **Spanning arborescences of `K_n^* - F`** (Lemma 5.2 of the paper). Let `F` be an Eulerian set of arcs without
+loops on `Fin n` and `G = K_n^* - F`. Then for every vertex `r` the number `t(G)` of spanning arborescences of `G`
+oriented towards `r` satisfies `n^2 t(G) = det (n I - L_F)`. -/
+theorem natCast_sq_mul_card_isArborescence_eq_det_fin {n : ℕ} {F : Finset (Fin n × Fin n)}
+    (hF : ∀ e ∈ F, e.1 ≠ e.2) (hE : IsEulerianArcSet F) (r : Fin n) :
+    (n : R) ^ 2 * #(univ.filter (IsArborescence (arcSetHead (completeArcs (Fin n) \ F)) r)) =
+      ((n : R) • (1 : Matrix (Fin n) (Fin n) R) - outLaplacian R (arcSetHead F)).det := by
+  simpa using natCast_sq_mul_card_isArborescence_eq_det (R := R) hF hE r
+
+end CompleteDigraph
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.MatrixTree -/
+
+
+/- Begin AlonTarsiOrders.BEST -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The BEST theorem
+
+This file proves the BEST theorem (de Bruijn, van Aardenne-Ehrenfest, Smith, Tutte) in the form used in Lemma 5.1
+of the paper "The Alon-Tarsi conjecture at orders 26, 94 and 118": for a finite Eulerian directed multigraph `G`
+in which every vertex has out-degree at least `1`, and every vertex `r`,
+`ec(G) = t_r(G) ∏_v (deg⁺ v - 1)!`,
+where `ec(G)` is the number of Eulerian circuits counted as cyclic sequences of arcs, i.e. the number of transition
+systems of `G` with exactly one cycle, and `t_r(G)` is the number of spanning arborescences oriented towards `r`.
+Connectedness is not assumed: for a disconnected graph both sides vanish. Loops are allowed.
+
+## Main definitions
+
+* `Multidigraph.numEulerianCircuits`: the number of transition systems with exactly one cycle (the coefficient of
+  `t` in the circuit partition polynomial, `Multidigraph.numEulerianCircuits_eq_coeff`).
+* `Multidigraph.numArborescences`: the number of spanning arborescences oriented towards `r`, in the representation
+  of `AlonTarsiOrders.MatrixTree` (the arcs leaving `v` are `Multidigraph.OutArc v = {e // G.tail e = v}`).
+* `Multidigraph.ExitOrder`: a family of bijections from the arcs leaving `v` to `Fin (deg⁺ v)`.
+* `AlonTarsiOrders.complementGraph F`: the complement `K_V^* - F` of a set of arcs in the complete digraph.
+
+## Main results
+
+* `Multidigraph.numEulerianCircuits_eq`: the **BEST theorem**,
+  `ec(G) = t_r(G) ∏_v (deg⁺ v - 1)!` for every Eulerian `G` with all out-degrees `≥ 1` and every vertex `r`.
+* `AlonTarsiOrders.numEulerianCircuits_complement_fin`: the form used in Lemma 5.1 of the paper: for `n ≥ 2` and an
+  Eulerian set of arcs `F` without loops on `Fin n` with out-degrees `d_v ≤ n - 2`,
+  `ec(K_n^* - F) n^2 = det (n I - L_F) ∏_v (n - 2 - d_v)!` (combined with Lemma 5.2 from `MatrixTree`).
+  The version for a general finite vertex set is `numEulerianCircuits_complement`.
+* Auxiliary: `numCycles_eq_one_iff`, `numCycles_finRotate`, `card_filter_equiv_apply_eq`
+  (`#{σ : α ≃ Fin n | σ a = i} = (n - 1)!`), `card_isArborescence_congr` (relabelling arcs).
+
+## Proof
+
+Fix an arc `e₀` leaving `r`. A single-cycle transition system `T` gives the Eulerian circuit
+`e₀, T e₀, T² e₀, …`; recording at every vertex the order in which the circuit leaves it gives a family of
+bijections `ρ_v` from the arcs leaving `v` to `{0, …, deg⁺ v - 1}` (the *exit orders*). The exit order at `r` starts
+with `e₀`, and the last exits at the vertices `v ≠ r` form a spanning arborescence oriented towards `r`
+(the last exit of `v` happens before the last exit of its head, or leads to `r`).
+
+Conversely, a family of exit orders determines at most one circuit (a *greedy trail* leaves each vertex by the next
+arc in its order), and if the last exits form an arborescence towards `r` the greedy trail from `r` uses every arc:
+it can only get stuck at `r`, and an unused arc at `v` forces the last exit of `v` to be unused, hence an unused arc
+entering its head, and so on up to `r`. So single-cycle transition systems correspond bijectively to exit orders
+with `ρ_r e₀ = 0` whose last exits form an arborescence; for a fixed arborescence there are
+`∏_v (deg⁺ v - 1)!` of them.
+-/
+
+namespace AlonTarsiOrders
+
+/-! ### Permutations with one cycle -/
+
+section OneCycle
+
+open Finset Equiv
+open scoped Nat
+
+variable {α : Type*}
+
+/-- A permutation has exactly one cycle if and only if its domain is nonempty and any two elements lie in the same
+cycle. -/
+theorem numCycles_eq_one_iff (σ : Perm α) :
+    numCycles σ = 1 ↔ Nonempty α ∧ ∀ x y, σ.SameCycle x y := by
+  rw [numCycles, Nat.card_eq_one_iff_unique]
+  constructor
+  · rintro ⟨hs, hn⟩
+    obtain ⟨q⟩ := hn
+    refine ⟨⟨q.out⟩, fun x y => Quotient.exact (Subsingleton.elim (⟦x⟧ : Quotient (Perm.SameCycle.setoid σ)) ⟦y⟧)⟩
+  · rintro ⟨⟨a⟩, h⟩
+    refine ⟨⟨fun q q' => Quotient.inductionOn₂ q q' fun x y => Quotient.sound (h x y)⟩, ⟨⟦a⟧⟩⟩
+
+/-- The value of the rotation `finRotate m`: `i ↦ (i + 1) mod m`. -/
+lemma val_finRotate (m : ℕ) (i : Fin m) : (finRotate m i : ℕ) = ((i : ℕ) + 1) % m := by
+  cases m with
+  | zero => exact i.elim0
+  | succ n =>
+    rw [coe_finRotate]
+    split_ifs with h
+    · rw [Fin.ext_iff, Fin.val_last] at h
+      rw [h, Nat.mod_self]
+    · rw [Fin.ext_iff, Fin.val_last] at h
+      rw [Nat.mod_eq_of_lt (by omega)]
+
+/-- The value of an iterate of `finRotate m`: `x ↦ (x + k) mod m`. -/
+lemma val_finRotate_pow (m : ℕ) (x : Fin m) (k : ℕ) : (((finRotate m) ^ k) x : ℕ) = ((x : ℕ) + k) % m := by
+  induction k with
+  | zero => simp [Nat.mod_eq_of_lt x.2]
+  | succ k ih =>
+    rw [pow_succ', Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod, add_assoc]
+
+/-- The rotation of `Fin m`, `m ≥ 1`, has exactly one cycle. -/
+theorem numCycles_finRotate {m : ℕ} (hm : 1 ≤ m) : numCycles (finRotate m) = 1 := by
+  rw [numCycles_eq_one_iff]
+  refine ⟨⟨⟨0, hm⟩⟩, fun x y => ⟨((y : ℕ) + m - x : ℕ), ?_⟩⟩
+  rw [zpow_natCast]
+  apply Fin.ext
+  rw [val_finRotate_pow, show (x : ℕ) + ((y : ℕ) + m - x) = y + m by omega, Nat.add_mod_right,
+    Nat.mod_eq_of_lt y.2]
+
+/-- The number of bijections `σ : α ≃ Fin n` with a prescribed value `σ a = i` is `(n - 1)!`. -/
+theorem card_filter_equiv_apply_eq {α : Type*} [Fintype α] [DecidableEq α] {n : ℕ}
+    (hα : Fintype.card α = n) (a : α) (i : Fin n) :
+    #{σ : α ≃ Fin n | σ a = i} = (n - 1)! := by
+  have hfib : ∀ j : Fin n, #{σ : α ≃ Fin n | σ a = j} = #{σ : α ≃ Fin n | σ a = i} := by
+    intro j
+    refine card_bij' (fun σ _ => σ.trans (swap j i)) (fun σ _ => σ.trans (swap j i)) ?_ ?_ ?_ ?_
+    · intro σ hσ; simp_all
+    · intro σ hσ; simp_all
+    · intro σ _; ext x; simp
+    · intro σ _; ext x; simp
+  have htot : ∑ j : Fin n, #{σ : α ≃ Fin n | σ a = j} = n ! := by
+    rw [← card_eq_sum_card_fiberwise (f := fun σ : α ≃ Fin n => σ a) (s := univ) (by simp), card_univ,
+      Fintype.card_equiv (Fintype.equivFinOfCardEq hα), hα]
+  rw [sum_congr rfl fun j _ => hfib j, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at htot
+  have hn : 0 < n := hα ▸ Fintype.card_pos_iff.mpr ⟨a⟩
+  rw [← Nat.mul_factorial_pred hn.ne'] at htot
+  exact Nat.eq_of_mul_eq_mul_left hn htot
+
+end OneCycle
+
+namespace Multidigraph
+
+open Finset Equiv
+open scoped Nat
+
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] (G : Multidigraph V E)
+
+/-! ### Arcs leaving a vertex, exit orders and greedy trails -/
+
+/-- The arcs leaving `v`. -/
+abbrev OutArc (v : V) : Type _ := {e : E // G.tail e = v}
+
+/-- The head map on the arcs leaving each vertex, in the representation of `AlonTarsiOrders.MatrixTree`. -/
+def outHead (v : V) (a : G.OutArc v) : V := G.head a.1
+
+omit [Fintype V] [DecidableEq E] in
+/-- The number of arcs leaving `v` is its out-degree. -/
+lemma card_outArc (v : V) : Fintype.card (G.OutArc v) = G.outDeg v := by
+  rw [Fintype.card_subtype]; rfl
+
+/-- An exit order: at every vertex `v` a bijection from the arcs leaving `v` to `{0, …, deg⁺ v - 1}`. -/
+abbrev ExitOrder : Type _ := ∀ v, G.OutArc v ≃ Fin (G.outDeg v)
+
+variable {G}
+
+/-- The rank of an arc in the exit order at its tail. -/
+def rk (ρ : G.ExitOrder) (e : E) : ℕ := ρ (G.tail e) ⟨e, rfl⟩
+
+omit [Fintype V] [DecidableEq E] in
+/-- The value of `ρ v` on an arc leaving `v` is the rank of that arc. -/
+lemma rk_eq (ρ : G.ExitOrder) {v : V} (a : G.OutArc v) : (ρ v a : ℕ) = rk ρ a.1 := by
+  obtain ⟨e, rfl⟩ := a
+  rfl
+
+omit [Fintype V] [DecidableEq E] in
+/-- Ranks at `v` are smaller than the out-degree of `v`. -/
+lemma rk_lt (ρ : G.ExitOrder) (e : E) : rk ρ e < G.outDeg (G.tail e) := (ρ (G.tail e) ⟨e, rfl⟩).2
+
+omit [Fintype V] [DecidableEq E] in
+/-- The arc of rank `i` at `v` has rank `i`. -/
+lemma rk_symm (ρ : G.ExitOrder) {v : V} (i : Fin (G.outDeg v)) : rk ρ ((ρ v).symm i).1 = i := by
+  rw [← rk_eq, Equiv.apply_symm_apply]
+
+omit [Fintype V] [DecidableEq E] in
+/-- Two arcs with the same tail and the same rank are equal. -/
+lemma eq_of_rk_eq (ρ : G.ExitOrder) {e e' : E} (ht : G.tail e = G.tail e') (h : rk ρ e = rk ρ e') :
+    e = e' := by
+  have h1 : ρ (G.tail e') ⟨e, ht⟩ = ρ (G.tail e') ⟨e', rfl⟩ := by
+    apply Fin.ext
+    rw [rk_eq, rk_eq]
+    exact h
+  exact congrArg Subtype.val ((ρ _).injective h1)
+
+variable (G)
+
+/-- The vertex reached by a sequence of arcs `p` from `r` after `j` steps: `r` for `j = 0` and the head of
+`p (j - 1)` otherwise. -/
+def cur (r : V) (p : ℕ → E) : ℕ → V
+  | 0 => r
+  | j + 1 => G.head (p j)
+
+/-- The number of `i < k` such that `p i` leaves `v`. -/
+def exits (p : ℕ → E) (k : ℕ) (v : V) : ℕ := #{i ∈ range k | G.tail (p i) = v}
+
+/-- The number of `i < k` such that `p i` enters `v`. -/
+def entries (p : ℕ → E) (k : ℕ) (v : V) : ℕ := #{i ∈ range k | G.head (p i) = v}
+
+/-- A greedy trail of length `k` from `r` for the exit order `ρ`: the arcs `p 0, …, p (k - 1)` form a walk
+starting at `r`, and each `p j` is the next unused arc in the exit order at its tail, i.e. its rank is the number
+of earlier exits from that vertex. -/
+def IsTrail (ρ : G.ExitOrder) (r : V) (k : ℕ) (p : ℕ → E) : Prop :=
+  ∀ j < k, G.tail (p j) = G.cur r p j ∧ rk ρ (p j) = G.exits p j (G.tail (p j))
+
+variable {G}
+
+omit [Fintype V] [Fintype E] [DecidableEq E] in
+/-- Recursion for the number of exits. -/
+lemma exits_succ (p : ℕ → E) (k : ℕ) (v : V) :
+    G.exits p (k + 1) v = G.exits p k v + if G.tail (p k) = v then 1 else 0 := by
+  simp only [exits, range_add_one, filter_insert]
+  split_ifs with h
+  · rw [card_insert_of_notMem (by simp)]
+  · rfl
+
+omit [Fintype V] [Fintype E] [DecidableEq E] in
+/-- Recursion for the number of entries. -/
+lemma entries_succ (p : ℕ → E) (k : ℕ) (v : V) :
+    G.entries p (k + 1) v = G.entries p k v + if G.head (p k) = v then 1 else 0 := by
+  simp only [entries, range_add_one, filter_insert]
+  split_ifs with h
+  · rw [card_insert_of_notMem (by simp)]
+  · rfl
+
+omit [Fintype V] [Fintype E] [DecidableEq E] in
+/-- The number of exits is monotone in the length. -/
+lemma exits_mono (p : ℕ → E) {k k' : ℕ} (h : k ≤ k') (v : V) : G.exits p k v ≤ G.exits p k' v :=
+  card_le_card (filter_subset_filter _ (range_subset_range.mpr h))
+
+omit [Fintype V] [Fintype E] [DecidableEq E] in
+/-- The number of exits among the first `k` arcs only depends on these arcs. -/
+lemma exits_congr {p p' : ℕ → E} {k : ℕ} (h : ∀ i < k, p i = p' i) (v : V) :
+    G.exits p k v = G.exits p' k v := by
+  unfold exits
+  congr 1
+  exact filter_congr fun i hi => by rw [h i (mem_range.mp hi)]
+
+omit [Fintype E] [DecidableEq E] in
+/-- Summed over all vertices, the number of exits among the first `k` arcs is `k`. -/
+lemma sum_exits (p : ℕ → E) (k : ℕ) : ∑ v, G.exits p k v = k := by
+  conv_rhs => rw [← card_range k, card_eq_sum_card_fiberwise (f := fun i => G.tail (p i)) (t := univ) (by simp)]
+  rfl
+
+omit [DecidableEq E] in
+/-- The out-degrees sum to the number of arcs. -/
+lemma sum_outDeg : ∑ v, G.outDeg v = Fintype.card E := by
+  rw [← card_univ, card_eq_sum_card_fiberwise (f := G.tail) (t := univ) (by simp)]
+  rfl
+
+namespace IsTrail
+
+variable {ρ : G.ExitOrder} {r : V} {k : ℕ} {p : ℕ → E}
+
+omit [Fintype V] [DecidableEq E] in
+/-- An initial segment of a greedy trail is a greedy trail. -/
+lemma mono (h : G.IsTrail ρ r k p) {k' : ℕ} (hk : k' ≤ k) : G.IsTrail ρ r k' p :=
+  fun j hj => h j (lt_of_lt_of_le hj hk)
+
+omit [Fintype V] [DecidableEq E] in
+/-- The rank of an arc used by a trail is smaller than the number of exits from its tail. -/
+lemma rk_lt_exits (h : G.IsTrail ρ r k p) {j : ℕ} (hj : j < k) :
+    rk ρ (p j) < G.exits p k (G.tail (p j)) := by
+  rw [(h j hj).2]
+  calc G.exits p j (G.tail (p j)) < G.exits p (j + 1) (G.tail (p j)) := by simp [exits_succ]
+    _ ≤ _ := exits_mono p hj _
+
+omit [Fintype V] [DecidableEq E] in
+/-- A greedy trail uses every arc at most once. -/
+lemma injOn (h : G.IsTrail ρ r k p) {i j : ℕ} (hi : i < k) (hj : j < k) (hij : p i = p j) : i = j := by
+  by_contra hne
+  wlog hlt : i < j generalizing i j
+  · exact this hj hi hij.symm (Ne.symm hne) (by omega)
+  have h1 := h.mono (k' := j) hj.le |>.rk_lt_exits hlt
+  rw [hij, ← (h j hj).2] at h1
+  exact lt_irrefl _ h1
+
+omit [Fintype V] [DecidableEq E] in
+/-- The trail does not use an arc whose rank is at least the number of exits from its tail. -/
+lemma ne_of_exits_le (h : G.IsTrail ρ r k p) {e : E} (he : G.exits p k (G.tail e) ≤ rk ρ e) {i : ℕ}
+    (hi : i < k) : p i ≠ e := by
+  rintro rfl
+  exact absurd (h.rk_lt_exits hi) (not_lt.mpr he)
+
+omit [Fintype V] [DecidableEq E] in
+/-- Balance along a trail: every vertex is left as often as it is entered, except at the start and the end. -/
+lemma exits_add (h : G.IsTrail ρ r k p) (v : V) :
+    G.exits p k v + (if G.cur r p k = v then 1 else 0) = G.entries p k v + if r = v then 1 else 0 := by
+  induction k with
+  | zero => simp [exits, entries]; rfl
+  | succ k ih =>
+    have ih := ih (h.mono k.le_succ)
+    have ht := (h k k.lt_succ_self).1
+    rw [exits_succ, entries_succ, ht]
+    have hc : G.cur r p (k + 1) = G.head (p k) := rfl
+    rw [hc]
+    omega
+
+omit [Fintype V] in
+/-- The number of arcs into `v` used by the trail. -/
+lemma entries_eq_card (h : G.IsTrail ρ r k p) (v : V) :
+    G.entries p k v = #((range k).filter (fun i => G.head (p i) = v) |>.image p) := by
+  rw [entries, card_image_of_injOn]
+  intro i hi j hj hij
+  exact h.injOn (mem_range.mp (mem_filter.mp hi).1) (mem_range.mp (mem_filter.mp hj).1) hij
+
+omit [Fintype V] in
+/-- A greedy trail enters `v` at most `deg⁻ v` times. -/
+lemma entries_le (h : G.IsTrail ρ r k p) (v : V) : G.entries p k v ≤ G.inDeg v := by
+  rw [h.entries_eq_card, inDeg]
+  apply card_le_card
+  intro e he
+  obtain ⟨i, hi, rfl⟩ := mem_image.mp he
+  simpa using (mem_filter.mp hi).2
+
+omit [Fintype V] in
+/-- If an arc entering `v` is not used, the trail enters `v` fewer than `deg⁻ v` times. -/
+lemma entries_lt (h : G.IsTrail ρ r k p) {e : E} (he : ∀ i < k, p i ≠ e) :
+    G.entries p k (G.head e) < G.inDeg (G.head e) := by
+  rw [h.entries_eq_card, inDeg]
+  apply card_lt_card
+  refine ⟨fun x hx => ?_, fun hsub => ?_⟩
+  · obtain ⟨i, hi, rfl⟩ := mem_image.mp hx
+    simpa using (mem_filter.mp hi).2
+  · obtain ⟨i, hi, hie⟩ := mem_image.mp (hsub (by simp : e ∈ univ.filter fun x => G.head x = G.head e))
+    exact he i (mem_range.mp (mem_filter.mp hi).1) hie
+
+omit [Fintype V] in
+/-- A greedy trail in an Eulerian graph can only get stuck at its starting vertex. -/
+lemma cur_eq_of_stuck (hG : G.IsEulerian) (h : G.IsTrail ρ r k p)
+    (hs : G.outDeg (G.cur r p k) ≤ G.exits p k (G.cur r p k)) : G.cur r p k = r := by
+  by_contra hne
+  have h1 := h.exits_add (G.cur r p k)
+  have h2 := h.entries_le (G.cur r p k)
+  rw [hG] at h2
+  simp only [ite_true, Ne.symm hne, ite_false] at h1
+  omega
+
+omit [Fintype V] in
+/-- The number of exits from `v` is the number of distinct arcs leaving `v` used by the trail. -/
+lemma exits_eq_card (h : G.IsTrail ρ r k p) (v : V) :
+    G.exits p k v = #((range k).filter (fun i => G.tail (p i) = v) |>.image p) := by
+  rw [exits, card_image_of_injOn]
+  intro i hi j hj hij
+  exact h.injOn (mem_range.mp (mem_filter.mp hi).1) (mem_range.mp (mem_filter.mp hj).1) hij
+
+omit [Fintype V] in
+/-- A greedy trail leaves `v` at most `deg⁺ v` times. -/
+lemma exits_le (h : G.IsTrail ρ r k p) (v : V) : G.exits p k v ≤ G.outDeg v := by
+  rw [h.exits_eq_card, outDeg]
+  apply card_le_card
+  intro e he
+  obtain ⟨i, hi, rfl⟩ := mem_image.mp he
+  simpa using (mem_filter.mp hi).2
+
+end IsTrail
+
+omit [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] in
+/-- The current vertex after `j` steps only depends on the first `j` arcs. -/
+lemma cur_congr {r : V} {p p' : ℕ → E} {j : ℕ} (h : ∀ i < j, p i = p' i) : G.cur r p j = G.cur r p' j := by
+  cases j with
+  | zero => rfl
+  | succ j => exact congrArg G.head (h j j.lt_succ_self)
+
+omit [Fintype V] [DecidableEq E] in
+/-- Greedy trails for the same exit order agree as long as both are defined. -/
+lemma IsTrail.eq {ρ : G.ExitOrder} {r : V} {k : ℕ} {p p' : ℕ → E} (h : G.IsTrail ρ r k p)
+    (h' : G.IsTrail ρ r k p') : ∀ j < k, p j = p' j := by
+  intro j
+  induction j using Nat.strong_induction_on with
+  | _ j ih =>
+    intro hj
+    have hlt : ∀ i < j, p i = p' i := fun i hi => ih i hi (hi.trans hj)
+    have ht : G.tail (p j) = G.tail (p' j) := by
+      rw [(h j hj).1, (h' j hj).1, cur_congr hlt]
+    apply eq_of_rk_eq ρ ht
+    rw [(h j hj).2, (h' j hj).2, ht, exits_congr hlt]
+
+/-! ### Last exits -/
+
+variable (hpos : ∀ v, 1 ≤ G.outDeg v)
+
+/-- The last arc leaving `v` in the exit order `ρ`. -/
+def lastArc (ρ : G.ExitOrder) (v : V) : G.OutArc v :=
+  (ρ v).symm ⟨G.outDeg v - 1, by have := hpos v; omega⟩
+
+/-- The choice of the last exit at every vertex other than `r`, as an `ArcChoice` in the representation of
+`AlonTarsiOrders.MatrixTree`. -/
+def lastChoice (r : V) (ρ : G.ExitOrder) : ArcChoice G.OutArc :=
+  fun v => if v = r then none else some (lastArc hpos ρ v)
+
+omit [Fintype V] [DecidableEq E] in
+/-- The last arc at `v` has rank `deg⁺ v - 1`. -/
+lemma rk_lastArc (ρ : G.ExitOrder) (v : V) : rk ρ (lastArc hpos ρ v).1 = G.outDeg v - 1 := by
+  rw [lastArc, rk_symm]
+
+omit [Fintype V] [DecidableEq E] in
+/-- The successor map of the last-exit choice: the head of the last arc, and `r ↦ r`. -/
+lemma choiceNext_lastChoice (r : V) (ρ : G.ExitOrder) (v : V) :
+    choiceNext G.outHead (lastChoice hpos r ρ) v = if v = r then v else G.head (lastArc hpos ρ v).1 := by
+  unfold choiceNext lastChoice
+  split_ifs <;> rfl
+
+variable {hpos}
+
+omit [Fintype V] in
+/-- If a greedy trail from `r` is stuck at `r` and the last exits form an arborescence towards `r`, then the trail
+has used every arc. -/
+lemma IsTrail.exits_eq_outDeg (hG : G.IsEulerian) {ρ : G.ExitOrder} {r : V} {k : ℕ} {p : ℕ → E}
+    (h : G.IsTrail ρ r k p) (hcur : G.cur r p k = r) (hr : G.outDeg r ≤ G.exits p k r)
+    (harb : IsArborescence G.outHead r (lastChoice hpos r ρ)) (v : V) :
+    G.exits p k v = G.outDeg v := by
+  have hbal : ∀ y, G.exits p k y = G.entries p k y := fun y => by
+    have := h.exits_add y
+    rw [hcur] at this
+    omega
+  have hle : ∀ y, G.exits p k y ≤ G.outDeg y := fun y => by
+    rw [hbal, ← hG]; exact h.entries_le y
+  by_contra hne
+  have hlt : G.exits p k v < G.outDeg v := lt_of_le_of_ne (hle v) hne
+  have step : ∀ x, G.exits p k x < G.outDeg x →
+      G.exits p k (choiceNext G.outHead (lastChoice hpos r ρ) x) <
+        G.outDeg (choiceNext G.outHead (lastChoice hpos r ρ) x) := by
+    intro x hx
+    rw [choiceNext_lastChoice]
+    split_ifs with hxr
+    · exact hx
+    · set e := (lastArc hpos ρ x).1
+      have hte : G.tail e = x := (lastArc hpos ρ x).2
+      have hunused : ∀ i < k, p i ≠ e := fun i hi => h.ne_of_exits_le (by
+        rw [hte, rk_lastArc]; omega) hi
+      rw [hbal, ← hG]
+      exact h.entries_lt hunused
+  have hiter : ∀ n, G.exits p k ((choiceNext G.outHead (lastChoice hpos r ρ))^[n] v) <
+      G.outDeg ((choiceNext G.outHead (lastChoice hpos r ρ))^[n] v) := by
+    intro n
+    induction n with
+    | zero => exact hlt
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      exact step _ ih
+  obtain ⟨n, hn⟩ := harb.2.2 v
+  have := hiter n
+  rw [hn] at this
+  omega
+
+/-- If the last exits of `ρ` form an arborescence towards `r`, the greedy trail from `r` can be continued until
+it has length `|E|`. -/
+lemma exists_isTrail (hG : G.IsEulerian) {ρ : G.ExitOrder} {r : V}
+    (harb : IsArborescence G.outHead r (lastChoice hpos r ρ)) :
+    ∀ k ≤ Fintype.card E, ∃ p, G.IsTrail ρ r k p := by
+  intro k
+  induction k with
+  | zero =>
+    intro _
+    obtain ⟨e, -⟩ := Finset.card_pos.mp (hpos r)
+    exact ⟨fun _ => e, fun j hj => absurd hj (Nat.not_lt_zero j)⟩
+  | succ k ih =>
+    intro hk
+    obtain ⟨p, hp⟩ := ih (Nat.le_of_succ_le hk)
+    set u := G.cur r p k
+    by_cases hu : G.exits p k u < G.outDeg u
+    · set a := ((ρ u).symm ⟨G.exits p k u, hu⟩).1
+      have hta : G.tail a = u := ((ρ u).symm ⟨G.exits p k u, hu⟩).2
+      refine ⟨fun j => if j = k then a else p j, fun j hj => ?_⟩
+      have hagree : ∀ i < j, i < k → (if i = k then a else p i) = p i := fun i _ hik => by
+        simp [hik.ne]
+      have hcur : G.cur r (fun j => if j = k then a else p j) j = G.cur r p j :=
+        cur_congr fun i hi => hagree i hi (by omega)
+      have hexits : ∀ v, G.exits (fun j => if j = k then a else p j) j v = G.exits p j v :=
+        exits_congr fun i hi => hagree i hi (by omega)
+      rw [hcur, hexits]
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+      · simp only [hj.ne, ite_false]
+        exact hp j hj
+      · simp only [ite_true]
+        refine ⟨hta, ?_⟩
+        rw [hta, rk_symm]
+    · exfalso
+      have hur : u = r := hp.cur_eq_of_stuck hG (not_lt.mp hu)
+      have hall := hp.exits_eq_outDeg hG hur (hur ▸ not_lt.mp hu) harb
+      have := sum_exits (G := G) p k
+      rw [Finset.sum_congr rfl fun v _ => hall v, sum_outDeg] at this
+      omega
+
+/-- A greedy trail of length `|E|` leaves every vertex `deg⁺ v` times. -/
+lemma IsTrail.exits_eq_outDeg_of_card {ρ : G.ExitOrder} {r : V} {p : ℕ → E}
+    (h : G.IsTrail ρ r (Fintype.card E) p) (v : V) : G.exits p (Fintype.card E) v = G.outDeg v := by
+  have hsum : ∑ v, G.exits p (Fintype.card E) v = ∑ v, G.outDeg v := by rw [sum_exits, sum_outDeg]
+  exact (sum_eq_sum_iff_of_le fun v _ => h.exits_le v).mp hsum v (mem_univ v)
+
+/-- A greedy trail of length `|E|` is closed. -/
+lemma IsTrail.cur_card (hG : G.IsEulerian) {ρ : G.ExitOrder} {r : V} {p : ℕ → E}
+    (h : G.IsTrail ρ r (Fintype.card E) p) : G.cur r p (Fintype.card E) = r :=
+  h.cur_eq_of_stuck hG (h.exits_eq_outDeg_of_card _).ge
+
+omit [Fintype V] in
+/-- A greedy trail of length `|E|` uses every arc. -/
+lemma IsTrail.exists_eq {ρ : G.ExitOrder} {r : V} {p : ℕ → E}
+    (h : G.IsTrail ρ r (Fintype.card E) p) (e : E) : ∃ j < Fintype.card E, p j = e := by
+  have himg : (range (Fintype.card E)).image p = univ := by
+    apply eq_univ_of_card
+    rw [card_image_of_injOn fun i hi j hj hij => h.injOn (mem_range.mp hi) (mem_range.mp hj) hij,
+      card_range]
+  have he : e ∈ (range (Fintype.card E)).image p := himg ▸ mem_univ e
+  obtain ⟨j, hj, rfl⟩ := mem_image.mp he
+  exact ⟨j, mem_range.mp hj, rfl⟩
+
+
+/-! ### From a one-cycle transition system to an exit order -/
+
+/-- The arcs `e₀, T e₀, T² e₀, …` of the circuit of `T` through `e₀`. -/
+def circ (T : Perm E) (e₀ : E) (k : ℕ) : E := (T ^ k) e₀
+
+section Circ
+
+variable {T : Perm E} (hT : numCycles T = 1) (e₀ : E)
+include hT
+
+omit [DecidableEq E] in
+/-- For a one-cycle permutation `T`, the orbit of `e₀` has length `|E|`. -/
+lemma minimalPeriod_eq_card : Function.minimalPeriod T e₀ = Fintype.card E := by
+  set n := Function.minimalPeriod T e₀
+  have hper : Function.IsPeriodicPt T (orderOf T) e₀ := by
+    show T^[orderOf T] e₀ = e₀
+    rw [← Perm.coe_pow, pow_orderOf_eq_one]; rfl
+  have hn : 0 < n := hper.minimalPeriod_pos (orderOf_pos T)
+  have hsc := ((numCycles_eq_one_iff T).mp hT).2
+  have hbij : Function.Bijective fun j : Fin n => T^[j] e₀ := by
+    refine ⟨fun i j hij => Fin.ext (Function.iterate_injOn_Iio_minimalPeriod i.2 j.2 hij), fun e => ?_⟩
+    obtain ⟨i, hi⟩ := (hsc e₀ e).exists_nat_pow_eq
+    refine ⟨⟨i % n, Nat.mod_lt _ hn⟩, ?_⟩
+    simp only
+    rw [Function.iterate_mod_minimalPeriod_eq, ← Perm.coe_pow, hi]
+  simpa using (Fintype.card_of_bijective hbij)
+
+omit [DecidableEq E] in
+/-- The circuit of a one-cycle permutation closes after `|E|` steps. -/
+lemma circ_card : circ T e₀ (Fintype.card E) = e₀ := by
+  rw [circ, Perm.coe_pow, ← minimalPeriod_eq_card hT e₀, Function.iterate_minimalPeriod]
+
+omit [DecidableEq E] in
+/-- The first `|E|` arcs of the circuit of a one-cycle permutation are distinct. -/
+lemma circ_injOn {i j : ℕ} (hi : i < Fintype.card E) (hj : j < Fintype.card E)
+    (h : circ T e₀ i = circ T e₀ j) : i = j := by
+  rw [← minimalPeriod_eq_card hT e₀] at hi hj
+  simp only [circ, Perm.coe_pow] at h
+  exact Function.iterate_injOn_Iio_minimalPeriod hi hj h
+
+omit [DecidableEq E] in
+/-- Every arc occurs among the first `|E|` arcs of the circuit of a one-cycle permutation. -/
+lemma exists_circ_eq (e : E) : ∃ j < Fintype.card E, circ T e₀ j = e := by
+  obtain ⟨i, hi⟩ := (((numCycles_eq_one_iff T).mp hT).2 e₀ e).exists_nat_pow_eq
+  have hn : 0 < Fintype.card E := Fintype.card_pos_iff.mpr ⟨e₀⟩
+  refine ⟨i % Fintype.card E, Nat.mod_lt _ hn, ?_⟩
+  simp only [circ, Perm.coe_pow]
+  rw [← minimalPeriod_eq_card hT e₀, Function.iterate_mod_minimalPeriod_eq, ← Perm.coe_pow, hi]
+
+end Circ
+
+open scoped Classical in
+/-- The position of `e` in the circuit of `T` through `e₀`: the least `j` with `T^j e₀ = e`. -/
+noncomputable def pos (T : Perm E) (e₀ e : E) : ℕ :=
+  if h : ∃ j, circ T e₀ j = e then Nat.find h else 0
+
+section Pos
+
+variable {T : Perm E} (hT : numCycles T = 1) (e₀ : E)
+include hT
+
+/-- The position of the `j`-th arc of the circuit is `j`, for `j < |E|`. -/
+lemma pos_circ {j : ℕ} (hj : j < Fintype.card E) : pos T e₀ (circ T e₀ j) = j := by
+  have h : ∃ i, circ T e₀ i = circ T e₀ j := ⟨j, rfl⟩
+  rw [pos, dite_eq_left_of_eq_true (eq_true h)]
+  have h1 := Nat.find_min' h rfl
+  exact circ_injOn hT e₀ (h1.trans_lt hj) hj (Nat.find_spec h)
+
+/-- Positions are smaller than `|E|`. -/
+lemma pos_lt (e : E) : pos T e₀ e < Fintype.card E := by
+  obtain ⟨j, hj, rfl⟩ := exists_circ_eq hT e₀ e
+  rw [pos_circ hT e₀ hj]; exact hj
+
+/-- The arc at the position of `e` is `e`. -/
+lemma circ_pos (e : E) : circ T e₀ (pos T e₀ e) = e := by
+  obtain ⟨j, hj, rfl⟩ := exists_circ_eq hT e₀ e
+  rw [pos_circ hT e₀ hj]
+
+end Pos
+
+variable (G)
+
+/-- The rank of `e` among the arcs leaving its tail, in the order in which the circuit of `T` through `e₀` uses
+them. -/
+noncomputable def circRank (T : Perm E) (e₀ e : E) : ℕ := G.exits (circ T e₀) (pos T e₀ e) (G.tail e)
+
+variable {G}
+
+omit [Fintype V] in
+/-- A sequence of distinct arcs leaves `v` at most `deg⁺ v` times. -/
+lemma exits_le_of_injOn {p : ℕ → E} {k : ℕ} (hinj : ∀ i < k, ∀ j < k, p i = p j → i = j) (v : V) :
+    G.exits p k v ≤ G.outDeg v := by
+  rw [exits, outDeg, ← card_image_of_injOn (f := p) fun i hi j hj hij =>
+    hinj i (mem_range.mp (mem_filter.mp hi).1) j (mem_range.mp (mem_filter.mp hj).1) hij]
+  apply card_le_card
+  intro e he
+  obtain ⟨i, hi, rfl⟩ := mem_image.mp he
+  simpa using (mem_filter.mp hi).2
+
+section CircRank
+
+variable {T : Perm E} (hT : numCycles T = 1) (e₀ : E)
+include hT
+
+omit [Fintype V] in
+/-- The circuit rank at a vertex is strictly increasing in the position. -/
+lemma circRank_lt_circRank {e e' : E} (ht : G.tail e = G.tail e') (h : pos T e₀ e < pos T e₀ e') :
+    G.circRank T e₀ e < G.circRank T e₀ e' := by
+  unfold circRank
+  calc G.exits (circ T e₀) (pos T e₀ e) (G.tail e)
+      < G.exits (circ T e₀) (pos T e₀ e + 1) (G.tail e) := by
+        rw [exits_succ, circ_pos hT e₀]; simp
+    _ ≤ _ := by rw [ht]; exact exits_mono _ h _
+
+omit [Fintype V] in
+/-- Circuit ranks at `v` are smaller than `deg⁺ v`. -/
+lemma circRank_lt (e : E) : G.circRank T e₀ e < G.outDeg (G.tail e) := by
+  calc G.circRank T e₀ e < G.exits (circ T e₀) (pos T e₀ e + 1) (G.tail e) := by
+        rw [circRank, exits_succ, circ_pos hT e₀]; simp
+    _ ≤ G.exits (circ T e₀) (Fintype.card E) (G.tail e) := exits_mono _ (pos_lt hT e₀ e) _
+    _ ≤ _ := exits_le_of_injOn (fun i hi j hj h => circ_injOn hT e₀ hi hj h) _
+
+omit [Fintype V] in
+/-- Arcs with the same tail and the same circuit rank are equal. -/
+lemma circRank_injective {e e' : E} (ht : G.tail e = G.tail e') (h : G.circRank T e₀ e = G.circRank T e₀ e') :
+    e = e' := by
+  rcases lt_trichotomy (pos T e₀ e) (pos T e₀ e') with hlt | heq | hlt
+  · exact absurd h (circRank_lt_circRank hT e₀ ht hlt).ne
+  · rw [← circ_pos hT e₀ e, heq, circ_pos hT e₀ e']
+  · exact absurd h (circRank_lt_circRank hT e₀ ht.symm hlt).ne'
+
+variable (G) in
+/-- The exit order of a one-cycle permutation `T` (the order in which the circuit of `T` through `e₀` leaves each
+vertex). -/
+noncomputable def circExitOrder : G.ExitOrder := fun v =>
+  Equiv.ofBijective (fun a : G.OutArc v =>
+    (⟨G.circRank T e₀ a.1, by have := circRank_lt (G := G) hT e₀ a.1; rwa [a.2] at this⟩ : Fin _))
+    ((Fintype.bijective_iff_injective_and_card _).mpr
+      ⟨fun a a' h => Subtype.ext (circRank_injective hT e₀ (a.2.trans a'.2.symm) (Fin.mk.inj_iff.mp h)),
+        by rw [card_outArc, Fintype.card_fin]⟩)
+
+omit [Fintype V] in
+/-- The ranks of `circExitOrder` are the circuit ranks. -/
+lemma rk_circExitOrder (e : E) : rk (G.circExitOrder hT e₀) e = G.circRank T e₀ e := rfl
+
+omit [Fintype V] in
+/-- The circuit of a one-cycle transition system is a greedy trail for its own exit order. -/
+lemma isTrail_circ (hTS : G.IsTransitionSystem T) {r : V} (he₀ : G.tail e₀ = r) :
+    G.IsTrail (G.circExitOrder hT e₀) r (Fintype.card E) (circ T e₀) := by
+  intro j hj
+  refine ⟨?_, ?_⟩
+  · cases j with
+    | zero => exact he₀
+    | succ j =>
+      show G.tail ((T ^ (j + 1)) e₀) = G.head ((T ^ j) e₀)
+      rw [pow_succ', Perm.mul_apply]
+      exact hTS _
+  · rw [rk_circExitOrder, circRank, pos_circ hT e₀ hj]
+
+end CircRank
+
+omit [Fintype E] [DecidableEq E] in
+/-- The circuit starts with `e₀`. -/
+lemma circ_zero (T : Perm E) (e₀ : E) : circ T e₀ 0 = e₀ := by simp [circ]
+
+omit [Fintype E] [DecidableEq E] in
+/-- Each arc of the circuit is followed by its image under `T`. -/
+lemma circ_succ (T : Perm E) (e₀ : E) (k : ℕ) : circ T e₀ (k + 1) = T (circ T e₀ k) := by
+  simp only [circ, pow_succ', Perm.mul_apply]
+
+omit [Fintype V] in
+/-- **Last exits form an arborescence.** For a one-cycle transition system `T` and an arc `e₀` leaving `r`, the
+last exits of the circuit of `T` through `e₀` at the vertices `v ≠ r` form a spanning arborescence oriented towards
+`r`. -/
+theorem isArborescence_lastChoice_circExitOrder {T : Perm E} (hT : numCycles T = 1) (hTS : G.IsTransitionSystem T)
+    {r : V} {e₀ : E} (he₀ : G.tail e₀ = r) :
+    IsArborescence G.outHead r (lastChoice hpos r (G.circExitOrder hT e₀)) := by
+  set ρ := G.circExitOrder hT e₀
+  set m := Fintype.card E
+  set j : V → ℕ := fun v => pos T e₀ (lastArc hpos ρ v).1
+  have hjlt : ∀ v, j v < m := fun v => pos_lt hT e₀ _
+  have hmax : ∀ f, pos T e₀ f ≤ j (G.tail f) := by
+    intro f
+    by_contra hlt
+    have hta : G.tail (lastArc hpos ρ (G.tail f)).1 = G.tail f := (lastArc hpos ρ (G.tail f)).2
+    have h1 := circRank_lt_circRank (G := G) hT e₀ (hta.trans rfl) (not_le.mp hlt)
+    rw [← rk_circExitOrder hT e₀, ← rk_circExitOrder hT e₀, rk_lastArc] at h1
+    have h2 := rk_lt (G.circExitOrder hT e₀) f
+    omega
+  have hhead : ∀ k, G.tail (circ T e₀ (k + 1)) = G.head (circ T e₀ k) := fun k => by
+    rw [circ_succ]; exact hTS _
+  have key : ∀ v, v ≠ r → G.head (lastArc hpos ρ v).1 = r ∨ j v < j (G.head (lastArc hpos ρ v).1) := by
+    intro v _
+    have ha : circ T e₀ (j v) = (lastArc hpos ρ v).1 := circ_pos hT e₀ _
+    rcases Nat.lt_or_ge (j v + 1) m with hlt | hge
+    · right
+      have h1 := hmax (circ T e₀ (j v + 1))
+      rw [pos_circ hT e₀ hlt, hhead, ha] at h1
+      omega
+    · left
+      have hm : j v + 1 = m := le_antisymm (hjlt v) hge
+      rw [← ha, ← hhead, hm, circ_card hT e₀, he₀]
+  refine ⟨by simp [lastChoice], fun v hv => by simp [lastChoice, hv], fun v => ?_⟩
+  have hreach : ∀ n v, m - j v ≤ n → ∃ k, (choiceNext G.outHead (lastChoice hpos r ρ))^[k] v = r := by
+    intro n
+    induction n with
+    | zero => intro v hv; have := hjlt v; omega
+    | succ n ih =>
+      intro v hv
+      by_cases hvr : v = r
+      · exact ⟨0, hvr⟩
+      · have hnext : choiceNext G.outHead (lastChoice hpos r ρ) v = G.head (lastArc hpos ρ v).1 := by
+          rw [choiceNext_lastChoice]; simp [hvr]
+        rcases key v hvr with h | h
+        · exact ⟨1, by rw [Function.iterate_one, hnext, h]⟩
+        · obtain ⟨k, hk⟩ := ih (G.head (lastArc hpos ρ v).1) (by have := hjlt (G.head (lastArc hpos ρ v).1); omega)
+          exact ⟨k + 1, by rw [Function.iterate_succ_apply, hnext, hk]⟩
+  exact hreach _ v le_rfl
+
+omit [Fintype V] in
+/-- A one-cycle transition system is determined by the exit order of its circuit through `e₀`. -/
+theorem eq_of_circExitOrder_eq {T T' : Perm E} (hT : numCycles T = 1) (hT' : numCycles T' = 1)
+    (hTS : G.IsTransitionSystem T) (hTS' : G.IsTransitionSystem T') {r : V} {e₀ : E} (he₀ : G.tail e₀ = r)
+    (h : G.circExitOrder hT e₀ = G.circExitOrder hT' e₀) : T = T' := by
+  have h1 := isTrail_circ hT e₀ hTS he₀
+  have h2 := isTrail_circ hT' e₀ hTS' he₀
+  rw [← h] at h2
+  have heq := h1.eq h2
+  ext e
+  obtain ⟨j, hj, rfl⟩ := exists_circ_eq hT e₀ e
+  rw [← circ_succ]
+  conv_rhs => rw [heq j hj, ← circ_succ]
+  rcases Nat.lt_or_ge (j + 1) (Fintype.card E) with hlt | hge
+  · rw [heq (j + 1) hlt]
+  · rw [show j + 1 = Fintype.card E by omega, circ_card hT e₀, circ_card hT' e₀]
+
+/-- Every exit order whose last exits form an arborescence towards `r` and which starts with `e₀` at `r` is the exit
+order of a one-cycle transition system. -/
+theorem exists_circExitOrder_eq (hG : G.IsEulerian) {r : V} {e₀ : E} (he₀ : G.tail e₀ = r)
+    {ρ : G.ExitOrder} (hρ : rk ρ e₀ = 0) (harb : IsArborescence G.outHead r (lastChoice hpos r ρ)) :
+    ∃ (T : Perm E) (hT : numCycles T = 1), G.IsTransitionSystem T ∧ G.circExitOrder hT e₀ = ρ := by
+  set m := Fintype.card E
+  have hm : 1 ≤ m := Fintype.card_pos_iff.mpr ⟨e₀⟩
+  obtain ⟨p, hp⟩ := exists_isTrail hG harb m le_rfl
+  have hinj : Function.Injective fun j : Fin m => p j := fun i j hij => Fin.ext (hp.injOn i.2 j.2 hij)
+  have hsurj : Function.Surjective fun j : Fin m => p j := fun e => by
+    obtain ⟨j, hj, rfl⟩ := hp.exists_eq e
+    exact ⟨⟨j, hj⟩, rfl⟩
+  set q : Fin m ≃ E := Equiv.ofBijective _ ⟨hinj, hsurj⟩
+  have hq : ∀ j : Fin m, q j = p j := fun _ => rfl
+  set T : Perm E := q.permCongr (finRotate m)
+  have hT : numCycles T = 1 := by rw [numCycles_permCongr, numCycles_finRotate hm]
+  have hTp : ∀ j (hj : j < m), T (p j) = p ((j + 1) % m) := by
+    intro j hj
+    have : q.symm (p j) = ⟨j, hj⟩ := q.symm_apply_eq.mpr rfl
+    rw [Equiv.permCongr_apply, this, hq, val_finRotate]
+  have hp0 : p 0 = e₀ := by
+    apply eq_of_rk_eq ρ
+    · rw [(hp 0 hm).1, he₀]; rfl
+    · rw [(hp 0 hm).2, hρ]; rfl
+  have hclosed : G.cur r p m = r := hp.cur_card hG
+  have hTS : G.IsTransitionSystem T := by
+    intro e
+    obtain ⟨j, hj, rfl⟩ := hp.exists_eq e
+    rw [hTp j hj]
+    rcases Nat.lt_or_ge (j + 1) m with hlt | hge
+    · rw [Nat.mod_eq_of_lt hlt, (hp (j + 1) hlt).1]; rfl
+    · have hjm : j + 1 = m := by omega
+      rw [hjm, Nat.mod_self, (hp 0 hm).1]
+      rw [← hjm] at hclosed
+      exact hclosed.symm
+  have hcirc : ∀ k < m, circ T e₀ k = p k := by
+    intro k hk
+    induction k with
+    | zero => rw [circ_zero, hp0]
+    | succ k ih => rw [circ_succ, ih (by omega), hTp k (by omega), Nat.mod_eq_of_lt hk]
+  refine ⟨T, hT, hTS, funext fun v => Equiv.ext fun a => Fin.ext ?_⟩
+  rw [rk_eq, rk_eq, rk_circExitOrder]
+  obtain ⟨j, hj, hja⟩ := hp.exists_eq a.1
+  rw [← hja, circRank, ← hcirc j hj, pos_circ hT e₀ hj, hcirc j hj,
+    exits_congr fun i hi => hcirc i (hi.trans hj)]
+  exact ((hp j hj).2).symm
+
+/-! ### Counting exit orders -/
+
+variable (G) in
+open scoped Classical in
+/-- The number `t_r(G)` of spanning arborescences of `G` oriented towards `r`, in the representation of
+`AlonTarsiOrders.MatrixTree`: at every vertex `v ≠ r` one arc leaving `v` is chosen, and following the chosen arcs
+from any vertex leads to `r`. -/
+noncomputable def numArborescences (r : V) : ℕ := #(univ.filter (IsArborescence G.outHead r))
+
+open scoped Classical in
+/-- For a fixed arc `e₀` leaving `r`, the number of exit orders that start with `e₀` at `r` and whose last exits
+form an arborescence towards `r` is `t_r(G) ∏_v (deg⁺ v - 1)!`. -/
+theorem card_goodExitOrders {r : V} {e₀ : E} (he₀ : G.tail e₀ = r) :
+    #{ρ : G.ExitOrder | rk ρ e₀ = 0 ∧ IsArborescence G.outHead r (lastChoice hpos r ρ)} =
+      G.numArborescences r * ∏ v, (G.outDeg v - 1)! := by
+  rw [card_eq_sum_card_fiberwise (f := lastChoice hpos r) (t := univ.filter (IsArborescence G.outHead r))
+    (fun ρ hρ => by simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hρ ⊢; exact hρ.2),
+    numArborescences, ← smul_eq_mul, ← sum_const]
+  refine sum_congr rfl fun ψ hψ => ?_
+  have hψ : IsArborescence G.outHead r ψ := (mem_filter.mp hψ).2
+  -- the local condition at `v`
+  let P : (v : V) → (G.OutArc v ≃ Fin (G.outDeg v)) → Prop := fun v σ =>
+    (∀ a : G.OutArc v, a.1 = e₀ → (σ a : ℕ) = 0) ∧ ∀ a, ψ v = some a → (σ a : ℕ) = G.outDeg v - 1
+  have hfilter : ((univ.filter fun ρ : G.ExitOrder =>
+      rk ρ e₀ = 0 ∧ IsArborescence G.outHead r (lastChoice hpos r ρ)).filter fun ρ => lastChoice hpos r ρ = ψ) =
+      univ.filter fun ρ : G.ExitOrder => ∀ v, P v (ρ v) := by
+    ext ρ
+    simp only [mem_filter, mem_univ, true_and]
+    constructor
+    · rintro ⟨⟨h0, -⟩, hl⟩ v
+      refine ⟨fun a ha => by rw [rk_eq, ha, h0], fun a ha => ?_⟩
+      rw [← hl] at ha
+      by_cases hv : v = r
+      · simp [lastChoice, hv] at ha
+      · simp only [lastChoice, hv, ite_false, Option.some.injEq] at ha
+        rw [← ha, lastArc, Equiv.apply_symm_apply]
+    · intro h
+      have hl : lastChoice hpos r ρ = ψ := by
+        funext v
+        by_cases hv : v = r
+        · subst hv; rw [hψ.1]; simp [lastChoice]
+        · obtain ⟨a, ha⟩ := Option.ne_none_iff_exists'.mp (hψ.2.1 v hv)
+          rw [ha]
+          simp only [lastChoice, hv, ite_false, Option.some.injEq]
+          rw [lastArc, Equiv.symm_apply_eq]
+          exact Fin.ext ((h v).2 a ha).symm
+      refine ⟨⟨?_, hl ▸ hψ⟩, hl⟩
+      have := (h r).1 ⟨e₀, he₀⟩ rfl
+      rwa [rk_eq] at this
+  rw [hfilter, ← Fintype.card_subtype, Fintype.card_congr (Equiv.subtypePiEquivPi (p := P)), Fintype.card_pi]
+  refine prod_congr rfl fun v _ => ?_
+  rw [Fintype.card_subtype]
+  by_cases hv : v = r
+  · subst hv
+    rw [← card_filter_equiv_apply_eq (card_outArc G v) ⟨e₀, he₀⟩ ⟨0, hpos v⟩]
+    congr 1
+    refine filter_congr fun σ _ => ?_
+    simp only [P, hψ.1, reduceCtorEq, false_imp_iff, implies_true, and_true]
+    constructor
+    · intro h; exact Fin.ext (h _ rfl)
+    · intro h a ha
+      have : a = ⟨e₀, he₀⟩ := Subtype.ext ha
+      rw [this, h]
+  · obtain ⟨b, hb⟩ := Option.ne_none_iff_exists'.mp (hψ.2.1 v hv)
+    rw [← card_filter_equiv_apply_eq (card_outArc G v) b ⟨G.outDeg v - 1, by have := hpos v; omega⟩]
+    congr 1
+    refine filter_congr fun σ _ => ?_
+    simp only [P, hb, Option.some.injEq]
+    constructor
+    · intro h; exact Fin.ext (h.2 b rfl)
+    · intro h
+      refine ⟨fun a ha => absurd (a.2.symm.trans (ha ▸ he₀)) hv, fun a ha => ?_⟩
+      rw [← ha, h]
+
+/-! ### The BEST theorem -/
+
+variable (G) in
+/-- The number of Eulerian circuits of `G`, counted as cyclic sequences of arcs: the number of transition systems
+of `G` with exactly one cycle. -/
+noncomputable def numEulerianCircuits : ℕ := #{T ∈ G.transitionSystems | numCycles T = 1}
+
+omit [Fintype V] in
+/-- The number of Eulerian circuits is the coefficient of `t` in the circuit partition polynomial. -/
+theorem numEulerianCircuits_eq_coeff : (G.numEulerianCircuits : ℤ) = G.circuitPoly.coeff 1 := by
+  rw [coeff_circuitPoly, numEulerianCircuits]
+
+/-- **The BEST theorem** (de Bruijn, van Aardenne-Ehrenfest, Smith, Tutte). Let `G` be a finite Eulerian directed
+multigraph (loops and parallel arcs allowed) in which every vertex has out-degree at least `1`, and let `r` be any
+vertex. Then the number of Eulerian circuits of `G` (transition systems with exactly one cycle) is
+`t_r(G) ∏_v (deg⁺ v - 1)!`, where `t_r(G)` is the number of spanning arborescences oriented towards `r`.
+Connectedness is not assumed: if `G` is disconnected, both sides vanish. -/
+theorem numEulerianCircuits_eq (hG : G.IsEulerian) (hpos : ∀ v, 1 ≤ G.outDeg v) (r : V) :
+    G.numEulerianCircuits = G.numArborescences r * ∏ v, (G.outDeg v - 1)! := by
+  classical
+  obtain ⟨e₀, he₀⟩ := Finset.card_pos.mp (hpos r)
+  have he₀ : G.tail e₀ = r := (mem_filter.mp he₀).2
+  rw [← card_goodExitOrders (hpos := hpos) he₀, numEulerianCircuits]
+  refine card_bij (fun T hT => G.circExitOrder (mem_filter.mp hT).2 e₀) ?_ ?_ ?_
+  · intro T hT
+    have hTS : G.IsTransitionSystem T := (mem_transitionSystems G).mp (mem_filter.mp hT).1
+    simp only [mem_filter, mem_univ, true_and]
+    refine ⟨?_, isArborescence_lastChoice_circExitOrder (hpos := hpos) (mem_filter.mp hT).2 hTS he₀⟩
+    have h0 : pos T e₀ e₀ = 0 := by
+      have := pos_circ (mem_filter.mp hT).2 e₀ (j := 0) (Fintype.card_pos_iff.mpr ⟨e₀⟩)
+      rwa [circ_zero] at this
+    rw [rk_circExitOrder, circRank, h0]
+    rfl
+  · intro T hT T' hT' h
+    exact eq_of_circExitOrder_eq _ _ ((mem_transitionSystems G).mp (mem_filter.mp hT).1)
+      ((mem_transitionSystems G).mp (mem_filter.mp hT').1) he₀ h
+  · intro ρ hρ
+    simp only [mem_filter, mem_univ, true_and] at hρ
+    obtain ⟨T, hT, hTS, h⟩ := exists_circExitOrder_eq hG he₀ hρ.1 hρ.2
+    exact ⟨T, mem_filter.mpr ⟨(mem_transitionSystems G).mpr hTS, hT⟩, h⟩
+
+end Multidigraph
+
+/-! ### Arborescences under relabelling of arcs -/
+
+section Transport
+
+open Finset
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {arc arc' : V → Type*} [∀ v, Fintype (arc v)]
+  [∀ v, Fintype (arc' v)] {head : (v : V) → arc v → V} {head' : (v : V) → arc' v → V}
+
+omit [Fintype V] [DecidableEq V] [∀ v, Fintype (arc v)] [∀ v, Fintype (arc' v)] in
+/-- Arborescences are preserved by a relabelling of the arcs leaving each vertex. -/
+lemma isArborescence_map_iff (ε : ∀ v, arc v ≃ arc' v) (hε : ∀ v a, head' v (ε v a) = head v a) (r : V)
+    (ψ : ArcChoice arc) :
+    IsArborescence head' r (fun v => (ψ v).map (ε v)) ↔ IsArborescence head r ψ := by
+  have hnext : choiceNext head' (fun v => (ψ v).map (ε v)) = choiceNext head ψ := by
+    funext v
+    unfold choiceNext
+    cases h : ψ v <;> simp [h, hε]
+  unfold IsArborescence
+  rw [hnext]
+  simp
+
+open scoped Classical in
+/-- The number of spanning arborescences does not change under a relabelling of the arcs leaving each vertex. -/
+lemma card_isArborescence_congr (ε : ∀ v, arc v ≃ arc' v) (hε : ∀ v a, head' v (ε v a) = head v a) (r : V) :
+    #(univ.filter (IsArborescence head r)) = #(univ.filter (IsArborescence head' r)) := by
+  refine card_nbij' (fun ψ v => (ψ v).map (ε v)) (fun ψ v => (ψ v).map (ε v).symm) ?_ ?_ ?_ ?_
+  · intro ψ hψ
+    simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hψ ⊢
+    exact (isArborescence_map_iff ε hε r ψ).mpr hψ
+  · intro ψ hψ
+    simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hψ ⊢
+    rw [← isArborescence_map_iff ε hε r]
+    convert hψ using 2
+    simp [Option.map_map]
+  · intro ψ _
+    funext v
+    simp [Option.map_map]
+  · intro ψ _
+    funext v
+    simp [Option.map_map]
+
+end Transport
+
+/-! ### The complement of a set of arcs in the complete digraph -/
+
+section Complement
+
+open Finset Multidigraph
+open scoped Nat
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- The complement `K_V^* - F` of a set of arcs `F` in the complete digraph on `V`, as a multidigraph whose arcs are
+the elements of `completeArcs V \ F`. -/
+def complementGraph (F : Finset (V × V)) : Multidigraph V {e : V × V // e ∈ completeArcs V \ F} where
+  tail e := e.1.1
+  head e := e.1.2
+
+/-- The arcs of `K_V^* - F` leaving `v` correspond to the heads `w` with `(v, w) ∈ K_V^* - F`. -/
+def complementOutArcEquiv (F : Finset (V × V)) (v : V) :
+    (complementGraph F).OutArc v ≃ {w // (v, w) ∈ completeArcs V \ F} where
+  toFun e := ⟨e.1.1.2, by obtain ⟨⟨⟨a, b⟩, h⟩, rfl⟩ := e; exact h⟩
+  invFun w := ⟨⟨(v, w.1), w.2⟩, rfl⟩
+  left_inv e := by obtain ⟨⟨⟨a, b⟩, h⟩, rfl⟩ := e; rfl
+  right_inv w := rfl
+
+open scoped Classical in
+/-- The number of spanning arborescences of the multidigraph `K_V^* - F` is the number counted in Lemma 5.2. -/
+lemma numArborescences_complementGraph (F : Finset (V × V)) (r : V) :
+    (complementGraph F).numArborescences r =
+      #(univ.filter (IsArborescence (arcSetHead (completeArcs V \ F)) r)) := by
+  rw [numArborescences]
+  exact card_isArborescence_congr (head := (complementGraph F).outHead)
+    (head' := arcSetHead (completeArcs V \ F)) (complementOutArcEquiv F) (fun _ _ => rfl) r
+
+/-- Degree count in `K_V^* - F`: at every vertex, the arcs of `K_V^* - F`, the arcs of `F` and the
+missing loop account for all of `V` (for out-arcs and for in-arcs). -/
+lemma card_filter_complement_add {F : Finset (V × V)} (hF : ∀ e ∈ F, e.1 ≠ e.2) (v : V) :
+    #(univ.filter fun w => (v, w) ∈ completeArcs V \ F) + #(univ.filter fun w => (v, w) ∈ F) + 1 =
+      Fintype.card V ∧
+    #(univ.filter fun u => (u, v) ∈ completeArcs V \ F) + #(univ.filter fun u => (u, v) ∈ F) + 1 =
+      Fintype.card V := by
+  have h1 : ∑ x : V, (if x = v then 1 else 0) = 1 := by simp
+  constructor
+  · rw [card_filter, card_filter, ← h1, ← sum_add_distrib, ← sum_add_distrib, ← card_univ, card_eq_sum_ones]
+    refine sum_congr rfl fun x _ => ?_
+    have := hF (v, x)
+    by_cases hx : x = v <;> by_cases hF' : (v, x) ∈ F <;> simp_all [completeArcs, eq_comm]
+  · rw [card_filter, card_filter, ← h1, ← sum_add_distrib, ← sum_add_distrib, ← card_univ, card_eq_sum_ones]
+    refine sum_congr rfl fun x _ => ?_
+    have := hF (x, v)
+    by_cases hx : x = v <;> by_cases hF' : (x, v) ∈ F <;> simp_all [completeArcs]
+
+/-- The out-degree of `v` in `K_V^* - F` is `|V| - 1 - d⁺_F(v)`. -/
+lemma outDeg_complementGraph {F : Finset (V × V)} (hF : ∀ e ∈ F, e.1 ≠ e.2) (v : V) :
+    (complementGraph F).outDeg v + #(univ.filter fun w => (v, w) ∈ F) + 1 = Fintype.card V := by
+  rw [← card_outArc, Fintype.card_congr (complementOutArcEquiv F v), Fintype.card_subtype]
+  exact (card_filter_complement_add hF v).1
+
+/-- The in-degree of `v` in `K_V^* - F` is `|V| - 1 - d⁻_F(v)`. -/
+lemma inDeg_complementGraph {F : Finset (V × V)} (hF : ∀ e ∈ F, e.1 ≠ e.2) (v : V) :
+    (complementGraph F).inDeg v + #(univ.filter fun u => (u, v) ∈ F) + 1 = Fintype.card V := by
+  have e : {e : {e : V × V // e ∈ completeArcs V \ F} // (complementGraph F).head e = v} ≃
+      {u // (u, v) ∈ completeArcs V \ F} :=
+    { toFun := fun e => ⟨e.1.1.1, by obtain ⟨⟨⟨a, b⟩, h⟩, rfl⟩ := e; exact h⟩
+      invFun := fun u => ⟨⟨(u.1, v), u.2⟩, rfl⟩
+      left_inv := fun e => by obtain ⟨⟨⟨a, b⟩, h⟩, rfl⟩ := e; rfl
+      right_inv := fun _ => rfl }
+  have hin : (complementGraph F).inDeg v = Fintype.card {e : {e : V × V // e ∈ completeArcs V \ F} //
+      (complementGraph F).head e = v} := by rw [Fintype.card_subtype]; rfl
+  rw [hin, Fintype.card_congr e, Fintype.card_subtype]
+  exact (card_filter_complement_add hF v).2
+
+/-- The complement of an Eulerian set of arcs without loops is Eulerian. -/
+lemma isEulerian_complementGraph {F : Finset (V × V)} (hF : ∀ e ∈ F, e.1 ≠ e.2) (hE : IsEulerianArcSet F) :
+    (complementGraph F).IsEulerian := by
+  intro v
+  have h1 := outDeg_complementGraph hF v
+  have h2 := inDeg_complementGraph hF v
+  rw [hE v] at h1
+  omega
+
+open scoped Classical in
+/-- **Eulerian circuits of `K_V^* - F`** (the form of the BEST theorem used in Lemma 5.1 of the paper, for a general
+finite vertex set). Let `F` be an Eulerian set of arcs without loops on a nonempty finite set `V`, with out-degrees
+`d_v ≤ |V| - 2`. Then `ec(K_V^* - F) |V|^2 = det (|V| I - L_F) ∏_v (|V| - 2 - d_v)!`. -/
+theorem numEulerianCircuits_complement {R : Type*} [CommRing R] [Nonempty V] {F : Finset (V × V)}
+    (hF : ∀ e ∈ F, e.1 ≠ e.2) (hE : IsEulerianArcSet F)
+    (hd : ∀ v, #(univ.filter fun w => (v, w) ∈ F) + 2 ≤ Fintype.card V) :
+    ((complementGraph F).numEulerianCircuits : R) * (Fintype.card V : R) ^ 2 =
+      ((Fintype.card V : R) • (1 : Matrix V V R) - outLaplacian R (arcSetHead F)).det *
+        ∏ v, ((Fintype.card V - 2 - #(univ.filter fun w => (v, w) ∈ F))! : R) := by
+  obtain ⟨r⟩ := ‹Nonempty V›
+  have hdeg : ∀ v, (complementGraph F).outDeg v - 1 = Fintype.card V - 2 - #(univ.filter fun w => (v, w) ∈ F) :=
+    fun v => by have := outDeg_complementGraph hF v; omega
+  have hpos : ∀ v, 1 ≤ (complementGraph F).outDeg v := fun v => by
+    have := outDeg_complementGraph hF v; have := hd v; omega
+  rw [numEulerianCircuits_eq (isEulerian_complementGraph hF hE) hpos r, numArborescences_complementGraph,
+    ← natCast_sq_mul_card_isArborescence_eq_det (R := R) hF hE r]
+  simp only [hdeg]
+  push_cast
+  ring
+
+open scoped Classical in
+/-- **Eulerian circuits of `K_n^* - F`** (the form of the BEST theorem used in Lemma 5.1 of the paper). Let `n ≥ 2`
+and let `F` be an Eulerian set of arcs without loops on `Fin n` whose out-degrees satisfy `d_v ≤ n - 2`. Then the
+number of Eulerian circuits of `K_n^* - F` satisfies `ec(K_n^* - F) n^2 = det (n I - L_F) ∏_v (n - 2 - d_v)!`. -/
+theorem numEulerianCircuits_complement_fin {R : Type*} [CommRing R] {n : ℕ} (hn : 2 ≤ n)
+    {F : Finset (Fin n × Fin n)} (hF : ∀ e ∈ F, e.1 ≠ e.2) (hE : IsEulerianArcSet F)
+    (hd : ∀ v, #(univ.filter fun w => (v, w) ∈ F) ≤ n - 2) :
+    ((complementGraph F).numEulerianCircuits : R) * (n : R) ^ 2 =
+      ((n : R) • (1 : Matrix (Fin n) (Fin n) R) - outLaplacian R (arcSetHead F)).det *
+        ∏ v, ((n - 2 - #(univ.filter fun w => (v, w) ∈ F))! : R) := by
+  have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
+  have h := numEulerianCircuits_complement (R := R) hF hE (fun v => by rw [Fintype.card_fin]; have := hd v; omega)
+  simpa using h
+
+end Complement
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.BEST -/
+
+
+/- Begin AlonTarsiOrders.LadderSum -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Ladder values as sums of determinants (Lemma 5.1)
+
+This file proves Lemma 5.1 of the paper "The Alon-Tarsi conjecture at orders 26, 94 and 118": for
+`0 ≤ k ≤ n - 2`,
+`g_n(-k) = (-1)^k ((n-2)!)^n / (n^2 k! (n-2-k)!) · S_n^(k)` with
+`S_n^(k) = ∑_{(σ_1, ..., σ_k)} ∏_i (-1)^c(σ_i) ∏_v λ(d_v) det(n I - L_F)`,
+the sum over the `k`-tuples of pairwise arc-disjoint partial derangements of `Fin n`. Here
+`F = σ_1 ∪ ... ∪ σ_k` is the union of their arc sets, `d_v` the number of `i` moving `v` (the out-degree and the
+in-degree of `v` in `F`), `L_F` the out-degree Laplacian of `F`, `c(σ)` the number of non-trivial cycles and
+`λ(d) = ∏_{i=1}^d 1/(n-1-i)`.
+
+A partial derangement is represented by a permutation `σ` of `Fin n` (its non-trivial cycles), with arc set
+`{(v, σ v) : σ v ≠ v}` (`derangementArcs σ` as arcs of `K_n^*`, `tupleArcSet` for the union as a set of pairs).
+
+## Proof
+
+* `derivative_circuitPolyStar_eval_neg_eq`: `-k` is a simple root of `t (t + 1) ... (t + n - 2)`, so
+  `j_n'(-k) = g_n(-k) (-1)^k k! (n-2-k)!`.
+* `derivative_circuitPolyStar_eval_neg_eq_sum` (in `CircuitDet`) writes `j_n'(-k)` as the signed sum of
+  `ec(K_n^* - F)` over the tuples; `eulerCircuitCount_compl_eq` identifies `ec(K_n^* - F)` with the number of
+  Eulerian circuits of `complementGraph F` of `BEST`, and `numEulerianCircuits_complement_fin` (BEST theorem with
+  Lemma 5.2) gives `ec(K_n^* - F) n^2 = det(n I - L_F) ∏_v (n-2-d_v)!`.
+* Finally `∏_v (n-2-d_v)! = ((n-2)!)^n ∏_v λ(d_v)`.
+
+## Main results
+
+* `ladderPoly_eval_neg_mul_eq_sum`: the integer form
+  `n^2 (-1)^k k! (n-2-k)! g_n(-k) = ∑_σ ∏_i (-1)^c(σ_i) det(n I - L_F) ∏_v (n-2-d_v)!`.
+* `ladderPoly_eval_neg_eq`: Lemma 5.1 over `ℚ`.
+* `ladderPoly_eval_neg_two`: the case `k = 2` as a sum over pairs `(σ, τ)` of arc-disjoint partial derangements.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Polynomial Equiv Matrix
+open scoped Nat
+
+/-! ### The simple root `-k` -/
+
+/-- The derivative of `t (t + 1) ... (t + n - 2)` at the simple root `-k`, `0 ≤ k ≤ n - 2`, as a factorisation
+`(t)_{n-1} = (t + k) Q` with `Q(-k) = (-1)^k k! (n-2-k)!`. -/
+theorem ascPochhammer_eq_mul_of_lt {n k : ℕ} (hk : k + 2 ≤ n) :
+    ∃ Q : ℤ[X], ascPochhammer ℤ (n - 1) = (X + C (k : ℤ)) * Q ∧
+      Q.eval (-(k : ℤ)) = (-1) ^ k * k ! * (n - 2 - k)! := by
+  have h1 := ascPochhammer_mul ℤ k (n - 1 - k)
+  rw [show k + (n - 1 - k) = n - 1 by omega, show n - 1 - k = (n - 2 - k) + 1 by omega,
+    ascPochhammer_succ_left, mul_comp, X_comp, comp_assoc] at h1
+  refine ⟨ascPochhammer ℤ k * (ascPochhammer ℤ (n - 2 - k)).comp ((X + 1).comp (X + (k : ℤ[X]))), ?_, ?_⟩
+  · rw [← h1]
+    simp only [map_natCast]
+    ring
+  · simp only [eval_mul, eval_comp, eval_add, eval_X, eval_one, eval_natCast]
+    rw [ascPochhammer_eval_neg_self, show -(k : ℤ) + k + 1 = 1 by ring, ascPochhammer_eval_one]
+
+/-- **Simple root.** For `0 ≤ k ≤ n - 2`, `j_n'(-k) = g_n(-k) (-1)^k k! (n-2-k)!`, since
+`j_n = t (t + 1) ... (t + n - 2) g_n` and `-k` is a simple root of the first factor. -/
+theorem derivative_circuitPolyStar_eval_neg_eq {n k : ℕ} (hk : k + 2 ≤ n) :
+    (derivative (circuitPolyStar n)).eval (-(k : ℤ)) =
+      (ladderPoly n).eval (-(k : ℤ)) * ((-1) ^ k * k ! * (n - 2 - k)!) := by
+  obtain ⟨Q, hQ, hQe⟩ := ascPochhammer_eq_mul_of_lt hk
+  rw [circuitPolyStar_eq_mul_ladderPoly, hQ, mul_assoc, derivative_mul]
+  simp only [derivative_add, derivative_X, derivative_C, add_zero, one_mul, eval_add, eval_mul, eval_X,
+    eval_C, neg_add_cancel, zero_mul, add_zero, hQe]
+  ring
+
+/-! ### Tuples of pairwise arc-disjoint partial derangements -/
+
+section Tuples
+
+variable {n k : ℕ}
+
+/-- A `k`-tuple `σ` of permutations of `Fin n` (partial derangements, given by their non-trivial cycles) is
+pairwise arc-disjoint if no arc `(v, w)`, `v ≠ w`, is of the form `(v, σ_i v)` for two indices `i ≠ j`. -/
+def IsArcDisjoint (σ : Fin k → Perm (Fin n)) : Prop :=
+  ∀ i j, i ≠ j → ∀ v, σ i v ≠ v → σ i v ≠ σ j v
+
+instance (σ : Fin k → Perm (Fin n)) : Decidable (IsArcDisjoint σ) := by
+  unfold IsArcDisjoint; infer_instance
+
+/-- The union `F` of the arc sets of the `σ_i`, as arcs of `K_n^*`. -/
+def tupleArcs (σ : Fin k → Perm (Fin n)) : Finset (StarArc n) :=
+  univ.filter fun e => ∃ i, σ i e.1.1 = e.1.2
+
+/-- The union `F` of the arc sets `{(v, σ_i v) : σ_i v ≠ v}`, as a set of ordered pairs. -/
+def tupleArcSet (σ : Fin k → Perm (Fin n)) : Finset (Fin n × Fin n) :=
+  univ.filter fun e => e.1 ≠ e.2 ∧ ∃ i, σ i e.1 = e.2
+
+/-- `d_v`: the number of indices `i` with `v` in the support of `σ_i`. -/
+def tupleDeg (σ : Fin k → Perm (Fin n)) (v : Fin n) : ℕ :=
+  #(univ.filter fun i => σ i v ≠ v)
+
+theorem mem_tupleArcSet {σ : Fin k → Perm (Fin n)} {e : Fin n × Fin n} :
+    e ∈ tupleArcSet σ ↔ e.1 ≠ e.2 ∧ ∃ i, σ i e.1 = e.2 := by
+  simp [tupleArcSet]
+
+theorem mem_tupleArcs {σ : Fin k → Perm (Fin n)} {e : StarArc n} :
+    e ∈ tupleArcs σ ↔ ∃ i, σ i e.1.1 = e.1.2 := by
+  simp [tupleArcs]
+
+/-- A tuple partitions the arc set `F` iff it is pairwise arc-disjoint with union `F`. -/
+theorem isArcPartition_iff {F : Finset (StarArc n)} {σ : Fin k → Perm (Fin n)} :
+    IsArcPartition F σ ↔ IsArcDisjoint σ ∧ F = tupleArcs σ := by
+  constructor
+  · intro h
+    have hle : ∀ e : StarArc n, #(univ.filter fun c => σ c e.1.1 = e.1.2) ≤ 1 := fun e => by
+      rw [h e]; split_ifs <;> omega
+    refine ⟨fun i j hij v hv heq => ?_, ?_⟩
+    · have h1 : #(univ.filter fun c => σ c v = σ i v) ≤ 1 := hle ⟨(v, σ i v), Ne.symm hv⟩
+      have h2 : ({i, j} : Finset (Fin k)) ⊆ univ.filter fun c => σ c v = σ i v := by
+        intro c hc
+        simp only [mem_insert, mem_singleton] at hc
+        rcases hc with rfl | rfl <;> simp [heq]
+      have := card_le_card h2
+      rw [card_pair hij] at this
+      omega
+    · ext e
+      rw [mem_tupleArcs]
+      have he := h e
+      constructor
+      · intro hF
+        simp only [hF, ↓reduceIte] at he
+        obtain ⟨c, hc⟩ := card_pos.1 (by omega : 0 < #(univ.filter fun c => σ c e.1.1 = e.1.2))
+        exact ⟨c, (mem_filter.1 hc).2⟩
+      · rintro ⟨c, hc⟩
+        by_contra hF
+        simp only [hF, ↓reduceIte, card_eq_zero, filter_eq_empty_iff] at he
+        exact he (mem_univ c) hc
+  · rintro ⟨hd, rfl⟩ e
+    split_ifs with he
+    · obtain ⟨c, hc⟩ := mem_tupleArcs.1 he
+      refine card_eq_one.2 ⟨c, ?_⟩
+      ext j
+      simp only [mem_filter, mem_univ, true_and, mem_singleton]
+      constructor
+      · intro hj
+        by_contra hjc
+        have hne : σ c e.1.1 ≠ e.1.1 := by rw [hc]; exact Ne.symm e.2
+        exact hd c j (Ne.symm hjc) _ hne (by rw [hc, hj])
+      · rintro rfl; exact hc
+    · rw [card_eq_zero, filter_eq_empty_iff]
+      intro c _ hc
+      exact he (mem_tupleArcs.2 ⟨c, hc⟩)
+
+/-- Reindexing: a sum over the arc sets `F` and the tuples partitioning `F` is a sum over the pairwise
+arc-disjoint tuples. -/
+theorem sum_arcPartitions_eq_sum {M : Type*} [AddCommMonoid M]
+    (f : Finset (StarArc n) → (Fin k → Perm (Fin n)) → M) :
+    ∑ F : Finset (StarArc n), ∑ σ ∈ arcPartitions F k, f F σ =
+      ∑ σ ∈ univ.filter (fun σ : Fin k → Perm (Fin n) => IsArcDisjoint σ), f (tupleArcs σ) σ := by
+  simp only [arcPartitions, sum_filter]
+  rw [sum_comm]
+  refine sum_congr rfl fun σ _ => ?_
+  simp only [isArcPartition_iff]
+  by_cases hσ : IsArcDisjoint σ
+  · simp [hσ]
+  · simp [hσ]
+
+/-- The out-degree of `v` in `F` is `d_v`. -/
+theorem card_out_tupleArcSet {σ : Fin k → Perm (Fin n)} (hσ : IsArcDisjoint σ) (v : Fin n) :
+    #(univ.filter fun w => (v, w) ∈ tupleArcSet σ) = tupleDeg σ v := by
+  symm
+  refine card_bij (fun i _ => σ i v) (fun i hi => ?_) (fun i hi j hj h => ?_) (fun w hw => ?_)
+  · simp only [mem_filter, mem_univ, true_and, mem_tupleArcSet] at hi ⊢
+    exact ⟨Ne.symm hi, i, rfl⟩
+  · simp only [mem_filter, mem_univ, true_and] at hi
+    by_contra hij
+    exact hσ i j hij v hi h
+  · simp only [mem_filter, mem_univ, true_and, mem_tupleArcSet] at hw
+    obtain ⟨hne, i, hi⟩ := hw
+    exact ⟨i, by simp only [mem_filter, mem_univ, true_and]; rw [hi]; exact Ne.symm hne, hi⟩
+
+/-- The in-degree of `v` in `F` is `d_v`. -/
+theorem card_in_tupleArcSet {σ : Fin k → Perm (Fin n)} (hσ : IsArcDisjoint σ) (v : Fin n) :
+    #(univ.filter fun u => (u, v) ∈ tupleArcSet σ) = tupleDeg σ v := by
+  symm
+  refine card_bij (fun i _ => (σ i).symm v) (fun i hi => ?_) (fun i hi j hj h => ?_) (fun u hu => ?_)
+  · simp only [mem_filter, mem_univ, true_and, mem_tupleArcSet] at hi ⊢
+    refine ⟨fun h => hi ?_, i, by simp⟩
+    conv_lhs => rw [← h]
+    simp
+  · simp only [mem_filter, mem_univ, true_and] at hi
+    by_contra hij
+    have h1 : σ i ((σ i).symm v) = v := by simp
+    have h2 : σ j ((σ i).symm v) = v := by rw [h]; simp
+    have hne : σ i ((σ i).symm v) ≠ (σ i).symm v := by
+      rw [h1]; intro h3; apply hi; conv_lhs => rw [h3]
+      simp
+    exact hσ i j hij _ hne (by rw [h1, h2])
+  · simp only [mem_filter, mem_univ, true_and, mem_tupleArcSet] at hu
+    obtain ⟨hne, i, hi⟩ := hu
+    refine ⟨i, ?_, by rw [← hi]; simp⟩
+    simp only [mem_filter, mem_univ, true_and]
+    intro h
+    apply hne
+    apply (σ i).injective
+    rw [hi, h]
+
+/-- The union of pairwise arc-disjoint partial derangements is Eulerian. -/
+theorem isEulerianArcSet_tupleArcSet {σ : Fin k → Perm (Fin n)} (hσ : IsArcDisjoint σ) :
+    IsEulerianArcSet (tupleArcSet σ) := fun v => by
+  rw [card_out_tupleArcSet hσ, card_in_tupleArcSet hσ]
+
+/-- `d_v ≤ k`. -/
+theorem tupleDeg_le (σ : Fin k → Perm (Fin n)) (v : Fin n) : tupleDeg σ v ≤ k :=
+  (card_filter_le _ _).trans (by simp)
+
+/-- The number of arcs of a partial derangement is the size of its support. -/
+theorem card_derangementArcs (σ : Perm (Fin n)) : #(derangementArcs σ) = #σ.support := by
+  refine card_bij (fun e _ => e.1.1) (fun e he => ?_) (fun e he e' he' h => ?_) (fun v hv => ?_)
+  · rw [mem_derangementArcs] at he
+    rw [Perm.mem_support, he]
+    exact Ne.symm e.2
+  · rw [mem_derangementArcs] at he he'
+    apply Subtype.ext
+    apply Prod.ext h
+    rw [← he, ← he', h]
+  · rw [Perm.mem_support] at hv
+    exact ⟨⟨(v, σ v), Ne.symm hv⟩, by simp, rfl⟩
+
+/-- `sgn(σ) (-1)^|σ| = (-1)^c(σ)`, with `|σ|` the number of arcs and `c(σ)` the number of non-trivial cycles. -/
+theorem sign_mul_neg_one_pow_card_derangementArcs (σ : Perm (Fin n)) :
+    (Perm.sign σ : ℤ) * (-1) ^ #(derangementArcs σ) = (-1) ^ σ.cycleType.card := by
+  rw [card_derangementArcs, Perm.sign_of_cycleType, ← Perm.sum_cycleType]
+  push_cast
+  rw [← pow_add, show σ.cycleType.sum + σ.cycleType.card + σ.cycleType.sum =
+    σ.cycleType.card + 2 * σ.cycleType.sum by ring, pow_add, pow_mul]
+  simp
+
+end Tuples
+
+/-! ### Eulerian circuits of the complement -/
+
+/-- **Bridge.** The number `ec(K_n^* - F)` of `CircuitDet` (transition systems with one closed trail of the
+subdigraph of `K_n^*` with arc set `Fᶜ`) equals the number of Eulerian circuits of `complementGraph F'` of `BEST`,
+where `F'` is the same arc set written as a set of ordered pairs. -/
+theorem eulerCircuitCount_compl_eq {n : ℕ} {F : Finset (StarArc n)} {F' : Finset (Fin n × Fin n)}
+    (hF : ∀ e : StarArc n, e ∈ F ↔ e.1 ∈ F') :
+    eulerCircuitCount Fᶜ = (complementGraph F').numEulerianCircuits := by
+  have hc : ∀ e : Fin n × Fin n, e ∈ completeArcs (Fin n) \ F' ↔ e.1 ≠ e.2 ∧ e ∉ F' := fun e => by
+    simp [completeArcs]
+  let ε : {e // e ∈ Fᶜ} ≃ {e : Fin n × Fin n // e ∈ completeArcs (Fin n) \ F'} :=
+    { toFun := fun e => ⟨e.1.1, (hc _).2 ⟨e.1.2, fun h => (mem_compl.1 e.2) ((hF _).2 h)⟩⟩
+      invFun := fun x => ⟨⟨x.1, ((hc _).1 x.2).1⟩, mem_compl.2 fun h => ((hc _).1 x.2).2 ((hF _).1 h)⟩
+      left_inv := fun e => rfl
+      right_inv := fun x => rfl }
+  have h := Multidigraph.circuitPoly_congr (G := subStar n Fᶜ) (G' := complementGraph F')
+    Function.injective_id ε (fun _ => rfl) (fun _ => rfl)
+  apply Nat.cast_injective (R := ℤ)
+  rw [Multidigraph.numEulerianCircuits_eq_coeff, h, ← Multidigraph.numEulerianCircuits_eq_coeff]
+  rfl
+
+/-! ### Lemma 5.1 -/
+
+section Lemma51
+
+variable {n k : ℕ}
+
+/-- **Lemma 5.1, integer form.** For `0 ≤ k ≤ n - 2`,
+`n^2 (-1)^k k! (n-2-k)! g_n(-k) = ∑_σ ∏_i (-1)^c(σ_i) det(n I - L_F) ∏_v (n-2-d_v)!`,
+the sum over the `k`-tuples `σ` of pairwise arc-disjoint partial derangements of `Fin n`, with `F` the union of
+their arc sets, `L_F` its out-degree Laplacian and `d_v` the number of `σ_i` moving `v`. -/
+theorem ladderPoly_eval_neg_mul_eq_sum (hk : k + 2 ≤ n) :
+    (n : ℤ) ^ 2 * ((-1) ^ k * k ! * (n - 2 - k)!) * (ladderPoly n).eval (-(k : ℤ)) =
+      ∑ σ ∈ univ.filter (fun σ : Fin k → Perm (Fin n) => IsArcDisjoint σ),
+        (∏ i, (-1 : ℤ) ^ (σ i).cycleType.card) *
+          ((n : ℤ) • (1 : Matrix (Fin n) (Fin n) ℤ) - outLaplacian ℤ (arcSetHead (tupleArcSet σ))).det *
+          ∏ v, ((n - 2 - tupleDeg σ v)! : ℤ) := by
+  rw [mul_assoc, mul_comm _ ((ladderPoly n).eval _), ← derivative_circuitPolyStar_eval_neg_eq hk,
+    derivative_circuitPolyStar_eval_neg_eq_sum,
+    sum_arcPartitions_eq_sum (f := fun F σ => (∏ c, (Perm.sign (σ c) : ℤ) * (-1) ^ #(derangementArcs (σ c))) *
+      (eulerCircuitCount Fᶜ : ℤ)), mul_sum]
+  refine sum_congr rfl fun σ hσ => ?_
+  have hσ' : IsArcDisjoint σ := (mem_filter.1 hσ).2
+  rw [eulerCircuitCount_compl_eq (F' := tupleArcSet σ) (fun e => by
+    rw [mem_tupleArcs, mem_tupleArcSet]; exact ⟨fun h => ⟨e.2, h⟩, fun h => h.2⟩)]
+  have hB := numEulerianCircuits_complement_fin (R := ℤ) (by omega) (F := tupleArcSet σ)
+    (fun e he => (mem_tupleArcSet.1 he).1) (isEulerianArcSet_tupleArcSet hσ')
+    (fun v => by
+      classical
+      convert (tupleDeg_le σ v).trans (by omega : k ≤ n - 2) using 2
+      convert card_out_tupleArcSet hσ' v)
+  have hd : ∀ v, #(univ.filter fun w => (v, w) ∈ tupleArcSet σ) = tupleDeg σ v := card_out_tupleArcSet hσ'
+  simp only [sign_mul_neg_one_pow_card_derangementArcs]
+  rw [mul_comm ((n : ℤ) ^ 2), mul_assoc, hB]
+  simp only [hd]
+  ring
+
+/-- `λ(d) = ∏_{i=1}^d 1/(n-1-i)`: `λ(0) = 1`, `λ(1) = 1/(n-2)`, `λ(2) = 1/((n-2)(n-3))`. -/
+noncomputable def ladderLambda (n d : ℕ) : ℚ :=
+  ∏ i ∈ Icc 1 d, 1 / ((n : ℚ) - 1 - i)
+
+/-- `(n-2-d)! = (n-2)! λ(d)` for `d ≤ n - 2`. -/
+theorem factorial_eq_mul_ladderLambda {d : ℕ} (hd : d + 2 ≤ n) :
+    ((n - 2 - d)! : ℚ) = (n - 2)! * ladderLambda n d := by
+  induction d with
+  | zero => simp [ladderLambda]
+  | succ d ih =>
+    have ih := ih (by omega)
+    rw [ladderLambda, prod_Icc_succ_top (by omega), ← ladderLambda, ← mul_assoc, ← ih,
+      show n - 2 - d = (n - 2 - (d + 1)) + 1 by omega, Nat.factorial_succ]
+    have hne : ((n - 2 - (d + 1) : ℕ) : ℚ) + 1 ≠ 0 := by positivity
+    have hcast : (n : ℚ) - 1 - ((d + 1 : ℕ) : ℚ) = ((n - 2 - (d + 1) : ℕ) : ℚ) + 1 := by
+      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring
+    rw [hcast]
+    push_cast
+    field_simp
+
+/-- The determinant `det(n I - L_F)` computed over `ℤ` and over `ℚ`. -/
+theorem cast_det_smul_one_sub_outLaplacian (F : Finset (Fin n × Fin n)) :
+    ((((n : ℤ) • (1 : Matrix (Fin n) (Fin n) ℤ) - outLaplacian ℤ (arcSetHead F)).det : ℤ) : ℚ) =
+      ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) - outLaplacian ℚ (arcSetHead F)).det := by
+  rw [show ∀ x : ℤ, (x : ℚ) = Int.castRingHom ℚ x from fun _ => rfl, RingHom.map_det]
+  congr 1
+  ext v w
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, outLaplacian, adjMatrix, Matrix.sub_apply,
+    Matrix.smul_apply, Matrix.one_apply, Matrix.diagonal_apply, Matrix.of_apply]
+  split_ifs <;> simp
+
+/-- The sum `S_n^(k) = ∑_σ ∏_i (-1)^c(σ_i) ∏_v λ(d_v) det(n I - L_F)` of Lemma 5.1, over the `k`-tuples `σ` of
+pairwise arc-disjoint partial derangements of `Fin n`. -/
+noncomputable def ladderSum (n k : ℕ) : ℚ :=
+  ∑ σ ∈ univ.filter (fun σ : Fin k → Perm (Fin n) => IsArcDisjoint σ),
+    (∏ i, (-1 : ℚ) ^ (σ i).cycleType.card) * (∏ v, ladderLambda n (tupleDeg σ v)) *
+      ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) - outLaplacian ℚ (arcSetHead (tupleArcSet σ))).det
+
+/-- **Lemma 5.1.** For `0 ≤ k ≤ n - 2`,
+`g_n(-k) = (-1)^k ((n-2)!)^n / (n^2 k! (n-2-k)!) · S_n^(k)`. -/
+theorem ladderPoly_eval_neg_eq (hk : k + 2 ≤ n) :
+    (((ladderPoly n).eval (-(k : ℤ)) : ℤ) : ℚ) =
+      (-1) ^ k * ((n - 2)! : ℚ) ^ n / ((n : ℚ) ^ 2 * k ! * (n - 2 - k)!) * ladderSum n k := by
+  have h := congrArg (fun x : ℤ => (x : ℚ)) (ladderPoly_eval_neg_mul_eq_sum hk)
+  simp only [Int.cast_mul, Int.cast_pow, Int.cast_natCast, Int.cast_neg, Int.cast_one, Int.cast_sum,
+    Int.cast_prod, cast_det_smul_one_sub_outLaplacian] at h
+  have hsum : ∑ σ ∈ univ.filter (fun σ : Fin k → Perm (Fin n) => IsArcDisjoint σ),
+      (∏ i, (-1 : ℚ) ^ (σ i).cycleType.card) *
+        ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) - outLaplacian ℚ (arcSetHead (tupleArcSet σ))).det *
+        ∏ v, ((n - 2 - tupleDeg σ v)! : ℚ) = ((n - 2)! : ℚ) ^ n * ladderSum n k := by
+    rw [ladderSum, mul_sum]
+    refine sum_congr rfl fun σ _ => ?_
+    rw [prod_congr rfl fun v _ => factorial_eq_mul_ladderLambda (n := n)
+      (by have := tupleDeg_le σ v; omega), prod_mul_distrib,
+      prod_const, card_univ, Fintype.card_fin]
+    ring
+  rw [hsum] at h
+  have hn : (n : ℚ) ≠ 0 := by have : 0 < n := by omega
+                              positivity
+  have hf1 : (k ! : ℚ) ≠ 0 := by positivity
+  have hf2 : ((n - 2 - k)! : ℚ) ≠ 0 := by positivity
+  have hsq : ((-1 : ℚ) ^ k) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; simp
+  field_simp
+  linear_combination (-1 : ℚ) ^ k * h - ((((ladderPoly n).eval (-(k : ℤ)) : ℤ) : ℚ) * (n : ℚ) ^ 2 * k ! *
+    (n - 2 - k)!) * hsq
+
+/-! ### The case `k = 2` as a sum over pairs -/
+
+/-- `λ(d) = ∏_{i=0}^{d-1} 1/(n-2-i)`. -/
+theorem ladderLambda_eq_prod_range (n d : ℕ) :
+    ladderLambda n d = ∏ i ∈ range d, 1 / ((n : ℚ) - 2 - i) := by
+  induction d with
+  | zero => simp [ladderLambda]
+  | succ d ih =>
+    rw [ladderLambda, prod_Icc_succ_top (by omega), ← ladderLambda, ih, prod_range_succ]
+    congr 2
+    push_cast
+    ring
+
+/-- A pair `(σ, τ)` written as a `2`-tuple is arc-disjoint iff no vertex has `σ v = τ v ≠ v`. -/
+theorem isArcDisjoint_fin_two_iff (x : Fin 2 → Perm (Fin n)) :
+    IsArcDisjoint x ↔ ∀ v, x 0 v = x 1 v → x 0 v = v := by
+  constructor
+  · intro h v hv
+    by_contra h0
+    exact h 0 1 (by decide) v h0 hv
+  · intro h i j hij v hi hv
+    fin_cases i <;> fin_cases j
+    · exact hij rfl
+    · exact hi (h v hv)
+    · exact hi (hv.trans (h v hv.symm))
+    · exact hij rfl
+
+/-- **Lemma 5.1 for `k = 2`**, as a sum over pairs `(σ, τ)` of arc-disjoint partial derangements:
+`g_n(-2) = ((n-2)!)^n / (2 n^2 (n-4)!) · S_n` with
+`S_n = ∑_{(σ,τ)} (-1)^(c(σ)+c(τ)) ∏_v λ(d_v) det(n I - L_{σ ∪ τ})`, `d_v = [v ∈ S_σ] + [v ∈ S_τ]` and
+`λ(d) = ∏_{i<d} 1/(n-2-i)`. -/
+theorem ladderPoly_eval_neg_two (hn : 4 ≤ n) :
+    (((ladderPoly n).eval (-2 : ℤ) : ℤ) : ℚ) = ((n - 2)! : ℚ) ^ n / (2 * (n : ℚ) ^ 2 * (n - 4)!) *
+      ∑ σ : Perm (Fin n), ∑ τ : Perm (Fin n),
+        if ∀ v, σ v = τ v → σ v = v then
+          (-1) ^ (σ.cycleType.card + τ.cycleType.card) *
+            (∏ v, ∏ i ∈ range ((if v ∈ σ.support then 1 else 0) + (if v ∈ τ.support then 1 else 0)),
+              1 / ((n : ℚ) - 2 - i)) *
+            ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) - outLaplacian ℚ (arcSetHead
+              (univ.filter (fun e : Fin n × Fin n => e.1 ≠ e.2 ∧ σ e.1 = e.2) ∪
+                univ.filter (fun e : Fin n × Fin n => e.1 ≠ e.2 ∧ τ e.1 = e.2)))).det
+        else 0 := by
+  have h := ladderPoly_eval_neg_eq (n := n) (k := 2) (by omega)
+  rw [show n - 2 - 2 = n - 4 by omega] at h
+  push_cast at h
+  rw [h, ladderSum, sum_filter, ← Fintype.sum_prod_type']
+  congr 1
+  · norm_num
+    ring
+  refine Fintype.sum_equiv (piFinTwoEquiv fun _ => Perm (Fin n)) _ _ fun x => ?_
+  simp only [piFinTwoEquiv_apply]
+  rw [if_congr (isArcDisjoint_fin_two_iff x) rfl rfl]
+  split_ifs with hx
+  · have harcs : tupleArcSet x = univ.filter (fun e : Fin n × Fin n => e.1 ≠ e.2 ∧ x 0 e.1 = e.2) ∪
+        univ.filter (fun e : Fin n × Fin n => e.1 ≠ e.2 ∧ x 1 e.1 = e.2) := by
+      ext e
+      simp only [mem_tupleArcSet, Fin.exists_fin_two, mem_union, mem_filter, mem_univ, true_and]
+      tauto
+    have hdeg : ∀ v, tupleDeg x v = (if v ∈ (x 0).support then 1 else 0) + (if v ∈ (x 1).support then 1 else 0) :=
+      fun v => by
+        simp only [tupleDeg, card_filter, Fin.sum_univ_two, Perm.mem_support]
+    simp only [hdeg, ladderLambda_eq_prod_range, Fin.prod_univ_two, pow_add]
+    rw [harcs]
+    rfl
+  · rfl
+
+end Lemma51
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.LadderSum -/
+
+
+/- Begin AlonTarsiOrders.SignCancellation -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Sign cancellation over partial derangements
+
+This file proves Lemma 5.4 of the paper (sign cancellation) for the vertex weights
+`w₀ v = [v ∉ K]`, `w₁ v = a^{[v ∉ K]}` (the form with general weights `w₀, w₁` stated in the paper is
+`lambdaSumW_arcSet` in `AlonTarsiOrders.ClassificationWeights`; see also `weightedSum_arcSet` below). For an element
+`a` of a commutative ring, a set `K` of vertices and a set `P` of arcs forming vertex-disjoint directed cycles and
+paths (each path with at least one arc),
+`Λ(P, K) = ∑_{σ ⊇ P, K ⊆ S_σ} (-1)^{c(σ)} a^{|S_σ \ K|} = (-1)^{c(P)} a^{|V(P) \ K|} B`,
+with `B` depending only on `m₀ = |V \ (V(P) ∪ K)|`, `m_K = |K \ V(P)|` and the number `q` of paths.
+
+## Representation
+
+* A partial derangement `σ` (a fixed-point-free permutation of a subset `S_σ`) is a permutation
+  `σ : Equiv.Perm V`, with `S_σ = σ.support` and `c(σ) = σ.cycleType.card`.
+* The arc set `P` is given by two lists of lists of vertices: `cycles`, each `[x₀, …, x_k]` with
+  `k ≥ 1` standing for `x₀ → x₁ → ⋯ → x_k → x₀`, and `paths`, each `[x₀, …, x_k]` with `k ≥ 1`
+  standing for `x₀ → ⋯ → x_k`; all vertices are distinct
+  (`(cycles.flatten ++ paths.flatten).Nodup`).
+  `arcSet cycles paths : Finset (V × V)` is the arc set, `c(P) = cycles.length`,
+  `q = paths.length`, `V(P) = vertexSet cycles paths`.
+* `lambdaSum a P K` is `Λ(P, K)` for an arbitrary `P : Finset (V × V)`.
+
+## Proof
+
+Since `sign σ = (-1)^{|S_σ| + c(σ)}`, the summand is `sign σ ∏_v w_v(σ)` with vertex weights
+`w_v = α v` if `σ v = v` and `β v` otherwise (`weightedSum`). Prescribed arcs are contracted one at
+a time: `σ ↦ σ * swap x y` is a bijection from the permutations with `σ x = y` to those fixing
+`y`, changing the sign (`weightedSum_contract`). This removes all cycles and paths at the cost of
+explicit factors and modified vertex weights (`weightedSum_cycles`, `weightedSum_paths`). Without
+prescribed arcs, expanding `∏_v (β v + (α v - β v) [σ v = v])` and using that the signs of the
+permutations of a set with at least two elements cancel gives the determinant-type formula
+`∏_v d v + ∑_u β u ∏_{v ≠ u} d v`, `d = α - β` (`weightedSum_true`). Evaluating it gives `B`.
+
+## Main results
+
+* `AlonTarsiOrders.lambdaSum_arcSet`: Lemma 5.4 for the weights above.
+* `AlonTarsiOrders.weightedSum_arcSet`: the same for arbitrary vertex weights.
+* `AlonTarsiOrders.lambdaSum_empty`: the case `P = ∅`.
+* `AlonTarsiOrders.lambdaSum_eq_zero_of_out`, `AlonTarsiOrders.lambdaSum_eq_zero_of_in`:
+  `Λ(P, K) = 0` if some vertex has out-degree or in-degree at least `2` in `P`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+/-- The weight of a vertex `v` under a permutation `σ`: `α v` if `σ` fixes `v`, `β v` otherwise. -/
+def vertexWeight (α β : V → R) (σ : Perm V) (v : V) : R :=
+  if σ v = v then α v else β v
+
+open Classical in
+/-- The signed weighted sum `∑ sign σ ∏_v vertexWeight α β σ v` over the permutations
+satisfying `C`. -/
+noncomputable def weightedSum (α β : V → R) (C : Perm V → Prop) : R :=
+  ∑ σ : Perm V, if C σ then ((Perm.sign σ : ℤ) : R) * ∏ v, vertexWeight α β σ v else 0
+
+/-- The signs of the permutations fixing every vertex outside `t` sum to `1` if `t` has at most one
+element and to `0` otherwise. -/
+theorem sum_sign_fixing (t : Finset V) :
+    (∑ σ : Perm V, if (∀ v ∈ univ \ t, σ v = v) then ((Perm.sign σ : ℤ) : R) else 0) =
+      if t.card ≤ 1 then 1 else 0 := by
+  split_ifs with ht
+  · rw [Finset.sum_eq_single (1 : Perm V)]
+    · simp
+    · intro σ _ hσ
+      refine ite_eq_right_iff.mpr fun hfix => (hσ ?_).elim
+      ext w
+      by_contra hw
+      have hw' : σ w ≠ w := hw
+      have hwt : w ∈ t := by
+        by_contra h
+        exact hw' (hfix w (by simp [h]))
+      have hσwt : σ w ∈ t := by
+        by_contra h
+        exact hw' (σ.injective (hfix (σ w) (by simp [h])))
+      exact hw' (Finset.card_le_one.mp ht _ hσwt _ hwt)
+    · simp
+  · obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (show 1 < t.card by omega)
+    refine Finset.sum_involution (fun σ _ => σ * swap a b) ?_ ?_ (by simp) ?_
+    · intro σ _
+      have hiff : (∀ v ∈ univ \ t, (σ * swap a b) v = v) ↔ ∀ v ∈ univ \ t, σ v = v := by
+        refine forall₂_congr fun v hv => ?_
+        have hva : v ≠ a := by rintro rfl; simp [ha] at hv
+        have hvb : v ≠ b := by rintro rfl; simp [hb] at hv
+        simp [swap_apply_of_ne_of_ne hva hvb]
+      by_cases h : ∀ v ∈ univ \ t, σ v = v
+      · rw [ite_eq_left h, ite_eq_left (hiff.mpr h)]
+        simp [Perm.sign_mul, Perm.sign_swap hab]
+      · rw [ite_eq_right h, ite_eq_right (mt hiff.mp h)]
+        simp
+    · intro σ _ _ h
+      have : swap a b = 1 := by simpa using h
+      exact hab (swap_eq_one_iff.mp this)
+    · intro σ _
+      simp [mul_assoc]
+
+/-- A sum over the subsets with at most one element. -/
+theorem sum_powerset_card_le_one (g : Finset V → R) :
+    (∑ t ∈ (univ : Finset V).powerset, if t.card ≤ 1 then g t else 0) = g ∅ + ∑ u, g {u} := by
+  rw [← Finset.sum_filter]
+  have hT : (univ : Finset V).powerset.filter (fun t => t.card ≤ 1) =
+      insert ∅ ((univ : Finset V).image singleton) := by
+    ext t
+    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_univ, true_and,
+      Finset.mem_insert, Finset.mem_image]
+    constructor
+    · intro h
+      rcases Nat.le_one_iff_eq_zero_or_eq_one.mp h with h0 | h1
+      · exact Or.inl (Finset.card_eq_zero.mp h0)
+      · obtain ⟨u, rfl⟩ := Finset.card_eq_one.mp h1
+        exact Or.inr ⟨u, Finset.mem_univ u, rfl⟩
+    · rintro (rfl | ⟨u, -, rfl⟩) <;> simp
+  rw [hT, Finset.sum_insert (by simp),
+    Finset.sum_image (fun _ _ _ _ h => Finset.singleton_injective h)]
+
+/-- **Determinant form of the case without prescribed arcs.** With `d v = α v - β v`,
+`∑_σ sign σ ∏_v vertexWeight α β σ v = ∏_v d v + ∑_u β u ∏_{v ≠ u} d v`. -/
+theorem weightedSum_true (α β : V → R) :
+    weightedSum α β (fun _ => True) =
+      ∏ v, (α v - β v) + ∑ u, β u * ∏ v ∈ univ.erase u, (α v - β v) := by
+  classical
+  have hw : ∀ σ : Perm V, ∏ v, vertexWeight α β σ v =
+      ∑ t ∈ (univ : Finset V).powerset, (∏ v ∈ t, β v) *
+        (if ∀ v ∈ univ \ t, σ v = v then ∏ v ∈ univ \ t, (α v - β v) else 0) := by
+    intro σ
+    have : ∀ v, vertexWeight α β σ v = β v + (if σ v = v then α v - β v else 0) := by
+      intro v; unfold vertexWeight; split_ifs <;> ring
+    simp_rw [this, Finset.prod_add, Finset.prod_ite_zero]
+    exact Finset.sum_congr rfl fun t _ => by congr!
+  unfold weightedSum
+  simp only [ite_true]
+  simp_rw [hw, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  have key : ∀ t ∈ (univ : Finset V).powerset,
+      (∑ σ : Perm V, ((Perm.sign σ : ℤ) : R) * ((∏ v ∈ t, β v) *
+        (if ∀ v ∈ univ \ t, σ v = v then ∏ v ∈ univ \ t, (α v - β v) else 0))) =
+      if t.card ≤ 1 then (∏ v ∈ t, β v) * (∏ v ∈ univ \ t, (α v - β v)) else 0 := by
+    intro t _
+    have h1 := sum_sign_fixing (R := R) t
+    have h2 : (if t.card ≤ 1 then (∏ v ∈ t, β v) * (∏ v ∈ univ \ t, (α v - β v)) else 0) =
+        (∏ v ∈ t, β v) * (∏ v ∈ univ \ t, (α v - β v)) * (if t.card ≤ 1 then 1 else 0) := by
+      split_ifs <;> ring
+    rw [h2, ← h1, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    split_ifs <;> ring
+  rw [Finset.sum_congr rfl key, sum_powerset_card_le_one]
+  simp [Finset.sdiff_singleton_eq_erase]
+
+/-- `weightedSum` only depends on the condition up to equivalence. -/
+theorem weightedSum_congr (α β : V → R) {C D : Perm V → Prop} (h : ∀ σ, C σ ↔ D σ) :
+    weightedSum α β C = weightedSum α β D := by
+  have : C = D := funext fun σ => propext (h σ)
+  rw [this]
+
+omit [Fintype V] in
+/-- Changing the weights of one vertex `x` to `a` (fixed) and `b` (moved). -/
+theorem prod_vertexWeight_update (α β : V → R) (σ : Perm V) {x : V} (a b : R) {s : Finset V}
+    (hx : x ∈ s) :
+    ∏ v ∈ s, vertexWeight (Function.update α x a) (Function.update β x b) σ v =
+      (if σ x = x then a else b) * ∏ v ∈ s.erase x, vertexWeight α β σ v := by
+  rw [← Finset.mul_prod_erase s _ hx]
+  congr 1
+  · simp [vertexWeight]
+  · refine Finset.prod_congr rfl fun v hv => ?_
+    have hvx : v ≠ x := Finset.ne_of_mem_erase hv
+    simp [vertexWeight, Function.update_of_ne hvx]
+
+/-- A prescribed fixed point `x` contributes the factor `α x`. -/
+theorem weightedSum_fix (α β : V → R) (C : Perm V → Prop) (x : V) :
+    weightedSum α β (fun σ => σ x = x ∧ C σ) =
+      α x * weightedSum (Function.update α x 1) (Function.update β x 0) C := by
+  unfold weightedSum
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [prod_vertexWeight_update α β σ 1 0 (Finset.mem_univ x)]
+  by_cases hx : σ x = x
+  · by_cases hC : C σ
+    · rw [ite_eq_left ⟨hx, hC⟩, ite_eq_left hC, ← Finset.mul_prod_erase _ _ (Finset.mem_univ x)]
+      simp only [vertexWeight, hx, ite_true]
+      ring
+    · rw [ite_eq_right (fun h => hC h.2), ite_eq_right hC, mul_zero]
+  · rw [ite_eq_right (fun h => hx h.1)]
+    split_ifs <;> simp
+
+/-- A vertex that every admissible permutation moves contributes the factor `β x`. -/
+theorem weightedSum_moved (α β : V → R) (C : Perm V → Prop) (x : V)
+    (hC : ∀ σ, C σ → σ x ≠ x) :
+    weightedSum α β C =
+      β x * weightedSum (Function.update α x 1) (Function.update β x 1) C := by
+  unfold weightedSum
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [prod_vertexWeight_update α β σ 1 1 (Finset.mem_univ x)]
+  by_cases h : C σ
+  · rw [ite_eq_left h, ite_eq_left h, ← Finset.mul_prod_erase _ _ (Finset.mem_univ x)]
+    simp only [vertexWeight, hC σ h, ite_false, ite_self]
+    ring
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
+
+/-- **Contraction of an arc.** The permutations `σ` with `σ x = y` correspond to the permutations
+`τ = σ * swap x y` fixing `y`; the sign changes, `x` and `y` are moved by `σ`. -/
+theorem weightedSum_contract (α β : V → R) (C : Perm V → Prop) {x y : V} (hxy : x ≠ y) :
+    weightedSum α β (fun σ => σ x = y ∧ C σ) =
+      -(β x * β y) * weightedSum (Function.update (Function.update α x 1) y 1)
+        (Function.update (Function.update β x 1) y 0) (fun τ => C (τ * swap x y)) := by
+  unfold weightedSum
+  rw [← Equiv.sum_comp (Equiv.mulRight (swap x y)), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  have hτx : (τ * swap x y) x = τ y := by simp
+  rw [prod_vertexWeight_update _ _ τ 1 0 (Finset.mem_univ y),
+    prod_vertexWeight_update α β τ 1 1 (Finset.mem_erase.mpr ⟨hxy, Finset.mem_univ x⟩)]
+  simp only [ite_self, one_mul]
+  split_ifs with h1 hC hy hy
+  · simp only [coe_mulRight] at h1
+    have hy : τ y = y := hτx.symm.trans h1.1
+    have hτxy : τ x ≠ y := fun h => hxy (τ.injective (h.trans hy.symm))
+    simp only [coe_mulRight]
+    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ y),
+      ← Finset.mul_prod_erase _ _ (Finset.mem_erase.mpr ⟨hxy, Finset.mem_univ x⟩)]
+    have hrest : ∏ v ∈ (univ.erase y).erase x, vertexWeight α β (τ * swap x y) v =
+        ∏ v ∈ (univ.erase y).erase x, vertexWeight α β τ v := by
+      refine Finset.prod_congr rfl fun v hv => ?_
+      have hvx : v ≠ x := Finset.ne_of_mem_erase hv
+      have hvy : v ≠ y := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hv)
+      simp [vertexWeight, swap_apply_of_ne_of_ne hvx hvy]
+    rw [hrest]
+    have hwy : vertexWeight α β (τ * swap x y) y = β y := by
+      simp [vertexWeight, hτxy]
+    have hwx : vertexWeight α β (τ * swap x y) x = β x := by
+      simp only [vertexWeight, hτx, hy, ite_eq_right hxy.symm]
+    rw [hwy, hwx, Perm.sign_mul, Perm.sign_swap hxy]
+    push_cast
+    ring
+  · simp only [coe_mulRight] at h1
+    exact absurd (hτx.symm.trans h1.1) hy
+  · simp only [coe_mulRight] at h1
+    exact absurd h1.2 hC
+  · simp only [coe_mulRight] at h1
+    exact absurd ⟨hτx.trans ‹τ y = y›, hy⟩ h1
+  · simp
+  · simp
+
+/-- `ChainTo σ [x₀, …, x_k] e` says that `σ` maps `x₀ ↦ x₁ ↦ ⋯ ↦ x_k ↦ e`. -/
+def ChainTo (σ : Perm V) : List V → V → Prop
+  | [], _ => True
+  | x :: t, e => σ x = t.headD e ∧ ChainTo σ t e
+
+omit [Fintype V] [DecidableEq V] in
+/-- `ChainTo σ l e` only depends on the values of `σ` on `l`. -/
+theorem chainTo_congr {σ τ : Perm V} {l : List V} (e : V) (h : ∀ w ∈ l, σ w = τ w) :
+    ChainTo σ l e ↔ ChainTo τ l e := by
+  induction l with
+  | nil => simp [ChainTo]
+  | cons x t ih =>
+    simp only [ChainTo]
+    rw [h x (by simp), ih (fun w hw => h w (by simp [hw]))]
+
+omit [Fintype V] in
+/-- Contracting the first arc `x → y` of a chain. -/
+theorem chainTo_swap {τ : Perm V} {x y : V} {t : List V} (e : V) (hx : x ∉ t) (hy : y ∉ t) :
+    ChainTo (τ * swap x y) (y :: t) e ↔ ChainTo τ (x :: t) e := by
+  simp only [ChainTo]
+  rw [chainTo_congr e (σ := τ * swap x y) (τ := τ) (fun w hw => by
+    have hwx : w ≠ x := fun h => hx (h ▸ hw)
+    have hwy : w ≠ y := fun h => hy (h ▸ hw)
+    simp [swap_apply_of_ne_of_ne hwx hwy])]
+  simp
+
+/-- Contracting the arcs `x → y` of a chain one by one, with `x` of weight `1`. -/
+theorem weightedSum_chain_tail (x e : V) (t : List V) (α β : V → R) (C : Perm V → Prop)
+    (hα : α x = 1) (hβ : β x = 1) (hxt : x ∉ t) (hnd : t.Nodup)
+    (hC : ∀ σ, ∀ y ∈ t, (C (σ * swap x y) ↔ C σ)) :
+    weightedSum α β (fun σ => ChainTo σ (x :: t) e ∧ C σ) =
+      (-1) ^ t.length * (t.map β).prod *
+        weightedSum (fun v => if v ∈ t then 1 else α v) (fun v => if v ∈ t then 0 else β v)
+          (fun σ => σ x = e ∧ C σ) := by
+  induction t generalizing α β with
+  | nil =>
+    simp only [List.length_nil, pow_zero, List.map_nil, List.prod_nil, one_mul, List.not_mem_nil,
+      ite_false]
+    exact weightedSum_congr _ _ (fun σ => by simp [ChainTo])
+  | cons y t ih =>
+    have hxy : x ≠ y := fun h => hxt (h ▸ List.mem_cons_self)
+    have hxt' : x ∉ t := fun h => hxt (List.mem_cons_of_mem _ h)
+    have hyt : y ∉ t := (List.nodup_cons.mp hnd).1
+    have hnd' : t.Nodup := (List.nodup_cons.mp hnd).2
+    rw [weightedSum_congr α β (D := fun σ => σ x = y ∧ (ChainTo σ (y :: t) e ∧ C σ))
+      (fun σ => by simp [ChainTo, and_assoc]), weightedSum_contract _ _ _ hxy,
+      weightedSum_congr _ _ (D := fun τ => ChainTo τ (x :: t) e ∧ C τ)
+        (fun τ => by rw [chainTo_swap e hxt' hyt, hC τ y List.mem_cons_self]),
+      ih _ _ (by simp [hxy]) (by simp [hxy]) hxt' hnd'
+        (fun σ z hz => hC σ z (List.mem_cons_of_mem _ hz))]
+    have hmap : t.map (Function.update (Function.update β x 1) y 0) = t.map β :=
+      List.map_congr_left (fun v hv => by
+        rw [Function.update_of_ne (by rintro rfl; exact hyt hv),
+          Function.update_of_ne (by rintro rfl; exact hxt' hv)])
+    have hA : (fun v => if v ∈ t then 1 else Function.update (Function.update α x 1) y 1 v) =
+        (fun v => if v ∈ y :: t then 1 else α v) := by
+      funext v
+      by_cases hvy : v = y
+      · subst hvy; simp
+      · by_cases hvx : v = x
+        · subst hvx; simp [hxt', hα, hvy]
+        · simp [hvy, hvx]
+    have hB : (fun v => if v ∈ t then 0 else Function.update (Function.update β x 1) y 0 v) =
+        (fun v => if v ∈ y :: t then 0 else β v) := by
+      funext v
+      by_cases hvy : v = y
+      · subst hvy; simp
+      · by_cases hvx : v = x
+        · subst hvx; simp [hxt', hβ, hvy]
+        · simp [hvy, hvx]
+    rw [hmap, hA, hB, hβ]
+    simp only [List.length_cons, List.map_cons, List.prod_cons, pow_succ]
+    ring
+
+omit [Fintype V] in
+/-- A condition not depending on the values on `L` is invariant under swaps inside `L`. -/
+theorem swap_invariant_of_congr (L : List V) (C : Perm V → Prop)
+    (hC : ∀ σ τ : Perm V, (∀ v, v ∉ L → σ v = τ v) → (C σ ↔ C τ)) {u w : V} (hu : u ∈ L)
+    (hw : w ∈ L) (σ : Perm V) : C (σ * swap u w) ↔ C σ :=
+  hC _ _ fun v hv => by
+    have hvu : v ≠ u := by rintro rfl; exact hv hu
+    have hvw : v ≠ w := by rintro rfl; exact hv hw
+    simp [swap_apply_of_ne_of_ne hvu hvw]
+
+/-- **Removing a prescribed cycle** `x → x₁ → ⋯ → x_k → x` (`t = [x₁, …, x_k]` nonempty). -/
+theorem weightedSum_cycle (x : V) (t : List V) (α β : V → R) (C : Perm V → Prop) (ht : t ≠ [])
+    (hnd : (x :: t).Nodup)
+    (hC : ∀ σ τ : Perm V, (∀ v, v ∉ x :: t → σ v = τ v) → (C σ ↔ C τ)) :
+    weightedSum α β (fun σ => ChainTo σ (x :: t) x ∧ C σ) =
+      (-1) ^ t.length * ((x :: t).map β).prod *
+        weightedSum (fun v => if v ∈ x :: t then 1 else α v)
+          (fun v => if v ∈ x :: t then 0 else β v) C := by
+  have hxt : x ∉ t := (List.nodup_cons.mp hnd).1
+  have hnd' : t.Nodup := (List.nodup_cons.mp hnd).2
+  rw [weightedSum_moved α β _ x (fun σ hσ => by
+      obtain ⟨y, t', rfl⟩ := List.exists_cons_of_ne_nil ht
+      have h1 : σ x = y := by simpa [ChainTo] using hσ.1.1
+      rw [h1]
+      rintro rfl
+      exact hxt List.mem_cons_self),
+    weightedSum_chain_tail x x t _ _ C (by simp) (by simp) hxt hnd'
+      (fun σ y hy => swap_invariant_of_congr _ C hC List.mem_cons_self
+        (List.mem_cons_of_mem _ hy) σ),
+    weightedSum_fix]
+  have hmap : t.map (Function.update β x 1) = t.map β :=
+    List.map_congr_left (fun v hv => Function.update_of_ne (by rintro rfl; exact hxt hv) _ _)
+  have hA : Function.update (fun v => if v ∈ t then 1 else Function.update α x 1 v) x 1 =
+      (fun v => if v ∈ x :: t then 1 else α v) := by
+    funext v
+    by_cases hvx : v = x
+    · subst hvx; simp
+    · simp [hvx]
+  have hB : Function.update (fun v => if v ∈ t then 0 else Function.update β x 1 v) x 0 =
+      (fun v => if v ∈ x :: t then 0 else β v) := by
+    funext v
+    by_cases hvx : v = x
+    · subst hvx; simp
+    · simp [hvx]
+  rw [hmap, hA, hB]
+  simp only [hxt, ite_false, Function.update_self, List.map_cons, List.prod_cons]
+  ring
+
+/-- **Removing a prescribed path** `x → x₁ → ⋯ → x_k → e` (`t = [x₁, …, x_k]`, possibly empty). The
+first vertex `x` keeps weight `1` whether fixed or moved; all other vertices of the path become
+forced fixed points of weight `1`. -/
+theorem weightedSum_path (x e : V) (t : List V) (α β : V → R) (C : Perm V → Prop)
+    (hnd : (x :: t).Nodup) (he : e ∉ x :: t)
+    (hC : ∀ σ τ : Perm V, (∀ v, v ∉ e :: x :: t → σ v = τ v) → (C σ ↔ C τ)) :
+    weightedSum α β (fun σ => ChainTo σ (x :: t) e ∧ C σ) =
+      -((-1) ^ t.length * ((x :: t).map β).prod * β e) *
+        weightedSum (fun v => if v ∈ e :: x :: t then 1 else α v)
+          (fun v => if v = x then 1 else if v ∈ e :: t then 0 else β v) C := by
+  have hxt : x ∉ t := (List.nodup_cons.mp hnd).1
+  have hnd' : t.Nodup := (List.nodup_cons.mp hnd).2
+  have hex : e ≠ x := fun h => he (h ▸ List.mem_cons_self)
+  have het : e ∉ t := fun h => he (List.mem_cons_of_mem _ h)
+  rw [weightedSum_moved α β _ x (fun σ hσ => by
+      have h1 : σ x = t.headD e := hσ.1.1
+      rw [h1]
+      cases t with
+      | nil => exact hex
+      | cons y t' =>
+        rintro h
+        exact hxt (by simp [← h])),
+    weightedSum_chain_tail x e t _ _ C (by simp) (by simp) hxt hnd'
+      (fun σ y hy => swap_invariant_of_congr _ C hC (by simp)
+        (by simp [hy]) σ),
+    weightedSum_contract _ _ _ hex.symm,
+    weightedSum_congr _ _ (D := C) (fun τ => swap_invariant_of_congr _ C hC (by simp)
+        (by simp) τ)]
+  have hmap : t.map (Function.update β x 1) = t.map β :=
+    List.map_congr_left (fun v hv => Function.update_of_ne (by rintro rfl; exact hxt hv) _ _)
+  have hA : Function.update (Function.update
+      (fun v => if v ∈ t then 1 else Function.update α x 1 v) x 1) e 1 =
+      (fun v => if v ∈ e :: x :: t then 1 else α v) := by
+    funext v
+    by_cases hve : v = e
+    · subst hve; simp
+    · by_cases hvx : v = x
+      · subst hvx; simp [Function.update_of_ne hve]
+      · simp [hve, hvx]
+  have hB : Function.update (Function.update
+      (fun v => if v ∈ t then 0 else Function.update β x 1 v) x 1) e 0 =
+      (fun v => if v = x then 1 else if v ∈ e :: t then 0 else β v) := by
+    funext v
+    by_cases hve : v = e
+    · subst hve; simp [hex]
+    · by_cases hvx : v = x
+      · subst hvx; simp [Function.update_of_ne hve]
+      · simp [hve, hvx]
+  rw [hmap, hA, hB]
+  simp only [hxt, het, ite_false, Function.update_self, Function.update_of_ne hex,
+    List.map_cons, List.prod_cons]
+  ring
+
+/-! ### Paths and cycles given as lists -/
+
+/-- The arcs `(x₀, x₁), (x₁, x₂), …, (x_{k-1}, x_k)` of the path `[x₀, …, x_k]`. -/
+def pathArcs : List V → List (V × V)
+  | x :: y :: t => (x, y) :: pathArcs (y :: t)
+  | _ => []
+
+/-- The arcs `(x₀, x₁), …, (x_{k-1}, x_k), (x_k, x₀)` of the cycle `[x₀, …, x_k]`. -/
+def cycleArcs : List V → List (V × V)
+  | [] => []
+  | x :: t => pathArcs (x :: t ++ [x])
+
+omit [DecidableEq V] [Fintype V] in
+theorem chainTo_iff_pathArcs (σ : Perm V) (e : V) (t : List V) (x : V) :
+    ChainTo σ (x :: t) e ↔ ∀ p ∈ pathArcs (x :: t ++ [e]), σ p.1 = p.2 := by
+  induction t generalizing x with
+  | nil => simp [ChainTo, pathArcs]
+  | cons y t ih =>
+    have h : pathArcs (x :: y :: t ++ [e]) = (x, y) :: pathArcs (y :: t ++ [e]) := rfl
+    rw [h]
+    simp only [List.mem_cons, forall_eq_or_imp]
+    rw [← ih y]
+    simp [ChainTo]
+
+omit [DecidableEq V] [Fintype V] in
+theorem mem_of_mem_pathArcs {l : List V} {p : V × V} (h : p ∈ pathArcs l) : p.1 ∈ l := by
+  induction l with
+  | nil => simp [pathArcs] at h
+  | cons x t ih =>
+    cases t with
+    | nil => simp [pathArcs] at h
+    | cons y t =>
+      simp only [pathArcs, List.mem_cons] at h
+      rcases h with rfl | h
+      · simp
+      · exact List.mem_cons_of_mem _ (ih h)
+
+omit [DecidableEq V] [Fintype V] in
+theorem mem_of_mem_cycleArcs {l : List V} {p : V × V} (h : p ∈ cycleArcs l) : p.1 ∈ l := by
+  cases l with
+  | nil => simp [cycleArcs] at h
+  | cons x t =>
+    have := mem_of_mem_pathArcs h
+    simp only [List.cons_append, List.mem_cons, List.mem_append] at this ⊢
+    tauto
+
+omit [DecidableEq V] [Fintype V] in
+theorem exists_eq_cons_append {l : List V} (hl : 2 ≤ l.length) :
+    ∃ x t e, l = x :: (t ++ [e]) := by
+  match l, hl with
+  | x :: y :: r, _ =>
+    refine ⟨x, (y :: r).dropLast, (y :: r).getLast (List.cons_ne_nil _ _), ?_⟩
+    rw [List.dropLast_append_getLast]
+
+/-- **Removing a list of prescribed cycles.** `C` is any condition that only depends on the
+values of a permutation on `T`, disjoint from the cycles. -/
+theorem weightedSum_cycles (T : List V) (C : Perm V → Prop)
+    (hC : ∀ σ τ : Perm V, (∀ v ∈ T, σ v = τ v) → (C σ ↔ C τ)) (cs : List (List V))
+    (α β : V → R) (hcs : ∀ l ∈ cs, 2 ≤ l.length) (hnd : cs.flatten.Nodup)
+    (hT : ∀ v ∈ T, v ∉ cs.flatten) :
+    weightedSum α β (fun σ => (∀ l ∈ cs, ∀ p ∈ cycleArcs l, σ p.1 = p.2) ∧ C σ) =
+      (cs.map fun l => -((-1) ^ l.length * (l.map β).prod)).prod *
+        weightedSum (fun v => if v ∈ cs.flatten then 1 else α v)
+          (fun v => if v ∈ cs.flatten then 0 else β v) C := by
+  induction cs generalizing α β with
+  | nil => simp
+  | cons l cs ih =>
+    rw [List.flatten_cons] at hnd hT
+    obtain ⟨hndl, hndcs, hdisj⟩ := List.nodup_append.mp hnd
+    obtain ⟨x, t, rfl⟩ : ∃ x t, l = x :: t := List.exists_cons_of_ne_nil
+      (List.ne_nil_of_length_pos (by have := hcs l List.mem_cons_self; omega))
+    have ht : t ≠ [] := by
+      have := hcs _ List.mem_cons_self
+      rintro rfl; simp at this
+    set D : Perm V → Prop := fun σ => (∀ l ∈ cs, ∀ p ∈ cycleArcs l, σ p.1 = p.2) ∧ C σ with hD
+    rw [weightedSum_congr α β (D := fun σ => ChainTo σ (x :: t) x ∧ D σ) (fun σ => by
+      simp only [hD, List.forall_mem_cons, and_assoc]
+      rw [chainTo_iff_pathArcs]
+      rfl)]
+    rw [weightedSum_cycle x t α β D ht hndl (fun σ τ h => by
+      simp only [hD]
+      refine and_congr (forall₂_congr fun l' hl' => forall₂_congr fun p hp => ?_) (hC σ τ ?_)
+      · rw [h p.1 (fun hp' => hdisj _ hp' _ (List.mem_flatten.mpr ⟨l', hl',
+          mem_of_mem_cycleArcs hp⟩) rfl)]
+      · intro v hv
+        exact h v (fun hv' => (hT v hv) (List.mem_append_left _ hv')))]
+    rw [ih _ _ (fun l hl => hcs l (List.mem_cons_of_mem _ hl)) hndcs
+      (fun v hv h => hT v hv (List.mem_append_right _ h))]
+    have hmap : (cs.map fun l => -((-1) ^ l.length *
+        (l.map (fun v => if v ∈ x :: t then 0 else β v)).prod)) =
+        cs.map fun l => -((-1) ^ l.length * (l.map β).prod) := by
+      refine List.map_congr_left fun l hl => ?_
+      rw [List.map_congr_left (fun v hv => ite_eq_right (fun h' => hdisj v h' v
+        (List.mem_flatten.mpr ⟨l, hl, hv⟩) rfl))]
+    rw [hmap]
+    simp only [List.map_cons, List.prod_cons, List.flatten_cons, List.mem_append]
+    have hA : (fun v => if v ∈ cs.flatten then 1 else if v ∈ x :: t then 1 else α v) =
+        (fun v => if v ∈ x :: t ∨ v ∈ cs.flatten then 1 else α v) := by
+      funext v; by_cases h1 : v ∈ cs.flatten <;> by_cases h2 : v ∈ x :: t <;> simp [h1, h2]
+    have hB : (fun v => if v ∈ cs.flatten then 0 else if v ∈ x :: t then 0 else β v) =
+        (fun v => if v ∈ x :: t ∨ v ∈ cs.flatten then 0 else β v) := by
+      funext v; by_cases h1 : v ∈ cs.flatten <;> by_cases h2 : v ∈ x :: t <;> simp [h1, h2]
+    rw [hA, hB, List.length_cons, pow_succ]
+    ring
+
+omit [DecidableEq V] [Fintype V] in
+theorem mem_flatten_of_mem_heads {ps : List (List V)} {v : V}
+    (h : v ∈ ps.filterMap List.head?) : v ∈ ps.flatten := by
+  obtain ⟨l, hl, hv⟩ := List.mem_filterMap.mp h
+  obtain ⟨ys, rfl⟩ := List.head?_eq_some_iff.mp hv
+  exact List.mem_flatten.mpr ⟨_, hl, List.mem_cons_self⟩
+
+/-- **Removing a list of prescribed paths.** The first vertex of each path gets weight `1` whether
+fixed or moved; all other path vertices become forced fixed points of weight `1`. -/
+theorem weightedSum_paths (ps : List (List V)) (α β : V → R) (hps : ∀ l ∈ ps, 2 ≤ l.length)
+    (hnd : ps.flatten.Nodup) :
+    weightedSum α β (fun σ => ∀ l ∈ ps, ∀ p ∈ pathArcs l, σ p.1 = p.2) =
+      (ps.map fun l => -((-1) ^ l.length * (l.map β).prod)).prod *
+        weightedSum (fun v => if v ∈ ps.flatten then 1 else α v)
+          (fun v => if v ∈ ps.filterMap List.head? then 1 else if v ∈ ps.flatten then 0 else β v)
+          (fun _ => True) := by
+  induction ps generalizing α β with
+  | nil => simp
+  | cons l ps ih =>
+    rw [List.flatten_cons] at hnd
+    obtain ⟨hndl, hndps, hdisj⟩ := List.nodup_append.mp hnd
+    obtain ⟨x, t, e, rfl⟩ := exists_eq_cons_append (hps l List.mem_cons_self)
+    have hndl' : ((x :: t) ++ [e]).Nodup := by rwa [List.cons_append]
+    obtain ⟨hndxt, -, hdisje⟩ := List.nodup_append.mp hndl'
+    have he : e ∉ x :: t := fun h => hdisje e h e (List.mem_singleton_self e) rfl
+    have hout : ∀ v ∈ ps.flatten, v ≠ x ∧ v ∉ t ∧ v ≠ e := by
+      intro v hv
+      refine ⟨fun h => hdisj v (by simp [h]) v hv rfl, fun h => hdisj v (by simp [h]) v hv rfl,
+        fun h => hdisj v (by simp [h]) v hv rfl⟩
+    set D : Perm V → Prop := fun σ => ∀ l ∈ ps, ∀ p ∈ pathArcs l, σ p.1 = p.2 with hD
+    rw [weightedSum_congr α β (D := fun σ => ChainTo σ (x :: t) e ∧ D σ) (fun σ => by
+      simp only [hD, List.forall_mem_cons]
+      rw [chainTo_iff_pathArcs]
+      rfl)]
+    rw [weightedSum_path x e t α β D hndxt he (fun σ τ h => by
+      simp only [hD]
+      refine forall₂_congr fun l' hl' => forall₂_congr fun p hp => ?_
+      have hp1 : p.1 ∈ ps.flatten := List.mem_flatten.mpr ⟨l', hl', mem_of_mem_pathArcs hp⟩
+      obtain ⟨h1, h2, h3⟩ := hout _ hp1
+      rw [h p.1 (by simp [h1, h2, h3])])]
+    rw [ih _ _ (fun l hl => hps l (List.mem_cons_of_mem _ hl)) hndps]
+    have hmap : (ps.map fun l => -((-1) ^ l.length * (l.map
+        (fun v => if v = x then 1 else if v ∈ e :: t then 0 else β v)).prod)) =
+        ps.map fun l => -((-1) ^ l.length * (l.map β).prod) := by
+      refine List.map_congr_left fun l hl => ?_
+      rw [List.map_congr_left (g := β) (fun v hv => by
+        obtain ⟨h1, h2, h3⟩ := hout v (List.mem_flatten.mpr ⟨l, hl, hv⟩)
+        simp [h1, h2, h3])]
+    rw [hmap]
+    have hA : (fun v => if v ∈ ps.flatten then 1 else if v ∈ e :: x :: t then 1 else α v) =
+        (fun v => if v ∈ ((x :: (t ++ [e])) :: ps).flatten then 1 else α v) := by
+      funext v
+      by_cases h1 : v ∈ ps.flatten
+      · simp [h1]
+      · simp only [h1, ite_false, List.flatten_cons, List.mem_append, or_false, List.mem_cons]
+        by_cases h2 : v = e <;> by_cases h3 : v = x <;> by_cases h4 : v ∈ t <;> simp [h2, h3, h4]
+    have hB : (fun v => if v ∈ ps.filterMap List.head? then 1 else if v ∈ ps.flatten then 0 else
+          if v = x then 1 else if v ∈ e :: t then 0 else β v) =
+        (fun v => if v ∈ ((x :: (t ++ [e])) :: ps).filterMap List.head? then 1 else
+          if v ∈ ((x :: (t ++ [e])) :: ps).flatten then 0 else β v) := by
+      funext v
+      by_cases h1 : v ∈ ps.flatten
+      · obtain ⟨hx, ht, he⟩ := hout v h1
+        simp [h1, hx]
+      · have h1' : v ∉ ps.filterMap List.head? := fun h => h1 (mem_flatten_of_mem_heads h)
+        simp only [List.filterMap_cons, List.head?_cons, List.mem_cons, h1', or_false,
+          List.flatten_cons, List.mem_append, h1]
+        by_cases h2 : v = e <;> by_cases h3 : v = x <;> by_cases h4 : v ∈ t <;>
+          simp [h2, h3, h4]
+    rw [hA, hB]
+    simp only [List.map_cons, List.map_append, List.prod_cons, List.prod_append, List.length_cons,
+      List.length_append, List.map_nil, List.prod_nil, List.length_nil, List.prod_cons]
+    ring
+
+/-- The arc set `P` formed by the prescribed cycles and paths. -/
+def arcSet (cycles paths : List (List V)) : Finset (V × V) :=
+  (cycles.flatMap cycleArcs ++ paths.flatMap pathArcs).toFinset
+
+omit [Fintype V] in
+theorem forall_mem_arcSet_iff (σ : Perm V) (cycles paths : List (List V)) :
+    (∀ p ∈ arcSet cycles paths, σ p.1 = p.2) ↔
+      (∀ l ∈ cycles, ∀ p ∈ cycleArcs l, σ p.1 = p.2) ∧
+        ∀ l ∈ paths, ∀ p ∈ pathArcs l, σ p.1 = p.2 := by
+  simp only [arcSet, List.mem_toFinset, List.mem_append, List.mem_flatMap]
+  constructor
+  · intro h
+    exact ⟨fun l hl p hp => h p (Or.inl ⟨l, hl, hp⟩), fun l hl p hp => h p (Or.inr ⟨l, hl, hp⟩)⟩
+  · rintro ⟨h1, h2⟩ p (⟨l, hl, hp⟩ | ⟨l, hl, hp⟩)
+    · exact h1 l hl p hp
+    · exact h2 l hl p hp
+
+/-- **General form.** For arbitrary vertex weights, the signed weighted sum over the permutations
+containing the arcs of the prescribed vertex-disjoint cycles and paths. -/
+theorem weightedSum_arcSet (α β : V → R) (cycles paths : List (List V))
+    (hc : ∀ l ∈ cycles, 2 ≤ l.length) (hp : ∀ l ∈ paths, 2 ≤ l.length)
+    (hnd : (cycles.flatten ++ paths.flatten).Nodup) :
+    weightedSum α β (fun σ => ∀ p ∈ arcSet cycles paths, σ p.1 = p.2) =
+      ((cycles ++ paths).map fun l => -((-1) ^ l.length * (l.map β).prod)).prod *
+        (∏ v, ((if v ∈ paths.flatten then 1 else if v ∈ cycles.flatten then 1 else α v) -
+            (if v ∈ paths.filterMap List.head? then 1 else if v ∈ paths.flatten then 0 else
+              if v ∈ cycles.flatten then 0 else β v)) +
+          ∑ u, (if u ∈ paths.filterMap List.head? then 1 else if u ∈ paths.flatten then 0 else
+              if u ∈ cycles.flatten then 0 else β u) *
+            ∏ v ∈ univ.erase u,
+              ((if v ∈ paths.flatten then 1 else if v ∈ cycles.flatten then 1 else α v) -
+                (if v ∈ paths.filterMap List.head? then 1 else if v ∈ paths.flatten then 0 else
+                  if v ∈ cycles.flatten then 0 else β v))) := by
+  obtain ⟨hndc, hndp, hdisj⟩ := List.nodup_append.mp hnd
+  rw [weightedSum_congr α β (fun σ => forall_mem_arcSet_iff σ cycles paths),
+    weightedSum_cycles paths.flatten _ (fun σ τ h => by
+      refine forall₂_congr fun l hl => forall₂_congr fun p hp => ?_
+      rw [h p.1 (List.mem_flatten.mpr ⟨l, hl, mem_of_mem_pathArcs hp⟩)]) cycles α β hc hndc
+      (fun v hv hv' => hdisj v hv' v hv rfl),
+    weightedSum_paths paths _ _ hp hndp, weightedSum_true]
+  have hmap : (paths.map fun l => -((-1) ^ l.length *
+      (l.map (fun v => if v ∈ cycles.flatten then 0 else β v)).prod)) =
+      paths.map fun l => -((-1) ^ l.length * (l.map β).prod) := by
+    refine List.map_congr_left fun l hl => ?_
+    rw [List.map_congr_left (g := β) (fun v hv => ite_eq_right (fun h' =>
+      hdisj v h' v (List.mem_flatten.mpr ⟨l, hl, hv⟩) rfl))]
+  rw [hmap, List.map_append, List.prod_append, mul_assoc]
+
+/-! ### The sum `Λ(P, K)` -/
+
+open Classical in
+/-- `Λ(P, K) = ∑_{σ ⊇ P, K ⊆ S_σ} (-1)^{c(σ)} a^{|S_σ \ K|}`. A partial derangement is modelled by a
+permutation `σ` of `V`, with `S_σ = σ.support` and `c(σ) = σ.cycleType.card` its number of
+cycles of length at least `2`; `σ ⊇ P` means `σ u = v` for every arc `(u, v) ∈ P`. -/
+noncomputable def lambdaSum (a : R) (P : Finset (V × V)) (K : Finset V) : R :=
+  ∑ σ : Perm V with (∀ p ∈ P, σ p.1 = p.2) ∧ K ⊆ σ.support,
+    (-1) ^ σ.cycleType.card * a ^ (σ.support \ K).card
+
+/-- `Λ(P, K)` as a signed weighted sum: a fixed vertex has weight `0` (in `K`) or `1` (not in `K`),
+a moved vertex has weight `-1` (in `K`) or `-a` (not in `K`). -/
+theorem lambdaSum_eq_weightedSum (a : R) (P : Finset (V × V)) (K : Finset V) :
+    lambdaSum a P K = weightedSum (fun v => if v ∈ K then 0 else 1)
+      (fun v => if v ∈ K then -1 else -a) (fun σ => ∀ p ∈ P, σ p.1 = p.2) := by
+  classical
+  unfold lambdaSum weightedSum
+  rw [Finset.sum_filter]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  by_cases hP : ∀ p ∈ P, σ p.1 = p.2
+  · by_cases hK : K ⊆ σ.support
+    · rw [ite_eq_left ⟨hP, hK⟩, ite_eq_left hP]
+      have hprod : ∏ v, vertexWeight (fun v => if v ∈ K then (0 : R) else 1)
+          (fun v => if v ∈ K then -1 else -a) σ v =
+          ∏ v ∈ σ.support, (if v ∈ K then (-1 : R) else -a) := by
+        rw [← Finset.prod_subset (Finset.subset_univ σ.support)]
+        · refine Finset.prod_congr rfl fun v hv => ?_
+          rw [vertexWeight, ite_eq_right (Perm.mem_support.mp hv)]
+        · intro v _ hv
+          have hvK : v ∉ K := fun h => hv (hK h)
+          rw [vertexWeight, ite_eq_left (Perm.notMem_support.mp hv), ite_eq_right hvK]
+      rw [hprod, Finset.prod_ite, Finset.prod_const, Finset.prod_const, neg_pow a,
+        Perm.sign_of_cycleType,
+        Perm.sum_cycleType]
+      have hcard := Finset.card_filter_add_card_filter_not (s := σ.support) (fun v => v ∈ K)
+      have hsd : σ.support \ K = σ.support.filter (fun v => v ∉ K) := Finset.sdiff_eq_filter _ _
+      rw [hsd]
+      set n1 := (σ.support.filter (fun v => v ∈ K)).card
+      set n2 := (σ.support.filter (fun v => v ∉ K)).card
+      rw [← hcard]
+      push_cast
+      have h2 : ((-1 : R) ^ (n1 + n2)) ^ 2 = 1 := by
+        rw [← pow_mul]; exact Even.neg_one_pow ⟨n1 + n2, by ring⟩
+      linear_combination (-(-1 : R) ^ σ.cycleType.card * a ^ n2) * h2
+    · rw [ite_eq_right (fun h => hK h.2), ite_eq_left hP]
+      obtain ⟨v, hvK, hvS⟩ := Finset.not_subset.mp hK
+      rw [Finset.prod_eq_zero (Finset.mem_univ v)
+        (by rw [vertexWeight, ite_eq_left (Perm.notMem_support.mp hvS), ite_eq_left hvK]), mul_zero]
+  · rw [ite_eq_right (fun h => hP h.1), ite_eq_right hP]
+
+/-- The factor `B` of Lemma 5.4: `(1+a)^{m₀}(1 - m_K) - m₀ a (1+a)^{m₀-1}` if `q = 0`,
+`-(1+a)^{m₀}` if `q = 1`, and `0` if `q ≥ 2`. -/
+def factorB (a : R) (m₀ mK q : ℕ) : R :=
+  if q = 0 then (1 + a) ^ m₀ * (1 - mK) - m₀ * a * (1 + a) ^ (m₀ - 1)
+  else if q = 1 then -(1 + a) ^ m₀ else 0
+
+/-- Evaluation of the closed form of `weightedSum_true` for the final weights. -/
+theorem weightedSum_final_eval (a : R) (H W K : Finset V) (hHW : H ⊆ W) :
+    (∏ v, (if v ∈ H then 0 else if v ∈ W then 1 else if v ∈ K then 1 else 1 + a : R)) +
+      ∑ u, (if u ∈ H then 1 else if u ∈ W then 0 else if u ∈ K then -1 else -a : R) *
+        ∏ v ∈ univ.erase u, (if v ∈ H then 0 else if v ∈ W then 1 else if v ∈ K then 1 else 1 + a) =
+      (-1) ^ H.card * factorB a (univ \ (W ∪ K)).card (K \ W).card H.card := by
+  set F : V → R := fun v => if v ∈ H then 0 else if v ∈ W then 1 else if v ∈ K then 1 else 1 + a
+    with hF
+  set p : V → Prop := fun v => v ∉ W ∧ v ∉ K with hp
+  have hprodF : ∀ s : Finset V, (∀ v ∈ s, v ∉ H) →
+      ∏ v ∈ s, F v = (1 + a) ^ (s.filter p).card := by
+    intro s hs
+    rw [Finset.prod_congr rfl (g := fun v => if p v then 1 + a else 1) (fun v hv => by
+      simp only [hF, hp, ite_eq_right (hs v hv)]
+      by_cases hW : v ∈ W <;> by_cases hK : v ∈ K <;> simp [hW, hK])]
+    rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
+  have hm0 : (univ.filter p).card = (univ \ (W ∪ K)).card := by
+    congr 1; ext v; simp [hp]
+  have hprod_erase : ∀ u, (∀ v ∈ univ.erase u, v ∉ H) →
+      ∏ v ∈ univ.erase u, F v = (1 + a) ^ ((univ.filter p).erase u).card := by
+    intro u hu
+    rw [hprodF _ hu, Finset.filter_erase]
+  rcases Nat.lt_or_ge H.card 2 with hlt | hge
+  · rcases Nat.lt_succ_iff.mp hlt |> Nat.le_one_iff_eq_zero_or_eq_one.mp with h0 | h1
+    · -- no path
+      have hH : H = ∅ := Finset.card_eq_zero.mp h0
+      subst hH
+      have hnoH : ∀ s : Finset V, ∀ v ∈ s, v ∉ (∅ : Finset V) := fun _ _ _ => Finset.notMem_empty _
+      rw [hprodF _ (hnoH _), hm0]
+      have hterm : ∀ u, (if u ∈ (∅ : Finset V) then 1 else if u ∈ W then 0 else
+            if u ∈ K then -1 else -a : R) * ∏ v ∈ univ.erase u, F v =
+          if u ∈ W then 0 else if u ∈ K then -(1 + a) ^ (univ \ (W ∪ K)).card
+            else -(a * (1 + a) ^ ((univ \ (W ∪ K)).card - 1)) := by
+        intro u
+        rw [hprod_erase u (hnoH _)]
+        by_cases hW : u ∈ W
+        · simp [hW]
+        · by_cases hK : u ∈ K
+          · have hu : u ∉ univ.filter p := by simp [hp, hK]
+            rw [Finset.erase_eq_of_notMem hu, hm0]
+            simp [hW, hK]
+          · have hu : u ∈ univ.filter p := by simp [hp, hK, hW]
+            rw [Finset.card_erase_of_mem hu, hm0]
+            simp [hW, hK]
+      rw [Finset.sum_congr rfl (fun u _ => hterm u), Finset.sum_ite, Finset.sum_const_zero,
+        zero_add, Finset.sum_ite, Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul]
+      have hc1 : ((univ.filter (fun u => u ∉ W)).filter (fun u => u ∈ K)).card = (K \ W).card := by
+        congr 1; ext v; simp; tauto
+      have hc2 : ((univ.filter (fun u => u ∉ W)).filter (fun u => u ∉ K)).card =
+          (univ \ (W ∪ K)).card := by
+        congr 1; ext v; simp
+      rw [hc1, hc2]
+      simp only [Finset.card_empty, pow_zero, one_mul, factorB, ite_true]
+      ring
+    · -- one path
+      obtain ⟨h, rfl⟩ := Finset.card_eq_one.mp h1
+      have hhW : h ∈ W := hHW (Finset.mem_singleton_self h)
+      rw [Finset.prod_eq_zero (Finset.mem_univ h) (by simp), zero_add,
+        Finset.sum_eq_single h]
+      · have hnot : ∀ v ∈ univ.erase h, v ∉ ({h} : Finset V) := by
+          intro v hv; simpa using Finset.ne_of_mem_erase hv
+        rw [hprod_erase h hnot]
+        have hu : h ∉ univ.filter p := by simp [hp, hhW]
+        rw [Finset.erase_eq_of_notMem hu, hm0]
+        simp [factorB]
+      · intro u _ hu
+        rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hu, Finset.mem_univ h⟩)
+          (by simp), mul_zero]
+      · simp
+  · -- at least two paths
+    obtain ⟨h₁, hh₁, h₂, hh₂, h12⟩ := Finset.one_lt_card.mp (show 1 < H.card by omega)
+    have hF1 : F h₁ = 0 := by simp [hF, hh₁]
+    have hF2 : F h₂ = 0 := by simp [hF, hh₂]
+    rw [Finset.prod_eq_zero (Finset.mem_univ h₁) hF1, zero_add]
+    rw [Finset.sum_eq_zero (fun u _ => by
+      by_cases hu : u = h₁
+      · subst hu
+        rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm h12, Finset.mem_univ h₂⟩) hF2,
+          mul_zero]
+      · rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hu, Finset.mem_univ h₁⟩) hF1,
+          mul_zero])]
+    simp [factorB, show H.card ≠ 0 by omega, show H.card ≠ 1 by omega]
+
+omit [DecidableEq V] [Fintype V] in
+theorem filterMap_head_sublist (ps : List (List V)) :
+    (ps.filterMap List.head?).Sublist ps.flatten := by
+  induction ps with
+  | nil => simp
+  | cons l ps ih =>
+    cases l with
+    | nil =>
+      simp only [List.filterMap_cons, List.head?_nil, List.flatten_cons, List.nil_append]
+      exact ih
+    | cons x r =>
+      simp only [List.filterMap_cons, List.head?_cons, List.flatten_cons, List.cons_append]
+      exact (ih.trans (List.sublist_append_right r _)).cons_cons x
+
+omit [DecidableEq V] [Fintype V] in
+theorem length_filterMap_head (ps : List (List V)) (h : ∀ l ∈ ps, l ≠ []) :
+    (ps.filterMap List.head?).length = ps.length := by
+  induction ps with
+  | nil => simp
+  | cons l ps ih =>
+    obtain ⟨x, r, rfl⟩ := List.exists_cons_of_ne_nil (h l List.mem_cons_self)
+    simp [ih (fun l hl => h l (List.mem_cons_of_mem _ hl))]
+
+omit [Fintype V] in
+theorem neg_one_pow_mul_prod (a : R) (K : Finset V) (l : List V) :
+    (-1) ^ l.length * (l.map fun v => if v ∈ K then -1 else -a).prod =
+      a ^ (l.filter fun v => v ∉ K).length := by
+  induction l with
+  | nil => simp
+  | cons v l ih =>
+    by_cases hv : v ∈ K
+    · simp only [List.length_cons, List.map_cons, List.prod_cons, hv, ite_true,
+        List.filter_cons, not_true_eq_false, decide_false, Bool.false_eq_true, ite_false, ← ih]
+      ring
+    · simp only [List.length_cons, List.map_cons, List.prod_cons, hv, ite_false,
+        List.filter_cons, not_false_eq_true, decide_true, ite_true, List.length_cons, pow_succ,
+        ← ih]
+      ring
+
+omit [Fintype V] in
+theorem prod_chain_factors (a : R) (K : Finset V) (L : List (List V)) (hnd : L.flatten.Nodup) :
+    (L.map fun l => -((-1) ^ l.length * (l.map fun v => if v ∈ K then -1 else -a).prod)).prod =
+      (-1) ^ L.length * a ^ (L.flatten.toFinset \ K).card := by
+  have hlen : (L.flatten.filter fun v => v ∉ K).length = (L.flatten.toFinset \ K).card := by
+    rw [← List.toFinset_card_of_nodup (hnd.filter _)]
+    congr 1; ext v
+    simp only [List.mem_toFinset, List.mem_filter, Finset.mem_sdiff, decide_eq_true_eq]
+  rw [← hlen]
+  clear hlen hnd
+  induction L with
+  | nil => simp
+  | cons l L ih =>
+    rw [List.map_cons, List.prod_cons, ih, neg_one_pow_mul_prod]
+    simp only [List.length_cons, List.flatten_cons, List.filter_append, List.length_append,
+      pow_succ, pow_add]
+    ring
+
+/-- The vertex set `V(P)` of the prescribed cycles and paths. -/
+def vertexSet (cycles paths : List (List V)) : Finset V :=
+  (cycles.flatten ++ paths.flatten).toFinset
+
+/-- **Lemma 5.4 (sign cancellation)**, for the weights `w₀ v = [v ∉ K]`, `w₁ v = a^{[v ∉ K]}`. Let `P` be the
+arc set of `c(P)` vertex-disjoint directed cycles (`cycles`, each a list `[x₀, …, x_k]` with `k ≥ 1` and arcs
+`x₀ → x₁ → ⋯ → x_k → x₀`) and `q` vertex-disjoint directed paths (`paths`, each a list `[x₀, …, x_k]` with
+`k ≥ 1` and arcs `x₀ → x₁ → ⋯ → x_k`), all vertex-disjoint, with vertex set `V(P)`. Let `K ⊆ V`,
+`m₀ = |V \ (V(P) ∪ K)|` and `m_K = |K \ V(P)|`. Then
+`Λ(P, K) = (-1)^{c(P)} a^{|V(P) \ K|} B`, where `B = (1+a)^{m₀}(1 - m_K) - m₀ a (1+a)^{m₀-1}`
+if `q = 0`, `B = -(1+a)^{m₀}` if `q = 1`, and `B = 0` if `q ≥ 2`. -/
+theorem lambdaSum_arcSet (a : R) (K : Finset V) (cycles paths : List (List V))
+    (hc : ∀ l ∈ cycles, 2 ≤ l.length) (hp : ∀ l ∈ paths, 2 ≤ l.length)
+    (hnd : (cycles.flatten ++ paths.flatten).Nodup) :
+    lambdaSum a (arcSet cycles paths) K =
+      (-1) ^ cycles.length * a ^ (vertexSet cycles paths \ K).card *
+        factorB a (univ \ (vertexSet cycles paths ∪ K)).card (K \ vertexSet cycles paths).card
+          paths.length := by
+  rw [lambdaSum_eq_weightedSum, weightedSum_arcSet _ _ _ _ hc hp hnd]
+  set H : Finset V := (paths.filterMap List.head?).toFinset with hH
+  set W : Finset V := vertexSet cycles paths with hW
+  have hHW : H ⊆ W := by
+    intro v hv
+    rw [hH, List.mem_toFinset] at hv
+    simp [hW, vertexSet, mem_flatten_of_mem_heads hv]
+  have hd : ∀ v, ((if v ∈ paths.flatten then 1 else if v ∈ cycles.flatten then 1 else
+        if v ∈ K then 0 else 1) -
+      (if v ∈ paths.filterMap List.head? then 1 else if v ∈ paths.flatten then 0 else
+        if v ∈ cycles.flatten then 0 else if v ∈ K then -1 else -a) : R) =
+      if v ∈ H then 0 else if v ∈ W then 1 else if v ∈ K then 1 else 1 + a := by
+    intro v
+    by_cases h1 : v ∈ paths.filterMap List.head?
+    · simp [hH, h1, mem_flatten_of_mem_heads h1]
+    · by_cases h2 : v ∈ paths.flatten
+      · simp [hH, hW, vertexSet, h1, h2]
+      · by_cases h3 : v ∈ cycles.flatten
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+        · by_cases h4 : v ∈ K
+          · simp [hH, hW, vertexSet, h1, h2, h3, h4]
+          · simp [hH, hW, vertexSet, h1, h2, h3, h4]
+  have hb : ∀ v, (if v ∈ paths.filterMap List.head? then 1 else if v ∈ paths.flatten then 0 else
+        if v ∈ cycles.flatten then 0 else if v ∈ K then -1 else -a : R) =
+      if v ∈ H then 1 else if v ∈ W then 0 else if v ∈ K then -1 else -a := by
+    intro v
+    by_cases h1 : v ∈ paths.filterMap List.head?
+    · simp [hH, h1]
+    · by_cases h2 : v ∈ paths.flatten
+      · simp [hH, hW, vertexSet, h1, h2]
+      · by_cases h3 : v ∈ cycles.flatten
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+  simp only [hd]
+  simp only [hb]
+  rw [weightedSum_final_eval a H W K hHW]
+  have hHcard : H.card = paths.length := by
+    rw [hH, List.toFinset_card_of_nodup ((List.nodup_append.mp hnd).2.1.sublist
+      (filterMap_head_sublist paths))]
+    exact length_filterMap_head paths (fun l hl h => by have := hp l hl; simp [h] at this)
+  rw [hHcard, prod_chain_factors a K _ (by rwa [List.flatten_append]), List.flatten_append,
+    List.length_append]
+  have hW' : (cycles.flatten ++ paths.flatten).toFinset = W := rfl
+  rw [hW', pow_add]
+  have h2 : ((-1 : R) ^ paths.length) ^ 2 = 1 := by
+    rw [← pow_mul]; exact Even.neg_one_pow ⟨paths.length, by ring⟩
+  linear_combination ((-1 : R) ^ cycles.length * a ^ (W \ K).card *
+    factorB a (univ \ (W ∪ K)).card (K \ W).card paths.length) * h2
+
+/-- **Lemma 5.4 without prescribed arcs** (`P = ∅`, so `q = c(P) = 0`):
+`∑_{K ⊆ S_σ} (-1)^{c(σ)} a^{|S_σ \ K|} = (1+a)^{m₀}(1 - |K|) - m₀ a (1+a)^{m₀-1}` with
+`m₀ = |V \ K|`. -/
+theorem lambdaSum_empty (a : R) (K : Finset V) :
+    lambdaSum a ∅ K = (1 + a) ^ (univ \ K).card * (1 - K.card) -
+      (univ \ K).card * a * (1 + a) ^ ((univ \ K).card - 1) := by
+  have h := lambdaSum_arcSet a K [] [] (by simp) (by simp) (by simp)
+  have harc : arcSet ([] : List (List V)) [] = ∅ := rfl
+  have hvert : vertexSet ([] : List (List V)) [] = ∅ := rfl
+  rw [harc, hvert] at h
+  simpa [factorB] using h
+
+/-- If two arcs of `P` leave the same vertex towards different heads, no permutation contains
+`P`. -/
+theorem lambdaSum_eq_zero_of_out (a : R) (P : Finset (V × V)) (K : Finset V) {u v w : V}
+    (hv : (u, v) ∈ P) (hw : (u, w) ∈ P) (hvw : v ≠ w) : lambdaSum a P K = 0 := by
+  unfold lambdaSum
+  refine Finset.sum_eq_zero fun σ hσ => ?_
+  have h := (Finset.mem_filter.mp hσ).2.1
+  have h1 : σ u = v := h (u, v) hv
+  have h2 : σ u = w := h (u, w) hw
+  exact absurd (h1.symm.trans h2) hvw
+
+/-- If two arcs of `P` enter the same vertex from different tails, no permutation contains `P`. -/
+theorem lambdaSum_eq_zero_of_in (a : R) (P : Finset (V × V)) (K : Finset V) {u v w : V}
+    (hu : (u, w) ∈ P) (hv : (v, w) ∈ P) (huv : u ≠ v) : lambdaSum a P K = 0 := by
+  unfold lambdaSum
+  refine Finset.sum_eq_zero fun σ hσ => ?_
+  have h := (Finset.mem_filter.mp hσ).2.1
+  have h1 : σ u = w := h (u, w) hu
+  have h2 : σ v = w := h (v, w) hv
+  exact absurd (σ.injective (h1.trans h2.symm)) huv
+
+/-- The sum of `(-1)^{(number of cycles of π, fixed points included)}` over all permutations `π`
+of a set of size `N` is `1`, `-1`, `0` for `N = 0`, `N = 1`, `N ≥ 2`. (Not needed for the proof
+above, which contracts arcs instead.) -/
+theorem sum_neg_one_pow_numCycles :
+    ∑ π : Perm V, (-1 : R) ^ (π.cycleType.card + (Fintype.card V - π.support.card)) =
+      if Fintype.card V = 0 then 1 else if Fintype.card V = 1 then -1 else 0 := by
+  have hterm : ∀ π : Perm V, (-1 : R) ^ (π.cycleType.card + (Fintype.card V - π.support.card)) =
+      (-1) ^ Fintype.card V * ((Perm.sign π : ℤ) : R) := by
+    intro π
+    obtain ⟨f, hf⟩ := Nat.exists_eq_add_of_le (Finset.card_le_univ π.support)
+    rw [hf, Nat.add_sub_cancel_left, Perm.sign_of_cycleType, Perm.sum_cycleType]
+    push_cast
+    have h2 : ((-1 : R) ^ π.support.card) ^ 2 = 1 := by
+      rw [← pow_mul]; exact Even.neg_one_pow ⟨π.support.card, by ring⟩
+    linear_combination (-(-1 : R) ^ (π.cycleType.card + f)) * h2
+  simp_rw [hterm]
+  rw [← Finset.mul_sum]
+  have h : ∑ π : Perm V, ((Perm.sign π : ℤ) : R) = if Fintype.card V ≤ 1 then 1 else 0 := by
+    rw [← Finset.card_univ, ← sum_sign_fixing (R := R) (univ : Finset V)]
+    exact Finset.sum_congr rfl fun π _ => by simp
+  rw [h]
+  rcases Nat.lt_or_ge (Fintype.card V) 2 with hlt | hge
+  · rcases Nat.lt_succ_iff.mp hlt |> Nat.le_one_iff_eq_zero_or_eq_one.mp with h0 | h1
+    · simp [h0]
+    · simp [h1]
+  · simp [show Fintype.card V ≠ 0 by omega, show Fintype.card V ≠ 1 by omega,
+      show ¬ Fintype.card V ≤ 1 by omega]
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.SignCancellation -/
+
+
+/- Begin AlonTarsiOrders.ClassificationExpansion -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Expansion of the pair sum `S_n` through forests
+
+This file contains the definition of the sum `S_n` of Theorem 5.5 of the paper (the sum over pairs of arc-disjoint
+partial derangements in Lemma 5.1 for `k = 2`) and its forest expansion: `det (n I - L_{σ ∪ τ})` is expanded into
+forests by Lemma 5.3, which writes `S_n` as a sum over configurations `(E, K, Φ_σ, Φ_τ)` of products of two
+sign-cancellation sums `Λ(P, K)` of Lemma 5.4. The paper proves Theorem 5.5 through the Leibniz expansion instead
+(`AlonTarsiOrders.ClassificationLeibniz`), and Lean follows it; the forest expansion of `S_n` is not used in the
+proof and is kept for reference. Lemma 5.3 itself is used in the paper for `k = 1` (Appendix A).
+
+## Definitions
+
+* Partial derangements of `V` are permutations `σ : Equiv.Perm V`, with support `S_σ = σ.support` and number of
+  cycles `c(σ) = σ.cycleType.card`. The arc set of `σ` is `permArcs σ = {(v, σ v) : σ v ≠ v}`.
+* `ArcDisjoint σ τ`: no vertex `v` has `σ v = τ v ≠ v`.
+* `ladderLam n d = λ(d) = ∏_{i=1}^{d} 1/(n-1-i)`, so `λ(0) = 1`, `λ(1) = 1/(n-2)`, `λ(2) = 1/((n-2)(n-3))`.
+* `pairSum n` is
+  `S_n = ∑_{(σ,τ) arc-disjoint} (-1)^{c(σ)+c(τ)} ∏_v λ(d_v) det(n I - L_{σ ∪ τ})`,
+  `d_v = [v ∈ S_σ] + [v ∈ S_τ]`, with `L_F` the out-degree Laplacian of the arc set `F = σ ∪ τ`.
+
+## Main result
+
+`AlonTarsiOrders.pairSum_eq_configSum` (forest expansion): with `a = 1/(n-2)` and
+`κ = 1/((n-2)(n-3)) - a^2`,
+`S_n = ∑_{E, K, Φ_σ, Φ_τ} (-1)^{|E| + |Φ_σ| + |Φ_τ|} n^{n - |Φ_σ| - |Φ_τ|} κ^{|K|} Λ(Φ_σ ∪ E, K) Λ(Φ_τ ∪ E, K)`,
+where `E`, `Φ_σ`, `Φ_τ` run over the sets of non-loop arcs, `K` over the sets of vertices, and only pairs
+`(Φ_σ, Φ_τ)` that form a forest of the multigraph `Φ_σ ⊔ Φ_τ` contribute (`IsForestPair`: the two sets are disjoint
+and their union is a forest).
+
+## Proof
+
+Four steps.
+(i) Disjointness: `[σ, τ arc-disjoint] = ∑_{E ⊆ σ ∩ τ} (-1)^{|E|}` (`sum_neg_one_pow_commonArcs`).
+(ii) Vertex weights: `λ(s + t) = ℓ(s) ℓ(t) + κ s t` with `ℓ(0) = 1`, `ℓ(1) = a`, which gives
+`∏_v λ(d_v) = ∑_{K ⊆ S_σ ∩ S_τ} κ^{|K|} a^{|S_σ \ K|} a^{|S_τ \ K|}` (`prod_ladderLam_eq_sum`).
+(iii) Forests: for arc-disjoint `σ, τ`, the forests of `σ ∪ τ` (Lemma 5.3) are the unions `Φ_σ ∪ Φ_τ` of forest
+pairs with `Φ_σ ⊆ σ`, `Φ_τ ⊆ τ` (`det_eq_forestPairSum`). The multigraph `σ ⊔ τ` is not needed: the
+right-hand side of `det_eq_forestPairSum` is defined for all pairs, and it is only used for arc-disjoint pairs.
+(iv) Separation: after exchanging the order of summation, the sums over `σ` and over `τ` are the sums `Λ(P, K)` of
+Lemma 5.4 (`lambdaSum`) with `P = Φ_σ ∪ E` and `P = Φ_τ ∪ E`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+section General
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- The non-loop arcs `(u, v)`, `u ≠ v`, on `V`. -/
+def offDiagArcs : Finset (V × V) :=
+  univ.filter fun e => e.1 ≠ e.2
+
+/-- The arc set `{(v, σ v) : σ v ≠ v}` of a partial derangement `σ`. -/
+def permArcs (σ : Perm V) : Finset (V × V) :=
+  univ.filter fun e => e.1 ≠ e.2 ∧ σ e.1 = e.2
+
+/-- `σ` contains the arcs of `P`: `σ u = v` for every arc `(u, v) ∈ P`. -/
+def ContainsArcs (σ : Perm V) (P : Finset (V × V)) : Prop :=
+  ∀ p ∈ P, σ p.1 = p.2
+
+/-- Two partial derangements are arc-disjoint if no vertex `v` has `σ v = τ v ≠ v`. -/
+def ArcDisjoint (σ τ : Perm V) : Prop :=
+  ∀ v, σ v = τ v → σ v = v
+
+/-- A pair `(Φ_σ, Φ_τ)` of arc sets is a forest of the multigraph `Φ_σ ⊔ Φ_τ` (parallel arcs distinguished): the
+two sets are disjoint (a common arc would be two arcs leaving the same vertex) and their union has at most one arc
+leaving each vertex and no directed cycle. -/
+def IsForestPair (Φσ Φτ : Finset (V × V)) : Prop :=
+  Disjoint Φσ Φτ ∧ IsArcForest (Φσ ∪ Φτ)
+
+omit [Fintype V] in
+theorem containsArcs_union {σ : Perm V} {P Q : Finset (V × V)} :
+    ContainsArcs σ (P ∪ Q) ↔ ContainsArcs σ P ∧ ContainsArcs σ Q := by
+  simp only [ContainsArcs, Finset.mem_union]
+  exact ⟨fun h => ⟨fun p hp => h p (Or.inl hp), fun p hp => h p (Or.inr hp)⟩,
+    fun h p hp => hp.elim (h.1 p) (h.2 p)⟩
+
+theorem mem_permArcs {σ : Perm V} {e : V × V} : e ∈ permArcs σ ↔ e.1 ≠ e.2 ∧ σ e.1 = e.2 := by
+  simp [permArcs]
+
+theorem mem_offDiagArcs {e : V × V} : e ∈ offDiagArcs ↔ e.1 ≠ e.2 := by
+  simp [offDiagArcs]
+
+/-- For a set `P` of non-loop arcs, `P ⊆ permArcs σ` if and only if `σ` contains the arcs of `P`. -/
+theorem subset_permArcs_iff {σ : Perm V} {P : Finset (V × V)} (hP : P ⊆ offDiagArcs) :
+    P ⊆ permArcs σ ↔ ContainsArcs σ P := by
+  constructor
+  · intro h p hp
+    exact (mem_permArcs.mp (h hp)).2
+  · intro h p hp
+    exact mem_permArcs.mpr ⟨mem_offDiagArcs.mp (hP hp), h p hp⟩
+
+theorem permArcs_subset_offDiagArcs (σ : Perm V) : permArcs σ ⊆ offDiagArcs := fun _ he =>
+  mem_offDiagArcs.mpr (mem_permArcs.mp he).1
+
+/-- Arc-disjointness is disjointness of the arc sets. -/
+theorem arcDisjoint_iff_disjoint {σ τ : Perm V} :
+    ArcDisjoint σ τ ↔ Disjoint (permArcs σ) (permArcs τ) := by
+  rw [Finset.disjoint_left]
+  constructor
+  · intro h e he he'
+    rw [mem_permArcs] at he he'
+    exact he.1 (by have := h e.1 (he.2.trans he'.2.symm); rw [he.2] at this; exact this.symm)
+  · intro h v hv
+    by_contra hne
+    exact h (show (v, σ v) ∈ permArcs σ from mem_permArcs.mpr ⟨Ne.symm hne, rfl⟩)
+      (show (v, σ v) ∈ permArcs τ from mem_permArcs.mpr ⟨Ne.symm hne, hv.symm⟩)
+
+/-! ### Step (i): disjointness by inclusion-exclusion -/
+
+open Classical in
+/-- **Step (i).** `∑_{E} (-1)^{|E|}` over the sets `E` of non-loop arcs contained in both `σ` and `τ` is `1` if
+`σ` and `τ` are arc-disjoint and `0` otherwise. -/
+theorem sum_neg_one_pow_commonArcs {R : Type*} [CommRing R] (σ τ : Perm V) :
+    ∑ E ∈ (offDiagArcs : Finset (V × V)).powerset,
+        (if ContainsArcs σ E ∧ ContainsArcs τ E then (-1 : R) ^ #E else 0) =
+      if ArcDisjoint σ τ then 1 else 0 := by
+  rw [← Finset.sum_filter]
+  have hset : (offDiagArcs : Finset (V × V)).powerset.filter
+      (fun E => ContainsArcs σ E ∧ ContainsArcs τ E) = (permArcs σ ∩ permArcs τ).powerset := by
+    ext E
+    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_inter_iff]
+    constructor
+    · rintro ⟨hE, h1, h2⟩
+      exact ⟨(subset_permArcs_iff hE).mpr h1, (subset_permArcs_iff hE).mpr h2⟩
+    · rintro ⟨h1, h2⟩
+      have hE := h1.trans (permArcs_subset_offDiagArcs σ)
+      exact ⟨hE, (subset_permArcs_iff hE).mp h1, (subset_permArcs_iff hE).mp h2⟩
+  rw [hset]
+  have h := Finset.sum_powerset_neg_one_pow_card (x := permArcs σ ∩ permArcs τ)
+  have h' := congrArg (Int.cast : ℤ → R) h
+  push_cast at h'
+  rw [h', arcDisjoint_iff_disjoint, Finset.disjoint_iff_inter_eq_empty]
+  split_ifs <;> simp
+
+/-! ### Step (iii): forests of `σ ∪ τ` as forest pairs -/
+
+open Classical in
+/-- The forests of the arc set `σ ∪ τ` of two arc-disjoint partial derangements correspond to the forest pairs
+`(Φ_σ, Φ_τ)` with `Φ_σ ⊆ σ` and `Φ_τ ⊆ τ`. -/
+theorem sum_forest_union_eq {R : Type*} [CommRing R] {σ τ : Perm V} (hστ : ArcDisjoint σ τ)
+    (f : ℕ → R) :
+    ∑ Φ ∈ (permArcs σ ∪ permArcs τ).powerset.filter IsArcForest, f #Φ =
+      ∑ Φσ ∈ (offDiagArcs : Finset (V × V)).powerset, ∑ Φτ ∈ (offDiagArcs : Finset (V × V)).powerset,
+        if ContainsArcs σ Φσ ∧ ContainsArcs τ Φτ ∧ IsForestPair Φσ Φτ then f (#Φσ + #Φτ) else 0 := by
+  have hdisj := arcDisjoint_iff_disjoint.mp hστ
+  rw [← Finset.sum_product' (f := fun Φσ Φτ =>
+    if ContainsArcs σ Φσ ∧ ContainsArcs τ Φτ ∧ IsForestPair Φσ Φτ then f (#Φσ + #Φτ) else 0)]
+  rw [← Finset.sum_filter]
+  refine Finset.sum_nbij' (fun Φ => (Φ ∩ permArcs σ, Φ ∩ permArcs τ)) (fun p => p.1 ∪ p.2) ?_ ?_ ?_ ?_ ?_
+  · intro Φ hΦ
+    simp only [Finset.mem_filter, Finset.mem_powerset] at hΦ
+    obtain ⟨hsub, hfor⟩ := hΦ
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_powerset]
+    have h1 : Φ ∩ permArcs σ ⊆ offDiagArcs := Finset.inter_subset_right.trans (permArcs_subset_offDiagArcs σ)
+    have h2 : Φ ∩ permArcs τ ⊆ offDiagArcs := Finset.inter_subset_right.trans (permArcs_subset_offDiagArcs τ)
+    refine ⟨⟨h1, h2⟩, (subset_permArcs_iff h1).mp Finset.inter_subset_right,
+      (subset_permArcs_iff h2).mp Finset.inter_subset_right, ?_, ?_⟩
+    · exact Finset.disjoint_of_subset_left Finset.inter_subset_right
+        (Finset.disjoint_of_subset_right Finset.inter_subset_right hdisj)
+    · rwa [← Finset.inter_union_distrib_left, Finset.inter_eq_left.mpr hsub]
+  · intro p hp
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_powerset] at hp
+    obtain ⟨⟨h1, h2⟩, c1, c2, -, hfor⟩ := hp
+    simp only [Finset.mem_filter, Finset.mem_powerset]
+    exact ⟨Finset.union_subset_union ((subset_permArcs_iff h1).mpr c1) ((subset_permArcs_iff h2).mpr c2), hfor⟩
+  · intro Φ hΦ
+    simp only [Finset.mem_filter, Finset.mem_powerset] at hΦ
+    simp only
+    rw [← Finset.inter_union_distrib_left, Finset.inter_eq_left.mpr hΦ.1]
+  · intro p hp
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_powerset] at hp
+    obtain ⟨⟨h1, h2⟩, c1, c2, -, -⟩ := hp
+    have s1 := (subset_permArcs_iff h1).mpr c1
+    have s2 := (subset_permArcs_iff h2).mpr c2
+    rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+      Finset.inter_eq_left.mpr s1, Finset.inter_eq_left.mpr s2,
+      Finset.disjoint_iff_inter_eq_empty.mp (Finset.disjoint_of_subset_left s2 hdisj.symm),
+      Finset.disjoint_iff_inter_eq_empty.mp (Finset.disjoint_of_subset_left s1 hdisj),
+      Finset.union_empty, Finset.empty_union]
+  · intro Φ hΦ
+    simp only [Finset.mem_filter, Finset.mem_powerset] at hΦ
+    have h1 : Φ ∩ permArcs σ ⊆ offDiagArcs := Finset.inter_subset_right.trans (permArcs_subset_offDiagArcs σ)
+    have h2 : Φ ∩ permArcs τ ⊆ offDiagArcs := Finset.inter_subset_right.trans (permArcs_subset_offDiagArcs τ)
+    have hd : Disjoint (Φ ∩ permArcs σ) (Φ ∩ permArcs τ) :=
+      Finset.disjoint_of_subset_left Finset.inter_subset_right
+        (Finset.disjoint_of_subset_right Finset.inter_subset_right hdisj)
+    have hU : Φ ∩ permArcs σ ∪ Φ ∩ permArcs τ = Φ := by
+      rw [← Finset.inter_union_distrib_left, Finset.inter_eq_left.mpr hΦ.1]
+    rw [← Finset.card_union_of_disjoint hd, hU]
+
+end General
+
+/-! ### The pair sum `S_n` -/
+
+section PairSum
+
+variable {n : ℕ}
+
+/-- `λ(d) = ∏_{i=1}^{d} 1/(n-1-i)`: `λ(0) = 1`, `λ(1) = 1/(n-2)`, `λ(2) = 1/((n-2)(n-3))`. -/
+noncomputable def ladderLam (n d : ℕ) : ℚ :=
+  ∏ i ∈ range d, 1 / ((n : ℚ) - 2 - i)
+
+/-- The parameter `a = 1/(n-2)` of Section 5.3 of the paper. -/
+noncomputable def ladderA (n : ℕ) : ℚ := 1 / ((n : ℚ) - 2)
+
+/-- The parameter `κ = β - a^2` of the decoupling `λ(s + t) = ℓ(s) ℓ(t) + κ s t`, `β = 1/((n-2)(n-3))`. -/
+noncomputable def ladderKappa (n : ℕ) : ℚ := 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3)) - ladderA n ^ 2
+
+/-- `d_v = [v ∈ S_σ] + [v ∈ S_τ]`. -/
+def supportDeg {V : Type*} [Fintype V] [DecidableEq V] (σ τ : Perm V) (v : V) : ℕ :=
+  (if v ∈ σ.support then 1 else 0) + (if v ∈ τ.support then 1 else 0)
+
+open Classical in
+/-- The sum `S_n` of Theorem 5.5 (Lemma 5.1 for `k = 2`):
+`S_n = ∑_{(σ,τ) arc-disjoint} (-1)^{c(σ)+c(τ)} ∏_v λ(d_v) det(n I - L_{σ ∪ τ})`, over pairs of arc-disjoint partial
+derangements of `Fin n`. -/
+noncomputable def pairSum (n : ℕ) : ℚ :=
+  ∑ σ : Perm (Fin n), ∑ τ : Perm (Fin n),
+    if ArcDisjoint σ τ then
+      (-1) ^ (σ.cycleType.card + τ.cycleType.card) * (∏ v, ladderLam n (supportDeg σ τ v)) *
+        ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+          outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det
+    else 0
+
+/-! ### Step (ii): vertex weights -/
+
+theorem ladderLam_zero (n : ℕ) : ladderLam n 0 = 1 := by simp [ladderLam]
+
+theorem ladderLam_one (n : ℕ) : ladderLam n 1 = ladderA n := by simp [ladderLam, ladderA]
+
+theorem ladderLam_two (n : ℕ) : ladderLam n 2 = 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3)) := by
+  simp only [ladderLam, Finset.prod_range_succ, Finset.prod_range_zero, one_mul]
+  rw [one_div_mul_one_div]
+  congr 2
+  norm_num
+  ring
+
+open Classical in
+/-- **Step (ii).** `∏_v λ(d_v) = ∑_{K ⊆ S_σ ∩ S_τ} κ^{|K|} a^{|S_σ \ K|} a^{|S_τ \ K|}`. -/
+theorem prod_ladderLam_eq_sum {V : Type*} [Fintype V] [DecidableEq V] (σ τ : Perm V) :
+    ∏ v, ladderLam n (supportDeg σ τ v) =
+      ∑ K ∈ (univ : Finset V).powerset,
+        if K ⊆ σ.support ∧ K ⊆ τ.support then
+          ladderKappa n ^ #K * ladderA n ^ #(σ.support \ K) * ladderA n ^ #(τ.support \ K)
+        else 0 := by
+  have hpt : ∀ v, ladderLam n (supportDeg σ τ v) =
+      (if v ∈ σ.support ∧ v ∈ τ.support then ladderKappa n else 0) +
+        (if v ∈ σ.support then ladderA n else 1) * (if v ∈ τ.support then ladderA n else 1) := by
+    intro v
+    by_cases h1 : v ∈ σ.support <;> by_cases h2 : v ∈ τ.support <;>
+      (simp only [supportDeg, h1, h2, ite_true, ite_false, and_self, and_true, and_false]; norm_num [ladderLam_zero,
+        ladderLam_one, ladderLam_two, ladderKappa]; try ring)
+  simp_rw [hpt]
+  rw [Finset.prod_add]
+  refine Finset.sum_congr rfl fun K _ => ?_
+  have hℓ : ∀ S : Finset V, ∏ v ∈ univ \ K, (if v ∈ S then ladderA n else 1) = ladderA n ^ #(S \ K) := by
+    intro S
+    rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const, one_pow, mul_one]
+    congr 2
+    ext v; simp [and_comm]
+  rw [Finset.prod_mul_distrib, hℓ, hℓ]
+  split_ifs with h
+  · rw [Finset.prod_congr rfl (fun v hv => ite_eq_left ⟨h.1 hv, h.2 hv⟩), Finset.prod_const]
+    ring
+  · obtain ⟨v, hvK, hv⟩ : ∃ v ∈ K, ¬ (v ∈ σ.support ∧ v ∈ τ.support) := by
+      by_contra hc
+      push Not at hc
+      exact h ⟨fun v hv => (hc v hv).1, fun v hv => (hc v hv).2⟩
+    rw [Finset.prod_eq_zero hvK (ite_eq_right hv), zero_mul]
+
+/-! ### Step (iii) for `Fin n` -/
+
+open Classical in
+/-- The forest pair sum `∑ (-1)^{|Φ_σ| + |Φ_τ|} n^{n - |Φ_σ| - |Φ_τ|}` over the forest pairs `(Φ_σ, Φ_τ)` with
+`Φ_σ ⊆ σ` and `Φ_τ ⊆ τ`; it is the forest expansion of `det (n I - L_{σ ⊔ τ})` for the multigraph `σ ⊔ τ`
+(Lemma 5.3), and equals `det (n I - L_{σ ∪ τ})` for arc-disjoint `σ, τ` (`det_eq_forestPairSum`). -/
+noncomputable def forestPairSum (n : ℕ) (σ τ : Perm (Fin n)) : ℚ :=
+  ∑ Φσ ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+    ∑ Φτ ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+      if ContainsArcs σ Φσ ∧ ContainsArcs τ Φτ ∧ IsForestPair Φσ Φτ then
+        (-1) ^ (#Φσ + #Φτ) * (n : ℚ) ^ (n - (#Φσ + #Φτ))
+      else 0
+
+/-- **Step (iii).** For arc-disjoint `σ, τ`, the forest expansion (Lemma 5.3) of `det (n I - L_{σ ∪ τ})` is the
+forest pair sum. -/
+theorem det_eq_forestPairSum {σ τ : Perm (Fin n)} (h : ArcDisjoint σ τ) :
+    ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+        outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det = forestPairSum n σ τ := by
+  rw [det_natCast_smul_one_sub_outLaplacian_arcSet _ (fun e he => ?_)]
+  · exact sum_forest_union_eq h (fun k => (-1) ^ k * (n : ℚ) ^ (n - k))
+  · rcases Finset.mem_union.mp he with he | he <;> exact (mem_permArcs.mp he).1
+
+/-! ### Step (iv): separation -/
+
+/-- Moving two outer sums past a third one. -/
+theorem sum_comm_three {α β γ M : Type*} [AddCommMonoid M] (s : Finset α) (t : Finset β) (u : Finset γ)
+    (f : α → β → γ → M) :
+    ∑ a ∈ s, ∑ b ∈ t, ∑ c ∈ u, f a b c = ∑ c ∈ u, ∑ a ∈ s, ∑ b ∈ t, f a b c :=
+  calc ∑ a ∈ s, ∑ b ∈ t, ∑ c ∈ u, f a b c = ∑ a ∈ s, ∑ c ∈ u, ∑ b ∈ t, f a b c :=
+        Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+    _ = _ := Finset.sum_comm
+
+/-- Moving two outer sums past four inner ones. -/
+theorem sum_comm_six {α β γ δ ε ζ M : Type*} [AddCommMonoid M] (s₁ : Finset α) (s₂ : Finset β)
+    (s₃ : Finset γ) (s₄ : Finset δ) (s₅ : Finset ε) (s₆ : Finset ζ) (f : α → β → γ → δ → ε → ζ → M) :
+    ∑ a ∈ s₁, ∑ b ∈ s₂, ∑ c ∈ s₃, ∑ d ∈ s₄, ∑ e ∈ s₅, ∑ g ∈ s₆, f a b c d e g =
+      ∑ c ∈ s₃, ∑ d ∈ s₄, ∑ e ∈ s₅, ∑ g ∈ s₆, ∑ a ∈ s₁, ∑ b ∈ s₂, f a b c d e g := by
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [sum_comm_three]
+
+open Classical in
+/-- **Forest expansion of `S_n`** (steps (i) to (iv) above; kept for reference, not used in the proof of
+Theorem 5.5). With `a = 1/(n-2)` and
+`κ = 1/((n-2)(n-3)) - a^2`,
+`S_n = ∑_{E, K, Φ_σ, Φ_τ} (-1)^{|E| + |Φ_σ| + |Φ_τ|} n^{n - |Φ_σ| - |Φ_τ|} κ^{|K|} Λ(Φ_σ ∪ E, K) Λ(Φ_τ ∪ E, K)`,
+where `E`, `Φ_σ`, `Φ_τ` run over the sets of non-loop arcs on `Fin n`, `K` over the sets of vertices, only forest
+pairs `(Φ_σ, Φ_τ)` contribute, and `Λ(P, K) = lambdaSum a P K` is the sum of Lemma 5.4. -/
+theorem pairSum_eq_configSum (n : ℕ) :
+    pairSum n =
+      ∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+        ∑ Φσ ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+          ∑ Φτ ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+            if IsForestPair Φσ Φτ then
+              (-1) ^ (#E + #Φσ + #Φτ) * (n : ℚ) ^ (n - (#Φσ + #Φτ)) * ladderKappa n ^ #K *
+                lambdaSum (ladderA n) (Φσ ∪ E) K * lambdaSum (ladderA n) (Φτ ∪ E) K
+            else 0 := by
+  set G : Finset (Fin n × Fin n) → Finset (Fin n) → Finset (Fin n × Fin n) → Finset (Fin n × Fin n) →
+      Perm (Fin n) → Perm (Fin n) → ℚ := fun E K Φσ Φτ σ τ =>
+    (if ContainsArcs σ E ∧ ContainsArcs τ E then (-1 : ℚ) ^ #E else 0) *
+      ((-1) ^ (σ.cycleType.card + τ.cycleType.card) *
+        (if K ⊆ σ.support ∧ K ⊆ τ.support then
+          ladderKappa n ^ #K * ladderA n ^ #(σ.support \ K) * ladderA n ^ #(τ.support \ K)
+        else 0) *
+        (if ContainsArcs σ Φσ ∧ ContainsArcs τ Φτ ∧ IsForestPair Φσ Φτ then
+          (-1) ^ (#Φσ + #Φτ) * (n : ℚ) ^ (n - (#Φσ + #Φτ))
+        else 0)) with hG
+  have hstep : ∀ σ τ : Perm (Fin n),
+      (if ArcDisjoint σ τ then
+        (-1) ^ (σ.cycleType.card + τ.cycleType.card) * (∏ v, ladderLam n (supportDeg σ τ v)) *
+          ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+            outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det
+      else 0) =
+      ∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+        ∑ Φσ ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+          ∑ Φτ ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, G E K Φσ Φτ σ τ := by
+    intro σ τ
+    have h1 : (if ArcDisjoint σ τ then
+        (-1) ^ (σ.cycleType.card + τ.cycleType.card) * (∏ v, ladderLam n (supportDeg σ τ v)) *
+          ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+            outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det
+        else 0) =
+        (∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+          if ContainsArcs σ E ∧ ContainsArcs τ E then (-1 : ℚ) ^ #E else 0) *
+        ((-1) ^ (σ.cycleType.card + τ.cycleType.card) * ((∏ v, ladderLam n (supportDeg σ τ v)) *
+          forestPairSum n σ τ)) := by
+      rw [sum_neg_one_pow_commonArcs]
+      split_ifs with h
+      · rw [det_eq_forestPairSum h, one_mul, mul_assoc]
+      · rw [zero_mul]
+    rw [h1, prod_ladderLam_eq_sum, forestPairSum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun E _ => ?_
+    rw [Finset.sum_mul_sum, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun K _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun Φσ _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun Φτ _ => ?_
+    rw [hG]
+    ring
+  unfold pairSum
+  simp_rw [hstep]
+  rw [sum_comm_six]
+  refine Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun K _ =>
+    Finset.sum_congr rfl fun Φσ _ => Finset.sum_congr rfl fun Φτ _ => ?_
+  by_cases hF : IsForestPair Φσ Φτ
+  · rw [ite_eq_left hF]
+    unfold lambdaSum
+    rw [Finset.sum_filter, Finset.sum_filter, mul_assoc _ (∑ σ : Perm (Fin n), _), Finset.sum_mul_sum,
+      Finset.mul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun τ _ => ?_
+    rw [hG]
+    have hc : ∀ (ρ : Perm (Fin n)) (P : Finset (Fin n × Fin n)),
+        (∀ p ∈ P ∪ E, ρ p.1 = p.2) ↔ ContainsArcs ρ P ∧ ContainsArcs ρ E := fun _ _ => containsArcs_union
+    simp only [hc]
+    by_cases c1 : ContainsArcs σ Φσ <;> by_cases c2 : ContainsArcs σ E <;>
+      by_cases c3 : ContainsArcs τ Φτ <;> by_cases c4 : ContainsArcs τ E <;>
+      by_cases c5 : K ⊆ σ.support <;> by_cases c6 : K ⊆ τ.support <;>
+      simp only [c1, c2, c3, c4, c5, c6, hF, and_self, and_true, and_false,
+        ite_true, ite_false, mul_zero, zero_mul]
+    all_goals ring
+  · rw [ite_eq_right hF]
+    refine Finset.sum_eq_zero fun σ _ => Finset.sum_eq_zero fun τ _ => ?_
+    rw [hG]
+    simp [hF]
+
+end PairSum
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationExpansion -/
+
+
+/- Begin AlonTarsiOrders.ClassificationLeibniz -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Leibniz expansion of the pair sum `S_n` (Theorem 5.5, Section 5.3)
+
+This file expands the sum `S_n` of Theorem 5.5 of the paper (`pairSum n`) by the Leibniz formula for
+`det (n I - L_{σ ∪ τ})`, as in Steps 1 and 2 of the proof of Theorem 5.5 in the paper (an expansion into forests by
+Lemma 5.3 is in `AlonTarsiOrders.ClassificationExpansion`, kept for reference). It is the first step of the route to
+Theorem 5.5 described in `AlonTarsiOrders.Classification`, whose classification has no trees. Where the paper
+applies equation (5.1) (the two-layer form of Lemma 5.4, by linearity in the vertex factors `h_v`), Lean decouples
+`h_v` explicitly with an extra sum over a set `K` of vertices.
+
+## The expansion
+
+For arc-disjoint `σ, τ`, the matrix `n I - L_{σ ∪ τ}` has diagonal entries `n - d_v` and off-diagonal entries
+`[σ v = w] + [τ v = w]` (`matrix_entry_eq`). By the Leibniz formula,
+`det (n I - L_{σ ∪ τ}) = ∑_π sign π ∏_v M_{v, π v}` (`det_eq_sum_leibProd`). For a vertex moved by `π`, the factor
+`[σ v = π v] + [τ v = π v]` is expanded by choosing a set `B_σ ⊆ S_π` of vertices whose `π`-arc is used by `σ`, the
+other moved vertices `B_τ = S_π \ B_σ` using `τ`. The vertex weights are
+`h_v(s, t) = λ(s + t) (n - s - t)` for `π v = v` and `h_v(s, t) = λ(s + t)` otherwise (`s = [v ∈ S_σ]`,
+`t = [v ∈ S_τ]`), and they are decoupled as `h_v(s, t) = p_v ℓ_v(s) ℓ_v(t) + κ_v s t` with
+`p_v = n`, `ℓ_v(1) = a (n - 1) / n`, `κ_v = 1/(n-3) - a^2 (n-1)^2 / n` for `π v = v` and
+`p_v = 1`, `ℓ_v(1) = a`, `κ_v = κ` otherwise (`ℓ_v(0) = 1`, `a = 1/(n-2)`); expanding the product over `v` introduces
+a set `K` of vertices (weight `κ_v s t`). Arc-disjointness is removed by inclusion-exclusion over the common arcs `E`
+as in Step 2 of the proof of Theorem 5.5. The result (`pairSum_eq_leibnizSum`) is
+`S_n = ∑_{E, π, B_σ, K} (-1)^{|E|} sign π ∏_v c_v Λ_W(E ∪ π|_{B_σ}) Λ_W(E ∪ π|_{B_τ})`,
+with `c_v = κ_v` (`v ∈ K`) or `p_v` (`v ∉ K`) and the weighted sign-cancellation sums
+`Λ_W(P) = ∑_{σ ⊇ P} (-1)^{c(σ)} ∏_v w_v(σ)` (`lambdaSumW`), where `w_v(σ) = 1` or `0` for `v ∈ K`
+(moved or fixed by `σ`) and `ℓ_v(1)` or `1` for `v ∉ K`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+section Weighted
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+open Classical in
+/-- The weighted sign-cancellation sum `Λ_W(P) = ∑_{σ ⊇ P} (-1)^{c(σ)} ∏_v w_v(σ)`, where `w_v(σ) = w₁ v` if `σ`
+moves `v` and `w₀ v` otherwise. For `w₀ v = [v ∉ K]` and `w₁ v = a^{[v ∉ K]}` it is `Λ(P, K)` of Lemma 5.4. -/
+noncomputable def lambdaSumW (w₀ w₁ : V → R) (P : Finset (V × V)) : R :=
+  ∑ σ : Perm V, if ContainsArcs σ P then
+    (-1) ^ σ.cycleType.card * ∏ v, (if v ∈ σ.support then w₁ v else w₀ v) else 0
+
+/-- The arcs `(v, π v)`, `v ∈ B`, of a permutation `π` on a set `B` of vertices. -/
+def permArcsOn (π : Perm V) (B : Finset V) : Finset (V × V) :=
+  B.image fun v => (v, π v)
+
+omit [Fintype V] in
+theorem containsArcs_permArcsOn {σ π : Perm V} {B : Finset V} :
+    ContainsArcs σ (permArcsOn π B) ↔ ∀ v ∈ B, σ v = π v := by
+  simp [ContainsArcs, permArcsOn]
+
+/-- For arc-disjoint `σ, τ`, the out-degree of `v` in `σ ∪ τ` is `d_v = [v ∈ S_σ] + [v ∈ S_τ]`. -/
+theorem card_out_permArcs_union {σ τ : Perm V} (h : ArcDisjoint σ τ) (v : V) :
+    Fintype.card {w // (v, w) ∈ permArcs σ ∪ permArcs τ} = supportDeg σ τ v := by
+  rw [Fintype.card_subtype]
+  have hmem : ∀ w, (v, w) ∈ permArcs σ ∪ permArcs τ ↔ (v ≠ w ∧ σ v = w) ∨ (v ≠ w ∧ τ v = w) := by
+    intro w; simp [mem_permArcs]
+  by_cases hs : σ v = v <;> by_cases ht : τ v = v
+  · have : univ.filter (fun w => (v, w) ∈ permArcs σ ∪ permArcs τ) = ∅ := by
+      ext w; simp only [mem_filter, mem_univ, true_and, hmem, Finset.notMem_empty, iff_false]
+      rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · exact h1 (hs ▸ h2)
+      · exact h1 (ht ▸ h2)
+    rw [this]; simp [supportDeg, Perm.mem_support, hs, ht]
+  · have : univ.filter (fun w => (v, w) ∈ permArcs σ ∪ permArcs τ) = {τ v} := by
+      ext w; simp only [mem_filter, mem_univ, true_and, hmem, mem_singleton]
+      constructor
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+        · exact absurd (hs ▸ h2) h1
+        · exact h2.symm
+      · rintro rfl; exact Or.inr ⟨Ne.symm ht, rfl⟩
+    rw [this]; simp [supportDeg, Perm.mem_support, hs, ht]
+  · have : univ.filter (fun w => (v, w) ∈ permArcs σ ∪ permArcs τ) = {σ v} := by
+      ext w; simp only [mem_filter, mem_univ, true_and, hmem, mem_singleton]
+      constructor
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+        · exact h2.symm
+        · exact absurd (ht ▸ h2) h1
+      · rintro rfl; exact Or.inl ⟨Ne.symm hs, rfl⟩
+    rw [this]; simp [supportDeg, Perm.mem_support, hs, ht]
+  · have hne : σ v ≠ τ v := fun he => hs (h v he)
+    have : univ.filter (fun w => (v, w) ∈ permArcs σ ∪ permArcs τ) = {σ v, τ v} := by
+      ext w; simp only [mem_filter, mem_univ, true_and, hmem, mem_insert, mem_singleton]
+      constructor
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+        · exact Or.inl h2.symm
+        · exact Or.inr h2.symm
+      · rintro (rfl | rfl)
+        · exact Or.inl ⟨Ne.symm hs, rfl⟩
+        · exact Or.inr ⟨Ne.symm ht, rfl⟩
+    rw [this, Finset.card_pair hne]
+    simp [supportDeg, Perm.mem_support, hs, ht]
+
+end Weighted
+
+section Leibniz
+
+variable {n : ℕ}
+
+/-- The entries of `n I - L_{σ ∪ τ}` for arc-disjoint `σ, τ`: `n - d_v` on the diagonal and
+`[σ v = w] + [τ v = w]` off the diagonal. -/
+theorem matrix_entry_eq {σ τ : Perm (Fin n)} (h : ArcDisjoint σ τ) (v w : Fin n) :
+    ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+        outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))) v w =
+      if v = w then (n : ℚ) - supportDeg σ τ v
+      else (if σ v = w then 1 else 0) + (if τ v = w then 1 else 0) := by
+  simp only [outLaplacian, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.diagonal_apply,
+    adjMatrix_arcSetHead_apply, smul_eq_mul]
+  by_cases hvw : v = w
+  · subst hvw
+    have hl : (v, v) ∉ permArcs σ ∪ permArcs τ := by simp [mem_permArcs]
+    simp only [ite_true, hl, ite_false, card_out_permArcs_union h v, mul_one, sub_zero]
+  · simp only [hvw, ite_false, mul_zero, zero_sub, sub_neg_eq_add, zero_add]
+    have hmem : (v, w) ∈ permArcs σ ∪ permArcs τ ↔ σ v = w ∨ τ v = w := by
+      simp [mem_permArcs, hvw]
+    by_cases h1 : σ v = w <;> by_cases h2 : τ v = w
+    · exact absurd ((h v (h1.trans h2.symm)).symm.trans h1) hvw
+    · simp [hmem, h1, h2]
+    · simp [hmem, h1, h2]
+    · simp [hmem, h1, h2]
+
+/-- The Leibniz product `∏_v M_{v, π v}` for the matrix `M` with diagonal entries `n - d_v` and off-diagonal
+entries `[σ v = w] + [τ v = w]` (defined for all pairs `σ, τ`). -/
+noncomputable def leibProd (n : ℕ) (σ τ π : Perm (Fin n)) : ℚ :=
+  ∏ v, if v = π v then (n : ℚ) - supportDeg σ τ v
+    else (if σ v = π v then 1 else 0) + (if τ v = π v then 1 else 0)
+
+/-- **Leibniz formula** for `det (n I - L_{σ ∪ τ})`, `σ, τ` arc-disjoint. -/
+theorem det_eq_sum_leibProd {σ τ : Perm (Fin n)} (h : ArcDisjoint σ τ) :
+    ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+        outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det =
+      ∑ π : Perm (Fin n), ((Perm.sign π : ℤ) : ℚ) * leibProd n σ τ π := by
+  rw [← Matrix.det_transpose, Matrix.det_apply']
+  refine Finset.sum_congr rfl fun π _ => ?_
+  simp only [leibProd, Matrix.transpose_apply, matrix_entry_eq h]
+
+/-- The factor `p_v` of the decoupled vertex weight: `n` if `π` fixes `v`, `1` otherwise. -/
+noncomputable def leibP (n : ℕ) (π : Perm (Fin n)) (v : Fin n) : ℚ :=
+  if π v = v then n else 1
+
+/-- The factor `ℓ_v(1)` of the decoupled vertex weight: `a (n - 1) / n` if `π` fixes `v`, `a` otherwise. -/
+noncomputable def leibL (n : ℕ) (π : Perm (Fin n)) (v : Fin n) : ℚ :=
+  if π v = v then ladderA n * ((n : ℚ) - 1) / n else ladderA n
+
+/-- The factor `κ_v` of the decoupled vertex weight: `1/(n-3) - a^2 (n-1)^2 / n` if `π` fixes `v`, `κ` otherwise. -/
+noncomputable def leibKappa (n : ℕ) (π : Perm (Fin n)) (v : Fin n) : ℚ :=
+  if π v = v then 1 / ((n : ℚ) - 3) - ladderA n ^ 2 * ((n : ℚ) - 1) ^ 2 / n else ladderKappa n
+
+/-- The weight `w₀` (vertex fixed by the layer): `0` on `K`, `1` off `K`. -/
+noncomputable def leibW₀ (K : Finset (Fin n)) (v : Fin n) : ℚ :=
+  if v ∈ K then 0 else 1
+
+/-- The weight `w₁` (vertex moved by the layer): `1` on `K`, `ℓ_v(1)` off `K`. -/
+noncomputable def leibW₁ (n : ℕ) (π : Perm (Fin n)) (K : Finset (Fin n)) (v : Fin n) : ℚ :=
+  if v ∈ K then 1 else leibL n π v
+
+/-- The decoupling of the vertex weights:
+`λ(d_v) (n - d_v) = n ℓ(s) ℓ(t) + κ_v s t` for `π v = v` and `λ(d_v) = ℓ(s) ℓ(t) + κ s t` otherwise. -/
+theorem vertexWeight_decouple (hn : (n : ℚ) ≠ 0) (hn2 : (n : ℚ) - 2 ≠ 0) (σ τ π : Perm (Fin n)) (v : Fin n) :
+    ladderLam n (supportDeg σ τ v) * (if π v = v then (n : ℚ) - supportDeg σ τ v else 1) =
+      leibKappa n π v * (if v ∈ σ.support then 1 else 0) * (if v ∈ τ.support then 1 else 0) +
+        leibP n π v * (if v ∈ σ.support then leibL n π v else 1) *
+          (if v ∈ τ.support then leibL n π v else 1) := by
+  have h2 := ladderLam_two n
+  have h1 := ladderLam_one n
+  have h0 := ladderLam_zero n
+  by_cases hπ : π v = v <;> by_cases hs : v ∈ σ.support <;> by_cases ht : v ∈ τ.support <;>
+    simp only [supportDeg, hπ, hs, ht, ite_true, ite_false, leibKappa, leibP, leibL, ladderKappa,
+      Nat.reduceAdd, Nat.cast_ofNat, Nat.cast_one, Nat.cast_zero, add_zero, zero_add, h0, h1, h2]
+  · have key : 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3)) * ((n : ℚ) - 2) = 1 / ((n : ℚ) - 3) := by
+      rw [one_div, mul_inv, mul_comm, ← mul_assoc, mul_inv_cancel₀ hn2, one_mul, one_div]
+    rw [key]
+    field_simp
+    ring
+  all_goals first
+    | ring1
+    | (simp only [mul_zero, mul_one, zero_add]; rw [mul_div_cancel₀ _ hn])
+
+open Classical in
+/-- The product of the vertex weights `λ(d_v)` and the Leibniz product, expanded over the set `B_σ ⊆ S_π` of
+`π`-arcs used by `σ` and the set `K` of the decoupling. -/
+theorem prod_ladderLam_mul_leibProd (hn : (n : ℚ) ≠ 0) (hn2 : (n : ℚ) - 2 ≠ 0) (σ τ π : Perm (Fin n)) :
+    (∏ v, ladderLam n (supportDeg σ τ v)) * leibProd n σ τ π =
+      ∑ Bσ ∈ π.support.powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+        if ContainsArcs σ (permArcsOn π Bσ) ∧ ContainsArcs τ (permArcsOn π (π.support \ Bσ)) then
+          (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+            (∏ v, if v ∈ σ.support then leibW₁ n π K v else leibW₀ K v) *
+              (∏ v, if v ∈ τ.support then leibW₁ n π K v else leibW₀ K v)
+        else 0 := by
+  set Z : Fin n → ℚ := fun v =>
+    ladderLam n (supportDeg σ τ v) * (if π v = v then (n : ℚ) - supportDeg σ τ v else 1) with hZ
+  set X : Fin n → ℚ := fun v =>
+    if π v = v then 0 else ladderLam n (supportDeg σ τ v) * (if σ v = π v then 1 else 0) with hX
+  set Y : Fin n → ℚ := fun v =>
+    if π v = v then ladderLam n (supportDeg σ τ v) * ((n : ℚ) - supportDeg σ τ v)
+    else ladderLam n (supportDeg σ τ v) * (if τ v = π v then 1 else 0) with hY
+  have h1 : (∏ v, ladderLam n (supportDeg σ τ v)) * leibProd n σ τ π = ∏ v, (X v + Y v) := by
+    rw [leibProd, ← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun v _ => ?_
+    by_cases hπ : π v = v
+    · simp [hX, hY, hπ]
+    · have : ¬ v = π v := fun h => hπ h.symm
+      simp only [hX, hY, hπ, this, ite_false]
+      ring
+  rw [h1, Finset.prod_add]
+  have hsub := Finset.sum_subset (f := fun B => (∏ v ∈ B, X v) * ∏ v ∈ univ \ B, Y v)
+    (Finset.powerset_mono.mpr (Finset.subset_univ π.support)) (by
+      intro B _ hB
+      rw [Finset.mem_powerset, Finset.not_subset] at hB
+      obtain ⟨v, hvB, hv⟩ := hB
+      rw [Finset.prod_eq_zero hvB (by simp [hX, Perm.notMem_support.mp hv]), zero_mul])
+  rw [← hsub]
+  refine Finset.sum_congr rfl fun B hB => ?_
+  have hBs := Finset.mem_powerset.mp hB
+  have hXY : (∏ v ∈ B, X v) * ∏ v ∈ univ \ B, Y v =
+      ∏ v, ((if (v ∈ B → σ v = π v) ∧ (v ∉ B → π v ≠ v → τ v = π v) then 1 else 0) * Z v) := by
+    have hsplit : ∏ v, (if v ∈ B then X v else Y v) = (∏ v ∈ B, X v) * ∏ v ∈ univ \ B, Y v := by
+      rw [← Finset.prod_mul_prod_compl B, Finset.compl_eq_univ_sdiff]
+      congr 1
+      · exact Finset.prod_congr rfl fun v hv => by simp [hv]
+      · exact Finset.prod_congr rfl fun v hv => by simp [(Finset.mem_sdiff.mp hv).2]
+    rw [← hsplit]
+    refine Finset.prod_congr rfl fun v _ => ?_
+    by_cases hvB : v ∈ B
+    · have hπ : π v ≠ v := Perm.mem_support.mp (hBs hvB)
+      by_cases hσ : σ v = π v <;> simp [hX, hZ, hvB, hπ, hσ]
+    · by_cases hπ : π v = v
+      · simp [hY, hZ, hvB, hπ]
+      · by_cases hτ : τ v = π v <;> simp [hY, hZ, hvB, hπ, hτ]
+  have hC : (∀ v, (v ∈ B → σ v = π v) ∧ (v ∉ B → π v ≠ v → τ v = π v)) ↔
+      ContainsArcs σ (permArcsOn π B) ∧ ContainsArcs τ (permArcsOn π (π.support \ B)) := by
+    rw [containsArcs_permArcsOn, containsArcs_permArcsOn]
+    constructor
+    · intro h
+      exact ⟨fun v hv => (h v).1 hv, fun v hv => (h v).2 (Finset.mem_sdiff.mp hv).2
+        (Perm.mem_support.mp (Finset.mem_sdiff.mp hv).1)⟩
+    · intro h v
+      exact ⟨h.1 v, fun hvB hπ => h.2 v (Finset.mem_sdiff.mpr ⟨Perm.mem_support.mpr hπ, hvB⟩)⟩
+  have hZK : ∏ v, Z v = ∑ K ∈ (univ : Finset (Fin n)).powerset,
+      (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+        (∏ v, if v ∈ σ.support then leibW₁ n π K v else leibW₀ K v) *
+          (∏ v, if v ∈ τ.support then leibW₁ n π K v else leibW₀ K v) := by
+    simp only [hZ]
+    simp_rw [vertexWeight_decouple hn hn2 σ τ π]
+    rw [Finset.prod_add]
+    refine Finset.sum_congr rfl fun K _ => ?_
+    rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib, ← Finset.prod_mul_prod_compl K,
+      Finset.compl_eq_univ_sdiff]
+    congr 1
+    · refine Finset.prod_congr rfl fun v hv => ?_
+      by_cases hs : v ∈ σ.support <;> by_cases ht : v ∈ τ.support <;>
+        simp [hv, hs, ht, leibW₀, leibW₁]
+    · refine Finset.prod_congr rfl fun v hv => ?_
+      have hv' := (Finset.mem_sdiff.mp hv).2
+      by_cases hs : v ∈ σ.support <;> by_cases ht : v ∈ τ.support <;>
+        simp [hv', hs, ht, leibW₀, leibW₁]
+  rw [hXY, Finset.prod_mul_distrib, Finset.prod_boole, hZK]
+  by_cases h : ∀ v, (v ∈ B → σ v = π v) ∧ (v ∉ B → π v ≠ v → τ v = π v)
+  · have h' : ∀ v ∈ (univ : Finset (Fin n)), (v ∈ B → σ v = π v) ∧ (v ∉ B → π v ≠ v → τ v = π v) :=
+      fun v _ => h v
+    rw [ite_eq_left h', one_mul]
+    exact Finset.sum_congr rfl fun K _ => (ite_eq_left (hC.mp h)).symm
+  · have h' : ¬ ∀ v ∈ (univ : Finset (Fin n)), (v ∈ B → σ v = π v) ∧ (v ∉ B → π v ≠ v → τ v = π v) :=
+      fun h'' => h fun v => h'' v (Finset.mem_univ v)
+    rw [ite_eq_right h', zero_mul]
+    exact (Finset.sum_eq_zero fun K _ => ite_eq_right fun hc => h (hC.mpr hc)).symm
+
+open Classical in
+/-- **Leibniz expansion of `S_n`.** For `n ≥ 3`,
+`S_n = ∑_{E, π, B_σ, K} (-1)^{|E|} sign π ∏_v c_v Λ_W(E ∪ π|_{B_σ}) Λ_W(E ∪ π|_{S_π \ B_σ})`,
+where `E` runs over the sets of non-loop arcs, `π` over the permutations of `Fin n`, `B_σ` over the subsets of the
+support `S_π`, `K` over the sets of vertices, `c_v = κ_v` for `v ∈ K` and `c_v = p_v` otherwise, and `Λ_W` is the
+weighted sign-cancellation sum with weights `w₀ = leibW₀ K`, `w₁ = leibW₁ n π K`. -/
+theorem pairSum_eq_leibnizSum (hn : 3 ≤ n) :
+    pairSum n =
+      ∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, ∑ π : Perm (Fin n),
+        ∑ Bσ ∈ π.support.powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+          (-1) ^ #E * ((Perm.sign π : ℤ) : ℚ) * (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+            lambdaSumW (leibW₀ K) (leibW₁ n π K) (E ∪ permArcsOn π Bσ) *
+            lambdaSumW (leibW₀ K) (leibW₁ n π K) (E ∪ permArcsOn π (π.support \ Bσ)) := by
+  have hn0 : (n : ℚ) ≠ 0 := by
+    have : (3 : ℚ) ≤ n := by exact_mod_cast hn
+    intro h; rw [h] at this; norm_num at this
+  have hn2 : (n : ℚ) - 2 ≠ 0 := by
+    have : (3 : ℚ) ≤ n := by exact_mod_cast hn
+    intro h; linarith
+  set T : Perm (Fin n) → Perm (Fin n) → Perm (Fin n) → Finset (Fin n) → Finset (Fin n) → ℚ :=
+    fun σ τ π Bσ K =>
+      if ContainsArcs σ (permArcsOn π Bσ) ∧ ContainsArcs τ (permArcsOn π (π.support \ Bσ)) then
+        (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+          (∏ v, if v ∈ σ.support then leibW₁ n π K v else leibW₀ K v) *
+            (∏ v, if v ∈ τ.support then leibW₁ n π K v else leibW₀ K v)
+      else 0 with hT
+  have hstep : ∀ σ τ : Perm (Fin n),
+      (if ArcDisjoint σ τ then
+        (-1) ^ (σ.cycleType.card + τ.cycleType.card) * (∏ v, ladderLam n (supportDeg σ τ v)) *
+          ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+            outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det
+      else 0) =
+      ∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, ∑ π : Perm (Fin n),
+        ∑ Bσ ∈ π.support.powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+          (if ContainsArcs σ E ∧ ContainsArcs τ E then (-1 : ℚ) ^ #E else 0) *
+            ((-1) ^ (σ.cycleType.card + τ.cycleType.card) *
+              (((Perm.sign π : ℤ) : ℚ) * T σ τ π Bσ K)) := by
+    intro σ τ
+    have h1 : (if ArcDisjoint σ τ then
+        (-1) ^ (σ.cycleType.card + τ.cycleType.card) * (∏ v, ladderLam n (supportDeg σ τ v)) *
+          ((n : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) -
+            outLaplacian ℚ (arcSetHead (permArcs σ ∪ permArcs τ))).det
+        else 0) =
+        (∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset,
+          if ContainsArcs σ E ∧ ContainsArcs τ E then (-1 : ℚ) ^ #E else 0) *
+        ((-1) ^ (σ.cycleType.card + τ.cycleType.card) *
+          ∑ π : Perm (Fin n), ((Perm.sign π : ℤ) : ℚ) *
+            ((∏ v, ladderLam n (supportDeg σ τ v)) * leibProd n σ τ π)) := by
+      rw [sum_neg_one_pow_commonArcs]
+      split_ifs with h
+      · rw [det_eq_sum_leibProd h, one_mul, mul_assoc, Finset.mul_sum]
+        congr 1
+        exact Finset.sum_congr rfl fun π _ => by ring
+      · rw [zero_mul]
+    rw [h1, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun E _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun π _ => ?_
+    rw [prod_ladderLam_mul_leibProd hn0 hn2, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun Bσ _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+  unfold pairSum
+  simp_rw [hstep]
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun E _ => ?_
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun π _ => ?_
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun Bσ _ => ?_
+  rw [sum_comm_three]
+  refine Finset.sum_congr rfl fun K _ => ?_
+  unfold lambdaSumW
+  rw [mul_assoc _ (∑ σ : Perm (Fin n), _), Finset.sum_mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  rw [hT]
+  have hc : ∀ (ρ : Perm (Fin n)) (P : Finset (Fin n × Fin n)),
+      ContainsArcs ρ (E ∪ P) ↔ ContainsArcs ρ E ∧ ContainsArcs ρ P := fun _ _ => containsArcs_union
+  simp only [hc]
+  by_cases c1 : ContainsArcs σ E <;> by_cases c2 : ContainsArcs τ E <;>
+    by_cases c3 : ContainsArcs σ (permArcsOn π Bσ) <;>
+    by_cases c4 : ContainsArcs τ (permArcsOn π (π.support \ Bσ)) <;>
+    simp only [c1, c2, c3, c4, and_self, and_true, and_false, ite_true, ite_false,
+      mul_zero, zero_mul]
+  all_goals ring
+
+end Leibniz
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationLeibniz -/
+
+
+/- Begin AlonTarsiOrders.ClassificationWeights -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Lemma 5.4 with vertex weights, in mark form
+
+For the weighted sign-cancellation sum `Λ_W(P) = ∑_{σ ⊇ P} (-1)^{c(σ)} ∏_v w_v(σ)` (`lambdaSumW`, with `w_v(σ) = w₁ v`
+if `σ` moves `v` and `w₀ v` otherwise) and `P` the arc set of `c(P)` cycles and `q` paths with vertex set `V(P)`,
+Lemma 5.4 of the paper takes the form (`lambdaSumW_arcSet`)
+`Λ_W(P) = (-1)^{c(P) + q} ∏_{v ∈ V(P)} w₁ v · B`, where
+`B = ∏_{v ∉ V(P)} (w₀ v + w₁ v) - ∑_{u ∉ V(P)} w₁ u ∏_{v ∉ V(P), v ≠ u} (w₀ v + w₁ v)` for `q = 0`,
+`B = ∏_{v ∉ V(P)} (w₀ v + w₁ v)` for `q = 1`, and `B = 0` for `q ≥ 2` (`markFactor`).
+For `q = 0` this is the reading as a sum over marks that follows Lemma 5.4 in the paper:
+`B = ∑_μ ∏_{v ∉ V(P)} φ_μ(v)` over "no mark" and a mark on one vertex `u ∉ V(P)`, with `φ = w₀ + w₁` for unmarked
+and `φ = -w₁` for the marked vertex.
+If two arcs of `P` leave or enter the same vertex, `Λ_W(P) = 0` (`lambdaSumW_eq_zero_of_out`,
+`lambdaSumW_eq_zero_of_in`).
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+/-- `Λ_W(P)` as a signed weighted sum with weights `w₀` (fixed) and `-w₁` (moved). -/
+theorem lambdaSumW_eq_weightedSum (w₀ w₁ : V → R) (P : Finset (V × V)) :
+    lambdaSumW w₀ w₁ P = weightedSum w₀ (fun v => -w₁ v) (fun σ => ∀ p ∈ P, σ p.1 = p.2) := by
+  classical
+  unfold lambdaSumW weightedSum
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  by_cases hP : ContainsArcs σ P
+  · rw [ite_eq_left hP, ite_eq_left (show ∀ p ∈ P, σ p.1 = p.2 from hP)]
+    have hprod : ∏ v, vertexWeight w₀ (fun v => -w₁ v) σ v =
+        (-1) ^ σ.support.card * ∏ v, (if v ∈ σ.support then w₁ v else w₀ v) := by
+      rw [← Finset.prod_mul_prod_compl σ.support, ← Finset.prod_mul_prod_compl σ.support
+        (fun v => if v ∈ σ.support then w₁ v else w₀ v)]
+      have h1 : ∏ v ∈ σ.support, vertexWeight w₀ (fun v => -w₁ v) σ v =
+          (-1) ^ σ.support.card * ∏ v ∈ σ.support, (if v ∈ σ.support then w₁ v else w₀ v) := by
+        rw [← Finset.prod_const, ← Finset.prod_mul_distrib]
+        refine Finset.prod_congr rfl fun v hv => ?_
+        rw [vertexWeight, ite_eq_right (Perm.mem_support.mp hv), ite_eq_left hv]
+        ring
+      have h2 : ∏ v ∈ σ.supportᶜ, vertexWeight w₀ (fun v => -w₁ v) σ v =
+          ∏ v ∈ σ.supportᶜ, (if v ∈ σ.support then w₁ v else w₀ v) := by
+        refine Finset.prod_congr rfl fun v hv => ?_
+        have hv' : v ∉ σ.support := Finset.mem_compl.mp hv
+        rw [vertexWeight, ite_eq_left (Perm.notMem_support.mp hv'), ite_eq_right hv']
+      rw [h1, h2]
+      ring
+    rw [hprod, Perm.sign_of_cycleType, Perm.sum_cycleType]
+    push_cast
+    have h2 : ((-1 : R) ^ σ.support.card) ^ 2 = 1 := by
+      rw [← pow_mul]; exact Even.neg_one_pow ⟨σ.support.card, by ring⟩
+    rw [pow_add]
+    linear_combination (-(-1 : R) ^ σ.cycleType.card *
+      ∏ v, (if v ∈ σ.support then w₁ v else w₀ v)) * h2
+  · rw [ite_eq_right hP, ite_eq_right (show ¬ ∀ p ∈ P, σ p.1 = p.2 from hP)]
+
+omit [Fintype V] [DecidableEq V] in
+/-- The factors of the prescribed chains for the weights `w₀`, `-w₁`. -/
+theorem prod_chain_factors_neg (w₁ : V → R) (L : List (List V)) :
+    (L.map fun l => -((-1) ^ l.length * (l.map fun v => -w₁ v).prod)).prod =
+      (-1) ^ L.length * (L.flatten.map w₁).prod := by
+  induction L with
+  | nil => simp
+  | cons l L ih =>
+    rw [List.map_cons, List.prod_cons, ih]
+    have hl : (-1 : R) ^ l.length * (l.map fun v => -w₁ v).prod = (l.map w₁).prod := by
+      induction l with
+      | nil => simp
+      | cons v l ihl =>
+        simp only [List.length_cons, List.map_cons, List.prod_cons, pow_succ]
+        rw [← ihl]
+        ring
+    rw [hl, List.length_cons, List.flatten_cons, List.map_append, List.prod_append, pow_succ]
+    ring
+
+/-- The factor `B` of Lemma 5.4 with vertex weights: for `q = 0` the mark sum
+`∏_{v ∉ W} (w₀ v + w₁ v) - ∑_{u ∉ W} w₁ u ∏_{v ∉ W, v ≠ u} (w₀ v + w₁ v)`, for `q = 1` the product
+`∏_{v ∉ W} (w₀ v + w₁ v)`, and `0` for `q ≥ 2`. -/
+noncomputable def markFactor (w₀ w₁ : V → R) (W : Finset V) (q : ℕ) : R :=
+  if q = 0 then
+    (∏ v ∈ univ \ W, (w₀ v + w₁ v)) -
+      ∑ u ∈ univ \ W, w₁ u * ∏ v ∈ (univ \ W).erase u, (w₀ v + w₁ v)
+  else if q = 1 then ∏ v ∈ univ \ W, (w₀ v + w₁ v) else 0
+
+/-- Evaluation of the determinant-type closed form of `weightedSum_true` for the final weights of
+`weightedSum_arcSet`: `H` the path heads, `W ⊇ H` the vertex set. -/
+theorem weightedSum_final_evalW (w₀ w₁ : V → R) (H W : Finset V) (hHW : H ⊆ W) :
+    (∏ v, (if v ∈ H then 0 else if v ∈ W then 1 else w₀ v + w₁ v)) +
+      ∑ u, (if u ∈ H then 1 else if u ∈ W then 0 else -w₁ u) *
+        ∏ v ∈ univ.erase u, (if v ∈ H then 0 else if v ∈ W then 1 else w₀ v + w₁ v) =
+      markFactor w₀ w₁ W H.card := by
+  set F : V → R := fun v => if v ∈ H then 0 else if v ∈ W then 1 else w₀ v + w₁ v with hF
+  have hprodW : ∀ s : Finset V, (∀ v ∈ s, v ∉ H) → ∏ v ∈ s, F v = ∏ v ∈ s \ W, (w₀ v + w₁ v) := by
+    intro s hs
+    rw [← Finset.prod_filter_mul_prod_filter_not s (fun v => v ∈ W)]
+    rw [Finset.prod_eq_one (fun v hv => by
+      rw [Finset.mem_filter] at hv; simp [hF, hs v hv.1, hv.2]), one_mul]
+    have hfs : s.filter (fun v => ¬ v ∈ W) = s \ W := by ext; simp
+    rw [hfs]
+    refine Finset.prod_congr rfl fun v hv => ?_
+    rw [Finset.mem_sdiff] at hv
+    simp [hF, hs v hv.1, hv.2]
+  rcases Nat.lt_or_ge H.card 2 with hlt | hge
+  · rcases Nat.lt_succ_iff.mp hlt |> Nat.le_one_iff_eq_zero_or_eq_one.mp with h0 | h1
+    · have hH : H = ∅ := Finset.card_eq_zero.mp h0
+      subst hH
+      rw [markFactor, ite_eq_left (by simp)]
+      rw [hprodW univ (by simp), ← Finset.sum_filter_add_sum_filter_not univ (fun u => u ∈ W)]
+      rw [Finset.sum_eq_zero (fun u hu => by
+        rw [Finset.mem_filter] at hu; simp [hu.2]), zero_add]
+      have hfilt : univ.filter (fun u => u ∉ W) = univ \ W := by ext; simp
+      rw [hfilt, sub_eq_add_neg, ← Finset.sum_neg_distrib]
+      congr 1
+      refine Finset.sum_congr rfl fun u hu => ?_
+      have huW : u ∉ W := (Finset.mem_sdiff.mp hu).2
+      rw [hprodW _ (by simp)]
+      simp only [Finset.notMem_empty, ite_false, huW]
+      have : (univ.erase u) \ W = (univ \ W).erase u := by ext; simp [and_comm]
+      rw [this]
+      ring
+    · obtain ⟨h, rfl⟩ := Finset.card_eq_one.mp h1
+      rw [Finset.card_singleton, markFactor, ite_eq_right (by norm_num), ite_eq_left rfl]
+      have hhW : h ∈ W := hHW (Finset.mem_singleton_self h)
+      rw [Finset.prod_eq_zero (Finset.mem_univ h) (by simp), zero_add]
+      rw [Finset.sum_eq_single h]
+      · rw [hprodW _ (by simp)]
+        have : (univ.erase h) \ W = univ \ W := by
+          ext v; simp only [Finset.mem_sdiff, Finset.mem_erase, Finset.mem_univ, and_true, true_and]
+          exact ⟨fun h' => h'.2, fun h' => ⟨fun e => h' (e ▸ hhW), h'⟩⟩
+        rw [this]
+        simp
+      · intro u _ hu
+        rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hu, Finset.mem_univ h⟩) (by simp),
+          mul_zero]
+      · simp
+  · rw [markFactor, ite_eq_right (by omega), ite_eq_right (by omega)]
+    obtain ⟨h₁, hh₁, h₂, hh₂, hne⟩ := Finset.one_lt_card.mp (by omega : 1 < H.card)
+    rw [Finset.prod_eq_zero (Finset.mem_univ h₁) (by simp [hh₁]), zero_add]
+    refine Finset.sum_eq_zero fun u _ => ?_
+    by_cases hu : u = h₁
+    · subst hu
+      rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hne, Finset.mem_univ h₂⟩) (by simp [hh₂]),
+        mul_zero]
+    · rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hu, Finset.mem_univ h₁⟩) (by simp [hh₁]),
+        mul_zero]
+
+/-- **Lemma 5.4 with vertex weights.** For `P` the arc set of the vertex-disjoint cycles `cycles` and paths `paths`
+(each with at least two vertices), `Λ_W(P) = (-1)^{c(P) + q} ∏_{v ∈ V(P)} w₁ v · B(q)` with `B = markFactor`. -/
+theorem lambdaSumW_arcSet (w₀ w₁ : V → R) (cycles paths : List (List V))
+    (hc : ∀ l ∈ cycles, 2 ≤ l.length) (hp : ∀ l ∈ paths, 2 ≤ l.length)
+    (hnd : (cycles.flatten ++ paths.flatten).Nodup) :
+    lambdaSumW w₀ w₁ (arcSet cycles paths) =
+      (-1) ^ (cycles.length + paths.length) * (∏ v ∈ vertexSet cycles paths, w₁ v) *
+        markFactor w₀ w₁ (vertexSet cycles paths) paths.length := by
+  rw [lambdaSumW_eq_weightedSum, weightedSum_arcSet _ _ _ _ hc hp hnd, prod_chain_factors_neg]
+  set H : Finset V := (paths.filterMap List.head?).toFinset with hH
+  set W : Finset V := vertexSet cycles paths with hW
+  have hHW : H ⊆ W := by
+    intro v hv
+    rw [hH, List.mem_toFinset] at hv
+    simp [hW, vertexSet, mem_flatten_of_mem_heads hv]
+  have hd : ∀ v, ((if v ∈ paths.flatten then 1 else if v ∈ cycles.flatten then 1 else w₀ v) -
+      (if v ∈ H then 1 else if v ∈ W then 0 else -w₁ v) : R) =
+      if v ∈ H then 0 else if v ∈ W then 1 else w₀ v + w₁ v := by
+    intro v
+    by_cases h1 : v ∈ paths.filterMap List.head?
+    · simp [hH, h1, mem_flatten_of_mem_heads h1]
+    · by_cases h2 : v ∈ paths.flatten
+      · simp [hH, hW, vertexSet, h1, h2]
+      · by_cases h3 : v ∈ cycles.flatten
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+  have hb : ∀ v, (if v ∈ paths.filterMap List.head? then 1 else if v ∈ paths.flatten then 0 else
+        if v ∈ cycles.flatten then 0 else -w₁ v : R) =
+      if v ∈ H then 1 else if v ∈ W then 0 else -w₁ v := by
+    intro v
+    by_cases h1 : v ∈ paths.filterMap List.head?
+    · simp [hH, h1]
+    · by_cases h2 : v ∈ paths.flatten
+      · simp [hH, hW, vertexSet, h1, h2]
+      · by_cases h3 : v ∈ cycles.flatten
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+        · simp [hH, hW, vertexSet, h1, h2, h3]
+  simp only [hb]
+  simp only [hd]
+  rw [weightedSum_final_evalW w₀ w₁ H W hHW]
+  have hHcard : H.card = paths.length := by
+    rw [hH, List.toFinset_card_of_nodup ((List.nodup_append.mp hnd).2.1.sublist
+      (filterMap_head_sublist paths))]
+    exact length_filterMap_head paths (fun l hl h => by have := hp l hl; simp [h] at this)
+  rw [hHcard, List.length_append]
+  have hprod : ((cycles ++ paths).flatten.map w₁).prod = ∏ v ∈ W, w₁ v := by
+    rw [hW, vertexSet, ← List.flatten_append, List.prod_toFinset _ (by rwa [List.flatten_append])]
+  rw [hprod]
+
+/-- If two arcs of `P` leave the same vertex towards different heads, `Λ_W(P) = 0`. -/
+theorem lambdaSumW_eq_zero_of_out (w₀ w₁ : V → R) (P : Finset (V × V)) {u v w : V}
+    (hv : (u, v) ∈ P) (hw : (u, w) ∈ P) (hvw : v ≠ w) : lambdaSumW w₀ w₁ P = 0 := by
+  unfold lambdaSumW
+  refine Finset.sum_eq_zero fun σ _ => ite_eq_right fun h => ?_
+  exact absurd ((h (u, v) hv).symm.trans (h (u, w) hw)) hvw
+
+/-- If two arcs of `P` enter the same vertex from different tails, `Λ_W(P) = 0`. -/
+theorem lambdaSumW_eq_zero_of_in (w₀ w₁ : V → R) (P : Finset (V × V)) {u v w : V}
+    (hu : (u, w) ∈ P) (hv : (v, w) ∈ P) (huv : u ≠ v) : lambdaSumW w₀ w₁ P = 0 := by
+  unfold lambdaSumW
+  refine Finset.sum_eq_zero fun σ _ => ite_eq_right fun h => ?_
+  exact absurd (σ.injective ((h (u, w) hu).trans (h (v, w) hv).symm)) huv
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationWeights -/
+
+
+/- Begin AlonTarsiOrders.ClassificationReduce -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# First reduction of the Leibniz sum (Theorem 5.5, Section 5.3, Step 3)
+
+In the Leibniz sum `∑_{E, π, B_σ, K} (-1)^{|E|} sign π ∏_v c_v Λ_W(E ∪ π|_{B_σ}) Λ_W(E ∪ π|_{S_π \ B_σ})`
+(`leibnizSum`, equal to `S_n` by `pairSum_eq_leibnizSum`), an arc of `E` with an end in the support `S_π` of `π`
+must be a `π`-arc: otherwise one of the two arc sets has two arcs leaving or entering a vertex, and its sum
+`Λ_W` vanishes. So only `E = π|_D ∪ E_F` contributes, with `D ⊆ S_π` and `E_F` a set of arcs between vertices
+fixed by `π` (`fixArcs π`). This file proves the resulting form `leibnizSum_eq_reduced`.
+
+The two vanishing arguments are `lambdaSumW_eq_zero_of_out` and `lambdaSumW_eq_zero_of_in`. In addition, this file
+proves the sign-reversing involution `lambdaSumW_eq_zero_of_two_ends`: `Λ_W(P) = 0` whenever two distinct vertices
+are entered by an arc of `P` and left by none (two path ends); it gives the vanishing for `q ≥ 2` paths without a
+decomposition of `P` into lists.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+section General
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+/-- The arcs `(u, w)`, `u ≠ w`, between two vertices fixed by `π`. -/
+def fixArcs (π : Perm V) : Finset (V × V) :=
+  offDiagArcs.filter fun e => π e.1 = e.1 ∧ π e.2 = e.2
+
+omit [Fintype V] in
+theorem permArcsOn_union (π : Perm V) (A B : Finset V) :
+    permArcsOn π (A ∪ B) = permArcsOn π A ∪ permArcsOn π B := by
+  simp [permArcsOn, Finset.image_union]
+
+omit [Fintype V] in
+theorem mem_permArcsOn {π : Perm V} {B : Finset V} {e : V × V} :
+    e ∈ permArcsOn π B ↔ e.1 ∈ B ∧ π e.1 = e.2 := by
+  obtain ⟨u, w⟩ := e
+  simp only [permArcsOn, Finset.mem_image, Prod.mk.injEq]
+  constructor
+  · rintro ⟨v, hv, rfl, rfl⟩; exact ⟨hv, rfl⟩
+  · rintro ⟨hu, hw⟩; exact ⟨u, hu, rfl, hw⟩
+
+omit [Fintype V] in
+theorem card_permArcsOn (π : Perm V) (B : Finset V) : #(permArcsOn π B) = #B :=
+  Finset.card_image_of_injective _ fun _ _ h => (Prod.mk.inj h).1
+
+/-- **Two path ends.** If two distinct vertices `e₁, e₂` are entered by an arc of `P` and left by no arc of `P`,
+then `Λ_W(P) = 0`: `σ ↦ σ * swap e₁ e₂` is a sign-reversing involution on the permutations containing `P` that
+preserves the sets of moved vertices. -/
+theorem lambdaSumW_eq_zero_of_two_ends (w₀ w₁ : V → R) (P : Finset (V × V)) {e₁ e₂ p₁ p₂ : V}
+    (hne : e₁ ≠ e₂) (h₁ : (p₁, e₁) ∈ P) (h₂ : (p₂, e₂) ∈ P)
+    (ho₁ : ∀ w, (e₁, w) ∉ P) (ho₂ : ∀ w, (e₂, w) ∉ P) : lambdaSumW w₀ w₁ P = 0 := by
+  classical
+  unfold lambdaSumW
+  refine Finset.sum_involution (fun σ _ => σ * swap e₁ e₂) ?_ ?_ ?_ ?_
+  · intro σ _
+    by_cases hσ : ContainsArcs σ P
+    · have hσ' : ContainsArcs (σ * swap e₁ e₂) P := by
+        intro p hp
+        have hp1 : p.1 ≠ e₁ := fun h => ho₁ p.2 (h ▸ hp)
+        have hp2 : p.1 ≠ e₂ := fun h => ho₂ p.2 (h ▸ hp)
+        simp [swap_apply_of_ne_of_ne hp1 hp2, hσ p hp]
+      rw [ite_eq_left hσ, ite_eq_left hσ']
+      -- the supports agree and the number of cycles changes parity
+      have hm₁ : σ e₂ ≠ e₁ := by
+        intro h
+        have : σ p₁ = e₁ := hσ _ h₁
+        have hp : p₁ = e₂ := σ.injective (this.trans h.symm)
+        exact ho₂ e₁ (hp ▸ h₁)
+      have hm₂ : σ e₁ ≠ e₂ := by
+        intro h
+        have : σ p₂ = e₂ := hσ _ h₂
+        have hp : p₂ = e₁ := σ.injective (this.trans h.symm)
+        exact ho₁ e₂ (hp ▸ h₂)
+      have hs₁ : σ e₁ ≠ e₁ := by
+        intro h
+        have : σ p₁ = e₁ := hσ _ h₁
+        have hp : p₁ = e₁ := σ.injective (this.trans h.symm)
+        exact ho₁ e₁ (hp ▸ h₁)
+      have hs₂ : σ e₂ ≠ e₂ := by
+        intro h
+        have : σ p₂ = e₂ := hσ _ h₂
+        have hp : p₂ = e₂ := σ.injective (this.trans h.symm)
+        exact ho₂ e₂ (hp ▸ h₂)
+      have hsupp : (σ * swap e₁ e₂).support = σ.support := by
+        ext v
+        simp only [Perm.mem_support, Perm.coe_mul, Function.comp_apply]
+        by_cases hv1 : v = e₁
+        · subst hv1; simp [swap_apply_left, hs₁, hm₁]
+        · by_cases hv2 : v = e₂
+          · subst hv2; simp [swap_apply_right, hs₂, hm₂]
+          · simp [swap_apply_of_ne_of_ne hv1 hv2]
+      have hsign : (-1 : R) ^ (σ * swap e₁ e₂).cycleType.card = -(-1) ^ σ.cycleType.card := by
+        have h1 := Perm.sign_of_cycleType (σ * swap e₁ e₂)
+        have h2 := Perm.sign_of_cycleType σ
+        rw [Perm.sign_mul, Perm.sign_swap hne, Perm.sum_cycleType, hsupp] at h1
+        rw [Perm.sum_cycleType] at h2
+        rw [h2] at h1
+        have h4 := congrArg (fun u : ℤˣ => ((u : ℤ) : R)) h1
+        simp only [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one, Int.cast_mul,
+          Int.cast_pow, Int.cast_neg, Int.cast_one, pow_add] at h4
+        have h5 : ((-1 : R) ^ σ.support.card) ^ 2 = 1 := by
+          rw [← pow_mul]; exact Even.neg_one_pow ⟨σ.support.card, by ring⟩
+        linear_combination (-(-1 : R) ^ σ.support.card) * h4 +
+          (-((-1 : R) ^ σ.cycleType.card + (-1) ^ (σ * swap e₁ e₂).cycleType.card)) * h5
+      rw [hsign, hsupp]
+      ring
+    · have hσ' : ¬ ContainsArcs (σ * swap e₁ e₂) P := by
+        intro h'
+        apply hσ
+        intro p hp
+        have hp1 : p.1 ≠ e₁ := fun h => ho₁ p.2 (h ▸ hp)
+        have hp2 : p.1 ≠ e₂ := fun h => ho₂ p.2 (h ▸ hp)
+        have := h' p hp
+        simpa [swap_apply_of_ne_of_ne hp1 hp2] using this
+      rw [ite_eq_right hσ, ite_eq_right hσ', add_zero]
+  · intro σ _ _ h
+    have : swap e₁ e₂ = 1 := by
+      have := congrArg (σ⁻¹ * ·) h
+      simpa using this
+    exact hne (swap_eq_one_iff.mp this)
+  · intro σ _; exact Finset.mem_univ _
+  · intro σ _; simp [mul_assoc]
+
+/-- An arc of `E` with an end in the support of `π` that is not a `π`-arc makes one of the two sums vanish. -/
+theorem lambdaSumW_mul_eq_zero_of_bad (w₀ w₁ : V → R) (π : Perm V) (B : Finset V) (E : Finset (V × V))
+    {e : V × V} (he : e ∈ E) (hS : e.1 ∈ π.support ∨ e.2 ∈ π.support) (hπ : π e.1 ≠ e.2) :
+    lambdaSumW w₀ w₁ (E ∪ permArcsOn π B) * lambdaSumW w₀ w₁ (E ∪ permArcsOn π (π.support \ B)) = 0 := by
+  obtain ⟨u, w⟩ := e
+  simp only at hS hπ
+  rcases hS with hu | hw
+  · by_cases huB : u ∈ B
+    · rw [lambdaSumW_eq_zero_of_out w₀ w₁ _ (Finset.mem_union_left _ he)
+        (Finset.mem_union_right _ (mem_permArcsOn.mpr ⟨huB, rfl⟩)) (Ne.symm hπ), zero_mul]
+    · rw [lambdaSumW_eq_zero_of_out w₀ w₁ _ (Finset.mem_union_left _ he)
+        (Finset.mem_union_right _ (mem_permArcsOn.mpr ⟨Finset.mem_sdiff.mpr ⟨hu, huB⟩, rfl⟩))
+        (Ne.symm hπ), mul_zero]
+  · set p := π⁻¹ w with hp
+    have hpw : π p = w := by simp [hp]
+    have hpS : p ∈ π.support := by
+      rw [Perm.mem_support] at hw ⊢
+      intro h; apply hw; rw [← hpw, h]; exact h
+    have hup : u ≠ p := fun h => hπ (h ▸ hpw)
+    by_cases hpB : p ∈ B
+    · rw [lambdaSumW_eq_zero_of_in w₀ w₁ _ (Finset.mem_union_left _ he)
+        (Finset.mem_union_right _ (mem_permArcsOn.mpr ⟨hpB, hpw⟩)) hup, zero_mul]
+    · rw [lambdaSumW_eq_zero_of_in w₀ w₁ _ (Finset.mem_union_left _ he)
+        (Finset.mem_union_right _ (mem_permArcsOn.mpr ⟨Finset.mem_sdiff.mpr ⟨hpS, hpB⟩, hpw⟩)) hup,
+        mul_zero]
+
+/-- **Reduction of the common arcs.** For fixed `π` and `B ⊆ S_π`, only the sets `E = π|_D ∪ E_F` with
+`D ⊆ S_π` and `E_F ⊆ fixArcs π` contribute to `∑_E (-1)^{|E|} Λ_W(E ∪ π|_B) Λ_W(E ∪ π|_{S_π \ B})`. -/
+theorem sum_commonArcs_reduce (w₀ w₁ : V → R) (π : Perm V) (B : Finset V) :
+    ∑ E ∈ (offDiagArcs : Finset (V × V)).powerset, (-1) ^ #E *
+        (lambdaSumW w₀ w₁ (E ∪ permArcsOn π B) * lambdaSumW w₀ w₁ (E ∪ permArcsOn π (π.support \ B))) =
+      ∑ D ∈ π.support.powerset, ∑ EF ∈ (fixArcs π).powerset, (-1) ^ (#D + #EF) *
+        (lambdaSumW w₀ w₁ (permArcsOn π (B ∪ D) ∪ EF) *
+          lambdaSumW w₀ w₁ (permArcsOn π ((π.support \ B) ∪ D) ∪ EF)) := by
+  classical
+  set S := π.support with hS
+  let Good : Finset (V × V) → Prop := fun E => ∀ e ∈ E, (e.1 ∈ S ∨ e.2 ∈ S) → π e.1 = e.2
+  rw [← Finset.sum_filter_of_ne (p := Good) (fun E _ hE => by
+    by_contra hG
+    simp only [Good, not_forall] at hG
+    obtain ⟨e, he, hSe, hπe⟩ := hG
+    exact hE (by rw [lambdaSumW_mul_eq_zero_of_bad w₀ w₁ π B E he hSe hπe, mul_zero]))]
+  rw [← Finset.sum_product' (f := fun D EF => (-1) ^ (#D + #EF) *
+    (lambdaSumW w₀ w₁ (permArcsOn π (B ∪ D) ∪ EF) *
+      lambdaSumW w₀ w₁ (permArcsOn π ((π.support \ B) ∪ D) ∪ EF)))]
+  have hfixS : ∀ e ∈ fixArcs π, e.1 ∉ S ∧ e.2 ∉ S := by
+    intro e he
+    simp only [fixArcs, Finset.mem_filter] at he
+    exact ⟨Perm.notMem_support.mpr he.2.1, Perm.notMem_support.mpr he.2.2⟩
+  symm
+  refine Finset.sum_nbij' (fun p => permArcsOn π p.1 ∪ p.2)
+    (fun E => ((E.filter fun e => e.1 ∈ S).image Prod.fst, E.filter fun e => e.1 ∉ S)) ?_ ?_ ?_ ?_ ?_
+  · intro p hp
+    simp only [Finset.mem_product, Finset.mem_powerset] at hp
+    simp only [Finset.mem_filter, Finset.mem_powerset]
+    refine ⟨Finset.union_subset ?_ ?_, ?_⟩
+    · intro e he
+      rw [mem_permArcsOn] at he
+      rw [mem_offDiagArcs, ← he.2]
+      exact Ne.symm (Perm.mem_support.mp (hp.1 he.1))
+    · exact hp.2.trans (Finset.filter_subset _ _)
+    · intro e he hSe
+      rcases Finset.mem_union.mp he with he | he
+      · exact (mem_permArcsOn.mp he).2
+      · have := hfixS e (hp.2 he)
+        tauto
+  · intro E hE
+    simp only [Finset.mem_filter, Finset.mem_powerset] at hE
+    simp only [Finset.mem_product, Finset.mem_powerset]
+    refine ⟨?_, ?_⟩
+    · intro v hv
+      obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hv
+      exact (Finset.mem_filter.mp he).2
+    · intro e he
+      obtain ⟨heE, heS⟩ := Finset.mem_filter.mp he
+      have hoff := mem_offDiagArcs.mp (hE.1 heE)
+      have h1 : π e.1 = e.1 := Perm.notMem_support.mp heS
+      have h2 : e.2 ∉ S := fun h2 => hoff (h1.symm.trans (hE.2 e heE (Or.inr h2)))
+      simp only [fixArcs, Finset.mem_filter]
+      exact ⟨hE.1 heE, h1, Perm.notMem_support.mp h2⟩
+  · intro p hp
+    simp only [Finset.mem_product, Finset.mem_powerset] at hp
+    ext1
+    · ext v
+      simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_union, mem_permArcsOn]
+      constructor
+      · rintro ⟨e, ⟨he | he, heS⟩, rfl⟩
+        · exact he.1
+        · exact absurd heS (hfixS e (hp.2 he)).1
+      · intro hv
+        exact ⟨(v, π v), ⟨Or.inl ⟨hv, rfl⟩, hp.1 hv⟩, rfl⟩
+    · ext e
+      simp only [Finset.mem_filter, Finset.mem_union, mem_permArcsOn]
+      constructor
+      · rintro ⟨he | he, heS⟩
+        · exact absurd (hp.1 he.1) heS
+        · exact he
+      · intro he
+        exact ⟨Or.inr he, (hfixS e (hp.2 he)).1⟩
+  · intro E hE
+    simp only [Finset.mem_filter, Finset.mem_powerset] at hE
+    ext e
+    simp only [Finset.mem_union, mem_permArcsOn, Finset.mem_image, Finset.mem_filter]
+    constructor
+    · rintro (⟨⟨e', ⟨he', he'S⟩, he'1⟩, he2⟩ | ⟨he, _⟩)
+      · have := hE.2 e' he' (Or.inl he'S)
+        have he_eq : e = e' := by
+          obtain ⟨a, b⟩ := e; obtain ⟨a', b'⟩ := e'
+          simp only at he'1 he2 this ⊢
+          subst he'1; rw [← he2, this]
+        rw [he_eq]; exact he'
+      · exact he
+    · intro he
+      by_cases heS : e.1 ∈ S
+      · exact Or.inl ⟨⟨e, ⟨he, heS⟩, rfl⟩, hE.2 e he (Or.inl heS)⟩
+      · exact Or.inr ⟨he, heS⟩
+  · intro p hp
+    simp only [Finset.mem_product, Finset.mem_powerset] at hp
+    have hdisj : Disjoint (permArcsOn π p.1) p.2 := by
+      rw [Finset.disjoint_left]
+      intro e he he'
+      exact (hfixS e (hp.2 he')).1 (hp.1 (mem_permArcsOn.mp he).1)
+    rw [Finset.card_union_of_disjoint hdisj, card_permArcsOn, Finset.union_comm _ (permArcsOn π B),
+      ← Finset.union_assoc, ← permArcsOn_union, Finset.union_comm _ (permArcsOn π (π.support \ B)),
+      ← Finset.union_assoc, ← permArcsOn_union]
+
+end General
+
+section Leibniz
+
+variable {n : ℕ}
+
+/-- The Leibniz sum `∑_{E, π, B_σ, K} (-1)^{|E|} sign π ∏_v c_v Λ_W(E ∪ π|_{B_σ}) Λ_W(E ∪ π|_{S_π \ B_σ})`, equal
+to `S_n` by `pairSum_eq_leibnizSum`. -/
+noncomputable def leibnizSum (n : ℕ) : ℚ :=
+  ∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, ∑ π : Perm (Fin n),
+    ∑ Bσ ∈ π.support.powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+      (-1) ^ #E * ((Perm.sign π : ℤ) : ℚ) * (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+        lambdaSumW (leibW₀ K) (leibW₁ n π K) (E ∪ permArcsOn π Bσ) *
+        lambdaSumW (leibW₀ K) (leibW₁ n π K) (E ∪ permArcsOn π (π.support \ Bσ))
+
+/-- **Reduced form of the Leibniz sum**: the common arcs are `π|_D` (`D ⊆ S_π`) and arcs `E_F` between fixed
+points of `π`, so that `P_σ = π|_{B_σ ∪ D} ∪ E_F` and `P_τ = π|_{(S_π \ B_σ) ∪ D} ∪ E_F`. -/
+theorem leibnizSum_eq_reduced (n : ℕ) :
+    leibnizSum n = ∑ π : Perm (Fin n), ∑ Bσ ∈ π.support.powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+      ∑ D ∈ π.support.powerset, ∑ EF ∈ (fixArcs π).powerset,
+        (-1) ^ (#D + #EF) * ((Perm.sign π : ℤ) : ℚ) *
+          (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+          lambdaSumW (leibW₀ K) (leibW₁ n π K) (permArcsOn π (Bσ ∪ D) ∪ EF) *
+          lambdaSumW (leibW₀ K) (leibW₁ n π K) (permArcsOn π ((π.support \ Bσ) ∪ D) ∪ EF) := by
+  unfold leibnizSum
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun π _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun Bσ _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun K _ => ?_
+  have h := sum_commonArcs_reduce (leibW₀ K) (leibW₁ n π K) π Bσ
+  set c : ℚ := ((Perm.sign π : ℤ) : ℚ) * (∏ v, if v ∈ K then leibKappa n π v else leibP n π v)
+  calc _ = c * ∑ E ∈ (offDiagArcs : Finset (Fin n × Fin n)).powerset, (-1) ^ #E *
+        (lambdaSumW (leibW₀ K) (leibW₁ n π K) (E ∪ permArcsOn π Bσ) *
+          lambdaSumW (leibW₀ K) (leibW₁ n π K) (E ∪ permArcsOn π (π.support \ Bσ))) := by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun E _ => by ring
+    _ = _ := by
+        rw [h, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun D _ => ?_
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun EF _ => by ring
+
+end Leibniz
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationReduce -/
+
+
+/- Begin AlonTarsiOrders.ClassificationClosure -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Closing partial injections to permutations (Theorem 5.5, Section 5.4)
+
+A generic tool for the proof of Theorem 5.5. An arc set `P` on the vertex set `V` without loops and with in-degree
+and out-degree at most one at every vertex (`IsPartialInj P`) is a disjoint union of cycles and paths. Closing every
+path to a cycle by an arc from its end to its first vertex gives a permutation `θ`, and `P = θ|_A` is the
+restriction of `θ` (`permArcsOn θ A`) to the set `A` of tails of `P`. Here `A ⊆ supp θ`, and each cycle of `θ` has
+at most one vertex outside `A` (`IsClosure θ A`).
+
+Main results:
+
+* `isPartialInj_permArcsOn`: the restriction `θ|_A` to a set `A ⊆ supp θ` is a partial injection.
+* `exists_closure`: every partial injection is the restriction `θ|_A` of a closure `(θ, A)`.
+* `closure_unique`: the closure is unique.
+* `sum_isPartialInj_eq_sum_closure`, `sum_isPartialInj_subset_eq_sum_closure`: a sum over partial injections
+  (inside `F × F`) is a sum over closures `(θ, A)` (with `supp θ ⊆ F`).
+
+The closing permutation is `closePerm`: it follows the arcs of `P`, maps the end of each path to the first vertex
+of the path (`startP`, found by following `P` backwards, which terminates since the vertex set is finite), and
+fixes all other vertices.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- An arc set `P` without loops in which every vertex has in-degree and out-degree at most one. -/
+def IsPartialInj (P : Finset (V × V)) : Prop :=
+  (∀ e ∈ P, e.1 ≠ e.2) ∧ (∀ e ∈ P, ∀ e' ∈ P, e.1 = e'.1 → e = e') ∧
+    (∀ e ∈ P, ∀ e' ∈ P, e.2 = e'.2 → e = e')
+
+/-- `(θ, A)` is a closure: `A ⊆ supp θ`, and each cycle of `θ` has at most one vertex outside `A`. -/
+def IsClosure (θ : Perm V) (A : Finset V) : Prop :=
+  A ⊆ θ.support ∧ ∀ u ∈ θ.support, ∀ v ∈ θ.support, u ∉ A → v ∉ A → θ.SameCycle u v → u = v
+
+/-- The restriction of a permutation to a subset of its support is a partial injection. -/
+theorem isPartialInj_permArcsOn {θ : Perm V} {A : Finset V} (hA : A ⊆ θ.support) :
+    IsPartialInj (permArcsOn θ A) := by
+  refine ⟨fun e he => ?_, fun e he e' he' h => ?_, fun e he e' he' h => ?_⟩
+  · obtain ⟨h1, h2⟩ := mem_permArcsOn.mp he
+    rw [← h2]
+    exact fun h => (Perm.mem_support.mp (hA h1)) h.symm
+  · obtain ⟨_, h2⟩ := mem_permArcsOn.mp he
+    obtain ⟨_, h2'⟩ := mem_permArcsOn.mp he'
+    exact Prod.ext h (by rw [← h2, ← h2', h])
+  · obtain ⟨_, h2⟩ := mem_permArcsOn.mp he
+    obtain ⟨_, h2'⟩ := mem_permArcsOn.mp he'
+    have : e.1 = e'.1 := θ.injective (by rw [h2, h2', h])
+    exact Prod.ext this h
+
+/-- Two closures with the same set `A` that agree on `A` agree on the support of the first one. -/
+theorem IsClosure.apply_eq_of_eqOn {θ θ' : Perm V} {A : Finset V} (hθ : IsClosure θ A)
+    (hθ' : IsClosure θ' A) (h : ∀ a ∈ A, θ a = θ' a) {v : V} (hv : v ∈ θ.support) : θ v = θ' v := by
+  by_cases hvA : v ∈ A
+  · exact h v hvA
+  have hex : ∃ m : ℕ, (θ ^ m) (θ v) = v :=
+    (Perm.sameCycle_apply_left.mpr (Perm.SameCycle.refl θ v)).exists_nat_pow_eq
+  set m := Nat.find hex with hm
+  have hmv : (θ ^ m) (θ v) = v := Nat.find_spec hex
+  have hA : ∀ i < m, (θ ^ i) (θ v) ∈ A := by
+    intro i hi
+    by_contra hiA
+    have hsc : θ.SameCycle ((θ ^ i) (θ v)) v := by
+      rw [Perm.sameCycle_pow_left, Perm.sameCycle_apply_left]
+    have hsupp : (θ ^ i) (θ v) ∈ θ.support := (hsc.mem_support_iff).mpr hv
+    exact Nat.find_min hex hi (hθ.2 _ hsupp _ hv hiA hvA hsc)
+  have hpow : ∀ i ≤ m, (θ' ^ i) (θ v) = (θ ^ i) (θ v) := by
+    intro i
+    induction i with
+    | zero => intro _; simp
+    | succ i ih =>
+      intro hi
+      rw [pow_succ', pow_succ', Perm.mul_apply, Perm.mul_apply, ih (by omega), h _ (hA i (by omega))]
+  have hm0 : m ≠ 0 := by
+    intro h0
+    rw [h0, pow_zero, Perm.one_apply] at hmv
+    exact Perm.mem_support.mp hv hmv
+  have hsA : θ v ∈ A := by simpa using hA 0 (by omega)
+  have hs' : θ v ∈ θ'.support := hθ'.1 hsA
+  have hsc' : θ'.SameCycle (θ v) v := ⟨(m : ℤ), by rw [zpow_natCast, hpow m le_rfl, hmv]⟩
+  have hv' : v ∈ θ'.support := hsc'.mem_support_iff.mp hs'
+  set a := θ'⁻¹ (θ v) with ha
+  have hθa : θ' a = θ v := by simp [ha]
+  have haA : a ∉ A := by
+    intro haA
+    apply hvA
+    have : θ a = θ v := by rw [h a haA, hθa]
+    rw [← θ.injective this]
+    exact haA
+  have haS : a ∈ θ'.support := by rw [← Perm.apply_mem_support, hθa]; exact hs'
+  have hsca : θ'.SameCycle a v := by rw [← Perm.sameCycle_apply_left, hθa]; exact hsc'
+  have hav : a = v := hθ'.2 a haS v hv' haA hvA hsca
+  rw [← hθa, hav]
+
+/-- **Uniqueness of the closure.** Two closures with the same restriction coincide. -/
+theorem closure_unique {θ θ' : Perm V} {A A' : Finset V} (hθ : IsClosure θ A)
+    (hθ' : IsClosure θ' A') (h : permArcsOn θ A = permArcsOn θ' A') : θ = θ' ∧ A = A' := by
+  have hAA : A = A' := by
+    have h1 : (permArcsOn θ A).image Prod.fst = A := by
+      simp [permArcsOn, Finset.image_image, Function.comp_def]
+    have h2 : (permArcsOn θ' A').image Prod.fst = A' := by
+      simp [permArcsOn, Finset.image_image, Function.comp_def]
+    rw [← h1, ← h2, h]
+  subst hAA
+  have heq : ∀ a ∈ A, θ a = θ' a := by
+    intro a ha
+    have : (a, θ a) ∈ permArcsOn θ' A := h ▸ mem_permArcsOn.mpr ⟨ha, rfl⟩
+    exact ((mem_permArcsOn.mp this).2).symm
+  refine ⟨Equiv.ext fun v => ?_, rfl⟩
+  by_cases hv : v ∈ θ.support
+  · exact hθ.apply_eq_of_eqOn hθ' heq hv
+  by_cases hv' : v ∈ θ'.support
+  · exact (hθ'.apply_eq_of_eqOn hθ (fun a ha => (heq a ha).symm) hv').symm
+  rw [Perm.notMem_support.mp hv, Perm.notMem_support.mp hv']
+
+/-! ### Construction of the closure -/
+
+section Construction
+
+variable (P : Finset (V × V))
+
+/-- The successor of `v` along `P`: the head of the arc of `P` leaving `v`, or `v` if there is none. -/
+noncomputable def succP (v : V) : V :=
+  if h : ∃ e ∈ P, e.1 = v then (Classical.choose h).2 else v
+
+/-- The predecessor of `v` along `P`: the tail of the arc of `P` entering `v`, or `v` if there is none. -/
+noncomputable def predP (v : V) : V :=
+  if h : ∃ e ∈ P, e.2 = v then (Classical.choose h).1 else v
+
+variable {P}
+
+omit [Fintype V] in
+theorem succP_mem {v : V} (hv : v ∈ P.image Prod.fst) : (v, succP P v) ∈ P := by
+  have h : ∃ e ∈ P, e.1 = v := by simpa using hv
+  simp only [succP, h, ↓reduceDIte]
+  obtain ⟨h1, h2⟩ := Classical.choose_spec h
+  have he : (v, (Classical.choose h).2) = Classical.choose h := Prod.ext h2.symm rfl
+  rw [he]
+  exact h1
+
+omit [Fintype V] in
+theorem predP_mem {v : V} (hv : v ∈ P.image Prod.snd) : (predP P v, v) ∈ P := by
+  have h : ∃ e ∈ P, e.2 = v := by simpa using hv
+  simp only [predP, h, ↓reduceDIte]
+  obtain ⟨h1, h2⟩ := Classical.choose_spec h
+  have he : ((Classical.choose h).1, v) = Classical.choose h := Prod.ext rfl h2.symm
+  rw [he]
+  exact h1
+
+omit [Fintype V] in
+theorem succP_eq (hP : IsPartialInj P) {v w : V} (h : (v, w) ∈ P) : succP P v = w := by
+  have h' := succP_mem (Finset.mem_image_of_mem Prod.fst h)
+  exact congrArg Prod.snd (hP.2.1 _ h' _ h rfl)
+
+omit [Fintype V] in
+theorem predP_eq (hP : IsPartialInj P) {u v : V} (h : (u, v) ∈ P) : predP P v = u := by
+  have h' := predP_mem (Finset.mem_image_of_mem Prod.snd h)
+  exact congrArg Prod.fst (hP.2.2 _ h' _ h rfl)
+
+omit [Fintype V] in
+theorem predP_mem_fst {v : V} (hv : v ∈ P.image Prod.snd) : predP P v ∈ P.image Prod.fst :=
+  Finset.mem_image_of_mem Prod.fst (predP_mem hv)
+
+omit [Fintype V] in
+theorem succP_predP (hP : IsPartialInj P) {v : V} (hv : v ∈ P.image Prod.snd) :
+    succP P (predP P v) = v :=
+  succP_eq hP (predP_mem hv)
+
+omit [Fintype V] in
+theorem predP_injOn (hP : IsPartialInj P) {x y : V} (hx : x ∈ P.image Prod.snd)
+    (hy : y ∈ P.image Prod.snd) (h : predP P x = predP P y) : x = y := by
+  rw [← succP_predP hP hx, ← succP_predP hP hy, h]
+
+omit [Fintype V] [DecidableEq V] in
+/-- Cancellation of iterates of a map that is injective on a set containing the relevant iterates. -/
+theorem iterate_cancel {f : V → V} {H : Set V} (hf : ∀ x ∈ H, ∀ y ∈ H, f x = f y → x = y) :
+    ∀ (n : ℕ) (x y : V), (∀ k < n, f^[k] x ∈ H) → (∀ k < n, f^[k] y ∈ H) →
+      f^[n] x = f^[n] y → x = y := by
+  intro n
+  induction n with
+  | zero => intro x y _ _ h; simpa using h
+  | succ n ih =>
+    intro x y hx hy h
+    rw [Function.iterate_succ_apply, Function.iterate_succ_apply] at h
+    have h' := ih (f x) (f y) (fun k hk => by rw [← Function.iterate_succ_apply]; exact hx _ (by omega))
+      (fun k hk => by rw [← Function.iterate_succ_apply]; exact hy _ (by omega)) h
+    exact hf x (by simpa using hx 0 (by omega)) y (by simpa using hy 0 (by omega)) h'
+
+/-- Following `P` backwards from a vertex without an out-arc ends after finitely many steps. -/
+theorem exists_iterate_predP_notMem (hP : IsPartialInj P) {v : V} (hv : v ∉ P.image Prod.fst) :
+    ∃ k, (predP P)^[k] v ∉ P.image Prod.snd := by
+  by_contra hall
+  push Not at hall
+  have hinj : ∀ x ∈ (P.image Prod.snd : Set V), ∀ y ∈ (P.image Prod.snd : Set V),
+      predP P x = predP P y → x = y := fun x hx y hy h => predP_injOn hP hx hy h
+  obtain ⟨i, j, hij, heq⟩ := Finite.exists_ne_map_eq_of_infinite fun k : ℕ => (predP P)^[k] v
+  have key : ∀ i j, i < j → (predP P)^[i] v = (predP P)^[j] v → False := by
+    intro i j hij heq
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hij
+    rw [show i + d + 1 = i + (d + 1) by omega, Function.iterate_add_apply] at heq
+    have h1 := iterate_cancel hinj i v _ (fun k _ => hall k)
+      (fun k _ => by rw [← Function.iterate_add_apply]; exact hall _) heq
+    apply hv
+    rw [h1, Function.iterate_succ_apply']
+    exact predP_mem_fst (hall d)
+  rcases lt_or_gt_of_ne hij with h | h
+  · exact key i j h heq
+  · exact key j i h heq.symm
+
+variable (P)
+
+open Classical in
+/-- The number of backward steps along `P` from `v` until a vertex without an in-arc (`0` if there is none). -/
+noncomputable def depthP (v : V) : ℕ :=
+  if h : ∃ k, (predP P)^[k] v ∉ P.image Prod.snd then Nat.find h else 0
+
+/-- The first vertex of the path of `P` through `v`, reached by following `P` backwards. -/
+noncomputable def startP (v : V) : V := (predP P)^[depthP P v] v
+
+/-- The closing map: along the arcs of `P`, from the end of each path to its first vertex, identity
+elsewhere. -/
+noncomputable def closeFun (v : V) : V :=
+  if v ∈ P.image Prod.fst then succP P v else if v ∈ P.image Prod.snd then startP P v else v
+
+variable {P}
+
+theorem startP_notMem (hP : IsPartialInj P) {v : V} (hv : v ∉ P.image Prod.fst) :
+    startP P v ∉ P.image Prod.snd := by
+  have h := exists_iterate_predP_notMem hP hv
+  simp only [startP, depthP, h, ↓reduceDIte]
+  exact Nat.find_spec h
+
+theorem iterate_predP_mem_of_lt (hP : IsPartialInj P) {v : V} (hv : v ∉ P.image Prod.fst) {k : ℕ}
+    (hk : k < depthP P v) : (predP P)^[k] v ∈ P.image Prod.snd := by
+  have h := exists_iterate_predP_notMem hP hv
+  simp only [depthP, h, ↓reduceDIte] at hk
+  have := Nat.find_min h hk
+  simpa using this
+
+theorem depthP_pos (hP : IsPartialInj P) {v : V} (hv : v ∉ P.image Prod.fst)
+    (hv' : v ∈ P.image Prod.snd) : 0 < depthP P v := by
+  rcases Nat.eq_zero_or_pos (depthP P v) with h | h
+  · have := startP_notMem hP hv
+    rw [startP, h] at this
+    exact absurd hv' this
+  · exact h
+
+theorem startP_mem_fst (hP : IsPartialInj P) {v : V} (hv : v ∉ P.image Prod.fst)
+    (hv' : v ∈ P.image Prod.snd) : startP P v ∈ P.image Prod.fst := by
+  have hd := depthP_pos hP hv hv'
+  rw [startP, show depthP P v = (depthP P v - 1) + 1 by omega, Function.iterate_succ_apply']
+  exact predP_mem_fst (iterate_predP_mem_of_lt hP hv (by omega))
+
+/-- Two path ends with the same first vertex coincide (auxiliary form with ordered depths). -/
+theorem eq_of_startP_eq_aux (hP : IsPartialInj P) {x y : V} (hx : x ∉ P.image Prod.fst)
+    (hy : y ∉ P.image Prod.fst) (hd : depthP P x ≤ depthP P y) (h : startP P x = startP P y) :
+    x = y := by
+  have hinj : ∀ a ∈ (P.image Prod.snd : Set V), ∀ b ∈ (P.image Prod.snd : Set V),
+      predP P a = predP P b → a = b := fun a ha b hb h => predP_injOn hP ha hb h
+  obtain ⟨d, hd'⟩ := Nat.exists_eq_add_of_le hd
+  rw [startP, startP, hd', Function.iterate_add_apply] at h
+  have h1 := iterate_cancel hinj (depthP P x) x _ (fun k hk => iterate_predP_mem_of_lt hP hx hk)
+    (fun k hk => by
+      rw [← Function.iterate_add_apply]
+      exact iterate_predP_mem_of_lt hP hy (by omega)) h
+  rcases Nat.eq_zero_or_pos d with hd0 | hd0
+  · rw [h1, hd0]; rfl
+  · exfalso
+    apply hx
+    rw [h1, show d = (d - 1) + 1 by omega, Function.iterate_succ_apply']
+    exact predP_mem_fst (iterate_predP_mem_of_lt hP hy (by omega))
+
+theorem eq_of_startP_eq (hP : IsPartialInj P) {x y : V} (hx : x ∉ P.image Prod.fst)
+    (hy : y ∉ P.image Prod.fst) (h : startP P x = startP P y) : x = y := by
+  rcases le_total (depthP P x) (depthP P y) with hd | hd
+  · exact eq_of_startP_eq_aux hP hx hy hd h
+  · exact (eq_of_startP_eq_aux hP hy hx hd h.symm).symm
+
+omit [Fintype V] in
+theorem closeFun_of_fst {v : V} (hv : v ∈ P.image Prod.fst) : closeFun P v = succP P v := by
+  simp [closeFun, hv]
+
+omit [Fintype V] in
+theorem closeFun_of_end {v : V} (hv : v ∉ P.image Prod.fst) (hv' : v ∈ P.image Prod.snd) :
+    closeFun P v = startP P v := by
+  simp [closeFun, hv, hv']
+
+omit [Fintype V] in
+theorem closeFun_of_not {v : V} (hv : v ∉ P.image Prod.fst) (hv' : v ∉ P.image Prod.snd) :
+    closeFun P v = v := by
+  simp [closeFun, hv, hv']
+
+theorem closeFun_mem_snd_iff (hP : IsPartialInj P) {v : V} :
+    closeFun P v ∈ P.image Prod.snd ↔ v ∈ P.image Prod.fst := by
+  by_cases hv : v ∈ P.image Prod.fst
+  · rw [closeFun_of_fst hv]
+    exact iff_of_true (Finset.mem_image_of_mem Prod.snd (succP_mem hv)) hv
+  by_cases hv' : v ∈ P.image Prod.snd
+  · rw [closeFun_of_end hv hv']
+    exact iff_of_false (startP_notMem hP hv) hv
+  · rw [closeFun_of_not hv hv']
+    exact iff_of_false hv' hv
+
+theorem closeFun_injective (hP : IsPartialInj P) : Function.Injective (closeFun P) := by
+  intro x y h
+  have hxy : x ∈ P.image Prod.fst ↔ y ∈ P.image Prod.fst := by
+    rw [← closeFun_mem_snd_iff hP, ← closeFun_mem_snd_iff hP, h]
+  by_cases hx : x ∈ P.image Prod.fst
+  · have hy := hxy.mp hx
+    rw [closeFun_of_fst hx, closeFun_of_fst hy] at h
+    have hx' := succP_mem hx
+    rw [h] at hx'
+    exact congrArg Prod.fst (hP.2.2 _ hx' _ (succP_mem hy) rfl)
+  have hy : y ∉ P.image Prod.fst := fun hy => hx (hxy.mpr hy)
+  by_cases hx' : x ∈ P.image Prod.snd
+  · by_cases hy' : y ∈ P.image Prod.snd
+    · rw [closeFun_of_end hx hx', closeFun_of_end hy hy'] at h
+      exact eq_of_startP_eq hP hx hy h
+    · rw [closeFun_of_end hx hx', closeFun_of_not hy hy'] at h
+      exact absurd (h ▸ startP_mem_fst hP hx hx') hy
+  · by_cases hy' : y ∈ P.image Prod.snd
+    · rw [closeFun_of_not hx hx', closeFun_of_end hy hy'] at h
+      exact absurd (h ▸ startP_mem_fst hP hy hy') hx
+    · rwa [closeFun_of_not hx hx', closeFun_of_not hy hy'] at h
+
+/-- The closure of a partial injection `P` as a permutation. -/
+noncomputable def closePerm (hP : IsPartialInj P) : Perm V :=
+  Equiv.ofBijective (closeFun P) (Finite.injective_iff_bijective.mp (closeFun_injective hP))
+
+theorem closePerm_apply (hP : IsPartialInj P) (v : V) : closePerm hP v = closeFun P v := rfl
+
+/-- The orbit of a path end `u` under the closure consists of the vertices `pred^[m] u`, `m ≤ depth u`. -/
+theorem closePerm_pow_apply (hP : IsPartialInj P) {u : V} (hu : u ∉ P.image Prod.fst)
+    (hu' : u ∈ P.image Prod.snd) (i : ℕ) :
+    ∃ m ≤ depthP P u, (closePerm hP ^ i) u = (predP P)^[m] u := by
+  induction i with
+  | zero => exact ⟨0, Nat.zero_le _, by simp⟩
+  | succ i ih =>
+    obtain ⟨m, hm, hi⟩ := ih
+    rw [pow_succ', Perm.mul_apply, hi, closePerm_apply]
+    rcases Nat.eq_zero_or_pos m with h0 | h0
+    · subst h0
+      exact ⟨depthP P u, le_rfl, closeFun_of_end hu hu'⟩
+    · have hmem := iterate_predP_mem_of_lt hP hu (k := m - 1) (by omega)
+      refine ⟨m - 1, by omega, ?_⟩
+      rw [show m = (m - 1) + 1 by omega, Function.iterate_succ_apply',
+        closeFun_of_fst (predP_mem_fst hmem), succP_predP hP hmem, Nat.add_sub_cancel]
+
+theorem isClosure_closePerm (hP : IsPartialInj P) : IsClosure (closePerm hP) (P.image Prod.fst) := by
+  refine ⟨fun v hv => ?_, fun u hu v hv huA hvA hsc => ?_⟩
+  · rw [Perm.mem_support, closePerm_apply, closeFun_of_fst hv]
+    exact fun h => hP.1 _ (succP_mem hv) h.symm
+  have hu' : u ∈ P.image Prod.snd := by
+    by_contra h
+    exact Perm.mem_support.mp hu (by rw [closePerm_apply, closeFun_of_not huA h])
+  obtain ⟨i, hi⟩ := hsc.exists_nat_pow_eq
+  obtain ⟨m, hmd, hm⟩ := closePerm_pow_apply hP huA hu' i
+  rw [hi] at hm
+  rcases Nat.eq_zero_or_pos m with h0 | h0
+  · rw [hm, h0]; rfl
+  · exfalso
+    apply hvA
+    rw [hm, show m = (m - 1) + 1 by omega, Function.iterate_succ_apply']
+    exact predP_mem_fst (iterate_predP_mem_of_lt hP huA (by omega))
+
+theorem permArcsOn_closePerm (hP : IsPartialInj P) : permArcsOn (closePerm hP) (P.image Prod.fst) = P := by
+  ext e
+  rw [mem_permArcsOn, closePerm_apply]
+  constructor
+  · rintro ⟨h1, h2⟩
+    rw [closeFun_of_fst h1] at h2
+    have := succP_mem h1
+    rwa [h2] at this
+  · intro he
+    have h1 : e.1 ∈ P.image Prod.fst := Finset.mem_image_of_mem Prod.fst he
+    exact ⟨h1, by rw [closeFun_of_fst h1]; exact succP_eq hP he⟩
+
+end Construction
+
+/-- **Existence of the closure.** Every partial injection is the restriction `θ|_A` of a closure `(θ, A)`. -/
+theorem exists_closure {P : Finset (V × V)} (hP : IsPartialInj P) :
+    ∃ (θ : Perm V) (A : Finset V), IsClosure θ A ∧ permArcsOn θ A = P :=
+  ⟨closePerm hP, P.image Prod.fst, isClosure_closePerm hP, permArcsOn_closePerm hP⟩
+
+/-- The support of a closure `(θ, A)` consists of `A` and the heads of the arcs of `θ|_A`. -/
+theorem IsClosure.support_subset {θ : Perm V} {A : Finset V} (hθ : IsClosure θ A) :
+    θ.support ⊆ A ∪ (permArcsOn θ A).image Prod.snd := by
+  intro v hv
+  by_cases hvA : v ∈ A
+  · exact Finset.mem_union_left _ hvA
+  set a := θ⁻¹ v with ha
+  have hθa : θ a = v := by simp [ha]
+  have haS : a ∈ θ.support := by rw [← Perm.apply_mem_support, hθa]; exact hv
+  have haA : a ∈ A := by
+    by_contra haA
+    have hsc : θ.SameCycle a v := by rw [← hθa]; exact Perm.sameCycle_apply_right.mpr (.refl θ a)
+    have hav := hθ.2 a haS v hv haA hvA hsc
+    exact Perm.mem_support.mp haS (by rw [hθa, hav])
+  refine Finset.mem_union_right _ (Finset.mem_image.mpr ⟨(a, v), ?_, rfl⟩)
+  exact mem_permArcsOn.mpr ⟨haA, hθa⟩
+
+/-! ### Reindexing sums over partial injections -/
+
+open Classical in
+/-- **Reindexing.** Let `S` be a set of arc sets and `Θ` a set of permutations such that the restriction
+`θ|_A` of every closure with `θ ∈ Θ` lies in `S`, and every closure whose restriction is a partial injection
+in `S` has `θ ∈ Θ`. Then a sum over the partial injections in `S` is a sum over the closures `(θ, A)`,
+`θ ∈ Θ`. -/
+theorem sum_filter_isPartialInj_eq {R : Type*} [AddCommMonoid R] (f : Finset (V × V) → R)
+    (S : Finset (Finset (V × V))) (Θ : Finset (Perm V))
+    (h1 : ∀ θ ∈ Θ, ∀ A, IsClosure θ A → permArcsOn θ A ∈ S)
+    (h2 : ∀ θ A, IsClosure θ A → permArcsOn θ A ∈ S → θ ∈ Θ) :
+    ∑ P ∈ S.filter IsPartialInj, f P =
+      ∑ θ ∈ Θ, ∑ A ∈ θ.support.powerset.filter (IsClosure θ), f (permArcsOn θ A) := by
+  rw [Finset.sum_sigma']
+  symm
+  refine Finset.sum_bij (fun x _ => permArcsOn x.1 x.2) ?_ ?_ ?_ ?_
+  · intro x hx
+    simp only [Finset.mem_sigma, Finset.mem_filter, Finset.mem_powerset] at hx
+    exact Finset.mem_filter.mpr ⟨h1 _ hx.1 _ hx.2.2, isPartialInj_permArcsOn hx.2.1⟩
+  · intro x hx y hy h
+    simp only [Finset.mem_sigma, Finset.mem_filter, Finset.mem_powerset] at hx hy
+    obtain ⟨h1, h2⟩ := closure_unique hx.2.2 hy.2.2 h
+    exact Sigma.ext h1 (heq_of_eq h2)
+  · intro P hP
+    rw [Finset.mem_filter] at hP
+    obtain ⟨θ, A, hc, rfl⟩ := exists_closure hP.2
+    refine ⟨⟨θ, A⟩, ?_, rfl⟩
+    simp only [Finset.mem_sigma, Finset.mem_filter, Finset.mem_powerset]
+    exact ⟨h2 θ A hc hP.1, hc.1, hc⟩
+  · intro x _
+    rfl
+
+open Classical in
+/-- **Reindexing over all partial injections.** A sum over the partial injections `P` is a sum over the
+closures `(θ, A)`, with `P = θ|_A`. -/
+theorem sum_isPartialInj_eq_sum_closure {R : Type*} [AddCommMonoid R] (f : Finset (V × V) → R) :
+    ∑ P ∈ (Finset.univ : Finset (V × V)).powerset.filter IsPartialInj, f P =
+      ∑ θ : Perm V, ∑ A ∈ θ.support.powerset.filter (IsClosure θ), f (permArcsOn θ A) :=
+  sum_filter_isPartialInj_eq f _ _ (fun _ _ _ _ => Finset.mem_powerset.mpr (Finset.subset_univ _))
+    (fun _ _ _ _ => Finset.mem_univ _)
+
+open Classical in
+/-- **Reindexing on a vertex set `F`.** The partial injections `P ⊆ F × F` correspond to the closures
+`(θ, A)` with `supp θ ⊆ F`. -/
+theorem sum_isPartialInj_subset_eq_sum_closure {R : Type*} [AddCommMonoid R]
+    (f : Finset (V × V) → R) (F : Finset V) :
+    ∑ P ∈ (F ×ˢ F).powerset.filter IsPartialInj, f P =
+      ∑ θ ∈ Finset.univ.filter (fun θ : Perm V => θ.support ⊆ F),
+        ∑ A ∈ θ.support.powerset.filter (IsClosure θ), f (permArcsOn θ A) := by
+  refine sum_filter_isPartialInj_eq f _ _ (fun θ hθ A hA => ?_) (fun θ A hA hP => ?_)
+  · rw [Finset.mem_filter] at hθ
+    refine Finset.mem_powerset.mpr fun e he => ?_
+    obtain ⟨he1, he2⟩ := mem_permArcsOn.mp he
+    have hs := hA.1 he1
+    refine Finset.mem_product.mpr ⟨hθ.2 hs, ?_⟩
+    rw [← he2]
+    exact hθ.2 (Perm.apply_mem_support.mpr hs)
+  · rw [Finset.mem_powerset] at hP
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun v hv => ?_⟩
+    rcases Finset.mem_union.mp (hA.support_subset hv) with h | h
+    · exact (Finset.mem_product.mp (hP ((mem_permArcsOn (e := (v, θ v))).mpr ⟨h, rfl⟩))).1
+    · obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp h
+      exact (Finset.mem_product.mp (hP he)).2
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationClosure -/
+
+
+/- Begin AlonTarsiOrders.ClassificationRestrict -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Lemma 5.4 for restrictions of a permutation
+
+In the Leibniz route to Theorem 5.5 (Section 5.4 of the paper), the prescribed arc sets are restrictions
+`θ|_A = {(v, θ v) : v ∈ A}` of a permutation `θ` to a set `A ⊆ supp θ` (`permArcsOn θ A`). This file evaluates the
+weighted sign-cancellation sum `Λ_W(θ|_A)` (`lambdaSumW`) without a decomposition into lists:
+
+* `lambdaSumW_restrict_invariant`: a `θ`-invariant set `C ⊆ A` of complete cycles is removed at the cost of the
+  factor `(-1)^{c} ∏_{v ∈ C} w₁ v` (`c` the number of cycles of `θ` on `C`), via the bijection
+  `σ ↦ σ θ_C⁻¹` onto the permutations fixing `C`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+/-- The permutation that agrees with `θ` on the `θ`-invariant set `C` and fixes all other vertices. -/
+def restrictPerm (θ : Perm V) (C : Finset V) (hC : ∀ v, θ v ∈ C ↔ v ∈ C) : Perm V :=
+  Perm.ofSubtype (θ.subtypePerm hC)
+
+omit [Fintype V] in
+theorem restrictPerm_apply_of_mem {θ : Perm V} {C : Finset V} (hC : ∀ v, θ v ∈ C ↔ v ∈ C) {v : V}
+    (hv : v ∈ C) : restrictPerm θ C hC v = θ v := by
+  simp [restrictPerm, Perm.ofSubtype_apply_of_mem _ hv]
+
+omit [Fintype V] in
+theorem restrictPerm_apply_of_notMem {θ : Perm V} {C : Finset V} (hC : ∀ v, θ v ∈ C ↔ v ∈ C) {v : V}
+    (hv : v ∉ C) : restrictPerm θ C hC v = v := by
+  simp [restrictPerm, Perm.ofSubtype_apply_of_not_mem _ hv]
+
+/-- **Removing complete cycles.** If `C ⊆ supp θ` is `θ`-invariant and the arcs of `Q` do not leave `C`, then
+`Λ_W(θ|_C ∪ Q) = (-1)^{c} ∏_{v ∈ C} w₁ v · Λ_W'(Q)`, where `c` is the number of cycles of `θ` on `C` and the
+weights `w'` are `w₀' = 1`, `w₁' = 0` on `C` (the vertices of `C` become forced fixed points). -/
+theorem lambdaSumW_restrict_invariant (w₀ w₁ : V → R) (θ : Perm V) (C : Finset V)
+    (hC : ∀ v, θ v ∈ C ↔ v ∈ C) (hCs : C ⊆ θ.support) (Q : Finset (V × V)) (hQ : ∀ e ∈ Q, e.1 ∉ C) :
+    lambdaSumW w₀ w₁ (permArcsOn θ C ∪ Q) =
+      (-1) ^ (restrictPerm θ C hC).cycleType.card * (∏ v ∈ C, w₁ v) *
+        lambdaSumW (fun v => if v ∈ C then 1 else w₀ v) (fun v => if v ∈ C then 0 else w₁ v) Q := by
+  classical
+  set ρ := restrictPerm θ C hC with hρ
+  unfold lambdaSumW
+  rw [← Equiv.sum_comp (Equiv.mulRight ρ), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [show (Equiv.mulRight ρ) σ = σ * ρ from rfl]
+  by_cases hfix : ∀ v ∈ C, σ v = v
+  · have hcont : ContainsArcs (σ * ρ) (permArcsOn θ C ∪ Q) ↔ ContainsArcs σ Q := by
+      rw [containsArcs_union, containsArcs_permArcsOn]
+      have h1 : ∀ v ∈ C, (σ * ρ) v = θ v := by
+        intro v hv
+        rw [Perm.mul_apply, hρ, restrictPerm_apply_of_mem hC hv, hfix _ ((hC v).mpr hv)]
+      have h2 : ContainsArcs (σ * ρ) Q ↔ ContainsArcs σ Q := by
+        unfold ContainsArcs
+        refine forall₂_congr fun e he => ?_
+        rw [Perm.mul_apply, hρ, restrictPerm_apply_of_notMem hC (hQ e he)]
+      rw [h2]
+      exact ⟨fun h => h.2, fun h => ⟨h1, h⟩⟩
+    have hsuppρ : ∀ v, v ∈ ρ.support ↔ v ∈ C := by
+      intro v
+      rw [Perm.mem_support]
+      by_cases hv : v ∈ C
+      · rw [hρ, restrictPerm_apply_of_mem hC hv]
+        exact ⟨fun _ => hv, fun _ => Perm.mem_support.mp (hCs hv)⟩
+      · rw [hρ, restrictPerm_apply_of_notMem hC hv]
+        exact ⟨fun h => absurd rfl h, fun h => absurd h hv⟩
+    have hdisj : Perm.Disjoint σ ρ := by
+      intro v
+      by_cases hv : v ∈ C
+      · exact Or.inl (hfix v hv)
+      · right; rw [hρ, restrictPerm_apply_of_notMem hC hv]
+    have hsupp : ∀ v, v ∈ (σ * ρ).support ↔ (v ∈ C ∨ v ∈ σ.support) := by
+      intro v
+      rw [hdisj.support_mul, Finset.mem_union, hsuppρ]
+      tauto
+    split_ifs with h1 hQσ hQσ
+    · rw [hdisj.cycleType_mul, Multiset.card_add, pow_add]
+      have hprod : ∏ v, (if v ∈ (σ * ρ).support then w₁ v else w₀ v) =
+          (∏ v ∈ C, w₁ v) * ∏ v, (if v ∈ σ.support then (if v ∈ C then 0 else w₁ v)
+            else (if v ∈ C then 1 else w₀ v)) := by
+        rw [← Finset.prod_mul_prod_compl C, ← Finset.prod_mul_prod_compl C
+          (fun v => if v ∈ σ.support then (if v ∈ C then 0 else w₁ v) else (if v ∈ C then 1 else w₀ v))]
+        have e1 : ∏ v ∈ C, (if v ∈ (σ * ρ).support then w₁ v else w₀ v) = ∏ v ∈ C, w₁ v :=
+          Finset.prod_congr rfl fun v hv => by rw [ite_eq_left ((hsupp v).mpr (Or.inl hv))]
+        have e2 : ∏ v ∈ C, (if v ∈ σ.support then (if v ∈ C then 0 else w₁ v)
+            else (if v ∈ C then 1 else w₀ v)) = 1 :=
+          Finset.prod_eq_one fun v hv => by
+            rw [ite_eq_right (Perm.notMem_support.mpr (hfix v hv)), ite_eq_left hv]
+        have e3 : ∏ v ∈ Cᶜ, (if v ∈ (σ * ρ).support then w₁ v else w₀ v) =
+            ∏ v ∈ Cᶜ, (if v ∈ σ.support then (if v ∈ C then 0 else w₁ v)
+              else (if v ∈ C then 1 else w₀ v)) := by
+          refine Finset.prod_congr rfl fun v hv => ?_
+          have hvC : v ∉ C := Finset.mem_compl.mp hv
+          have : v ∈ (σ * ρ).support ↔ v ∈ σ.support := by rw [hsupp]; tauto
+          by_cases hs : v ∈ σ.support
+          · rw [ite_eq_left (this.mpr hs), ite_eq_left hs, ite_eq_right hvC]
+          · rw [ite_eq_right (fun h => hs (this.mp h)), ite_eq_right hs, ite_eq_right hvC]
+        rw [e1, e2, e3, one_mul]
+      rw [hprod]
+      ring
+    · exact absurd (hcont.mp h1) hQσ
+    · exact absurd (hcont.mpr hQσ) h1
+    · rw [mul_zero]
+  · push Not at hfix
+    obtain ⟨u, huC, hu⟩ := hfix
+    have hcont : ¬ ContainsArcs (σ * ρ) (permArcsOn θ C ∪ Q) := by
+      intro h
+      have h1 := (containsArcs_permArcsOn.mp (containsArcs_union.mp h).1)
+      set v := θ⁻¹ u with hv
+      have hθv : θ v = u := by simp [hv]
+      have hvC : v ∈ C := (hC v).mp (hθv ▸ huC)
+      have := h1 v hvC
+      rw [Perm.mul_apply, hρ, restrictPerm_apply_of_mem hC hvC, hθv] at this
+      exact hu this
+    rw [ite_eq_right hcont]
+    split_ifs with hQσ
+    · rw [Finset.prod_eq_zero (Finset.mem_univ u)
+        (by rw [ite_eq_left (Perm.mem_support.mpr hu)]; simp [huC]), mul_zero, mul_zero]
+    · rw [mul_zero]
+
+open Classical in
+/-- The vertices of `A` whose whole `θ`-orbit lies in `A` (the complete cycles of `θ` inside `A`). -/
+noncomputable def fullCycles (θ : Perm V) (A : Finset V) : Finset V :=
+  A.filter fun v => ∀ k : ℕ, (θ ^ k) v ∈ A
+
+/-- The starts of `θ|_A`: vertices of `A` not entered by an arc of `θ|_A`. -/
+def restrictStarts (θ : Perm V) (A : Finset V) : Finset V :=
+  A \ A.image θ
+
+omit [DecidableEq V] in
+theorem fullCycles_invariant (θ : Perm V) (A : Finset V) :
+    ∀ v, θ v ∈ fullCycles θ A ↔ v ∈ fullCycles θ A := by
+  intro v
+  simp only [fullCycles, Finset.mem_filter]
+  constructor
+  · rintro ⟨-, h⟩
+    have hN : (θ ^ orderOf θ) = 1 := pow_orderOf_eq_one θ
+    have hpos : 0 < orderOf θ := orderOf_pos θ
+    have hv : v ∈ A := by
+      have := h (orderOf θ - 1)
+      rwa [← Perm.mul_apply, ← pow_succ, Nat.sub_add_cancel hpos, hN, Perm.one_apply] at this
+    refine ⟨hv, fun k => ?_⟩
+    cases k with
+    | zero => simpa using hv
+    | succ k => have := h k; rwa [← Perm.mul_apply, ← pow_succ] at this
+  · rintro ⟨-, h⟩
+    refine ⟨by have := h 1; simpa using this, fun k => ?_⟩
+    have := h (k + 1)
+    rwa [pow_succ, Perm.mul_apply] at this
+
+omit [Fintype V] [DecidableEq V] in
+open Classical in
+theorem fullCycles_subset (θ : Perm V) (A : Finset V) : fullCycles θ A ⊆ A :=
+  fun _ hv => (Finset.mem_filter.mp hv).1
+
+omit [Fintype V] [DecidableEq V] in
+/-- The arcs of the path `[g 0, g 1, …, g k]`. -/
+theorem pathArcs_range_map (g : ℕ → V) (k : ℕ) :
+    pathArcs ((List.range (k + 1)).map g) = (List.range k).map fun i => (g i, g (i + 1)) := by
+  induction k generalizing g with
+  | zero => simp [pathArcs]
+  | succ k ih =>
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map]
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map]
+    have := ih (g ∘ Nat.succ)
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map] at this
+    simp only [pathArcs]
+    rw [this]
+    simp [Function.comp_def]
+
+/-- The mark factor for the weights after removing the complete cycles `C` (`w₀' = 1`, `w₁' = 0` on `C`). -/
+theorem markFactor_restrict (w₀ w₁ : V → R) (C W : Finset V) (q : ℕ) :
+    markFactor (fun v => if v ∈ C then 1 else w₀ v) (fun v => if v ∈ C then 0 else w₁ v) W q =
+      markFactor w₀ w₁ (C ∪ W) q := by
+  have hprod : ∀ s : Finset V, ∏ v ∈ s, ((if v ∈ C then (1 : R) else w₀ v) + (if v ∈ C then 0 else w₁ v)) =
+      ∏ v ∈ s \ C, (w₀ v + w₁ v) := by
+    intro s
+    rw [← Finset.prod_filter_mul_prod_filter_not s (fun v => v ∈ C),
+      Finset.prod_eq_one (fun v hv => by rw [Finset.mem_filter] at hv; simp [hv.2]), one_mul]
+    have : s.filter (fun v => v ∉ C) = s \ C := by ext; simp
+    rw [this]
+    exact Finset.prod_congr rfl fun v hv => by simp [(Finset.mem_sdiff.mp hv).2]
+  have hset : (univ \ W) \ C = univ \ (C ∪ W) := by ext; simp [and_comm]
+  unfold markFactor
+  split_ifs with h0 h1
+  · rw [hprod, hset]
+    congr 1
+    rw [← Finset.sum_filter_add_sum_filter_not (univ \ W) (fun u => u ∈ C),
+      Finset.sum_eq_zero (fun u hu => by rw [Finset.mem_filter] at hu; simp [hu.2]), zero_add]
+    have : (univ \ W).filter (fun u => u ∉ C) = univ \ (C ∪ W) := by ext; simp [and_comm]
+    rw [this]
+    refine Finset.sum_congr rfl fun u hu => ?_
+    have huC : u ∉ C := by simp at hu; exact hu.1
+    beta_reduce
+    rw [ite_eq_right huC, hprod]
+    congr 2
+    ext v
+    simp only [Finset.mem_sdiff, Finset.mem_erase, Finset.mem_univ, Finset.mem_union, true_and]
+    tauto
+  · rw [hprod, hset]
+  · rfl
+
+omit [Fintype V] [DecidableEq V] in
+theorem mem_fullCycles {θ : Perm V} {A : Finset V} {v : V} :
+    v ∈ fullCycles θ A ↔ v ∈ A ∧ ∀ k : ℕ, (θ ^ k) v ∈ A := by
+  classical
+  unfold fullCycles
+  rw [Finset.mem_filter]
+
+omit [Fintype V] in
+/-- A finite set mapped into itself by `θ⁻¹` is `θ`-invariant. -/
+theorem image_eq_of_inv_image_subset (θ : Perm V) (X : Finset V) (h : ∀ v ∈ X, θ⁻¹ v ∈ X) :
+    ∀ v ∈ X, θ v ∈ X := by
+  have hsub : X.image (⇑θ⁻¹) ⊆ X := fun w hw => by
+    obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hw; exact h v hv
+  have heq : X.image (⇑θ⁻¹) = X :=
+    Finset.eq_of_subset_of_card_le hsub (by rw [Finset.card_image_of_injective _ θ⁻¹.injective])
+  intro v hv
+  rw [← heq] at hv
+  obtain ⟨w, hw, hwv⟩ := Finset.mem_image.mp hv
+  rw [← hwv]
+  simpa using hw
+
+/-- **The run of `θ|_A` with one start.** If `s` is the only start of `θ|_A`, then `A` minus its complete cycles is
+the run `s, θ s, …, θ^{k-1} s` (`k ≥ 1`), whose end `θ^k s` is not in `A`, and `θ^0 s, …, θ^k s` are distinct. -/
+theorem exists_run (θ : Perm V) (A : Finset V) (hA : A ⊆ θ.support) {s : V}
+    (hS : restrictStarts θ A = {s}) :
+    ∃ k, 1 ≤ k ∧ (θ ^ k) s ∉ A ∧ A \ fullCycles θ A = (Finset.range k).image (fun i => (θ ^ i) s) ∧
+      ∀ i ≤ k, ∀ j ≤ k, (θ ^ i) s = (θ ^ j) s → i = j := by
+  classical
+  have hsS : s ∈ restrictStarts θ A := by rw [hS]; exact Finset.mem_singleton_self s
+  simp only [restrictStarts, Finset.mem_sdiff, Finset.mem_image, not_exists, not_and] at hsS
+  obtain ⟨hsA, hsθ⟩ := hsS
+  have hinv : θ⁻¹ s ∉ A := fun h => hsθ _ h (by simp)
+  set N := orderOf θ with hN
+  have hNpos : 0 < N := orderOf_pos θ
+  have hθN : θ ^ N = 1 := pow_orderOf_eq_one θ
+  have hN2 : 2 ≤ N := by
+    by_contra h
+    have : N = 1 := by omega
+    rw [this, pow_one] at hθN
+    exact Perm.mem_support.mp (hA hsA) (by rw [hθN]; rfl)
+  have hpred : θ ^ (N - 1) = θ⁻¹ := by
+    rw [eq_inv_iff_mul_eq_one, ← pow_succ, Nat.sub_add_cancel hNpos, hθN]
+  have hex : ∃ j, 1 ≤ j ∧ (θ ^ j) s ∉ A := ⟨N - 1, by omega, by rw [hpred]; exact hinv⟩
+  set k := Nat.find hex with hk
+  obtain ⟨hk1, hkA⟩ := Nat.find_spec hex
+  have hlt : ∀ i < k, (θ ^ i) s ∈ A := by
+    intro i hi
+    have := Nat.find_min hex hi
+    by_cases h0 : i = 0
+    · subst h0; simpa using hsA
+    · by_contra h; exact this ⟨by omega, h⟩
+  -- distinctness
+  have hcomm : ∀ i j : ℕ, (θ ^ j) ((θ ^ i) s) = (θ ^ (j + i)) s := by
+    intro i j; rw [pow_add, Perm.mul_apply]
+  have hinj : ∀ i ≤ k, ∀ j ≤ k, (θ ^ i) s = (θ ^ j) s → i = j := by
+    have key : ∀ i j, i < j → j ≤ k → (θ ^ i) s ≠ (θ ^ j) s := by
+      intro i j hij hjk heq
+      have hm : (θ ^ (j - i)) s = s := by
+        have h1 : (θ ^ i) ((θ ^ (j - i)) s) = (θ ^ i) s := by
+          rw [hcomm, heq, Nat.add_sub_cancel' hij.le]
+        exact (θ ^ i).injective h1
+      have hprevA : (θ ^ (j - i - 1)) s ∈ A := hlt _ (by omega)
+      have : θ ((θ ^ (j - i - 1)) s) = s := by
+        rw [← Perm.mul_apply, ← pow_succ', Nat.sub_add_cancel (by omega : 1 ≤ j - i), hm]
+      exact hsθ _ hprevA this
+    intro i hi j hj heq
+    rcases lt_trichotomy i j with h | h | h
+    · exact absurd heq (key i j h hj)
+    · exact h
+    · exact absurd heq.symm (key j i h hi)
+  refine ⟨k, hk1, hkA, ?_, hinj⟩
+  set T := (Finset.range k).image (fun i => (θ ^ i) s) with hT
+  have hTsub : T ⊆ A \ fullCycles θ A := by
+    intro v hv
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hv
+    rw [Finset.mem_range] at hi
+    refine Finset.mem_sdiff.mpr ⟨hlt i hi, fun hc => ?_⟩
+    have := (mem_fullCycles.mp hc).2 (k - i)
+    rw [hcomm, Nat.sub_add_cancel hi.le] at this
+    exact hkA this
+  refine Finset.Subset.antisymm ?_ hTsub
+  -- the rest `X = (A \ C) \ T` is mapped into itself by `θ⁻¹`, hence `θ`-invariant, hence empty
+  set X := (A \ fullCycles θ A) \ T with hX
+  have hC := fullCycles_invariant θ A
+  have hXinv : ∀ v ∈ X, θ⁻¹ v ∈ X := by
+    intro v hv
+    simp only [hX, Finset.mem_sdiff] at hv
+    obtain ⟨⟨hvA, hvC⟩, hvT⟩ := hv
+    have hpA : θ⁻¹ v ∈ A := by
+      by_contra hp
+      have : v ∈ restrictStarts θ A := by
+        simp only [restrictStarts, Finset.mem_sdiff, Finset.mem_image]
+        refine ⟨hvA, ?_⟩
+        rintro ⟨w, hw, hwv⟩
+        apply hp; rw [← hwv]; simpa using hw
+      rw [hS, Finset.mem_singleton] at this
+      exact hvT (Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (by omega), by simp [this]⟩)
+    have hpC : θ⁻¹ v ∉ fullCycles θ A := fun h => hvC (by
+      have := (hC (θ⁻¹ v)).mpr h; simpa using this)
+    have hpT : θ⁻¹ v ∉ T := by
+      intro h
+      obtain ⟨i, hi, hiv⟩ := Finset.mem_image.mp h
+      rw [Finset.mem_range] at hi
+      have hv' : v = (θ ^ (i + 1)) s := by
+        rw [pow_succ', Perm.mul_apply, hiv]; simp
+      by_cases hik : i + 1 < k
+      · exact hvT (Finset.mem_image.mpr ⟨i + 1, Finset.mem_range.mpr hik, hv'.symm⟩)
+      · have : i + 1 = k := by omega
+        rw [this] at hv'
+        exact hkA (hv' ▸ hvA)
+    simp only [hX, Finset.mem_sdiff]
+    exact ⟨⟨hpA, hpC⟩, hpT⟩
+  have hXθ := image_eq_of_inv_image_subset θ X hXinv
+  have hXempty : X = ∅ := by
+    by_contra hne
+    obtain ⟨v, hv⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+    have horb : ∀ m : ℕ, (θ ^ m) v ∈ X := by
+      intro m
+      induction m with
+      | zero => simpa using hv
+      | succ m ih => rw [pow_succ', Perm.mul_apply]; exact hXθ _ ih
+    have hvC : v ∈ fullCycles θ A := mem_fullCycles.mpr ⟨by
+      have := hv; simp only [hX, Finset.mem_sdiff] at this; exact this.1.1,
+      fun m => by have := horb m; simp only [hX, Finset.mem_sdiff] at this; exact this.1.1⟩
+    have := hv; simp only [hX, Finset.mem_sdiff] at this
+    exact this.1.2 hvC
+  intro v hv
+  by_contra hvT
+  have : v ∈ X := Finset.mem_sdiff.mpr ⟨hv, hvT⟩
+  rw [hXempty] at this
+  exact Finset.notMem_empty v this
+
+/-- Auxiliary form of `lambdaSumW_permArcsOn` with the complete cycles `C` as a variable. -/
+theorem lambdaSumW_permArcsOn_aux (w₀ w₁ : V → R) (θ : Perm V) (A : Finset V) (hA : A ⊆ θ.support)
+    (C : Finset V) (hCdef : C = fullCycles θ A) (hCinv : ∀ v, θ v ∈ C ↔ v ∈ C) :
+    lambdaSumW w₀ w₁ (permArcsOn θ A) =
+      (-1) ^ ((restrictPerm θ C hCinv).cycleType.card + #(restrictStarts θ A)) *
+        (∏ v ∈ A ∪ A.image θ, w₁ v) * markFactor w₀ w₁ (A ∪ A.image θ) #(restrictStarts θ A) := by
+  classical
+  set S := restrictStarts θ A with hSdef
+  have hCA : C ⊆ A := hCdef ▸ fullCycles_subset θ A
+  have hcardE : #(A.image θ \ A) = #S := by
+    have h1 := Finset.card_sdiff_add_card_inter (A.image θ) A
+    have h2 := Finset.card_sdiff_add_card_inter A (A.image θ)
+    rw [Finset.card_image_of_injective _ θ.injective, Finset.inter_comm] at h1
+    simp only [hSdef, restrictStarts]
+    omega
+  rcases Nat.lt_or_ge #S 2 with hlt | hge
+  · set Rn := A \ C with hR
+    have hAR : A = C ∪ Rn := (Finset.union_sdiff_of_subset hCA).symm
+    have hsplit : permArcsOn θ A = permArcsOn θ C ∪ permArcsOn θ Rn := by
+      rw [← permArcsOn_union, ← hAR]
+    rw [hsplit, lambdaSumW_restrict_invariant w₀ w₁ θ C hCinv (hCA.trans hA) _ (fun e he => by
+      rw [mem_permArcsOn] at he; exact (Finset.mem_sdiff.mp he.1).2)]
+    have hCθ : ∀ v ∈ C, θ v ∈ C := fun v hv => (hCinv v).mpr hv
+    rcases Nat.lt_succ_iff.mp hlt |> Nat.le_one_iff_eq_zero_or_eq_one.mp with h0 | h1
+    · -- no start: `A` is a union of complete cycles
+      have hS0 : S = ∅ := Finset.card_eq_zero.mp h0
+      have hAθ : A ⊆ A.image θ := by
+        intro v hv
+        by_contra h
+        have : v ∈ S := Finset.mem_sdiff.mpr ⟨hv, h⟩
+        rw [hS0] at this; exact Finset.notMem_empty v this
+      have hθA : A.image θ = A := (Finset.eq_of_subset_of_card_le hAθ
+        (by rw [Finset.card_image_of_injective _ θ.injective])).symm
+      have hinvA : ∀ v ∈ A, θ v ∈ A := fun v hv => hθA ▸ Finset.mem_image_of_mem θ hv
+      have hAC : A ⊆ C := by
+        intro v hv
+        rw [hCdef]
+        refine mem_fullCycles.mpr ⟨hv, fun m => ?_⟩
+        induction m with
+        | zero => simpa using hv
+        | succ m ih => rw [pow_succ', Perm.mul_apply]; exact hinvA _ ih
+      have hRe : Rn = ∅ := Finset.sdiff_eq_empty_iff_subset.mpr hAC
+      have hCeq : C = A := Finset.Subset.antisymm hCA hAC
+      have harc : permArcsOn θ Rn = arcSet ([] : List (List V)) [] := by
+        rw [hRe]; simp [permArcsOn, arcSet]
+      rw [harc, lambdaSumW_arcSet _ _ [] [] (by simp) (by simp) (by simp)]
+      have hvs : vertexSet ([] : List (List V)) [] = ∅ := rfl
+      rw [hvs, markFactor_restrict, h0, hθA, Finset.union_self, Finset.union_empty]
+      subst hCeq
+      simp
+    · -- one start: one run
+      obtain ⟨s, hs⟩ := Finset.card_eq_one.mp h1
+      obtain ⟨k, hk1, hkA, hrun, hinj⟩ := exists_run θ A hA hs
+      rw [← hCdef] at hrun
+      set L := (List.range (k + 1)).map fun i => (θ ^ i) s with hL
+      have hRdef : Rn = (Finset.range k).image fun i => (θ ^ i) s := hrun
+      have hLnd : L.Nodup := by
+        rw [hL, List.nodup_map_iff_inj_on List.nodup_range]
+        intro i hi j hj hij
+        rw [List.mem_range] at hi hj
+        exact hinj i (by omega) j (by omega) hij
+      have harc : permArcsOn θ Rn = arcSet ([] : List (List V)) [L] := by
+        ext e
+        simp only [arcSet, List.flatMap_nil, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+          List.nil_append, List.mem_toFinset, hL, pathArcs_range_map, List.mem_map, List.mem_range,
+          mem_permArcsOn, hRdef, Finset.mem_image, Finset.mem_range]
+        constructor
+        · rintro ⟨⟨i, hi, hie⟩, he2⟩
+          refine ⟨i, hi, ?_⟩
+          obtain ⟨a, b⟩ := e
+          simp only at hie he2
+          subst hie
+          subst he2
+          simp [pow_succ', Perm.mul_apply]
+        · rintro ⟨i, hi, rfl⟩
+          exact ⟨⟨i, hi, rfl⟩, by simp [pow_succ', Perm.mul_apply]⟩
+      have hW : vertexSet ([] : List (List V)) [L] = (Finset.range (k + 1)).image fun i => (θ ^ i) s := by
+        ext v; simp [vertexSet, hL]
+      rw [harc, lambdaSumW_arcSet _ _ [] [L] (by simp) (by simp [hL]; omega) (by simpa using hLnd), hW,
+        markFactor_restrict]
+      set W' := (Finset.range (k + 1)).image fun i => (θ ^ i) s with hW'
+      have hdisj : Disjoint C W' := by
+        rw [Finset.disjoint_left]
+        intro v hvC hvW
+        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hvW
+        rw [Finset.mem_range] at hi
+        by_cases hik : i < k
+        · have : (θ ^ i) s ∈ Rn := by rw [hRdef]; exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr hik, rfl⟩
+          exact (Finset.mem_sdiff.mp this).2 hvC
+        · have : i = k := by omega
+          subst this
+          exact hkA (hCA hvC)
+      have hunion : A ∪ A.image θ = C ∪ W' := by
+        ext v
+        simp only [Finset.mem_union, Finset.mem_image, hW', Finset.mem_range]
+        constructor
+        · rintro (hv | ⟨w, hw, rfl⟩)
+          · by_cases hvC : v ∈ C
+            · exact Or.inl hvC
+            · have : v ∈ Rn := Finset.mem_sdiff.mpr ⟨hv, hvC⟩
+              rw [hRdef, Finset.mem_image] at this
+              obtain ⟨i, hi, hiv⟩ := this
+              exact Or.inr ⟨i, by rw [Finset.mem_range] at hi; omega, hiv⟩
+          · by_cases hwC : w ∈ C
+            · exact Or.inl (hCθ w hwC)
+            · have : w ∈ Rn := Finset.mem_sdiff.mpr ⟨hw, hwC⟩
+              rw [hRdef, Finset.mem_image] at this
+              obtain ⟨i, hi, hiw⟩ := this
+              rw [Finset.mem_range] at hi
+              exact Or.inr ⟨i + 1, by omega, by rw [← hiw, pow_succ', Perm.mul_apply]⟩
+        · rintro (hvC | ⟨i, hi, rfl⟩)
+          · exact Or.inl (hCA hvC)
+          · by_cases hik : i < k
+            · left
+              have : (θ ^ i) s ∈ Rn := by
+                rw [hRdef]; exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr hik, rfl⟩
+              exact (Finset.mem_sdiff.mp this).1
+            · right
+              have hi' : i = (k - 1) + 1 := by omega
+              refine ⟨(θ ^ (k - 1)) s, ?_, ?_⟩
+              · have : (θ ^ (k - 1)) s ∈ Rn := by
+                  rw [hRdef]; exact Finset.mem_image.mpr ⟨k - 1, Finset.mem_range.mpr (by omega), rfl⟩
+                exact (Finset.mem_sdiff.mp this).1
+              · rw [hi', pow_succ', Perm.mul_apply]
+      have hprodW : ∏ v ∈ W', (if v ∈ C then (0 : R) else w₁ v) = ∏ v ∈ W', w₁ v :=
+        Finset.prod_congr rfl fun v hv => by rw [ite_eq_right (Finset.disjoint_right.mp hdisj hv)]
+      rw [hunion, hprodW, Finset.prod_union hdisj, h1]
+      simp only [List.length_nil, List.length_cons, List.length_nil, zero_add]
+      ring
+  · -- two path ends: both sides vanish
+    have hB : markFactor w₀ w₁ (A ∪ A.image θ) #S = 0 := by
+      unfold markFactor; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+    rw [hB, mul_zero]
+    obtain ⟨e₁, he₁, e₂, he₂, hne⟩ := Finset.one_lt_card.mp (by omega : 1 < #(A.image θ \ A))
+    obtain ⟨he₁θ, he₁A⟩ := Finset.mem_sdiff.mp he₁
+    obtain ⟨he₂θ, he₂A⟩ := Finset.mem_sdiff.mp he₂
+    obtain ⟨p₁, hp₁, hp₁e⟩ := Finset.mem_image.mp he₁θ
+    obtain ⟨p₂, hp₂, hp₂e⟩ := Finset.mem_image.mp he₂θ
+    exact lambdaSumW_eq_zero_of_two_ends w₀ w₁ _ hne (p₁ := p₁) (p₂ := p₂)
+      (mem_permArcsOn.mpr ⟨hp₁, hp₁e⟩) (mem_permArcsOn.mpr ⟨hp₂, hp₂e⟩)
+      (fun w h => he₁A (mem_permArcsOn.mp h).1) (fun w h => he₂A (mem_permArcsOn.mp h).1)
+
+/-- **Lemma 5.4 for `θ|_A`.** Let `θ` be a permutation and `A ⊆ supp θ`. With `c` the number of cycles of `θ`
+contained in `A`, `q` the number of starts of `θ|_A` (vertices of `A` not in `θ(A)`) and `V(P) = A ∪ θ(A)`,
+`Λ_W(θ|_A) = (-1)^{c + q} ∏_{v ∈ V(P)} w₁ v · B(q)` (`B = markFactor`, which vanishes for `q ≥ 2`). -/
+theorem lambdaSumW_permArcsOn (w₀ w₁ : V → R) (θ : Perm V) (A : Finset V) (hA : A ⊆ θ.support) :
+    lambdaSumW w₀ w₁ (permArcsOn θ A) =
+      (-1) ^ ((restrictPerm θ (fullCycles θ A) (fullCycles_invariant θ A)).cycleType.card +
+          #(restrictStarts θ A)) *
+        (∏ v ∈ A ∪ A.image θ, w₁ v) * markFactor w₀ w₁ (A ∪ A.image θ) #(restrictStarts θ A) :=
+  lambdaSumW_permArcsOn_aux w₀ w₁ θ A hA _ rfl _
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationRestrict -/
+
+
+/- Begin AlonTarsiOrders.ClassificationStructure -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The Leibniz sum over restrictions of one permutation (Theorem 5.5, Section 5.4)
+
+In the reduced Leibniz sum (`leibnizSum_eq_reduced`) the common arcs between fixed points of `π` form a set `E_F`.
+Unless `E_F` has in- and out-degree at most one, both sums `Λ_W` vanish; otherwise `E_F = ρ|_{A'}` for a unique
+closure `(ρ, A')` with `supp ρ` inside the fixed points of `π` (`ClassificationClosure`). Then both prescribed arc
+sets are restrictions of the single permutation `θ = π ρ`:
+`P_σ = θ|_{B_σ ∪ D ∪ A'}`, `P_τ = θ|_{(S_π \ B_σ) ∪ D ∪ A'}`, and Lemma 5.4 for restrictions
+(`lambdaSumW_permArcsOn`) evaluates them. This file proves the resulting form `leibnizSum_eq_closure`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+section General
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+/-- Restrictions of two permutations with disjoint supports combine to a restriction of their product. -/
+theorem permArcsOn_union_mul {π ρ : Perm V} (hρ : ρ.support ⊆ π.supportᶜ) {X Y : Finset V}
+    (hX : X ⊆ π.support) (hY : Y ⊆ ρ.support) :
+    permArcsOn π X ∪ permArcsOn ρ Y = permArcsOn (π * ρ) (X ∪ Y) := by
+  rw [permArcsOn_union]
+  congr 1
+  · ext e
+    simp only [mem_permArcsOn]
+    refine and_congr_right fun he => ?_
+    have hv : ρ e.1 = e.1 := by
+      by_contra h
+      exact Finset.mem_compl.mp (hρ (Perm.mem_support.mpr h)) (hX he)
+    rw [Perm.mul_apply, hv]
+  · ext e
+    simp only [mem_permArcsOn]
+    refine and_congr_right fun he => ?_
+    have hs : ρ e.1 ∈ ρ.support := Perm.apply_mem_support.mpr (hY he)
+    have hv : π (ρ e.1) = ρ e.1 := Perm.notMem_support.mp (Finset.mem_compl.mp (hρ hs))
+    rw [Perm.mul_apply, hv]
+
+/-- The arcs between fixed points of `π` with in- and out-degree at most one are the partial injections inside
+`F × F`, `F = (supp π)ᶜ`. -/
+theorem powerset_fixArcs_filter (π : Perm V) [DecidablePred (IsPartialInj (V := V))] :
+    (fixArcs π).powerset.filter IsPartialInj =
+      (π.supportᶜ ×ˢ π.supportᶜ).powerset.filter IsPartialInj := by
+  ext P
+  simp only [Finset.mem_filter, Finset.mem_powerset]
+  refine and_congr_left fun hP => ⟨fun h e he => ?_, fun h e he => ?_⟩
+  · have := h he
+    simp only [fixArcs, Finset.mem_filter] at this
+    simp [Perm.mem_support, this.2.1, this.2.2]
+  · have := Finset.mem_product.mp (h he)
+    simp only [Finset.mem_compl, Perm.mem_support, not_not] at this
+    simp only [fixArcs, Finset.mem_filter]
+    exact ⟨mem_offDiagArcs.mpr (hP.1 e he), this.1, this.2⟩
+
+/-- If the common arcs `E_F` are not a partial injection, one of the two sums vanishes. -/
+theorem lambdaSumW_mul_eq_zero_of_not_partialInj (w₀ w₁ : V → R) (P₁ P₂ EF : Finset (V × V))
+    (hloop : ∀ e ∈ EF, e.1 ≠ e.2) (h : ¬ IsPartialInj EF) :
+    lambdaSumW w₀ w₁ (P₁ ∪ EF) * lambdaSumW w₀ w₁ (P₂ ∪ EF) = 0 := by
+  simp only [IsPartialInj, not_and_or, not_forall] at h
+  rcases h with h | h | h
+  · obtain ⟨e, he, hl⟩ := h; exact absurd (hloop e he) hl
+  · obtain ⟨e, he, e', he', h1, hne⟩ := h
+    have h2 : e.2 ≠ e'.2 := fun h2 => hne (Prod.ext h1 h2)
+    obtain ⟨a, b⟩ := e; obtain ⟨a', b'⟩ := e'
+    simp only at h1 h2; subst h1
+    rw [lambdaSumW_eq_zero_of_out w₀ w₁ _ (Finset.mem_union_right _ he)
+      (Finset.mem_union_right _ he') h2, zero_mul]
+  · obtain ⟨e, he, e', he', h1, hne⟩ := h
+    have h2 : e.1 ≠ e'.1 := fun h2 => hne (Prod.ext h2 h1)
+    obtain ⟨a, b⟩ := e; obtain ⟨a', b'⟩ := e'
+    simp only at h1 h2; subst h1
+    rw [lambdaSumW_eq_zero_of_in w₀ w₁ _ (Finset.mem_union_right _ he)
+      (Finset.mem_union_right _ he') h2, zero_mul]
+
+end General
+
+section Leibniz
+
+variable {n : ℕ}
+
+open Classical in
+/-- **The Leibniz sum over closures.** The common arcs between fixed points of `π` are replaced by a closure
+`(ρ, A')`, `supp ρ` disjoint from `supp π`; both prescribed arc sets are restrictions of `θ = π ρ`. -/
+theorem leibnizSum_eq_closure (n : ℕ) :
+    leibnizSum n = ∑ π : Perm (Fin n), ∑ Bσ ∈ π.support.powerset, ∑ K ∈ (univ : Finset (Fin n)).powerset,
+      ∑ D ∈ π.support.powerset,
+        ∑ ρ ∈ univ.filter (fun ρ : Perm (Fin n) => ρ.support ⊆ π.supportᶜ),
+          ∑ A' ∈ ρ.support.powerset.filter (IsClosure ρ),
+            (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) *
+              (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+              lambdaSumW (leibW₀ K) (leibW₁ n π K) (permArcsOn (π * ρ) ((Bσ ∪ D) ∪ A')) *
+              lambdaSumW (leibW₀ K) (leibW₁ n π K)
+                (permArcsOn (π * ρ) (((π.support \ Bσ) ∪ D) ∪ A')) := by
+  rw [leibnizSum_eq_reduced]
+  refine Finset.sum_congr rfl fun π _ => Finset.sum_congr rfl fun Bσ hB => Finset.sum_congr rfl
+    fun K _ => Finset.sum_congr rfl fun D hD => ?_
+  have hBs := Finset.mem_powerset.mp hB
+  have hDs := Finset.mem_powerset.mp hD
+  set g : Finset (Fin n × Fin n) → ℚ := fun EF =>
+    (-1) ^ (#D + #EF) * ((Perm.sign π : ℤ) : ℚ) *
+      (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+      lambdaSumW (leibW₀ K) (leibW₁ n π K) (permArcsOn π (Bσ ∪ D) ∪ EF) *
+      lambdaSumW (leibW₀ K) (leibW₁ n π K) (permArcsOn π ((π.support \ Bσ) ∪ D) ∪ EF) with hg
+  change ∑ EF ∈ (fixArcs π).powerset, g EF = _
+  rw [← Finset.sum_filter_of_ne (p := IsPartialInj) (fun EF hEF hne => by
+    by_contra hPI
+    apply hne
+    have hloop : ∀ e ∈ EF, e.1 ≠ e.2 := fun e he => by
+      have := Finset.mem_powerset.mp hEF he
+      simp only [fixArcs, Finset.mem_filter] at this
+      exact mem_offDiagArcs.mp this.1
+    rw [hg]; simp only
+    rw [mul_assoc, lambdaSumW_mul_eq_zero_of_not_partialInj _ _ _ _ EF hloop hPI, mul_zero]),
+    powerset_fixArcs_filter, sum_isPartialInj_subset_eq_sum_closure]
+  refine Finset.sum_congr rfl fun ρ hρ => Finset.sum_congr rfl fun A' hA' => ?_
+  have hρs : ρ.support ⊆ π.supportᶜ := (Finset.mem_filter.mp hρ).2
+  have hA's : A' ⊆ ρ.support := (Finset.mem_filter.mp hA').2.1
+  rw [hg]
+  simp only
+  rw [card_permArcsOn, permArcsOn_union_mul hρs (Finset.union_subset hBs hDs) hA's,
+    permArcsOn_union_mul hρs (Finset.union_subset Finset.sdiff_subset hDs) hA's]
+
+end Leibniz
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationStructure -/
+
+
+/- Begin AlonTarsiOrders.ClassificationLocal -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Local weights (Theorem 5.5, Section 5.3)
+
+This file turns the Leibniz sum into an explicit sum over configurations with explicit local vertex factors: the
+local weights `ψ_v` of the proof of Theorem 5.5 in the paper (the table of local factors and equation (5.2)). In
+`leibnizSum_eq_local` the set `B_σ` runs over all subsets of `S_π` and the common `π`-arcs `D` independently (the
+paper collects the two choices on `D` into the factor `-2`), and the common arcs between fixed points of `π` are
+written as a closure `(ρ, A')`.
+
+* `prod_mul_markFactor`: the factor `B(q)` of Lemma 5.4 as a sum over marks: no mark or one mark on a vertex
+  outside `V(P)` for `q = 0`, no mark for `q = 1`, nothing for `q ≥ 2` (`markSet`); a vertex has the factor
+  `w₁` in `V(P)`, `w₀ + w₁` unmarked outside, `-w₁` marked (`layerMarkWeight`).
+* `sum_powerset_prod_ite`: `∑_K ∏_v (K ∋ v ? f v : g v) = ∏_v (f v + g v)`, the sum over the decoupling set `K`.
+* `leibnizSum_eq_local`: `S_n = ∑ (-1)^{|D| + |A'|} sign π (-1)^{c_σ + q_σ + c_τ + q_τ} ∑_{μ_σ, μ_τ} ∏_v ψ_v`,
+  over `π`, `B_σ ⊆ S_π`, `D ⊆ S_π`, closures `(ρ, A')` on the fixed points of `π`, and marks, where `θ = π ρ`,
+  `A_σ = B_σ ∪ D ∪ A'`, `A_τ = (S_π \ B_σ) ∪ D ∪ A'`, `W = A ∪ θ(A)` the vertex sets, `c` the number of cycles of
+  `θ` inside `A`, `q` the number of starts, and `ψ_v = leibPsi`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+section General
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
+
+/-- The factor of a vertex in one layer: `w₁` on `V(P) = W`, `-w₁` at the mark, `w₀ + w₁` otherwise. -/
+def layerMarkWeight (w₀ w₁ : V → R) (W : Finset V) (μ : Option V) (v : V) : R :=
+  if v ∈ W then w₁ v else if μ = some v then -w₁ v else w₀ v + w₁ v
+
+/-- The admissible marks: none or one vertex outside `W` if `q = 0`, none if `q = 1`, nothing if `q ≥ 2`. -/
+def markSet (W : Finset V) (q : ℕ) : Finset (Option V) :=
+  if q = 0 then Finset.insertNone (univ \ W) else if q = 1 then {none} else ∅
+
+/-- **Mark form of Lemma 5.4**: `∏_{v ∈ W} w₁ v · B(q) = ∑_{μ} ∏_v layerMarkWeight`. -/
+theorem prod_mul_markFactor (w₀ w₁ : V → R) (W : Finset V) (q : ℕ) :
+    (∏ v ∈ W, w₁ v) * markFactor w₀ w₁ W q = ∑ μ ∈ markSet W q, ∏ v, layerMarkWeight w₀ w₁ W μ v := by
+  have hcompl : Wᶜ = univ \ W := Finset.compl_eq_univ_sdiff W
+  have hnone : ∏ v, layerMarkWeight w₀ w₁ W none v = (∏ v ∈ W, w₁ v) * ∏ v ∈ univ \ W, (w₀ v + w₁ v) := by
+    rw [← Finset.prod_mul_prod_compl W, hcompl]
+    congr 1
+    · exact Finset.prod_congr rfl fun v hv => by simp [layerMarkWeight, hv]
+    · exact Finset.prod_congr rfl fun v hv => by simp [layerMarkWeight, (Finset.mem_sdiff.mp hv).2]
+  have hsome : ∀ u ∈ univ \ W, ∏ v, layerMarkWeight w₀ w₁ W (some u) v =
+      (∏ v ∈ W, w₁ v) * (-w₁ u * ∏ v ∈ (univ \ W).erase u, (w₀ v + w₁ v)) := by
+    intro u hu
+    rw [← Finset.prod_mul_prod_compl W, hcompl, ← Finset.mul_prod_erase _ _ hu]
+    congr 1
+    · exact Finset.prod_congr rfl fun v hv => by simp [layerMarkWeight, hv]
+    · congr 1
+      · simp [layerMarkWeight, (Finset.mem_sdiff.mp hu).2]
+      · refine Finset.prod_congr rfl fun v hv => ?_
+        have hvu : v ≠ u := Finset.ne_of_mem_erase hv
+        have hvW : v ∉ W := (Finset.mem_sdiff.mp (Finset.mem_of_mem_erase hv)).2
+        simp [layerMarkWeight, hvW, Ne.symm hvu]
+  unfold markSet markFactor
+  split_ifs with h0 h1
+  · rw [Finset.sum_insertNone, hnone, Finset.sum_congr rfl hsome, ← Finset.mul_sum]
+    simp only [neg_mul, Finset.sum_neg_distrib]
+    ring
+  · rw [Finset.sum_singleton, hnone]
+  · simp
+
+/-- The sum over the decoupling set `K`: `∑_K ∏_v (if v ∈ K then f v else g v) = ∏_v (f v + g v)`. -/
+theorem sum_powerset_prod_ite (f g : V → R) :
+    ∑ K ∈ (univ : Finset V).powerset, ∏ v, (if v ∈ K then f v else g v) = ∏ v, (f v + g v) := by
+  rw [Finset.prod_add]
+  refine Finset.sum_congr rfl fun K _ => ?_
+  rw [← Finset.prod_mul_prod_compl K, Finset.compl_eq_univ_sdiff]
+  congr 1
+  · exact Finset.prod_congr rfl fun v hv => by simp [hv]
+  · exact Finset.prod_congr rfl fun v hv => by simp [(Finset.mem_sdiff.mp hv).2]
+
+end General
+
+section Leibniz
+
+variable {n : ℕ}
+
+/-- The local factor `ψ_v` of a vertex after the sum over `K`: `κ_v · (layer factors with w₀ = 0, w₁ = 1)
++ p_v · (layer factors with w₀ = 1, w₁ = ℓ_v)`, for vertex sets `W_σ, W_τ` and marks `μ_σ, μ_τ`. -/
+noncomputable def leibPsi (n : ℕ) (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (μσ μτ : Option (Fin n))
+    (v : Fin n) : ℚ :=
+  leibKappa n π v * layerMarkWeight (fun _ => 0) (fun _ => 1) Wσ μσ v *
+      layerMarkWeight (fun _ => 0) (fun _ => 1) Wτ μτ v +
+    leibP n π v * layerMarkWeight (fun _ => 1) (leibL n π) Wσ μσ v * layerMarkWeight (fun _ => 1) (leibL n π) Wτ μτ v
+
+theorem layerMarkWeight_leibW (π : Perm (Fin n)) (K : Finset (Fin n)) (W : Finset (Fin n)) (μ : Option (Fin n))
+    (v : Fin n) :
+    layerMarkWeight (leibW₀ K) (leibW₁ n π K) W μ v =
+      if v ∈ K then layerMarkWeight (fun _ => 0) (fun _ => 1) W μ v
+      else layerMarkWeight (fun _ => 1) (leibL n π) W μ v := by
+  by_cases hv : v ∈ K <;> simp [layerMarkWeight, leibW₀, leibW₁, hv]
+
+open Classical in
+/-- **The Leibniz sum with local weights.** -/
+theorem leibnizSum_eq_local (n : ℕ) :
+    leibnizSum n = ∑ π : Perm (Fin n), ∑ Bσ ∈ π.support.powerset, ∑ D ∈ π.support.powerset,
+      ∑ ρ ∈ univ.filter (fun ρ : Perm (Fin n) => ρ.support ⊆ π.supportᶜ),
+        ∑ A' ∈ ρ.support.powerset.filter (IsClosure ρ),
+          let θ := π * ρ
+          let Aσ := (Bσ ∪ D) ∪ A'
+          let Aτ := ((π.support \ Bσ) ∪ D) ∪ A'
+          (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) *
+            ((-1) ^ ((restrictPerm θ (fullCycles θ Aσ) (fullCycles_invariant θ Aσ)).cycleType.card +
+                #(restrictStarts θ Aσ)) *
+              (-1) ^ ((restrictPerm θ (fullCycles θ Aτ) (fullCycles_invariant θ Aτ)).cycleType.card +
+                #(restrictStarts θ Aτ))) *
+            ∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+              ∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+                ∏ v, leibPsi n π (Aσ ∪ Aσ.image θ) (Aτ ∪ Aτ.image θ) μσ μτ v := by
+  rw [leibnizSum_eq_closure]
+  refine Finset.sum_congr rfl fun π _ => Finset.sum_congr rfl fun Bσ hB => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun D hD => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun ρ hρ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun A' hA' => ?_
+  have hρs : ρ.support ⊆ π.supportᶜ := (Finset.mem_filter.mp hρ).2
+  have hA's : A' ⊆ ρ.support := (Finset.mem_filter.mp hA').2.1
+  have hdisj : Perm.Disjoint π ρ := by
+    intro v
+    by_cases hv : v ∈ ρ.support
+    · left; exact Perm.notMem_support.mp (Finset.mem_compl.mp (hρs hv))
+    · right; exact Perm.notMem_support.mp hv
+  have hsupp : (π * ρ).support = π.support ∪ ρ.support := hdisj.support_mul
+  have hBs := Finset.mem_powerset.mp hB
+  have hDs := Finset.mem_powerset.mp hD
+  have hσs : (Bσ ∪ D) ∪ A' ⊆ (π * ρ).support := by
+    rw [hsupp]; exact Finset.union_subset_union (Finset.union_subset hBs hDs) hA's
+  have hτs : ((π.support \ Bσ) ∪ D) ∪ A' ⊆ (π * ρ).support := by
+    rw [hsupp]; exact Finset.union_subset_union (Finset.union_subset Finset.sdiff_subset hDs) hA's
+  simp only
+  simp_rw [lambdaSumW_permArcsOn _ _ _ _ hσs, lambdaSumW_permArcsOn _ _ _ _ hτs]
+  set Aσ := (Bσ ∪ D) ∪ A'
+  set Aτ := ((π.support \ Bσ) ∪ D) ∪ A'
+  set θ := π * ρ
+  set sσ := (-1 : ℚ) ^ ((restrictPerm θ (fullCycles θ Aσ) (fullCycles_invariant θ Aσ)).cycleType.card +
+    #(restrictStarts θ Aσ))
+  set sτ := (-1 : ℚ) ^ ((restrictPerm θ (fullCycles θ Aτ) (fullCycles_invariant θ Aτ)).cycleType.card +
+    #(restrictStarts θ Aτ))
+  have hK : ∀ K : Finset (Fin n),
+      (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) *
+          (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+          (sσ * (∏ v ∈ Aσ ∪ Aσ.image θ, leibW₁ n π K v) *
+            markFactor (leibW₀ K) (leibW₁ n π K) (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ)) *
+          (sτ * (∏ v ∈ Aτ ∪ Aτ.image θ, leibW₁ n π K v) *
+            markFactor (leibW₀ K) (leibW₁ n π K) (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ)) =
+        (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) * (sσ * sτ) *
+          ∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+            ∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+              ∏ v, (if v ∈ K then leibKappa n π v * layerMarkWeight (fun _ => 0) (fun _ => 1) (Aσ ∪ Aσ.image θ) μσ v *
+                  layerMarkWeight (fun _ => 0) (fun _ => 1) (Aτ ∪ Aτ.image θ) μτ v
+                else leibP n π v * layerMarkWeight (fun _ => 1) (leibL n π) (Aσ ∪ Aσ.image θ) μσ v *
+                  layerMarkWeight (fun _ => 1) (leibL n π) (Aτ ∪ Aτ.image θ) μτ v) := by
+    intro K
+    rw [mul_assoc sσ, prod_mul_markFactor, mul_assoc sτ, prod_mul_markFactor]
+    have e : (∏ v, if v ∈ K then leibKappa n π v else leibP n π v) *
+        (∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+          ∏ v, layerMarkWeight (leibW₀ K) (leibW₁ n π K) (Aσ ∪ Aσ.image θ) μσ v) *
+        (∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+          ∏ v, layerMarkWeight (leibW₀ K) (leibW₁ n π K) (Aτ ∪ Aτ.image θ) μτ v) =
+        ∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+          ∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+            ∏ v, (if v ∈ K then leibKappa n π v * layerMarkWeight (fun _ => 0) (fun _ => 1) (Aσ ∪ Aσ.image θ) μσ v *
+                layerMarkWeight (fun _ => 0) (fun _ => 1) (Aτ ∪ Aτ.image θ) μτ v
+              else leibP n π v * layerMarkWeight (fun _ => 1) (leibL n π) (Aσ ∪ Aσ.image θ) μσ v *
+                layerMarkWeight (fun _ => 1) (leibL n π) (Aτ ∪ Aτ.image θ) μτ v) := by
+      rw [mul_assoc, Finset.sum_mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun μσ _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun μτ _ => ?_
+      rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+      refine Finset.prod_congr rfl fun v _ => ?_
+      rw [layerMarkWeight_leibW, layerMarkWeight_leibW]
+      split_ifs <;> ring
+    linear_combination ((-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) * sσ * sτ) * e
+  rw [Finset.sum_congr rfl (fun K _ => hK K), ← Finset.mul_sum]
+  congr 1
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun μσ _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun μτ _ => ?_
+  rw [sum_powerset_prod_ite]
+  rfl
+
+/-! ### Values of the local factor
+
+With `a = 1/(n-2)`, `α = 1/(n-3)`, `β = 1/((n-2)(n-3))` (`n ≥ 4`). A vertex fixed by `π` that lies in no `W`:
+`n + 2a(n-1) + α` (unmarked), `-(a(n-1) + α)` (one mark), `α` (two marks); fixed in both `W`: `α`. A vertex moved
+by `π`: `β` in both `W`, `α` in one `W` (unmarked in the other), `-β` in one `W` and marked in the other. -/
+
+section Values
+
+variable (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (μσ μτ : Option (Fin n)) {v : Fin n}
+
+private theorem hn_ne (hn : 4 ≤ n) : ((n : ℚ) ≠ 0) ∧ ((n : ℚ) - 2 ≠ 0) ∧ ((n : ℚ) - 3 ≠ 0) := by
+  have : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  refine ⟨?_, ?_, ?_⟩ <;> intro h <;> linarith
+
+theorem leibPsi_fixed_free (hn : 4 ≤ n) (hπ : π v = v) (hσ : v ∉ Wσ) (hτ : v ∉ Wτ)
+    (hμσ : μσ ≠ some v) (hμτ : μτ ≠ some v) :
+    leibPsi n π Wσ Wτ μσ μτ v = n + 2 * ladderA n * (n - 1) + 1 / ((n : ℚ) - 3) := by
+  obtain ⟨h0, h2, h3⟩ := hn_ne hn
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, hπ, hσ, hτ, hμσ, hμτ, ite_true, ite_false]
+  field_simp
+  ring
+
+theorem leibPsi_fixed_mark (hn : 4 ≤ n) (hπ : π v = v) (hσ : v ∉ Wσ) (hτ : v ∉ Wτ)
+    (hμσ : μσ = some v) (hμτ : μτ ≠ some v) :
+    leibPsi n π Wσ Wτ μσ μτ v = -(ladderA n * (n - 1) + 1 / ((n : ℚ) - 3)) := by
+  obtain ⟨h0, h2, h3⟩ := hn_ne hn
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, hπ, hσ, hτ, hμσ, hμτ, ite_true, ite_false]
+  field_simp
+  ring
+
+theorem leibPsi_fixed_two_marks (hn : 4 ≤ n) (hπ : π v = v) (hσ : v ∉ Wσ) (hτ : v ∉ Wτ)
+    (hμσ : μσ = some v) (hμτ : μτ = some v) :
+    leibPsi n π Wσ Wτ μσ μτ v = 1 / ((n : ℚ) - 3) := by
+  obtain ⟨h0, h2, h3⟩ := hn_ne hn
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, hπ, hσ, hτ, hμσ, hμτ, ite_true, ite_false]
+  field_simp
+  ring
+
+theorem leibPsi_fixed_both (hn : 4 ≤ n) (hπ : π v = v) (hσ : v ∈ Wσ) (hτ : v ∈ Wτ) :
+    leibPsi n π Wσ Wτ μσ μτ v = 1 / ((n : ℚ) - 3) := by
+  obtain ⟨h0, h2, h3⟩ := hn_ne hn
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, hπ, hσ, hτ, ite_true]
+  field_simp
+  ring
+
+theorem leibPsi_moved_both (hπ : π v ≠ v) (hσ : v ∈ Wσ) (hτ : v ∈ Wτ) :
+    leibPsi n π Wσ Wτ μσ μτ v = 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3)) := by
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, ladderKappa, hπ, hσ, hτ, ite_true, ite_false]
+  ring
+
+theorem leibPsi_moved_one (hn : 4 ≤ n) (hπ : π v ≠ v) (hσ : v ∈ Wσ) (hτ : v ∉ Wτ) (hμτ : μτ ≠ some v) :
+    leibPsi n π Wσ Wτ μσ μτ v = 1 / ((n : ℚ) - 3) := by
+  obtain ⟨h0, h2, h3⟩ := hn_ne hn
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, ladderKappa, ladderA, hπ, hσ, hτ, hμτ, ite_true,
+    ite_false]
+  field_simp
+  ring
+
+theorem leibPsi_moved_one_mark (hπ : π v ≠ v) (hσ : v ∈ Wσ) (hτ : v ∉ Wτ) (hμτ : μτ = some v) :
+    leibPsi n π Wσ Wτ μσ μτ v = -(1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))) := by
+  simp only [leibPsi, layerMarkWeight, leibKappa, leibP, leibL, ladderKappa, hπ, hσ, hτ, hμτ, ite_true, ite_false]
+  ring
+
+end Values
+
+end Leibniz
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationLocal -/
+
+
+/- Begin AlonTarsiOrders.ClassificationSplit -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Pairs of permutations with disjoint supports (Theorem 5.5, Section 5.4)
+
+A generic reindexing for the Leibniz route to Theorem 5.5: pairs `(π, ρ)` of permutations with disjoint supports
+correspond to pairs `(θ, U)` of a permutation `θ = π ρ` and a `θ`-invariant set `U = supp π ⊆ supp θ` (a union
+of cycles of `θ`), with `π = θ|_U` and `ρ = θ|_{supp θ \ U}` as permutations (`restrictPermOf`).
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+open Classical in
+/-- The permutation agreeing with `θ` on `U` and fixing the other vertices, if `U` is `θ`-invariant
+(otherwise `1`). -/
+noncomputable def restrictPermOf (θ : Perm V) (U : Finset V) : Perm V :=
+  if h : ∀ v, θ v ∈ U ↔ v ∈ U then restrictPerm θ U h else 1
+
+theorem restrictPermOf_eq {θ : Perm V} {U : Finset V} (h : ∀ v, θ v ∈ U ↔ v ∈ U) :
+    restrictPermOf θ U = restrictPerm θ U h := by
+  classical
+  unfold restrictPermOf; rw [dite_eq_left h]
+
+theorem support_restrictPerm {θ : Perm V} {U : Finset V} (h : ∀ v, θ v ∈ U ↔ v ∈ U) (hU : U ⊆ θ.support) :
+    (restrictPerm θ U h).support = U := by
+  ext v
+  rw [Perm.mem_support]
+  by_cases hv : v ∈ U
+  · rw [restrictPerm_apply_of_mem h hv]
+    exact ⟨fun _ => hv, fun _ => Perm.mem_support.mp (hU hv)⟩
+  · rw [restrictPerm_apply_of_notMem h hv]
+    exact ⟨fun h' => absurd rfl h', fun h' => absurd h' hv⟩
+
+/-- The support of a permutation is invariant. -/
+theorem support_invariant (θ : Perm V) : ∀ v, θ v ∈ θ.support ↔ v ∈ θ.support :=
+  fun _ => Perm.apply_mem_support
+
+theorem sdiff_invariant {θ : Perm V} {U : Finset V} (h : ∀ v, θ v ∈ U ↔ v ∈ U) :
+    ∀ v, θ v ∈ θ.support \ U ↔ v ∈ θ.support \ U := by
+  intro v
+  simp only [Finset.mem_sdiff, Perm.apply_mem_support, h v]
+
+/-- For `π, ρ` with disjoint supports, restricting `π ρ` to `supp π` and to the rest gives back `π` and `ρ`. -/
+theorem restrictPermOf_mul_of_support_subset {π ρ : Perm V} (hp : ρ.support ⊆ π.supportᶜ) :
+    restrictPermOf (π * ρ) π.support = π ∧
+      restrictPermOf (π * ρ) ((π * ρ).support \ π.support) = ρ := by
+  have hdisj : Perm.Disjoint π ρ := by
+    intro v
+    by_cases hv : v ∈ ρ.support
+    · left; exact Perm.notMem_support.mp (Finset.mem_compl.mp (hp hv))
+    · right; exact Perm.notMem_support.mp hv
+  have hinv : ∀ v, (π * ρ) v ∈ π.support ↔ v ∈ π.support := by
+    intro v
+    rw [Perm.mul_apply]
+    by_cases hv : v ∈ π.support
+    · have hρv : ρ v = v := Perm.notMem_support.mp (fun h => Finset.mem_compl.mp (hp h) hv)
+      rw [hρv]; exact ⟨fun _ => hv, fun _ => Perm.apply_mem_support.mpr hv⟩
+    · refine ⟨fun h => ?_, fun h => by exfalso; exact hv (by simpa using h)⟩
+      by_cases hvρ : v ∈ ρ.support
+      · have h1 : ρ v ∈ ρ.support := Perm.apply_mem_support.mpr hvρ
+        have h2 : π (ρ v) = ρ v := Perm.notMem_support.mp (Finset.mem_compl.mp (hp h1))
+        rw [h2] at h; exact absurd h (Finset.mem_compl.mp (hp h1))
+      · rw [Perm.notMem_support.mp hvρ] at h; exact absurd (Perm.apply_mem_support.mp h) hv
+  have hsd : (π * ρ).support \ π.support = ρ.support := by
+    rw [hdisj.support_mul]; ext v
+    simp only [Finset.mem_sdiff, Finset.mem_union]
+    constructor
+    · rintro ⟨h | h, h'⟩; · exact absurd h h'
+      · exact h
+    · intro h; exact ⟨Or.inr h, Finset.mem_compl.mp (hp h)⟩
+  refine ⟨?_, ?_⟩
+  · rw [restrictPermOf_eq hinv]
+    ext v
+    by_cases hv : v ∈ π.support
+    · rw [restrictPerm_apply_of_mem hinv hv, Perm.mul_apply,
+        Perm.notMem_support.mp (fun h => Finset.mem_compl.mp (hp h) hv)]
+    · rw [restrictPerm_apply_of_notMem hinv hv, Perm.notMem_support.mp hv]
+  · have hinv' := sdiff_invariant hinv
+    rw [restrictPermOf_eq hinv']
+    ext v
+    by_cases hv : v ∈ (π * ρ).support \ π.support
+    · rw [restrictPerm_apply_of_mem hinv' hv, Perm.mul_apply]
+      rw [hsd] at hv
+      exact Perm.notMem_support.mp (Finset.mem_compl.mp (hp (Perm.apply_mem_support.mpr hv)))
+    · rw [restrictPerm_apply_of_notMem hinv' hv]
+      rw [hsd] at hv
+      exact (Perm.notMem_support.mp hv).symm
+
+/-- For a `θ`-invariant `U ⊆ supp θ`, the restrictions to `U` and to `supp θ \ U` multiply to `θ`. -/
+theorem restrictPermOf_mul_compl {θ : Perm V} {U : Finset V} (hinv : ∀ v, θ v ∈ U ↔ v ∈ U) :
+    restrictPermOf θ U * restrictPermOf θ (θ.support \ U) = θ := by
+  rw [restrictPermOf_eq hinv, restrictPermOf_eq (sdiff_invariant hinv)]
+  ext v
+  rw [Perm.mul_apply]
+  by_cases hvU : v ∈ U
+  · have : v ∉ θ.support \ U := fun h => (Finset.mem_sdiff.mp h).2 hvU
+    rw [restrictPerm_apply_of_notMem (sdiff_invariant hinv) this, restrictPerm_apply_of_mem hinv hvU]
+  · by_cases hvS : v ∈ θ.support
+    · have h1 : v ∈ θ.support \ U := Finset.mem_sdiff.mpr ⟨hvS, hvU⟩
+      rw [restrictPerm_apply_of_mem (sdiff_invariant hinv) h1,
+        restrictPerm_apply_of_notMem hinv (fun h => hvU ((hinv v).mp h))]
+    · have h1 : v ∉ θ.support \ U := fun h => hvS (Finset.mem_sdiff.mp h).1
+      rw [restrictPerm_apply_of_notMem (sdiff_invariant hinv) h1, restrictPerm_apply_of_notMem hinv hvU,
+        Perm.notMem_support.mp hvS]
+
+theorem support_restrictPermOf {θ : Perm V} {U : Finset V} (hinv : ∀ v, θ v ∈ U ↔ v ∈ U)
+    (hU : U ⊆ θ.support) : (restrictPermOf θ U).support = U := by
+  rw [restrictPermOf_eq hinv, support_restrictPerm hinv hU]
+
+open Classical in
+/-- **Reindexing pairs with disjoint supports.** -/
+theorem sum_disjoint_pairs_eq {M : Type*} [AddCommMonoid M] (f : Perm V → Perm V → M) :
+    ∑ π : Perm V, ∑ ρ ∈ univ.filter (fun ρ : Perm V => ρ.support ⊆ π.supportᶜ), f π ρ =
+      ∑ θ : Perm V, ∑ U ∈ θ.support.powerset.filter (fun U => ∀ v, θ v ∈ U ↔ v ∈ U),
+        f (restrictPermOf θ U) (restrictPermOf θ (θ.support \ U)) := by
+  rw [Finset.sum_sigma', Finset.sum_sigma']
+  refine Finset.sum_bij' (fun p _ => ⟨p.1 * p.2, p.1.support⟩)
+    (fun q _ => ⟨restrictPermOf q.1 q.2, restrictPermOf q.1 (q.1.support \ q.2)⟩) ?_ ?_ ?_ ?_ ?_
+  · rintro ⟨π, ρ⟩ hp
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, true_and] at hp
+    have hdisj : Perm.Disjoint π ρ := by
+      intro v
+      by_cases hv : v ∈ ρ.support
+      · left; exact Perm.notMem_support.mp (Finset.mem_compl.mp (hp hv))
+      · right; exact Perm.notMem_support.mp hv
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, Finset.mem_powerset, true_and]
+    refine ⟨by rw [hdisj.support_mul]; exact Finset.subset_union_left, fun v => ?_⟩
+    rw [Perm.mul_apply]
+    by_cases hv : v ∈ π.support
+    · have hρv : ρ v = v := Perm.notMem_support.mp (fun h => Finset.mem_compl.mp (hp h) hv)
+      rw [hρv]; exact ⟨fun _ => hv, fun _ => Perm.apply_mem_support.mpr hv⟩
+    · refine ⟨fun h => ?_, fun h => by exfalso; exact hv (by simpa using h)⟩
+      by_cases hvρ : v ∈ ρ.support
+      · have h1 : ρ v ∈ ρ.support := Perm.apply_mem_support.mpr hvρ
+        have h2 : π (ρ v) = ρ v := Perm.notMem_support.mp (Finset.mem_compl.mp (hp h1))
+        rw [h2] at h; exact absurd h (Finset.mem_compl.mp (hp h1))
+      · rw [Perm.notMem_support.mp hvρ] at h; exact absurd (Perm.apply_mem_support.mp h) hv
+  · rintro ⟨θ, U⟩ hq
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, Finset.mem_powerset, true_and] at hq
+    obtain ⟨hU, hinv⟩ := hq
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, true_and]
+    rw [restrictPermOf_eq hinv, restrictPermOf_eq (sdiff_invariant hinv),
+      support_restrictPerm hinv hU, support_restrictPerm (sdiff_invariant hinv) Finset.sdiff_subset]
+    intro v hv
+    exact Finset.mem_compl.mpr (Finset.mem_sdiff.mp hv).2
+  · rintro ⟨π, ρ⟩ hp
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, true_and] at hp
+    obtain ⟨h1, h2⟩ := restrictPermOf_mul_of_support_subset hp
+    simp only [h1, h2]
+  · rintro ⟨θ, U⟩ hq
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, Finset.mem_powerset, true_and] at hq
+    obtain ⟨hU, hinv⟩ := hq
+    simp only
+    rw [restrictPermOf_eq hinv, restrictPermOf_eq (sdiff_invariant hinv), support_restrictPerm hinv hU]
+    congr 1
+    ext v
+    rw [Perm.mul_apply]
+    by_cases hvU : v ∈ U
+    · have : v ∉ θ.support \ U := fun h => (Finset.mem_sdiff.mp h).2 hvU
+      rw [restrictPerm_apply_of_notMem (sdiff_invariant hinv) this, restrictPerm_apply_of_mem hinv hvU]
+    · by_cases hvS : v ∈ θ.support
+      · have h1 : v ∈ θ.support \ U := Finset.mem_sdiff.mpr ⟨hvS, hvU⟩
+        rw [restrictPerm_apply_of_mem (sdiff_invariant hinv) h1,
+          restrictPerm_apply_of_notMem hinv (fun h => hvU ((hinv v).mp h))]
+      · have h1 : v ∉ θ.support \ U := fun h => hvS (Finset.mem_sdiff.mp h).1
+        rw [restrictPerm_apply_of_notMem (sdiff_invariant hinv) h1, restrictPerm_apply_of_notMem hinv hvU,
+          Perm.notMem_support.mp hvS]
+  · rintro ⟨π, ρ⟩ hp
+    simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, true_and] at hp
+    obtain ⟨h1, h2⟩ := restrictPermOf_mul_of_support_subset hp
+    simp only [h1, h2]
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationSplit -/
+
+
+/- Begin AlonTarsiOrders.ClassificationTheta -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The Leibniz sum indexed by one permutation (Theorem 5.5, Section 5.4)
+
+`leibnizSum_eq_theta` rewrites the local form `leibnizSum_eq_local` as a sum over a single permutation `θ = π ρ`
+and a `θ`-invariant set `U ⊆ supp θ` (the cycles of `θ` that are cycles of `π`; the other cycles are those of the
+closure `ρ` of the common arcs between fixed points of `π`). This is the starting point for the exponential formula
+over `θ` (`AlonTarsiOrders.ClassificationEGF`).
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+variable {n : ℕ}
+
+open Classical in
+/-- **The Leibniz sum over `(θ, U)`.** With `π = restrictPermOf θ U` (the cycles of `θ` inside `U`) and
+`ρ = restrictPermOf θ (supp θ \ U)`, `B_σ, D ⊆ U` label the `π`-arcs and `(ρ, A')` is a closure. -/
+theorem leibnizSum_eq_theta (n : ℕ) :
+    leibnizSum n = ∑ θ : Perm (Fin n), ∑ U ∈ θ.support.powerset.filter (fun U => ∀ v, θ v ∈ U ↔ v ∈ U),
+      ∑ Bσ ∈ U.powerset, ∑ D ∈ U.powerset,
+        ∑ A' ∈ (θ.support \ U).powerset.filter (IsClosure (restrictPermOf θ (θ.support \ U))),
+          let π := restrictPermOf θ U
+          let Aσ := (Bσ ∪ D) ∪ A'
+          let Aτ := ((U \ Bσ) ∪ D) ∪ A'
+          (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) *
+            ((-1) ^ ((restrictPerm θ (fullCycles θ Aσ) (fullCycles_invariant θ Aσ)).cycleType.card +
+                #(restrictStarts θ Aσ)) *
+              (-1) ^ ((restrictPerm θ (fullCycles θ Aτ) (fullCycles_invariant θ Aτ)).cycleType.card +
+                #(restrictStarts θ Aτ))) *
+            ∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+              ∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+                ∏ v, leibPsi n π (Aσ ∪ Aσ.image θ) (Aτ ∪ Aτ.image θ) μσ μτ v := by
+  rw [leibnizSum_eq_local]
+  have hmove : ∀ π : Perm (Fin n),
+      (∑ Bσ ∈ π.support.powerset, ∑ D ∈ π.support.powerset,
+        ∑ ρ ∈ univ.filter (fun ρ : Perm (Fin n) => ρ.support ⊆ π.supportᶜ),
+          ∑ A' ∈ ρ.support.powerset.filter (IsClosure ρ),
+            let θ := π * ρ
+            let Aσ := (Bσ ∪ D) ∪ A'
+            let Aτ := ((π.support \ Bσ) ∪ D) ∪ A'
+            (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) *
+              ((-1) ^ ((restrictPerm θ (fullCycles θ Aσ) (fullCycles_invariant θ Aσ)).cycleType.card +
+                  #(restrictStarts θ Aσ)) *
+                (-1) ^ ((restrictPerm θ (fullCycles θ Aτ) (fullCycles_invariant θ Aτ)).cycleType.card +
+                  #(restrictStarts θ Aτ))) *
+              ∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+                ∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+                  ∏ v, leibPsi n π (Aσ ∪ Aσ.image θ) (Aτ ∪ Aτ.image θ) μσ μτ v) =
+      ∑ ρ ∈ univ.filter (fun ρ : Perm (Fin n) => ρ.support ⊆ π.supportᶜ),
+        ∑ Bσ ∈ π.support.powerset, ∑ D ∈ π.support.powerset,
+          ∑ A' ∈ ρ.support.powerset.filter (IsClosure ρ),
+            let θ := π * ρ
+            let Aσ := (Bσ ∪ D) ∪ A'
+            let Aτ := ((π.support \ Bσ) ∪ D) ∪ A'
+            (-1) ^ (#D + #A') * ((Perm.sign π : ℤ) : ℚ) *
+              ((-1) ^ ((restrictPerm θ (fullCycles θ Aσ) (fullCycles_invariant θ Aσ)).cycleType.card +
+                  #(restrictStarts θ Aσ)) *
+                (-1) ^ ((restrictPerm θ (fullCycles θ Aτ) (fullCycles_invariant θ Aτ)).cycleType.card +
+                  #(restrictStarts θ Aτ))) *
+              ∑ μσ ∈ markSet (Aσ ∪ Aσ.image θ) #(restrictStarts θ Aσ),
+                ∑ μτ ∈ markSet (Aτ ∪ Aτ.image θ) #(restrictStarts θ Aτ),
+                  ∏ v, leibPsi n π (Aσ ∪ Aσ.image θ) (Aτ ∪ Aτ.image θ) μσ μτ v :=
+    fun π => sum_comm_three _ _ _ _
+  rw [Finset.sum_congr rfl fun π _ => hmove π]
+  refine (sum_disjoint_pairs_eq _).trans ?_
+  refine Finset.sum_congr rfl fun θ _ => Finset.sum_congr (by ext; simp) fun U hU => ?_
+  obtain ⟨hUs, hinv⟩ := Finset.mem_filter.mp hU
+  have hUs' := Finset.mem_powerset.mp hUs
+  have h1 : (restrictPermOf θ U).support = U := support_restrictPermOf hinv hUs'
+  have h2 : restrictPermOf θ U * restrictPermOf θ (θ.support \ U) = θ := restrictPermOf_mul_compl hinv
+  have h3 : (restrictPermOf θ (θ.support \ U)).support = θ.support \ U :=
+    support_restrictPermOf (sdiff_invariant hinv) Finset.sdiff_subset
+  simp only [h1, h2, h3]
+
+end AlonTarsiOrders
+end
+/- End AlonTarsiOrders.ClassificationTheta -/
+
+
+/- Begin AlonTarsiOrders.ClassificationPowers -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Transfer matrices of the Leibniz route and their powers (Theorem 5.5, Section 5.4)
+
+The ring `LA = ℚ[t, s] / (t², s²)` (`DualNumber (DualNumber ℚ)`; `t` the inner, `s` the outer `ε`) carries one
+nilpotent variable per layer: `s` for a start or a mark of `σ`, `t` for one of `τ`. `mkA a b c d` is
+`a + b t + c s + d s t`.
+
+The transfer matrices of the cycles of `θ`:
+* `MU α β`: a cycle of `π`, letters `σ` (arc of `σ`), `τ` (arc of `τ`), `B` (common arc, both choices of the
+  layer summed); `MUs`, `MUt`, `MUB` keep only the columns of the letters whose vertex lies in `A_σ`, in `A_τ`,
+  in both (these enter through the signs `(-1)^c` of complete cycles).
+* `Mr α`: a cycle of `ρ` (common arcs between fixed points of `π`), letters `I` (in `A'`) and `O`; `MrI` keeps the
+  column `I`.
+
+`pow_MU` etc. give closed forms of the powers (`α + 2 β ≠ 0`; `Mr` from the second power on), and
+`trace_combination_eq` the resulting weight of a cycle of length `l = k + 2`:
+`-tr MU^l + 2 tr MUs^l + 2 tr MUt^l - 4 tr MUB^l + tr Mr^l = cycW α β l`, where
+`cycW α β l = 3(-α)^l - (2β)^l + (s + t) l β G_l + s t wST α β l`, `G_l = ((2β)^l - (-α)^l)/(α + 2β)`.
+The closed forms were found by fitting and are checked here by induction.
+-/
+
+namespace AlonTarsiOrders
+
+namespace ClassificationPowers
+
+/-- The ring `ℚ[t, s] / (t², s²)`. -/
+abbrev LA := DualNumber (DualNumber ℚ)
+
+open TrivSqZeroExt
+
+/-- `mkA a b c d = a + b t + c s + d s t`. -/
+def mkA (a b c d : ℚ) : LA := inl (inl a + inr b) + inr (inl c + inr d)
+
+@[simp] theorem mkA_fst_fst (a b c d : ℚ) : (mkA a b c d).fst.fst = a := by simp [mkA]
+@[simp] theorem mkA_fst_snd (a b c d : ℚ) : (mkA a b c d).fst.snd = b := by simp [mkA]
+@[simp] theorem mkA_snd_fst (a b c d : ℚ) : (mkA a b c d).snd.fst = c := by simp [mkA]
+@[simp] theorem mkA_snd_snd (a b c d : ℚ) : (mkA a b c d).snd.snd = d := by simp [mkA]
+
+theorem LA_ext {x y : LA} (h1 : x.fst.fst = y.fst.fst) (h2 : x.fst.snd = y.fst.snd)
+    (h3 : x.snd.fst = y.snd.fst) (h4 : x.snd.snd = y.snd.snd) : x = y :=
+  TrivSqZeroExt.ext (TrivSqZeroExt.ext h1 h2) (TrivSqZeroExt.ext h3 h4)
+
+theorem eq_mkA (x : LA) : x = mkA x.fst.fst x.fst.snd x.snd.fst x.snd.snd := LA_ext (by simp) (by simp) (by simp)
+  (by simp)
+
+theorem mkA_inj {a b c d a' b' c' d' : ℚ} :
+    mkA a b c d = mkA a' b' c' d' ↔ a = a' ∧ b = b' ∧ c = c' ∧ d = d' := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · simpa using congrArg (fun x : LA => x.fst.fst) h
+    · simpa using congrArg (fun x : LA => x.fst.snd) h
+    · simpa using congrArg (fun x : LA => x.snd.fst) h
+    · simpa using congrArg (fun x : LA => x.snd.snd) h
+  · rintro ⟨rfl, rfl, rfl, rfl⟩; rfl
+
+@[simp] theorem mkA_mul (a b c d a' b' c' d' : ℚ) :
+    mkA a b c d * mkA a' b' c' d' =
+      mkA (a * a') (a * b' + b * a') (a * c' + c * a') (a * d' + d * a' + b * c' + c * b') :=
+  LA_ext (by simp) (by simp <;> ring) (by simp <;> ring) (by simp <;> ring)
+
+@[simp] theorem mkA_add (a b c d a' b' c' d' : ℚ) :
+    mkA a b c d + mkA a' b' c' d' = mkA (a + a') (b + b') (c + c') (d + d') :=
+  LA_ext (by simp) (by simp) (by simp) (by simp)
+
+@[simp] theorem mkA_sub (a b c d a' b' c' d' : ℚ) :
+    mkA a b c d - mkA a' b' c' d' = mkA (a - a') (b - b') (c - c') (d - d') :=
+  LA_ext (by simp) (by simp) (by simp) (by simp)
+
+@[simp] theorem mkA_neg (a b c d : ℚ) : -mkA a b c d = mkA (-a) (-b) (-c) (-d) :=
+  LA_ext (by simp) (by simp) (by simp) (by simp)
+
+@[simp] theorem mkA_smul (q a b c d : ℚ) : q • mkA a b c d = mkA (q * a) (q * b) (q * c) (q * d) :=
+  LA_ext (by simp) (by simp) (by simp) (by simp)
+
+theorem mkA_zero : (0 : LA) = mkA 0 0 0 0 := LA_ext (by simp) (by simp) (by simp) (by simp)
+
+theorem mkA_one : (1 : LA) = mkA 1 0 0 0 := LA_ext (by simp) (by simp) (by simp) (by simp)
+
+/-- The transfer matrix of a cycle of `π` (letters `σ, τ, B`; rows: letter of the tail of an arc). -/
+def MU (α β : ℚ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA (-α) β 0 0, mkA 0 β 0 0, mkA 0 (-2*β) 0 0;
+    mkA 0 0 β 0, mkA (-α) 0 β 0, mkA 0 0 (-2*β) 0;
+    mkA (-β) 0 0 0, mkA (-β) 0 0 0, mkA (2*β) 0 0 0]
+
+/-- `MU` with the column `τ` removed. -/
+def MUs (α β : ℚ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA (-α) β 0 0, mkA 0 0 0 0, mkA 0 (-2*β) 0 0;
+    mkA 0 0 β 0, mkA 0 0 0 0, mkA 0 0 (-2*β) 0;
+    mkA (-β) 0 0 0, mkA 0 0 0 0, mkA (2*β) 0 0 0]
+
+/-- `MU` with the column `σ` removed. -/
+def MUt (α β : ℚ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA 0 0 0 0, mkA 0 β 0 0, mkA 0 (-2*β) 0 0;
+    mkA 0 0 0 0, mkA (-α) 0 β 0, mkA 0 0 (-2*β) 0;
+    mkA 0 0 0 0, mkA (-β) 0 0 0, mkA (2*β) 0 0 0]
+
+/-- `MU` with the columns `σ, τ` removed. -/
+def MUB (α β : ℚ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA 0 0 0 0, mkA 0 0 0 0, mkA 0 (-2*β) 0 0;
+    mkA 0 0 0 0, mkA 0 0 0 0, mkA 0 0 (-2*β) 0;
+    mkA 0 0 0 0, mkA 0 0 0 0, mkA (2*β) 0 0 0]
+
+/-- The transfer matrix of a cycle of `ρ` (letters `I`, `O`). -/
+def Mr (α : ℚ) : Matrix (Fin 2) (Fin 2) LA :=
+  !![mkA (-α) 0 0 0, mkA α 0 0 0;
+    mkA 0 0 0 (-α), mkA 0 0 0 0]
+
+/-- `Mr` with the column `O` removed. -/
+def MrI (α : ℚ) : Matrix (Fin 2) (Fin 2) LA :=
+  !![mkA (-α) 0 0 0, mkA 0 0 0 0;
+    mkA 0 0 0 (-α), mkA 0 0 0 0]
+
+/-- A coefficient of a closed form. -/
+def cf0 (α β : ℚ) (k : ℕ) : ℚ := (-α)^(k+1)
+
+/-- A coefficient of a closed form. -/
+def cf1 (α β : ℚ) (k : ℕ) : ℚ := (-(-α)^(k+1)*α*β*((k:ℚ)+1) - 2*(-α)^(k+1)*β^2*((k:ℚ)+1) - 2*(-α)^(k+1)*β^2 + 2*(2*β)^(k+1)*β^2)/((α + 2*β)^2)
+
+/-- A coefficient of a closed form. -/
+def cf2 (α β : ℚ) (k : ℕ) : ℚ := ((-α)^(k+1)*α^2*β^2*((k:ℚ)+1)^2 - (-α)^(k+1)*α^2*β^2*((k:ℚ)+1) + 4*(-α)^(k+1)*α*β^3*((k:ℚ)+1)^2 + 4*(-α)^(k+1)*α*β^3*((k:ℚ)+1) - 8*(-α)^(k+1)*α*β^3 + 4*(-α)^(k+1)*β^4*((k:ℚ)+1)^2 + 12*(-α)^(k+1)*β^4*((k:ℚ)+1) + 8*(-α)^(k+1)*β^4 + 4*(2*β)^(k+1)*α*β^3*((k:ℚ)+1) + 8*(2*β)^(k+1)*α*β^3 + 8*(2*β)^(k+1)*β^4*((k:ℚ)+1) - 8*(2*β)^(k+1)*β^4)/(2*(α + 2*β)^4)
+
+/-- A coefficient of a closed form. -/
+def cf3 (α β : ℚ) (k : ℕ) : ℚ := (2*(-α)^(k+1)*β - 2*(2*β)^(k+1)*β)/(α + 2*β)
+
+/-- A coefficient of a closed form. -/
+def cf4 (α β : ℚ) (k : ℕ) : ℚ := (-2*(-α)^(k+1)*α*β^2*((k:ℚ)+1) + 2*(-α)^(k+1)*α*β^2 - 4*(-α)^(k+1)*β^3*((k:ℚ)+1) - 4*(-α)^(k+1)*β^3 - 2*(2*β)^(k+1)*α*β^2*((k:ℚ)+1) - 2*(2*β)^(k+1)*α*β^2 - 4*(2*β)^(k+1)*β^3*((k:ℚ)+1) + 4*(2*β)^(k+1)*β^3)/((α + 2*β)^3)
+
+/-- A coefficient of a closed form. -/
+def cf5 (α β : ℚ) (k : ℕ) : ℚ := ((-α)^(k+1)*β - (2*β)^(k+1)*β)/(α + 2*β)
+
+/-- A coefficient of a closed form. -/
+def cf6 (α β : ℚ) (k : ℕ) : ℚ := (-(-α)^(k+1)*α*β^2*((k:ℚ)+1) + (-α)^(k+1)*α*β^2 - 2*(-α)^(k+1)*β^3*((k:ℚ)+1) - 2*(-α)^(k+1)*β^3 - (2*β)^(k+1)*α*β^2*((k:ℚ)+1) - (2*β)^(k+1)*α*β^2 - 2*(2*β)^(k+1)*β^3*((k:ℚ)+1) + 2*(2*β)^(k+1)*β^3)/((α + 2*β)^3)
+
+/-- A coefficient of a closed form. -/
+def cf7 (α β : ℚ) (k : ℕ) : ℚ := ((-α)^(k+1)*α^2*β^3*((k:ℚ)+1)^2 - 3*(-α)^(k+1)*α^2*β^3*((k:ℚ)+1) + 2*(-α)^(k+1)*α^2*β^3 + 4*(-α)^(k+1)*α*β^4*((k:ℚ)+1)^2 - 16*(-α)^(k+1)*α*β^4 + 4*(-α)^(k+1)*β^5*((k:ℚ)+1)^2 + 12*(-α)^(k+1)*β^5*((k:ℚ)+1) + 8*(-α)^(k+1)*β^5 - (2*β)^(k+1)*α^2*β^3*((k:ℚ)+1)^2 - 3*(2*β)^(k+1)*α^2*β^3*((k:ℚ)+1) - 2*(2*β)^(k+1)*α^2*β^3 - 4*(2*β)^(k+1)*α*β^4*((k:ℚ)+1)^2 + 16*(2*β)^(k+1)*α*β^4 - 4*(2*β)^(k+1)*β^5*((k:ℚ)+1)^2 + 12*(2*β)^(k+1)*β^5*((k:ℚ)+1) - 8*(2*β)^(k+1)*β^5)/((α + 2*β)^5)
+
+/-- A coefficient of a closed form. -/
+def cf8 (α β : ℚ) (k : ℕ) : ℚ := (2*β)^(k+1)
+
+/-- A coefficient of a closed form. -/
+def cf9 (α β : ℚ) (k : ℕ) : ℚ := (2*(-α)^(k+1)*β^2 + (2*β)^(k+1)*α*β*((k:ℚ)+1) + 2*(2*β)^(k+1)*β^2*((k:ℚ)+1) - 2*(2*β)^(k+1)*β^2)/((α + 2*β)^2)
+
+/-- A coefficient of a closed form. -/
+def cf10 (α β : ℚ) (k : ℕ) : ℚ := (-4*(-α)^(k+1)*α*β^3*((k:ℚ)+1) + 8*(-α)^(k+1)*α*β^3 - 8*(-α)^(k+1)*β^4*((k:ℚ)+1) - 8*(-α)^(k+1)*β^4 + (2*β)^(k+1)*α^2*β^2*((k:ℚ)+1)^2 + (2*β)^(k+1)*α^2*β^2*((k:ℚ)+1) + 4*(2*β)^(k+1)*α*β^3*((k:ℚ)+1)^2 - 4*(2*β)^(k+1)*α*β^3*((k:ℚ)+1) - 8*(2*β)^(k+1)*α*β^3 + 4*(2*β)^(k+1)*β^4*((k:ℚ)+1)^2 - 12*(2*β)^(k+1)*β^4*((k:ℚ)+1) + 8*(2*β)^(k+1)*β^4)/((α + 2*β)^4)
+
+/-- A coefficient of a closed form. -/
+def cf11 (α β : ℚ) (k : ℕ) : ℚ := (-(-α)^(k+1)*β + (2*β)^(k+1)*β)/(α + 2*β)
+
+/-- A coefficient of a closed form. -/
+def cf12 (α β : ℚ) (k : ℕ) : ℚ := ((-α)^(k+1)*α*β^2*((k:ℚ)+1) - (-α)^(k+1)*α*β^2 + 2*(-α)^(k+1)*β^3*((k:ℚ)+1) + 2*(-α)^(k+1)*β^3 + (2*β)^(k+1)*α*β^2*((k:ℚ)+1) + (2*β)^(k+1)*α*β^2 + 2*(2*β)^(k+1)*β^3*((k:ℚ)+1) - 2*(2*β)^(k+1)*β^3)/((α + 2*β)^3)
+
+/-- A coefficient of a closed form. -/
+def cf13 (α β : ℚ) (k : ℕ) : ℚ := -(2*β)^(k+1)
+
+/-- A coefficient of a closed form. -/
+def cf14 (α β : ℚ) (k : ℕ) : ℚ := (-2*(-α)^(k+1)*β^2 - (2*β)^(k+1)*α*β*((k:ℚ)+1) - 2*(2*β)^(k+1)*β^2*((k:ℚ)+1) + 2*(2*β)^(k+1)*β^2)/((α + 2*β)^2)
+
+/-- A coefficient of a closed form. -/
+def cf15 (α β : ℚ) (k : ℕ) : ℚ := -(-α)^(k+1)*((k:ℚ)+1) + (-α)^(k+1)
+
+/-- A coefficient of a closed form. -/
+def cf16 (α β : ℚ) (k : ℕ) : ℚ := -(-α)^(k+1)
+
+/-- Closed form of the `(k+1)`-th power of `MU`. -/
+def cMU (α β : ℚ) (k : ℕ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA (cf0 α β k) (cf1 α β k) 0 (cf2 α β k), mkA 0 (cf1 α β k) 0 (cf2 α β k), mkA 0 (cf3 α β k) 0 (cf4 α β k);
+    mkA 0 0 (cf1 α β k) (cf2 α β k), mkA (cf0 α β k) 0 (cf1 α β k) (cf2 α β k), mkA 0 0 (cf3 α β k) (cf4 α β k);
+    mkA (cf5 α β k) (cf6 α β k) (cf6 α β k) (cf7 α β k), mkA (cf5 α β k) (cf6 α β k) (cf6 α β k) (cf7 α β k), mkA (cf8 α β k) (cf9 α β k) (cf9 α β k) (cf10 α β k)]
+
+/-- Closed form of the `(k+1)`-th power of `MUs`. -/
+def cMUs (α β : ℚ) (k : ℕ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA (cf0 α β k) (cf1 α β k) 0 0, mkA 0 0 0 0, mkA 0 (cf3 α β k) 0 0;
+    mkA 0 0 (cf11 α β k) (cf12 α β k), mkA 0 0 0 0, mkA 0 0 (cf13 α β k) (cf14 α β k);
+    mkA (cf5 α β k) (cf6 α β k) 0 0, mkA 0 0 0 0, mkA (cf8 α β k) (cf9 α β k) 0 0]
+
+/-- Closed form of the `(k+1)`-th power of `MUt`. -/
+def cMUt (α β : ℚ) (k : ℕ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA 0 0 0 0, mkA 0 (cf11 α β k) 0 (cf12 α β k), mkA 0 (cf13 α β k) 0 (cf14 α β k);
+    mkA 0 0 0 0, mkA (cf0 α β k) 0 (cf1 α β k) 0, mkA 0 0 (cf3 α β k) 0;
+    mkA 0 0 0 0, mkA (cf5 α β k) 0 (cf6 α β k) 0, mkA (cf8 α β k) 0 (cf9 α β k) 0]
+
+/-- Closed form of the `(k+1)`-th power of `MUB`. -/
+def cMUB (α β : ℚ) (k : ℕ) : Matrix (Fin 3) (Fin 3) LA :=
+  !![mkA 0 0 0 0, mkA 0 0 0 0, mkA 0 (cf13 α β k) 0 0;
+    mkA 0 0 0 0, mkA 0 0 0 0, mkA 0 0 (cf13 α β k) 0;
+    mkA 0 0 0 0, mkA 0 0 0 0, mkA (cf8 α β k) 0 0 0]
+
+/-- Closed form of the `(k+1)`-th power of `MrI`. -/
+def cMrI (α β : ℚ) (k : ℕ) : Matrix (Fin 2) (Fin 2) LA :=
+  !![mkA (cf0 α β k) 0 0 0, mkA 0 0 0 0;
+    mkA 0 0 0 (cf0 α β k), mkA 0 0 0 0]
+
+
+
+
+
+theorem pow_MU {α β : ℚ} (hd : α + 2 * β ≠ 0) (k : ℕ) : MU α β ^ (k + 1) = cMU α β k := by
+  have hd' : β * 2 + α ≠ 0 := by rwa [add_comm, mul_comm] at hd
+  have hd'' : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  induction k with
+  | zero =>
+    rw [zero_add, pow_one]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [MU, cMU] <;> rw [mkA_inj] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;>
+      (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;>
+      first | ring1 | (rw [eq_div_iff hd]; ring1) | (rw [eq_div_iff (pow_ne_zero _ hd)]; ring1) |
+        (field_simp; ring1)
+  | succ k ih =>
+    rw [pow_succ, ih]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;>
+      simp [MU, cMU, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;> first | ring1 | (field_simp; ring1)
+
+theorem pow_MUs {α β : ℚ} (hd : α + 2 * β ≠ 0) (k : ℕ) : MUs α β ^ (k + 1) = cMUs α β k := by
+  have hd' : β * 2 + α ≠ 0 := by rwa [add_comm, mul_comm] at hd
+  have hd'' : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  induction k with
+  | zero =>
+    rw [zero_add, pow_one]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [MUs, cMUs] <;> rw [mkA_inj] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;>
+      (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;>
+      first | ring1 | (rw [eq_div_iff hd]; ring1) | (rw [eq_div_iff (pow_ne_zero _ hd)]; ring1) |
+        (field_simp; ring1)
+  | succ k ih =>
+    rw [pow_succ, ih]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;>
+      simp [MUs, cMUs, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;> first | ring1 | (field_simp; ring1)
+
+theorem pow_MUt {α β : ℚ} (hd : α + 2 * β ≠ 0) (k : ℕ) : MUt α β ^ (k + 1) = cMUt α β k := by
+  have hd' : β * 2 + α ≠ 0 := by rwa [add_comm, mul_comm] at hd
+  have hd'' : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  induction k with
+  | zero =>
+    rw [zero_add, pow_one]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [MUt, cMUt] <;> rw [mkA_inj] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;>
+      (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;>
+      first | ring1 | (rw [eq_div_iff hd]; ring1) | (rw [eq_div_iff (pow_ne_zero _ hd)]; ring1) |
+        (field_simp; ring1)
+  | succ k ih =>
+    rw [pow_succ, ih]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;>
+      simp [MUt, cMUt, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;> first | ring1 | (field_simp; ring1)
+
+theorem pow_MUB {α β : ℚ} (hd : α + 2 * β ≠ 0) (k : ℕ) : MUB α β ^ (k + 1) = cMUB α β k := by
+  have hd' : β * 2 + α ≠ 0 := by rwa [add_comm, mul_comm] at hd
+  have hd'' : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  induction k with
+  | zero =>
+    rw [zero_add, pow_one]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [MUB, cMUB] <;> rw [mkA_inj] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;>
+      (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;>
+      first | ring1 | (rw [eq_div_iff hd]; ring1) | (rw [eq_div_iff (pow_ne_zero _ hd)]; ring1) |
+        (field_simp; ring1)
+  | succ k ih =>
+    rw [pow_succ, ih]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;>
+      simp [MUB, cMUB, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;> first | ring1 | (field_simp; ring1)
+
+/-- Closed form of the `(k+2)`-th power of `Mr`. -/
+def cMr2 (α : ℚ) (k : ℕ) : Matrix (Fin 2) (Fin 2) LA :=
+  !![mkA ((-α) ^ (k + 2)) 0 0 (-((k : ℚ) + 1) * (-α) ^ (k + 2)), mkA (-(-α) ^ (k + 2)) 0 0 ((k : ℚ) * (-α) ^ (k + 2));
+    mkA 0 0 0 ((-α) ^ (k + 2)), mkA 0 0 0 (-(-α) ^ (k + 2))]
+
+theorem pow_Mr (α : ℚ) (k : ℕ) : Mr α ^ (k + 2) = cMr2 α k := by
+  induction k with
+  | zero =>
+    rw [zero_add, pow_two]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [Mr, cMr2, Matrix.mul_apply, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+  | succ k ih =>
+    rw [pow_succ, ih]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [Mr, cMr2, Matrix.mul_apply, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> push_cast <;> ring
+
+theorem pow_MrI {α β : ℚ} (hd : α + 2 * β ≠ 0) (k : ℕ) : MrI α ^ (k + 1) = cMrI α β k := by
+  have hd' : β * 2 + α ≠ 0 := by rwa [add_comm, mul_comm] at hd
+  have hd'' : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  induction k with
+  | zero =>
+    rw [zero_add, pow_one]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [MrI, cMrI] <;> rw [mkA_inj] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;>
+      (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;>
+      first | ring1 | (rw [eq_div_iff hd]; ring1) | (rw [eq_div_iff (pow_ne_zero _ hd)]; ring1) |
+        (field_simp; ring1)
+  | succ k ih =>
+    rw [pow_succ, ih]
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;>
+      simp [MrI, cMrI, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two] <;> rw [mkA_inj] <;>
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]) <;> push_cast <;> first | ring1 | (field_simp; ring1)
+
+/-- The `s t` coefficient of the weight of a cycle of length `l`. -/
+def wST (α β : ℚ) (l : ℕ) : ℚ :=
+  (-(-α)^l*α^3*l - 6*(-α)^l*α^2*β*l - (-α)^l*α*β^2*l^2 - 11*(-α)^l*α*β^2*l - 2*(-α)^l*β^3*l^2
+    - 10*(-α)^l*β^3*l - (2*β)^l*α*β^2*l^2 - (2*β)^l*α*β^2*l - 2*(2*β)^l*β^3*l^2 + 2*(2*β)^l*β^3*l)
+    / (α + 2*β)^3
+
+/-- The weight of a cycle of `θ` of length `l ≥ 1` without fixed points of `θ`:
+`3(-α)^l - (2β)^l + (s + t) l β ((2β)^l - (-α)^l)/(α + 2β) + s t wST`. -/
+def cycW (α β : ℚ) (l : ℕ) : LA :=
+  mkA (3 * (-α) ^ l - (2 * β) ^ l) (β * l * ((2 * β) ^ l - (-α) ^ l) / (α + 2 * β))
+    (β * l * ((2 * β) ^ l - (-α) ^ l) / (α + 2 * β)) (wST α β l)
+
+/-- **The weight of a cycle**, as a combination of traces of powers of the transfer matrices. -/
+theorem trace_combination_eq {α β : ℚ} (hd : α + 2 * β ≠ 0) (k : ℕ) :
+    -(MU α β ^ (k + 2)).trace + (2 : ℚ) • (MUs α β ^ (k + 2)).trace + (2 : ℚ) • (MUt α β ^ (k + 2)).trace -
+      (4 : ℚ) • (MUB α β ^ (k + 2)).trace + (Mr α ^ (k + 2)).trace = cycW α β (k + 2) := by
+  have hd' : β * 2 + α ≠ 0 := by rwa [add_comm, mul_comm] at hd
+  have hd'' : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  rw [show k + 2 = (k + 1) + 1 from rfl, pow_MU hd, pow_MUs hd, pow_MUt hd, pow_MUB hd,
+    show k + 1 + 1 = k + 2 from rfl, pow_Mr]
+  simp [Matrix.trace_fin_three, Matrix.trace_fin_two, cMU, cMUs, cMUt, cMUB, cMr2, cycW]
+  rw [mkA_inj]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11,
+    cf12, cf13, cf14, cf15, cf16] <;> push_cast <;> first | ring1 | (field_simp; ring1)
+
+end ClassificationPowers
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationPowers -/
+
+
+/- Begin AlonTarsiOrders.PadicDigits -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Taylor congruences, factorials modulo `p ^ 2`, and factorial sums
+
+General arithmetic tools used at several places of the proof of the Alon-Tarsi conjecture at the
+orders 26, 94 and 118.
+
+* **Taylor congruences** for integer polynomials: `f (s + p) ≡ f s + p f'(s) (mod p ^ 2)`
+  (`AlonTarsiOrders.eval_add_modEq`), and the consequence that a double root of `f mod p` at `s`
+  gives `p ∣ f s` and `f (s - p) ≡ f s (mod p ^ 2)` (`AlonTarsiOrders.eval_sub_modEq_of_sq_dvd_map`).
+  This is the core of the ladder reduction (Proposition 4.1), where the polynomial vanishes
+  modulo `p` to order `m - 1 ≥ 2` (`AlonTarsiOrders.eval_sub_modEq_of_pow_dvd_map`), and it is
+  the Taylor step in the proof of Corollary 7.3.
+* **Factorials** `(p + m)!` modulo `p ^ 2`: `(p + m)! = p u` with `u ≡ -m! (mod p)`
+  (Wilson's theorem), hence `v_p ((p + m)! (p + m - 1)!) = 2` for `1 ≤ m < p`, and
+  `D = (p + m)! (p + m - 1)! U` with `U = p V` gives `D = p ^ 3 W`, `W ≡ m! (m - 1)! V (mod p)`.
+  This is used in Theorem 1.1, Corollary 1.2 and Corollary 7.3.
+* **Factorial sums** `K_c(p) = Σ_{j < p} j! c^{-j} (mod p)` of Section 6
+  (`AlonTarsiOrders.kurepaSum`), with the value `K_6(23) = 5` used for the order 26.
+* The **final arithmetic** of Corollary 1.2 (`AlonTarsiOrders.order26_arith`) and the two residue
+  identities modulo 89 and 113 that combine Corollary 7.3 with Theorem 7.15.
+-/
+
+namespace AlonTarsiOrders
+
+open Polynomial Nat
+
+/-! ### Taylor congruences -/
+
+/-- First-order Taylor congruence: for an integer polynomial `f` and integers `s`, `p`,
+`f (s + p) ≡ f s + p f'(s) (mod p ^ 2)`. -/
+theorem eval_add_modEq (f : ℤ[X]) (s p : ℤ) :
+    f.eval (s + p) ≡ f.eval s + p * (derivative f).eval s [ZMOD p ^ 2] := by
+  obtain ⟨k, hk⟩ := f.binomExpansion s p
+  apply Int.ModEq.symm
+  rw [Int.modEq_iff_dvd, hk]
+  exact ⟨k, by ring⟩
+
+/-- If `(X - s) ^ 2` divides the reduction of `f` modulo `p`, then `p` divides `f s` and `f'(s)`.
+(Primality of `p` is not needed.) -/
+theorem dvd_eval_of_sq_dvd_map {p : ℕ} (f : ℤ[X]) (s : ℤ)
+    (h : (X - C (s : ZMod p)) ^ 2 ∣ f.map (Int.castRingHom (ZMod p))) :
+    (p : ℤ) ∣ f.eval s ∧ (p : ℤ) ∣ (derivative f).eval s := by
+  have h0 : (f.map (Int.castRingHom (ZMod p))).IsRoot (s : ZMod p) :=
+    dvd_iff_isRoot.1 (dvd_trans (dvd_pow_self _ two_ne_zero) h)
+  have h1 := pow_sub_one_dvd_derivative_of_pow_dvd h
+  rw [derivative_map, show 2 - 1 = 1 from rfl, pow_one] at h1
+  have h1' := dvd_iff_isRoot.1 h1
+  rw [IsRoot, eval_intCast_map, eq_intCast, ZMod.intCast_zmod_eq_zero_iff_dvd] at h0 h1'
+  exact ⟨h0, h1'⟩
+
+/-- **Proposition 4.1, core.** If `(X - s) ^ 2` divides the reduction of the integer
+polynomial `f` modulo `p`, then `f (s - p) ≡ f s (mod p ^ 2)` and `p ∣ f s`. -/
+theorem eval_sub_modEq_of_sq_dvd_map {p : ℕ} (f : ℤ[X]) (s : ℤ)
+    (h : (X - C (s : ZMod p)) ^ 2 ∣ f.map (Int.castRingHom (ZMod p))) :
+    f.eval (s - p) ≡ f.eval s [ZMOD (p : ℤ) ^ 2] ∧ (p : ℤ) ∣ f.eval s := by
+  obtain ⟨h0, ⟨t, ht⟩⟩ := dvd_eval_of_sq_dvd_map f s h
+  refine ⟨?_, h0⟩
+  obtain ⟨k, hk⟩ := f.binomExpansion s (-(p : ℤ))
+  rw [sub_eq_add_neg, Int.modEq_iff_dvd, hk, ht]
+  exact ⟨t - k, by ring⟩
+
+/-- **Proposition 4.1** in the form used in the paper: if the reduction of `f` modulo `p`
+vanishes at `s` to order at least `m - 1` with `m ≥ 3`, then `f (s - p) ≡ f s (mod p ^ 2)` and
+`p ∣ f s`. -/
+theorem eval_sub_modEq_of_pow_dvd_map {p m : ℕ} (hm : 3 ≤ m) (f : ℤ[X]) (s : ℤ)
+    (h : (X - C (s : ZMod p)) ^ (m - 1) ∣ f.map (Int.castRingHom (ZMod p))) :
+    f.eval (s - p) ≡ f.eval s [ZMOD (p : ℤ) ^ 2] ∧ (p : ℤ) ∣ f.eval s :=
+  eval_sub_modEq_of_sq_dvd_map f s (dvd_trans (pow_dvd_pow _ (by omega)) h)
+
+/-! ### Factorials modulo `p ^ 2` -/
+
+/-- `(p + m)! = p u` with `u ≡ -m! (mod p)`, for every prime `p` and every `m ≥ 0`
+(Wilson's theorem). -/
+theorem exists_factorial_add_eq (p : ℕ) [hp : Fact p.Prime] (m : ℕ) :
+    ∃ u : ℕ, (p + m)! = p * u ∧ (u : ZMod p) = -(m ! : ZMod p) := by
+  induction m with
+  | zero =>
+    refine ⟨(p - 1)!, ?_, ?_⟩
+    · simpa using (Nat.mul_factorial_pred hp.out.ne_zero).symm
+    · simp [ZMod.wilsons_lemma]
+  | succ m ih =>
+    obtain ⟨u, hu, hu'⟩ := ih
+    refine ⟨(p + m + 1) * u, ?_, ?_⟩
+    · rw [← add_assoc, Nat.factorial_succ, hu]
+      ring
+    · push_cast
+      rw [hu', Nat.factorial_succ, ZMod.natCast_self]
+      push_cast
+      ring
+
+/-- `(p + m)! / p ≡ -m! (mod p)` for every prime `p` and every `m ≥ 0`. -/
+theorem factorial_add_div_self (p : ℕ) [hp : Fact p.Prime] (m : ℕ) :
+    p ∣ (p + m)! ∧ (((p + m)! / p : ℕ) : ZMod p) = -(m ! : ZMod p) := by
+  obtain ⟨u, hu, hu'⟩ := exists_factorial_add_eq p m
+  refine ⟨⟨u, hu⟩, ?_⟩
+  rw [hu, Nat.mul_div_cancel_left _ hp.out.pos, hu']
+
+/-- `v_p ((p + m)!) = 1` for a prime `p` and `0 ≤ m < p`. -/
+theorem padicValNat_factorial_add (p : ℕ) [hp : Fact p.Prime] {m : ℕ} (hm : m < p) :
+    multiplicity p (p + m)! = 1 := by
+  obtain ⟨u, hu, hu'⟩ := exists_factorial_add_eq p m
+  have hu0 : ¬ p ∣ u := by
+    intro hd
+    rw [(ZMod.natCast_eq_zero_iff u p).2 hd, eq_comm, neg_eq_zero,
+      ZMod.natCast_eq_zero_iff, hp.out.dvd_factorial] at hu'
+    omega
+  have hu1 : u ≠ 0 := by rintro rfl; exact hu0 (dvd_zero p)
+  rw [hu, padicValNat.mul hp.out.ne_zero hu1, padicValNat_self,
+    padicValNat.eq_zero_of_not_dvd hu0]
+
+/-- `v_p (n! (n - 1)!) = 2` for `n = p + m`, `p` prime, `1 ≤ m < p`. -/
+theorem padicValNat_factorial_mul_factorial (p : ℕ) [hp : Fact p.Prime] {m : ℕ} (hm1 : 1 ≤ m)
+    (hm : m < p) : multiplicity p ((p + m)! * (p + m - 1)!) = 2 := by
+  have h1 := padicValNat_factorial_add p hm
+  have h2 := padicValNat_factorial_add p (m := m - 1) (by omega)
+  rw [show p + m - 1 = p + (m - 1) by omega,
+    padicValNat.mul (Nat.factorial_ne_zero _) (Nat.factorial_ne_zero _), h1, h2]
+
+/-- If `D = n! (n - 1)! U` with `n = p + m`, `1 ≤ m`, and `U = p V`, then `D = p ^ 3 W` with
+`W ≡ m! (m - 1)! V (mod p)`. -/
+theorem factorial_mul_factorial_mul_eq (p : ℕ) [hp : Fact p.Prime] {m : ℕ} (hm1 : 1 ≤ m)
+    {D U V : ℤ} (hD : D = ((p + m)! : ℤ) * ((p + m - 1)! : ℤ) * U) (hU : U = p * V) :
+    ∃ W : ℤ, D = (p : ℤ) ^ 3 * W ∧ (W : ZMod p) = (m ! : ZMod p) * ((m - 1)! : ZMod p) * V := by
+  obtain ⟨a, ha, ha'⟩ := exists_factorial_add_eq p m
+  obtain ⟨b, hb, hb'⟩ := exists_factorial_add_eq p (m - 1)
+  rw [show p + m - 1 = p + (m - 1) by omega] at hD
+  refine ⟨a * b * V, ?_, ?_⟩
+  · rw [hD, hU, ha, hb]
+    push_cast
+    ring
+  · push_cast
+    rw [ha', hb']
+    ring
+
+/-! ### The factorial sums `K_c(p)` -/
+
+/-- The factorial sum `K_c(p) = Σ_{j=0}^{p-1} j! c^{-j} (mod p)` of Section 6. -/
+def kurepaSum (c : ℕ) (p : ℕ) [Fact p.Prime] : ZMod p :=
+  ∑ j ∈ Finset.range p, (j ! : ZMod p) * (c : ZMod p)⁻¹ ^ j
+
+instance fact_prime_23 : Fact (Nat.Prime 23) := ⟨by norm_num⟩
+
+/-- `K_6(23) = 5` (Section 1 of the paper, after Theorem 1.1; the order 26). -/
+theorem kurepaSum_six_23 : kurepaSum 6 23 = 5 := by
+  have h : ((6 : ℕ) : ZMod 23)⁻¹ = 4 := ZMod.inv_eq_of_mul_eq_one _ _ _ (by decide)
+  rw [kurepaSum, h]
+  decide
+
+/-- `4 K_6(23) - 5 ≠ 0` in `ZMod 23`: the hypothesis of Theorem 1.1 holds for `p = 23`. -/
+theorem four_mul_kurepaSum_six_23_sub_five : 4 * kurepaSum 6 23 - 5 ≠ 0 := by
+  rw [kurepaSum_six_23]
+  decide
+
+/-! ### Final arithmetic -/
+
+/-- **Corollary 1.2, final arithmetic.** If `D = 26! 25! U` and `U = 23 V` with
+`V ≡ 2 (mod 23)`, then `23 ^ 3 ∣ D`, `D / 23 ^ 3 ≡ 1 (mod 23)` and `D ≠ 0`. -/
+theorem order26_arith {D U V : ℤ} (hD : D = ((26)! : ℤ) * ((25)! : ℤ) * U) (hU : U = 23 * V)
+    (hV : V ≡ 2 [ZMOD 23]) : (23 : ℤ) ^ 3 ∣ D ∧ D / 23 ^ 3 ≡ 1 [ZMOD 23] ∧ D ≠ 0 := by
+  obtain ⟨W, hW, hW'⟩ := factorial_mul_factorial_mul_eq 23 (m := 3) (by norm_num)
+    (D := D) (U := U) (V := V) (hD.trans rfl) (hU.trans (by norm_num))
+  have hV' : (V : ZMod 23) = 2 := by
+    simpa using (ZMod.intCast_eq_intCast_iff V 2 23).2 hV
+  have hW1 : (W : ZMod 23) = 1 := by
+    rw [hW', hV']
+    decide
+  have hdiv : D / 23 ^ 3 = W := by
+    rw [hW]
+    push_cast
+    exact Int.mul_ediv_cancel_left _ (by norm_num)
+  refine ⟨⟨W, by rw [hW]; push_cast; rfl⟩, ?_, ?_⟩
+  · rw [hdiv]
+    exact (ZMod.intCast_eq_intCast_iff W 1 23).1 (by simpa using hW1)
+  · rintro rfl
+    have : W = 0 := by
+      rw [eq_comm] at hW
+      push_cast at hW
+      omega
+    rw [this] at hW1
+    simp at hW1
+
+/-- Residue identity for `p = 89` (order 94 = 89 + 5): `24 · 5⁻¹ · 41 = 1` in `ZMod 89`. -/
+theorem zmod89_identity : (24 : ZMod 89) * 5⁻¹ * 41 = 1 := by
+  rw [ZMod.inv_eq_of_mul_eq_one _ (5 : ZMod 89) 18 (by decide)]
+  decide
+
+/-- Residue identity for `p = 113` (order 118 = 113 + 5): `24 · 5⁻¹ · 20 = 96` in `ZMod 113`. -/
+theorem zmod113_identity : (24 : ZMod 113) * 5⁻¹ * 20 = 96 := by
+  rw [ZMod.inv_eq_of_mul_eq_one _ (5 : ZMod 113) 68 (by decide)]
+  decide
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.PadicDigits -/
+
+
+/- Begin AlonTarsiOrders.SecondDigit -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The ladder value `g_n(-2)` and its second digit modulo `p` for `n = p + 3`
+
+This file contains the closed form of the ladder value `g_n(-2)` (Theorem 5.5 of the paper, as a
+definition only) and its reduction modulo `p ^ 2` for `n = p + 3` (Theorem 6.1).
+
+## The closed form of Theorem 5.5 (definition only)
+
+For `n ≥ 4` put `a = 1/(n-2)`, `α = 1/(n-3)`, `β = 1/((n-2)(n-3))`, `x = α z`, `y = β z`. Theorem 5.5 states
+`g_n(-2) = ((n-2)!)^n / (2 n^2 (n-4)!) · S_n` with
+`S_n = n! [z^n] e^{n(n-1) z/(n-3)} (1-2y)/(1+x)^3 𝒟'(z)`, `𝒟' = (1 + M + M' + C)^2 + J`.
+This file defines the right-hand side `AlonTarsiOrders.ladderTwo n` through an equivalent form of the series,
+`S_n = n! [z^n] e^{n(n-1) z/(n-3)} (1-2y)/(1+x) 𝒟(z)` with `X = x/(1+x)`, `P = (1-x)/(1+x)`,
+`Q = -X - 2y/(1-2y)` and the bounded part `𝒟 = (1 + M + G₁ + G₂)^2 + n y + 2 (H₁ + H₂) + T₁ + T₂ + T₃ + T₄`
+(here `M = -n x`), built from formal power series over `ℚ` (`AlonTarsiOrders.ladderD` is `𝒟` as a polynomial in
+`n, x, y, 1/(1+x)` and `1/(1-2y)`, `AlonTarsiOrders.ladderSeries n` is `(1-2y)/(1+x) 𝒟`,
+`AlonTarsiOrders.ladderS n` is `S_n`). The two forms agree, `𝒟 = 𝒟' / (1+x)^2`
+(`ladderSeries_eq_leibnizSeries` in `AlonTarsiOrders.ClassificationSeries`), so the series `H` below is the series
+`H` of the proof of Theorem 6.1 in the paper. The identification with the combinatorial ladder value `g_n(-2)` is
+not part of this file; it is `theoremFiveSix` in `AlonTarsiOrders.OrderTwentySix`.
+As sanity checks, `ladderTwo 4 = 24` and `ladderTwo 5 = 23976` (`AlonTarsiOrders.ladderTwo_four`,
+`AlonTarsiOrders.ladderTwo_five`).
+
+## Theorem 6.1
+
+For every prime `p ≥ 5`, `g_{p+3}(-2) ≡ 6 p (4 K_6(p) - 5) (mod p ^ 2)`, where
+`K_6(p) = Σ_{j<p} j! 6^{-j}` is `AlonTarsiOrders.kurepaSum 6 p`. Formulation
+(`AlonTarsiOrders.ladderTwo_add_three_modSq`): in `ℚ_[p]`, `ladderTwo (p + 3) = p t` for a
+`p`-adic integer `t : ℤ_[p]` with `PadicInt.toZMod t = 6 (4 K_6(p) - 5)`. The rational form
+`AlonTarsiOrders.ladderTwo_add_three_div_residue` says that the reduced denominator of
+`ladderTwo (p + 3) / p` is prime to `p` and that `num · den⁻¹ = 6 (4 K_6(p) - 5)` in `ZMod p`.
+
+## Proof
+
+* Substituting `z = p w` turns `H(z) = (1-2y)/(1+x) 𝒟 = (1-2y)/(1+x)^3 𝒟'` into the series
+  `AlonTarsiOrders.Hgen p u` with `x = w`, `y = u w`, `n = p + 3`, `u = 1/(p+1)`, whose
+  coefficients `η_j` are polynomials in `p` and `u` with integer coefficients. It is defined over
+  every commutative ring, with `1/(1+w)` and `1/(1-2uw)` the geomSeriesetric series
+  (`AlonTarsiOrders.geomSeriesSeries`), so it can be evaluated in `ℤ_[p]` and reduced modulo `p`.
+* `S_n = p^{-n} Σ`, `Σ = Σ_j (n)_j ((p+2)(p+3))^{n-j} η_j`, and
+  `g_n(-2) = (p+1)^{p+3} ((p-1)!)^{p+2} / (2 (p+3)^2) · Σ`
+  (`AlonTarsiOrders.ladderTwo_eq_sum`).
+* The coefficients `η₀, …, η₃` are computed exactly (`AlonTarsiOrders.coeff_Hgen_lt_four`),
+  by working modulo `w^4`; modulo `p` the series becomes
+  `H₀ = -8 + 36/(1+w) - 60/(1+w)^2 + 42/(1+w)^3 - 9/(1+w)^4`
+  (`AlonTarsiOrders.Hgen_zero_one`). The terms `j ≥ 4` carry one factor `p` and give the
+  factorial sum `K_6(p)` (`AlonTarsiOrders.sum_tail_residue`); the terms `j ≤ 3` give
+  `-432 p` modulo `p ^ 2`. Altogether `Σ = p t` with `t ≡ 540 - 432 K_6(p)`
+  (`AlonTarsiOrders.sigma_residue`), and the prefactor is `≡ -1/18 (mod p)`.
+
+The polynomial identities behind these steps are checked by `linear_combination` with explicit
+certificates (computed with a computer algebra system).
+-/
+
+namespace AlonTarsiOrders
+
+open PowerSeries Nat
+
+/-- The bounded part `𝒟` (an equivalent form of the one in Theorem 5.5, see the module docstring), written as a
+polynomial in `n`, `x`, `y` and the two inverses `i₁ = 1 / (1 + x)`, `i₂ = 1 / (1 - 2 y)`. -/
+def ladderD {A : Type*} [CommRing A] (n x y i₁ i₂ : A) : A :=
+  let X := x * i₁
+  let P := (1 - x) * i₁
+  let Q := -X - 2 * y * i₂
+  let M := -n * x
+  let G₁ := n * x ^ 2 * i₁
+  let G₂ := -y * Q * i₁ ^ 2
+  let H₁ := -n * x * y * (2 + x) * i₁ ^ 2
+  let H₂ := -y ^ 2 * Q * i₁ ^ 3
+  let T₁ := -n * y * P ^ 2 * X + 2 * n * y * X ^ 2
+  let T₂ := n * y * X ^ 2 * P * i₁
+  let T₃ := y ^ 2 * i₁ ^ 4 * (i₁ ^ 2 - i₂ ^ 2)
+  let T₄ := 2 * y ^ 2 * Q * X * (2 - X) * i₁ ^ 3
+  (1 + M + G₁ + G₂) ^ 2 + n * y + 2 * (H₁ + H₂) + T₁ + T₂ + T₃ + T₄
+
+/-- `H = (1 - 2 y) / (1 + x) · 𝒟`, again with `i₁ = 1 / (1 + x)` and
+`i₂ = 1 / (1 - 2 y)`. -/
+def ladderH {A : Type*} [CommRing A] (n x y i₁ i₂ : A) : A :=
+  (1 - 2 * y) * i₁ * ladderD n x y i₁ i₂
+
+/-! ### The closed form of `g_n(-2)` (Theorem 5.5, definition only) -/
+
+/-- The series `H(z) = (1 - 2y) / (1 + x) · 𝒟(z)` of Theorem 5.5 over `ℚ`, with
+`α = 1 / (n - 3)`, `β = 1 / ((n - 2)(n - 3))`, `x = α z`, `y = β z`; the inverses are taken in
+`ℚ⟦z⟧`, and `𝒟` is `ladderD` (with `X = x / (1 + x)`, `P = (1 - x) / (1 + x)`,
+`Q = -X - 2y / (1 - 2y)` and the series `M, G₁, G₂, H₁, H₂, T₁, …, T₄`). -/
+noncomputable def ladderSeries (n : ℕ) : ℚ⟦X⟧ :=
+  let α : ℚ := 1 / ((n : ℚ) - 3)
+  let β : ℚ := 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))
+  let x : ℚ⟦X⟧ := C α * X
+  let y : ℚ⟦X⟧ := C β * X
+  (1 - 2 * y) * (1 + x)⁻¹ * ladderD (n : ℚ⟦X⟧) x y (1 + x)⁻¹ (1 - 2 * y)⁻¹
+
+/-- `S_n = n! [z^n] e^{n(n-1) z / (n-3)} H(z)` (Theorem 5.5). -/
+noncomputable def ladderS (n : ℕ) : ℚ :=
+  (n ! : ℚ) *
+    coeff n (rescale ((n : ℚ) * ((n : ℚ) - 1) / ((n : ℚ) - 3)) (exp ℚ) * ladderSeries n)
+
+/-- The closed form of the ladder value `g_n(-2)` of Theorem 5.5:
+`((n-2)!)^n / (2 n^2 (n-4)!) · S_n`. It is meaningful for `n ≥ 4`. -/
+noncomputable def ladderTwo (n : ℕ) : ℚ :=
+  ((n - 2)! : ℚ) ^ n / (2 * (n : ℚ) ^ 2 * ((n - 4)! : ℚ)) * ladderS n
+
+/-! ### Polynomial identities -/
+
+/-- The coefficients of `H(p w)` up to `w^3`, as a polynomial identity modulo `w^4` (with `P`
+for `p` and `U` for `1/(p+1)`). -/
+theorem Hgen_trunc_identity {B : Type*} [CommRing B] (X P U : B) (hX : X ^ 4 = 0) :
+    ladderH (P + 3) X (U * X) (1 - X + X ^ 2 - X ^ 3)
+      (1 + 2 * U * X + 4 * U ^ 2 * X ^ 2 + 8 * U ^ 3 * X ^ 3) =
+      1 + (P*U - 2*P + U - 7) * X + (P^2 - 2*P*U^2 - 2*P*U + 10*P - 2*U^2 - 2*U + 22) * X ^ 2 +
+        (-2*P^2*U - 3*P^2 + 8*P*U^2 - 2*P*U - 24*P + 8*U^2 + 2*U - 46) * X ^ 3 := by
+  simp only [ladderH, ladderD]
+  linear_combination (2*P^2*U*X^10 - 6*P^2*U*X^9 + 12*P^2*U*X^8 - 20*P^2*U*X^7 + 28*P^2*U*X^6
+      - 32*P^2*U*X^5 + 32*P^2*U*X^4 - 28*P^2*U*X^3 + 20*P^2*U*X^2 - 12*P^2*U*X + 6*P^2*U - P^2*X^9
+      + 3*P^2*X^8 - 6*P^2*X^7 + 10*P^2*X^6 - 14*P^2*X^5 + 16*P^2*X^4 - 16*P^2*X^3 + 14*P^2*X^2
+      - 10*P^2*X + 6*P^2 - 64*P*U^6*X^16 + 256*P*U^6*X^15 - 640*P*U^6*X^14 + 1280*P*U^6*X^13
+      - 2048*P*U^6*X^12 + 2752*P*U^6*X^11 - 3200*P*U^6*X^10 + 3200*P*U^6*X^9 - 2752*P*U^6*X^8
+      + 2048*P*U^6*X^7 - 1280*P*U^6*X^6 + 640*P*U^6*X^5 - 256*P*U^6*X^4 + 64*P*U^6*X^3
+      + 2*P*U^2*X^16 - 8*P*U^2*X^15 + 20*P*U^2*X^14 - 38*P*U^2*X^13 + 56*P*U^2*X^12 - 66*P*U^2*X^11
+      + 60*P*U^2*X^10 - 38*P*U^2*X^9 + 42*P*U^2*X^7 - 76*P*U^2*X^6 + 102*P*U^2*X^5 - 104*P*U^2*X^4
+      + 90*P*U^2*X^3 - 68*P*U^2*X^2 + 40*P*U^2*X - 20*P*U^2 - P*U*X^15 + 4*P*U*X^14 - 10*P*U*X^13
+      + 19*P*U*X^12 - 26*P*U*X^11 + 37*P*U*X^10 - 46*P*U*X^9 + 51*P*U*X^8 - 56*P*U*X^7 + 61*P*U*X^6
+      - 58*P*U*X^5 + 49*P*U*X^4 - 42*P*U*X^3 + 27*P*U*X^2 - 14*P*U*X + 8*P*U - 6*P*X^9 + 18*P*X^8
+      - 36*P*X^7 + 60*P*X^6 - 84*P*X^5 + 98*P*X^4 - 100*P*X^3 + 90*P*X^2 - 68*P*X + 44*P
+      + 512*U^11*X^22 - 2560*U^11*X^21 + 7680*U^11*X^20 - 17920*U^11*X^19 + 33280*U^11*X^18
+      - 51712*U^11*X^17 + 69120*U^11*X^16 - 79360*U^11*X^15 + 79360*U^11*X^14 - 69120*U^11*X^13
+      + 51712*U^11*X^12 - 33280*U^11*X^11 + 17920*U^11*X^10 - 7680*U^11*X^9 + 2560*U^11*X^8
+      - 512*U^11*X^7 + 256*U^10*X^21 - 1280*U^10*X^20 + 3840*U^10*X^19 - 8960*U^10*X^18
+      + 16640*U^10*X^17 - 25856*U^10*X^16 + 34560*U^10*X^15 - 39680*U^10*X^14 + 39680*U^10*X^13
+      - 34560*U^10*X^12 + 25856*U^10*X^11 - 16640*U^10*X^10 + 8960*U^10*X^9 - 3840*U^10*X^8
+      + 1280*U^10*X^7 - 256*U^10*X^6 - 64*U^7*X^23 + 320*U^7*X^22 - 960*U^7*X^21 + 2240*U^7*X^20
+      - 4224*U^7*X^19 + 6720*U^7*X^18 - 9280*U^7*X^17 + 11200*U^7*X^16 - 11904*U^7*X^15
+      + 11200*U^7*X^14 - 9280*U^7*X^13 + 6720*U^7*X^12 - 4224*U^7*X^11 + 2240*U^7*X^10 - 960*U^7*X^9
+      + 320*U^7*X^8 - 64*U^7*X^7 - 32*U^6*X^17 - 32*U^6*X^16 + 288*U^6*X^15 - 800*U^6*X^14
+      + 1760*U^6*X^13 - 2912*U^6*X^12 + 4000*U^6*X^11 - 4832*U^6*X^10 + 5024*U^6*X^9 - 4576*U^6*X^8
+      + 3680*U^6*X^7 - 2528*U^6*X^6 + 1440*U^6*X^5 - 672*U^6*X^4 + 224*U^6*X^3 - 32*U^6*X^2
+      + 4*U^3*X^23 - 26*U^3*X^22 + 98*U^3*X^21 - 278*U^3*X^20 + 642*U^3*X^19 - 1258*U^3*X^18
+      + 2146*U^3*X^17 - 3238*U^3*X^16 + 4362*U^3*X^15 - 5278*U^3*X^14 + 5758*U^3*X^13
+      - 5666*U^3*X^12 + 5022*U^3*X^11 - 3998*U^3*X^10 + 2838*U^3*X^9 - 1778*U^3*X^8 + 970*U^3*X^7
+      - 448*U^3*X^6 + 168*U^3*X^5 - 48*U^3*X^4 + 8*U^3*X^3 - 2*U^2*X^22 + 13*U^2*X^21 - 49*U^2*X^20
+      + 139*U^2*X^19 - 319*U^2*X^18 + 619*U^2*X^17 - 1037*U^2*X^16 + 1525*U^2*X^15 - 1989*U^2*X^14
+      + 2315*U^2*X^13 - 2421*U^2*X^12 + 2281*U^2*X^11 - 1943*U^2*X^10 + 1495*U^2*X^9 - 1049*U^2*X^8
+      + 677*U^2*X^7 - 409*U^2*X^6 + 260*U^2*X^5 - 166*U^2*X^4 + 112*U^2*X^3 - 78*U^2*X^2 + 40*U^2*X
+      - 20*U^2 - 3*U*X^15 + 12*U*X^14 - 30*U*X^13 + 57*U*X^12 - 78*U*X^11 + 95*U*X^10 - 92*U*X^9
+      + 65*U*X^8 - 28*U*X^7 - 7*U*X^6 + 34*U*X^5 - 53*U*X^4 + 46*U*X^3 - 37*U*X^2 + 26*U*X - 8*U
+      - 9*X^9 + 27*X^8 - 54*X^7 + 90*X^6 - 126*X^5 + 150*X^4 - 156*X^3 + 144*X^2 - 114*X + 78) * hX
+
+/-- `H(w)` for `n = 3`, `x = y = w` (the reduction of `H(p w)` modulo `p`) has the partial
+fraction form `-8 + 36/(1+w) - 60/(1+w)^2 + 42/(1+w)^3 - 9/(1+w)^4`; the pole at `w = 1/2`
+cancels. -/
+theorem ladderH_three_identity {B : Type*} [CommRing B] (X i1 i2 : B) (h1 : i1 * (1 + X) = 1)
+    (h2 : i2 * (1 - 2 * X) = 1) :
+    ladderH 3 X X i1 i2 = -8 + 36 * i1 - 60 * i1 ^ 2 + 42 * i1 ^ 3 - 9 * i1 ^ 4 := by
+  simp only [ladderH, ladderD]
+  linear_combination ((8*X^6 + 4*X^5 - 4*X^4)*i1^6*i2^1*((i1*(1+X))^0)*(i2*(1-2*X))^1 + (-8*X^5
+      + 4*X^4)*i1^6*i2^0*((i1*(1+X))^0)*(i2*(1-2*X))^2 + (8*X^5 - 4*X^4 - 2*X^3
+      + X^2)*i1^5*i2^2*((i1*(1+X))^0+(i1*(1+X))^1)*(i2*(1-2*X))^0 + (-16*X^5
+      + 8*X^4)*i1^5*i2^1*((i1*(1+X))^0+(i1*(1+X))^1)*(i2*(1-2*X))^1 + (6*X^5 + 7*X^4
+      - 5*X^3)*i1^5*i2^0*((i1*(1+X))^0+(i1*(1+X))^1)*(i2*(1-2*X))^2 + (24*X^5 - 4*X^4
+      - 4*X^3)*i1^4*i2^1*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2)*(i2*(1-2*X))^1 + (-6*X^5 + 3*X^4
+      - 2*X^3 + X^2 - 9)*i1^4*i2^0*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2)*(i2*(1-2*X))^2
+      + (-24*X^4 + 20*X^3
+      - 4*X^2)*i1^3*i2^1*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2+(i1*(1+X))^3)*(i2*(1-2*X))^1
+      + (18*X^5 - 9*X^4 - 24*X^3 + 12*X^2
+      + 42)*i1^3*i2^0*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2+(i1*(1+X))^3)*(i2*(1-2*X))^2
+      + (-36*X^4 + 30*X^3 - 6*X^2
+      - 60)*i1^2*i2^0*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2+(i1*(1+X))^3+
+        (i1*(1+X))^4)*(i2*(1-2*X))^2
+      + (18*X^3 - 15*X^2 + 5*X
+      + 35)*i1^1*i2^0*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2+(i1*(1+X))^3+(i1*(1+X))^4+
+        (i1*(1+X))^5)*(i2*(1-2*X))^2
+      + (-8)*i1^0*i2^0*((i1*(1+X))^0+(i1*(1+X))^1+(i1*(1+X))^2+(i1*(1+X))^3+(i1*(1+X))^4+
+        (i1*(1+X))^5+(i1*(1+X))^6)*(i2*(1-2*X))^2) * h1
+      + ((4*X^6 - X^4 + 2*X^3 - X^2)*i1^7*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1) + (8*X^6 + 4*X^5
+      - 4*X^4)*i1^6*i2^1*((i2*(1-2*X))^0) + (-8*X^5
+      + 4*X^4)*i1^6*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1) + (-16*X^5
+      + 8*X^4)*i1^5*i2^1*((i2*(1-2*X))^0) + (6*X^5 + 7*X^4
+      - 5*X^3)*i1^5*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1) + (24*X^5 - 4*X^4
+      - 4*X^3)*i1^4*i2^1*((i2*(1-2*X))^0) + (-6*X^5 + 3*X^4 - 2*X^3 + X^2
+      - 9)*i1^4*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1) + (-24*X^4 + 20*X^3
+      - 4*X^2)*i1^3*i2^1*((i2*(1-2*X))^0) + (18*X^5 - 9*X^4 - 24*X^3 + 12*X^2
+      + 42)*i1^3*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1) + (-36*X^4 + 30*X^3 - 6*X^2
+      - 60)*i1^2*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1) + (18*X^3 - 15*X^2 + 5*X
+      + 35)*i1^1*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1)
+      + (-8)*i1^0*i2^0*((i2*(1-2*X))^0+(i2*(1-2*X))^1)) * h2
+
+/-! ### Geometric series and the generic series `H(p w)` -/
+
+section Generic
+
+variable {A : Type*} [CommRing A]
+
+/-- The geometric series `Σ aᵏ Xᵏ = 1 / (1 - a X)`. -/
+noncomputable def geomSeries (a : A) : A⟦X⟧ := rescale a (mk 1)
+
+/-- `(Σ aᵏ Xᵏ) (1 - a X) = 1`. -/
+theorem geomSeries_mul (a : A) : geomSeries a * (1 - C a * X) = 1 := by
+  have := congrArg (rescale a) (mk_one_mul_one_sub_eq_one A)
+  simpa [geomSeries, map_sub, rescale_X] using this
+
+/-- Ring homomorphisms commute with geometric series. -/
+theorem map_geomSeries {B : Type*} [CommRing B] (f : A →+* B) (a : A) :
+    map f (geomSeries a) = geomSeries (f a) := by
+  ext n; simp [geomSeries, coeff_rescale, coeff_map]
+
+/-- Substituting `X ↦ b X` in `Σ aᵏ Xᵏ` gives `Σ (a b)ᵏ Xᵏ`. -/
+theorem rescale_geomSeries (a b : A) : rescale b (geomSeries a) = geomSeries (a * b) :=
+  rescale_rescale _ _ _
+
+/-- `[Xʲ] (1 - a X)^{-(d+1)} = aʲ C(d + j, d)`. -/
+theorem coeff_geomSeries_pow (a : A) (d j : ℕ) :
+    coeff j (geomSeries a ^ (d + 1)) = a ^ j * ((d + j).choose d : A) := by
+  rw [geomSeries, ← map_pow, mk_one_pow_eq_mk_choose_add, coeff_rescale, coeff_mk]
+
+/-- Substitution `X ↦ a X` fixes constants. -/
+theorem rescale_C_eq (a c : A) : rescale a (C c) = C c := by
+  ext n; simp only [coeff_rescale, coeff_C]; split_ifs with h <;> simp [h]
+
+/-- Ring homomorphisms commute with the polynomial expression `H`. -/
+theorem map_ladderH {B : Type*} [CommRing B] (f : A →+* B) (n x y i₁ i₂ : A) :
+    f (ladderH n x y i₁ i₂) = ladderH (f n) (f x) (f y) (f i₁) (f i₂) := by
+  simp [ladderH, ladderD, map_ofNat f 2]
+
+/-- The series `H(p w)` for `n = p + 3` with `P` in place of `p` and `U` in place of
+`1 / (p + 1)`: `x = w`, `y = U w`, `n = P + 3`. -/
+noncomputable def Hgen (P U : A) : A⟦X⟧ :=
+  ladderH (C P + 3) X (C U * X) (geomSeries (-1)) (geomSeries (2 * U))
+
+/-- Coefficientwise ring homomorphisms commute with `Hgen`. -/
+theorem map_Hgen {B : Type*} [CommRing B] (f : A →+* B) (P U : A) :
+    map f (Hgen P U) = Hgen (f P) (f U) := by
+  simp [Hgen, map_ladderH, map_geomSeries, map_ofNat f 2, map_ofNat (map f) 3]
+
+/-- `1 / (1 + X)` as a geometric series. -/
+theorem geomSeries_neg_one_mul : geomSeries (-1 : A) * (1 + X) = 1 := by
+  simpa using geomSeries_mul (-1 : A)
+
+/-- The coefficients `η₀, …, η₃` of `H(p w)`, as polynomials in `P` and `U`. -/
+theorem coeff_Hgen_lt_four (P U : A) :
+    coeff 0 (Hgen P U) = 1 ∧ coeff 1 (Hgen P U) = P*U - 2*P + U - 7 ∧
+    coeff 2 (Hgen P U) = P^2 - 2*P*U^2 - 2*P*U + 10*P - 2*U^2 - 2*U + 22 ∧
+    coeff 3 (Hgen P U) = -2*P^2*U - 3*P^2 + 8*P*U^2 - 2*P*U - 24*P + 8*U^2 + 2*U - 46 := by
+  set I : Ideal A⟦X⟧ := Ideal.span {X ^ 4}
+  let π := Ideal.Quotient.mk I
+  set poly : A⟦X⟧ := C 1 * X ^ 0 + C (P*U - 2*P + U - 7) * X ^ 1 +
+    C (P^2 - 2*P*U^2 - 2*P*U + 10*P - 2*U^2 - 2*U + 22) * X ^ 2 +
+    C (-2*P^2*U - 3*P^2 + 8*P*U^2 - 2*P*U - 24*P + 8*U^2 + 2*U - 46) * X ^ 3 with hpoly
+  have hX4 : π X ^ 4 = 0 := by
+    rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
+    exact Ideal.mem_span_singleton_self _
+  have hg1 : π (geomSeries (-1)) = 1 - π X + π X ^ 2 - π X ^ 3 := by
+    have : π (geomSeries (-1)) = π (1 - X + X ^ 2 - X ^ 3) := by
+      rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
+      exact ⟨geomSeries (-1), by
+        linear_combination (1 - X + X ^ 2 - X ^ 3) * geomSeries_neg_one_mul (A := A)⟩
+    simpa using this
+  have hg2 : π (geomSeries (2 * U)) = 1 + 2 * π (C U) * π X + 4 * π (C U) ^ 2 * π X ^ 2 +
+      8 * π (C U) ^ 3 * π X ^ 3 := by
+    have h := geomSeries_mul (2 * U)
+    have : π (geomSeries (2 * U)) =
+        π (1 + 2 * C U * X + 4 * C U ^ 2 * X ^ 2 + 8 * C U ^ 3 * X ^ 3) := by
+      rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
+      refine ⟨16 * C U ^ 4 * geomSeries (2 * U), ?_⟩
+      simp only [map_mul, map_ofNat] at h
+      linear_combination (1 + 2 * C U * X + 4 * C U ^ 2 * X ^ 2 + 8 * C U ^ 3 * X ^ 3) * h
+    simpa [map_ofNat π 2, map_ofNat π 4, map_ofNat π 8] using this
+  have key : π (Hgen P U) = π poly := by
+    rw [Hgen, map_ladderH, hg1, hg2]
+    simp only [map_add, map_mul, map_ofNat]
+    rw [Hgen_trunc_identity _ _ _ hX4]
+    simp [hpoly, map_add, map_mul, map_sub, map_pow, map_ofNat, map_neg]
+    ring
+  rw [Ideal.Quotient.eq, Ideal.mem_span_singleton] at key
+  obtain ⟨r, hr⟩ := key
+  have hc : ∀ j < 4, coeff j (Hgen P U) = coeff j poly := by
+    intro j hj
+    have := congrArg (coeff j) hr
+    rw [map_sub, coeff_X_pow_mul', ite_eq_right_iff.2 (fun h => absurd h (by omega))] at this
+    exact sub_eq_zero.1 this
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  · rw [hc _ (by norm_num), hpoly]
+    simp only [LinearMap.map_add, coeff_C_mul_X_pow]
+    norm_num
+
+end Generic
+
+/-! ### Reduction modulo `p` -/
+
+section Residue
+
+variable {R : Type*} [CommRing R]
+
+/-- `1 / (1 - 2 X)` as a geometric series. -/
+theorem geomSeries_two_mul : geomSeries (2 : R) * (1 - 2 * X) = 1 := by
+  simpa [map_ofNat C 2] using geomSeries_mul (2 : R)
+
+/-- The series `H₀(w) = H(p w)|_{p = 0}`:
+`H₀ = -8 + 36/(1+w) - 60/(1+w)² + 42/(1+w)³ - 9/(1+w)⁴`. -/
+theorem Hgen_zero_one : Hgen (0 : R) 1 =
+    C (-8) + C 36 * geomSeries (-1) ^ (0 + 1) - C 60 * geomSeries (-1) ^ (1 + 1) +
+      C 42 * geomSeries (-1) ^ (2 + 1) -
+      C 9 * geomSeries (-1) ^ (3 + 1) := by
+  have h := ladderH_three_identity (X : R⟦X⟧) (geomSeries (-1)) (geomSeries 2)
+    geomSeries_neg_one_mul geomSeries_two_mul
+  simp only [Hgen, map_zero, zero_add, map_one, one_mul, mul_one]
+  rw [h]
+  simp [map_neg, map_ofNat C 8, map_ofNat C 36, map_ofNat C 60, map_ofNat C 42, map_ofNat C 9]
+
+/-- The coefficients `η_j⁽⁰⁾ = (-1)^j q(j)` of `H₀` for `j ≥ 1`, with
+`q(j) = 36 - 60 (j+1) + 42 C(j+2, 2) - 9 C(j+3, 3)`. -/
+theorem coeff_Hgen_zero_one {j : ℕ} (hj : 1 ≤ j) :
+    coeff j (Hgen (0 : R) 1) = (-1) ^ j * (36 - 60 * (1 + j : R)
+      + 42 * ((2 + j).choose 2 : R) - 9 * ((3 + j).choose 3 : R)) := by
+  rw [Hgen_zero_one]
+  simp only [map_add, map_sub, coeff_C_mul, coeff_geomSeries_pow, coeff_C]
+  simp only [show j ≠ 0 by omega, ↓reduceIte, Nat.choose_zero_right, Nat.choose_one_right]
+  push_cast
+  ring
+
+end Residue
+
+/-! ### Factorial sums modulo `p` -/
+
+/-- `2 C(m + 2, 2) = (m + 2)(m + 1)`. -/
+theorem choose_two_mul (m : ℕ) : (m + 2).choose 2 * 2 = (m + 2) * (m + 1) := by
+  have := Nat.descFactorial_eq_factorial_mul_choose (m + 2) 2
+  rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.descFactorial_zero,
+    show m + 2 - 1 = m + 1 by omega, show Nat.factorial 2 = 2 from rfl] at this
+  simp only [Nat.sub_zero, mul_one] at this
+  linarith
+
+/-- `6 C(m + 3, 3) = (m + 3)(m + 2)(m + 1)`. -/
+theorem choose_three_mul (m : ℕ) : (m + 3).choose 3 * 6 = (m + 3) * (m + 2) * (m + 1) := by
+  have := Nat.descFactorial_eq_factorial_mul_choose (m + 3) 3
+  rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.descFactorial_succ,
+    Nat.descFactorial_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega,
+    show Nat.factorial 3 = 6 from rfl] at this
+  simp only [Nat.sub_zero, mul_one] at this
+  linarith
+
+section FactorialSums
+
+variable {p : ℕ} [hp : Fact p.Prime]
+
+/-- A natural number `0 < m < p` is nonzero in `ZMod p`. -/
+theorem zmod_natCast_ne_zero_of_lt {m : ℕ} (h0 : 0 < m) (hm : m < p) : (m : ZMod p) ≠ 0 := by
+  rw [Ne, ZMod.natCast_eq_zero_iff]
+  exact fun h => absurd (Nat.le_of_dvd h0 h) (by omega)
+
+/-- `(p - 1)(p - 2) ⋯ (p - i) ≡ (-1)^i i! (mod p)` for `i < p`. -/
+theorem descFactorial_pred_cast {i : ℕ} (hi : i < p) :
+    ((p - 1).descFactorial i : ZMod p) = (-1) ^ i * (i ! : ZMod p) := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    rw [Nat.descFactorial_succ, Nat.factorial_succ, Nat.cast_mul, ih (by omega),
+      Nat.cast_sub (by omega), Nat.cast_sub hp.out.one_le, ZMod.natCast_self]
+    push_cast
+    ring
+
+/-- Shifted factorial sums: `Σ_{i<p} (r+i)! c^{r+i} = K - Σ_{l<r} l! c^l` in `ZMod p`, since
+`l! ≡ 0` for `l ≥ p`. -/
+theorem sum_factorial_shift (c : ZMod p) (r : ℕ) :
+    ∑ i ∈ Finset.range p, ((r + i)! : ZMod p) * c ^ (r + i) =
+      ∑ l ∈ Finset.range p, (l ! : ZMod p) * c ^ l -
+        ∑ l ∈ Finset.range r, (l ! : ZMod p) * c ^ l := by
+  have h1 := Finset.sum_range_add (fun l => (l ! : ZMod p) * c ^ l) r p
+  have h2 := Finset.sum_range_add (fun l => (l ! : ZMod p) * c ^ l) p r
+  have h3 : ∑ x ∈ Finset.range r, ((p + x)! : ZMod p) * c ^ (p + x) = 0 := by
+    refine Finset.sum_eq_zero fun x _ => ?_
+    rw [(ZMod.natCast_eq_zero_iff _ _).2 (Nat.dvd_factorial hp.out.pos (by omega)), zero_mul]
+  rw [add_comm r p, h2, h3, add_zero] at h1
+  rw [h1]
+  ring
+
+/-- The terms `j ≥ 4` modulo `p`:
+`Σ_{i<p} 6 (-1)^i i! 6^{p-1-i} η⁽⁰⁾_{i+4} = 972 - 432 K_6(p)` in `ZMod p`. -/
+theorem sum_tail_residue (hp5 : 5 ≤ p) :
+    ∑ i ∈ Finset.range p, 6 * ((-1) ^ i * (i ! : ZMod p)) * 6 ^ (p - 1 - i) *
+      coeff (4 + i) (Hgen (0 : ZMod p) 1) = 972 - 432 * kurepaSum 6 p := by
+  have h6 : (6 : ZMod p) ≠ 0 := by
+    have := zmod_natCast_ne_zero_of_lt (p := p) (m := 2) (by norm_num) (by omega)
+    have h3 := zmod_natCast_ne_zero_of_lt (p := p) (m := 3) (by norm_num) (by omega)
+    push_cast at this h3
+    have := mul_ne_zero this h3
+    norm_num at this
+    exact this
+  set c : ZMod p := (6 : ZMod p)⁻¹ with hcdef
+  have hc : 6 * c = 1 := mul_inv_cancel₀ h6
+  have hK : kurepaSum 6 p = ∑ l ∈ Finset.range p, (l ! : ZMod p) * c ^ l := by
+    simp [kurepaSum, hcdef]
+  have hterm : ∀ i ∈ Finset.range p, 6 * ((-1) ^ i * (i ! : ZMod p)) * 6 ^ (p - 1 - i) *
+      coeff (4 + i) (Hgen (0 : ZMod p) 1) =
+      216 * (((0 + i)! : ZMod p) * c ^ (0 + i)) + 648 * (((1 + i)! : ZMod p) * c ^ (1 + i)) +
+      648 * (((2 + i)! : ZMod p) * c ^ (2 + i)) - 1944 * (((3 + i)! : ZMod p) * c ^ (3 + i)) := by
+    intro i hi
+    have hi : i < p := Finset.mem_range.1 hi
+    rw [coeff_Hgen_zero_one (by omega)]
+    have hpow : (6 : ZMod p) ^ (p - 1 - i) = c ^ i := by
+      have h1 : (6 : ZMod p) ^ (p - 1 - i) * 6 ^ i = 1 := by
+        rw [← pow_add, show p - 1 - i + i = p - 1 by omega, ZMod.pow_card_sub_one_eq_one h6]
+      calc (6 : ZMod p) ^ (p - 1 - i) = 6 ^ (p - 1 - i) * (6 * c) ^ i := by
+            rw [hc, one_pow, mul_one]
+        _ = c ^ i := by rw [mul_pow, ← mul_assoc, h1, one_mul]
+    have hc2 : (((2 + (4 + i)).choose 2 : ℕ) : ZMod p) * 2 = (6 + i) * (5 + i) := by
+      have := congrArg (Nat.cast : ℕ → ZMod p) (choose_two_mul (4 + i))
+      rw [show 4 + i + 2 = 2 + (4 + i) by ring] at this
+      push_cast at this
+      linear_combination this
+    have hc3 : (((3 + (4 + i)).choose 3 : ℕ) : ZMod p) * 6 = (7 + i) * (6 + i) * (5 + i) := by
+      have := congrArg (Nat.cast : ℕ → ZMod p) (choose_three_mul (4 + i))
+      rw [show 4 + i + 3 = 3 + (4 + i) by ring] at this
+      push_cast at this
+      linear_combination this
+    have hsq : ((-1 : ZMod p) ^ i) ^ 2 = 1 := by
+      rw [← pow_mul, mul_comm, pow_mul]; simp
+    simp only [zero_add, show 1 + i = i + 1 by ring, show 2 + i = (i + 1) + 1 by ring,
+      show 3 + i = ((i + 1) + 1) + 1 by ring, Nat.factorial_succ]
+    push_cast
+    rw [hpow]
+    set F : ZMod p := (i ! : ZMod p)
+    set C2 : ZMod p := (((2 + (4 + i)).choose 2 : ℕ) : ZMod p)
+    set C3 : ZMod p := (((3 + (4 + i)).choose 3 : ℕ) : ZMod p)
+    set s : ZMod p := (-1) ^ i
+    have hs4 : (-1 : ZMod p) ^ (4 + i) = s := by rw [pow_add]; norm_num [s]
+    rw [hs4]
+    linear_combination (F * c ^ i * (6 * (36 - 300 - 60 * (i : ZMod p)) + 126 * (6 + i) * (5 + i) -
+        9 * (7 + i) * (6 + i) * (5 + i))) * hsq + 126 * s ^ 2 * F * c ^ i * hc2 -
+        9 * s ^ 2 * F * c ^ i * hc3 -
+        (108 * (i + 1) + 18 * (i + 2) * (i + 1) * (6 * c + 1) -
+          9 * (i + 3) * (i + 2) * (i + 1) * (36 * c ^ 2 + 6 * c + 1)) * F * c ^ i * hc
+  rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum,
+    ← Finset.mul_sum,
+    sum_factorial_shift, sum_factorial_shift, sum_factorial_shift, sum_factorial_shift, ← hK]
+  simp [Finset.sum_range_succ]
+  linear_combination (324 + 648 * c) * hc
+
+end FactorialSums
+
+/-! ### The sum `Σ` modulo `p ^ 2` -/
+
+section SigmaResidue
+
+variable {p : ℕ} [hp : Fact p.Prime]
+
+/-- `(p + 3)_4 = (p + 3)(p + 2)(p + 1) p`. -/
+theorem descFactorial_add_three_four (p : ℕ) :
+    (p + 3).descFactorial 4 = (p + 3) * (p + 2) * (p + 1) * p := by
+  rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.descFactorial_succ,
+    Nat.descFactorial_succ, Nat.descFactorial_zero]
+  rw [show p + 3 - 3 = p by omega, show p + 3 - 2 = p + 1 by omega, show p + 3 - 1 = p + 2 by omega,
+    Nat.sub_zero]
+  ring
+
+/-- **Theorem 6.1, core.** Let `A` be a commutative ring with a ring homomorphism
+`ρ : A → ZMod p`, `p ≥ 5` prime, and `u ∈ A` with `u (p + 1) = 1`. With
+`η_j = [w^j] H(p w)` (`Hgen p u`) and
+`Σ = Σ_{j ≤ p+3} (p+3)_j ((p+2)(p+3))^{p+3-j} η_j`, one has `Σ = p t` with
+`ρ t = 540 - 432 K_6(p)`. -/
+theorem sigma_residue {A : Type*} [CommRing A] (ρ : A →+* ZMod p) (hp5 : 5 ≤ p) (u : A)
+    (hu : u * ((p : A) + 1) = 1) :
+    ∃ t : A, ∑ j ∈ Finset.range (p + 4), ((p + 3).descFactorial j : A) *
+        (((p : A) + 2) * ((p : A) + 3)) ^ (p + 3 - j) * coeff j (Hgen (p : A) u) = p * t ∧
+      ρ t = 540 - 432 * kurepaSum 6 p := by
+  obtain ⟨h0, h1, h2, h3⟩ := coeff_Hgen_lt_four (p : A) u
+  have hρp : ρ (p : A) = 0 := by rw [map_natCast, ZMod.natCast_self]
+  have hρu : ρ u = 1 := by
+    have := congrArg ρ hu
+    simpa [hρp] using this
+  have hη : ∀ j, ρ (coeff j (Hgen (p : A) u)) = coeff j (Hgen (0 : ZMod p) 1) := by
+    intro j
+    rw [← coeff_map, map_Hgen, hρp, hρu]
+  set P : A := (p : A) with hP
+  set r : A := -6*P^5*u - 82*P^4*u - 454*P^3*u - 1294*P^2*u - 1980*P*u - 1080*u with hr
+  have hE : ∑ j ∈ Finset.range 4, ((p + 3).descFactorial j : A) *
+      ((P + 2) * (P + 3)) ^ (p + 3 - j) * coeff j (Hgen P u) =
+      ((P + 2) * (P + 3)) ^ (p - 1) * (P * (-432 + P * r)) := by
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    rw [h0, h1, h2, h3, show p + 3 - 0 = (p - 1) + 4 by omega,
+      show p + 3 - 1 = (p - 1) + 3 by omega,
+      show p + 3 - 2 = (p - 1) + 2 by omega, show p + 3 - 3 = (p - 1) + 1 by omega]
+    simp only [Nat.descFactorial_succ, Nat.descFactorial_zero, show p + 3 - 1 = p + 2 by omega,
+      show p + 3 - 2 = p + 1 by omega, Nat.sub_zero]
+    push_cast
+    rw [← hP]
+    linear_combination (((P + 2) * (P + 3)) ^ (p - 1) * (P^7 - 2*P^6*u + 20*P^6 - 22*P^5*u
+        + 160*P^5 -
+      98*P^4*u + 664*P^4 - 234*P^3*u + 1527*P^3 - 340*P^2*u + 1888*P^2 - 312*P*u + 636*P - 144*u +
+      144)) * hu
+  set g : ℕ → A := fun i => (P + 3) * (P + 2) * (P + 1) * ((p - 1).descFactorial i : A) *
+    ((P + 2) * (P + 3)) ^ (p - 1 - i) * coeff (4 + i) (Hgen P u) with hg
+  have hT : ∀ i, ((p + 3).descFactorial (4 + i) : A) * ((P + 2) * (P + 3)) ^ (p + 3 - (4 + i)) *
+      coeff (4 + i) (Hgen P u) = P * g i := by
+    intro i
+    have hd := Nat.descFactorial_mul_descFactorial (n := p + 3) (k := 4) (m := 4 + i) (by omega)
+    rw [show p + 3 - 4 = p - 1 by omega, show 4 + i - 4 = i by omega,
+      descFactorial_add_three_four] at hd
+    rw [← hd, show p + 3 - (4 + i) = p - 1 - i by omega, hg]
+    push_cast
+    ring
+  refine ⟨((P + 2) * (P + 3)) ^ (p - 1) * (-432 + P * r) + ∑ i ∈ Finset.range p, g i,
+    ?_, ?_⟩
+  · rw [show p + 4 = 4 + p by ring, Finset.sum_range_add, hE,
+      Finset.sum_congr rfl (fun i _ => hT i),
+      ← Finset.mul_sum]
+    ring
+  · have h6 : (6 : ZMod p) ≠ 0 := by
+      have h2' := zmod_natCast_ne_zero_of_lt (p := p) (m := 2) (by norm_num) (by omega)
+      have h3' := zmod_natCast_ne_zero_of_lt (p := p) (m := 3) (by norm_num) (by omega)
+      push_cast at h2' h3'
+      have := mul_ne_zero h2' h3'
+      norm_num at this
+      exact this
+    have hc6 : ρ ((P + 2) * (P + 3)) = 6 := by
+      simp only [map_mul, map_add, hρp, map_ofNat]; norm_num
+    rw [map_add, map_mul, map_pow, hc6, ZMod.pow_card_sub_one_eq_one h6, map_add, map_mul, hρp,
+      map_sum]
+    have hgi : ∀ i ∈ Finset.range p,
+        ρ (g i) = 6 * ((-1) ^ i * (i ! : ZMod p)) * 6 ^ (p - 1 - i) *
+        coeff (4 + i) (Hgen (0 : ZMod p) 1) := by
+      intro i hi
+      rw [hg]
+      simp only [map_mul, map_pow, map_add, hρp, map_ofNat, map_one, hc6, map_natCast, hη]
+      rw [descFactorial_pred_cast (Finset.mem_range.1 hi)]
+      norm_num
+    rw [Finset.sum_congr rfl hgi, sum_tail_residue hp5, map_neg, map_ofNat]
+    ring
+
+end SigmaResidue
+
+/-! ### From the definition to the sum `Σ` -/
+
+/-- `1 / (1 + a X)` in `ℚ⟦X⟧` is a geometric series. -/
+theorem inv_one_add_C_mul_X (a : ℚ) : (1 + C a * X)⁻¹ = geomSeries (-a) := by
+  rw [PowerSeries.inv_eq_iff_mul_eq_one (by simp)]
+  simpa using geomSeries_mul (-a)
+
+/-- `1 / (1 - 2 b X)` in `ℚ⟦X⟧` is a geometric series. -/
+theorem inv_one_sub_two_C_mul_X (b : ℚ) : (1 - 2 * (C b * X))⁻¹ = geomSeries (2 * b) := by
+  rw [PowerSeries.inv_eq_iff_mul_eq_one (by simp)]
+  have := geomSeries_mul (2 * b)
+  rw [map_mul, map_ofNat C 2] at this
+  linear_combination this
+
+/-- `H(z)` with the inverses written as geometric series. -/
+theorem ladderSeries_eq (n : ℕ) : ladderSeries n =
+    ladderH (n : ℚ⟦X⟧) (C (1 / ((n : ℚ) - 3)) * X)
+      (C (1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))) * X) (geomSeries (-(1 / ((n : ℚ) - 3))))
+      (geomSeries (2 * (1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))))) := by
+  simp only [ladderSeries, ladderH, inv_one_add_C_mul_X, inv_one_sub_two_C_mul_X]
+
+/-- Substituting `z = p w` for `n = p + 3`: `H(p w)` is the series `Hgen p (1 / (p + 1))`. -/
+theorem rescale_ladderSeries {p : ℕ} (hp : 1 ≤ p) :
+    rescale (p : ℚ) (ladderSeries (p + 3)) = Hgen (p : ℚ) (1 / ((p : ℚ) + 1)) := by
+  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (show p ≠ 0 by omega)
+  have hp1 : (p : ℚ) + 1 ≠ 0 := by positivity
+  rw [ladderSeries_eq, map_ladderH, Hgen]
+  push_cast
+  have e1 : (p : ℚ) + 3 - 3 = p := by ring
+  have e2 : (p : ℚ) + 3 - 2 = p + 1 := by ring
+  rw [e1, e2]
+  simp only [map_mul, rescale_X, rescale_C_eq, rescale_geomSeries, map_add, map_natCast, map_ofNat]
+  have h1 : C (1 / (p : ℚ)) * ((p : ℚ⟦X⟧) * X) = X := by
+    rw [← map_natCast C p, ← mul_assoc, ← map_mul, one_div_mul_cancel hp0, map_one, one_mul]
+  have h2 : C (1 / (((p : ℚ) + 1) * p)) * ((p : ℚ⟦X⟧) * X) =
+      C (1 / ((p : ℚ) + 1)) * X := by
+    rw [← map_natCast C p, ← mul_assoc, ← map_mul,
+      show 1 / (((p : ℚ) + 1) * p) * p = 1 / ((p : ℚ) + 1) by field_simp]
+  have h3 : -(1 / (p : ℚ)) * p = -1 := by field_simp
+  have h4 : 2 * (1 / (((p : ℚ) + 1) * p)) * p = 2 * (1 / ((p : ℚ) + 1)) := by field_simp
+  rw [h1, h2, h3, h4]
+
+/-- The first steps of the proof of Theorem 6.1: for `n = p + 3`,
+`g_n(-2) = (p+1)^{p+3} ((p-1)!)^{p+2} / (2 (p+3)^2) · Σ` with
+`Σ = Σ_{j ≤ p+3} (p+3)_j ((p+2)(p+3))^{p+3-j} η_j` and `η_j = [w^j] H(p w)`. -/
+theorem ladderTwo_eq_sum {p : ℕ} (hp : 1 ≤ p) :
+    ladderTwo (p + 3) =
+      ((p : ℚ) + 1) ^ (p + 3) * ((p - 1)! : ℚ) ^ (p + 2) / (2 * ((p : ℚ) + 3) ^ 2) *
+      ∑ j ∈ Finset.range (p + 4), ((p + 3).descFactorial j : ℚ) *
+        (((p : ℚ) + 2) * ((p : ℚ) + 3)) ^ (p + 3 - j) *
+          coeff j (Hgen (p : ℚ) (1 / ((p : ℚ) + 1))) := by
+  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (show p ≠ 0 by omega)
+  have hcoeff : ∀ j, coeff j (ladderSeries (p + 3)) =
+      coeff j (Hgen (p : ℚ) (1 / ((p : ℚ) + 1))) / (p : ℚ) ^ j := by
+    intro j
+    rw [← rescale_ladderSeries hp, coeff_rescale]
+    field_simp
+  rw [ladderTwo, ladderS, mul_comm (rescale _ _), coeff_mul,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => coeff i (ladderSeries (p + 3)) *
+      coeff j (rescale _ (exp ℚ))), Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hk : k ≤ p + 3 := by have := Finset.mem_range.1 hk; omega
+  rw [hcoeff, coeff_rescale, coeff_exp]
+  simp only [Algebra.algebraMap_self, RingHom.id_apply]
+  have hf := Nat.factorial_mul_descFactorial hk
+  have hfac : (p + 1)! = (p + 1) * p * (p - 1)! := by
+    rw [Nat.factorial_succ, show p = (p - 1) + 1 by omega, Nat.factorial_succ]
+    simp
+    ring
+  rw [show p + 3 - 2 = p + 1 by omega, show p + 3 - 4 = p - 1 by omega, hfac]
+  have hf' : ((p + 3)! : ℚ) = ((p + 3 - k)! : ℚ) * ((p + 3).descFactorial k : ℚ) := by
+    exact_mod_cast hf.symm
+  have hpow : (p : ℚ) ^ (p + 3) = (p : ℚ) ^ k * (p : ℚ) ^ (p + 3 - k) := by
+    rw [← pow_add, Nat.add_sub_cancel' hk]
+  have hF : ((p + 3 - k)! : ℚ) ≠ 0 := by positivity
+  have hF2 : ((p - 1)! : ℚ) ≠ 0 := by positivity
+  rw [hf']
+  push_cast
+  rw [div_pow, mul_pow, mul_pow, hpow, show (p : ℚ) + 3 - 1 = p + 2 by ring,
+    show (p : ℚ) + 3 - 3 = p by ring]
+  field_simp
+  ring
+
+/-! ### Theorem 6.1 -/
+
+section MainTheorem
+
+variable {p : ℕ} [hp : Fact p.Prime]
+
+/-- A `p`-adic integer with nonzero residue is a unit. -/
+theorem padicInt_isUnit_of_toZMod_ne_zero {z : ℤ_[p]} (h : PadicInt.toZMod z ≠ 0) :
+    IsUnit z := by
+  rw [← IsLocalRing.notMem_maximalIdeal, ← PadicInt.ker_toZMod, RingHom.mem_ker]
+  exact h
+
+/-- The coefficients `η_j = [w^j] H(p w)` of the rational series, viewed in `ℚ_[p]`, are the
+coefficients of the series over `ℤ_[p]` (with `u = 1/(p+1)` in `ℤ_[p]`). -/
+theorem coe_coeff_Hgen {u : ℤ_[p]} (hu : u * ((p : ℤ_[p]) + 1) = 1) (j : ℕ) :
+    ((coeff j (Hgen (p : ℚ) (1 / ((p : ℚ) + 1))) : ℚ) : ℚ_[p]) =
+      ((coeff j (Hgen (p : ℤ_[p]) u) : ℤ_[p]) : ℚ_[p]) := by
+  have e1 := coeff_map (Rat.castHom ℚ_[p]) j (Hgen (p : ℚ) (1 / ((p : ℚ) + 1)))
+  have e2 := coeff_map (PadicInt.Coe.ringHom (p := p)) j (Hgen (p : ℤ_[p]) u)
+  rw [map_Hgen] at e1 e2
+  have hu' : PadicInt.Coe.ringHom (p := p) u = 1 / ((p : ℚ_[p]) + 1) := by
+    have := congrArg (PadicInt.Coe.ringHom (p := p)) hu
+    rw [map_mul, map_add, map_natCast, map_one] at this
+    exact eq_one_div_of_mul_eq_one_left this
+  rw [hu', map_natCast] at e2
+  calc ((coeff j (Hgen (p : ℚ) (1 / ((p : ℚ) + 1))) : ℚ) : ℚ_[p])
+      = Rat.castHom ℚ_[p] (coeff j (Hgen (p : ℚ) (1 / ((p : ℚ) + 1)))) := rfl
+    _ = coeff j (Hgen (p : ℚ_[p]) (1 / ((p : ℚ_[p]) + 1))) := by
+      rw [← e1, map_natCast, map_div₀, map_one, map_add, map_natCast, map_one]
+    _ = _ := e2
+
+/-- **Theorem 6.1.** For every prime `p ≥ 5` and `n = p + 3`, the closed form
+`g_n(-2) = ladderTwo n` of Theorem 5.5 satisfies `g_n(-2) ≡ 6 p (4 K_6(p) - 5) (mod p ^ 2)`.
+
+Formulation: in `ℚ_[p]`, `g_n(-2) = p t` with `t` a `p`-adic integer whose residue modulo `p` is
+`6 (4 K_6(p) - 5)`. Equivalently, `g_n(-2) / p` is `p`-integral with that residue. -/
+theorem ladderTwo_add_three_modSq (hp5 : 5 ≤ p) :
+    ∃ t : ℤ_[p], ((ladderTwo (p + 3) : ℚ) : ℚ_[p]) = p * t ∧
+      PadicInt.toZMod t = 6 * (4 * kurepaSum 6 p - 5) := by
+  have hp1 : 1 ≤ p := by omega
+  have hU : IsUnit ((p : ℤ_[p]) + 1) := padicInt_isUnit_of_toZMod_ne_zero (by simp)
+  obtain ⟨u, hu⟩ := hU.exists_left_inv
+  have h18 : (18 : ZMod p) ≠ 0 := by
+    have h2' := zmod_natCast_ne_zero_of_lt (p := p) (m := 2) (by norm_num) (by omega)
+    have h3' := zmod_natCast_ne_zero_of_lt (p := p) (m := 3) (by norm_num) (by omega)
+    push_cast at h2' h3'
+    have := mul_ne_zero (mul_ne_zero h2' h3') h3'
+    norm_num at this
+    exact this
+  have hW : IsUnit (2 * ((p : ℤ_[p]) + 3) ^ 2) := padicInt_isUnit_of_toZMod_ne_zero (by
+    simp only [map_mul, map_pow, map_add, map_natCast, ZMod.natCast_self, map_ofNat]
+    norm_num
+    exact h18)
+  obtain ⟨w, hw⟩ := hW.exists_left_inv
+  obtain ⟨t, ht, htρ⟩ := sigma_residue (PadicInt.toZMod) hp5 u hu
+  refine ⟨((p : ℤ_[p]) + 1) ^ (p + 3) * ((p - 1)! : ℤ_[p]) ^ (p + 2) * w * t, ?_, ?_⟩
+  · rw [ladderTwo_eq_sum hp1]
+    have hκw : ((w : ℤ_[p]) : ℚ_[p]) * (2 * ((p : ℚ_[p]) + 3) ^ 2) = 1 := by
+      have := congrArg (fun z : ℤ_[p] => (z : ℚ_[p])) hw
+      push_cast at this
+      exact this
+    have hS := congrArg (PadicInt.Coe.ringHom (p := p)) ht
+    simp only [map_sum, map_mul, map_pow, map_add, map_natCast, map_ofNat] at hS
+    push_cast
+    simp only [coe_coeff_Hgen hu]
+    have hS' : ∑ j ∈ Finset.range (p + 4), ((p + 3).descFactorial j : ℚ_[p]) *
+        (((p : ℚ_[p]) + 2) * ((p : ℚ_[p]) + 3)) ^ (p + 3 - j) *
+        ((coeff j (Hgen (p : ℤ_[p]) u) : ℤ_[p]) : ℚ_[p]) = p * (t : ℚ_[p]) := hS
+    rw [hS', div_eq_mul_inv, ← eq_inv_of_mul_eq_one_left hκw]
+    ring
+  · have hodd : Odd (p + 2) := by
+      rcases hp.out.eq_two_or_odd' with h | h
+      · omega
+      · exact h.add_even even_two
+    have hw' : PadicInt.toZMod w * 18 = 1 := by
+      have := congrArg PadicInt.toZMod hw
+      simp only [map_mul, map_pow, map_add, map_natCast, ZMod.natCast_self, map_ofNat,
+        map_one] at this
+      linear_combination this
+    simp only [map_mul, map_pow, map_add, map_natCast, ZMod.natCast_self, zero_add, one_pow,
+      map_one,
+      ZMod.wilsons_lemma, hodd.neg_one_pow, htρ]
+    linear_combination (24 * kurepaSum 6 p - 30) * hw'
+
+/-- **Theorem 6.1**, rational form. For every prime `p ≥ 5`, write
+`g_{p+3}(-2) / p = a / b` in lowest terms (`a = num`, `b = den`). Then `p ∤ b` (so
+`g_{p+3}(-2) / p`
+is `p`-integral) and `a b⁻¹ ≡ 6 (4 K_6(p) - 5) (mod p)`. -/
+theorem ladderTwo_add_three_div_residue (hp5 : 5 ≤ p) :
+    ¬ p ∣ (ladderTwo (p + 3) / p).den ∧
+      ((ladderTwo (p + 3) / p).num : ZMod p) * ((ladderTwo (p + 3) / p).den : ZMod p)⁻¹ =
+        6 * (4 * kurepaSum 6 p - 5) := by
+  obtain ⟨t, ht, htρ⟩ := ladderTwo_add_three_modSq hp5
+  set q : ℚ := ladderTwo (p + 3) / p with hqdef
+  have hp0 : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast hp.out.ne_zero
+  have hq : ((q : ℚ) : ℚ_[p]) = (t : ℚ_[p]) := by
+    rw [hqdef, Rat.cast_div, ht, Rat.cast_natCast]
+    field_simp
+  have hnum : (q.den : ℤ_[p]) * t = (q.num : ℤ_[p]) := by
+    apply Subtype.ext
+    simp only [PadicInt.coe_mul, PadicInt.coe_natCast, PadicInt.coe_intCast]
+    rw [← hq]
+    exact_mod_cast Rat.den_mul_eq_num q
+  have hz := congrArg PadicInt.toZMod hnum
+  rw [map_mul, map_natCast, map_intCast, htρ] at hz
+  have hden : (q.den : ZMod p) ≠ 0 := by
+    intro h0
+    rw [h0, zero_mul, eq_comm, ZMod.intCast_zmod_eq_zero_iff_dvd] at hz
+    have h1 : p ∣ q.num.natAbs := Int.natCast_dvd.1 hz
+    have h2 : p ∣ q.den := (ZMod.natCast_eq_zero_iff _ _).1 h0
+    have := Nat.dvd_gcd h1 h2
+    rw [q.reduced] at this
+    exact hp.out.not_dvd_one this
+  refine ⟨fun h => hden ((ZMod.natCast_eq_zero_iff _ _).2 h), ?_⟩
+  rw [← hz]
+  field_simp
+
+end MainTheorem
+
+/-! ### The values `g_4(-2) = 24` and `g_5(-2) = 23976` -/
+
+section SmallValues
+
+/-- Series that agree modulo `X^m` have the same coefficients below `m`. -/
+theorem coeff_eq_of_mk_eq {A : Type*} [CommRing A] {m : ℕ} {f g : A⟦X⟧}
+    (h : Ideal.Quotient.mk (Ideal.span {(X : A⟦X⟧) ^ m}) f =
+      Ideal.Quotient.mk (Ideal.span {(X : A⟦X⟧) ^ m}) g) {j : ℕ} (hj : j < m) :
+    coeff j f = coeff j g := by
+  rw [Ideal.Quotient.eq, Ideal.mem_span_singleton] at h
+  obtain ⟨r, hr⟩ := h
+  have := congrArg (coeff j) hr
+  rw [map_sub, coeff_X_pow_mul', ite_eq_right_iff.2 (fun h => absurd h (by omega))] at this
+  exact sub_eq_zero.1 this
+
+/-- Modulo `X^m` the geometric series is its truncation. -/
+theorem mk_geomSeries {A : Type*} [CommRing A] (a : A) (m : ℕ) :
+    Ideal.Quotient.mk (Ideal.span {(X : A⟦X⟧) ^ m}) (geomSeries a) =
+      Ideal.Quotient.mk (Ideal.span {(X : A⟦X⟧) ^ m})
+        (∑ k ∈ Finset.range m, (C a * X) ^ k) := by
+  rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
+  refine ⟨C a ^ m * geomSeries a, ?_⟩
+  have hG := geomSeries_mul a
+  have hS := geom_sum_mul (C a * X) m
+  linear_combination geomSeries a * hS + (∑ k ∈ Finset.range m, (C a * X) ^ k) * hG
+
+/-- `H(s w)` for arbitrary `n` and `s`. -/
+theorem rescale_ladderSeries_gen (n : ℕ) (s : ℚ) : rescale s (ladderSeries n) =
+    ladderH (n : ℚ⟦X⟧) (C (1 / ((n : ℚ) - 3) * s) * X)
+      (C (1 / (((n : ℚ) - 2) * ((n : ℚ) - 3)) * s) * X)
+      (geomSeries (-(1 / ((n : ℚ) - 3)) * s))
+      (geomSeries (2 * (1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))) * s)) := by
+  rw [ladderSeries_eq, map_ladderH]
+  simp only [map_mul, rescale_X, rescale_C_eq, rescale_geomSeries, map_natCast]
+  rw [← mul_assoc, ← map_mul, ← mul_assoc, ← map_mul]
+
+/-- `H(2 w)` for `n = 4` modulo `w^5`. -/
+theorem ladderH_four_trunc {B : Type*} [CommRing B] (x : B) (hx : x ^ 5 = 0) :
+    ladderH 4 (2 * x) x (1 - 2 * x + 4 * x ^ 2 - 8 * x ^ 3 + 16 * x ^ 4)
+      (1 + 2 * x + 4 * x ^ 2 + 8 * x ^ 3 + 16 * x ^ 4) =
+      1 - 16 * x + 120 * x ^ 2 - 560 * x ^ 3 + 1952 * x ^ 4 := by
+  simp only [ladderH, ladderD]
+  linear_combination (-17179869184*x^29 + 51539607552*x^28 - 94489280512*x^27 + 133143986176*x^26
+      - 157840048128*x^25 + 163208757248*x^24 - 150860726272*x^23 + 126567317504*x^22
+      - 97442070528*x^21 + 69155684352*x^20 - 45449478144*x^19 + 27749515264*x^18 - 15762194432*x^17
+      + 8323596288*x^16 - 4088397824*x^15 + 1868562432*x^14 - 794296320*x^13 + 312606720*x^12
+      - 113180672*x^11 + 37617664*x^10 - 11288576*x^9 + 2826240*x^8 - 389120*x^7 - 139264*x^6
+      + 175104*x^5 - 123392*x^4 + 70912*x^3 - 34432*x^2 + 14720*x - 5728) * hx
+
+/-- `H(6 w)` for `n = 5` modulo `w^6`. -/
+theorem ladderH_five_trunc {B : Type*} [CommRing B] (x : B) (hx : x ^ 6 = 0) :
+    ladderH 5 (3 * x) x (1 - 3 * x + 9 * x ^ 2 - 27 * x ^ 3 + 81 * x ^ 4 - 243 * x ^ 5)
+      (1 + 2 * x + 4 * x ^ 2 + 8 * x ^ 3 + 16 * x ^ 4 + 32 * x ^ 5) =
+      1 - 30 * x + 390 * x ^ 2 - 2880 * x ^ 3 + 15795 * x ^ 4 - 73710 * x ^ 5 := by
+  simp only [ladderH, ladderD]
+  linear_combination (4929033702345897060*x^35 - 13611522052979906400*x^34
+      + 19764245268775444185*x^33 - 20642694328978392915*x^32 + 17514804785844698955*x^31
+      - 12866353007793556005*x^30 + 8474484122588822310*x^29 - 5095337988044847330*x^28
+      + 2828843353980546795*x^27 - 1462945119843544785*x^26 + 709788773655267210*x^25
+      - 324602696596796280*x^24 + 140280281466707070*x^23 - 57418923187451205*x^22
+      + 22301024609509020*x^21 - 8227797207560820*x^20 + 2884101536555730*x^19
+      - 960409983933090*x^18 + 304207195731345*x^17 - 91780929629055*x^16 + 26441112195900*x^15
+      - 7259263967610*x^14 + 1882689691410*x^13 - 460773845730*x^12 + 104925161430*x^11
+      - 20910096510*x^10 + 2742874195*x^9 + 398517605*x^8 - 502263990*x^7 + 259731360*x^6
+      - 109340550*x^5 + 41055480*x^4 - 14047980*x^3 + 4331590*x^2 - 1202850*x + 310311) * hx
+
+/-- The coefficients `h_0, …, h_4` of `H(z)` for `n = 4`. -/
+theorem coeff_ladderSeries_four {j : ℕ} (hj : j < 5) :
+    coeff j (ladderSeries 4) = coeff j (C 1 * X ^ 0 + C (-16) * X ^ 1 + C 120 * X ^ 2 +
+      C (-560) * X ^ 3 + C (1952 : ℚ) * X ^ 4) / 2 ^ j := by
+  have hr : rescale (2 : ℚ) (ladderSeries 4) =
+      ladderH 4 (2 * X) X (geomSeries (-2)) (geomSeries 2) := by
+    rw [rescale_ladderSeries_gen]
+    norm_num [map_ofNat C 2]
+  set π := Ideal.Quotient.mk (Ideal.span {(X : ℚ⟦X⟧) ^ 5})
+  have hx : π X ^ 5 = 0 := by
+    rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
+    exact Ideal.mem_span_singleton_self _
+  have hq : π (rescale (2 : ℚ) (ladderSeries 4)) =
+      π (C 1 * X ^ 0 + C (-16) * X ^ 1 + C 120 * X ^ 2 +
+      C (-560) * X ^ 3 + C (1952 : ℚ) * X ^ 4) := by
+    rw [hr, map_ladderH, mk_geomSeries, mk_geomSeries]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, map_add, map_mul, map_pow, map_neg,
+      map_ofNat, map_one, map_neg, zero_add, pow_zero]
+    convert ladderH_four_trunc (π X) hx using 2 <;> ring
+  have := coeff_eq_of_mk_eq hq hj
+  rw [coeff_rescale] at this
+  rw [← this]
+  field_simp
+
+/-- Sanity check of the closed form: `g_4(-2) = 24`. -/
+theorem ladderTwo_four : ladderTwo 4 = 24 := by
+  rw [ladderTwo, ladderS, mul_comm (rescale _ _), coeff_mul,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => coeff i (ladderSeries 4) *
+      coeff j (rescale _ (exp ℚ)))]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+  rw [coeff_ladderSeries_four (by norm_num), coeff_ladderSeries_four (by norm_num),
+    coeff_ladderSeries_four (by norm_num), coeff_ladderSeries_four (by norm_num),
+    coeff_ladderSeries_four (by norm_num)]
+  simp only [LinearMap.map_add, coeff_C_mul_X_pow, coeff_rescale, coeff_exp,
+    Algebra.algebraMap_self, RingHom.id_apply]
+  norm_num [Nat.factorial]
+
+/-- The coefficients `h_0, …, h_5` of `H(z)` for `n = 5`. -/
+theorem coeff_ladderSeries_five {j : ℕ} (hj : j < 6) :
+    coeff j (ladderSeries 5) = coeff j (C 1 * X ^ 0 + C (-30) * X ^ 1 + C 390 * X ^ 2 +
+      C (-2880) * X ^ 3 + C 15795 * X ^ 4 + C (-73710 : ℚ) * X ^ 5) / 6 ^ j := by
+  have hr : rescale (6 : ℚ) (ladderSeries 5) =
+      ladderH 5 (3 * X) X (geomSeries (-3)) (geomSeries 2) := by
+    rw [rescale_ladderSeries_gen]
+    norm_num [map_ofNat C 3]
+  set π := Ideal.Quotient.mk (Ideal.span {(X : ℚ⟦X⟧) ^ 6})
+  have hx : π X ^ 6 = 0 := by
+    rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
+    exact Ideal.mem_span_singleton_self _
+  have hq : π (rescale (6 : ℚ) (ladderSeries 5)) =
+      π (C 1 * X ^ 0 + C (-30) * X ^ 1 + C 390 * X ^ 2 +
+      C (-2880) * X ^ 3 + C 15795 * X ^ 4 + C (-73710 : ℚ) * X ^ 5) := by
+    rw [hr, map_ladderH, mk_geomSeries, mk_geomSeries]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, map_add, map_mul, map_pow, map_neg,
+      map_ofNat, map_one, map_neg, zero_add, pow_zero]
+    convert ladderH_five_trunc (π X) hx using 2 <;> ring
+  have := coeff_eq_of_mk_eq hq hj
+  rw [coeff_rescale] at this
+  rw [← this]
+  field_simp
+
+/-- Sanity check of the closed form: `g_5(-2) = 23976`. -/
+theorem ladderTwo_five : ladderTwo 5 = 23976 := by
+  rw [ladderTwo, ladderS, mul_comm (rescale _ _), coeff_mul,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => coeff i (ladderSeries 5) *
+      coeff j (rescale _ (exp ℚ)))]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+  rw [coeff_ladderSeries_five (by norm_num), coeff_ladderSeries_five (by norm_num),
+    coeff_ladderSeries_five (by norm_num), coeff_ladderSeries_five (by norm_num),
+    coeff_ladderSeries_five (by norm_num), coeff_ladderSeries_five (by norm_num)]
+  simp only [LinearMap.map_add, coeff_C_mul_X_pow, coeff_rescale, coeff_exp,
+    Algebra.algebraMap_self, RingHom.id_apply]
+  norm_num [Nat.factorial]
+
+end SmallValues
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.SecondDigit -/
+
+
+/- Begin AlonTarsiOrders.ClassificationSeries -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The two forms of the generating function of Theorem 5.5
+
+Theorem 5.5 of the paper writes `S_n = n! [z^n] e^{n(n-1) z/(n-3)} (1-2y)/(1+x)^3 𝒟'(z)` with
+`𝒟' = (1 + m + h + p)^2 + J`, where (in the notation of the paper `m = M`, `h = M'`, `p = C`)
+`m = -n x + (n-1) y`, `h = -x y/(1+x)`, `p = 2 y^2/((1+x)(1-2y))`,
+`J = x - y^2/((1+x)^2 (1-2y)^2) - x^2/(1+x)`,
+and `x = α z`, `y = β z`, `α = 1/(n-3)`, `β = 1/((n-2)(n-3))` (`leibnizD`, `leibnizSeries`). This is the form
+produced by the Leibniz expansion (see `AlonTarsiOrders.Classification`). The definitions `AlonTarsiOrders.ladderD`,
+`AlonTarsiOrders.ladderSeries` and `AlonTarsiOrders.ladderS` of `SecondDigit`, on which `TheoremFiveSix` and the
+reduction modulo `p ^ 2` are built, use an equivalent form `(1-2y)/(1+x) 𝒟(z)` with the bounded part
+`𝒟 = (1 + M + G₁ + G₂)^2 + n y + 2 (H₁ + H₂) + T₁ + T₂ + T₃ + T₄` (here `M = -n x`), which does not appear in the
+paper. This file proves that the two series agree (`ladderSeries_eq_leibnizSeries`, `𝒟 = 𝒟' / (1+x)^2`), using
+`x = (n-2) y`.
+
+## Meaning of the terms of `𝒟'`
+
+Free structures (the factor `e^{n(n-1)z/(n-3)} (1-2y)/(1+x)^3`): isolated vertices fixed by `π`, cycles of `π` used
+entirely by `σ`, entirely by `τ`, or consisting of common arcs, and cycles of common arcs on vertices fixed by `π`.
+Special structures: `m` a mark of one layer on an isolated vertex, `h` a mark of one layer on a cycle of `π` used by
+the other layer, `p` a cycle of `π` used by one layer whose common arcs form one block (a path of the other layer),
+and `J` the structures carrying both layers' path or mark: both marks on one isolated vertex (`x`), a cycle of `π`
+with one run of each layer (`-y^2/((1+x)^2(1-2y)^2)`), a path of common arcs on vertices fixed by `π`
+(`-x^2/(1+x)`).
+-/
+
+namespace AlonTarsiOrders
+
+open PowerSeries
+
+section Generic
+
+variable {A : Type*} [CommRing A]
+
+/-- The bounded part `𝒟' = (1 + m + h + p)^2 + J` of the Leibniz route, as a polynomial in `n`, `x`, `y` and the
+inverses `i₁ = 1/(1+x)`, `i₂ = 1/(1-2y)`. -/
+def leibnizD (n x y i₁ i₂ : A) : A :=
+  let m := -n * x + (n - 1) * y
+  let h := -x * y * i₁
+  let p := 2 * y ^ 2 * i₂ * i₁
+  let J := x - y ^ 2 * i₁ ^ 2 * i₂ ^ 2 - x ^ 2 * i₁
+  (1 + m + h + p) ^ 2 + J
+
+/-- Ring homomorphisms commute with `ladderD`. -/
+theorem map_ladderD {B : Type*} [CommRing B] (f : A →+* B) (n x y i₁ i₂ : A) :
+    f (ladderD n x y i₁ i₂) = ladderD (f n) (f x) (f y) (f i₁) (f i₂) := by
+  simp [ladderD, map_ofNat f 2]
+
+/-- Ring homomorphisms commute with `leibnizD`. -/
+theorem map_leibnizD {B : Type*} [CommRing B] (f : A →+* B) (n x y i₁ i₂ : A) :
+    f (leibnizD n x y i₁ i₂) = leibnizD (f n) (f x) (f y) (f i₁) (f i₂) := by
+  simp [leibnizD, map_ofNat f 2]
+
+end Generic
+
+/-- The identity `𝒟 = 𝒟' / (1+x)^2` in a field, for `x = (n-2) y`. -/
+theorem ladderD_eq_leibnizD_field {K : Type*} [Field K] (n y : K) (h₁ : 1 + (n - 2) * y ≠ 0)
+    (h₂ : 1 - 2 * y ≠ 0) :
+    ladderD n ((n - 2) * y) y (1 + (n - 2) * y)⁻¹ (1 - 2 * y)⁻¹ =
+      ((1 + (n - 2) * y)⁻¹) ^ 2 * leibnizD n ((n - 2) * y) y (1 + (n - 2) * y)⁻¹ (1 - 2 * y)⁻¹ := by
+  simp only [ladderD, leibnizD]
+  field_simp
+  ring
+
+/-- The series `(1-2y)/(1+x)^3 · 𝒟'` of the Leibniz route over `ℚ`. -/
+noncomputable def leibnizSeries (n : ℕ) : ℚ⟦X⟧ :=
+  let α : ℚ := 1 / ((n : ℚ) - 3)
+  let β : ℚ := 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))
+  let x : ℚ⟦X⟧ := C α * X
+  let y : ℚ⟦X⟧ := C β * X
+  (1 - 2 * y) * (1 + x)⁻¹ ^ 3 * leibnizD (n : ℚ⟦X⟧) x y (1 + x)⁻¹ (1 - 2 * y)⁻¹
+
+/-- The two forms of the series of Theorem 5.5 agree: `(1-2y)/(1+x) 𝒟 = (1-2y)/(1+x)^3 𝒟'` for `n ≥ 4`. -/
+theorem ladderSeries_eq_leibnizSeries {n : ℕ} (hn : 4 ≤ n) : ladderSeries n = leibnizSeries n := by
+  have hn' : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  have h2 : (n : ℚ) - 2 ≠ 0 := by intro h; linarith
+  have h3 : (n : ℚ) - 3 ≠ 0 := by intro h; linarith
+  set β : ℚ := 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3)) with hβ
+  set y : ℚ⟦X⟧ := C β * X with hy
+  have hα : C (1 / ((n : ℚ) - 3)) * X = ((n : ℚ⟦X⟧) - 2) * y := by
+    have : (1 / ((n : ℚ) - 3)) = ((n : ℚ) - 2) * β := by
+      rw [hβ]; field_simp
+    rw [this, hy, map_mul, ← map_natCast (C (R := ℚ)) n, ← map_ofNat (C (R := ℚ)) 2, ← map_sub]
+    ring
+  simp only [ladderSeries, leibnizSeries]
+  rw [hα]
+  set N : ℚ⟦X⟧ := (n : ℚ⟦X⟧) with hN
+  have hcs : constantCoeff (1 + (N - 2) * y) ≠ 0 := by simp [hy, hN]
+  have hct : constantCoeff (1 - 2 * y) ≠ 0 := by simp [hy]
+  have hs := PowerSeries.mul_inv_cancel _ hcs
+  have ht := PowerSeries.mul_inv_cancel _ hct
+  apply IsFractionRing.injective ℚ⟦X⟧ (FractionRing ℚ⟦X⟧)
+  set φ := algebraMap ℚ⟦X⟧ (FractionRing ℚ⟦X⟧) with hφ
+  have hinj := IsFractionRing.injective ℚ⟦X⟧ (FractionRing ℚ⟦X⟧)
+  have hs0 : φ (1 + (N - 2) * y) ≠ 0 := fun h => by
+    have := congrArg constantCoeff (hinj (h.trans (map_zero φ).symm)); simp [hy, hN] at this
+  have ht0 : φ (1 - 2 * y) ≠ 0 := fun h => by
+    have := congrArg constantCoeff (hinj (h.trans (map_zero φ).symm)); simp [hy] at this
+  have hsi : φ (1 + (N - 2) * y)⁻¹ = (φ (1 + (N - 2) * y))⁻¹ :=
+    eq_inv_of_mul_eq_one_right (by rw [← map_mul, hs, map_one])
+  have hti : φ (1 - 2 * y)⁻¹ = (φ (1 - 2 * y))⁻¹ :=
+    eq_inv_of_mul_eq_one_right (by rw [← map_mul, ht, map_one])
+  rw [map_mul, map_mul, map_mul, map_mul, map_pow, map_ladderD, map_leibnizD, hsi, hti]
+  have e1 : φ (1 + (N - 2) * y) = 1 + (φ N - 2) * φ y := by simp [map_ofNat φ 2]
+  have e2 : φ (1 - 2 * y) = 1 - 2 * φ y := by simp [map_ofNat φ 2]
+  have e3 : φ ((N - 2) * y) = (φ N - 2) * φ y := by simp [map_ofNat φ 2]
+  rw [e1, e2, e3]
+  rw [e1] at hs0
+  rw [e2] at ht0
+  rw [ladderD_eq_leibnizD_field _ _ hs0 ht0]
+  ring
+
+/-- `S_n` of Theorem 5.5 in the form stated in the paper:
+`S_n = n! [z^n] e^{n(n-1) z/(n-3)} (1-2y)/(1+x)^3 𝒟'(z)` for `n ≥ 4`. -/
+theorem ladderS_eq_leibniz {n : ℕ} (hn : 4 ≤ n) :
+    ladderS n = (n.factorial : ℚ) *
+      coeff n (rescale ((n : ℚ) * ((n : ℚ) - 1) / ((n : ℚ) - 3)) (exp ℚ) * leibnizSeries n) := by
+  rw [ladderS, ladderSeries_eq_leibnizSeries hn]
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationSeries -/
+
+
+/- Begin AlonTarsiOrders.ClassificationEGF -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Exponential generating functions for weighted permutation sums
+
+Generic exponential-generating-function tools for the proof of Theorem 5.5 of the paper
+(Section 5.4).
+
+For a commutative ring `A` and a cycle weight `w : ℕ → A`, the weight of a permutation is the
+product of `w l` over its cycles of length `l`, fixed points counting as cycles of length `1`
+(`permWeight`), and `permSum w N` is the sum of these weights over all permutations of `Fin N`.
+
+## Main results
+
+* `permSum_succ`: splitting off the cycle through a distinguished point,
+  `permSum w (N + 1) = ∑ k ≤ N, N.descFactorial k * w (k + 1) * permSum w (N - k)`.
+* `derivative_egf_permSum`, `constantCoeff_egf_permSum`: the exponential formula in
+  differential form, `F' = (∑ w (k + 1) X ^ k) * F` and `F (0) = 1` for `F = egf (permSum w)`.
+* `sum_perm_eq_permSum`: transport of the weighted sum along `V ≃ Fin N`.
+* `eq_of_derivative_eq_mul`: uniqueness for the linear differential equation `F' = G * F`.
+* `egf_mul`, `sum_powerset_eq_coeff_egf_mul`, `egf_sum_powerset`: products of exponential
+  generating functions are binomial (subset) convolutions.
+* `egf_pow`, `sum_support_eq_univ_one`, `sum_support_eq_univ_neg_one_pow`: the exponential
+  generating function of `c ^ N`, and the (signed) counts of fixed-point-free permutations.
+
+## Method
+
+The recursion is proved through `Equiv.Perm.decomposeFin`, which inserts the new point `0` in
+front of a point `p` of a permutation of `Fin N` (`insert_point`): this lengthens the cycle
+through `p` by one. To keep track of the lengthened cycle, one sums over permutations with a
+marked point whose cycle carries a second weight `v` (`markedWeight`, `markedSum`); the marked
+sum satisfies a first-order recursion in `N` (`markedSum_succ`), solved in `markedSum_eq`.
+-/
+
+open Finset Equiv PowerSeries
+
+namespace AlonTarsiOrders
+
+namespace ClassificationEGF
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- The length of the cycle of `σ` through `x` (equal to `1` if `x` is a fixed point). -/
+def cycleLen (σ : Perm α) (x : α) : ℕ := #{y | σ.SameCycle x y}
+
+/-- A fixed point lies on a cycle of length `1`. -/
+theorem cycleLen_of_fixed {σ : Perm α} {x : α} (h : σ x = x) : cycleLen σ x = 1 := by
+  rw [cycleLen, Finset.card_eq_one]
+  refine ⟨x, ?_⟩
+  ext y
+  simp only [mem_filter, mem_univ, true_and, mem_singleton]
+  exact ⟨fun hy => (hy.eq_of_left h).symm, fun hy => hy ▸ Perm.SameCycle.refl _ _⟩
+
+/-- For a moved point, the cycle length is the size of the support of its cycle. -/
+theorem cycleLen_of_not_fixed {σ : Perm α} {x : α} (h : σ x ≠ x) :
+    cycleLen σ x = #(σ.cycleOf x).support := by
+  rw [cycleLen]
+  congr 1
+  ext y
+  simp only [mem_filter, mem_univ, true_and]
+  rw [Perm.mem_support_cycleOf_iff, and_iff_left (Perm.mem_support.2 h)]
+
+/-- Cycle lengths are invariant under conjugation. -/
+theorem cycleLen_conj (σ τ : Perm α) (x : α) :
+    cycleLen (τ * σ * τ⁻¹) (τ x) = cycleLen σ x := by
+  rw [cycleLen, cycleLen]
+  refine Finset.card_bij (fun y _ => τ⁻¹ y) ?_ ?_ ?_
+  · intro y hy
+    simp only [mem_filter, mem_univ, true_and, Perm.sameCycle_conj] at hy ⊢
+    simpa using hy
+  · intro a _ b _ h
+    simpa using h
+  · intro y hy
+    refine ⟨τ y, ?_, by simp⟩
+    simp only [mem_filter, mem_univ, true_and, Perm.sameCycle_conj] at hy ⊢
+    simpa using hy
+
+/-- The length of the cycle through `x` is a part of the cycle partition of `σ`. -/
+theorem cycleLen_mem_parts (σ : Perm α) (x : α) : cycleLen σ x ∈ σ.partition.parts := by
+  rw [Perm.parts_partition]
+  by_cases h : σ x = x
+  · rw [cycleLen_of_fixed h]
+    refine Multiset.mem_add.2 (Or.inr (Multiset.mem_replicate.2 ⟨?_, rfl⟩))
+    have : #σ.support < Fintype.card α :=
+      Finset.card_lt_univ_of_notMem (Perm.notMem_support.2 h)
+    omega
+  · rw [cycleLen_of_not_fixed h, Perm.cycleType_def]
+    exact Multiset.mem_add.2 (Or.inl (Multiset.mem_map.2
+      ⟨σ.cycleOf x, Perm.cycleOf_mem_cycleFactorsFinset_iff.2 (Perm.mem_support.2 h), rfl⟩))
+
+variable {A : Type*} [CommRing A]
+
+/-- The weight of a permutation: the product of `w l` over its cycles of length `l`, where fixed
+points count as cycles of length `1`. -/
+def permWeight (w : ℕ → A) (σ : Perm α) : A :=
+  (σ.cycleType.map w).prod * w 1 ^ (Fintype.card α - #σ.support)
+
+/-- The weight is the product of `w` over the cycle partition. -/
+theorem permWeight_eq_prod_parts (w : ℕ → A) (σ : Perm α) :
+    permWeight w σ = (σ.partition.parts.map w).prod := by
+  rw [permWeight, Perm.parts_partition, Multiset.map_add, Multiset.prod_add,
+    Multiset.map_replicate, Multiset.prod_replicate]
+
+/-- The weight of a permutation with a marked point `x`: the cycle through `x` gets the weight
+`v`, all other cycles the weight `w`. -/
+def markedWeight (w v : ℕ → A) (σ : Perm α) (x : α) : A :=
+  v (cycleLen σ x) * ((σ.partition.parts.erase (cycleLen σ x)).map w).prod
+
+/-- Marking a point with the same weight `v = w` gives back the weight. -/
+theorem permWeight_eq_markedWeight (w : ℕ → A) (σ : Perm α) (x : α) :
+    permWeight w σ = markedWeight w w σ x := by
+  rw [permWeight_eq_prod_parts, markedWeight, ← Multiset.prod_cons, ← Multiset.map_cons,
+    Multiset.cons_erase (cycleLen_mem_parts σ x)]
+
+/-- The marked sum does not depend on the marked point. -/
+theorem sum_markedWeight_eq (w v : ℕ → A) (x y : α) :
+    ∑ σ : Perm α, markedWeight w v σ x = ∑ σ : Perm α, markedWeight w v σ y := by
+  refine Fintype.sum_equiv (MulAut.conj (swap x y)).toEquiv _ _ fun σ => ?_
+  have hpart : (swap x y * σ * (swap x y)⁻¹).partition = σ.partition :=
+    ((Perm.partition_eq_of_isConj).1 (isConj_iff.2 ⟨swap x y, rfl⟩)).symm
+  have hlen : cycleLen (swap x y * σ * (swap x y)⁻¹) y = cycleLen σ x := by
+    have := cycleLen_conj σ (swap x y) x
+    rwa [swap_apply_left] at this
+  simp only [MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv, MulAut.conj_apply, markedWeight,
+    hpart, hlen]
+
+/-- Inserting a fixed point `a` of `σ` into the cycle through `p` (in front of `p`) by
+`swap a p * σ` lengthens that cycle by one. -/
+theorem insert_point {σ : Perm α} {a p : α} (ha : σ a = a) (hp : p ≠ a) :
+    cycleLen (swap a p * σ) a = cycleLen σ p + 1 ∧
+      1 ::ₘ cycleLen σ p ::ₘ (swap a p * σ).partition.parts =
+        (cycleLen σ p + 1) ::ₘ σ.partition.parts := by
+  have hπa : (swap a p * σ) a = p := by simp [ha]
+  by_cases hfix : σ p = p
+  · have hd : Perm.Disjoint (swap a p) σ := by
+      intro x
+      by_cases hx : x = a
+      · exact Or.inr (hx ▸ ha)
+      by_cases hx' : x = p
+      · exact Or.inr (hx' ▸ hfix)
+      exact Or.inl (swap_apply_of_ne_of_ne hx hx')
+    have hsw : (swap a p).IsCycle := Perm.isCycle_swap hp.symm
+    have hct : (swap a p * σ).cycleType = {2} + σ.cycleType := by
+      rw [hd.cycleType_mul, hsw.cycleType, Perm.card_support_swap hp.symm]
+    have hsupp : #(swap a p * σ).support = 2 + #σ.support := by
+      rw [hd.card_support_mul, Perm.card_support_swap hp.symm]
+    have hle : #(swap a p * σ).support ≤ Fintype.card α := Finset.card_le_univ _
+    have hlen : cycleLen (swap a p * σ) a = 2 := by
+      rw [cycleLen_of_not_fixed (by rw [hπa]; exact hp), hd.cycleOf_mul_distrib,
+        hsw.cycleOf_eq (by simpa using hp), (Perm.cycleOf_eq_one_iff σ).2 ha, mul_one,
+        Perm.card_support_swap hp.symm]
+    rw [cycleLen_of_fixed hfix, hlen]
+    refine ⟨rfl, ?_⟩
+    rw [Perm.parts_partition, Perm.parts_partition, hct, hsupp]
+    obtain ⟨m, hm⟩ : ∃ m, Fintype.card α - #σ.support = m + 2 :=
+      ⟨Fintype.card α - #σ.support - 2, by omega⟩
+    have hm' : Fintype.card α - (2 + #σ.support) = m := by omega
+    rw [hm, hm', Multiset.replicate_succ, Multiset.replicate_succ]
+    simp only [← Multiset.singleton_add]
+    abel
+  · set π := swap a p * σ with hπ
+    have hσpa : σ p ≠ a := fun h => hp (σ.injective (h.trans ha.symm))
+    have hπp : π p = σ p := by
+      rw [hπ, Perm.mul_apply, swap_apply_of_ne_of_ne hσpa hfix]
+    have haπ : a ∈ π.support := Perm.mem_support.2 (by rw [hπa]; exact hp)
+    set c := π.cycleOf a with hc
+    have hcyc : c.IsCycle := Perm.isCycle_cycleOf π (by rw [hπa]; exact hp)
+    have hca : c a = p := by rw [hc, Perm.cycleOf_apply_self, hπa]
+    have hcp : c p = σ p := by
+      rw [hc, ← hπa, Perm.SameCycle.cycleOf_apply (Perm.SameCycle.refl _ _).apply_right, hπa,
+        hπp]
+    have hg : (swap a p * c).IsCycle := by
+      have := hcyc.swap_mul (x := a) (by rw [hca]; exact hp) (by rw [hca, hcp]; exact hσpa)
+      rwa [hca] at this
+    have hgsupp : (swap a p * c).support = c.support \ {a} := by
+      have := Perm.support_swap_mul_eq c a (by rw [hca, hcp]; exact hσpa)
+      rwa [hca] at this
+    have hac : a ∈ c.support := Perm.mem_support.2 (by rw [hca]; exact hp)
+    have hpc : p ∈ c.support := Perm.mem_support.2 (by rw [hcp]; exact hfix)
+    set ρ := π * c⁻¹ with hρ
+    have hdρc : Perm.Disjoint ρ c :=
+      Perm.disjoint_mul_inv_of_mem_cycleFactorsFinset
+        (Perm.cycleOf_mem_cycleFactorsFinset_iff.2 haπ)
+    have hπρ : π = ρ * c := by rw [hρ, inv_mul_cancel_right]
+    have hρa : ρ a = a := (hdρc a).resolve_right (Perm.mem_support.1 hac)
+    have hρp : ρ p = p := (hdρc p).resolve_right (Perm.mem_support.1 hpc)
+    have hσρ : σ = ρ * (swap a p * c) := by
+      have h1 : σ = swap a p * π := by rw [hπ, ← mul_assoc, swap_mul_self, one_mul]
+      have h2 : swap a p * ρ = ρ * swap a p := by
+        rw [swap_mul_eq_mul_swap, Perm.inv_eq_iff_eq.2 hρa.symm,
+          Perm.inv_eq_iff_eq.2 hρp.symm]
+      rw [h1, hπρ, ← mul_assoc, h2, mul_assoc]
+    have hdρg : Perm.Disjoint ρ (swap a p * c) :=
+      hdρc.mono le_rfl (by rw [hgsupp]; exact Finset.sdiff_subset)
+    have hgcard : #(swap a p * c).support + 1 = #c.support := by
+      rw [hgsupp, Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.2 hac),
+        Finset.card_singleton]
+      have := Finset.card_pos.2 ⟨a, hac⟩
+      omega
+    have hlenσ : cycleLen σ p = #(swap a p * c).support := by
+      rw [cycleLen_of_not_fixed hfix]
+      conv_lhs => rw [hσρ]
+      rw [hdρg.cycleOf_mul_distrib, (Perm.cycleOf_eq_one_iff ρ).2 hρp, one_mul,
+        hg.cycleOf_eq]
+      rw [← Perm.mem_support, hgsupp]
+      simp [hpc, hp]
+    have hlenπ : cycleLen π a = #c.support := by
+      rw [cycleLen_of_not_fixed (Perm.mem_support.1 haπ)]
+    rw [hlenσ, hlenπ, ← hgcard]
+    refine ⟨rfl, ?_⟩
+    have hctσ : σ.cycleType = ρ.cycleType + {#(swap a p * c).support} := by
+      conv_lhs => rw [hσρ]
+      rw [hdρg.cycleType_mul, hg.cycleType]
+    have hctπ : π.cycleType = ρ.cycleType + {#c.support} := by
+      rw [hπρ, hdρc.cycleType_mul, hcyc.cycleType]
+    have hsσ : #σ.support = #ρ.support + #(swap a p * c).support := by
+      conv_lhs => rw [hσρ]
+      rw [hdρg.card_support_mul]
+    have hsπ : #π.support = #ρ.support + #c.support := by
+      rw [hπρ, hdρc.card_support_mul]
+    have hle : #π.support ≤ Fintype.card α := Finset.card_le_univ _
+    rw [Perm.parts_partition, Perm.parts_partition, hctσ, hctπ, hsσ, hsπ, ← hgcard]
+    obtain ⟨m, hm⟩ : ∃ m, Fintype.card α - (#ρ.support + #(swap a p * c).support) = m + 1 :=
+      ⟨Fintype.card α - (#ρ.support + #(swap a p * c).support) - 1, by omega⟩
+    have hm' : Fintype.card α - (#ρ.support + (#(swap a p * c).support + 1)) = m := by omega
+    rw [hm, hm', Multiset.replicate_succ]
+    simp only [← Multiset.singleton_add]
+    abel
+
+/-- Cycle lengths are invariant under `Equiv.Perm.extendDomain`. -/
+theorem cycleLen_extendDomain {β : Type*} [Fintype β] [DecidableEq β] {q : β → Prop}
+    [DecidablePred q] (f : α ≃ Subtype q) (g : Perm α) (x : α) :
+    cycleLen (g.extendDomain f) (f x) = cycleLen g x := by
+  rw [cycleLen, cycleLen]
+  symm
+  refine Finset.card_bij (fun y _ => (f y : β)) ?_ ?_ ?_
+  · intro y hy
+    simp only [mem_filter, mem_univ, true_and] at hy ⊢
+    exact Perm.sameCycle_extendDomain.2 hy
+  · intro a _ b _ h
+    exact f.injective (Subtype.ext h)
+  · intro b hb
+    simp only [mem_filter, mem_univ, true_and] at hb
+    by_cases hqb : q b
+    · refine ⟨f.symm ⟨b, hqb⟩, ?_, by simp⟩
+      simp only [mem_filter, mem_univ, true_and]
+      have hb' : (f (f.symm ⟨b, hqb⟩) : β) = b := by simp
+      rw [← hb'] at hb
+      exact Perm.sameCycle_extendDomain.1 hb
+    · have hfix : g.extendDomain f b = b := Perm.extendDomain_apply_not_subtype _ _ hqb
+      have := (hb.symm.eq_of_left hfix)
+      exact absurd (this ▸ (f x).2) hqb
+
+/-- `Equiv.Perm.decomposeFin.symm (0, σ)` is the extension of `σ` fixing `0`. -/
+theorem decomposeFin_symm_zero {N : ℕ} (σ : Perm (Fin N)) :
+    Perm.decomposeFin.symm (0, σ) = σ.extendDomain (finSuccAboveEquiv 0) := by
+  ext x
+  refine Fin.cases ?_ (fun i => ?_) x
+  · rw [Perm.decomposeFin_symm_apply_zero, Perm.extendDomain_apply_not_subtype]
+    simp
+  · have : i.succ = ((finSuccAboveEquiv (0 : Fin (N + 1)) i : Fin (N + 1))) := by
+      simp [finSuccAboveEquiv_apply]
+    rw [Perm.decomposeFin_symm_apply_succ, swap_self, refl_apply, this,
+      Perm.extendDomain_apply_image]
+    simp [finSuccAboveEquiv_apply]
+
+/-- `Equiv.Perm.decomposeFin.symm (p, σ)` inserts `0` in front of `p` into the extension of
+`σ`. -/
+theorem decomposeFin_symm_eq_swap_mul {N : ℕ} (p : Fin (N + 1)) (σ : Perm (Fin N)) :
+    Perm.decomposeFin.symm (p, σ) = swap 0 p * Perm.decomposeFin.symm (0, σ) := by
+  ext x
+  refine Fin.cases ?_ (fun i => ?_) x <;> simp
+
+/-- Extending by the fixed point `0` adds a part `1` to the cycle partition. -/
+theorem parts_decomposeFin_symm_zero {N : ℕ} (σ : Perm (Fin N)) :
+    (Perm.decomposeFin.symm (0, σ)).partition.parts = 1 ::ₘ σ.partition.parts := by
+  rw [decomposeFin_symm_zero, Perm.parts_partition, Perm.parts_partition,
+    Perm.cycleType_extendDomain, Perm.card_support_extend_domain, Fintype.card_fin,
+    Fintype.card_fin]
+  have : #σ.support ≤ N := (Finset.card_le_univ _).trans (Fintype.card_fin N).le
+  rw [show N + 1 - #σ.support = (N - #σ.support) + 1 by omega, Multiset.replicate_succ,
+    Multiset.add_cons]
+
+/-- Extending by the fixed point `0` keeps the cycle lengths of the old points. -/
+theorem cycleLen_decomposeFin_symm_zero_succ {N : ℕ} (σ : Perm (Fin N)) (i : Fin N) :
+    cycleLen (Perm.decomposeFin.symm (0, σ)) i.succ = cycleLen σ i := by
+  have : i.succ = ((finSuccAboveEquiv (0 : Fin (N + 1)) i : Fin (N + 1))) := by
+    simp [finSuccAboveEquiv_apply]
+  rw [decomposeFin_symm_zero, this, cycleLen_extendDomain]
+
+/-- The marked weight after inserting the new point `0` into the cycle through `i.succ`. -/
+theorem markedWeight_decomposeFin_symm_succ (w v : ℕ → A) {N : ℕ} (σ : Perm (Fin N))
+    (i : Fin N) :
+    markedWeight w v (Perm.decomposeFin.symm (i.succ, σ)) 0 =
+      markedWeight w (fun l => v (l + 1)) σ i := by
+  have h0 : Perm.decomposeFin.symm (0, σ) 0 = 0 := by simp
+  obtain ⟨hlen, hparts⟩ := insert_point h0 (Fin.succ_ne_zero i)
+  rw [← decomposeFin_symm_eq_swap_mul, cycleLen_decomposeFin_symm_zero_succ] at hlen hparts
+  rw [parts_decomposeFin_symm_zero, Multiset.cons_swap (cycleLen σ i + 1),
+    Multiset.cons_inj_right] at hparts
+  set L := cycleLen σ i
+  have h1 := congrArg (fun m => Multiset.erase m (L + 1)) hparts
+  simp only [Multiset.erase_cons_head] at h1
+  rw [Multiset.erase_cons_tail _ (by omega)] at h1
+  rw [markedWeight, markedWeight, hlen, ← h1, Multiset.erase_cons_head]
+
+/-- The marked weight when the new point `0` is a fixed point. -/
+theorem markedWeight_decomposeFin_symm_zero (w v : ℕ → A) {N : ℕ} (σ : Perm (Fin N)) :
+    markedWeight w v (Perm.decomposeFin.symm (0, σ)) 0 = v 1 * permWeight w σ := by
+  rw [markedWeight, cycleLen_of_fixed (by simp), parts_decomposeFin_symm_zero,
+    Multiset.erase_cons_head, permWeight_eq_prod_parts]
+
+/-- The weighted permutation sum `∑ π : Perm (Fin N), permWeight w π`. -/
+def permSum (w : ℕ → A) (N : ℕ) : A := ∑ π : Perm (Fin N), permWeight w π
+
+/-- The marked sum over permutations of `Fin (N + 1)`, with the point `0` marked. -/
+def markedSum (w v : ℕ → A) (N : ℕ) : A :=
+  ∑ π : Perm (Fin (N + 1)), markedWeight w v π 0
+
+/-- Recursion for the marked sum, by the position of the new point `0`. -/
+theorem markedSum_succ (w v : ℕ → A) (N : ℕ) :
+    markedSum w v N = v 1 * permSum w N +
+      N * markedSum w (fun l => v (l + 1)) (N - 1) := by
+  rw [markedSum, ← Perm.decomposeFin.symm.sum_comp, Fintype.sum_prod_type, Fin.sum_univ_succ]
+  simp only [markedWeight_decomposeFin_symm_zero, markedWeight_decomposeFin_symm_succ]
+  rw [← Finset.mul_sum, permSum]
+  congr 1
+  rcases N with _ | M
+  · simp
+  · rw [Finset.sum_congr rfl fun i _ => sum_markedWeight_eq w (fun l => v (l + 1)) i 0,
+      Finset.sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+    rfl
+
+/-- Closed form of the marked sum: the marked cycle has length `k + 1`. -/
+theorem markedSum_eq (w v : ℕ → A) (N : ℕ) :
+    markedSum w v N =
+      ∑ k ∈ range (N + 1), (N.descFactorial k : A) * v (k + 1) * permSum w (N - k) := by
+  induction N generalizing v with
+  | zero =>
+    rw [markedSum_succ]
+    simp
+  | succ M ih =>
+    rw [markedSum_succ, Nat.add_sub_cancel, ih, Finset.sum_range_succ' _ (M + 1), Finset.mul_sum]
+    simp only [Nat.succ_descFactorial_succ, Nat.descFactorial_zero, Nat.cast_mul, Nat.cast_one,
+      Nat.sub_zero, Nat.add_sub_add_right, zero_add]
+    rw [add_comm]
+    congr 1
+    · refine Finset.sum_congr rfl fun k _ => ?_
+      push_cast
+      ring_nf
+    · ring
+
+/-- The weighted sum on `N + 1` points is the marked sum with `v = w`. -/
+theorem permSum_succ_eq_markedSum (w : ℕ → A) (N : ℕ) : permSum w (N + 1) = markedSum w w N :=
+  Finset.sum_congr rfl fun σ _ => permWeight_eq_markedWeight w σ 0
+
+/-- **Recursion for weighted permutation sums.** Splitting off the cycle through a distinguished
+point, of length `k + 1`, gives
+`permSum w (N + 1) = ∑ k ≤ N, N.descFactorial k * w (k + 1) * permSum w (N - k)`. -/
+theorem permSum_succ (w : ℕ → A) (N : ℕ) :
+    permSum w (N + 1) =
+      ∑ k ∈ range (N + 1), (N.descFactorial k : A) * w (k + 1) * permSum w (N - k) := by
+  rw [permSum_succ_eq_markedSum, markedSum_eq]
+
+/-- The empty permutation has weight `1`. -/
+theorem permSum_zero (w : ℕ → A) : permSum w 0 = 1 := by
+  simp [permSum, permWeight]
+
+/-- The weight of a permutation of `Fin N` in the form used in the paper. -/
+theorem permWeight_fin (w : ℕ → A) {N : ℕ} (π : Perm (Fin N)) :
+    permWeight w π = (π.cycleType.map w).prod * w 1 ^ (N - #π.support) := by
+  rw [permWeight, Fintype.card_fin]
+
+/-- Cycle type and support size are invariant under relabelling by an equivalence. -/
+theorem cycleType_permCongr {β : Type*} [Fintype β] [DecidableEq β] (e : α ≃ β)
+    (π : Perm α) :
+    (e.permCongr π).cycleType = π.cycleType ∧ #(e.permCongr π).support = #π.support := by
+  let f : α ≃ {_b : β // True} := e.trans (Equiv.subtypeUnivEquiv fun _ => trivial).symm
+  have h : e.permCongr π = π.extendDomain f := by
+    ext x
+    rw [Perm.extendDomain_apply_subtype _ _ trivial]
+    simp [f, Equiv.permCongr_apply]
+  rw [h]
+  exact ⟨Perm.cycleType_extendDomain f, Perm.card_support_extend_domain f⟩
+
+/-- **Transport.** For a finite type `V` with an equivalence `V ≃ Fin N`, the weighted sum over
+the permutations of `V` equals `permSum w N` (cycle types are invariant under relabelling). -/
+theorem sum_perm_eq_permSum {V : Type*} [Fintype V] [DecidableEq V] {N : ℕ} (e : V ≃ Fin N)
+    (w : ℕ → A) :
+    ∑ π : Perm V, (π.cycleType.map w).prod * w 1 ^ (N - #π.support) = permSum w N := by
+  rw [permSum]
+  refine Fintype.sum_equiv e.permCongr _ _ fun π => ?_
+  obtain ⟨h1, h2⟩ := cycleType_permCongr e π
+  rw [permWeight_fin, h1, h2]
+
+section EGF
+
+variable [Algebra ℚ A]
+
+/-- The exponential generating function `∑ a N * X ^ N / N!` of a sequence `a : ℕ → A`. -/
+noncomputable def egf (a : ℕ → A) : A⟦X⟧ :=
+  PowerSeries.mk fun N => (N.factorial : ℚ)⁻¹ • a N
+
+/-- Coefficients of `egf a`. -/
+theorem coeff_egf (a : ℕ → A) (N : ℕ) : coeff N (egf a) = (N.factorial : ℚ)⁻¹ • a N :=
+  coeff_mk _ _
+
+/-- Multiplication by a natural number is scalar multiplication by its rational cast. -/
+theorem natCast_mul_eq_smul (n : ℕ) (x : A) : (n : A) * x = (n : ℚ) • x := by
+  rw [Nat.cast_smul_eq_nsmul, nsmul_eq_mul]
+
+/-- `N.descFactorial k / N! = 1 / (N - k)!`. -/
+theorem inv_factorial_smul_descFactorial {N k : ℕ} (hk : k ≤ N) (x : A) :
+    (N.factorial : ℚ)⁻¹ • ((N.descFactorial k : A) * x) =
+      ((N - k).factorial : ℚ)⁻¹ • x := by
+  rw [natCast_mul_eq_smul, smul_smul]
+  congr 1
+  have h := Nat.factorial_mul_descFactorial hk
+  have h1 : ((N - k).factorial : ℚ) ≠ 0 := by positivity
+  have h2 : (N.factorial : ℚ) ≠ 0 := by positivity
+  field_simp
+  rw [mul_comm]
+  exact_mod_cast h
+
+/-- **Exponential formula, differential form.** The exponential generating function `F` of
+`permSum w` satisfies `F' = (∑ w (k + 1) X ^ k) * F`. -/
+theorem derivative_egf_permSum (w : ℕ → A) :
+    d⁄dX (egf (permSum w)) = PowerSeries.mk (fun k => w (k + 1)) * egf (permSum w) := by
+  ext N
+  rw [coeff_derivative, coeff_egf, coeff_mul, permSum_succ,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, mul_comm, ← Nat.cast_succ,
+    natCast_mul_eq_smul, smul_smul]
+  have hN : ((N + 1 : ℕ) : ℚ) * ((N + 1).factorial : ℚ)⁻¹ = (N.factorial : ℚ)⁻¹ := by
+    rw [Nat.factorial_succ, Nat.cast_mul]
+    have : ((N + 1 : ℕ) : ℚ) ≠ 0 := by positivity
+    field_simp
+  rw [hN, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hk' : k ≤ N := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+  rw [coeff_mk, coeff_egf, mul_comm (N.descFactorial k : A), mul_assoc, mul_left_comm,
+    mul_smul_comm, inv_factorial_smul_descFactorial hk']
+
+theorem constantCoeff_egf_permSum (w : ℕ → A) : constantCoeff (egf (permSum w)) = 1 := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_egf, permSum_zero]
+  simp
+
+/-- **Uniqueness for the linear differential equation `F' = G * F`.** Over a commutative
+`ℚ`-algebra, two solutions with the same constant coefficient coincide. -/
+theorem eq_of_derivative_eq_mul {F H G : A⟦X⟧} (hF : d⁄dX F = G * F) (hH : d⁄dX H = G * H)
+    (h0 : constantCoeff F = constantCoeff H) : F = H := by
+  have hD : d⁄dX (F - H) = G * (F - H) := by rw [map_sub, hF, hH, mul_sub]
+  have key : ∀ n, coeff n (F - H) = 0 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      rcases n with _ | m
+      · rw [coeff_zero_eq_constantCoeff_apply, map_sub, h0, sub_self]
+      · have h := congrArg (coeff m) hD
+        rw [coeff_derivative, coeff_mul] at h
+        have hsum : ∑ p ∈ antidiagonal m, coeff p.1 G * coeff p.2 (F - H) = 0 := by
+          refine Finset.sum_eq_zero fun q hq => ?_
+          have : q.2 < m + 1 := by
+            have := Finset.HasAntidiagonal.mem_antidiagonal.1 hq
+            omega
+          rw [ih q.2 this, mul_zero]
+        rw [hsum, mul_comm, ← Nat.cast_succ, natCast_mul_eq_smul] at h
+        have hm : ((m + 1 : ℕ) : ℚ) ≠ 0 := by positivity
+        calc coeff (m + 1) (F - H)
+            = ((m + 1 : ℕ) : ℚ)⁻¹ • (((m + 1 : ℕ) : ℚ) • coeff (m + 1) (F - H)) := by
+              rw [smul_smul, inv_mul_cancel₀ hm, one_smul]
+          _ = 0 := by rw [h, smul_zero]
+  ext n
+  have := key n
+  rwa [map_sub, sub_eq_zero] at this
+
+/-- **Products of exponential generating functions** are binomial convolutions. -/
+theorem egf_mul (f g : ℕ → A) :
+    egf f * egf g =
+      egf (fun N => ∑ m ∈ range (N + 1), (N.choose m : A) * f m * g (N - m)) := by
+  ext N
+  rw [coeff_egf, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun m hm => ?_
+  have hm' : m ≤ N := Nat.lt_succ_iff.1 (Finset.mem_range.1 hm)
+  rw [coeff_egf, coeff_egf, smul_mul_smul_comm, mul_assoc, natCast_mul_eq_smul, smul_smul]
+  congr 1
+  have h := Nat.choose_mul_factorial_mul_factorial hm'
+  have h1 : (m.factorial : ℚ) ≠ 0 := by positivity
+  have h2 : ((N - m).factorial : ℚ) ≠ 0 := by positivity
+  have h3 : (N.factorial : ℚ) ≠ 0 := by positivity
+  field_simp
+  rw [← h]
+  push_cast
+  ring
+
+/-- The `N`-th coefficient of a product of exponential generating functions, times `N!`. -/
+theorem coeff_egf_mul (f g : ℕ → A) (N : ℕ) :
+    (N.factorial : ℚ) • coeff N (egf f * egf g) =
+      ∑ m ∈ range (N + 1), (N.choose m : A) * f m * g (N - m) := by
+  rw [egf_mul, coeff_egf, smul_smul, mul_inv_cancel₀ (by positivity), one_smul]
+
+/-- **Binomial convolution over subsets.** For a finite set `s` with `N = #s` elements,
+`∑ U ⊆ s, f #U * g #(s \ U) = N! • [X ^ N] (egf f * egf g)`. -/
+theorem sum_powerset_eq_coeff_egf_mul {V : Type*} [DecidableEq V] (s : Finset V)
+    (f g : ℕ → A) :
+    ∑ U ∈ s.powerset, f #U * g #(s \ U) =
+      ((#s).factorial : ℚ) • coeff (#s) (egf f * egf g) := by
+  rw [coeff_egf_mul]
+  rw [Finset.sum_congr rfl fun U hU => by
+    rw [Finset.card_sdiff_of_subset (Finset.mem_powerset.1 hU)]]
+  rw [Finset.sum_powerset_apply_card (fun m => f m * g (#s - m))]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [nsmul_eq_mul, mul_assoc]
+
+/-- The binomial convolution over all subsets of a finite type `V` with `N` elements. -/
+theorem sum_powerset_univ_eq_coeff_egf_mul {V : Type*} [Fintype V] [DecidableEq V]
+    (f g : ℕ → A) :
+    ∑ U ∈ (univ : Finset V).powerset, f #U * g #(univ \ U) =
+      ((Fintype.card V).factorial : ℚ) • coeff (Fintype.card V) (egf f * egf g) := by
+  rw [sum_powerset_eq_coeff_egf_mul, card_univ]
+
+/-- The exponential generating function of the subset convolution
+`N ↦ ∑ U ⊆ Fin N, f #U * g #Uᶜ` is `egf f * egf g`. -/
+theorem egf_sum_powerset (f g : ℕ → A) :
+    egf (fun N => ∑ U ∈ (univ : Finset (Fin N)).powerset, f #U * g #(univ \ U)) =
+      egf f * egf g := by
+  ext N
+  rw [coeff_egf, sum_powerset_univ_eq_coeff_egf_mul, Fintype.card_fin, smul_smul,
+    inv_mul_cancel₀ (by positivity), one_smul]
+
+/-- The exponential generating function of `c ^ N` is `exp (c X)`. -/
+theorem egf_pow (c : A) : egf (fun N => c ^ N) = rescale c (exp A) := by
+  ext N
+  rw [coeff_egf, coeff_rescale, coeff_exp, Algebra.smul_def, one_div, mul_comm]
+
+end EGF
+
+/-- The number of fixed-point-free permutations of `Fin N` is the derangement number. -/
+theorem sum_support_eq_univ_one (N : ℕ) :
+    ∑ π : Perm (Fin N) with π.support = univ, (1 : ℚ) = numDerangements N := by
+  rw [Finset.sum_const, nsmul_eq_mul, mul_one, ← card_derangements_fin_eq_numDerangements,
+    ← Fintype.card_coe]
+  congr 1
+  refine Fintype.card_congr (Equiv.subtypeEquivRight fun π => ?_)
+  simp only [mem_filter, mem_univ, true_and, Finset.eq_univ_iff_forall, Perm.mem_support]
+  rfl
+
+/-- The cycle weight `0` for fixed points and `-1` for longer cycles. -/
+def derangementWeight (l : ℕ) : ℚ := if l = 1 then 0 else -1
+
+/-- With `derangementWeight`, only fixed-point-free permutations survive, with the sign
+`(-1) ^ (number of cycles)`. -/
+theorem permWeight_derangementWeight {N : ℕ} (π : Perm (Fin N)) :
+    permWeight derangementWeight π =
+      if π.support = univ then (-1) ^ Multiset.card π.cycleType else 0 := by
+  rw [permWeight_fin]
+  have hmap : π.cycleType.map derangementWeight = π.cycleType.map fun _ => (-1 : ℚ) :=
+    Multiset.map_congr rfl fun l hl => by
+      have := Perm.two_le_of_mem_cycleType hl
+      simp only [derangementWeight]
+      rw [ite_eq_right_iff.2 (fun h => by omega)]
+  rw [hmap, Multiset.map_const', Multiset.prod_replicate]
+  split_ifs with h
+  · rw [h, card_univ, Fintype.card_fin, Nat.sub_self, pow_zero, mul_one]
+  · have : #π.support < N := by
+      have := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.2 ⟨Finset.subset_univ _, h⟩)
+      rwa [card_univ, Fintype.card_fin] at this
+    rw [show derangementWeight 1 = 0 from rfl, zero_pow (by omega), mul_zero]
+
+/-- The telescoping sum `∑ k < n, (1 - k) / k! = n / n!`. -/
+theorem sum_range_inv_factorial_mul (n : ℕ) :
+    ∑ k ∈ range n, ((k.factorial : ℚ))⁻¹ * (1 - k) = n * (n.factorial : ℚ)⁻¹ := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih, Nat.factorial_succ]
+    push_cast
+    have : (n.factorial : ℚ) ≠ 0 := by positivity
+    field_simp
+    ring
+
+/-- `permSum derangementWeight N = 1 - N`, from the exponential formula: the exponential
+generating function is `(1 - X) exp X`. -/
+theorem permSum_derangementWeight (N : ℕ) : permSum derangementWeight N = 1 - N := by
+  have hode : d⁄dX (egf fun n => (1 - n : ℚ)) =
+      PowerSeries.mk (fun k => derangementWeight (k + 1)) * egf fun n => (1 - n : ℚ) := by
+    ext n
+    rw [coeff_derivative, coeff_egf, coeff_mul, ← Finset.Nat.sum_antidiagonal_swap]
+    simp only [Prod.fst_swap, Prod.snd_swap]
+    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j =>
+        coeff j (PowerSeries.mk fun k => derangementWeight (k + 1)) *
+          coeff i (egf fun n => (1 - n : ℚ))), Finset.sum_range_succ]
+    simp only [coeff_mk, coeff_egf, Nat.sub_self, zero_add, smul_eq_mul]
+    rw [show derangementWeight 1 = 0 from rfl, zero_mul, add_zero]
+    rw [Finset.sum_congr rfl fun k hk => by
+      rw [show derangementWeight (n - k + 1) = -1 by
+        have := Finset.mem_range.1 hk
+        simp only [derangementWeight, ite_eq_right_iff]
+        omega]]
+    simp only [neg_one_mul, Finset.sum_neg_distrib]
+    rw [sum_range_inv_factorial_mul, Nat.factorial_succ]
+    push_cast
+    have : (n.factorial : ℚ) ≠ 0 := by positivity
+    field_simp
+    ring
+  have h := eq_of_derivative_eq_mul (derivative_egf_permSum derangementWeight) hode
+    (by rw [constantCoeff_egf_permSum, ← coeff_zero_eq_constantCoeff_apply, coeff_egf]; simp)
+  have h' := congrArg (coeff N) h
+  rw [coeff_egf, coeff_egf, smul_eq_mul, smul_eq_mul] at h'
+  have : (N.factorial : ℚ)⁻¹ ≠ 0 := by positivity
+  exact mul_left_cancel₀ this h'
+
+/-- Signed count of fixed-point-free permutations: `∑ (-1) ^ (number of cycles) = 1 - N`. -/
+theorem sum_support_eq_univ_neg_one_pow (N : ℕ) :
+    ∑ π : Perm (Fin N) with π.support = univ, (-1 : ℚ) ^ Multiset.card π.cycleType =
+      1 - N := by
+  rw [← permSum_derangementWeight, permSum, Finset.sum_filter]
+  exact Finset.sum_congr rfl fun π _ => (permWeight_derangementWeight π).symm
+
+end ClassificationEGF
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationEGF -/
+
+
+/- Begin AlonTarsiOrders.ClassificationGF -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The exponential generating function of the cycle weights (Theorem 5.5, Section 5.4)
+
+The weight of a cycle of `θ` of length `l` is `cycleWeight n l ∈ ℚ[t, s]/(t², s²)`: for `l = 1` (a fixed point of
+`θ`) the mark polynomial `n + 2a(n-1) + α + (s + t) m₁ + s t α`, `m₁ = -(a(n-1) + α)`, and for `l ≥ 2` the trace
+combination `cycW α β l` of `ClassificationPowers`. The main result `sum_permSum_eq` evaluates
+`L(∑_θ ∏_C W(#C)) = n! [z^n] e^{n(n-1)z/(n-3)} leibnizSeries n`, where `L` adds the four coefficients.
+
+Method: the exponential formula (`derivative_egf_permSum`) gives `F' = G F` for `F = egf (permSum W)`; the explicit
+candidate `e^{cz} E₀ (1 + Γ (s + t) + (J + Γ²) s t)` satisfies the same equation (`E₀ = (1-2y)/(1+x)^3`,
+`Γ = m + h + p`, `J` as in `leibnizD`), by three identities in `ℚ⟦X⟧` proved in the fraction field.
+-/
+
+namespace AlonTarsiOrders
+
+namespace ClassificationGF
+
+open PowerSeries ClassificationPowers ClassificationEGF
+
+/-! ### Derivatives -/
+
+theorem deriv_mul (f g : ℚ⟦X⟧) : d⁄dX (f * g) = f * d⁄dX g + g * d⁄dX f := by
+  rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+
+theorem deriv_C_mul_X (a : ℚ) : d⁄dX (C a * X : ℚ⟦X⟧) = C a := by
+  rw [deriv_mul, derivative_X, derivative_C]; ring
+
+theorem deriv_inv_of_mul {f fi : ℚ⟦X⟧} (h : f * fi = 1) : d⁄dX fi = -(fi ^ 2 * d⁄dX f) := by
+  have h' := congrArg (d⁄dX) h
+  rw [deriv_mul, Derivation.map_one_eq_zero] at h'
+  linear_combination fi * h' - d⁄dX fi * h
+
+/-- The geometric series `1/(1 - r X)`. -/
+theorem mk_pow_eq (r : ℚ) : PowerSeries.mk (fun k => r ^ k) = (1 - C r * X)⁻¹ := by
+  rw [PowerSeries.eq_inv_iff_mul_eq_one (by simp)]
+  ext k
+  rcases k with _ | k
+  · simp
+  · rw [mul_sub, mul_one, map_sub, ← mul_assoc, mul_comm _ (C r), mul_assoc, coeff_C_mul, coeff_succ_mul_X]
+    simp [pow_succ]; ring
+
+theorem mul_inv_one_sub (r : ℚ) : (1 - C r * X : ℚ⟦X⟧) * (1 - C r * X)⁻¹ = 1 :=
+  PowerSeries.mul_inv_cancel _ (by simp)
+
+theorem deriv_geo (r : ℚ) : d⁄dX ((1 - C r * X)⁻¹ : ℚ⟦X⟧) = C r * (1 - C r * X)⁻¹ ^ 2 := by
+  rw [deriv_inv_of_mul (mul_inv_one_sub r), map_sub, Derivation.map_one_eq_zero, deriv_C_mul_X]
+  ring
+
+/-- `∑ (k+1) r^(k+1) X^k = r/(1 - r X)^2`. -/
+theorem mk_T1 (r : ℚ) : PowerSeries.mk (fun k => ((k : ℚ) + 1) * r ^ (k + 1)) = C r * (1 - C r * X)⁻¹ ^ 2 := by
+  have hd : d⁄dX (PowerSeries.mk (fun k => r ^ k)) = PowerSeries.mk (fun k => ((k : ℚ) + 1) * r ^ (k + 1)) := by
+    ext k; simp [coeff_derivative]; ring
+  rw [← hd, mk_pow_eq, deriv_geo]
+
+/-- `∑ (k+1)^2 r^(k+1) X^k = r/(1 - r X)^2 + 2 r^2 X/(1 - r X)^3`. -/
+theorem mk_T2 (r : ℚ) : PowerSeries.mk (fun k => ((k : ℚ) + 1) ^ 2 * r ^ (k + 1)) =
+    C r * (1 - C r * X)⁻¹ ^ 2 + 2 * C (r ^ 2) * X * (1 - C r * X)⁻¹ ^ 3 := by
+  have hd : d⁄dX (X * PowerSeries.mk (fun k => ((k : ℚ) + 1) * r ^ (k + 1))) =
+      PowerSeries.mk (fun k => ((k : ℚ) + 1) ^ 2 * r ^ (k + 1)) := by
+    ext k
+    rw [coeff_derivative, mul_comm X, coeff_succ_mul_X]
+    simp; ring
+  rw [← hd, mk_T1, pow_two, deriv_mul, derivative_X, deriv_mul, deriv_mul, derivative_C, deriv_geo, map_pow]
+  ring
+
+/-! ### Passing to the fraction field -/
+
+/-- The fraction field of `ℚ⟦X⟧`. -/
+abbrev K := FractionRing ℚ⟦X⟧
+
+/-- The embedding into the fraction field. -/
+noncomputable abbrev φ : ℚ⟦X⟧ →+* K := algebraMap ℚ⟦X⟧ K
+
+theorem φ_injective : Function.Injective φ := IsFractionRing.injective ℚ⟦X⟧ K
+
+instance : CharZero K := ⟨fun a b h => by
+  have : φ (a : ℚ⟦X⟧) = φ (b : ℚ⟦X⟧) := by simpa using h
+  have := congrArg constantCoeff (φ_injective this)
+  simpa using this⟩
+
+theorem φ_C (q : ℚ) : φ (C q) = (q : K) := eq_ratCast (φ.comp (C (R := ℚ))) q
+
+theorem φ_ne_zero {f : ℚ⟦X⟧} (h : constantCoeff f ≠ 0) : φ f ≠ 0 := fun h' => by
+  have := congrArg constantCoeff (φ_injective (h'.trans (map_zero φ).symm))
+  simp at this; exact h this
+
+theorem φ_inv {f : ℚ⟦X⟧} (h : constantCoeff f ≠ 0) : φ f⁻¹ = (φ f)⁻¹ :=
+  eq_inv_of_mul_eq_one_right (by rw [← map_mul, PowerSeries.mul_inv_cancel _ h, map_one])
+
+/-! ### The three identities in `ℚ⟦X⟧` -/
+
+section Identities
+
+variable (α β : ℚ)
+
+/-- `1/(1 + α X)`. -/
+noncomputable abbrev ui : ℚ⟦X⟧ := (1 + C α * X)⁻¹
+
+/-- `1/(1 - 2 β X)`. -/
+noncomputable abbrev vi : ℚ⟦X⟧ := (1 - 2 * (C β * X))⁻¹
+
+theorem u_mul_ui : (1 + C α * X : ℚ⟦X⟧) * ui α = 1 := PowerSeries.mul_inv_cancel _ (by simp)
+
+theorem v_mul_vi : (1 - 2 * (C β * X) : ℚ⟦X⟧) * vi β = 1 := PowerSeries.mul_inv_cancel _ (by simp)
+
+theorem deriv_ui : d⁄dX (ui α) = -(C α * ui α ^ 2) := by
+  rw [deriv_inv_of_mul (u_mul_ui α), map_add, Derivation.map_one_eq_zero, deriv_C_mul_X]; ring
+
+theorem two_C_mul (β : ℚ) : (2 : ℚ⟦X⟧) * (C β * X) = C (2 * β) * X := by
+  rw [map_mul, map_ofNat, mul_assoc]
+
+theorem deriv_vi : d⁄dX (vi β) = 2 * C β * vi β ^ 2 := by
+  rw [deriv_inv_of_mul (v_mul_vi β), map_sub, Derivation.map_one_eq_zero, two_C_mul, deriv_C_mul_X, map_mul,
+    map_ofNat]
+  ring
+
+theorem geo_neg : (1 - C (-α) * X : ℚ⟦X⟧)⁻¹ = ui α := by rw [map_neg, neg_mul, sub_neg_eq_add]
+
+theorem geo_two : (1 - C (2 * β) * X : ℚ⟦X⟧)⁻¹ = vi β := by
+  rw [vi, two_C_mul]
+
+theorem φ_X_ne_u : (1 : K) + (α : K) * φ X ≠ 0 := by
+  have := φ_ne_zero (f := 1 + C α * X) (by simp)
+  simpa [φ_C, map_ofNat] using this
+
+theorem φ_X_ne_v : (1 : K) - 2 * ((β : K) * φ X) ≠ 0 := by
+  have := φ_ne_zero (f := 1 - 2 * (C β * X)) (by simp)
+  simpa [φ_C, map_ofNat] using this
+
+theorem φ_ui : φ (ui α) = ((1 : K) + (α : K) * φ X)⁻¹ := by
+  rw [φ_inv (by simp)]; simp [φ_C, map_ofNat]
+
+theorem φ_vi : φ (vi β) = ((1 : K) - 2 * ((β : K) * φ X))⁻¹ := by
+  rw [φ_inv (by simp)]; simp [φ_C, map_ofNat]
+
+
+
+theorem deriv_two : d⁄dX (2 : ℚ⟦X⟧) = 0 := by rw [← map_ofNat C 2]; exact derivative_C
+
+
+
+/-- `E₀ = (1 - 2y)/(1 + x)^3`. -/
+noncomputable def E0 : ℚ⟦X⟧ := (1 - 2 * (C β * X)) * ui α ^ 3
+
+theorem deriv_E0 : d⁄dX (E0 α β) = (C (-3 * α) * ui α - C (2 * β) * vi β) * E0 α β := by
+  rw [E0]
+  (simp only [deriv_mul, map_add, map_sub, map_neg, derivative_C, derivative_X, Derivation.map_one_eq_zero, deriv_ui, deriv_vi, pow_succ, pow_zero, deriv_two, mul_one, one_mul, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero])
+  simp only [map_mul, map_neg, map_ofNat]
+  linear_combination (2 * C β * ui α * ui α * ui α) * v_mul_vi β
+
+/-- `Γ = m + h + p` (the part of `𝒟'` of one layer). -/
+noncomputable def Gam (n : ℚ) : ℚ⟦X⟧ :=
+  -C n * (C α * X) + (C n - 1) * (C β * X) + -(C α * X) * (C β * X) * ui α +
+    2 * (C β * X) ^ 2 * vi β * ui α
+
+theorem deriv_Gam (n : ℚ) (hd : α + 2 * β ≠ 0) :
+    d⁄dX (Gam α β n) = C (-n * α + (n - 1) * β - β) +
+      C (β / (α + 2 * β)) * (C (2 * β) * vi β ^ 2 + C α * ui α ^ 2) := by
+  rw [Gam]
+  (simp only [deriv_mul, map_add, map_sub, map_neg, derivative_C, derivative_X, Derivation.map_one_eq_zero, deriv_ui, deriv_vi, pow_succ, pow_zero, deriv_two, mul_one, one_mul, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero])
+  have hd' : (α : K) + 2 * (β : K) ≠ 0 := by exact_mod_cast hd
+  have hd'' : (β : K) * 2 + (α : K) ≠ 0 := by rwa [add_comm, mul_comm] at hd'
+  have hd''' : (α : K) + (β : K) * 2 ≠ 0 := by rwa [mul_comm] at hd'
+  apply φ_injective
+  simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat, map_natCast, φ_C, φ_ui,
+    φ_vi]
+  push_cast
+  have hu := φ_X_ne_u α
+  have hv := φ_X_ne_v β
+  have hu2 : 1 + φ X * (α : K) ≠ 0 := fun h => hu (by linear_combination h)
+  have hv2 : 1 - (β : K) * φ X * 2 ≠ 0 := fun h => hv (by linear_combination h)
+  field_simp
+  ring
+
+/-- `J = x - y^2/((1+x)^2 (1-2y)^2) - x^2/(1+x)`. -/
+noncomputable def Jser : ℚ⟦X⟧ :=
+  C α * X - (C β * X) ^ 2 * ui α ^ 2 * vi β ^ 2 - (C α * X) ^ 2 * ui α
+
+/-- The series of the `s t` coefficients of the cycle weights, through `mk_T1`, `mk_T2`. -/
+theorem mk_wST (hd : α + 2 * β ≠ 0) : PowerSeries.mk (fun k => wST α β (k + 1)) =
+    C (1 / (α + 2 * β) ^ 3) * (-(C (α ^ 3 + 6 * α ^ 2 * β + 11 * α * β ^ 2 + 10 * β ^ 3) *
+      PowerSeries.mk (fun k => ((k : ℚ) + 1) * (-α) ^ (k + 1)) + C (α * β ^ 2 + 2 * β ^ 3) *
+      PowerSeries.mk (fun k => ((k : ℚ) + 1) ^ 2 * (-α) ^ (k + 1))) -
+      (C (α * β ^ 2 - 2 * β ^ 3) * PowerSeries.mk (fun k => ((k : ℚ) + 1) * (2 * β) ^ (k + 1)) +
+      C (α * β ^ 2 + 2 * β ^ 3) * PowerSeries.mk (fun k => ((k : ℚ) + 1) ^ 2 * (2 * β) ^ (k + 1)))) := by
+  ext k
+  simp only [coeff_mk, map_sub, map_neg, map_add, add_mul, sub_mul, neg_mul, mul_add, mul_sub, mul_neg,
+    coeff_C_mul, wST]
+  push_cast
+  have hdC : α + β * 2 ≠ 0 := by rwa [mul_comm] at hd
+  field_simp
+  ring
+
+theorem deriv_Jser (hd : α + 2 * β ≠ 0) :
+    d⁄dX (Jser α β) = C (α - wST α β 1) + PowerSeries.mk (fun k => wST α β (k + 1)) := by
+  rw [mk_wST α β hd, mk_T1, mk_T1, mk_T2, mk_T2, geo_neg, geo_two, Jser]
+  (simp only [deriv_mul, map_add, map_sub, map_neg, derivative_C, derivative_X, Derivation.map_one_eq_zero, deriv_ui, deriv_vi, pow_succ, pow_zero, deriv_two, mul_one, one_mul, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero])
+  simp only [wST]
+  have hd' : (α : K) + 2 * (β : K) ≠ 0 := by exact_mod_cast hd
+  have hdB : (β : K) * 2 + (α : K) ≠ 0 := by rwa [add_comm, mul_comm] at hd'
+  have hdC : (α : K) + (β : K) * 2 ≠ 0 := by rwa [mul_comm] at hd'
+  apply φ_injective
+  simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat, map_natCast, φ_C, φ_ui,
+    φ_vi]
+  push_cast
+  have hu := φ_X_ne_u α
+  have hv := φ_X_ne_v β
+  have hu2 : 1 + φ X * (α : K) ≠ 0 := fun h => hu (by linear_combination h)
+  have hv2 : 1 - (β : K) * φ X * 2 ≠ 0 := fun h => hv (by linear_combination h)
+  field_simp
+  ring
+
+end Identities
+
+/-! ### Assembly in `LA⟦X⟧` -/
+
+section Assembly
+
+theorem algebraMap_LA (q : ℚ) : algebraMap ℚ LA q = mkA q 0 0 0 := by
+  rw [Algebra.algebraMap_eq_smul_one, mkA_one, mkA_smul]; simp
+
+/-- The linear functional `L`: the sum of the four coefficients. -/
+def Lfun (x : LA) : ℚ := x.fst.fst + x.fst.snd + x.snd.fst + x.snd.snd
+
+@[simp] theorem Lfun_mkA (a b c d : ℚ) : Lfun (mkA a b c d) = a + b + c + d := by simp [Lfun]
+
+/-- The coefficient map `ℚ⟦X⟧ → LA⟦X⟧`. -/
+noncomputable abbrev ι : ℚ⟦X⟧ →+* LA⟦X⟧ := PowerSeries.map (algebraMap ℚ LA)
+
+theorem deriv_ι (f : ℚ⟦X⟧) : d⁄dX (ι f) = ι (d⁄dX f) := by
+  refine PowerSeries.ext fun k => ?_
+  erw [coeff_derivative, coeff_map, coeff_map, coeff_derivative]
+  simp
+
+theorem constantCoeff_ι (f : ℚ⟦X⟧) : constantCoeff (ι f) = algebraMap ℚ LA (constantCoeff f) := by
+  rw [← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_map]
+
+theorem derivLA_mul (f g : LA⟦X⟧) : d⁄dX (f * g) = f * d⁄dX g + g * d⁄dX f := by
+  rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+
+/-- The nilpotent `s` and `t` as constant series. -/
+noncomputable abbrev Ss : LA⟦X⟧ := C (mkA 0 0 1 0)
+noncomputable abbrev Tt : LA⟦X⟧ := C (mkA 0 1 0 0)
+
+theorem Ss_sq : Ss ^ 2 = 0 := by rw [← map_pow, pow_two, mkA_mul]; simp [← mkA_zero]
+theorem Tt_sq : Tt ^ 2 = 0 := by rw [← map_pow, pow_two, mkA_mul]; simp [← mkA_zero]
+
+theorem deriv_rescale_exp (c : ℚ) : d⁄dX (rescale c (exp ℚ)) = C c * rescale c (exp ℚ) := by
+  ext k
+  simp only [coeff_derivative, coeff_rescale, coeff_exp, coeff_C_mul]
+  rw [Nat.factorial_succ]
+  push_cast
+  simp only [Algebra.algebraMap_self_apply]
+  have hf : (k.factorial : ℚ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
+  have hs : (k : ℚ) + 1 ≠ 0 := by positivity
+  field_simp
+  ring
+
+/-- **Solving the differential equation.** For a cycle weight `W` whose generating function is
+`ι g0 + ι g1 (s + t) + ι g3 s t`, with `(e E)' = g0 e E`, `Γ' = g1`, `J' = g3`, the exponential generating function
+of `permSum W` is `e E (1 + Γ (s + t) + (J + Γ²) s t)`. -/
+theorem egf_permSum_eq (W : ℕ → LA) (g0 g1 g3 Ex Gm Jj : ℚ⟦X⟧)
+    (hg : PowerSeries.mk (fun k => W (k + 1)) = ι g0 + ι g1 * (Ss + Tt) + ι g3 * (Ss * Tt))
+    (hEx : d⁄dX Ex = g0 * Ex) (hGm : d⁄dX Gm = g1) (hJj : d⁄dX Jj = g3)
+    (h0 : constantCoeff Ex = 1) (hG0 : constantCoeff Gm = 0) (hJ0 : constantCoeff Jj = 0) :
+    egf (permSum W) = ι Ex * (1 + ι Gm * (Ss + Tt) + ι (Jj + Gm ^ 2) * (Ss * Tt)) := by
+  refine eq_of_derivative_eq_mul (derivative_egf_permSum W) ?_ ?_
+  · have hdM : d⁄dX (1 + ι Gm * (Ss + Tt) + ι (Jj + Gm ^ 2) * (Ss * Tt)) =
+        ι g1 * (Ss + Tt) + (ι g3 + 2 * ι Gm * ι g1) * (Ss * Tt) := by
+      simp only [map_add, Derivation.map_one_eq_zero, derivLA_mul, derivative_C, deriv_ι, hGm, hJj, pow_two,
+        map_mul, mul_zero, add_zero, zero_add]
+      ring
+    rw [hg, derivLA_mul, hdM, deriv_ι, hEx, map_mul]
+    linear_combination (-(ι Ex) * (ι g1 * ι Gm + (ι g1 * ι (Jj + Gm ^ 2) + ι g3 * ι Gm) * Tt +
+      ι g3 * ι (Jj + Gm ^ 2) * Tt ^ 2)) * Ss_sq +
+      (-(ι Ex) * (ι g1 * ι Gm + (ι g1 * ι (Jj + Gm ^ 2) + ι g3 * ι Gm) * Ss)) * Tt_sq
+  · rw [constantCoeff_egf_permSum]
+    simp only [map_mul, map_add, map_one, map_pow, constantCoeff_ι, h0, hG0, hJ0, constantCoeff_C, map_zero]
+    simp
+
+end Assembly
+
+/-! ### The cycle weights of the Leibniz sum -/
+
+section Weights
+
+variable (n : ℕ)
+
+/-- `α = 1/(n-3)`. -/
+noncomputable def αn : ℚ := 1 / ((n : ℚ) - 3)
+
+/-- `β = 1/((n-2)(n-3))`. -/
+noncomputable def βn : ℚ := 1 / (((n : ℚ) - 2) * ((n : ℚ) - 3))
+
+/-- The weight of a fixed point of `θ`: free `n + 2a(n-1) + α`, one mark `-(a(n-1) + α)`, two marks `α`. -/
+noncomputable def wfix : LA :=
+  mkA (n + 2 * (1 / ((n : ℚ) - 2)) * (n - 1) + 1 / ((n : ℚ) - 3))
+    (-((1 / ((n : ℚ) - 2)) * (n - 1) + 1 / ((n : ℚ) - 3)))
+    (-((1 / ((n : ℚ) - 2)) * (n - 1) + 1 / ((n : ℚ) - 3))) (1 / ((n : ℚ) - 3))
+
+/-- The weight of a cycle of `θ` of length `l`. -/
+noncomputable def cycleWeight (l : ℕ) : LA := if l = 1 then wfix n else cycW (αn n) (βn n) l
+
+theorem coeff_ι_mul_C (f : ℚ⟦X⟧) (x : LA) (k : ℕ) : coeff k (ι f * C x) = algebraMap ℚ LA (coeff k f) * x := by
+  rw [coeff_mul_C, coeff_map]
+
+/-- **The generating function of the cycle weights.** -/
+theorem Lfun_permSum (hn : 4 ≤ n) :
+    Lfun (permSum (cycleWeight n) n) = (n.factorial : ℚ) *
+      coeff n (rescale ((n : ℚ) * ((n : ℚ) - 1) / ((n : ℚ) - 3)) (exp ℚ) * leibnizSeries n) := by
+  have hn' : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  have h2 : (n : ℚ) - 2 ≠ 0 := by intro h; linarith
+  have h3 : (n : ℚ) - 3 ≠ 0 := by intro h; linarith
+  set α := αn n with hα
+  set β := βn n with hβ
+  set c : ℚ := (n : ℚ) * ((n : ℚ) - 1) / ((n : ℚ) - 3) with hc
+  have hαpos : 0 < α := by rw [hα, αn]; exact div_pos one_pos (by linarith)
+  have hβpos : 0 < β := by rw [hβ, βn]; exact div_pos one_pos (mul_pos (by linarith) (by linarith))
+  have hd : α + 2 * β ≠ 0 := by linarith
+  set g0 : ℚ⟦X⟧ := C c + C (-3 * α) * PowerSeries.mk (fun k => (-α) ^ k) -
+    C (2 * β) * PowerSeries.mk (fun k => (2 * β) ^ k) with hg0
+  set g1 : ℚ⟦X⟧ := C (-(n : ℚ) * α + ((n : ℚ) - 1) * β - β) + C (β / (α + 2 * β)) *
+    (PowerSeries.mk (fun k => ((k : ℚ) + 1) * (2 * β) ^ (k + 1)) -
+      PowerSeries.mk (fun k => ((k : ℚ) + 1) * (-α) ^ (k + 1))) with hg1
+  set g3 : ℚ⟦X⟧ := C (α - wST α β 1) + PowerSeries.mk (fun k => wST α β (k + 1)) with hg3
+  set Ex : ℚ⟦X⟧ := rescale c (exp ℚ) * E0 α β with hEx
+  have hEx' : d⁄dX Ex = g0 * Ex := by
+    rw [hEx, deriv_mul, deriv_E0, deriv_rescale_exp, hg0, mk_pow_eq, mk_pow_eq, geo_neg, geo_two]
+    ring
+  have hGm : d⁄dX (Gam α β n) = g1 := by
+    rw [deriv_Gam α β n hd, hg1, mk_T1, mk_T1, geo_neg, geo_two, map_neg]
+    ring
+  have hJj : d⁄dX (Jser α β) = g3 := deriv_Jser α β hd
+  have hST : Ss + Tt = C (mkA 0 1 1 0) := by
+    rw [Ss, Tt, ← RingHom.map_add, mkA_add]; norm_num
+  have hST2 : Ss * Tt = C (mkA 0 0 0 1) := by
+    rw [Ss, Tt, ← RingHom.map_mul, mkA_mul]; norm_num
+  have hg : PowerSeries.mk (fun k => cycleWeight n (k + 1)) = ι g0 + ι g1 * (Ss + Tt) + ι g3 * (Ss * Tt) := by
+    rw [hST, hST2]
+    refine PowerSeries.ext fun k => ?_
+    rw [coeff_mk, map_add, map_add, coeff_ι_mul_C, coeff_ι_mul_C, coeff_map]
+    simp only [algebraMap_LA, mkA_add, mkA_sub, mkA_mul, hg0, hg1, hg3, map_add, map_sub, coeff_C_mul, coeff_mk,
+      coeff_C]
+    rcases k with _ | k
+    · simp only [cycleWeight, wfix, ↓reduceIte, wST]
+      rw [mkA_inj]
+      have hn0 : (n : ℚ) ≠ 0 := by intro h; linarith
+      have hn22 : (n : ℚ) - 2 + 2 ≠ 0 := by intro h; linarith
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [hα, hβ, αn, βn] <;> (try rw [hc]) <;> push_cast <;> field_simp <;>
+        (try simp only [mul_inv_cancel₀ hn0]) <;> ring
+    · simp only [cycleWeight, show k + 1 + 1 ≠ 1 by omega, ↓reduceIte, cycW]
+      rw [mkA_inj, ← hα, ← hβ]
+      have hdC : α + β * 2 ≠ 0 := by linarith
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> push_cast <;> (try field_simp) <;> ring
+  have hcu : constantCoeff (ui α) = 1 := by simp [ui]
+  have hcv : constantCoeff (vi β) = 1 := by simp [vi]
+  have h0 : constantCoeff Ex = 1 := by
+    rw [hEx, map_mul, E0, map_mul, map_pow, hcu, ← coeff_zero_eq_constantCoeff_apply, coeff_rescale]
+    simp
+  have hG0 : constantCoeff (Gam α β n) = 0 := by simp [Gam]
+  have hJ0 : constantCoeff (Jser α β) = 0 := by simp [Jser]
+  have hF := egf_permSum_eq (cycleWeight n) g0 g1 g3 Ex (Gam α β n) (Jser α β) hg hEx' hGm hJj h0 hG0 hJ0
+  have hcoef : permSum (cycleWeight n) n = (n.factorial : ℚ) • coeff n (egf (permSum (cycleWeight n))) := by
+    erw [coeff_egf]
+    rw [smul_smul, mul_inv_cancel₀ (by positivity), one_smul]
+  have hser : rescale c (exp ℚ) * leibnizSeries n =
+      Ex + 2 * (Ex * Gam α β n) + Ex * (Jser α β + Gam α β n ^ 2) := by
+    simp only [leibnizSeries, leibnizD, hEx, E0, Gam, Jser, ui, vi, hα, hβ, αn, βn, ← map_natCast C n]
+    ring
+  rw [hcoef, hF, hser, hST, hST2]
+  rw [mul_add, mul_add, mul_one, ← mul_assoc, ← mul_assoc, ← map_mul, ← map_mul, map_add, map_add,
+    coeff_ι_mul_C, coeff_ι_mul_C, coeff_map, map_add, map_add]
+  simp only [algebraMap_LA, mkA_mul, mkA_add, mkA_smul, Lfun_mkA]
+  rw [show (2 : ℚ⟦X⟧) = C 2 from (map_ofNat C 2).symm, coeff_C_mul]
+  ring
+
+end Weights
+
+
+end ClassificationGF
+
+
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationGF -/
+
+
+/- Begin AlonTarsiOrders.Lucas -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The Lucas congruence modulo `p`
+
+This file proves Theorem 3.1 of the paper "The Alon-Tarsi conjecture at orders 26, 94 and 118":
+for a prime `p` and `m ≥ 0`, coefficientwise modulo `p`,
+`J_{p+m}(t) ≡ J_p(t + m) J_m(t) (t ^ p - t) ^ m`, and `J_p(t) ≡ Z(t) = ∑_τ ∏_C f(V_C)`, where `τ`
+runs over the permutations of `ZMod p`, `C` over the cycles of `τ`, `V_C` is the sum of the
+elements of `C`, and `f(V) = t ^ p` if `V = 0` and `f(V) = t` otherwise. Congruences of integer
+polynomials are stated as equalities in `(ZMod p)[X]` after `Polynomial.map (Int.castRingHom _)`.
+
+## Proof
+
+The vertex set is `ZMod p ⊕ M` with `|M| = m`, and the arcs are written in coordinates
+(`LucasArc`) in which the rotation `b ↦ b + 1` of `ZMod p` acts by translation.
+
+1. The rotation has order `p` and acts on transition systems by conjugation, preserving the number
+   of cycles, so modulo `p` only the transition systems commuting with it count
+   (`map_circuitPoly_eq_sum_commute`, via `Equiv.Perm.card_fixedPoints_modEq`).
+2. A transition system commuting with the rotation is a `lucasSystem p M Φ κ π`, built from a
+   transition system `Φ` of `K°_m`, shifts `κ : M → ZMod p` and a permutation `π` of the classes
+   `ZMod p ⊕ M` (`exists_eq_lucasSystem`, `sum_commute_lucasGraph`).
+3. Its part outside `M × M` is a skew product over `ZMod p`. A cycle of the base permutation with
+   total displacement `V` lifts to `p` cycles if `V = 0` and to one cycle otherwise
+   (`numCycles_skew`); passages through `M` are contracted by `sum_cycleSets_insertOut`.
+4. Summing over `κ`, a cycle of `π` with `k ≥ 1` points of `M` contributes `p ^ (k - 1) (t ^ p - t)`
+   (`sum_shifts_prod_cycleSets`, `sum_shifts_prod_cycleSets_charP`).
+5. The surviving permutations, in which the points of `M` lie in different cycles, are compared
+   with `Z(t + m)` by splitting cycle sums along subsets (`sum_prod_cycleSets_add`) and the rising
+   factorial identity `∑_σ m ^ c(σ) = m (m + 1) ⋯ (m + n - 1)` together with its marked version
+   (`sum_prod_markWeight`, `sum_prod_markedWeight`); finally `(t + m) ^ p ≡ t ^ p + m`
+   (`lucasWeight_comp`).
+
+Cycles of a permutation are handled as finsets (`cycleSet`, `cycleSets`), with
+`numCycles_eq_card_cycleSets` linking them to `numCycles`.
+
+## Main results
+
+* `AlonTarsiOrders.circuitPolyLoops_add_modEq`: Theorem 3.1,
+  `J_{p+m} ≡ J_p(t + m) J_m(t) (t ^ p - t) ^ m (mod p)`.
+* `AlonTarsiOrders.map_circuitPolyLoops_prime`: Theorem 3.1, second statement, `J_p ≡ Z (mod p)`,
+  with `Z = lucasZ p`.
+* `AlonTarsiOrders.map_circuitPolyLoops_add_card`: the intermediate form
+  `J_{p+m} ≡ J_m (t ^ p - t) ^ m ∑_τ ∏_C (f(V_C) + m)`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Polynomial Equiv
+
+/-! ### Cycles of a permutation as finsets -/
+
+section CycleSets
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- The cycle of `σ` through `x`, as a finset. -/
+def cycleSet (σ : Perm α) (x : α) : Finset α := {y | σ.SameCycle x y}
+
+/-- The cycles of `σ` (fixed points included), as a finset of finsets. -/
+def cycleSets (σ : Perm α) : Finset (Finset α) := univ.image (cycleSet σ)
+
+variable {σ : Perm α} {x y : α} {C : Finset α}
+
+/-- Membership in a cycle set. -/
+@[simp]
+theorem mem_cycleSet : y ∈ cycleSet σ x ↔ σ.SameCycle x y := by simp [cycleSet]
+
+/-- Every point lies in its own cycle. -/
+theorem self_mem_cycleSet (σ : Perm α) (x : α) : x ∈ cycleSet σ x :=
+  mem_cycleSet.2 (Perm.SameCycle.refl _ _)
+
+/-- Two points have the same cycle set if and only if they lie in the same cycle. -/
+theorem cycleSet_eq_iff : cycleSet σ x = cycleSet σ y ↔ σ.SameCycle x y := by
+  constructor
+  · intro h
+    have := self_mem_cycleSet σ y
+    rw [← h, mem_cycleSet] at this
+    exact this
+  · intro h
+    ext z
+    simp only [mem_cycleSet]
+    exact ⟨fun h' => h.symm.trans h', fun h' => h.trans h'⟩
+
+/-- The cycle through `x` is one of the cycles. -/
+theorem cycleSet_mem_cycleSets (σ : Perm α) (x : α) : cycleSet σ x ∈ cycleSets σ :=
+  mem_image_of_mem _ (mem_univ x)
+
+/-- The cycles are the cycle sets of the points. -/
+theorem mem_cycleSets : C ∈ cycleSets σ ↔ ∃ x, cycleSet σ x = C := by simp [cycleSets]
+
+/-- A cycle is the cycle set of each of its points. -/
+theorem eq_cycleSet_of_mem (hC : C ∈ cycleSets σ) (hx : x ∈ C) : C = cycleSet σ x := by
+  obtain ⟨y, rfl⟩ := mem_cycleSets.1 hC
+  exact cycleSet_eq_iff.2 (mem_cycleSet.1 hx)
+
+/-- Cycles are nonempty. -/
+theorem nonempty_of_mem_cycleSets (hC : C ∈ cycleSets σ) : C.Nonempty := by
+  obtain ⟨y, rfl⟩ := mem_cycleSets.1 hC
+  exact ⟨y, self_mem_cycleSet σ y⟩
+
+/-- The number of cycles is the number of cycle sets. -/
+theorem numCycles_eq_card_cycleSets (σ : Perm α) : numCycles σ = #(cycleSets σ) := by
+  let F : Quotient (Perm.SameCycle.setoid σ) → cycleSets σ :=
+    Quotient.lift (fun x => ⟨cycleSet σ x, cycleSet_mem_cycleSets σ x⟩)
+      (fun x y h => Subtype.ext (cycleSet_eq_iff.2 h))
+  have hF : Function.Bijective F := by
+    constructor
+    · intro a b h
+      induction a using Quotient.inductionOn
+      induction b using Quotient.inductionOn
+      exact Quotient.sound (cycleSet_eq_iff.1 (congrArg Subtype.val h))
+    · rintro ⟨C, hC⟩
+      obtain ⟨x, rfl⟩ := mem_cycleSets.1 hC
+      exact ⟨Quotient.mk _ x, rfl⟩
+  rw [numCycles, Nat.card_congr (Equiv.ofBijective F hF), Nat.card_eq_fintype_card,
+    Fintype.card_coe]
+
+/-- The cycles of a permutation are pairwise disjoint. -/
+theorem pairwiseDisjoint_cycleSets (σ : Perm α) :
+    (cycleSets σ : Set (Finset α)).PairwiseDisjoint id := by
+  intro C hC D hD hCD
+  rw [Function.onFun, id, id, Finset.disjoint_left]
+  intro x hxC hxD
+  exact hCD ((eq_cycleSet_of_mem hC hxC).trans (eq_cycleSet_of_mem hD hxD).symm)
+
+/-- The cycles of a permutation cover everything. -/
+theorem biUnion_cycleSets (σ : Perm α) : (cycleSets σ).biUnion id = univ := by
+  ext x
+  simp only [mem_biUnion, id, mem_univ, iff_true]
+  exact ⟨_, cycleSet_mem_cycleSets σ x, self_mem_cycleSet σ x⟩
+
+/-- Summing over the cycles and then over their elements is summing over everything. -/
+theorem sum_cycleSets_sum {M : Type*} [AddCommMonoid M] (σ : Perm α) (g : α → M) :
+    ∑ C ∈ cycleSets σ, ∑ x ∈ C, g x = ∑ x, g x := by
+  have := sum_biUnion (f := g) (pairwiseDisjoint_cycleSets σ)
+  rw [biUnion_cycleSets] at this
+  exact this.symm
+
+end CycleSets
+
+/-! ### Transport and splitting of cycle sums -/
+
+section Split
+
+variable {β β' : Type*} [Fintype β] [DecidableEq β] [Fintype β'] [DecidableEq β']
+
+/-- Transporting a permutation along a bijection transports its cycles. -/
+theorem cycleSet_permCongr (e : β ≃ β') (σ : Perm β) (x : β) :
+    cycleSet (e.permCongr σ) (e x) = (cycleSet σ x).map e.toEmbedding := by
+  ext y
+  obtain ⟨z, rfl⟩ := e.surjective y
+  simp only [mem_cycleSet, mem_map_equiv, Equiv.symm_apply_apply, sameCycle_permCongr]
+
+/-- The cycles of a transported permutation are the transported cycles. -/
+theorem cycleSets_permCongr (e : β ≃ β') (σ : Perm β) :
+    cycleSets (e.permCongr σ) = (cycleSets σ).image (Finset.map e.toEmbedding) := by
+  ext D
+  simp only [mem_cycleSets, mem_image]
+  constructor
+  · rintro ⟨y, rfl⟩
+    obtain ⟨x, rfl⟩ := e.surjective y
+    exact ⟨_, ⟨x, rfl⟩, (cycleSet_permCongr e σ x).symm⟩
+  · rintro ⟨C, ⟨x, rfl⟩, rfl⟩
+    exact ⟨e x, cycleSet_permCongr e σ x⟩
+
+/-- Cycle sums are invariant under relabelling the points. -/
+theorem sum_prod_cycleSets_equiv {R : Type*} [CommSemiring R] (e : β ≃ β') (F : Finset β' → R) :
+    ∑ σ : Perm β', ∏ C ∈ cycleSets σ, F C =
+      ∑ σ : Perm β, ∏ C ∈ cycleSets σ, F (C.map e.toEmbedding) := by
+  refine (Fintype.sum_equiv e.permCongr _ _ fun σ => ?_).symm
+  rw [cycleSets_permCongr, prod_image fun C _ D _ h => map_injective _ h]
+
+omit [Fintype β] [DecidableEq β] in
+/-- A predicate preserved by `σ` takes the same value on each cycle of `σ`. -/
+theorem iff_of_sameCycle [Finite β] {σ : Perm β} {P : β → Prop} (h : ∀ x, P (σ x) ↔ P x)
+    {x y : β} (hxy : σ.SameCycle x y) : P x ↔ P y := by
+  obtain ⟨n, rfl⟩ := hxy.exists_nat_pow_eq
+  clear hxy
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ', Perm.mul_apply, h, ih]
+
+/-- The cycles of the restriction of `σ` to an invariant subtype are cycles of `σ`. -/
+theorem map_cycleSet_subtypePerm {σ : Perm β} {P : β → Prop} [DecidablePred P]
+    (h : ∀ x, P (σ x) ↔ P x) (y : {x // P x}) :
+    (cycleSet (σ.subtypePerm h) y).map (Function.Embedding.subtype P) = cycleSet σ y := by
+  ext z
+  simp only [mem_map, mem_cycleSet, Function.Embedding.coe_subtype]
+  constructor
+  · rintro ⟨z', hz', rfl⟩
+    exact Perm.sameCycle_subtypePerm.1 hz'
+  · intro hz
+    exact ⟨⟨z, (iff_of_sameCycle h hz).1 y.2⟩, Perm.sameCycle_subtypePerm.2 hz, rfl⟩
+
+/-- The cycles of the restriction of `σ` to an invariant subtype are the cycles of `σ` inside
+the subtype. -/
+theorem image_cycleSets_subtypePerm {σ : Perm β} {P : β → Prop} [DecidablePred P]
+    (h : ∀ x, P (σ x) ↔ P x) :
+    (cycleSets (σ.subtypePerm h)).image (Finset.map (Function.Embedding.subtype P)) =
+      (cycleSets σ).filter fun C => ∀ x ∈ C, P x := by
+  ext D
+  simp only [mem_image, mem_filter, mem_cycleSets]
+  constructor
+  · rintro ⟨C, ⟨y, rfl⟩, rfl⟩
+    rw [map_cycleSet_subtypePerm h y]
+    refine ⟨⟨y, rfl⟩, fun x hx => (iff_of_sameCycle h (mem_cycleSet.1 hx)).1 y.2⟩
+  · rintro ⟨⟨y, rfl⟩, hy⟩
+    exact ⟨_, ⟨⟨y, hy y (self_mem_cycleSet σ y)⟩, rfl⟩, map_cycleSet_subtypePerm h _⟩
+
+/-- **Splitting a cycle sum.** Expanding a product of `F C + G C` over the cycles amounts to
+splitting the points into the union `T` of the cycles weighted by `F` and its complement. -/
+theorem sum_prod_cycleSets_add {R : Type*} [CommSemiring R] (F G : Finset β → R) :
+    ∑ σ : Perm β, ∏ C ∈ cycleSets σ, (F C + G C) =
+      ∑ T : Finset β,
+        (∑ σ : Perm {x // x ∈ T}, ∏ C ∈ cycleSets σ, F (C.map (Function.Embedding.subtype _))) *
+        (∑ σ : Perm {x // x ∉ T}, ∏ C ∈ cycleSets σ, G (C.map (Function.Embedding.subtype _))) := by
+  -- the sets stabilised by `σ`
+  let Stab : Perm β → Finset β → Prop := fun σ T => ∀ x, σ x ∈ T ↔ x ∈ T
+  have hmemC : ∀ σ : Perm β, ∀ C ∈ cycleSets σ, ∀ x, σ x ∈ C ↔ x ∈ C := by
+    intro σ C hC x
+    obtain ⟨y, rfl⟩ := mem_cycleSets.1 hC
+    simp only [mem_cycleSet]
+    exact Perm.sameCycle_apply_right
+  -- step (a): expand each product
+  have ha : ∀ σ : Perm β, ∏ C ∈ cycleSets σ, (F C + G C) =
+      ∑ T ∈ univ.filter (Stab σ), (∏ C ∈ cycleSets σ with C ⊆ T, F C) *
+        ∏ C ∈ cycleSets σ with ¬C ⊆ T, G C := by
+    intro σ
+    rw [prod_add]
+    have hj : ∀ A ∈ (cycleSets σ).powerset,
+        (cycleSets σ).filter (· ⊆ A.biUnion id) = A := by
+      intro A hA
+      rw [mem_powerset] at hA
+      ext C
+      simp only [mem_filter]
+      constructor
+      · rintro ⟨hC, hCA⟩
+        obtain ⟨x, hx⟩ := nonempty_of_mem_cycleSets hC
+        obtain ⟨D, hDA, hxD⟩ := mem_biUnion.1 (hCA hx)
+        rwa [eq_cycleSet_of_mem hC hx, ← eq_cycleSet_of_mem (hA hDA) hxD]
+      · intro hCA
+        exact ⟨hA hCA, subset_biUnion_of_mem id hCA⟩
+    refine sum_nbij' (fun A => A.biUnion id) (fun T => (cycleSets σ).filter (· ⊆ T)) ?_ ?_ ?_ ?_ ?_
+    · intro A hA
+      rw [mem_powerset] at hA
+      refine mem_filter.2 ⟨mem_univ _, fun x => ?_⟩
+      simp only [mem_biUnion, id]
+      exact exists_congr fun C => and_congr_right fun hC => hmemC σ C (hA hC) x
+    · intro T _
+      exact mem_powerset.2 (filter_subset _ _)
+    · intro A hA
+      exact hj A hA
+    · intro T hT
+      rw [mem_filter] at hT
+      ext x
+      simp only [mem_biUnion, mem_filter, id]
+      constructor
+      · rintro ⟨C, ⟨_, hCT⟩, hxC⟩
+        exact hCT hxC
+      · intro hx
+        refine ⟨cycleSet σ x, ⟨cycleSet_mem_cycleSets σ x, fun y hy => ?_⟩, self_mem_cycleSet σ x⟩
+        exact (iff_of_sameCycle hT.2 (mem_cycleSet.1 hy)).1 hx
+    · intro A hA
+      rw [hj A hA, filter_not, hj A hA]
+  simp_rw [ha]
+  rw [sum_comm' (t' := univ) (s' := fun T => univ.filter fun σ => Stab σ T)
+    (h := fun σ T => by simp)]
+  refine sum_congr rfl fun T _ => ?_
+  rw [sum_mul_sum, ← Fintype.sum_prod_type']
+  -- step (c): split a permutation stabilising `T`
+  have hT' : ∀ σ : Perm β, Stab σ T → ∀ x, σ x ∉ T ↔ x ∉ T := fun σ h x => not_congr (h x)
+  refine sum_bij' (fun σ hσ => (σ.subtypePerm (mem_filter.1 hσ).2,
+      σ.subtypePerm (hT' σ (mem_filter.1 hσ).2)))
+    (fun q _ => Perm.subtypeCongr q.1 q.2) ?_ ?_ ?_ ?_ ?_
+  · intro σ _; exact mem_univ _
+  · intro q _
+    refine mem_filter.2 ⟨mem_univ _, fun x => ?_⟩
+    by_cases hx : x ∈ T
+    · rw [Perm.subtypeCongr.left_apply _ _ hx]
+      simp [hx]
+    · rw [Perm.subtypeCongr.right_apply _ _ hx]
+      simp only [hx, iff_false]
+      exact (q.2 ⟨x, hx⟩).2
+  · intro σ _
+    ext x
+    by_cases hx : x ∈ T
+    · rw [Perm.subtypeCongr.left_apply _ _ hx]; rfl
+    · rw [Perm.subtypeCongr.right_apply _ _ hx]; rfl
+  · intro q _
+    refine Prod.ext ?_ ?_
+    · ext x
+      simp [Perm.subtypeCongr.left_apply _ _ x.2]
+    · ext x
+      simp [Perm.subtypeCongr.right_apply _ _ x.2]
+  · intro σ hσ
+    have hS := (mem_filter.1 hσ).2
+    have h1 : (cycleSets σ).filter (· ⊆ T) = (cycleSets σ).filter fun C => ∀ x ∈ C, x ∈ T :=
+      filter_congr fun C _ => Iff.rfl
+    have h2 : (cycleSets σ).filter (fun C => ¬C ⊆ T) =
+        (cycleSets σ).filter fun C => ∀ x ∈ C, x ∉ T := by
+      refine filter_congr fun C hC => ?_
+      obtain ⟨y, rfl⟩ := mem_cycleSets.1 hC
+      constructor
+      · intro hsub x hx hxT
+        exact hsub fun z hz => (iff_of_sameCycle hS
+          ((mem_cycleSet.1 hx).symm.trans (mem_cycleSet.1 hz))).1 hxT
+      · intro hall hsub
+        exact hall y (self_mem_cycleSet σ y) (hsub (self_mem_cycleSet σ y))
+    rw [h1, h2, ← image_cycleSets_subtypePerm hS, ← image_cycleSets_subtypePerm (hT' σ hS),
+      prod_image fun C _ D _ h => map_injective _ h, prod_image fun C _ D _ h => map_injective _ h]
+    congr! 3
+
+end Split
+
+/-! ### Removing a point from a permutation -/
+
+section Skip
+
+variable {β : Type*} [Fintype β] [DecidableEq β]
+
+/-- The cycles of `skip σ a` are the cycles of `σ` with `a` removed. -/
+theorem map_cycleSet_skip (σ : Perm β) (a : β) (y : {x // x ≠ a}) :
+    (cycleSet (skip σ a) y).map (Function.Embedding.subtype _) = (cycleSet σ y).erase a := by
+  ext z
+  simp only [mem_map, mem_cycleSet, Function.Embedding.coe_subtype, mem_erase]
+  constructor
+  · rintro ⟨z', hz', rfl⟩
+    exact ⟨z'.2, (sameCycle_skip_iff σ a y z').1 hz'⟩
+  · rintro ⟨hz, h⟩
+    exact ⟨⟨z, hz⟩, (sameCycle_skip_iff σ a y ⟨z, hz⟩).2 h, rfl⟩
+
+/-- `{a}` is a cycle of `σ` if and only if `a` is a fixed point. -/
+theorem singleton_mem_cycleSets_iff (σ : Perm β) (a : β) : {a} ∈ cycleSets σ ↔ σ a = a := by
+  constructor
+  · intro h
+    have h1 := eq_cycleSet_of_mem h (mem_singleton_self a)
+    have h2 : σ a ∈ cycleSet σ a := mem_cycleSet.2 (Perm.sameCycle_apply_right.2 (.refl _ _))
+    rw [← h1, mem_singleton] at h2
+    exact h2
+  · intro h
+    convert cycleSet_mem_cycleSets σ a
+    ext y
+    simp only [mem_singleton, mem_cycleSet]
+    exact ⟨fun h' => h' ▸ .refl _ _, fun h' => (h'.eq_of_left h).symm⟩
+
+omit [Fintype β] in
+/-- Restricting a finset to `{x // x ≠ a}` and mapping back removes `a`. -/
+theorem map_subtype_ne (C : Finset β) (a : β) :
+    (C.subtype (· ≠ a)).map (Function.Embedding.subtype _) = C.erase a := by
+  rw [subtype_map, filter_ne']
+
+/-- The cycles of `σ` other than the fixed point `a` correspond to the cycles of `skip σ a`, with
+`a` removed. -/
+theorem prod_cycleSets_skip {R : Type*} [CommMonoid R] (σ : Perm β) (a : β)
+    (F : Finset β → R) (hF : ∀ C, F (C.erase a) = F C) :
+    ∏ C ∈ cycleSets σ, F C =
+      (if σ a = a then F {a} else 1) *
+        ∏ D ∈ cycleSets (skip σ a), F (D.map (Function.Embedding.subtype _)) := by
+  rw [← prod_filter_mul_prod_filter_not (cycleSets σ) (fun C => C = {a})]
+  congr 1
+  · split_ifs with h
+    · simp only [filter_eq', (singleton_mem_cycleSets_iff σ a).2 h, ↓reduceIte, prod_singleton]
+    · have : {a} ∉ cycleSets σ := fun h' => h ((singleton_mem_cycleSets_iff σ a).1 h')
+      simp only [filter_eq', this, ↓reduceIte, prod_empty]
+  have hy : ∀ C ∈ cycleSets σ, C ≠ {a} → ∃ y ∈ C, y ≠ a := by
+    intro C hC hCa
+    by_contra! hcon
+    obtain ⟨z, hz⟩ := nonempty_of_mem_cycleSets hC
+    have hza := hcon z hz
+    subst hza
+    have h1 := eq_cycleSet_of_mem hC hz
+    have h2 : σ z ∈ C := by rw [h1]; exact mem_cycleSet.2 (Perm.sameCycle_apply_right.2 (.refl _ _))
+    have h3 : σ z = z := hcon _ h2
+    exact hCa (h1.trans (eq_cycleSet_of_mem ((singleton_mem_cycleSets_iff σ z).2 h3)
+      (mem_singleton_self z)).symm)
+  refine prod_nbij (fun C => C.subtype (· ≠ a)) ?_ ?_ ?_ ?_
+  · intro C hC
+    rw [mem_filter] at hC
+    obtain ⟨y, hyC, hya⟩ := hy C hC.1 hC.2
+    have : C.subtype (· ≠ a) = cycleSet (skip σ a) ⟨y, hya⟩ := by
+      apply map_injective (Function.Embedding.subtype (· ≠ a))
+      rw [map_subtype_ne, map_cycleSet_skip, ← eq_cycleSet_of_mem hC.1 hyC]
+    rw [this]
+    exact cycleSet_mem_cycleSets _ _
+  · intro C hC C' hC' h
+    rw [mem_coe, mem_filter] at hC hC'
+    have h' := congrArg (Finset.map (Function.Embedding.subtype (· ≠ a))) h
+    simp only [map_subtype_ne] at h'
+    obtain ⟨y, hyC, hya⟩ := hy C hC.1 hC.2
+    have hyC' : y ∈ C' := (mem_erase.1 (h' ▸ mem_erase.2 ⟨hya, hyC⟩)).2
+    exact (eq_cycleSet_of_mem hC.1 hyC).trans (eq_cycleSet_of_mem hC'.1 hyC').symm
+  · intro D hD
+    obtain ⟨y, rfl⟩ := mem_cycleSets.1 (mem_coe.1 hD)
+    refine ⟨cycleSet σ y, mem_coe.2 (mem_filter.2 ⟨cycleSet_mem_cycleSets σ y, fun h => ?_⟩), ?_⟩
+    · have := self_mem_cycleSet σ (y : β)
+      rw [h, mem_singleton] at this
+      exact y.2 this
+    · apply map_injective (Function.Embedding.subtype (· ≠ a))
+      rw [map_subtype_ne, map_cycleSet_skip]
+  · intro C _
+    rw [map_subtype_ne, hF]
+
+/-- Every permutation of `{x // x ≠ a}` arises from `1 + (|β| - 1)` permutations of `β` by
+inserting `a`, one of which fixes `a`. -/
+theorem sum_skip {R : Type*} [CommSemiring R] (a : β) (t : R) (H : Perm {x // x ≠ a} → R) :
+    ∑ σ : Perm β, (if σ a = a then t else 1) * H (skip σ a) =
+      (t + (Fintype.card β - 1 : ℕ)) * ∑ τ, H τ := by
+  rw [← sum_filter_add_sum_filter_not _ (fun σ : Perm β => σ a = a)]
+  have hA : ∑ σ : Perm β with σ a = a, (if σ a = a then t else 1) * H (skip σ a) =
+      t * ∑ τ, H τ := by
+    rw [mul_sum]
+    refine sum_nbij' (fun σ => skip σ a) (fun τ => Perm.ofSubtype τ) ?_ ?_ ?_ ?_ ?_
+    · intro σ _; exact mem_univ _
+    · intro τ _
+      exact mem_filter.2 ⟨mem_univ _, ofSubtype_apply_self a τ⟩
+    · intro σ hσ
+      exact ofSubtype_skip_of_apply_eq σ (mem_filter.1 hσ).2
+    · intro τ _
+      exact skip_ofSubtype a τ
+    · intro σ hσ
+      simp only [(mem_filter.1 hσ).2, ↓reduceIte]
+  have hB : ∑ σ : Perm β with ¬σ a = a, (if σ a = a then t else 1) * H (skip σ a) =
+      ((Fintype.card β - 1 : ℕ) : R) * ∑ τ, H τ := by
+    have hcard : Fintype.card {x // x ≠ a} = Fintype.card β - 1 := by
+      rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq]
+    have hprod : ∑ q : Perm {x // x ≠ a} × {x // x ≠ a}, H q.1 =
+        ((Fintype.card β - 1 : ℕ) : R) * ∑ τ, H τ := by
+      rw [Fintype.sum_prod_type, ← hcard, mul_sum]
+      refine sum_congr rfl fun τ _ => ?_
+      simp only [sum_const, card_univ, nsmul_eq_mul]
+    rw [← hprod]
+    refine sum_bij' (fun σ hσ => (skip σ a, ⟨σ⁻¹ a, fun h => (mem_filter.1 hσ).2
+        (by rw [Perm.inv_eq_iff_eq] at h; exact h.symm)⟩))
+      (fun q _ => Perm.ofSubtype q.1 * swap (q.2 : β) a) ?_ ?_ ?_ ?_ ?_
+    · intro σ _; exact mem_univ _
+    · intro q _
+      refine mem_filter.2 ⟨mem_univ _, ?_⟩
+      rw [ofSubtype_mul_swap_apply_self]
+      exact (q.1 q.2).2
+    · intro σ hσ
+      exact ofSubtype_skip_mul_swap σ (mem_filter.1 hσ).2
+    · intro q _
+      refine Prod.ext (skip_ofSubtype_mul_swap a q.1 q.2) (Subtype.ext ?_)
+      exact Perm.inv_eq_iff_eq.2 (ofSubtype_mul_swap_apply_arc a q.1 q.2).symm
+    · intro σ hσ
+      simp only [(mem_filter.1 hσ).2, ↓reduceIte, one_mul]
+  rw [hA, hB, add_mul]
+
+/-- Counting points of `{x // x ≠ a}` with a property. -/
+theorem card_filter_subtype_ne (P : β → Prop) [DecidablePred P] (a : β) :
+    #({x | P x.1} : Finset {x // x ≠ a}) = #(({x | P x} : Finset β).erase a) := by
+  rw [← card_map (Function.Embedding.subtype _)]
+  congr 1
+  ext x
+  simp [and_comm]
+
+/-- The weight of a cycle containing `k` marked points: `t` if `k = 0`, `1` if `k = 1`, and `0`
+otherwise. -/
+def markWeight {R : Type*} [Semiring R] (t : R) (k : ℕ) : R :=
+  if k = 0 then t else if k = 1 then 1 else 0
+
+/-- **Cycle sums with marked points.** Summing over all permutations, with weight `t` for each
+cycle without marked points, `1` for each cycle with exactly one marked point and `0` otherwise,
+gives the rising factorial `(t + s) (t + s + 1) ⋯ (t + s + u - 1)`, where `s` and `u` are the
+numbers of marked and unmarked points. For `s = 0` this is `∑_σ t ^ c(σ)`. -/
+theorem sum_prod_markWeight {R : Type*} [CommSemiring R] (P : β → Prop) [DecidablePred P]
+    (t : R) :
+    ∑ σ : Perm β, ∏ C ∈ cycleSets σ, markWeight t #{x ∈ C | P x} =
+      ∏ i ∈ range #({x | ¬P x} : Finset β), (t + (#({x | P x} : Finset β) + i : ℕ)) := by
+  induction h : #({x | ¬P x} : Finset β) generalizing β with
+  | zero =>
+    rw [prod_range_zero]
+    have hP : ∀ x, P x := by
+      intro x
+      by_contra hx
+      rw [card_eq_zero, filter_eq_empty_iff] at h
+      exact h (mem_univ x) hx
+    rw [sum_eq_single (1 : Perm β)]
+    · refine prod_eq_one fun C hC => ?_
+      obtain ⟨x, rfl⟩ := mem_cycleSets.1 hC
+      have : cycleSet (1 : Perm β) x = {x} := by
+        ext y; simp [eq_comm]
+      simp [this, hP, markWeight]
+    · intro σ _ hσ
+      obtain ⟨x, hx⟩ : ∃ x, σ x ≠ x := by
+        by_contra! hcon
+        exact hσ (Equiv.ext hcon)
+      refine prod_eq_zero (cycleSet_mem_cycleSets σ x) ?_
+      have h2 : 2 ≤ #{y ∈ cycleSet σ x | P y} := by
+        rw [filter_true_of_mem fun y _ => hP y]
+        refine one_lt_card.2 ⟨x, self_mem_cycleSet σ x, σ x,
+          mem_cycleSet.2 (Perm.sameCycle_apply_right.2 (.refl _ _)), hx.symm⟩
+      have h3 : #{y ∈ cycleSet σ x | P y} ≠ 0 := by omega
+      have h4 : #{y ∈ cycleSet σ x | P y} ≠ 1 := by omega
+      simp only [markWeight, h3, h4, ↓reduceIte]
+    · intro h1; exact absurd (mem_univ _) h1
+  | succ n ih =>
+    obtain ⟨a, ha⟩ : ∃ a, ¬P a := by
+      by_contra! hcon
+      rw [filter_false_of_mem fun x _ hx => hx (hcon x), card_empty] at h
+      exact absurd h (Nat.succ_ne_zero n).symm
+    have hF : ∀ C : Finset β,
+        markWeight t #{x ∈ C.erase a | P x} = markWeight t #{x ∈ C | P x} := by
+      intro C
+      rw [filter_erase, erase_eq_of_notMem (fun h' => ha (mem_filter.1 h').2)]
+    simp_rw [prod_cycleSets_skip _ a (fun C => markWeight t #{x ∈ C | P x}) hF]
+    have hsingle : markWeight t #{x ∈ ({a} : Finset β) | P x} = t := by
+      simp [markWeight, ha]
+    simp_rw [hsingle]
+    have hH : ∀ τ : Perm {x // x ≠ a}, ∏ D ∈ cycleSets τ,
+        markWeight t #{x ∈ D.map (Function.Embedding.subtype _) | P x} =
+        ∏ D ∈ cycleSets τ, markWeight t #{x ∈ D | P x.1} := by
+      intro τ
+      refine prod_congr rfl fun D _ => ?_
+      rw [filter_map, card_map]
+      rfl
+    simp_rw [hH]
+    rw [sum_skip a t (fun τ => ∏ D ∈ cycleSets τ, markWeight t #{x ∈ D | P x.1})]
+    have hn : #({x | ¬P x.1} : Finset {x // x ≠ a}) = n := by
+      rw [card_filter_subtype_ne (fun x : β => ¬P x) a, card_erase_of_mem (by simp [ha]),
+        h]
+      rfl
+    have hm : #({x | P x.1} : Finset {x // x ≠ a}) = #({x | P x} : Finset β) := by
+      rw [card_filter_subtype_ne, erase_eq_of_notMem (fun h' => ha (mem_filter.1 h').2)]
+    rw [ih (fun x : {x // x ≠ a} => P x.1) hn, hm, prod_range_succ, mul_comm]
+    have hcard : Fintype.card β = #({x | P x} : Finset β) + (n + 1) := by
+      rw [← h, ← card_univ]
+      exact (card_filter_add_card_filter_not P).symm
+    have e : #({x | P x} : Finset β) + (n + 1) - 1 = #({x | P x} : Finset β) + n := by omega
+    rw [hcard, e]
+
+end Skip
+
+/-! ### Cycles through the extra points -/
+
+section Marked
+
+variable {α M R : Type*} [Fintype α] [DecidableEq α] [Fintype M] [DecidableEq M]
+  [CommSemiring R]
+
+/-- Counting points of a subtype with a property. -/
+theorem card_filter_subtype {β : Type*} [Fintype β] (Q P : β → Prop) [DecidablePred Q]
+    [DecidablePred P] : #({x | P x.1} : Finset {x // Q x}) = #({x | Q x ∧ P x} : Finset β) := by
+  rw [← card_map (Function.Embedding.subtype _)]
+  congr 1
+  ext x
+  simp [and_comm]
+
+omit [Fintype α] [DecidableEq α] [Fintype M] [DecidableEq M] in
+/-- The `α`-part of a finset of `α` viewed in `α ⊕ M`. -/
+@[simp]
+theorem toLeft_map_inl (D : Finset α) :
+    (D.map Function.Embedding.inl : Finset (α ⊕ M)).toLeft = D := by
+  ext; simp
+
+omit [Fintype α] [DecidableEq α] [Fintype M] [DecidableEq M] in
+/-- A finset of `α` viewed in `α ⊕ M` has no `M`-part. -/
+@[simp]
+theorem toRight_map_inl (D : Finset α) :
+    (D.map Function.Embedding.inl : Finset (α ⊕ M)).toRight = ∅ := by
+  ext; simp
+
+/-- The weight of a cycle of a permutation of `α ⊕ M`: `F` of its part in `α` if it avoids `M`,
+`1` if it contains exactly one point of `M`, and `0` otherwise. -/
+def markedWeight (F : Finset α → R) (C : Finset (α ⊕ M)) : R :=
+  if #C.toRight = 0 then F C.toLeft else if #C.toRight = 1 then 1 else 0
+
+/-- **The rising factorial identity.** Summing over permutations of `α ⊕ M` in which every cycle
+contains at most one point of `M`, with weight `F` on the cycles inside `α`, is the same as summing
+over permutations of `α` with weight `F + |M|` on every cycle. -/
+theorem sum_prod_markedWeight (F : Finset α → R) :
+    ∑ π : Perm (α ⊕ M), ∏ C ∈ cycleSets π, markedWeight F C =
+      ∑ τ : Perm α, ∏ C ∈ cycleSets τ, (F C + (Fintype.card M : R)) := by
+  set m := Fintype.card M
+  let G1 : Finset (α ⊕ M) → R := fun C => if #C.toRight = 0 then F C.toLeft else 0
+  let G2 : Finset (α ⊕ M) → R := fun C => markWeight 0 #C.toRight
+  have hG : ∀ C, markedWeight F C = G1 C + G2 C := by
+    intro C
+    simp only [markedWeight, G1, G2, markWeight]
+    split_ifs <;> simp_all
+  simp_rw [hG]
+  rw [sum_prod_cycleSets_add, sum_prod_cycleSets_add]
+  -- the rising factorial
+  have hrise : ∀ T' : Finset α,
+      (∑ σ : Perm {x // x ∉ T'.map (Function.Embedding.inl : α ↪ α ⊕ M)},
+        ∏ C ∈ cycleSets σ, G2 (C.map (Function.Embedding.subtype _))) =
+      ∑ σ : Perm {a // a ∉ T'}, ∏ C ∈ cycleSets σ, (m : R) := by
+    intro T'
+    have e1 : ∀ σ : Perm {x // x ∉ T'.map (Function.Embedding.inl : α ↪ α ⊕ M)},
+        ∏ C ∈ cycleSets σ, G2 (C.map (Function.Embedding.subtype _)) =
+        ∏ C ∈ cycleSets σ, markWeight 0 #{x ∈ C | x.1.isRight} := by
+      intro σ
+      refine prod_congr rfl fun C _ => ?_
+      simp only [G2]
+      congr 1
+      rw [← card_map (Function.Embedding.subtype _), ← card_map Function.Embedding.inr]
+      congr 1
+      ext x
+      rcases x with a | w <;> simp
+    have e2 : ∀ σ : Perm {a // a ∉ T'}, ∏ C ∈ cycleSets σ, (m : R) =
+        ∏ C ∈ cycleSets σ, markWeight (m : R) #{x ∈ C | False} := by
+      intro σ
+      simp [markWeight]
+    simp_rw [e1, e2]
+    rw [sum_prod_markWeight, sum_prod_markWeight]
+    have k2 : #({x | (x.1 : α ⊕ M).isRight = true} :
+        Finset {x // x ∉ T'.map (Function.Embedding.inl : α ↪ α ⊕ M)}) = m := by
+      rw [card_filter_subtype (fun x => x ∉ T'.map Function.Embedding.inl)
+        (fun x : α ⊕ M => x.isRight = true)]
+      change _ = Fintype.card M
+      rw [← card_univ, ← card_map (Function.Embedding.inr : M ↪ α ⊕ M)]
+      congr 1
+      ext x
+      rcases x with a | w <;> simp
+    have k1 : #({x | ¬(x.1 : α ⊕ M).isRight = true} :
+        Finset {x // x ∉ T'.map (Function.Embedding.inl : α ↪ α ⊕ M)}) =
+        #({x | ¬False} : Finset {a // a ∉ T'}) := by
+      rw [card_filter_subtype (fun x => x ∉ T'.map Function.Embedding.inl)
+        (fun x : α ⊕ M => ¬x.isRight = true), card_filter_subtype (fun a => a ∉ T')
+        (fun _ => ¬False), ← card_map (Function.Embedding.inl : α ↪ α ⊕ M)]
+      congr 1
+      ext x
+      rcases x with a | w <;> simp
+    have k3 : #({x | False} : Finset {a // a ∉ T'}) = 0 := by simp
+    rw [k1, k2, k3]
+    refine prod_congr rfl fun i _ => ?_
+    simp
+  -- the part inside `α`
+  have hP1 : ∀ T' : Finset α,
+      (∑ σ : Perm {x // x ∈ T'.map (Function.Embedding.inl : α ↪ α ⊕ M)},
+        ∏ C ∈ cycleSets σ, G1 (C.map (Function.Embedding.subtype _))) =
+      ∑ σ : Perm {a // a ∈ T'}, ∏ C ∈ cycleSets σ, F (C.map (Function.Embedding.subtype _)) := by
+    intro T'
+    let f : {a // a ∈ T'} → {x // x ∈ T'.map (Function.Embedding.inl : α ↪ α ⊕ M)} :=
+      fun a => ⟨.inl a.1, mem_map_of_mem _ a.2⟩
+    have hf : Function.Bijective f := by
+      constructor
+      · intro a b h
+        exact Subtype.ext (Sum.inl_injective (congrArg Subtype.val h))
+      · rintro ⟨x, hx⟩
+        obtain ⟨a, ha, rfl⟩ := mem_map.1 hx
+        exact ⟨⟨a, ha⟩, rfl⟩
+    rw [sum_prod_cycleSets_equiv (Equiv.ofBijective f hf)]
+    refine sum_congr rfl fun σ _ => prod_congr rfl fun C _ => ?_
+    have : ((C.map (Equiv.ofBijective f hf).toEmbedding).map (Function.Embedding.subtype _)) =
+        (C.map (Function.Embedding.subtype _)).map Function.Embedding.inl := by
+      rw [map_map, map_map]
+      rfl
+    simp only [G1, this, toRight_map_inl, toLeft_map_inl, card_empty, ↓reduceIte]
+  have hzero : ∀ T : Finset (α ⊕ M), T ∉ univ.image (fun T' : Finset α => T'.map .inl) →
+      (∑ σ : Perm {x // x ∈ T}, ∏ C ∈ cycleSets σ, G1 (C.map (Function.Embedding.subtype _))) *
+        (∑ σ : Perm {x // x ∉ T}, ∏ C ∈ cycleSets σ, G2 (C.map (Function.Embedding.subtype _)))
+        = 0 := by
+    intro T hT
+    obtain ⟨w, hw⟩ : ∃ w, Sum.inr w ∈ T := by
+      by_contra! hcon
+      refine hT (mem_image.2 ⟨T.toLeft, mem_univ _, ?_⟩)
+      ext x
+      rcases x with a | w
+      · simp
+      · simp [hcon w]
+    refine mul_eq_zero_of_left (sum_eq_zero fun σ _ => ?_) _
+    refine prod_eq_zero (cycleSet_mem_cycleSets σ ⟨.inr w, hw⟩) ?_
+    have : #((cycleSet σ ⟨.inr w, hw⟩).map (Function.Embedding.subtype _)).toRight ≠ 0 := by
+      rw [← pos_iff_ne_zero, card_pos]
+      exact ⟨w, mem_toRight.2 (mem_map_of_mem _ (self_mem_cycleSet σ _))⟩
+    simp only [G1, this, ↓reduceIte]
+  rw [← sum_subset (subset_univ _) fun T _ hT => hzero T hT,
+    sum_image fun T' _ T'' _ h => map_injective _ h]
+  refine sum_congr rfl fun T' _ => ?_
+  rw [hP1, hrise]
+
+end Marked
+
+/-! ### Skew products over `ZMod p` -/
+
+section Skew
+
+variable {p : ℕ} {Q : Type*}
+
+/-- The skew product of a permutation `π` of `Q` with a displacement `d : Q → ZMod p`: the
+permutation `(b, q) ↦ (b + d q, π q)` of `ZMod p × Q`. -/
+def skew (π : Perm Q) (d : Q → ZMod p) : Perm (ZMod p × Q) where
+  toFun x := (x.1 + d x.2, π x.2)
+  invFun x := (x.1 - d (π.symm x.2), π.symm x.2)
+  left_inv x := by simp
+  right_inv x := by simp
+
+/-- The formula for the skew product. -/
+@[simp]
+theorem skew_apply (π : Perm Q) (d : Q → ZMod p) (x : ZMod p × Q) :
+    skew π d x = (x.1 + d x.2, π x.2) := rfl
+
+/-- Powers of a skew product: the displacements add up along the orbit. -/
+theorem skew_pow_apply (π : Perm Q) (d : Q → ZMod p) (n : ℕ) (b : ZMod p) (q : Q) :
+    (skew π d ^ n) (b, q) = (b + ∑ i ∈ range n, d ((π ^ i) q), (π ^ n) q) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ', Perm.mul_apply, ih, skew_apply, sum_range_succ, pow_succ' π, Perm.mul_apply,
+      add_assoc]
+
+variable [Fintype Q] [DecidableEq Q]
+
+omit [DecidableEq Q] in
+/-- Every point of a finite type has positive minimal period under a permutation. -/
+theorem minimalPeriod_pos_perm (π : Perm Q) (q : Q) : 0 < Function.minimalPeriod π q := by
+  refine Function.IsPeriodicPt.minimalPeriod_pos (orderOf_pos π) ?_
+  change (π ^ orderOf π) q = q
+  rw [pow_orderOf_eq_one, Perm.one_apply]
+
+omit [Fintype Q] [DecidableEq Q] in
+/-- Going once around a cycle returns to the start. -/
+theorem pow_minimalPeriod_apply (π : Perm Q) (q : Q) : (π ^ Function.minimalPeriod π q) q = q :=
+  Function.isPeriodicPt_minimalPeriod π q
+
+/-- Summing along a cycle. -/
+theorem sum_range_minimalPeriod {M : Type*} [AddCommMonoid M] (π : Perm Q) (g : Q → M) (q : Q) :
+    ∑ i ∈ range (Function.minimalPeriod π q), g ((π ^ i) q) = ∑ y ∈ cycleSet π q, g y := by
+  refine sum_nbij (fun i => (π ^ i) q) ?_ ?_ ?_ ?_
+  · intro i _
+    exact mem_cycleSet.2 (Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _))
+  · intro i hi j hj h
+    exact Function.iterate_injOn_Iio_minimalPeriod (f := π) (x := q)
+      (by simpa using hi) (by simpa using hj) h
+  · intro y hy
+    obtain ⟨n, hn⟩ := (mem_cycleSet.1 (mem_coe.1 hy)).exists_nat_pow_eq
+    refine ⟨n % Function.minimalPeriod π q,
+      mem_coe.2 (mem_range.2 (Nat.mod_lt _ (minimalPeriod_pos_perm π q))), ?_⟩
+    rw [← hn]
+    exact Function.iterate_mod_minimalPeriod_eq
+  · intro i _
+    rfl
+
+variable [NeZero p] (π : Perm Q) (d : Q → ZMod p)
+
+omit [NeZero p] in
+/-- Going once around the cycle of `q` shifts by the total displacement of the cycle. -/
+theorem skew_pow_minimalPeriod_pow_apply (b : ZMod p) (q : Q) (k : ℕ) :
+    ((skew π d ^ Function.minimalPeriod π q) ^ k) (b, q) =
+      (b + k • ∑ y ∈ cycleSet π q, d y, q) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', Perm.mul_apply, ih, skew_pow_apply, sum_range_minimalPeriod π d,
+      pow_minimalPeriod_apply, succ_nsmul]
+    congr 1
+    abel
+
+omit [DecidableEq Q] in
+/-- The projection of a cycle of a skew product lies in a cycle of `π`. -/
+theorem sameCycle_skew_snd {x y : ZMod p × Q} (h : (skew π d).SameCycle x y) :
+    π.SameCycle x.2 y.2 := by
+  obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+  obtain ⟨b, q⟩ := x
+  rw [skew_pow_apply] at hn
+  rw [← hn]
+  exact Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _)
+
+/-- The projection of a cycle of a skew product is a cycle of `π`. -/
+theorem image_snd_cycleSet_skew (b : ZMod p) (q : Q) :
+    (cycleSet (skew π d) (b, q)).image Prod.snd = cycleSet π q := by
+  ext y
+  simp only [mem_image, mem_cycleSet]
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact sameCycle_skew_snd π d hx
+  · intro h
+    obtain ⟨n, rfl⟩ := h.exists_nat_pow_eq
+    refine ⟨(skew π d ^ n) (b, q), Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _), ?_⟩
+    rw [skew_pow_apply]
+
+/-- If the displacement of the cycle of `q` vanishes, the points `(b, q)` lie in different cycles
+of the skew product. -/
+theorem eq_of_sameCycle_skew (q : Q) (h0 : ∑ y ∈ cycleSet π q, d y = 0) {b b' : ZMod p}
+    (h : (skew π d).SameCycle (b, q) (b', q)) : b = b' := by
+  obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+  have hq : (π ^ n) q = q := by rw [skew_pow_apply] at hn; exact congrArg Prod.snd hn
+  obtain ⟨k, rfl⟩ := Function.IsPeriodicPt.minimalPeriod_dvd (f := π) (x := q) (n := n) hq
+  rw [pow_mul, skew_pow_minimalPeriod_pow_apply, h0, smul_zero, add_zero] at hn
+  exact congrArg Prod.fst hn
+
+variable [Fact p.Prime]
+
+/-- If the displacement of the cycle of `q` does not vanish, all points `(b, q)` lie in one cycle
+of the skew product. -/
+theorem sameCycle_skew_of_ne (q : Q) (h0 : ∑ y ∈ cycleSet π q, d y ≠ 0) (b b' : ZMod p) :
+    (skew π d).SameCycle (b, q) (b', q) := by
+  set V := ∑ y ∈ cycleSet π q, d y
+  have hk : b' = b + ((b' - b) / V).val • V := by
+    rw [nsmul_eq_mul, ZMod.natCast_zmod_val, div_mul_cancel₀ _ h0]
+    ring
+  rw [hk, ← skew_pow_minimalPeriod_pow_apply, ← pow_mul]
+  exact Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _)
+
+/-- **Cycles of a skew product.** A cycle `C` of `π` with total displacement `V_C` lifts to `p`
+cycles of the skew product if `V_C = 0` and to a single cycle otherwise. -/
+theorem numCycles_skew :
+    numCycles (skew π d) = ∑ C ∈ cycleSets π, if ∑ y ∈ C, d y = 0 then p else 1 := by
+  rw [numCycles_eq_card_cycleSets,
+    card_eq_sum_card_fiberwise (f := fun D => D.image Prod.snd) (t := cycleSets π)]
+  swap
+  · intro D hD
+    obtain ⟨⟨b, q⟩, rfl⟩ := mem_cycleSets.1 (mem_coe.1 hD)
+    rw [mem_coe]
+    change (cycleSet (skew π d) (b, q)).image Prod.snd ∈ cycleSets π
+    rw [image_snd_cycleSet_skew]
+    exact cycleSet_mem_cycleSets π q
+  refine sum_congr rfl fun C hC => ?_
+  obtain ⟨q, rfl⟩ := mem_cycleSets.1 hC
+  have hfib : {D ∈ cycleSets (skew π d) | D.image Prod.snd = cycleSet π q} =
+      univ.image fun b => cycleSet (skew π d) (b, q) := by
+    ext D
+    simp only [mem_filter, mem_image, mem_univ, true_and]
+    constructor
+    · rintro ⟨hD, hDC⟩
+      obtain ⟨⟨b, q'⟩, rfl⟩ := mem_cycleSets.1 hD
+      rw [image_snd_cycleSet_skew, cycleSet_eq_iff] at hDC
+      obtain ⟨n, hn⟩ := hDC.exists_nat_pow_eq
+      refine ⟨((skew π d ^ n) (b, q')).1, ?_⟩
+      rw [cycleSet_eq_iff]
+      have : ((skew π d ^ n) (b, q')) = (((skew π d ^ n) (b, q')).1, q) := by
+        rw [skew_pow_apply, hn]
+      rw [← this]
+      exact (Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _)).symm
+    · rintro ⟨b, rfl⟩
+      exact ⟨cycleSet_mem_cycleSets _ _, image_snd_cycleSet_skew π d b q⟩
+  rw [hfib]
+  split_ifs with h0
+  · rw [card_image_of_injective, card_univ, ZMod.card]
+    intro b b' h
+    exact eq_of_sameCycle_skew π d q h0 (cycleSet_eq_iff.1 h)
+  · rw [card_eq_one]
+    refine ⟨cycleSet (skew π d) (0, q), ?_⟩
+    ext D
+    simp only [mem_image, mem_univ, true_and, mem_singleton]
+    constructor
+    · rintro ⟨b, rfl⟩
+      exact cycleSet_eq_iff.2 (sameCycle_skew_of_ne π d q h0 b 0)
+    · rintro rfl
+      exact ⟨0, rfl⟩
+
+end Skew
+
+/-! ### Contracting passages through extra points -/
+
+section Contract
+
+variable {α M : Type*}
+
+/-- The involution of `(α ⊕ M) ⊕ M` exchanging `inl (inr w)` and `inr w`. -/
+def swapOut : Perm ((α ⊕ M) ⊕ M) where
+  toFun
+    | .inl (.inl a) => .inl (.inl a)
+    | .inl (.inr w) => .inr w
+    | .inr w => .inl (.inr w)
+  invFun
+    | .inl (.inl a) => .inl (.inl a)
+    | .inl (.inr w) => .inr w
+    | .inr w => .inl (.inr w)
+  left_inv x := by rcases x with (a | w) | w <;> rfl
+  right_inv x := by rcases x with (a | w) | w <;> rfl
+
+/-- The permutation `π` of `α ⊕ M` with the point `inr w` inserted after `inl (inr w)` for every
+`w`: a passage `inl (inr w) → inr w → inl (π (inr w))`. -/
+def insertOut (π : Perm (α ⊕ M)) : Perm ((α ⊕ M) ⊕ M) :=
+  Perm.sumCongr π 1 * swapOut
+
+variable (π : Perm (α ⊕ M))
+
+/-- `insertOut π` on a point `inl (inl a)`. -/
+@[simp]
+theorem insertOut_inl_inl (a : α) : insertOut π (.inl (.inl a)) = .inl (π (.inl a)) := rfl
+
+/-- `insertOut π` sends `inl (inr w)` to the inserted point `inr w`. -/
+@[simp]
+theorem insertOut_inl_inr (w : M) : insertOut π (.inl (.inr w)) = .inr w := rfl
+
+/-- `insertOut π` sends the inserted point `inr w` on to `inl (π (inr w))`. -/
+@[simp]
+theorem insertOut_inr (w : M) : insertOut π (.inr w) = .inl (π (.inr w)) := rfl
+
+/-- The inserted point `inr w` lies in the cycle of `inl (inr w)`. -/
+theorem sameCycle_insertOut_inr (w : M) :
+    (insertOut π).SameCycle (.inl (.inr w)) (.inr w) := ⟨1, by simp⟩
+
+/-- `inl γ` and `inl (π γ)` lie in the same cycle of `insertOut π`. -/
+theorem sameCycle_insertOut_inl_apply (γ : α ⊕ M) :
+    (insertOut π).SameCycle (.inl γ) (.inl (π γ)) := by
+  rcases γ with a | w
+  · exact ⟨1, by simp⟩
+  · exact (sameCycle_insertOut_inr π w).trans ⟨1, by simp⟩
+
+variable [Fintype α] [DecidableEq α] [Fintype M] [DecidableEq M]
+
+omit [DecidableEq α] [DecidableEq M] in
+/-- Inserting points does not change which points lie in the same cycle. -/
+theorem sameCycle_insertOut_inl_iff (γ γ' : α ⊕ M) :
+    (insertOut π).SameCycle (.inl γ) (.inl γ') ↔ π.SameCycle γ γ' := by
+  constructor
+  · intro h
+    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+    suffices key : ∀ n : ℕ, Sum.elim (π.SameCycle γ) (fun w => π.SameCycle γ (.inr w))
+        ((insertOut π ^ n) (.inl γ)) by
+      have := key n
+      rwa [hn] at this
+    intro n
+    induction n with
+    | zero => exact Perm.SameCycle.refl _ _
+    | succ n ih =>
+      rw [pow_succ', Perm.mul_apply]
+      rcases h' : (insertOut π ^ n) (.inl γ) with (a | w) | w <;> rw [h'] at ih
+      · exact Perm.sameCycle_apply_right.2 ih
+      · exact ih
+      · exact Perm.sameCycle_apply_right.2 ih
+  · intro h
+    obtain ⟨n, rfl⟩ := h.exists_nat_pow_eq
+    clear h
+    induction n with
+    | zero => exact Perm.SameCycle.refl _ _
+    | succ n ih =>
+      rw [pow_succ', Perm.mul_apply]
+      exact ih.trans (sameCycle_insertOut_inl_apply π _)
+
+/-- The cycles of `insertOut π`, restricted to `α ⊕ M`, are the cycles of `π`. -/
+theorem toLeft_cycleSet_insertOut (γ : α ⊕ M) :
+    (cycleSet (insertOut π) (.inl γ)).toLeft = cycleSet π γ := by
+  ext γ'
+  simp [sameCycle_insertOut_inl_iff]
+
+/-- Every cycle of `insertOut π` passes through a point `inl γ`. -/
+theorem exists_cycleSet_insertOut_eq (x : (α ⊕ M) ⊕ M) :
+    ∃ γ, cycleSet (insertOut π) x = cycleSet (insertOut π) (.inl γ) := by
+  rcases x with γ | w
+  · exact ⟨γ, rfl⟩
+  · exact ⟨.inr w, cycleSet_eq_iff.2 (sameCycle_insertOut_inr π w).symm⟩
+
+/-- **Contraction.** Inserting the points `inr w` with displacement `0` does not change the
+cycles, up to the inserted points, nor their total displacements. -/
+theorem sum_cycleSets_insertOut {G N : Type*} [AddCommMonoid G] [AddCommMonoid N]
+    (δ : α ⊕ M → G) (g : G → N) :
+    ∑ C ∈ cycleSets (insertOut π), g (∑ x ∈ C, Sum.elim δ 0 x) =
+      ∑ C ∈ cycleSets π, g (∑ x ∈ C, δ x) := by
+  refine sum_nbij (fun C => C.toLeft) ?_ ?_ ?_ ?_
+  · intro C hC
+    obtain ⟨x, rfl⟩ := mem_cycleSets.1 hC
+    obtain ⟨γ, hγ⟩ := exists_cycleSet_insertOut_eq π x
+    rw [hγ, toLeft_cycleSet_insertOut]
+    exact cycleSet_mem_cycleSets π γ
+  · intro C hC D hD h
+    obtain ⟨x, rfl⟩ := mem_cycleSets.1 (mem_coe.1 hC)
+    obtain ⟨y, rfl⟩ := mem_cycleSets.1 (mem_coe.1 hD)
+    obtain ⟨γ, hγ⟩ := exists_cycleSet_insertOut_eq π x
+    obtain ⟨γ', hγ'⟩ := exists_cycleSet_insertOut_eq π y
+    simp only [hγ, hγ', toLeft_cycleSet_insertOut] at h ⊢
+    exact cycleSet_eq_iff.2 ((sameCycle_insertOut_inl_iff π γ γ').2 (cycleSet_eq_iff.1 h))
+  · intro C hC
+    obtain ⟨γ, rfl⟩ := mem_cycleSets.1 (mem_coe.1 hC)
+    exact ⟨_, mem_coe.2 (cycleSet_mem_cycleSets _ (.inl γ)), toLeft_cycleSet_insertOut π γ⟩
+  · intro C _
+    rw [sum_sum_eq_sum_toLeft_add_sum_toRight]
+    simp
+
+end Contract
+
+/-! ### Permutations of a sum type -/
+
+section SumPerm
+
+variable {A B : Type*}
+
+/-- Cycles of `Perm.sumCongr` on the left summand. -/
+theorem sameCycle_sumCongr_inl (a : Perm A) (b : Perm B) (x y : A) :
+    (Perm.sumCongr a b).SameCycle (.inl x) (.inl y) ↔ a.SameCycle x y := by
+  refine exists_congr fun i => ?_
+  have : (Perm.sumCongr a b) ^ i = Perm.sumCongr (a ^ i) (b ^ i) :=
+    (map_zpow (Perm.sumCongrHom A B) (a, b) i).symm
+  rw [this, Perm.sumCongr_apply, Sum.map_inl, Sum.inl.injEq]
+
+/-- Cycles of `Perm.sumCongr` on the right summand. -/
+theorem sameCycle_sumCongr_inr (a : Perm A) (b : Perm B) (x y : B) :
+    (Perm.sumCongr a b).SameCycle (.inr x) (.inr y) ↔ b.SameCycle x y := by
+  refine exists_congr fun i => ?_
+  have : (Perm.sumCongr a b) ^ i = Perm.sumCongr (a ^ i) (b ^ i) :=
+    (map_zpow (Perm.sumCongrHom A B) (a, b) i).symm
+  rw [this, Perm.sumCongr_apply, Sum.map_inr, Sum.inr.injEq]
+
+/-- `Perm.sumCongr` has no cycle meeting both summands. -/
+theorem not_sameCycle_sumCongr_inl_inr (a : Perm A) (b : Perm B) (x : A) (y : B) :
+    ¬(Perm.sumCongr a b).SameCycle (.inl x) (.inr y) := by
+  rintro ⟨i, hi⟩
+  have : (Perm.sumCongr a b) ^ i = Perm.sumCongr (a ^ i) (b ^ i) :=
+    (map_zpow (Perm.sumCongrHom A B) (a, b) i).symm
+  rw [this, Perm.sumCongr_apply, Sum.map_inl] at hi
+  exact Sum.inl_ne_inr hi
+
+/-- The number of cycles is additive for `Perm.sumCongr`. -/
+theorem numCycles_sumCongr [Finite A] [Finite B] (a : Perm A) (b : Perm B) :
+    numCycles (Perm.sumCongr a b) = numCycles a + numCycles b := by
+  let F : Quotient (Perm.SameCycle.setoid a) ⊕ Quotient (Perm.SameCycle.setoid b) →
+      Quotient (Perm.SameCycle.setoid (Perm.sumCongr a b)) :=
+    Sum.elim (Quotient.map' Sum.inl fun x y h => (sameCycle_sumCongr_inl a b x y).2 h)
+      (Quotient.map' Sum.inr fun x y h => (sameCycle_sumCongr_inr a b x y).2 h)
+  have hF : Function.Bijective F := by
+    constructor
+    · rintro (u | u) (v | v) h <;> induction u using Quotient.inductionOn <;>
+        induction v using Quotient.inductionOn
+      · exact congrArg Sum.inl (Quotient.sound ((sameCycle_sumCongr_inl a b _ _).1
+          (Quotient.exact h)))
+      · exact absurd (Quotient.exact h) (not_sameCycle_sumCongr_inl_inr a b _ _)
+      · exact absurd (Quotient.exact h).symm (not_sameCycle_sumCongr_inl_inr a b _ _)
+      · exact congrArg Sum.inr (Quotient.sound ((sameCycle_sumCongr_inr a b _ _).1
+          (Quotient.exact h)))
+    · intro q
+      induction q using Quotient.inductionOn with
+      | h x =>
+        rcases x with x | x
+        · exact ⟨.inl (Quotient.mk _ x), rfl⟩
+        · exact ⟨.inr (Quotient.mk _ x), rfl⟩
+  have : Finite (Quotient (Perm.SameCycle.setoid a)) := Quotient.finite _
+  have : Finite (Quotient (Perm.SameCycle.setoid b)) := Quotient.finite _
+  rw [numCycles, numCycles, numCycles, ← Nat.card_congr (Equiv.ofBijective F hF), Nat.card_sum]
+
+/-- A permutation of `A ⊕ B` preserving both summands is a `Perm.sumCongr`. -/
+theorem exists_eq_sumCongr (Φ : Perm (A ⊕ B)) (hl : ∀ a, ∃ a', Φ (.inl a) = .inl a')
+    (hr : ∀ b, ∃ b', Φ (.inr b) = .inr b') : ∃ Φ₁ Φ₂, Φ = Perm.sumCongr Φ₁ Φ₂ := by
+  have hl' : ∀ a, ∃ a', Φ.symm (.inl a) = .inl a' := by
+    intro a
+    rcases h : Φ.symm (.inl a) with a' | b
+    · exact ⟨a', rfl⟩
+    · obtain ⟨b', hb'⟩ := hr b
+      rw [← h, Φ.apply_symm_apply] at hb'
+      exact absurd hb' Sum.inl_ne_inr
+  have hr' : ∀ b, ∃ b', Φ.symm (.inr b) = .inr b' := by
+    intro b
+    rcases h : Φ.symm (.inr b) with a | b'
+    · obtain ⟨a', ha'⟩ := hl a
+      rw [← h, Φ.apply_symm_apply] at ha'
+      exact absurd ha'.symm Sum.inl_ne_inr
+    · exact ⟨b', rfl⟩
+  refine ⟨⟨fun a => (hl a).choose, fun a => (hl' a).choose, fun a => ?_, fun a => ?_⟩,
+    ⟨fun b => (hr b).choose, fun b => (hr' b).choose, fun b => ?_, fun b => ?_⟩, ?_⟩
+  · apply Sum.inl_injective
+    rw [← (hl' _).choose_spec, ← (hl a).choose_spec, Φ.symm_apply_apply]
+  · apply Sum.inl_injective
+    rw [← (hl _).choose_spec, ← (hl' a).choose_spec, Φ.apply_symm_apply]
+  · apply Sum.inr_injective
+    rw [← (hr' _).choose_spec, ← (hr b).choose_spec, Φ.symm_apply_apply]
+  · apply Sum.inr_injective
+    rw [← (hr _).choose_spec, ← (hr' b).choose_spec, Φ.apply_symm_apply]
+  · ext x
+    rcases x with a | b
+    · exact (hl a).choose_spec
+    · exact (hr b).choose_spec
+
+end SumPerm
+
+/-! ### Permutations commuting with the shift -/
+
+section Commute
+
+variable {p : ℕ} [hp : Fact p.Prime] {Q : Type*} [Finite Q]
+
+/-- A permutation of `ZMod p × Q` commuting with the shift `(b, q) ↦ (b + 1, q)` is a skew
+product. -/
+theorem exists_eq_skew (Ψ : Perm (ZMod p × Q))
+    (h : ∀ b q, Ψ (b + 1, q) = ((Ψ (b, q)).1 + 1, (Ψ (b, q)).2)) :
+    ∃ (π : Perm Q) (d : Q → ZMod p), Ψ = skew π d := by
+  have hn : ∀ (n : ℕ) q, Ψ ((n : ZMod p), q) = (n + (Ψ (0, q)).1, (Ψ (0, q)).2) := by
+    intro n q
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.cast_succ, h, ih]
+      ext <;> simp only
+      ring
+  have hb : ∀ b q, Ψ (b, q) = (b + (Ψ (0, q)).1, (Ψ (0, q)).2) := by
+    intro b q
+    have := hn b.val q
+    rwa [ZMod.natCast_zmod_val] at this
+  have hinj : Function.Injective fun q => (Ψ (0, q)).2 := by
+    intro q q' hqq'
+    have h1 : Ψ ((Ψ (0, q')).1 - (Ψ (0, q)).1, q) = Ψ (0, q') := by
+      rw [hb]
+      ext
+      · simp
+      · exact hqq'
+    exact congrArg Prod.snd (Ψ.injective h1)
+  refine ⟨Equiv.ofBijective _ (Finite.injective_iff_bijective.1 hinj), fun q => (Ψ (0, q)).1, ?_⟩
+  ext x
+  · rw [hb]; rfl
+  · rw [hb]; rfl
+
+end Commute
+
+/-! ### Summing over the shifts -/
+
+section ShiftSum
+
+/-- A sum over all functions `M → Z` of a product over the fibres of `c : M → ι` factors. -/
+theorem sum_prod_fiber {M ι Z R : Type*} [Fintype M] [DecidableEq M] [Fintype ι] [DecidableEq ι]
+    [Fintype Z] [CommSemiring R] (c : M → ι) (G : ∀ i, ({w // c w = i} → Z) → R) :
+    ∑ κ : M → Z, ∏ i, G i (fun w => κ w.1) = ∏ i, ∑ z, G i z := by
+  rw [Fintype.prod_sum]
+  let e : (M → Z) ≃ ∀ i, ({w // c w = i} → Z) :=
+    { toFun := fun κ i w => κ w.1
+      invFun := fun y w => y (c w) ⟨w, rfl⟩
+      left_inv := fun κ => rfl
+      right_inv := fun y => by
+        funext i w
+        obtain ⟨w, rfl⟩ := w
+        rfl }
+  exact Fintype.sum_equiv e _ _ fun κ => rfl
+
+variable {p : ℕ} [NeZero p]
+
+/-- Summing a function of `c + ∑ z` over all `z : K → ZMod p`. -/
+theorem sum_fun_add_sum {K R : Type*} [Fintype K] [DecidableEq K] [AddCommMonoid R]
+    (ψ : ZMod p → R) (c : ZMod p) :
+    ∑ z : K → ZMod p, ψ (c + ∑ w, z w) =
+      if Fintype.card K = 0 then ψ c else p ^ (Fintype.card K - 1) • ∑ v, ψ v := by
+  split_ifs with hK
+  · have : IsEmpty K := Fintype.card_eq_zero_iff.1 hK
+    rw [Fintype.sum_unique, univ_eq_empty, sum_empty, add_zero]
+  · obtain ⟨w₀⟩ : Nonempty K := Fintype.card_pos_iff.1 (Nat.pos_of_ne_zero hK)
+    rw [← (Equiv.piSplitAt w₀ fun _ => ZMod p).symm.sum_comp, Fintype.sum_prod_type, sum_comm]
+    have hcard : Fintype.card ({w // w ≠ w₀} → ZMod p) = p ^ (Fintype.card K - 1) := by
+      rw [Fintype.card_fun, ZMod.card, Fintype.card_subtype_compl, Fintype.card_subtype_eq]
+    rw [← hcard, ← Finset.card_univ, ← sum_const]
+    refine sum_congr rfl fun r _ => ?_
+    have h1 : ∀ v : ZMod p, ∑ w, (Equiv.piSplitAt w₀ fun _ => ZMod p).symm (v, r) w =
+        v + ∑ w : {w // w ≠ w₀}, r w := by
+      intro v
+      rw [Fintype.sum_eq_add_sum_subtype_ne _ w₀]
+      congr 1
+      · simp [Equiv.piSplitAt]
+      · refine sum_congr rfl fun w _ => ?_
+        simp [Equiv.piSplitAt, w.2]
+    simp_rw [h1]
+    exact Fintype.sum_equiv (Equiv.addRight (c + ∑ w : {w // w ≠ w₀}, r w)) _ _
+      fun v => by simp only [Equiv.coe_addRight]; congr 1; abel
+
+variable {α M R : Type*} [Fintype α] [DecidableEq α] [Fintype M] [DecidableEq M]
+  [CommSemiring R]
+
+/-- **Step 4, summing over the shifts.** For a permutation `π` of `α ⊕ M` and displacements
+`δ₀` on `α` and `κ` on `M`, the sum over `κ` of a product over the cycles of a function of the
+total displacements factors over the cycles: a cycle with `k ≥ 1` points of `M` contributes
+`p ^ (k - 1) ∑_v φ v`. -/
+theorem sum_shifts_prod_cycleSets (δ₀ : α → ZMod p) (φ : ZMod p → R) (π : Perm (α ⊕ M)) :
+    ∑ κ : M → ZMod p, ∏ C ∈ cycleSets π, φ (∑ x ∈ C, Sum.elim δ₀ κ x) =
+      ∏ C ∈ cycleSets π, (if #C.toRight = 0 then φ (∑ a ∈ C.toLeft, δ₀ a)
+        else p ^ (#C.toRight - 1) • ∑ v, φ v) := by
+  let c : M → cycleSets π := fun w => ⟨cycleSet π (.inr w), cycleSet_mem_cycleSets _ _⟩
+  have hmem : ∀ (C : cycleSets π) w, w ∈ C.1.toRight ↔ c w = C := by
+    intro C w
+    rw [mem_toRight, Subtype.ext_iff]
+    constructor
+    · intro h
+      exact (eq_cycleSet_of_mem C.2 h).symm
+    · intro h
+      rw [← h]
+      exact self_mem_cycleSet _ _
+  have h1 : ∀ (κ : M → ZMod p) (C : cycleSets π), ∑ x ∈ C.1, Sum.elim δ₀ κ x =
+      ∑ a ∈ C.1.toLeft, δ₀ a + ∑ w : {w // c w = C}, κ w.1 := by
+    intro κ C
+    rw [sum_sum_eq_sum_toLeft_add_sum_toRight]
+    simp only [Sum.elim_inl, Sum.elim_inr]
+    congr 1
+    exact sum_subtype _ (hmem C) _
+  rw [← prod_coe_sort (cycleSets π)]
+  simp_rw [← prod_coe_sort (cycleSets π), h1]
+  rw [sum_prod_fiber c fun C z => φ (∑ a ∈ C.1.toLeft, δ₀ a + ∑ w, z w)]
+  refine prod_congr rfl fun C _ => ?_
+  rw [sum_fun_add_sum, Fintype.card_of_subtype C.1.toRight (hmem C)]
+
+/-- **Step 4 modulo `p`.** Only the cycles with at most one point of `M` survive, and those with
+one point of `M` contribute `∑_v φ v`. -/
+theorem sum_shifts_prod_cycleSets_charP [CharP R p] (δ₀ : α → ZMod p) (φ : ZMod p → R)
+    (π : Perm (α ⊕ M)) :
+    ∑ κ : M → ZMod p, ∏ C ∈ cycleSets π, φ (∑ x ∈ C, Sum.elim δ₀ κ x) =
+      (∑ v, φ v) ^ Fintype.card M *
+        ∏ C ∈ cycleSets π, markedWeight (fun D => φ (∑ a ∈ D, δ₀ a)) C := by
+  rw [sum_shifts_prod_cycleSets]
+  have hfac : ∀ C : Finset (α ⊕ M), (if #C.toRight = 0 then φ (∑ a ∈ C.toLeft, δ₀ a)
+      else p ^ (#C.toRight - 1) • ∑ v, φ v) =
+      markedWeight (fun D => φ (∑ a ∈ D, δ₀ a)) C * (∑ v, φ v) ^ #C.toRight := by
+    intro C
+    simp only [markedWeight]
+    split_ifs with h0 h1
+    · rw [h0, pow_zero, mul_one]
+    · rw [h1, pow_one, one_mul, Nat.sub_self, pow_zero, one_smul]
+    · rw [zero_mul, nsmul_eq_mul, Nat.cast_pow, CharP.cast_eq_zero, zero_pow (by omega),
+        zero_mul]
+  simp_rw [hfac]
+  rw [prod_mul_distrib, prod_pow_eq_pow_sum, mul_comm]
+  congr 2
+  have : ∀ C : Finset (α ⊕ M), #C.toRight = ∑ x ∈ C, if x.isRight then 1 else 0 := by
+    intro C
+    rw [sum_sum_eq_sum_toLeft_add_sum_toRight]
+    simp
+  simp_rw [this]
+  rw [sum_cycleSets_sum]
+  simp only [sum_boole, Nat.cast_id]
+  rw [← card_univ, ← card_map (Function.Embedding.inr : M ↪ α ⊕ M)]
+  congr 1
+  ext x
+  rcases x with a | w <;> simp
+
+end ShiftSum
+
+/-! ### Reduction to the fixed transition systems -/
+
+section FixedPoints
+
+open Multidigraph
+
+variable {p : ℕ} [hp : Fact p.Prime] {V E : Type*} [Fintype E] [DecidableEq E] [DecidableEq V]
+
+omit [Fintype E] [DecidableEq E] in
+/-- The coefficient of `t ^ k` in a sum of powers `t ^ c(T)` counts the `T` with `c(T) = k`. -/
+theorem coeff_sum_X_pow (s : Finset (Perm E)) (k : ℕ) :
+    (∑ T ∈ s, (X : ℤ[X]) ^ numCycles T).coeff k = #{T ∈ s | numCycles T = k} := by
+  simp [coeff_X_pow, sum_boole, eq_comm]
+
+/-- **Orbits of size `p` vanish.** If a permutation `ρ` of the arcs with `ρ ^ p = 1` is compatible
+with an injective map of the vertices, then modulo `p` the circuit partition polynomial only sees
+the transition systems commuting with `ρ`. -/
+theorem map_circuitPoly_eq_sum_commute (G : Multidigraph V E) {ρV : V → V}
+    (hρV : Function.Injective ρV) (ρ : Perm E) (htail : ∀ e, G.tail (ρ e) = ρV (G.tail e))
+    (hhead : ∀ e, G.head (ρ e) = ρV (G.head e)) (hρ : ρ ^ p = 1) :
+    G.circuitPoly.map (Int.castRingHom (ZMod p)) =
+      (∑ T ∈ G.transitionSystems with ρ * T = T * ρ, (X : ℤ[X]) ^ numCycles T).map
+        (Int.castRingHom (ZMod p)) := by
+  ext k
+  rw [coeff_map, coeff_map, coeff_sum_X_pow, circuitPoly, coeff_sum_X_pow, eq_intCast,
+    eq_intCast, Int.cast_natCast, Int.cast_natCast, ZMod.natCast_eq_natCast_iff]
+  set A : Finset (Perm E) := {T ∈ G.transitionSystems | numCycles T = k}
+  have hc : ∀ T ∈ A, ρ * T * ρ⁻¹ ∈ A := by
+    intro T hT
+    rw [mem_filter] at hT ⊢
+    refine ⟨?_, by rw [numCycles_conj]; exact hT.2⟩
+    rw [← Equiv.permCongr_eq_mul]
+    exact (permCongr_mem_transitionSystems_iff hρV ρ htail hhead T).2 hT.1
+  let f : Function.End A := fun T => ⟨ρ * T.1 * ρ⁻¹, hc T.1 T.2⟩
+  have hfn : ∀ (n : ℕ) (T : A), ((f ^ n) T).1 = ρ ^ n * T.1 * (ρ ^ n)⁻¹ := by
+    intro n T
+    induction n with
+    | zero => simp; rfl
+    | succ n ih =>
+      rw [pow_succ']
+      change ρ * ((f ^ n) T).1 * ρ⁻¹ = _
+      rw [ih, pow_succ', mul_inv_rev]
+      group
+  have hf : f ^ p ^ 1 = 1 := by
+    funext T
+    apply Subtype.ext
+    rw [pow_one, hfn, hρ]
+    simp
+    rfl
+  have key := Equiv.Perm.card_fixedPoints_modEq (p := p) (n := 1) hf
+  rw [Fintype.card_coe] at key
+  have hfix : Fintype.card (Function.fixedPoints f) =
+      #({T ∈ {T ∈ G.transitionSystems | ρ * T = T * ρ} | numCycles T = k}) := by
+    rw [← Fintype.card_coe]
+    refine Fintype.card_congr
+      { toFun := fun x => ⟨x.1.1, ?_⟩
+        invFun := fun y => ⟨⟨y.1, ?_⟩, ?_⟩
+        left_inv := fun x => rfl
+        right_inv := fun y => rfl }
+    · have h1 := x.1.2
+      have h2 : ρ * x.1.1 * ρ⁻¹ = x.1.1 := congrArg Subtype.val x.2
+      rw [mem_filter] at h1 ⊢
+      rw [mem_filter]
+      exact ⟨⟨h1.1, (mul_inv_eq_iff_eq_mul.1 h2)⟩, h1.2⟩
+    · have h1 := y.2
+      rw [mem_filter, mem_filter] at h1
+      exact mem_filter.2 ⟨h1.1.1, h1.2⟩
+    · have h1 := y.2
+      rw [mem_filter, mem_filter] at h1
+      apply Subtype.ext
+      exact mul_inv_eq_iff_eq_mul.2 h1.1.2
+  rw [← hfix]
+  exact key
+
+end FixedPoints
+
+/-! ### The graph `K°_{p+m}` with vertices `ZMod p ⊕ M` -/
+
+section LucasGraph
+
+open Multidigraph
+
+/-- The complete directed graph with loops on a type `V`: one arc `(u, v)` for every ordered
+pair. -/
+def loopsGraph (V : Type*) : Multidigraph V (V × V) where
+  tail := Prod.fst
+  head := Prod.snd
+
+/-- `j(K°_V) = J_n` for `|V| = n`. -/
+theorem circuitPoly_loopsGraph (V : Type*) [Fintype V] [DecidableEq V] {n : ℕ} (e : V ≃ Fin n) :
+    (loopsGraph V).circuitPoly = circuitPolyLoops n :=
+  (circuitPoly_congr (G := loopsGraph V) (G' := completeLoops n) e.injective (e.prodCongr e)
+    (fun _ => rfl) (fun _ => rfl)).symm
+
+variable (p : ℕ) (M : Type*)
+
+/-- The arcs of `K°` on `ZMod p ⊕ M` in coordinates adapted to the rotation of `ZMod p`: an arc
+`inl (u, v)` between two vertices of `M`, and arcs `inr (b, q)` attached to the vertex `b` of
+`ZMod p`, where the class `q` is `inl (inl δ)` for the arc `b → b + δ`, `inl (inr w)` for the
+arc `b → w`, and `inr w` for the arc `w → b`. -/
+abbrev LucasArc := (M × M) ⊕ (ZMod p × ((ZMod p ⊕ M) ⊕ M))
+
+/-- The tail of an arc in the coordinates `LucasArc`. -/
+def lucasTail : LucasArc p M → ZMod p ⊕ M
+  | .inl x => .inr x.1
+  | .inr (b, .inl _) => .inl b
+  | .inr (_, .inr w) => .inr w
+
+/-- The head of an arc in the coordinates `LucasArc`. -/
+def lucasHead : LucasArc p M → ZMod p ⊕ M
+  | .inl x => .inr x.2
+  | .inr (b, .inl (.inl δ)) => .inl (b + δ)
+  | .inr (_, .inl (.inr w)) => .inr w
+  | .inr (b, .inr _) => .inl b
+
+/-- `K°` on `ZMod p ⊕ M` in the coordinates `LucasArc`. -/
+def lucasGraph : Multidigraph (ZMod p ⊕ M) (LucasArc p M) where
+  tail := lucasTail p M
+  head := lucasHead p M
+
+/-- The change of coordinates for the arcs. -/
+def lucasArcEquiv : (ZMod p ⊕ M) × (ZMod p ⊕ M) ≃ LucasArc p M where
+  toFun
+    | (.inr u, .inr v) => .inl (u, v)
+    | (.inl b, .inl c) => .inr (b, .inl (.inl (c - b)))
+    | (.inl b, .inr w) => .inr (b, .inl (.inr w))
+    | (.inr w, .inl b) => .inr (b, .inr w)
+  invFun
+    | .inl x => (.inr x.1, .inr x.2)
+    | .inr (b, .inl (.inl δ)) => (.inl b, .inl (b + δ))
+    | .inr (b, .inl (.inr w)) => (.inl b, .inr w)
+    | .inr (b, .inr w) => (.inr w, .inl b)
+  left_inv := by rintro ⟨b | u, c | v⟩ <;> simp
+  right_inv := by rintro (⟨u, v⟩ | ⟨b, (δ | w) | w⟩) <;> simp
+
+/-- An arc in the coordinates `LucasArc` runs from its tail to its head. -/
+theorem lucasArcEquiv_symm_apply (e : LucasArc p M) :
+    (lucasArcEquiv p M).symm e = (lucasTail p M e, lucasHead p M e) := by
+  rcases e with ⟨u, v⟩ | ⟨b, (δ | w) | w⟩ <;> rfl
+
+/-- The tail of the arc `(u, v)` is `u`. -/
+theorem lucasTail_lucasArcEquiv (x : (ZMod p ⊕ M) × (ZMod p ⊕ M)) :
+    lucasTail p M (lucasArcEquiv p M x) = x.1 := by
+  rcases x with ⟨b | u, c | v⟩ <;> rfl
+
+/-- The head of the arc `(u, v)` is `v`. -/
+theorem lucasHead_lucasArcEquiv (x : (ZMod p ⊕ M) × (ZMod p ⊕ M)) :
+    lucasHead p M (lucasArcEquiv p M x) = x.2 := by
+  rcases x with ⟨b | u, c | v⟩
+  · change Sum.inl (b + (c - b)) = Sum.inl c
+    rw [add_sub_cancel]
+  all_goals rfl
+
+/-- The rotation `b ↦ b + 1` of `ZMod p`, acting on the arcs. -/
+def lucasShift : Perm (LucasArc p M) :=
+  Perm.sumCongr 1 (Equiv.prodCongr (Equiv.addRight 1) 1)
+
+/-- The rotation fixes the arcs inside `M`. -/
+@[simp]
+theorem lucasShift_inl (x : M × M) : lucasShift p M (.inl x) = .inl x := rfl
+
+/-- The rotation moves the vertex of `ZMod p` an arc is attached to. -/
+@[simp]
+theorem lucasShift_inr (b : ZMod p) (q : (ZMod p ⊕ M) ⊕ M) :
+    lucasShift p M (.inr (b, q)) = .inr (b + 1, q) := rfl
+
+/-- Powers of the rotation on the arcs attached to `ZMod p`. -/
+theorem lucasShift_pow_inr (n : ℕ) (b : ZMod p) (q : (ZMod p ⊕ M) ⊕ M) :
+    (lucasShift p M ^ n) (.inr (b, q)) = .inr (b + n, q) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ', Perm.mul_apply, ih, lucasShift_inr, Nat.cast_succ, add_assoc]
+
+/-- Powers of the rotation fix the arcs inside `M`. -/
+theorem lucasShift_pow_inl (n : ℕ) (x : M × M) : (lucasShift p M ^ n) (.inl x) = .inl x := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ', Perm.mul_apply, ih, lucasShift_inl]
+
+/-- The rotation has order dividing `p`. -/
+theorem lucasShift_pow_p : lucasShift p M ^ p = 1 := by
+  ext x
+  rcases x with x | ⟨b, q⟩
+  · rw [lucasShift_pow_inl]
+    rfl
+  · rw [lucasShift_pow_inr, ZMod.natCast_self, add_zero]
+    rfl
+
+/-- The rotation is compatible with the tails. -/
+theorem lucasTail_lucasShift (e : LucasArc p M) :
+    lucasTail p M (lucasShift p M e) = Sum.map (· + 1) id (lucasTail p M e) := by
+  rcases e with ⟨u, v⟩ | ⟨b, (δ | w) | w⟩ <;> rfl
+
+/-- The rotation is compatible with the heads. -/
+theorem lucasHead_lucasShift (e : LucasArc p M) :
+    lucasHead p M (lucasShift p M e) = Sum.map (· + 1) id (lucasHead p M e) := by
+  rcases e with ⟨u, v⟩ | ⟨b, (δ | w) | w⟩
+  · rfl
+  · change Sum.inl (b + 1 + δ) = Sum.inl (b + δ + 1)
+    rw [add_right_comm]
+  · rfl
+  · rfl
+
+variable [Fintype M] [DecidableEq M]
+
+/-- The graph `lucasGraph p M` is `K°_{p+m}`. -/
+theorem circuitPoly_lucasGraph [NeZero p] :
+    (lucasGraph p M).circuitPoly = circuitPolyLoops (p + Fintype.card M) := by
+  rw [← circuitPoly_loopsGraph (ZMod p ⊕ M)
+    (Fintype.equivFinOfCardEq (by rw [Fintype.card_sum, ZMod.card]))]
+  exact circuitPoly_congr (G := loopsGraph _) (G' := lucasGraph p M) (f := id)
+    Function.injective_id (lucasArcEquiv p M) (lucasTail_lucasArcEquiv p M)
+    (lucasHead_lucasArcEquiv p M)
+
+/-- **Step 1.** Modulo `p`, `J_{p+m}` is the sum over the transition systems commuting with the
+rotation. -/
+theorem map_circuitPoly_lucasGraph [Fact p.Prime] :
+    (lucasGraph p M).circuitPoly.map (Int.castRingHom (ZMod p)) =
+      (∑ T ∈ (lucasGraph p M).transitionSystems with lucasShift p M * T = T * lucasShift p M,
+        (X : ℤ[X]) ^ numCycles T).map (Int.castRingHom (ZMod p)) :=
+  map_circuitPoly_eq_sum_commute (lucasGraph p M)
+    (Sum.map_injective.2 ⟨add_left_injective 1, Function.injective_id⟩) (lucasShift p M)
+    (lucasTail_lucasShift p M) (lucasHead_lucasShift p M) (lucasShift_pow_p p M)
+
+/-- The displacements of the classes: `δ` for the class of the arcs `b → b + δ`, the shift `κ w`
+for the class of the arcs `b → w`, and `0` for the class of the arcs `w → b`. -/
+def lucasDisp (κ : M → ZMod p) : (ZMod p ⊕ M) ⊕ M → ZMod p :=
+  Sum.elim (Sum.elim id κ) 0
+
+/-- The transition system of `K°_{p+m}` commuting with the rotation which is attached to a
+transition system `Φ` of `K°_m`, shifts `κ`, and a permutation `π` of `ZMod p ⊕ M`: at the vertex
+`b` of `ZMod p`, an arc of entering class `γ` is followed by the arc of leaving class `π γ`, and
+an arc `b → w` is followed by the arc `w → b + κ w`. -/
+def lucasSystem (Φ : Perm (M × M)) (κ : M → ZMod p) (π : Perm (ZMod p ⊕ M)) :
+    Perm (LucasArc p M) :=
+  Perm.sumCongr Φ (skew (insertOut π) (lucasDisp p M κ))
+
+/-- `lucasSystem p M Φ κ π` is a transition system if and only if `Φ` is one of `K°_m`. -/
+theorem lucasSystem_mem_transitionSystems_iff [NeZero p] (Φ : Perm (M × M)) (κ : M → ZMod p)
+    (π : Perm (ZMod p ⊕ M)) :
+    lucasSystem p M Φ κ π ∈ (lucasGraph p M).transitionSystems ↔
+      Φ ∈ (loopsGraph M).transitionSystems := by
+  simp only [mem_transitionSystems]
+  constructor
+  · intro h x
+    have := h (.inl x)
+    simp only [lucasGraph, lucasSystem, Perm.sumCongr_apply, Sum.map_inl, lucasTail,
+      lucasHead, Sum.inr.injEq] at this
+    exact this
+  · intro h e
+    rcases e with x | ⟨b, (δ | w) | w⟩
+    · simp only [lucasGraph, lucasSystem, Perm.sumCongr_apply, Sum.map_inl, lucasTail, lucasHead]
+      exact congrArg Sum.inr (h x)
+    · rfl
+    · rfl
+    · simp [lucasGraph, lucasSystem, lucasTail, lucasHead, lucasDisp]
+
+omit [Fintype M] [DecidableEq M] in
+/-- `lucasSystem p M Φ κ π` commutes with the rotation. -/
+theorem lucasShift_mul_lucasSystem (Φ : Perm (M × M)) (κ : M → ZMod p) (π : Perm (ZMod p ⊕ M)) :
+    lucasShift p M * lucasSystem p M Φ κ π = lucasSystem p M Φ κ π * lucasShift p M := by
+  ext x
+  rcases x with x | ⟨b, q⟩
+  · rfl
+  · change Sum.inr (b + lucasDisp p M κ q + 1, insertOut π q) =
+      Sum.inr (b + 1 + lucasDisp p M κ q, insertOut π q)
+    rw [add_right_comm]
+
+omit [Fintype M] [DecidableEq M] in
+/-- The data `(Φ, κ, π)` can be read off from `lucasSystem p M Φ κ π`. -/
+theorem lucasSystem_injective {Φ Φ' : Perm (M × M)} {κ κ' : M → ZMod p}
+    {π π' : Perm (ZMod p ⊕ M)} (h : lucasSystem p M Φ κ π = lucasSystem p M Φ' κ' π') :
+    Φ = Φ' ∧ κ = κ' ∧ π = π' := by
+  have hs : ∀ q, (lucasDisp p M κ q, insertOut π q) = (lucasDisp p M κ' q, insertOut π' q) := by
+    intro q
+    have := congrArg (fun T => T (.inr (0, q))) h
+    simp only [lucasSystem, Perm.sumCongr_apply, Sum.map_inr, skew_apply, zero_add,
+      Sum.inr.injEq] at this
+    exact this
+  refine ⟨?_, ?_, ?_⟩
+  · refine Equiv.ext fun x => ?_
+    have := congrArg (fun T => T (.inl x)) h
+    simp only [lucasSystem, Perm.sumCongr_apply, Sum.map_inl, Sum.inl.injEq] at this
+    rw [this]
+  · funext w
+    exact congrArg Prod.fst (hs (.inl (.inr w)))
+  · ext γ
+    rcases γ with a | w
+    · have := congrArg Prod.snd (hs (.inl (.inl a)))
+      simp only [insertOut_inl_inl, Sum.inl.injEq] at this
+      rw [this]
+    · have := congrArg Prod.snd (hs (.inr w))
+      simp only [insertOut_inr, Sum.inl.injEq] at this
+      rw [this]
+
+omit [Fintype M] [DecidableEq M] in
+/-- `swapOut` is an involution. -/
+theorem swapOut_mul_swapOut : (swapOut : Perm ((ZMod p ⊕ M) ⊕ M)) * swapOut = 1 := by
+  ext x
+  rcases x with (a | w) | w <;> rfl
+
+/-- **Step 2.** Every transition system commuting with the rotation is a `lucasSystem`. -/
+theorem exists_eq_lucasSystem [Fact p.Prime] {T : Perm (LucasArc p M)}
+    (hT : T ∈ (lucasGraph p M).transitionSystems) (hc : lucasShift p M * T = T * lucasShift p M) :
+    ∃ Φ κ π, T = lucasSystem p M Φ κ π := by
+  have hc' : ∀ e, lucasShift p M (T e) = T (lucasShift p M e) := fun e =>
+    congrArg (fun S : Perm (LucasArc p M) => S e) hc
+  have hne : ∀ b : ZMod p, b + 1 ≠ b := fun b h => one_ne_zero (add_eq_left.1 h)
+  have hfix : ∀ y, lucasShift p M y = y → ∃ x, y = .inl x := by
+    rintro (x | ⟨b, q⟩) hy
+    · exact ⟨x, rfl⟩
+    · rw [lucasShift_inr, Sum.inr.injEq, Prod.mk.injEq] at hy
+      exact absurd hy.1 (hne b)
+  obtain ⟨Φ, Ψ, rfl⟩ := exists_eq_sumCongr T
+    (fun x => by
+      obtain ⟨y, hy⟩ := hfix (T (.inl x)) (by rw [hc', lucasShift_inl])
+      exact ⟨y, hy⟩)
+    (fun y => by
+      rcases h : T (.inr y) with x | y'
+      · obtain ⟨b, q⟩ := y
+        have h1 := hc' (.inr (b, q))
+        rw [h, lucasShift_inl, ← h] at h1
+        have := T.injective h1
+        rw [lucasShift_inr, Sum.inr.injEq, Prod.mk.injEq] at this
+        exact absurd this.1.symm (hne b)
+      · exact ⟨y', rfl⟩)
+  obtain ⟨π', d, rfl⟩ := exists_eq_skew Ψ (fun b q => by
+    have h1 := hc' (.inr (b, q))
+    simp only [Perm.sumCongr_apply, Sum.map_inr, lucasShift_inr] at h1
+    exact (Sum.inr_injective h1).symm)
+  rw [mem_transitionSystems] at hT
+  have hTS : ∀ q, lucasTail p M (.inr ((skew π' d) (0, q))) = lucasHead p M (.inr (0, q)) :=
+    fun q => hT (.inr (0, q))
+  simp only [skew_apply, zero_add] at hTS
+  -- the conditions imposed on `π'` and `d`
+  have c1 : ∀ w, π' (.inl (.inr w)) = .inr w := by
+    intro w
+    have := hTS (.inl (.inr w))
+    rcases h : π' (.inl (.inr w)) with γ | w'
+    · rw [h] at this; exact absurd this Sum.inl_ne_inr
+    · rw [h] at this; exact congrArg Sum.inr (Sum.inr_injective this)
+  have c2 : ∀ a, (∃ γ, π' (.inl (.inl a)) = .inl γ) ∧ d (.inl (.inl a)) = a := by
+    intro a
+    have := hTS (.inl (.inl a))
+    rcases h : π' (.inl (.inl a)) with γ | w'
+    · rw [h] at this
+      refine ⟨⟨γ, rfl⟩, ?_⟩
+      change Sum.inl _ = Sum.inl (0 + a) at this
+      rw [zero_add] at this
+      exact Sum.inl_injective this
+    · rw [h] at this; exact absurd this.symm Sum.inl_ne_inr
+  have c3 : ∀ w, (∃ γ, π' (.inr w) = .inl γ) ∧ d (.inr w) = 0 := by
+    intro w
+    have := hTS (.inr w)
+    rcases h : π' (.inr w) with γ | w'
+    · rw [h] at this
+      exact ⟨⟨γ, rfl⟩, Sum.inl_injective this⟩
+    · rw [h] at this; exact absurd this.symm Sum.inl_ne_inr
+  obtain ⟨π, φ, hπ⟩ := exists_eq_sumCongr (π' * swapOut)
+    (fun γ => by
+      rcases γ with a | w
+      · exact (c2 a).1
+      · exact (c3 w).1)
+    (fun w => ⟨w, c1 w⟩)
+  have hφ : φ = 1 := by
+    ext w
+    have := congrArg (fun S : Perm ((ZMod p ⊕ M) ⊕ M) => S (.inr w)) hπ
+    simp only [Perm.mul_apply, Perm.sumCongr_apply, Sum.map_inr] at this
+    change π' (.inl (.inr w)) = _ at this
+    rw [c1] at this
+    exact (Sum.inr_injective this).symm
+  refine ⟨Φ, fun w => d (.inl (.inr w)), π, ?_⟩
+  have hins : insertOut π = π' := by
+    rw [insertOut, ← hφ, ← hπ, mul_assoc, swapOut_mul_swapOut, mul_one]
+  have hd : lucasDisp p M (fun w => d (.inl (.inr w))) = d := by
+    funext q
+    rcases q with (a | w) | w
+    · exact (c2 a).2.symm
+    · rfl
+    · exact (c3 w).2.symm
+  rw [lucasSystem, hins, hd]
+
+/-- **Steps 2 and 3.** The sum over the transition systems commuting with the rotation factors
+as `J_m` times a sum over shifts `κ` and permutations `π`. -/
+theorem sum_commute_lucasGraph [Fact p.Prime] :
+    ∑ T ∈ (lucasGraph p M).transitionSystems with lucasShift p M * T = T * lucasShift p M,
+        (X : ℤ[X]) ^ numCycles T =
+      (loopsGraph M).circuitPoly * ∑ κ : M → ZMod p, ∑ π : Perm (ZMod p ⊕ M),
+        X ^ numCycles (skew (insertOut π) (lucasDisp p M κ)) := by
+  have hR : (loopsGraph M).circuitPoly * ∑ κ : M → ZMod p, ∑ π : Perm (ZMod p ⊕ M),
+        (X : ℤ[X]) ^ numCycles (skew (insertOut π) (lucasDisp p M κ)) =
+      ∑ x ∈ (loopsGraph M).transitionSystems ×ˢ
+        (univ : Finset ((M → ZMod p) × Perm (ZMod p ⊕ M))),
+        X ^ numCycles (lucasSystem p M x.1 x.2.1 x.2.2) := by
+    rw [sum_product, circuitPoly, sum_mul]
+    refine sum_congr rfl fun Φ _ => ?_
+    rw [mul_sum, ← univ_product_univ, sum_product]
+    refine sum_congr rfl fun κ _ => ?_
+    rw [mul_sum]
+    refine sum_congr rfl fun π _ => ?_
+    rw [lucasSystem, numCycles_sumCongr, pow_add]
+  rw [hR]
+  refine (sum_bij (fun x _ => lucasSystem p M x.1 x.2.1 x.2.2) ?_ ?_ ?_ ?_).symm
+  · intro x hx
+    rw [mem_product] at hx
+    exact mem_filter.2 ⟨(lucasSystem_mem_transitionSystems_iff p M _ _ _).2 hx.1,
+      lucasShift_mul_lucasSystem p M _ _ _⟩
+  · intro x _ y _ h
+    obtain ⟨h1, h2, h3⟩ := lucasSystem_injective p M h
+    exact Prod.ext h1 (Prod.ext h2 h3)
+  · intro T hT
+    rw [mem_filter] at hT
+    obtain ⟨Φ, κ, π, rfl⟩ := exists_eq_lucasSystem p M hT.1 hT.2
+    exact ⟨(Φ, κ, π), mem_product.2 ⟨(lucasSystem_mem_transitionSystems_iff p M _ _ _).1 hT.1,
+      mem_univ _⟩, rfl⟩
+  · intro x _
+    rfl
+
+end LucasGraph
+
+/-! ### Theorem 3.1 -/
+
+section Main
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+/-- The weight `f(V)` of a cycle with total displacement `V ∈ ZMod p`: `t ^ p` if `V = 0` and `t`
+otherwise. -/
+noncomputable def lucasWeight (R : Type*) [Semiring R] (V : ZMod p) : R[X] :=
+  if V = 0 then X ^ p else X
+
+/-- `Z(t) = ∑_τ ∏_C f(V_C)`, the sum over the permutations `τ` of `ZMod p` of the product over the
+cycles `C` of `τ` of `f(V_C)`, where `V_C` is the sum of the elements of `C`. -/
+noncomputable def lucasZ : ℤ[X] :=
+  ∑ τ : Perm (ZMod p), ∏ C ∈ cycleSets τ, lucasWeight p ℤ (∑ x ∈ C, x)
+
+/-- Reducing `f(V)` modulo `p`. -/
+theorem map_lucasWeight (V : ZMod p) :
+    (lucasWeight p ℤ V).map (Int.castRingHom (ZMod p)) = lucasWeight p (ZMod p) V := by
+  unfold lucasWeight
+  split_ifs <;> simp
+
+/-- `∑_V f(V) = t ^ p - t` modulo `p`. -/
+theorem sum_lucasWeight : ∑ V : ZMod p, lucasWeight p (ZMod p) V = X ^ p - X := by
+  have h : ∀ V : ZMod p, lucasWeight p (ZMod p) V = X + if V = 0 then X ^ p - X else 0 := by
+    intro V
+    unfold lucasWeight
+    split_ifs <;> ring
+  simp_rw [h]
+  rw [sum_add_distrib, sum_const, card_univ, ZMod.card, sum_ite_eq' univ (0 : ZMod p)]
+  simp only [mem_univ, ↓reduceIte, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul, zero_add]
+
+/-- Modulo `p`, substituting `t + c` for `t` adds `c` to `f`, since `(t + c) ^ p = t ^ p + c`. -/
+theorem lucasWeight_comp (c : ZMod p) (V : ZMod p) :
+    (lucasWeight p (ZMod p) V).comp (X + C c) = lucasWeight p (ZMod p) V + C c := by
+  unfold lucasWeight
+  split_ifs
+  · rw [pow_comp, X_comp, add_pow_char, ← C_pow, ZMod.pow_card]
+  · rw [X_comp]
+
+variable {M : Type*} [Fintype M] [DecidableEq M]
+
+/-- **Step 3.** The cycles of the transition system attached to `κ` and `π`, counted by the
+displacements of the cycles of `π`. -/
+theorem X_pow_numCycles_lucas (κ : M → ZMod p) (π : Perm (ZMod p ⊕ M)) :
+    (X : ℤ[X]) ^ numCycles (skew (insertOut π) (lucasDisp p M κ)) =
+      ∏ C ∈ cycleSets π, lucasWeight p ℤ (∑ x ∈ C, Sum.elim id κ x) := by
+  rw [numCycles_skew, lucasDisp,
+    sum_cycleSets_insertOut π (Sum.elim id κ) (fun V => if V = 0 then p else 1),
+    ← prod_pow_eq_pow_sum]
+  refine prod_congr rfl fun C _ => ?_
+  unfold lucasWeight
+  split_ifs <;> simp
+
+variable (M) in
+/-- Theorem 3.1 for a vertex set `ZMod p ⊕ M`, before the identification with `Z(t + m)`:
+`J_{p+m} ≡ J_m (t ^ p - t) ^ m ∑_τ ∏_C (f(V_C) + m)` modulo `p`, with `m = |M|`. -/
+theorem map_circuitPolyLoops_add_card :
+    (circuitPolyLoops (p + Fintype.card M)).map (Int.castRingHom (ZMod p)) =
+      (circuitPolyLoops (Fintype.card M)).map (Int.castRingHom (ZMod p)) *
+        (X ^ p - X) ^ Fintype.card M *
+        ∑ τ : Perm (ZMod p), ∏ C ∈ cycleSets τ,
+          (lucasWeight p (ZMod p) (∑ x ∈ C, x) + (Fintype.card M : (ZMod p)[X])) := by
+  rw [← circuitPoly_lucasGraph, map_circuitPoly_lucasGraph, sum_commute_lucasGraph,
+    Polynomial.map_mul, ← circuitPoly_loopsGraph M (Fintype.equivFin M), mul_assoc]
+  congr 1
+  simp_rw [Polynomial.map_sum, X_pow_numCycles_lucas, Polynomial.map_prod, map_lucasWeight]
+  rw [sum_comm]
+  simp_rw [sum_shifts_prod_cycleSets_charP (R := (ZMod p)[X]) id
+    (fun V => lucasWeight p (ZMod p) V)]
+  rw [← mul_sum, sum_lucasWeight, sum_prod_markedWeight]
+  rfl
+
+/-- **Theorem 3.1**, second statement: `J_p ≡ Z` coefficientwise modulo `p`, where
+`Z(t) = ∑_τ ∏_C f(V_C)` is `lucasZ p`. -/
+theorem map_circuitPolyLoops_prime :
+    (circuitPolyLoops p).map (Int.castRingHom (ZMod p)) =
+      (lucasZ p).map (Int.castRingHom (ZMod p)) := by
+  have h := map_circuitPolyLoops_add_card p (Fin 0)
+  simp only [Fintype.card_fin, add_zero, pow_zero, mul_one, Nat.cast_zero, circuitPolyLoops_zero,
+    Polynomial.map_one, one_mul] at h
+  rw [h, lucasZ, Polynomial.map_sum]
+  simp_rw [Polynomial.map_prod, map_lucasWeight]
+
+/-- **Theorem 3.1** (Lucas congruence). For a prime `p` and `m ≥ 0`, coefficientwise modulo `p`,
+`J_{p+m}(t) ≡ J_p(t + m) J_m(t) (t ^ p - t) ^ m`, with `J_0 = 1`. -/
+theorem circuitPolyLoops_add_modEq (m : ℕ) :
+    (circuitPolyLoops (p + m)).map (Int.castRingHom (ZMod p)) =
+      ((circuitPolyLoops p).map (Int.castRingHom (ZMod p))).comp (X + C (m : ZMod p)) *
+        (circuitPolyLoops m).map (Int.castRingHom (ZMod p)) * (X ^ p - X) ^ m := by
+  have h := map_circuitPolyLoops_add_card p (Fin m)
+  rw [Fintype.card_fin] at h
+  rw [h, map_circuitPolyLoops_prime, lucasZ, Polynomial.map_sum, Polynomial.sum_comp]
+  simp_rw [Polynomial.map_prod, Polynomial.prod_comp, map_lucasWeight, lucasWeight_comp,
+    ← map_natCast C m]
+  ring
+
+end Main
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.Lucas -/
+
+
+/- Begin AlonTarsiOrders.ClassificationTransfer -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Transfer matrices and products over the cycles of a permutation
+
+Generic tools for the evaluation of the Leibniz sum of Theorem 5.5 (Section 5.4 of the paper).
+
+* `trace_pow_succ_eq_sum`: `tr (M ^ l)` is the sum over the closed words `w : Fin l → S` of
+  `∏_i M (w i) (w (i + 1))` (indices modulo `l`).
+* `sum_forall_mem_eq_trace`: the same sum restricted to words with letters in `T` is the trace of a power of the
+  matrix with the columns outside `T` removed (`maskCols`).
+* `trace_fromBlocks_pow`, `trace_mul_pow_comm`: traces of powers of block diagonal matrices, and lumping
+  (`tr ((R S) ^ l) = tr ((S R) ^ l)`).
+* `sum_prod_cycleSets_eq_prod_sum`: a sum over all functions `V → L` of a product over the cycles of a permutation
+  `θ`, where the factor of a cycle only depends on the values on that cycle, is the product over the cycles of the
+  sums over the functions supported on the cycle.
+* `sum_supported_cycleSet_eq`: such a sum over the functions supported on one cycle is a sum over the words
+  `Fin l → L` (`l` the length of the cycle), read along the cycle.
+* `prod_cycleSets_eq_permWeight`: `∏_{C} W #C = permWeight W θ`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv
+
+section Walks
+
+variable {S R : Type*} [Fintype S] [DecidableEq S] [CommRing R]
+
+/-- Entries of a matrix power as sums over open walks. -/
+theorem pow_succ_apply_eq_sum (M : Matrix S S R) (k : ℕ) (a b : S) :
+    (M ^ (k + 1)) a b = ∑ w : Fin (k + 1) → S, if w 0 = a then
+      (∏ i : Fin k, M (w i.castSucc) (w i.succ)) * M (w (Fin.last k)) b else 0 := by
+  induction k generalizing b with
+  | zero =>
+    rw [← (Equiv.funUnique (Fin 1) S).symm.sum_comp]
+    simp [Equiv.funUnique]
+  | succ k ih =>
+    rw [pow_succ, Matrix.mul_apply]
+    simp_rw [ih, Finset.sum_mul]
+    rw [← Equiv.sum_comp (Fin.snocEquiv (fun _ : Fin (k + 2) => S)), Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun w _ => ?_
+    simp only [Fin.snocEquiv_apply]
+    have h0 : (0 : Fin (k + 2)) = Fin.castSucc (0 : Fin (k + 1)) := rfl
+    simp only [h0, Fin.snoc_castSucc, Fin.snoc_last, Fin.prod_univ_castSucc]
+    simp only [Fin.snoc_castSucc, Fin.succ_castSucc, Fin.succ_last, Fin.snoc_last]
+    split_ifs <;> ring
+
+/-- **Closed walks.** `tr (M ^ (k + 1)) = ∑_w ∏_i M (w i) (w (i + 1))`, indices in `Fin (k + 1)` taken
+cyclically (`finRotate`). -/
+theorem trace_pow_succ_eq_sum (M : Matrix S S R) (k : ℕ) :
+    (M ^ (k + 1)).trace = ∑ w : Fin (k + 1) → S, ∏ i, M (w i) (w (finRotate (k + 1) i)) := by
+  rw [Matrix.trace]
+  simp_rw [Matrix.diag, pow_succ_apply_eq_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ _), Fin.prod_univ_castSucc, finRotate_last]
+  congr 1
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [finRotate_apply, Fin.coeSucc_eq_succ]
+
+/-- The matrix with the columns outside `T` replaced by `0`. -/
+def maskCols (T : Finset S) (M : Matrix S S R) : Matrix S S R :=
+  Matrix.of fun p c => if c ∈ T then M p c else 0
+
+/-- **Restricted closed walks.** The sum over the closed words with all letters in `T`. -/
+theorem sum_forall_mem_eq_trace (M : Matrix S S R) (T : Finset S) (k : ℕ) :
+    ∑ w : Fin (k + 1) → S, (if ∀ i, w i ∈ T then ∏ i, M (w i) (w (finRotate (k + 1) i)) else 0) =
+      ((maskCols T M) ^ (k + 1)).trace := by
+  rw [trace_pow_succ_eq_sum]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  simp only [maskCols, Matrix.of_apply]
+  rw [Finset.prod_ite]
+  by_cases h : ∀ i, w i ∈ T
+  · rw [if_pos h, Finset.filter_true_of_mem (fun i _ => h _), Finset.filter_false_of_mem (fun i _ => by
+      simpa using h _), Finset.prod_empty, mul_one]
+  · rw [if_neg h]
+    push_neg at h
+    obtain ⟨i, hi⟩ := h
+    have : (finRotate (k + 1)).symm i ∈ univ.filter (fun j => ¬ w (finRotate (k + 1) j) ∈ T) := by
+      simp [hi]
+    rw [Finset.prod_eq_zero this rfl, mul_zero]
+
+/-- Powers of a block diagonal matrix. -/
+theorem fromBlocks_zero_pow {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o] [DecidableEq o]
+    (A : Matrix m m R) (D : Matrix o o R) (k : ℕ) :
+    Matrix.fromBlocks A 0 0 D ^ k = Matrix.fromBlocks (A ^ k) 0 0 (D ^ k) := by
+  induction k with
+  | zero => simp [Matrix.fromBlocks_one]
+  | succ k ih => rw [pow_succ, ih, Matrix.fromBlocks_multiply]; simp [pow_succ]
+
+/-- Traces of powers of a block diagonal matrix. -/
+theorem trace_fromBlocks_pow {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o] [DecidableEq o]
+    (A : Matrix m m R) (D : Matrix o o R) (k : ℕ) :
+    (Matrix.fromBlocks A 0 0 D ^ k).trace = (A ^ k).trace + (D ^ k).trace := by
+  rw [fromBlocks_zero_pow, Matrix.trace, Fintype.sum_sum_type]
+  rfl
+
+/-- **Lumping.** `tr ((R S) ^ (k + 1)) = tr ((S R) ^ (k + 1))` for rectangular `R`, `S`. -/
+theorem trace_mul_pow_comm {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o] [DecidableEq o]
+    (P : Matrix m o R) (Q : Matrix o m R) (k : ℕ) :
+    ((P * Q) ^ (k + 1)).trace = ((Q * P) ^ (k + 1)).trace := by
+  have h : ∀ k : ℕ, (P * Q) ^ (k + 1) = P * (Q * P) ^ k * Q := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ, ih, pow_succ]; simp only [Matrix.mul_assoc]
+  rw [h, Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← pow_succ']
+
+end Walks
+
+section Factor
+
+variable {V L R : Type*} [Fintype V] [DecidableEq V] [Fintype L] [DecidableEq L] [CommRing R]
+
+/-- The functions `V → L` equal to `d₀` outside `X`. -/
+def supported (d₀ : L) (X : Finset V) : Finset (V → L) :=
+  Fintype.piFinset fun v => if v ∈ X then univ else {d₀}
+
+theorem mem_supported {d₀ : L} {X : Finset V} {f : V → L} :
+    f ∈ supported d₀ X ↔ ∀ v, v ∉ X → f v = d₀ := by
+  simp only [supported, Fintype.mem_piFinset]
+  refine forall_congr' fun v => ?_
+  split_ifs with h <;> simp [h]
+
+/-- **Products over a disjoint family.** -/
+theorem sum_supported_prod_eq (d₀ : L) (P : Finset (Finset V))
+    (hP : (P : Set (Finset V)).PairwiseDisjoint id) (G : Finset V → (V → L) → R)
+    (hG : ∀ C ∈ P, ∀ f g : V → L, (∀ v ∈ C, f v = g v) → G C f = G C g) :
+    ∑ f ∈ supported d₀ (P.biUnion id), ∏ C ∈ P, G C f = ∏ C ∈ P, ∑ f ∈ supported d₀ C, G C f := by
+  induction P using Finset.induction_on with
+  | empty =>
+    simp only [Finset.biUnion_empty, Finset.prod_empty, Finset.sum_const, nsmul_eq_mul, mul_one]
+    rw [supported, Fintype.card_piFinset]
+    simp
+  | @insert C₀ P hC₀ ih =>
+    have hP' : (P : Set (Finset V)).PairwiseDisjoint id :=
+      hP.subset (by simp [Set.subset_insert])
+    have hG' : ∀ C ∈ P, ∀ f g : V → L, (∀ v ∈ C, f v = g v) → G C f = G C g :=
+      fun C hC => hG C (Finset.mem_insert_of_mem hC)
+    have hdisj : Disjoint C₀ (P.biUnion id) := by
+      rw [Finset.disjoint_biUnion_right]
+      intro C hC
+      exact hP (by simp) (by simp [hC]) (fun h => hC₀ (h ▸ hC))
+    rw [Finset.prod_insert hC₀, ← ih hP' hG', Finset.sum_mul_sum, ← Finset.sum_product']
+    rw [Finset.biUnion_insert, id]
+    set X := P.biUnion id
+    let comb : (V → L) × (V → L) → (V → L) := fun p v => if v ∈ C₀ then p.1 v else p.2 v
+    let split : (V → L) → (V → L) × (V → L) := fun f =>
+      (fun v => if v ∈ C₀ then f v else d₀, fun v => if v ∈ C₀ then d₀ else f v)
+    refine Finset.sum_nbij' split comb ?_ ?_ ?_ ?_ ?_
+    · intro f hf
+      rw [mem_supported] at hf
+      simp only [Finset.mem_product, mem_supported, split]
+      refine ⟨fun v hv => by simp [hv], fun v hv => ?_⟩
+      by_cases h : v ∈ C₀
+      · simp [h]
+      · simp only [h, if_false]; exact hf v (by simp [h, hv])
+    · intro p hp
+      simp only [Finset.mem_product, mem_supported] at hp
+      simp only [mem_supported, comb, Finset.mem_union, not_or]
+      intro v ⟨h1, h2⟩
+      simp [h1, hp.2 v h2]
+    · intro f hf
+      funext v
+      simp only [comb, split]
+      split_ifs <;> rfl
+    · intro p hp
+      simp only [Finset.mem_product, mem_supported] at hp
+      simp only [comb, split]
+      refine Prod.ext ?_ ?_
+      · funext v
+        by_cases h : v ∈ C₀
+        · simp [h]
+        · simp [h, hp.1 v h]
+      · funext v
+        by_cases h : v ∈ C₀
+        · have : v ∉ X := Finset.disjoint_left.mp hdisj h
+          simp [h, hp.2 v this]
+        · simp [h]
+    · intro f hf
+      simp only [split]
+      rw [Finset.prod_insert hC₀]
+      congr 1
+      · exact hG C₀ (by simp) _ _ fun v hv => by simp [hv]
+      · refine Finset.prod_congr rfl fun C hC => hG' C hC _ _ fun v hv => ?_
+        have : v ∉ C₀ := fun h => Finset.disjoint_left.mp hdisj h (Finset.mem_biUnion.mpr ⟨C, hC, hv⟩)
+        simp [this]
+
+/-- **Factorisation over the cycles of a permutation.** -/
+theorem sum_prod_cycleSets_eq_prod_sum (d₀ : L) (θ : Perm V) (G : Finset V → (V → L) → R)
+    (hG : ∀ C ∈ cycleSets θ, ∀ f g : V → L, (∀ v ∈ C, f v = g v) → G C f = G C g) :
+    ∑ f : V → L, ∏ C ∈ cycleSets θ, G C f = ∏ C ∈ cycleSets θ, ∑ f ∈ supported d₀ C, G C f := by
+  rw [← sum_supported_prod_eq d₀ _ (pairwiseDisjoint_cycleSets θ) G hG, biUnion_cycleSets]
+  congr 1
+  rw [supported]
+  simp only [Finset.mem_univ, if_true]
+  exact Fintype.piFinset_univ.symm
+
+/-- The `i`-th point `θ ^ i v₀` of the cycle through `v₀`, for `i : Fin l`. -/
+def cyclePoint (θ : Perm V) (v₀ : V) {l : ℕ} (i : Fin l) : V := (θ ^ (i : ℕ)) v₀
+
+theorem pow_apply_eq_iterate (θ : Perm V) (i : ℕ) (v : V) : (θ ^ i) v = (⇑θ)^[i] v := by
+  rw [Perm.iterate_eq_pow]
+
+/-- Products along a cycle, indexed by `Fin (minimalPeriod)`. -/
+theorem prod_cycleSet_eq_prod_fin {M : Type*} [CommMonoid M] (θ : Perm V) (v₀ : V) {k : ℕ}
+    (hk : Function.minimalPeriod θ v₀ = k + 1) (g : V → M) :
+    ∏ v ∈ cycleSet θ v₀, g v = ∏ i : Fin (k + 1), g (cyclePoint θ v₀ i) := by
+  simp only [cyclePoint]
+  rw [Fin.prod_univ_eq_prod_range (fun i => g ((θ ^ i) v₀)) (k + 1), ← hk]
+  symm
+  refine Finset.prod_nbij (fun i => (θ ^ i) v₀) ?_ ?_ ?_ ?_
+  · intro i _
+    exact mem_cycleSet.2 (Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _))
+  · intro i hi j hj h
+    simp only [pow_apply_eq_iterate] at h
+    exact Function.iterate_injOn_Iio_minimalPeriod (f := θ) (x := v₀)
+      (by simpa using hi) (by simpa using hj) h
+  · intro y hy
+    obtain ⟨m, hm⟩ := (mem_cycleSet.1 (Finset.mem_coe.1 hy)).exists_nat_pow_eq
+    refine ⟨m % Function.minimalPeriod θ v₀,
+      Finset.mem_coe.2 (Finset.mem_range.2 (Nat.mod_lt _ (minimalPeriod_pos_perm θ v₀))), ?_⟩
+    simp only [pow_apply_eq_iterate] at hm ⊢
+    rw [← hm]
+    exact Function.iterate_mod_minimalPeriod_eq
+  · intro i _
+    rfl
+
+theorem cyclePoint_mem (θ : Perm V) (v₀ : V) {l : ℕ} (i : Fin l) :
+    cyclePoint θ v₀ i ∈ cycleSet θ v₀ :=
+  mem_cycleSet.2 (Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _))
+
+theorem cyclePoint_injective (θ : Perm V) (v₀ : V) {k : ℕ} (hk : Function.minimalPeriod θ v₀ = k + 1) :
+    Function.Injective (cyclePoint θ v₀ (l := k + 1)) := by
+  intro i j h
+  simp only [cyclePoint, pow_apply_eq_iterate] at h
+  have := Function.iterate_injOn_Iio_minimalPeriod (f := θ) (x := v₀)
+    (by rw [hk]; exact i.2 : (i : ℕ) ∈ Set.Iio (Function.minimalPeriod θ v₀))
+    (by rw [hk]; exact j.2 : (j : ℕ) ∈ Set.Iio (Function.minimalPeriod θ v₀)) h
+  exact Fin.ext this
+
+theorem exists_cyclePoint_eq (θ : Perm V) (v₀ : V) {k : ℕ} (hk : Function.minimalPeriod θ v₀ = k + 1)
+    {v : V} (hv : v ∈ cycleSet θ v₀) : ∃ i : Fin (k + 1), cyclePoint θ v₀ i = v := by
+  obtain ⟨m, hm⟩ := (mem_cycleSet.1 hv).exists_nat_pow_eq
+  refine ⟨⟨m % (k + 1), Nat.mod_lt _ (Nat.succ_pos k)⟩, ?_⟩
+  simp only [cyclePoint, pow_apply_eq_iterate] at hm ⊢
+  rw [← hm, ← hk]
+  exact Function.iterate_mod_minimalPeriod_eq
+
+theorem apply_cyclePoint (θ : Perm V) (v₀ : V) {k : ℕ} (hk : Function.minimalPeriod θ v₀ = k + 1)
+    (i : Fin (k + 1)) : θ (cyclePoint θ v₀ i) = cyclePoint θ v₀ (finRotate (k + 1) i) := by
+  simp only [cyclePoint, pow_apply_eq_iterate]
+  rw [← Function.iterate_succ_apply' θ, finRotate_apply, Fin.val_add_one]
+  split_ifs with h
+  · subst h
+    show θ^[k + 1] v₀ = v₀
+    rw [← hk]
+    exact Function.isPeriodicPt_minimalPeriod θ v₀
+  · rfl
+
+/-- **Reading a cycle as a word.** For the cycle `C` through `v₀` of length `k + 1` and `H` on words,
+`∑_{f supported on C} H (f ∘ cyclePoint) = ∑_w H w`. -/
+theorem sum_supported_cycleSet_eq (d₀ : L) (θ : Perm V) (v₀ : V) {k : ℕ}
+    (hk : Function.minimalPeriod θ v₀ = k + 1) (H : (Fin (k + 1) → L) → R) :
+    ∑ f ∈ supported d₀ (cycleSet θ v₀), H (fun i => f (cyclePoint θ v₀ i)) = ∑ w, H w := by
+  classical
+  have hsurj : ∀ {v}, v ∈ cycleSet θ v₀ → ∃ i : Fin (k + 1), cyclePoint θ v₀ i = v :=
+    fun hv => exists_cyclePoint_eq θ v₀ hk hv
+  have hinj := cyclePoint_injective θ v₀ hk
+  let idx : V → Fin (k + 1) := fun v => if h : v ∈ cycleSet θ v₀ then (hsurj h).choose else 0
+  have hidx : ∀ i, idx (cyclePoint θ v₀ i) = i := by
+    intro i
+    simp only [idx, dif_pos (cyclePoint_mem θ v₀ i)]
+    exact hinj (hsurj (cyclePoint_mem θ v₀ i)).choose_spec
+  have hidx' : ∀ v ∈ cycleSet θ v₀, cyclePoint θ v₀ (idx v) = v := by
+    intro v hv
+    simp only [idx, dif_pos hv]
+    exact (hsurj hv).choose_spec
+  refine Finset.sum_nbij' (fun f i => f (cyclePoint θ v₀ i))
+    (fun w v => if v ∈ cycleSet θ v₀ then w (idx v) else d₀) ?_ ?_ ?_ ?_ ?_
+  · intros; simp
+  · intro w _
+    rw [mem_supported]
+    intro v hv
+    simp [hv]
+  · intro f hf
+    rw [mem_supported] at hf
+    funext v
+    by_cases hv : v ∈ cycleSet θ v₀
+    · simp only [hv, if_true]; rw [hidx' v hv]
+    · simp only [hv, if_false]; exact (hf v hv).symm
+  · intro w _
+    funext i
+    simp only []
+    rw [if_pos (cyclePoint_mem θ v₀ i), hidx]
+  · intros; rfl
+
+end Factor
+
+section CycleProduct
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {A : Type*} [CommRing A]
+
+/-- The support of the cycle factor through `a` is the cycle set of `a`. -/
+theorem support_cycleOf_eq_cycleSet (θ : Perm V) {a : V} (ha : θ a ≠ a) :
+    (θ.cycleOf a).support = cycleSet θ a := by
+  ext y
+  rw [Perm.mem_support_cycleOf_iff, mem_cycleSet]
+  exact ⟨fun h => h.1, fun h => ⟨h, Perm.mem_support.2 ha⟩⟩
+
+/-- **Cycle products are permutation weights.** `∏_{C} W #C = permWeight W θ` (fixed points count as cycles of
+length `1`). -/
+theorem prod_cycleSets_eq_permWeight (W : ℕ → A) (θ : Perm V) :
+    ∏ C ∈ cycleSets θ, W #C = ClassificationEGF.permWeight W θ := by
+  rw [ClassificationEGF.permWeight, Perm.cycleType_def, Multiset.map_map, ← Finset.prod_eq_multiset_prod,
+    ← Finset.prod_filter_mul_prod_filter_not (cycleSets θ) (fun C => #C = 1), mul_comm]
+  congr 1
+  · symm
+    refine Finset.prod_nbij (fun c => c.support) ?_ ?_ ?_ ?_
+    · intro c hc
+      have hcyc := (Perm.mem_cycleFactorsFinset_iff.1 hc).1
+      obtain ⟨a, ha⟩ := hcyc.nonempty_support
+      have hca := Perm.cycle_is_cycleOf ha hc
+      have hθa : θ a ≠ a := Perm.mem_support.1 (Perm.mem_cycleFactorsFinset_support_le hc ha)
+      simp only [Finset.mem_filter]
+      refine ⟨?_, ?_⟩
+      · rw [hca, support_cycleOf_eq_cycleSet θ hθa]; exact cycleSet_mem_cycleSets θ a
+      · have := hcyc.two_le_card_support; omega
+    · intro c hc c' hc' h
+      have hcyc := (Perm.mem_cycleFactorsFinset_iff.1 (Finset.mem_coe.1 hc)).1
+      obtain ⟨a, ha⟩ := hcyc.nonempty_support
+      have ha' : a ∈ c'.support := by simp only at h; rw [← h]; exact ha
+      rw [Perm.cycle_is_cycleOf ha (Finset.mem_coe.1 hc), Perm.cycle_is_cycleOf ha' (Finset.mem_coe.1 hc')]
+    · intro C hC
+      simp only [Finset.coe_filter, Set.mem_setOf_eq] at hC
+      obtain ⟨⟨a, rfl⟩, h1⟩ := And.imp_left mem_cycleSets.1 hC
+      have hθa : θ a ≠ a := by
+        intro h
+        apply h1
+        rw [Finset.card_eq_one]
+        refine ⟨a, Finset.ext fun y => ?_⟩
+        simp only [mem_cycleSet, Finset.mem_singleton]
+        exact ⟨fun hy => (hy.eq_of_left h).symm, fun hy => hy ▸ Perm.SameCycle.refl _ _⟩
+      exact ⟨θ.cycleOf a, Finset.mem_coe.2 (Perm.cycleOf_mem_cycleFactorsFinset_iff.2 (Perm.mem_support.2 hθa)),
+        support_cycleOf_eq_cycleSet θ hθa⟩
+    · intro c _; rfl
+  · rw [Finset.prod_congr rfl (fun C hC => by rw [(Finset.mem_filter.1 hC).2]), Finset.prod_const]
+    congr 1
+    have h1 : #((cycleSets θ).filter (fun C => #C = 1)) = #(univ.filter (fun v => θ v = v)) := by
+      symm
+      refine Finset.card_nbij (fun v => {v}) ?_ ?_ ?_
+      · intro v hv
+        simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hv
+        simp [singleton_mem_cycleSets_iff, hv]
+      · intro v _ w _ h; simpa using h
+      · intro C hC
+        simp only [Finset.coe_filter, Set.mem_setOf_eq] at hC
+        obtain ⟨a, rfl⟩ := Finset.card_eq_one.1 hC.2
+        exact ⟨a, by simpa [singleton_mem_cycleSets_iff] using hC.1, rfl⟩
+    rw [h1]
+    have h2 : univ.filter (fun v => θ v = v) = θ.supportᶜ := by ext v; simp
+    rw [h2, Finset.card_compl]
+
+end CycleProduct
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationTransfer -/
+
+
+/- Begin AlonTarsiOrders.ClassificationCycles -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Decorated permutations: the weights of the cycles (Theorem 5.5, Section 5.4)
+
+A decoration of a permutation `θ` assigns to every vertex a letter (`Letter = Fin 3 ⊕ Fin 2`): `σ`, `τ`, `B`
+(`inl 0`, `inl 1`, `inl 2`) for a vertex of a cycle of `π` whose `π`-arc is an arc of `σ` only, of `τ` only, or
+common, and `I`, `O` (`inr 0`, `inr 1`) for a vertex fixed by `π`, in `A'` or not. The weight of a decorated
+permutation is `∏_C κ_C ∏_v Φ(λ v, λ (θ v))` (`decoWeight`): `Φ` is the transfer matrix `M6 = MU ⊕ Mr` on arcs
+between moved vertices and the mark polynomial `wfix` at fixed points, and `κ_C` the signs of complete cycles.
+
+* `sum_decoWeight_eq`: `∑_λ decoWeight θ λ = ∏_C cycleWeight n #C` (factorisation over the cycles, transfer
+  matrices, `trace_combination_eq`).
+-/
+
+namespace AlonTarsiOrders
+
+namespace ClassificationGF
+
+open Finset Equiv ClassificationPowers
+
+/-- The letters of a decoration. -/
+abbrev Letter := Fin 3 ⊕ Fin 2
+
+/-- The letters of vertices moved by `π`. -/
+def SU : Finset Letter := {Sum.inl 0, Sum.inl 1, Sum.inl 2}
+
+/-- The letters of vertices in `A_σ`. -/
+def Ssig : Finset Letter := {Sum.inl 0, Sum.inl 2, Sum.inr 0}
+
+/-- The letters of vertices in `A_τ`. -/
+def Stau : Finset Letter := {Sum.inl 1, Sum.inl 2, Sum.inr 0}
+
+/-- The transfer matrix on all letters. -/
+noncomputable def M6 (n : ℕ) : Matrix Letter Letter LA := Matrix.fromBlocks (MU (αn n) (βn n)) 0 0 (Mr (αn n))
+
+/-- The factor of an arc `v → θ v` with letters `p`, `c`; `fixed` says whether `θ v = v`. -/
+noncomputable def Φ (n : ℕ) (fixed : Prop) [Decidable fixed] (p c : Letter) : LA :=
+  if fixed then (if p = Sum.inr 1 ∧ c = Sum.inr 1 then wfix n else 0) else M6 n p c
+
+/-- The sign `±1` attached to a cycle by a predicate on its letters. -/
+def sgnIf (P : Prop) [Decidable P] : LA := if P then -1 else 1
+
+/-- The sign of a word: `-1` for each of the conditions all letters in `SU`, in `Ssig`, in `Stau`. -/
+def kappaW {l : ℕ} (w : Fin l → Letter) : LA :=
+  sgnIf (∀ i, w i ∈ SU) * sgnIf (∀ i, w i ∈ Ssig) * sgnIf (∀ i, w i ∈ Stau)
+
+/-! ### One cycle -/
+
+theorem sgnIf_congr {P Q : Prop} [Decidable P] [Decidable Q] (h : P ↔ Q) : sgnIf P = sgnIf Q := by
+  unfold sgnIf
+  by_cases hP : P
+  · rw [if_pos hP, if_pos (h.1 hP)]
+  · rw [if_neg hP, if_neg (fun hQ => hP (h.2 hQ))]
+
+theorem sgnIf_eq (P : Prop) [Decidable P] : sgnIf P = 1 - 2 * (if P then 1 else 0) := by
+  unfold sgnIf; split_ifs <;> ring
+
+theorem ite_and_one (P Q : Prop) [Decidable P] [Decidable Q] :
+    (if P then (1 : LA) else 0) * (if Q then 1 else 0) = if P ∧ Q then 1 else 0 := by
+  split_ifs <;> simp_all
+
+theorem forall_and_mem {l : ℕ} (w : Fin l → Letter) (S T : Finset Letter) :
+    ((∀ i, w i ∈ S) ∧ (∀ i, w i ∈ T)) ↔ ∀ i, w i ∈ S ∩ T := by
+  simp only [Finset.mem_inter]; exact forall_and.symm
+
+/-- The sum over the words with all letters in `S`, as a trace. -/
+theorem sum_ite_forall (n k : ℕ) (S : Finset Letter) :
+    ∑ w : Fin (k + 1) → Letter, (if ∀ i, w i ∈ S then (1 : LA) else 0) *
+      ∏ i, M6 n (w i) (w (finRotate (k + 1) i)) = ((maskCols S (M6 n)) ^ (k + 1)).trace := by
+  rw [← sum_forall_mem_eq_trace]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  split_ifs <;> simp
+
+theorem maskCols_fromBlocks {m o : Type*} [Fintype m] [DecidableEq m] [Fintype o] [DecidableEq o]
+    (A : Matrix m m LA) (D : Matrix o o LA) (S : Finset (m ⊕ o)) :
+    maskCols S (Matrix.fromBlocks A 0 0 D) =
+      Matrix.fromBlocks (maskCols (S.preimage Sum.inl Sum.inl_injective.injOn) A) 0 0
+        (maskCols (S.preimage Sum.inr Sum.inr_injective.injOn) D) := by
+  refine Matrix.ext fun i j => ?_
+  rcases i with i | i <;> rcases j with j | j <;> simp [maskCols, Matrix.fromBlocks]
+
+section Masks
+
+variable (a b : ℚ)
+
+
+
+theorem mU_SU : maskCols (SU.preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MU a b := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_SU : maskCols (SU.preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = 0 := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mU_Ssig : maskCols (Ssig.preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MUs a b := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_Ssig : maskCols (Ssig.preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = MrI a := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mU_Stau : maskCols (Stau.preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MUt a b := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_Stau : maskCols (Stau.preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = MrI a := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mU_SUs : maskCols ((SU ∩ Ssig).preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MUs a b := by
+  ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_SUs : maskCols ((SU ∩ Ssig).preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = 0 := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mU_SUt : maskCols ((SU ∩ Stau).preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MUt a b := by
+  ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_SUt : maskCols ((SU ∩ Stau).preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = 0 := by ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mU_Sst : maskCols ((Ssig ∩ Stau).preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MUB a b := by
+  ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_Sst : maskCols ((Ssig ∩ Stau).preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = MrI a := by
+  ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mU_S3 : maskCols ((SU ∩ Ssig ∩ Stau).preimage Sum.inl Sum.inl_injective.injOn) (MU a b) = MUB a b := by
+  ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+theorem mr_S3 : maskCols ((SU ∩ Ssig ∩ Stau).preimage Sum.inr Sum.inr_injective.injOn) (Mr a) = 0 := by
+  ((refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [maskCols, SU, Ssig, Stau, MU, MUs, MUt, MUB, Mr, MrI, ← mkA_zero]))
+
+end Masks
+
+/-- **The weight of a cycle of length `k + 2` of moved vertices.** -/
+theorem sum_word_moved (n k : ℕ) (hn : 4 ≤ n) :
+    ∑ w : Fin (k + 1 + 1) → Letter, kappaW w * ∏ i, M6 n (w i) (w (finRotate (k + 1 + 1) i)) =
+      cycW (αn n) (βn n) (k + 2) := by
+  have hn' : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  have hd : αn n + 2 * βn n ≠ 0 := by
+    have h1 : 0 < αn n := by rw [αn]; exact div_pos one_pos (by linarith)
+    have h2 : 0 < βn n := by rw [βn]; exact div_pos one_pos (mul_pos (by linarith) (by linarith))
+    linarith
+  rw [← trace_combination_eq hd]
+  simp only [kappaW, sgnIf_eq]
+  have e : ∀ w : Fin (k + 1 + 1) → Letter,
+      (1 - 2 * (if ∀ i, w i ∈ SU then (1 : LA) else 0)) * (1 - 2 * (if ∀ i, w i ∈ Ssig then 1 else 0)) *
+        (1 - 2 * (if ∀ i, w i ∈ Stau then 1 else 0)) =
+      1 - 2 * (if ∀ i, w i ∈ SU then 1 else 0) - 2 * (if ∀ i, w i ∈ Ssig then 1 else 0) -
+        2 * (if ∀ i, w i ∈ Stau then 1 else 0) + 4 * (if ∀ i, w i ∈ SU ∩ Ssig then 1 else 0) +
+        4 * (if ∀ i, w i ∈ SU ∩ Stau then 1 else 0) + 4 * (if ∀ i, w i ∈ Ssig ∩ Stau then 1 else 0) -
+        8 * (if ∀ i, w i ∈ SU ∩ Ssig ∩ Stau then 1 else 0) := by
+    intro w
+    simp only [← forall_and_mem]
+    by_cases h1 : ∀ i, w i ∈ SU <;> by_cases h2 : ∀ i, w i ∈ Ssig <;> by_cases h3 : ∀ i, w i ∈ Stau <;>
+      simp only [h1, h2, h3, and_self, and_true, true_and, and_false, false_and, if_true, if_false] <;> norm_num
+  set P : (Fin (k + 1 + 1) → Letter) → LA := fun w => ∏ i, M6 n (w i) (w (finRotate (k + 1 + 1) i)) with hP
+  have e' : ∀ w : Fin (k + 1 + 1) → Letter, (1 - 2 * (if ∀ i, w i ∈ SU then (1 : LA) else 0)) *
+      (1 - 2 * (if ∀ i, w i ∈ Ssig then 1 else 0)) * (1 - 2 * (if ∀ i, w i ∈ Stau then 1 else 0)) * P w =
+      P w - 2 * ((if ∀ i, w i ∈ SU then 1 else 0) * P w) - 2 * ((if ∀ i, w i ∈ Ssig then 1 else 0) * P w) -
+        2 * ((if ∀ i, w i ∈ Stau then 1 else 0) * P w) + 4 * ((if ∀ i, w i ∈ SU ∩ Ssig then 1 else 0) * P w) +
+        4 * ((if ∀ i, w i ∈ SU ∩ Stau then 1 else 0) * P w) +
+        4 * ((if ∀ i, w i ∈ Ssig ∩ Stau then 1 else 0) * P w) -
+        8 * ((if ∀ i, w i ∈ SU ∩ Ssig ∩ Stau then 1 else 0) * P w) := by
+    intro w; rw [e w]; ring
+  rw [Finset.sum_congr rfl fun w _ => e' w]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hP]
+  have hall : ∑ w : Fin (k + 1 + 1) → Letter, ∏ i, M6 n (w i) (w (finRotate (k + 1 + 1) i)) =
+      ((M6 n) ^ (k + 1 + 1)).trace := (trace_pow_succ_eq_sum (M6 n) (k + 1)).symm
+  rw [hall]
+  rw [sum_ite_forall n (k + 1) SU, sum_ite_forall n (k + 1) Ssig, sum_ite_forall n (k + 1) Stau,
+    sum_ite_forall n (k + 1) (SU ∩ Ssig), sum_ite_forall n (k + 1) (SU ∩ Stau), sum_ite_forall n (k + 1) (Ssig ∩ Stau),
+    sum_ite_forall n (k + 1) (SU ∩ Ssig ∩ Stau)]
+  simp only [M6, maskCols_fromBlocks]
+  simp only [trace_fromBlocks_pow (R := LA)]
+  rw [mU_SU, mr_SU, mU_Ssig, mr_Ssig, mU_Stau, mr_Stau, mU_SUs, mr_SUs, mU_SUt, mr_SUt, mU_Sst, mr_Sst,
+    mU_S3, mr_S3, zero_pow (by omega), Matrix.trace_zero]
+  have h2 : ∀ x : LA, (2 : ℚ) • x = 2 * x := fun x => by rw [two_smul, two_mul]
+  have h4 : ∀ x : LA, (4 : ℚ) • x = 4 * x := fun x => by
+    rw [show (4 : ℚ) • x = (2 : ℚ) • ((2 : ℚ) • x) by rw [smul_smul]; norm_num, h2, h2]; ring
+  rw [h2, h2, h4]
+  ring
+
+/-- **The weight of a fixed point of `θ`.** -/
+theorem sum_word_fixed (n : ℕ) :
+    ∑ w : Fin 1 → Letter, kappaW w * ∏ i, Φ n True (w i) (w (finRotate 1 i)) = wfix n := by
+  rw [← (Equiv.funUnique (Fin 1) Letter).symm.sum_comp]
+  simp [Φ, kappaW, sgnIf, Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_two, SU, Ssig, Stau]
+
+/-! ### Decorated permutations -/
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- The sign of a cycle `C` of `θ` under a decoration `λ`. -/
+def kappaC (C : Finset V) (lam : V → Letter) : LA :=
+  sgnIf (∀ v ∈ C, lam v ∈ SU) * sgnIf (∀ v ∈ C, lam v ∈ Ssig) * sgnIf (∀ v ∈ C, lam v ∈ Stau)
+
+/-- The weight of a decorated permutation. -/
+noncomputable def decoWeight (n : ℕ) (θ : Perm V) (lam : V → Letter) : LA :=
+  ∏ C ∈ cycleSets θ, (kappaC C lam * ∏ v ∈ C, Φ n (θ v = v) (lam v) (lam (θ v)))
+
+theorem card_cycleSet (θ : Perm V) (v₀ : V) : #(cycleSet θ v₀) = Function.minimalPeriod θ v₀ := by
+  have := sum_range_minimalPeriod (M := ℕ) θ (fun _ => 1) v₀
+  simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one] at this
+  exact this.symm
+
+/-- **Factorisation of the decorated sum.** -/
+theorem sum_decoWeight_eq (n : ℕ) (hn : 4 ≤ n) (θ : Perm V) :
+    ∑ lam : V → Letter, decoWeight n θ lam = ∏ C ∈ cycleSets θ, cycleWeight n #C := by
+  have hmem : ∀ C ∈ cycleSets θ, ∀ v ∈ C, θ v ∈ C := by
+    intro C hC v hv
+    rw [eq_cycleSet_of_mem hC hv, mem_cycleSet]
+    exact (Perm.SameCycle.refl _ _).trans (Perm.sameCycle_apply_right.2 (Perm.SameCycle.refl _ _))
+  simp only [decoWeight]
+  rw [sum_prod_cycleSets_eq_prod_sum (Sum.inr 1) θ
+    (fun C lam => kappaC C lam * ∏ v ∈ C, Φ n (θ v = v) (lam v) (lam (θ v)))]
+  · refine Finset.prod_congr rfl fun C hC => ?_
+    obtain ⟨v₀, rfl⟩ := mem_cycleSets.1 hC
+    obtain ⟨k, hk⟩ : ∃ k, Function.minimalPeriod θ v₀ = k + 1 :=
+      ⟨_, (Nat.succ_pred_eq_of_pos (minimalPeriod_pos_perm θ v₀)).symm⟩
+    rw [card_cycleSet, hk]
+    have hsurj : ∀ v ∈ cycleSet θ v₀, ∃ i : Fin (k + 1), cyclePoint θ v₀ i = v :=
+      fun v hv => exists_cyclePoint_eq θ v₀ hk hv
+    have hfix : ∀ i : Fin (k + 1), (θ (cyclePoint θ v₀ i) = cyclePoint θ v₀ i) ↔ k = 0 := by
+      intro i
+      rw [apply_cyclePoint θ v₀ hk]
+      constructor
+      · intro h
+        have := cyclePoint_injective θ v₀ hk h
+        rcases k with _ | k
+        · rfl
+        · exfalso
+          rw [finRotate_apply] at this
+          have h' : i + 1 = i + 0 := by rw [add_zero]; exact this
+          have h1 := Fin.one_eq_zero_iff.1 (add_left_cancel h')
+          omega
+      · rintro rfl
+        exact congrArg _ (Fin.ext (by have h1 := ((finRotate (0 + 1)) i).2; have h2 := i.2; omega))
+    have hG : ∀ lam : V → Letter, kappaC (cycleSet θ v₀) lam *
+        ∏ v ∈ cycleSet θ v₀, Φ n (θ v = v) (lam v) (lam (θ v)) =
+        (fun w : Fin (k + 1) → Letter => kappaW w * ∏ i, Φ n (k = 0) (w i) (w (finRotate (k + 1) i)))
+          (fun i => lam (cyclePoint θ v₀ i)) := by
+      intro lam
+      have hall : ∀ P : Letter → Prop, (∀ v ∈ cycleSet θ v₀, P (lam v)) ↔
+          ∀ i : Fin (k + 1), P (lam (cyclePoint θ v₀ i)) := by
+        intro P
+        constructor
+        · intro h i; exact h _ (cyclePoint_mem θ v₀ i)
+        · intro h v hv; obtain ⟨i, rfl⟩ := hsurj v hv; exact h i
+      simp only [kappaC, kappaW, sgnIf, hall]
+      congr 1
+      rw [prod_cycleSet_eq_prod_fin θ v₀ hk]
+      refine Finset.prod_congr rfl fun i _ => ?_
+      simp only [Φ, hfix i]
+      simp only [apply_cyclePoint θ v₀ hk]
+    simp_rw [hG]
+    refine (sum_supported_cycleSet_eq (Sum.inr 1) θ v₀ hk
+      (fun w => kappaW w * ∏ i, Φ n (k = 0) (w i) (w (finRotate (k + 1) i)))).trans ?_
+    rcases k with _ | k
+    · simp only [cycleWeight, if_true]
+      convert sum_word_fixed n using 3
+    · have h1 : k + 1 + 1 ≠ 1 := by omega
+      simp only [cycleWeight, h1, if_false, show k + 1 ≠ 0 by omega]
+      simp only [Φ, if_false]
+      exact sum_word_moved n k hn
+  · intro C hC f g hfg
+    have hθ : ∀ v ∈ C, f (θ v) = g (θ v) := fun v hv => hfg _ (hmem C hC v hv)
+    have hk : kappaC C f = kappaC C g := by
+      simp only [kappaC]
+      rw [sgnIf_congr (forall₂_congr fun v hv => by rw [hfg v hv] : (∀ v ∈ C, f v ∈ SU) ↔ ∀ v ∈ C, g v ∈ SU),
+        sgnIf_congr (forall₂_congr fun v hv => by rw [hfg v hv] : (∀ v ∈ C, f v ∈ Ssig) ↔ ∀ v ∈ C, g v ∈ Ssig),
+        sgnIf_congr (forall₂_congr fun v hv => by rw [hfg v hv] : (∀ v ∈ C, f v ∈ Stau) ↔ ∀ v ∈ C, g v ∈ Stau)]
+    rw [hk]
+    congr 1
+    exact Finset.prod_congr rfl fun v hv => by rw [hfg v hv, hθ v hv]
+
+end ClassificationGF
+
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationCycles -/
+
+
+/- Begin AlonTarsiOrders.ClassificationMarks -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Marks as nilpotent variables (Theorem 5.5, Section 5.4)
+
+The sum over the marks `μ ∈ markSet W q` of one layer (no mark or one mark outside `W` if `q = 0`, no mark if
+`q = 1`, nothing if `q ≥ 2`) is the functional `x ↦ x.fst + x.snd` applied to `ε^q ∏_v (h_v + [v ∉ W] ε m_v)` in
+the dual numbers (`sum_markSet_eq`). Applied to both layers, with `s` for `σ` and `t` for `τ`:
+`∑_{μ_σ, μ_τ} ∏_v ψ_v = L(s^{q_σ} t^{q_τ} ∏_v Ψ_v)` (`sum_markSet_leibPsi`).
+-/
+
+namespace AlonTarsiOrders
+
+namespace ClassificationGF
+
+open Finset Equiv TrivSqZeroExt ClassificationPowers
+
+section Dual
+
+variable {R : Type*} [CommRing R] {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- `x ↦ x.fst + x.snd` on the dual numbers. -/
+def Leps (x : DualNumber R) : R := x.fst + x.snd
+
+theorem Leps_add (x y : DualNumber R) : Leps (x + y) = Leps x + Leps y := by simp [Leps]; ring
+
+theorem Leps_sum {ι : Type*} (s : Finset ι) (f : ι → DualNumber R) :
+    Leps (∑ i ∈ s, f i) = ∑ i ∈ s, Leps (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [Leps]
+  | @insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Leps_add, ih]
+
+theorem prod_dual (s : Finset V) (f : V → DualNumber R) :
+    (∏ v ∈ s, f v).fst = ∏ v ∈ s, (f v).fst ∧
+      (∏ v ∈ s, f v).snd = ∑ u ∈ s, (f u).snd * ∏ v ∈ s.erase u, (f v).fst := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha, fst_mul, snd_mul, ih.1, ih.2, Finset.prod_insert ha, Finset.sum_insert ha,
+      Finset.erase_insert ha]
+    refine ⟨rfl, ?_⟩
+    have hs : ∑ u ∈ s, (f u).snd * ∏ v ∈ (insert a s).erase u, (f v).fst =
+        ∑ u ∈ s, (f a).fst * ((f u).snd * ∏ v ∈ s.erase u, (f v).fst) := by
+      refine Finset.sum_congr rfl fun u hu => ?_
+      have hua : u ≠ a := fun h => ha (h ▸ hu)
+      rw [Finset.erase_insert_of_ne hua.symm, Finset.prod_insert (fun h => ha (Finset.mem_of_mem_erase h))]
+      ring
+    simp only [smul_eq_mul, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
+    rw [hs, ← Finset.mul_sum]
+    ring
+
+/-- **The marks of one layer.** For `h μ v` depending on `μ` only through `μ = some v`,
+`∑_{μ ∈ markSet W q} ∏_v h μ v = Leps (ε^q ∏_v (h none v + [v ∉ W] ε h (some v) v))`. -/
+theorem sum_markSet_eq (W : Finset V) (q : ℕ) (h : Option V → V → R)
+    (hloc : ∀ μ v, μ ≠ some v → h μ v = h none v) :
+    ∑ μ ∈ markSet W q, ∏ v, h μ v =
+      Leps ((DualNumber.eps : DualNumber R) ^ q *
+        ∏ v, (inl (h none v) + inr (if v ∈ W then 0 else h (some v) v))) := by
+  obtain ⟨h1, h2⟩ := prod_dual univ (fun v => (inl (h none v) + inr (if v ∈ W then 0 else h (some v) v) :
+    DualNumber R))
+  simp only [fst_add, fst_inl, fst_inr, add_zero, snd_add, snd_inl, snd_inr, zero_add] at h1 h2
+  rcases q with _ | _ | q
+  · rw [markSet, if_pos rfl, Finset.sum_insertNone, pow_zero, one_mul, Leps, h1, h2]
+    congr 1
+    rw [← Finset.sum_filter_add_sum_filter_not (univ : Finset V) (fun u => u ∈ W)
+      (fun x => (if x ∈ W then 0 else h (some x) x) * ∏ v ∈ univ.erase x, h none v)]
+    rw [Finset.sum_eq_zero (s := univ.filter (· ∈ W)) (fun u hu => by
+      rw [Finset.mem_filter] at hu; simp [hu.2]), zero_add]
+    have : univ.filter (fun u => u ∉ W) = univ \ W := by ext; simp
+    rw [this]
+    refine Finset.sum_congr rfl fun u hu => ?_
+    have huW : u ∉ W := (Finset.mem_sdiff.1 hu).2
+    rw [if_neg huW, ← Finset.mul_prod_erase univ _ (Finset.mem_univ u)]
+    congr 1
+    refine Finset.prod_congr rfl fun v hv => hloc _ _ ?_
+    simpa using (Finset.ne_of_mem_erase hv).symm
+  · have hm : markSet W (0 + 1) = {none} := by simp [markSet]
+    rw [hm, Finset.sum_singleton, zero_add, pow_one, Leps]
+    simp only [DualNumber.eps, fst_mul, snd_mul, fst_inr, snd_inr, zero_mul, smul_eq_mul, zero_add,
+      MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, mul_one, h1, one_mul, mul_zero]
+  · have hm : markSet W (q + 1 + 1) = ∅ := by simp [markSet]
+    rw [hm, Finset.sum_empty]
+    have : (DualNumber.eps : DualNumber R) ^ (q + 1 + 1) = 0 := by
+      rw [pow_succ, pow_succ, mul_assoc, DualNumber.eps_mul_eps, mul_zero]
+    rw [this, zero_mul, Leps, fst_zero, snd_zero, add_zero]
+
+end Dual
+
+section Leibniz
+
+variable {n : ℕ}
+
+/-- The vertex factor of both layers: `ψ + t [v ∉ W_τ] ψ_τ + s [v ∉ W_σ] ψ_σ + s t [v ∉ W_σ ∪ W_τ] ψ_στ`. -/
+noncomputable def PsiA (n : ℕ) (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (v : Fin n) : LA :=
+  mkA (leibPsi n π Wσ Wτ none none v)
+    (if v ∈ Wτ then 0 else leibPsi n π Wσ Wτ none (some v) v)
+    (if v ∈ Wσ then 0 else leibPsi n π Wσ Wτ (some v) none v)
+    (if v ∈ Wσ then 0 else if v ∈ Wτ then 0 else leibPsi n π Wσ Wτ (some v) (some v) v)
+
+theorem leibPsi_loc_σ (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (μσ μτ : Option (Fin n)) (v : Fin n)
+    (h : μσ ≠ some v) : leibPsi n π Wσ Wτ μσ μτ v = leibPsi n π Wσ Wτ none μτ v := by
+  simp [leibPsi, layerMarkWeight, h]
+
+theorem leibPsi_loc_τ (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (μσ μτ : Option (Fin n)) (v : Fin n)
+    (h : μτ ≠ some v) : leibPsi n π Wσ Wτ μσ μτ v = leibPsi n π Wσ Wτ μσ none v := by
+  simp [leibPsi, layerMarkWeight, h]
+
+/-- **The marks of both layers.** -/
+theorem sum_markSet_leibPsi (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (qσ qτ : ℕ) :
+    ∑ μσ ∈ markSet Wσ qσ, ∑ μτ ∈ markSet Wτ qτ, ∏ v, leibPsi n π Wσ Wτ μσ μτ v =
+      Lfun (mkA 0 0 1 0 ^ qσ * mkA 0 1 0 0 ^ qτ * ∏ v, PsiA n π Wσ Wτ v) := by
+  set G : Option (Fin n) → Fin n → DualNumber ℚ := fun μσ v =>
+    inl (leibPsi n π Wσ Wτ μσ none v) + inr (if v ∈ Wτ then 0 else leibPsi n π Wσ Wτ μσ (some v) v) with hG
+  have h1 : ∀ μσ, ∑ μτ ∈ markSet Wτ qτ, ∏ v, leibPsi n π Wσ Wτ μσ μτ v =
+      Leps ((DualNumber.eps : DualNumber ℚ) ^ qτ * ∏ v, G μσ v) :=
+    fun μσ => sum_markSet_eq Wτ qτ (fun μτ v => leibPsi n π Wσ Wτ μσ μτ v)
+      (fun μτ v h => leibPsi_loc_τ π Wσ Wτ μσ μτ v h)
+  simp_rw [h1]
+  rw [← Leps_sum, ← Finset.mul_sum]
+  have h2 := sum_markSet_eq (R := DualNumber ℚ) Wσ qσ G (fun μ v h => by
+    simp only [hG, leibPsi_loc_σ π Wσ Wτ μ none v h, leibPsi_loc_σ π Wσ Wτ μ (some v) v h])
+  rw [h2]
+  set Y : LA := (DualNumber.eps : LA) ^ qσ * ∏ v, (inl (G none v) + inr (if v ∈ Wσ then 0 else G (some v) v))
+    with hY
+  have hD : ∀ v, (inl (G none v) + inr (if v ∈ Wσ then 0 else G (some v) v) : LA) = PsiA n π Wσ Wτ v := by
+    intro v
+    refine LA_ext ?_ ?_ ?_ ?_ <;> by_cases hσ : v ∈ Wσ <;> by_cases hτ : v ∈ Wτ <;> simp [hG, PsiA, hσ, hτ]
+  have heps : (DualNumber.eps : LA) = mkA 0 0 1 0 := by
+    rw [show (DualNumber.eps : LA) = inr 1 from rfl]
+    exact LA_ext (by simp) (by simp) (by simp) (by simp)
+  have heps' : (inl (DualNumber.eps : DualNumber ℚ) : LA) = mkA 0 1 0 0 := by
+    rw [show (DualNumber.eps : DualNumber ℚ) = inr 1 from rfl]
+    exact LA_ext (by simp) (by simp) (by simp) (by simp)
+  have hfin : mkA 0 0 1 0 ^ qσ * mkA 0 1 0 0 ^ qτ * ∏ v, PsiA n π Wσ Wτ v =
+      inl ((DualNumber.eps : DualNumber ℚ) ^ qτ) * Y := by
+    rw [hY, ← heps, ← heps', ← Finset.prod_congr rfl (fun v _ => hD v), TrivSqZeroExt.inl_pow]
+    ring
+  rw [hfin]
+  simp only [Leps, Lfun, fst_mul, snd_mul, fst_inl, snd_inl, fst_add, snd_add, smul_eq_mul,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, zero_mul, mul_zero, add_zero, zero_smul, smul_zero]
+  ring
+
+end Leibniz
+
+
+end ClassificationGF
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationMarks -/
+
+
+/- Begin AlonTarsiOrders.ClassificationLetters -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The Leibniz sum as a sum over decorated permutations (Theorem 5.5, Section 5.4)
+
+For a permutation `θ`, the configurations `(U, B_σ, D, A')` of `leibnizSum_eq_theta` are encoded by decorations
+`λ : V → Letter`: `σ` on `B_σ \ D`, `τ` on `U \ (B_σ ∪ D)`, `B` on `D`, `I` on `A'`, `O` elsewhere (the two choices
+of `B_σ` on `D` give a factor `2` per letter `B`). The summand becomes `L(decoWeight n θ λ)`, and decorations not
+coming from a configuration have weight `0` (`theta_sum_eq`).
+
+* `card_cycleType_restrictPerm`: the number of cycles of `θ|_X` is the number of cycles of `θ` inside `X`.
+* `Φ_eq_brk`: the transfer matrix entries are the local factors (signs, starts, `ψ_v` with marks).
+-/
+
+namespace AlonTarsiOrders
+
+namespace ClassificationGF
+
+open Finset Equiv ClassificationPowers
+
+/-! ### Cycles of a restriction -/
+
+section CycleCount
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+theorem restrictPerm_pow_apply {θ : Perm V} {X : Finset V} (h : ∀ v, θ v ∈ X ↔ v ∈ X) {v : V} (hv : v ∈ X)
+    (k : ℕ) : (restrictPerm θ X h ^ k) v = (θ ^ k) v ∧ (θ ^ k) v ∈ X := by
+  induction k with
+  | zero => simp [hv]
+  | succ k ih =>
+    rw [pow_succ', Perm.mul_apply, ih.1, restrictPerm_apply_of_mem h ih.2, pow_succ', Perm.mul_apply]
+    exact ⟨rfl, (h _).2 ih.2⟩
+
+theorem sameCycle_restrictPerm_iff {θ : Perm V} {X : Finset V} (h : ∀ v, θ v ∈ X ↔ v ∈ X) {v w : V}
+    (hv : v ∈ X) : (restrictPerm θ X h).SameCycle v w ↔ θ.SameCycle v w := by
+  constructor
+  · intro hs
+    obtain ⟨k, hk⟩ := hs.exists_nat_pow_eq
+    rw [(restrictPerm_pow_apply h hv k).1] at hk
+    exact ⟨k, by rw [zpow_natCast]; exact hk⟩
+  · intro hs
+    obtain ⟨k, hk⟩ := hs.exists_nat_pow_eq
+    rw [← (restrictPerm_pow_apply h hv k).1] at hk
+    exact ⟨k, by rw [zpow_natCast]; exact hk⟩
+
+theorem cycleSet_subset_of_mem {θ : Perm V} {X : Finset V} (h : ∀ v, θ v ∈ X ↔ v ∈ X) {v : V} (hv : v ∈ X) :
+    cycleSet θ v ⊆ X := by
+  intro w hw
+  obtain ⟨k, rfl⟩ := (mem_cycleSet.1 hw).exists_nat_pow_eq
+  exact (restrictPerm_pow_apply h hv k).2
+
+/-- **Cycles of a restriction.** For a `θ`-invariant `X ⊆ supp θ`, the number of cycles of `θ|_X` is the number
+of cycles of `θ` contained in `X`. -/
+theorem card_cycleType_restrictPerm {θ : Perm V} {X : Finset V} (h : ∀ v, θ v ∈ X ↔ v ∈ X)
+    (hX : X ⊆ θ.support) :
+    Multiset.card (restrictPerm θ X h).cycleType = #((cycleSets θ).filter (· ⊆ X)) := by
+  set σ := restrictPerm θ X h
+  have hW := prod_cycleSets_eq_permWeight (A := ℚ) (fun l => if 2 ≤ l then 2 else 1) σ
+  rw [ClassificationEGF.permWeight] at hW
+  have hct : ∀ l ∈ σ.cycleType, (fun l : ℕ => if 2 ≤ l then (2 : ℚ) else 1) l = 2 := fun l hl => by
+    simp [Perm.two_le_of_mem_cycleType hl]
+  rw [Multiset.map_congr rfl hct, Multiset.map_const', Multiset.prod_replicate, if_neg (by omega), one_pow,
+    mul_one, Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one] at hW
+  have hfilt : (cycleSets σ).filter (fun C => 2 ≤ #C) = (cycleSets θ).filter (· ⊆ X) := by
+    ext C
+    simp only [Finset.mem_filter]
+    constructor
+    · rintro ⟨hC, h2⟩
+      obtain ⟨v, rfl⟩ := mem_cycleSets.1 hC
+      by_cases hv : v ∈ X
+      · have : cycleSet σ v = cycleSet θ v := by
+          ext w; simp only [mem_cycleSet]; exact sameCycle_restrictPerm_iff h hv
+        rw [this]
+        exact ⟨cycleSet_mem_cycleSets θ v, cycleSet_subset_of_mem h hv⟩
+      · exfalso
+        have hfix : σ v = v := restrictPerm_apply_of_notMem h hv
+        have : cycleSet σ v = {v} := by
+          ext w
+          simp only [mem_cycleSet, Finset.mem_singleton]
+          exact ⟨fun hw => (hw.eq_of_left hfix).symm, fun hw => hw ▸ Perm.SameCycle.refl _ _⟩
+        rw [this, Finset.card_singleton] at h2
+        omega
+    · rintro ⟨hC, hCX⟩
+      obtain ⟨v, rfl⟩ := mem_cycleSets.1 hC
+      have hv : v ∈ X := hCX (self_mem_cycleSet θ v)
+      have : cycleSet σ v = cycleSet θ v := by
+        ext w; simp only [mem_cycleSet]; exact sameCycle_restrictPerm_iff h hv
+      refine ⟨this ▸ cycleSet_mem_cycleSets σ v, ?_⟩
+      have hθv : θ v ≠ v := Perm.mem_support.1 (hX hv)
+      have h1 : v ∈ cycleSet θ v := self_mem_cycleSet θ v
+      have h2 : θ v ∈ cycleSet θ v := mem_cycleSet.2 (Perm.sameCycle_apply_right.2 (Perm.SameCycle.refl _ _))
+      exact Finset.one_lt_card.2 ⟨v, h1, θ v, h2, hθv.symm⟩
+  rw [hfilt] at hW
+  exact (Nat.pow_right_injective (le_refl 2) (by exact_mod_cast hW)).symm
+
+theorem subset_fullCycles_iff (θ : Perm V) (A : Finset V) {C : Finset V} (hC : C ∈ cycleSets θ) :
+    C ⊆ fullCycles θ A ↔ C ⊆ A := by
+  obtain ⟨v, rfl⟩ := mem_cycleSets.1 hC
+  constructor
+  · exact fun h => h.trans (fullCycles_subset θ A)
+  · intro h w hw
+    rw [mem_fullCycles]
+    refine ⟨h hw, fun k => h ?_⟩
+    exact mem_cycleSet.2 ((mem_cycleSet.1 hw).trans (Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _)))
+
+end CycleCount
+
+/-! ### Local factors -/
+
+section Local
+
+/-- `leibPsi` as a function of the five conditions `π v = v`, `v ∈ W_σ`, `v ∈ W_τ`, `μ_σ = v`, `μ_τ = v`. -/
+noncomputable def lpsi (n : ℕ) (fx wσ wτ mσ mτ : Prop) [Decidable fx] [Decidable wσ] [Decidable wτ]
+    [Decidable mσ] [Decidable mτ] : ℚ :=
+  (if fx then 1 / ((n : ℚ) - 3) - ladderA n ^ 2 * ((n : ℚ) - 1) ^ 2 / n else ladderKappa n) *
+      (if wσ then 1 else if mσ then -1 else 0 + 1) * (if wτ then 1 else if mτ then -1 else 0 + 1) +
+    (if fx then (n : ℚ) else 1) *
+      (if wσ then (if fx then ladderA n * ((n : ℚ) - 1) / n else ladderA n) else
+        if mσ then -(if fx then ladderA n * ((n : ℚ) - 1) / n else ladderA n) else
+          1 + (if fx then ladderA n * ((n : ℚ) - 1) / n else ladderA n)) *
+      (if wτ then (if fx then ladderA n * ((n : ℚ) - 1) / n else ladderA n) else
+        if mτ then -(if fx then ladderA n * ((n : ℚ) - 1) / n else ladderA n) else
+          1 + (if fx then ladderA n * ((n : ℚ) - 1) / n else ladderA n))
+
+theorem leibPsi_eq_lpsi {n : ℕ} (π : Perm (Fin n)) (Wσ Wτ : Finset (Fin n)) (μσ μτ : Option (Fin n))
+    (v : Fin n) : leibPsi n π Wσ Wτ μσ μτ v = lpsi n (π v = v) (v ∈ Wσ) (v ∈ Wτ) (μσ = some v) (μτ = some v) :=
+  rfl
+
+/-- The sign of a letter: `-1` for a vertex moved by `π`, `-2` more for `B` (sign and two choices of the layer),
+`-1` for `I`. -/
+def sgnL (c : Letter) : LA :=
+  mkA ((if c ∈ SU then -1 else 1) * (if c = Sum.inr 0 then -1 else 1) * (if c = Sum.inl 2 then -2 else 1)) 0 0 0
+
+/-- The start factor of `σ`: `-s` if the head is in `A_σ` and the tail is not. -/
+def stS (p c : Letter) : LA := if c ∈ Ssig ∧ p ∉ Ssig then mkA 0 0 (-1) 0 else mkA 1 0 0 0
+
+/-- The start factor of `τ`. -/
+def stT (p c : Letter) : LA := if c ∈ Stau ∧ p ∉ Stau then mkA 0 (-1) 0 0 else mkA 1 0 0 0
+
+/-- The vertex factor `Ψ_v` in terms of the letters of the tail `p` and the head `c`. -/
+noncomputable def psiL (n : ℕ) (p c : Letter) : LA :=
+  mkA (lpsi n (c ∉ SU) (c ∈ Ssig ∨ p ∈ Ssig) (c ∈ Stau ∨ p ∈ Stau) False False)
+    (if c ∈ Stau ∨ p ∈ Stau then 0 else lpsi n (c ∉ SU) (c ∈ Ssig ∨ p ∈ Ssig) (c ∈ Stau ∨ p ∈ Stau) False True)
+    (if c ∈ Ssig ∨ p ∈ Ssig then 0 else lpsi n (c ∉ SU) (c ∈ Ssig ∨ p ∈ Ssig) (c ∈ Stau ∨ p ∈ Stau) True False)
+    (if c ∈ Ssig ∨ p ∈ Ssig then 0 else if c ∈ Stau ∨ p ∈ Stau then 0 else
+      lpsi n (c ∉ SU) (c ∈ Ssig ∨ p ∈ Ssig) (c ∈ Stau ∨ p ∈ Stau) True True)
+
+/-- The local factor of an arc with tail letter `p` and head letter `c`. -/
+noncomputable def brk (n : ℕ) (p c : Letter) : LA := sgnL c * stS p c * stT p c * psiL n p c
+
+
+
+theorem Φ_eq_brk_U {n : ℕ} (hn : 4 ≤ n) (p c : Letter) (hp : p ∈ SU) (hc : c ∈ SU) :
+    Φ n False p c = brk n p c := by
+  have hn' : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  have h0 : (n : ℚ) ≠ 0 := by intro h; linarith
+  have h2 : (n : ℚ) - 2 ≠ 0 := by intro h; linarith
+  have h3 : (n : ℚ) - 3 ≠ 0 := by intro h; linarith
+  rcases p with p | p <;> rcases c with c | c <;> simp [SU] at hp hc <;> fin_cases p <;> fin_cases c <;> (( simp [Φ, M6, MU, Mr, wfix, brk, sgnL, stS, stT, psiL, lpsi, SU, Ssig, Stau, αn, βn, ladderA, ladderKappa, Matrix.fromBlocks] <;> (try rw [mkA_inj]) <;> (try refine ⟨?_, ?_, ?_, ?_⟩) <;> field_simp <;> ring))
+
+theorem Φ_eq_brk_r {n : ℕ} (hn : 4 ≤ n) (p c : Letter) (hp : p ∉ SU) (hc : c ∉ SU)
+    (hO : ¬(p = Sum.inr 1 ∧ c = Sum.inr 1)) : Φ n False p c = brk n p c := by
+  have hn' : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  have h0 : (n : ℚ) ≠ 0 := by intro h; linarith
+  have h2 : (n : ℚ) - 2 ≠ 0 := by intro h; linarith
+  have h3 : (n : ℚ) - 3 ≠ 0 := by intro h; linarith
+  rcases p with p | p <;> rcases c with c | c <;> simp [SU] at hp hc <;> fin_cases p <;> fin_cases c <;>
+    simp at hp hc hO <;> (( simp [Φ, M6, MU, Mr, wfix, brk, sgnL, stS, stT, psiL, lpsi, SU, Ssig, Stau, αn, βn, ladderA, ladderKappa, Matrix.fromBlocks] <;> (try rw [mkA_inj]) <;> (try refine ⟨?_, ?_, ?_, ?_⟩) <;> field_simp <;> ring))
+
+theorem Φ_eq_brk_fix {n : ℕ} (hn : 4 ≤ n) : Φ n True (Sum.inr 1) (Sum.inr 1) = brk n (Sum.inr 1) (Sum.inr 1) := by
+  have hn' : (4 : ℚ) ≤ n := by exact_mod_cast hn
+  have h0 : (n : ℚ) ≠ 0 := by intro h; linarith
+  have h2 : (n : ℚ) - 2 ≠ 0 := by intro h; linarith
+  have h3 : (n : ℚ) - 3 ≠ 0 := by intro h; linarith
+  (( simp [Φ, M6, MU, Mr, wfix, brk, sgnL, stS, stT, psiL, lpsi, SU, Ssig, Stau, αn, βn, ladderA, ladderKappa, Matrix.fromBlocks] <;> (try rw [mkA_inj]) <;> (try refine ⟨?_, ?_, ?_, ?_⟩) <;> field_simp <;> ring))
+
+end Local
+
+/-! ### One configuration -/
+
+section Config
+
+variable {n : ℕ}
+
+open Classical in
+/-- The summand of `leibnizSum_eq_theta`. -/
+noncomputable def thetaTerm (n : ℕ) (θ : Perm (Fin n)) (U Bσ D A' : Finset (Fin n)) : ℚ :=
+  (-1) ^ (#D + #A') * ((Perm.sign (restrictPermOf θ U) : ℤ) : ℚ) *
+    ((-1) ^ ((restrictPerm θ (fullCycles θ ((Bσ ∪ D) ∪ A')) (fullCycles_invariant θ _)).cycleType.card +
+        #(restrictStarts θ ((Bσ ∪ D) ∪ A'))) *
+      (-1) ^ ((restrictPerm θ (fullCycles θ (((U \ Bσ) ∪ D) ∪ A')) (fullCycles_invariant θ _)).cycleType.card +
+        #(restrictStarts θ (((U \ Bσ) ∪ D) ∪ A')))) *
+    ∑ μσ ∈ markSet (((Bσ ∪ D) ∪ A') ∪ ((Bσ ∪ D) ∪ A').image θ) #(restrictStarts θ ((Bσ ∪ D) ∪ A')),
+      ∑ μτ ∈ markSet ((((U \ Bσ) ∪ D) ∪ A') ∪ (((U \ Bσ) ∪ D) ∪ A').image θ)
+          #(restrictStarts θ (((U \ Bσ) ∪ D) ∪ A')),
+        ∏ v, leibPsi n (restrictPermOf θ U) (((Bσ ∪ D) ∪ A') ∪ ((Bσ ∪ D) ∪ A').image θ)
+          ((((U \ Bσ) ∪ D) ∪ A') ∪ (((U \ Bσ) ∪ D) ∪ A').image θ) μσ μτ v
+
+/-- The decoration of a configuration. -/
+def enc (U B D A : Finset (Fin n)) (v : Fin n) : Letter :=
+  if v ∈ D then Sum.inl 2 else if v ∈ B then Sum.inl 0 else if v ∈ U then Sum.inl 1 else
+    if v ∈ A then Sum.inr 0 else Sum.inr 1
+
+theorem Lfun_scalar (r : ℚ) (x : LA) : Lfun (mkA r 0 0 0 * x) = r * Lfun x := by
+  rw [eq_mkA x, mkA_mul]; simp [Lfun]; ring
+
+theorem prod_mkA_scalar {ι : Type*} (s : Finset ι) (f : ι → ℚ) :
+    ∏ i ∈ s, mkA (f i) 0 0 0 = mkA (∏ i ∈ s, f i) 0 0 0 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [← mkA_one]
+  | @insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, ih, mkA_mul]; simp
+
+theorem prod_ite_card {ι : Type*} [Fintype ι] (P : ι → Prop) [DecidablePred P] (a : LA) :
+    ∏ i, (if P i then a else 1) = a ^ #(univ.filter P) := by
+  rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
+
+theorem prod_ite_card_ℚ {ι : Type*} [Fintype ι] (P : ι → Prop) [DecidablePred P] (a : ℚ) :
+    ∏ i, (if P i then a else 1) = a ^ #(univ.filter P) := by
+  rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
+
+theorem decoWeight_eq_mul (θ : Perm (Fin n)) (lam : Fin n → Letter) :
+    decoWeight n θ lam = (∏ C ∈ cycleSets θ, kappaC C lam) *
+      ∏ v, Φ n (θ v = v) (lam v) (lam (θ v)) := by
+  rw [decoWeight, Finset.prod_mul_distrib]
+  congr 1
+  have := Finset.prod_biUnion (pairwiseDisjoint_cycleSets θ) (f := fun v => Φ n (θ v = v) (lam v) (lam (θ v)))
+  rw [biUnion_cycleSets] at this
+  simpa [id] using this.symm
+
+theorem prod_kappaC (θ : Perm (Fin n)) (lam : Fin n → Letter) :
+    ∏ C ∈ cycleSets θ, kappaC C lam = mkA ((-1) ^ (#((cycleSets θ).filter (· ⊆ univ.filter (lam · ∈ SU))) +
+      #((cycleSets θ).filter (· ⊆ univ.filter (lam · ∈ Ssig))) +
+      #((cycleSets θ).filter (· ⊆ univ.filter (lam · ∈ Stau))))) 0 0 0 := by
+  have h : ∀ (S : Finset Letter) C [Decidable (∀ v ∈ C, lam v ∈ S)], sgnIf (∀ v ∈ C, lam v ∈ S) =
+      mkA (if C ⊆ univ.filter (lam · ∈ S) then -1 else 1) 0 0 0 := by
+    intro S C _
+    have : (∀ v ∈ C, lam v ∈ S) ↔ C ⊆ univ.filter (lam · ∈ S) := by
+      simp [Finset.subset_iff]
+    rw [sgnIf_congr this, sgnIf]
+    split_ifs
+    · exact LA_ext (by simp) (by simp) (by simp) (by simp)
+    · exact mkA_one
+  simp only [kappaC, Finset.prod_mul_distrib]
+  simp only [h]
+  rw [prod_mkA_scalar, prod_mkA_scalar, prod_mkA_scalar]
+  simp only [mkA_mul, mul_zero, zero_mul, add_zero]
+  congr 1
+  rw [Finset.prod_ite, Finset.prod_ite, Finset.prod_ite]
+  simp only [Finset.prod_const, Finset.prod_const_one, mul_one]
+  ring
+
+/-- The hypotheses on a configuration `(U, B, D, A')` of `θ`. -/
+structure ValidConfig (θ : Perm (Fin n)) (U B D A : Finset (Fin n)) : Prop where
+  inv : ∀ v, θ v ∈ U ↔ v ∈ U
+  supp : U ⊆ θ.support
+  hD : D ⊆ U
+  hB : B ⊆ U \ D
+  hA : A ⊆ θ.support \ U
+  closure : IsClosure (restrictPermOf θ (θ.support \ U)) A
+
+section Valid
+
+variable {θ : Perm (Fin n)} {U B D A : Finset (Fin n)} (hv : ValidConfig θ U B D A)
+include hv
+
+theorem enc_SU (v : Fin n) : enc U B D A v ∈ SU ↔ v ∈ U := by
+  have h1 := @hv.hD v; have h2 := @hv.hB v; have h3 := @hv.hA v
+  simp only [Finset.mem_sdiff] at h2 h3
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc, SU]
+
+theorem enc_Ssig (v : Fin n) : enc U B D A v ∈ Ssig ↔ v ∈ (B ∪ D) ∪ A := by
+  have h1 := @hv.hD v; have h2 := @hv.hB v; have h3 := @hv.hA v
+  simp only [Finset.mem_sdiff] at h2 h3
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc, Ssig]
+
+theorem enc_Stau (v : Fin n) : enc U B D A v ∈ Stau ↔ v ∈ ((U \ B) ∪ D) ∪ A := by
+  have h1 := @hv.hD v; have h2 := @hv.hB v; have h3 := @hv.hA v
+  simp only [Finset.mem_sdiff] at h2 h3
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc, Stau]
+
+theorem enc_I (v : Fin n) : enc U B D A v = Sum.inr 0 ↔ v ∈ A := by
+  have h1 := @hv.hD v; have h2 := @hv.hB v; have h3 := @hv.hA v
+  simp only [Finset.mem_sdiff] at h2 h3
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc]
+
+theorem enc_B (v : Fin n) : enc U B D A v = Sum.inl 2 ↔ v ∈ D := by
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc]
+
+theorem enc_O (v : Fin n) : enc U B D A v = Sum.inr 1 ↔ v ∉ U ∧ v ∉ A := by
+  have h1 := @hv.hD v; have h2 := @hv.hB v; have h3 := @hv.hA v
+  simp only [Finset.mem_sdiff] at h2 h3
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc]
+
+theorem Φ_eq_brk_arc (hn : 4 ≤ n) (v : Fin n) :
+    Φ n (θ v = v) (enc U B D A v) (enc U B D A (θ v)) = brk n (enc U B D A v) (enc U B D A (θ v)) := by
+  by_cases hfix : θ v = v
+  · have hvU : v ∉ U := fun h => Perm.mem_support.1 (hv.supp h) hfix
+    have hvA : v ∉ A := fun h => (Finset.mem_sdiff.1 (hv.hA h)).1 |> Perm.mem_support.1 <| hfix
+    have hO : enc U B D A v = Sum.inr 1 := (enc_O hv v).2 ⟨hvU, hvA⟩
+    rw [hfix, hO]
+    have := Φ_eq_brk_fix (n := n) hn
+    simp only [Φ, if_true] at this ⊢
+    exact this
+  · have hmv : Φ n (θ v = v) (enc U B D A v) (enc U B D A (θ v)) =
+        Φ n False (enc U B D A v) (enc U B D A (θ v)) := by simp only [Φ, hfix, if_false]
+    rw [hmv]
+    by_cases hU : v ∈ U
+    · exact Φ_eq_brk_U hn _ _ ((enc_SU hv v).2 hU) ((enc_SU hv _).2 ((hv.inv v).2 hU))
+    · refine Φ_eq_brk_r hn _ _ (fun h => hU ((enc_SU hv v).1 h))
+        (fun h => hU ((hv.inv v).1 ((enc_SU hv _).1 h))) ?_
+      rintro ⟨h1, h2⟩
+      rw [enc_O hv] at h1 h2
+      have hρ : (restrictPermOf θ (θ.support \ U)).support = θ.support \ U :=
+        support_restrictPermOf (sdiff_invariant hv.inv) Finset.sdiff_subset
+      have hvs : v ∈ θ.support \ U := Finset.mem_sdiff.2 ⟨Perm.mem_support.2 hfix, hU⟩
+      have hθvs : θ v ∈ θ.support \ U := Finset.mem_sdiff.2 ⟨Perm.apply_mem_support.2
+        (Perm.mem_support.2 hfix), h2.1⟩
+      have hρv : restrictPermOf θ (θ.support \ U) v = θ v := by
+        rw [restrictPermOf_eq (sdiff_invariant hv.inv), restrictPerm_apply_of_mem _ hvs]
+      have hsame : (restrictPermOf θ (θ.support \ U)).SameCycle v (θ v) := ⟨1, by simp [hρv]⟩
+      rw [← hρ] at hvs hθvs
+      exact hfix (hv.closure.2 v hvs (θ v) hθvs h1.2 h2.2 hsame).symm
+
+theorem brk_eq_PsiA (w : Fin n) :
+    brk n (enc U B D A (θ⁻¹ w)) (enc U B D A w) =
+      sgnL (enc U B D A w) * stS (enc U B D A (θ⁻¹ w)) (enc U B D A w) *
+        stT (enc U B D A (θ⁻¹ w)) (enc U B D A w) *
+        PsiA n (restrictPermOf θ U) (((B ∪ D) ∪ A) ∪ ((B ∪ D) ∪ A).image θ)
+          ((((U \ B) ∪ D) ∪ A) ∪ (((U \ B) ∪ D) ∪ A).image θ) w := by
+  rw [brk]
+  congr 1
+  have eπ : restrictPermOf θ U w = w ↔ enc U B D A w ∉ SU := by
+    rw [enc_SU hv, restrictPermOf_eq hv.inv]
+    by_cases hw : w ∈ U
+    · rw [restrictPerm_apply_of_mem _ hw]; exact ⟨fun h => absurd h (Perm.mem_support.1 (hv.supp hw)),
+        fun h => absurd hw h⟩
+    · rw [restrictPerm_apply_of_notMem _ hw]; exact ⟨fun _ => hw, fun _ => rfl⟩
+  have himg : ∀ X : Finset (Fin n), w ∈ X ∪ X.image θ ↔ w ∈ X ∨ θ⁻¹ w ∈ X := by
+    intro X
+    rw [Finset.mem_union, Finset.mem_image]
+    refine or_congr Iff.rfl ⟨fun ⟨a, ha, haw⟩ => by rw [← haw]; simpa using ha, fun h => ⟨_, h, by simp⟩⟩
+  have eσ : w ∈ ((B ∪ D) ∪ A) ∪ ((B ∪ D) ∪ A).image θ ↔
+      enc U B D A w ∈ Ssig ∨ enc U B D A (θ⁻¹ w) ∈ Ssig := by
+    rw [himg, enc_Ssig hv, enc_Ssig hv]
+  have eτ : w ∈ (((U \ B) ∪ D) ∪ A) ∪ (((U \ B) ∪ D) ∪ A).image θ ↔
+      enc U B D A w ∈ Stau ∨ enc U B D A (θ⁻¹ w) ∈ Stau := by
+    rw [himg, enc_Stau hv, enc_Stau hv]
+  simp only [psiL, PsiA, leibPsi_eq_lpsi, eπ, eσ, eτ, reduceCtorEq, Option.some.injEq]
+
+theorem filter_enc_SU : univ.filter (fun w => enc U B D A w ∈ SU) = U := by
+  ext w; simp [enc_SU hv]
+
+theorem filter_enc_Ssig : univ.filter (fun w => enc U B D A w ∈ Ssig) = (B ∪ D) ∪ A := by
+  ext w; rw [Finset.mem_filter, enc_Ssig hv]; simp
+
+theorem filter_enc_Stau : univ.filter (fun w => enc U B D A w ∈ Stau) = ((U \ B) ∪ D) ∪ A := by
+  ext w; rw [Finset.mem_filter, enc_Stau hv]; simp
+
+theorem mem_image_perm (X : Finset (Fin n)) (w : Fin n) : w ∈ X.image θ ↔ θ⁻¹ w ∈ X :=
+  ⟨fun h => by obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 h; simpa using ha,
+    fun h => Finset.mem_image.2 ⟨_, h, by simp⟩⟩
+
+theorem prod_sgnL : ∏ w, sgnL (enc U B D A w) = mkA ((-1) ^ #U * (-1) ^ #A * (-2) ^ #D) 0 0 0 := by
+  simp only [sgnL]
+  rw [prod_mkA_scalar, Finset.prod_mul_distrib, Finset.prod_mul_distrib, prod_ite_card_ℚ, prod_ite_card_ℚ,
+    prod_ite_card_ℚ, filter_enc_SU hv]
+  have hA' : univ.filter (fun w => enc U B D A w = Sum.inr 0) = A := by ext w; simp [enc_I hv]
+  have hD' : univ.filter (fun w => enc U B D A w = Sum.inl 2) = D := by ext w; simp [enc_B hv]
+  rw [hA', hD']
+
+theorem prod_stS : ∏ w, stS (enc U B D A (θ⁻¹ w)) (enc U B D A w) =
+    mkA 0 0 (-1) 0 ^ #(restrictStarts θ ((B ∪ D) ∪ A)) := by
+  simp only [stS, ← mkA_one]
+  rw [prod_ite_card]
+  congr 2
+  ext w
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, restrictStarts, Finset.mem_sdiff, enc_Ssig hv,
+    mem_image_perm hv]
+
+theorem prod_stT : ∏ w, stT (enc U B D A (θ⁻¹ w)) (enc U B D A w) =
+    mkA 0 (-1) 0 0 ^ #(restrictStarts θ (((U \ B) ∪ D) ∪ A)) := by
+  simp only [stT, ← mkA_one]
+  rw [prod_ite_card]
+  congr 2
+  ext w
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, restrictStarts, Finset.mem_sdiff, enc_Stau hv,
+    mem_image_perm hv]
+
+theorem sign_restrictPermOf : ((Perm.sign (restrictPermOf θ U) : ℤ) : ℚ) =
+    (-1) ^ (#U + #((cycleSets θ).filter (· ⊆ U))) := by
+  rw [Perm.sign_of_cycleType, Perm.sum_cycleType, support_restrictPermOf hv.inv hv.supp, restrictPermOf_eq hv.inv,
+    card_cycleType_restrictPerm hv.inv hv.supp]
+  push_cast; ring
+
+end Valid
+
+theorem card_cycleType_fullCycles (θ : Perm (Fin n)) (X : Finset (Fin n)) (hX : X ⊆ θ.support) :
+    Multiset.card (restrictPerm θ (fullCycles θ X) (fullCycles_invariant θ X)).cycleType =
+      #((cycleSets θ).filter (· ⊆ X)) := by
+  rw [card_cycleType_restrictPerm _ ((fullCycles_subset θ X).trans hX)]
+  congr 1
+  exact Finset.filter_congr fun C hC => subset_fullCycles_iff θ X hC
+
+/-- **One configuration.** For a valid configuration, `L(decoWeight) = 2^{|D|}` times the summand of
+`leibnizSum_eq_theta` (the factor `2^{|D|}` counts the choices of `B_σ` on `D`). -/
+theorem config_eq (hn : 4 ≤ n) {θ : Perm (Fin n)} {U B D A : Finset (Fin n)} (hv : ValidConfig θ U B D A) :
+    Lfun (decoWeight n θ (enc U B D A)) = 2 ^ #D * thetaTerm n θ U B D A := by
+  have hσs : (B ∪ D) ∪ A ⊆ θ.support := by
+    intro v h
+    simp only [Finset.mem_union] at h
+    rcases h with (h | h) | h
+    · exact hv.supp (Finset.mem_sdiff.1 (hv.hB h)).1
+    · exact hv.supp (hv.hD h)
+    · exact (Finset.mem_sdiff.1 (hv.hA h)).1
+  have hτs : ((U \ B) ∪ D) ∪ A ⊆ θ.support := by
+    intro v h
+    simp only [Finset.mem_union] at h
+    rcases h with (h | h) | h
+    · exact hv.supp (Finset.mem_sdiff.1 h).1
+    · exact hv.supp (hv.hD h)
+    · exact (Finset.mem_sdiff.1 (hv.hA h)).1
+  have hΦ : ∏ v, Φ n (θ v = v) (enc U B D A v) (enc U B D A (θ v)) =
+      ∏ w, brk n (enc U B D A (θ⁻¹ w)) (enc U B D A w) := by
+    rw [Finset.prod_congr rfl fun v _ => Φ_eq_brk_arc hv hn v]
+    exact Fintype.prod_equiv θ _ _ (fun v => by simp)
+  rw [decoWeight_eq_mul, hΦ, Finset.prod_congr rfl fun w _ => brk_eq_PsiA hv w, Finset.prod_mul_distrib,
+    Finset.prod_mul_distrib, Finset.prod_mul_distrib, prod_sgnL hv, prod_stS hv, prod_stT hv, prod_kappaC,
+    filter_enc_SU hv, filter_enc_Ssig hv, filter_enc_Stau hv]
+  rw [thetaTerm, sum_markSet_leibPsi, sign_restrictPermOf hv, card_cycleType_fullCycles θ _ hσs,
+    card_cycleType_fullCycles θ _ hτs]
+  set Y := mkA 0 0 1 0 ^ #(restrictStarts θ ((B ∪ D) ∪ A)) *
+    mkA 0 1 0 0 ^ #(restrictStarts θ (((U \ B) ∪ D) ∪ A)) *
+    ∏ v, PsiA n (restrictPermOf θ U) (((B ∪ D) ∪ A) ∪ ((B ∪ D) ∪ A).image θ)
+      ((((U \ B) ∪ D) ∪ A) ∪ (((U \ B) ∪ D) ∪ A).image θ) v with hY
+  have hs : mkA 0 0 (-1) 0 = mkA (-1) 0 0 0 * mkA 0 0 1 0 := by simp
+  have ht : mkA 0 (-1) 0 0 = mkA (-1) 0 0 0 * mkA 0 1 0 0 := by simp
+  have hpow : ∀ (r : ℚ) (k : ℕ), mkA r 0 0 0 ^ k = mkA (r ^ k) 0 0 0 := by
+    intro r k; rw [← algebraMap_LA, ← algebraMap_LA, map_pow]
+  rw [hs, ht]
+  simp only [← algebraMap_LA]
+  set m := #(restrictStarts θ ((B ∪ D) ∪ A))
+  set m' := #(restrictStarts θ (((U \ B) ∪ D) ∪ A))
+  have key : ∀ (K S : ℚ), algebraMap ℚ LA K * (algebraMap ℚ LA S *
+      (algebraMap ℚ LA (-1) * mkA 0 0 1 0) ^ m * (algebraMap ℚ LA (-1) * mkA 0 1 0 0) ^ m' *
+      ∏ v, PsiA n (restrictPermOf θ U) (((B ∪ D) ∪ A) ∪ ((B ∪ D) ∪ A).image θ)
+        ((((U \ B) ∪ D) ∪ A) ∪ (((U \ B) ∪ D) ∪ A).image θ) v) =
+      algebraMap ℚ LA (K * S * (-1) ^ m * (-1) ^ m') * Y := by
+    intro K S
+    rw [hY, map_mul, map_mul, map_mul, map_pow, map_pow]
+    ring
+  rw [key, algebraMap_LA, Lfun_scalar]
+  rw [show (-2 : ℚ) ^ #D = (-1) ^ #D * 2 ^ #D from by rw [← mul_pow]; norm_num]
+  ring
+
+/-! ### Decorations not coming from configurations -/
+
+section Invalid
+
+variable {θ : Perm (Fin n)} {U B D A : Finset (Fin n)}
+
+theorem encS_SU (hD : D ⊆ U) (hB : B ⊆ U \ D) (v : Fin n) : enc U B D A v ∈ SU ↔ v ∈ U := by
+  have h1 := @hD v; have h2 := @hB v
+  simp only [Finset.mem_sdiff] at h2
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc, SU]
+
+theorem encS_O (hD : D ⊆ U) (hB : B ⊆ U \ D) (v : Fin n) : enc U B D A v = Sum.inr 1 ↔ v ∉ U ∧ v ∉ A := by
+  have h1 := @hD v; have h2 := @hB v
+  simp only [Finset.mem_sdiff] at h2
+  by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+    simp_all [enc]
+
+theorem M6_mixed (p c : Letter) (h : ¬(p ∈ SU ↔ c ∈ SU)) : M6 n p c = 0 := by
+  rcases p with p | p <;> rcases c with c | c <;> simp_all [SU, M6, Matrix.fromBlocks] <;> fin_cases p <;>
+    fin_cases c <;> simp_all
+
+theorem prod_eq_zero_of_arc (lam : Fin n → Letter) (v : Fin n) (h : Φ n (θ v = v) (lam v) (lam (θ v)) = 0) :
+    decoWeight n θ lam = 0 := by
+  rw [decoWeight_eq_mul]
+  exact mul_eq_zero_of_right _
+    (Finset.prod_eq_zero (f := fun v => Φ n (θ v = v) (lam v) (lam (θ v))) (Finset.mem_univ v) h)
+
+/-- Decorations whose letters `O` (outside `U ∪ A'`) do not form a valid closure have weight `0`. -/
+theorem decoWeight_eq_zero (hD : D ⊆ U) (hB : B ⊆ U \ D) (hAU : A ⊆ univ \ U)
+    (hnot : ¬((∀ v, θ v ∈ U ↔ v ∈ U) ∧ U ⊆ θ.support ∧ A ⊆ θ.support \ U ∧
+      IsClosure (restrictPermOf θ (θ.support \ U)) A)) :
+    decoWeight n θ (enc U B D A) = 0 := by
+  by_cases hinv : ∀ v, θ v ∈ U ↔ v ∈ U
+  swap
+  · push_neg at hinv
+    obtain ⟨v, hv⟩ := hinv
+    have hfix : θ v ≠ v := fun h => by rw [h] at hv; simp at hv
+    refine prod_eq_zero_of_arc _ v ?_
+    simp only [Φ, hfix, if_false]
+    refine M6_mixed _ _ ?_
+    rw [encS_SU hD hB, encS_SU hD hB]
+    tauto
+  by_cases hsupp : U ⊆ θ.support
+  swap
+  · obtain ⟨v, hvU, hvs⟩ := Finset.not_subset.1 hsupp
+    have hfix : θ v = v := Perm.notMem_support.1 hvs
+    refine prod_eq_zero_of_arc _ v ?_
+    simp only [Φ, hfix, if_true]
+    rw [if_neg]
+    rintro ⟨h1, -⟩
+    exact ((encS_O hD hB v).1 h1).1 hvU
+  by_cases hA : A ⊆ θ.support \ U
+  swap
+  · obtain ⟨v, hvA, hvs⟩ := Finset.not_subset.1 hA
+    have hvU : v ∉ U := (Finset.mem_sdiff.1 (hAU hvA)).2
+    have hfix : θ v = v := by
+      by_contra h; exact hvs (Finset.mem_sdiff.2 ⟨Perm.mem_support.2 h, hvU⟩)
+    refine prod_eq_zero_of_arc _ v ?_
+    simp only [Φ, hfix, if_true]
+    rw [if_neg]
+    rintro ⟨h1, -⟩
+    exact ((encS_O hD hB v).1 h1).2 hvA
+  have hcl : ¬IsClosure (restrictPermOf θ (θ.support \ U)) A := fun h => hnot ⟨hinv, hsupp, hA, h⟩
+  have hρ : (restrictPermOf θ (θ.support \ U)).support = θ.support \ U :=
+    support_restrictPermOf (sdiff_invariant hinv) Finset.sdiff_subset
+  simp only [IsClosure, hρ, hA, true_and] at hcl
+  push_neg at hcl
+  obtain ⟨u, hu, w, hw, huA, hwA, -, huw⟩ := hcl
+  -- the arcs leaving `u` and `w` both carry the factor `s t`
+  have harc : ∀ x ∈ θ.support \ U, x ∉ A → ∃ r : ℚ, Φ n (θ x = x) (enc U B D A x) (enc U B D A (θ x)) =
+      mkA 0 0 0 r := by
+    intro x hx hxA
+    obtain ⟨hxs, hxU⟩ := Finset.mem_sdiff.1 hx
+    have hfix : θ x ≠ x := Perm.mem_support.1 hxs
+    have hO : enc U B D A x = Sum.inr 1 := (encS_O hD hB x).2 ⟨hxU, hxA⟩
+    have hθU : enc U B D A (θ x) ∉ SU := fun h => hxU ((hinv x).1 ((encS_SU hD hB _).1 h))
+    simp only [Φ, hfix, if_false, hO]
+    rcases hc : enc U B D A (θ x) with c | c
+    · rw [hc] at hθU; simp [SU] at hθU; fin_cases c <;> simp_all
+    · fin_cases c
+      · exact ⟨-αn n, by simp [M6, Mr, Matrix.fromBlocks]⟩
+      · exact ⟨0, by simp [M6, Mr, Matrix.fromBlocks]⟩
+  obtain ⟨r, hr⟩ := harc u hu huA
+  obtain ⟨r', hr'⟩ := harc w hw hwA
+  rw [decoWeight_eq_mul]
+  apply mul_eq_zero_of_right
+  set F := fun v => Φ n (θ v = v) (enc U B D A v) (enc U B D A (θ v)) with hF
+  show ∏ v, F v = 0
+  have hFu : F u = mkA 0 0 0 r := hr
+  have hFw : F w = mkA 0 0 0 r' := hr'
+  rw [← Finset.mul_prod_erase univ F (Finset.mem_univ u),
+    ← Finset.mul_prod_erase _ F (Finset.mem_erase.2 ⟨Ne.symm huw, Finset.mem_univ w⟩), hFu, hFw, ← mul_assoc,
+    mkA_mul]
+  simp [← mkA_zero]
+
+end Invalid
+
+/-! ### Decorations as configurations -/
+
+section Bij
+
+/-- The sets of a decoration. -/
+def Uf (lam : Fin n → Letter) : Finset (Fin n) := univ.filter (fun v => lam v ∈ SU)
+def Df (lam : Fin n → Letter) : Finset (Fin n) := univ.filter (fun v => lam v = Sum.inl 2)
+def Bf (lam : Fin n → Letter) : Finset (Fin n) := univ.filter (fun v => lam v = Sum.inl 0)
+def Af (lam : Fin n → Letter) : Finset (Fin n) := univ.filter (fun v => lam v = Sum.inr 0)
+
+theorem enc_of (lam : Fin n → Letter) : enc (Uf lam) (Bf lam) (Df lam) (Af lam) = lam := by
+  funext v
+  rcases h : lam v with c | c <;> fin_cases c <;> simp [enc, Uf, Bf, Df, Af, SU, h]
+
+theorem of_enc {U B D A : Finset (Fin n)} (hD : D ⊆ U) (hB : B ⊆ U \ D) (hA : A ⊆ univ \ U) :
+    Uf (enc U B D A) = U ∧ Df (enc U B D A) = D ∧ Bf (enc U B D A) = B ∧ Af (enc U B D A) = A := by
+  have key : ∀ v, (enc U B D A v ∈ SU ↔ v ∈ U) ∧ (enc U B D A v = Sum.inl 2 ↔ v ∈ D) ∧
+      (enc U B D A v = Sum.inl 0 ↔ v ∈ B) ∧ (enc U B D A v = Sum.inr 0 ↔ v ∈ A) := by
+    intro v
+    have h1 := @hD v; have h2 := @hB v; have h3 := @hA v
+    simp only [Finset.mem_sdiff, Finset.mem_univ, true_and] at h2 h3
+    by_cases a : v ∈ D <;> by_cases b : v ∈ B <;> by_cases c : v ∈ U <;> by_cases d : v ∈ A <;>
+      simp_all [enc, SU]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext v <;> simp only [Uf, Df, Bf, Af, Finset.mem_filter, Finset.mem_univ, true_and]
+  · exact (key v).1
+  · exact (key v).2.1
+  · exact (key v).2.2.1
+  · exact (key v).2.2.2
+
+/-- **Decorations as configurations.** -/
+theorem sum_letters {M : Type*} [AddCommMonoid M] (G : (Fin n → Letter) → M) :
+    ∑ lam, G lam = ∑ U ∈ (univ : Finset (Fin n)).powerset, ∑ D ∈ U.powerset, ∑ B ∈ (U \ D).powerset,
+      ∑ A ∈ (univ \ U).powerset, G (enc U B D A) := by
+  rw [← Finset.sum_fiberwise_of_maps_to (g := Uf) (t := (univ : Finset (Fin n)).powerset)
+    (fun lam _ => Finset.mem_powerset.2 (Finset.subset_univ _))]
+  refine Finset.sum_congr rfl fun U _ => ?_
+  rw [← Finset.sum_fiberwise_of_maps_to (g := Df) (t := U.powerset) (fun lam hl => by
+    rw [Finset.mem_filter] at hl
+    rw [Finset.mem_powerset, ← hl.2]
+    intro v; simp [Df, Uf, SU]; intro h; simp [h])]
+  refine Finset.sum_congr rfl fun D _ => ?_
+  rw [← Finset.sum_fiberwise_of_maps_to (g := Bf) (t := (U \ D).powerset) (fun lam hl => by
+    simp only [Finset.mem_filter] at hl
+    rw [Finset.mem_powerset, ← hl.1.2, ← hl.2]
+    intro v; simp [Df, Uf, Bf, SU]; intro h; simp [h])]
+  refine Finset.sum_congr rfl fun B _ => ?_
+  rw [← Finset.sum_fiberwise_of_maps_to (g := Af) (t := (univ \ U).powerset) (fun lam hl => by
+    simp only [Finset.mem_filter] at hl
+    rw [Finset.mem_powerset, ← hl.1.1.2]
+    intro v; simp [Af, Uf, SU]; intro h; simp [h])]
+  refine Finset.sum_congr rfl fun A hA => ?_
+  have hDU : D ⊆ U := Finset.mem_powerset.1 ‹D ∈ U.powerset›
+  have hBU : B ⊆ U \ D := Finset.mem_powerset.1 ‹B ∈ (U \ D).powerset›
+  have hAU : A ⊆ univ \ U := Finset.mem_powerset.1 hA
+  have hsing : (((univ.filter (fun lam => Uf lam = U)).filter (fun lam => Df lam = D)).filter
+      (fun lam => Bf lam = B)).filter (fun lam => Af lam = A) = {enc U B D A} := by
+    ext lam
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · rintro ⟨⟨⟨rfl, rfl⟩, rfl⟩, rfl⟩
+      exact (enc_of lam).symm
+    · rintro rfl
+      obtain ⟨h1, h2, h3, h4⟩ := of_enc hDU hBU hAU
+      exact ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
+  rw [hsing, Finset.sum_singleton]
+
+end Bij
+
+/-! ### The two choices of the layer on common arcs -/
+
+theorem thetaTerm_sdiff (θ : Perm (Fin n)) (U Bσ D A : Finset (Fin n)) :
+    thetaTerm n θ U Bσ D A = thetaTerm n θ U (Bσ \ D) D A := by
+  have h1 : Bσ ∪ D = (Bσ \ D) ∪ D := Finset.sdiff_union_self_eq_union.symm
+  have h2 : (U \ Bσ) ∪ D = (U \ (Bσ \ D)) ∪ D := by
+    ext x; simp only [Finset.mem_union, Finset.mem_sdiff]; tauto
+  simp only [thetaTerm, h1, h2]
+
+theorem sum_powerset_sdiff {M : Type*} [AddCommMonoid M] (U D : Finset (Fin n)) (hD : D ⊆ U)
+    (φ : Finset (Fin n) → M) :
+    ∑ X ∈ U.powerset, φ (X \ D) = 2 ^ #D • ∑ Y ∈ (U \ D).powerset, φ Y := by
+  rw [← Finset.sum_fiberwise_of_maps_to (g := fun X => X \ D) (t := (U \ D).powerset) (fun X hX =>
+    Finset.mem_powerset.2 (Finset.sdiff_subset_sdiff (Finset.mem_powerset.1 hX) le_rfl)), Finset.smul_sum]
+  refine Finset.sum_congr rfl fun Y hY => ?_
+  have hYU := Finset.mem_powerset.1 hY
+  rw [Finset.sum_congr rfl (fun X hX => by rw [(Finset.mem_filter.1 hX).2]), Finset.sum_const]
+  congr 1
+  rw [← Finset.card_powerset D]
+  refine Finset.card_nbij' (fun X => X ∩ D) (fun E => Y ∪ E) ?_ ?_ ?_ ?_
+  · intro X _; simp
+  · intro E hE
+    simp only [Finset.coe_powerset, Set.mem_preimage, Set.mem_powerset_iff, Finset.coe_subset] at hE
+    simp only [Finset.coe_filter, Finset.mem_powerset, Set.mem_setOf_eq]
+    refine ⟨Finset.union_subset (hYU.trans Finset.sdiff_subset) (hE.trans hD), ?_⟩
+    ext x
+    have := @hYU x; have := @hE x
+    simp only [Finset.mem_sdiff, Finset.mem_union] at *
+    tauto
+  · intro X hX
+    simp only [Finset.coe_filter, Finset.mem_powerset, Set.mem_setOf_eq] at hX
+    ext x
+    have := hX.2 ▸ (rfl : X \ D = X \ D)
+    have h2 : x ∈ X \ D ↔ x ∈ Y := by rw [hX.2]
+    simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff] at h2 ⊢
+    tauto
+  · intro E hE
+    simp only [Finset.coe_powerset, Set.mem_preimage, Set.mem_powerset_iff, Finset.coe_subset] at hE
+    ext x
+    have := @hYU x; have := @hE x
+    simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_inter] at *
+    tauto
+
+theorem Lfun_add (x y : LA) : Lfun (x + y) = Lfun x + Lfun y := by simp [Lfun]; ring
+
+theorem Lfun_sum {ι : Type*} (s : Finset ι) (f : ι → LA) : Lfun (∑ i ∈ s, f i) = ∑ i ∈ s, Lfun (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [Lfun]
+  | @insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Lfun_add, ih]
+
+theorem Lfun_zero : Lfun 0 = 0 := by simp [Lfun]
+
+open Classical in
+/-- **The inner sum of `leibnizSum_eq_theta` for one permutation `θ`.** -/
+theorem theta_sum_eq (hn : 4 ≤ n) (θ : Perm (Fin n)) :
+    ∑ U ∈ θ.support.powerset.filter (fun U => ∀ v, θ v ∈ U ↔ v ∈ U), ∑ Bσ ∈ U.powerset, ∑ D ∈ U.powerset,
+      ∑ A ∈ (θ.support \ U).powerset.filter (IsClosure (restrictPermOf θ (θ.support \ U))),
+        thetaTerm n θ U Bσ D A = Lfun (∑ lam, decoWeight n θ lam) := by
+  rw [Lfun_sum, sum_letters]
+  symm
+  rw [← Finset.sum_subset ((Finset.filter_subset (fun U => ∀ v, θ v ∈ U ↔ v ∈ U) θ.support.powerset).trans
+    (Finset.powerset_mono.2 (Finset.subset_univ _)))]
+  swap
+  · intro U _ hU
+    refine Finset.sum_eq_zero fun D hD => Finset.sum_eq_zero fun B hB => Finset.sum_eq_zero fun A hA => ?_
+    rw [decoWeight_eq_zero (Finset.mem_powerset.1 hD) (Finset.mem_powerset.1 hB) (Finset.mem_powerset.1 hA),
+      Lfun_zero]
+    rintro ⟨hinv, hs, -⟩
+    exact hU (Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hs, hinv⟩)
+  refine Finset.sum_congr rfl fun U hU => ?_
+  obtain ⟨hUs, hinv⟩ := Finset.mem_filter.1 hU
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun D hD => ?_
+  have hDU := Finset.mem_powerset.1 hD
+  rw [Finset.sum_comm]
+  symm
+  rw [Finset.sum_comm]
+  have hsub : (θ.support \ U).powerset.filter (IsClosure (restrictPermOf θ (θ.support \ U))) ⊆
+      (univ \ U).powerset :=
+    (Finset.filter_subset _ _).trans (Finset.powerset_mono.2 (Finset.sdiff_subset_sdiff (Finset.subset_univ _)
+      le_rfl))
+  rw [← Finset.sum_subset hsub]
+  · refine Finset.sum_congr rfl fun A hA => ?_
+    obtain ⟨hAs, hcl⟩ := Finset.mem_filter.1 hA
+    rw [Finset.sum_congr rfl fun Bσ _ => thetaTerm_sdiff θ U Bσ D A,
+      sum_powerset_sdiff U D hDU (fun B => thetaTerm n θ U B D A), nsmul_eq_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun B hB => ?_
+    rw [config_eq hn ⟨hinv, Finset.mem_powerset.1 hUs, hDU, Finset.mem_powerset.1 hB, Finset.mem_powerset.1 hAs,
+      hcl⟩]
+    push_cast; ring
+  · intro A hA hAn
+    refine Finset.sum_eq_zero fun B hB => ?_
+    rw [decoWeight_eq_zero hDU (Finset.mem_powerset.1 hB) (Finset.mem_powerset.1 hA), Lfun_zero]
+    rintro ⟨-, -, hAs, hcl⟩
+    exact hAn (Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hAs, hcl⟩)
+
+end Config
+
+
+end ClassificationGF
+
+
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.ClassificationLetters -/
+
+
+/- Begin AlonTarsiOrders.Classification -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Theorem 5.5: the closed form of the ladder value `g_n(-2)`
+
+This file states Theorem 5.5 of the paper in combinatorial form, independent of the circuit partition polynomial:
+for `n ≥ 4`,
+`S_n = ∑_{(σ,τ) arc-disjoint} (-1)^{c(σ)+c(τ)} ∏_v λ(d_v) det(n I - L_{σ ∪ τ}) = n! [z^n] e^{n(n-1)z/(n-3)} H(z)`,
+`AlonTarsiOrders.pairSum_eq_ladderS` (`pairSum n = ladderS n`). Lemma 5.1 (proved elsewhere) gives
+`g_n(-2) = ((n-2)!)^n / (2 n^2 (n-4)!) · S_n`, and `AlonTarsiOrders.ladderTwo` carries this prefactor.
+
+## Status
+
+Complete: `pairSum_eq_ladderS` and `leibnizSum_eq_coeff` are proved without `sorry` (axioms `propext`,
+`Classical.choice`, `Quot.sound`). The consequences (Theorem 5.5 as `TheoremFiveSix`, Theorem 1.1 and the order 26
+without hypotheses) are in `AlonTarsiOrders.OrderTwentySix`. Files, in import order:
+* `ClassificationExpansion`: `pairSum`, and `pairSum_eq_configSum`, the expansion of `S_n` through the forest
+  expansion (Lemma 5.3) instead of the Leibniz formula (not used below, kept for reference).
+* `ClassificationLeibniz`: `pairSum_eq_leibnizSum`, the Leibniz expansion (first step of the route used here).
+* `ClassificationWeights`: `lambdaSumW_arcSet` (Lemma 5.4 with vertex weights, list form), `markFactor`, vanishing
+  lemmas `lambdaSumW_eq_zero_of_out`, `lambdaSumW_eq_zero_of_in`.
+* `ClassificationReduce`: `leibnizSum` (definition), `lambdaSumW_eq_zero_of_two_ends` (two path ends give `0`,
+  sign-reversing involution), `leibnizSum_eq_reduced` (common arcs are `π|_D ∪ E_F`, `E_F` between fixed points of
+  `π`).
+* `ClassificationRestrict`: `lambdaSumW_permArcsOn`, Lemma 5.4 for restrictions `θ|_A` of a permutation (number of
+  complete cycles `c`, number of starts `q`, vertex set `A ∪ θ(A)`), without lists.
+* `ClassificationClosure` (generic): partial injections are exactly the restrictions `θ|_A` with at most one vertex
+  of each cycle outside `A` (`exists_closure`, `closure_unique`), and the reindexing lemmas
+  `sum_isPartialInj_eq_sum_closure`, `sum_isPartialInj_subset_eq_sum_closure`.
+* `ClassificationStructure`: `leibnizSum_eq_closure`: `E_F = ρ|_{A'}` for a closure `(ρ, A')` on the fixed points of
+  `π`; both layers are restrictions of `θ = π ρ`.
+* `ClassificationLocal`: `leibnizSum_eq_local`, the explicit sum
+  `S_n = ∑_{π, B_σ, D, ρ, A'} (-1)^{|D| + |A'|} sign π (-1)^{c_σ + q_σ + c_τ + q_τ} ∑_{μ_σ, μ_τ} ∏_v ψ_v`
+  with marks `μ ∈ markSet W q` and local factors `ψ_v = leibPsi` (values: `leibPsi_fixed_free`, `..._mark`,
+  `..._two_marks`, `..._fixed_both`, `leibPsi_moved_both`, `..._one`, `..._one_mark`).
+* `ClassificationSplit` (generic): `sum_disjoint_pairs_eq`, pairs `(π, ρ)` with disjoint supports as pairs `(θ, U)`,
+  `θ = π ρ`, `U = supp π` a `θ`-invariant subset of `supp θ` (`π = restrictPermOf θ U`,
+  `ρ = restrictPermOf θ (supp θ \ U)`, `restrictPermOf_mul_of_support_subset`, `restrictPermOf_mul_compl`).
+* `ClassificationTheta`: `leibnizSum_eq_theta`, the local form indexed by `θ = π ρ` and the `θ`-invariant set
+  `U = supp π` (`π = restrictPermOf θ U`, `B_σ, D ⊆ U`, closures `A'` of `restrictPermOf θ (supp θ \ U)`).
+* `ClassificationSeries`: `ladderSeries_eq_leibnizSeries`, `ladderS_eq_leibniz`: the series `(1-2y)/(1+x) 𝒟` of
+  `ladderS` (an equivalent form of the bounded part) equals the series `(1-2y)/(1+x)^3 𝒟'` of Theorem 5.5 of the
+  paper, `𝒟' = (1 + M + M' + C)^2 + J`.
+* `ClassificationEGF` (generic, namespace `AlonTarsiOrders.ClassificationEGF`): exponential formula for permutations
+  (`permSum_succ`, `derivative_egf_permSum`, `sum_perm_eq_permSum`), uniqueness for `F' = G F`
+  (`eq_of_derivative_eq_mul`), binomial convolution (`sum_powerset_eq_coeff_egf_mul`, `egf_sum_powerset`,
+  `egf_mul`), `egf_pow`, derangement sums (`sum_support_eq_univ_one`, `sum_support_eq_univ_neg_one_pow`).
+* `ClassificationTransfer` (generic): closed words and traces of matrix powers (`trace_pow_succ_eq_sum`,
+  `sum_forall_mem_eq_trace`, `trace_fromBlocks_pow`), factorisation of sums of products over the cycles of a
+  permutation (`sum_prod_cycleSets_eq_prod_sum`), reading a cycle as a word (`sum_supported_cycleSet_eq`), and
+  `prod_cycleSets_eq_permWeight`.
+* `ClassificationPowers`: the ring `LA = ℚ[s, t]/(s², t²)` (one nilpotent per layer, `mkA`), the transfer matrices
+  `MU` (cycles of `π`), `Mr` (cycles of `ρ`) and their column masks, closed forms of their powers, and the cycle
+  weight `cycW` (`trace_combination_eq`).
+* `ClassificationGF`: the three derivative identities for `E₀ = (1-2y)/(1+x)^3`, `Γ = m + h + p` and `J` (in the
+  fraction field of `ℚ⟦X⟧`), the solution of `F' = G F` in `LA⟦X⟧` (`egf_permSum_eq`), and `Lfun_permSum`:
+  `L(permSum cycleWeight n) = n! [z^n] e^{n(n-1)z/(n-3)} leibnizSeries n`.
+* `ClassificationCycles`: decorations `λ : V → Fin 3 ⊕ Fin 2` and `sum_decoWeight_eq`:
+  `∑_λ decoWeight θ λ = ∏_C cycleWeight n #C`.
+* `ClassificationMarks`: marks as nilpotent variables (`sum_markSet_eq`, `sum_markSet_leibPsi`).
+* `ClassificationLetters`: one configuration `(U, B, D, A')` is one decoration (`config_eq`, the factor `2^{|D|}`
+  counts the choices of `B_σ` on `D`), other decorations have weight `0` (`decoWeight_eq_zero`), and
+  `theta_sum_eq`: the inner sum of `leibnizSum_eq_theta` is `L(∑_λ decoWeight θ λ)`.
+
+## Route
+
+The paper and the formalisation both expand the determinant by the Leibniz formula (Section 5.3 of the paper): for
+arc-disjoint `σ, τ`, `n I - L_{σ ∪ τ}` has diagonal entries `n - d_v` and off-diagonal entries
+`[σ v = w] + [τ v = w]`, so `det = ∑_π sign π ∏_v M_{v, π v}`. A permutation `π` has no trees, and the
+classification reduces to cycles and at most one path per layer. In the paper, equation (5.1) is the two-layer form
+of Lemma 5.4, equation (5.2) the resulting sum with local factors `ψ_v`, and Section 5.4 lists the components word
+by word. Lean evaluates the same sum through closed forms of powers of transfer matrices (`ClassificationPowers`)
+instead of a word-by-word list, and decouples the vertex weights by an extra sum over a set `K` of vertices
+(`h_v(s, t) = p_v ℓ_v(s) ℓ_v(t) + κ_v s t`) where the paper uses linearity in `h_v`. The resulting generating
+function is the one of Theorem 5.5 (`ladderS_eq_leibniz`, `ladderSeries_eq_leibnizSeries`).
+
+### The Leibniz sum (`leibnizSum`, proved equal to `S_n`)
+
+`S_n = ∑_{E, π, B_σ, K} (-1)^{|E|} sign π ∏_v c_v Λ_W(P_σ) Λ_W(P_τ)`, `P_σ = E ∪ π|_{B_σ}`,
+`P_τ = E ∪ π|_{S_π \ B_σ}`, where `E` runs over the sets of common arcs (inclusion-exclusion for arc-disjointness),
+`B_σ ⊆ S_π` chooses for each vertex moved by `π` whether its `π`-arc is an arc of `σ` or of `τ`, and `K` comes from
+decoupling the vertex weights `h_v(s, t) = λ(s+t)(n-s-t)` (`π v = v`) and `λ(s+t)` (`π v ≠ v`). Notation:
+`a = 1/(n-2)`, `α = 1/(n-3)`, `β = 1/((n-2)(n-3))`, so `α = a + β = (n-2) β`; `x = α z`, `y = β z`.
+
+### Local weights (proved: `leibnizSum_eq_local`, `leibPsi_*`)
+
+By `lambdaSumW_arcSet`, `Λ_W(P) = (-1)^{c(P)+q(P)} ∏_{v ∈ V(P)} w₁ v · B(q)`; for `q = 0`, `B` is a sum over
+"no mark" or a mark on one vertex outside `V(P)`. Each vertex has, per layer, a status `A` (in `V(P)`), `N` (not in
+`V(P)`, unmarked) or `Mk` (marked), with layer factor `w₁`, `w₀ + w₁`, `-w₁`. Summing over `K` vertex by vertex gives
+`ψ_v = ∑_{k} c_v(k) f^σ_v(k) f^τ_v(k)`:
+* `π v = v`: `(N,N) ↦ n + 2a(n-1) + α`, `(Mk,N) ↦ -(a(n-1) + α)`, `(Mk,Mk) ↦ α`, `(A,A) ↦ α`;
+* `π v ≠ v`: `(A,A) ↦ β`, `(A,N) ↦ α`, `(A,Mk) ↦ -β` (and symmetrically in the two layers).
+
+### Classification
+
+Write `S_π` for the support of `π` and `F = V \ S_π`.
+1. (Proved: `leibnizSum_eq_reduced`, `leibnizSum_eq_closure`.) An arc of `E` with an end in `S_π` is a `π`-arc; otherwise some `P` has two arcs leaving or entering a vertex
+   and `Λ_W = 0`. So `E = π|_D ∪ E_F` with `D ⊆ S_π` (the "common" `π`-arcs, labelled `B`) and `E_F` an arc set on
+   `F` with in- and out-degree at most one (else `Λ_W = 0`). For `v ∈ D` both choices `v ∈ B_σ`, `v ∉ B_σ` give the
+   same `P_σ, P_τ`: a factor `2`, and `(-1)` from `(-1)^{|E|}`.
+2. Each cycle of `π` carries a cyclic word over `{σ, τ, B}`. A layer has at most one path in total (`B(q) = 0` for
+   `q ≥ 2`), and a layer with a path has no mark. Surviving cycle words: pure `σ^l`, pure `τ^l`, pure `B^l`,
+   `σ^c B^b` and `τ^c B^b` (`b, c ≥ 1`: a cycle of one layer whose `B`-block is the path of the other), and
+   `σ^a B^b τ^c B^d` (`a, c ≥ 1`, `b, d ≥ 0`: one path in each layer). `E_F` consists of cycles and at most one
+   path (a path of both layers).
+3. Weights with `z` per vertex (`sign π` gives `(-1)^{l-1}` per cycle of length `l`):
+   * free: isolated `v ∈ F`: `(n + 2a(n-1) + α) z`; pure `σ`, pure `τ` cycles and cycles of `E_F`: `(-x)^l`;
+     pure `B` cycles: `-(2y)^l`. Exponential formula: `e^{n(n-1)z/(n-3)} (1-2y)/(1+x)^3`, using
+     `n + 2a(n-1) + 4α + 2β = n(n-1)/(n-3)`.
+   * one mark of a layer on an isolated vertex: `m = -nx + (n-1) y`; on a pure cycle of the other layer:
+     `h = ∑_{l ≥ 2} y (-x)^{l-1} = -xy/(1+x)` (the mark replaces `α` by `-β`; `l!` labelled versions);
+   * `σ^c B^b` (path of `τ`): `p = ∑_{b,c ≥ 1} y (2y)^b (-x)^{c-1} = 2y^2/((1+x)(1-2y))`;
+   * structures using both layers: both marks on one isolated vertex `x`; `σ^a B^b τ^c B^d`:
+     `-y^2/((1+x)^2(1-2y)^2)`; a path of `E_F` with `k ≥ 1` arcs: `∑_k x (-x)^k = -x^2/(1+x)`; together `J`.
+   * `𝒟' = (1 + m + h + p)^2 + J` (each layer: nothing, a mark, or a path, plus the structures using both); in the
+     notation of Theorem 5.5 of the paper `m = M`, `h = M'`, `p = C`.
+
+### Proof of `leibnizSum_eq_coeff`
+
+By `leibnizSum_eq_theta` and `theta_sum_eq`, `S_n = ∑_θ L(∑_λ decoWeight θ λ)`; by `sum_decoWeight_eq` and
+`prod_cycleSets_eq_permWeight` this is `L(permSum cycleWeight n)`, and `Lfun_permSum` evaluates it. The cycle weights
+(`cycleWeight`): a fixed point of `θ` gives `n + 2a(n-1) + α + (s + t) m₁ + s t α`; a cycle of length `l ≥ 2` gives
+`-tr MU^l + 2 tr MUs^l + 2 tr MUt^l - 4 tr MUB^l + tr Mr^l`, the inclusion-exclusion over the signs of complete
+cycles (`κ_C`). The classification of the module docstring above is not formalised word by word: it is contained
+in the closed forms of the matrix powers.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv PowerSeries
+
+variable {n : ℕ}
+
+/-- `S_n` equals the Leibniz sum (`pairSum_eq_leibnizSum`). -/
+theorem pairSum_eq_leibnizSum' (hn : 3 ≤ n) : pairSum n = leibnizSum n :=
+  pairSum_eq_leibnizSum hn
+
+/-- **Evaluation of the Leibniz sum.** For `n ≥ 4`,
+`leibnizSum n = n! [z^n] e^{n(n-1)z/(n-3)} (1-2y)/(1+x)^3 𝒟'(z)`, `𝒟' = leibnizD`: the sum over `θ` and decorations
+factorises over the cycles of `θ` (`theta_sum_eq`, `sum_decoWeight_eq`), and the exponential formula gives the
+series (`Lfun_permSum`). -/
+theorem leibnizSum_eq_coeff (hn : 4 ≤ n) :
+    leibnizSum n = (n.factorial : ℚ) *
+      coeff n (rescale ((n : ℚ) * ((n : ℚ) - 1) / ((n : ℚ) - 3)) (exp ℚ) * leibnizSeries n) := by
+  rw [← ClassificationGF.Lfun_permSum n hn, leibnizSum_eq_theta, ClassificationEGF.permSum,
+    ClassificationGF.Lfun_sum]
+  refine Finset.sum_congr rfl fun θ _ => ?_
+  rw [← prod_cycleSets_eq_permWeight, ← ClassificationGF.sum_decoWeight_eq n hn θ]
+  exact ClassificationGF.theta_sum_eq hn θ
+
+/-- **Theorem 5.5 (combinatorial form).** For `n ≥ 4`, the sum
+`S_n = ∑_{(σ,τ) arc-disjoint} (-1)^{c(σ)+c(τ)} ∏_v λ(d_v) det(n I - L_{σ ∪ τ})` over pairs of arc-disjoint partial
+derangements of `Fin n` equals `n! [z^n] e^{n(n-1)z/(n-3)} (1-2y)/(1+x) 𝒟(z)` (`ladderS n`). By `ladderS_eq_leibniz`
+this is `n! [z^n] e^{n(n-1)z/(n-3)} (1-2y)/(1+x)^3 𝒟'(z)` with `𝒟' = (1 + M + M' + C)^2 + J`, the form stated in the
+paper. -/
+theorem pairSum_eq_ladderS (hn : 4 ≤ n) : pairSum n = ladderS n := by
+  rw [pairSum_eq_leibnizSum (by omega), ladderS_eq_leibniz hn]
+  exact leibnizSum_eq_coeff hn
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.Classification -/
+
+
+/- Begin AlonTarsiOrders.LadderReduction -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Corollary 3.2 and the ladder reduction (Propositions 4.1 and A.1)
+
+This file derives from the Lucas congruence (Theorem 3.1) the corresponding statement for the ladder
+polynomial `g_n = ladderPoly n`, defined by `j_n(t) = t (t + 1) ⋯ (t + n - 2) g_n(t)`, and turns it
+into congruences modulo `p ^ 2` for `U_n` and `D_n`, following the paper "The Alon-Tarsi
+conjecture at orders 26, 94 and 118". Congruences of integer polynomials are equalities in
+`(ZMod p)[X]` after `Polynomial.map (Int.castRingHom (ZMod p))`.
+
+## Main statements
+
+* `circuitPolyLoops_eq_ladderPoly`: `J_n = (t + n - 1) ^ n (t)_{n-1} g_n`, with
+  `(t)_k = t (t + 1) ⋯ (t + k - 1)`; `ladderPoly_one`, `ladderPoly_two`: `g_1 = g_2 = 1`;
+  `ladderPoly_eval_one`: `g_n(1) = ((n - 1)!) ^ (n - 1)`.
+* `map_ladderPoly_add` (**Corollary 3.2**): for a prime `p` and `m ≥ 1`, modulo `p`,
+  `(t + m - 1) g_{p+m}(t) = g_p(t + m) g_m(t) (t ^ p - t) ^ m`;
+  `pow_dvd_map_ladderPoly_add`: `(t + m - 1) ^ (m - 1)` divides `g_{p+m}` modulo `p`.
+* `ladderPoly_eval_modEq` (**Proposition 4.1**): for `m ≥ 3` and `n = p + m`,
+  `g_n(1 - n) ≡ g_n(1 - m) (mod p ^ 2)` and `p ∣ g_n(1 - m)`.
+* `ladderPoly_eval_modEq_two` (**Proposition A.1**): for `n = p + 2`,
+  `g_n(1 - n) ≡ g_n(-1) - p (mod p ^ 2)`.
+* Consequences for `U_n = unipotentSignedCount n = (-1) ^ (n - 1) g_n(1 - n)`:
+  `unipotentSignedCount_modEq`, `unipotentSignedCount_modEq_of_even` (`U_n ≡ -g_n(1 - m)
+  (mod p ^ 2)` for even `n`), `unipotentSignedCount_modEq_two`, `dvd_unipotentSignedCount`
+  (`p ∣ U_n` for `m ≥ 2`), `unipotentSignedCount_div_modEq` (second digits),
+  `signedLatinCount_eq_prime_cube_mul` (`D_n = p ^ 3 W` with `W ≡ m! (m - 1)! U_n / p (mod p)`), and
+  `unipotentSignedCount_prime_modEq` (`U_p ≡ 1 (mod p)`, Drisko's theorem for unipotent squares).
+
+## Proof
+
+Insert `J_n = (t + n - 1) ^ n (t)_{n-1} g_n` into Theorem 3.1. Modulo `p`, `t + n - 1 = t + m - 1`
+and `(t)_{n-1} = (t)_{m-1} (t + m - 1) (t + m) ⋯ (t + m + p - 2)`; the common monic factors cancel in
+the domain `(ZMod p)[t]`. The factor `t ^ p - t` vanishes at every point of `ZMod p`, so it contains
+`t + m - 1` once. Proposition 4.1 (and, for `m = 2`, Proposition A.1) then follows from the Taylor expansion of
+`g_n` between `1 - m` and `1 - n = 1 - m - p`.
+-/
+
+namespace AlonTarsiOrders
+
+open Polynomial
+open scoped Nat
+
+/-- `J_n = (t + n - 1) ^ n (t)_{n-1} g_n`. -/
+theorem circuitPolyLoops_eq_ladderPoly (n : ℕ) :
+    circuitPolyLoops n = (X + (n : ℤ[X]) - 1) ^ n * ascPochhammer ℤ (n - 1) * ladderPoly n := by
+  rw [circuitPolyLoops_eq, circuitPolyStar_eq_mul_ladderPoly, mul_assoc]
+
+/-- `g_n(1) = ((n - 1)!) ^ (n - 1)` for `n ≥ 1`. -/
+theorem ladderPoly_eval_one {n : ℕ} (hn : 1 ≤ n) :
+    (ladderPoly n).eval 1 = ((n - 1)! : ℤ) ^ (n - 1) := by
+  have h := circuitPolyStar_eval_one n
+  rw [circuitPolyStar_eq_mul_ladderPoly, eval_mul, ascPochhammer_eval_one] at h
+  have hf : ((n - 1)! : ℤ) ≠ 0 := by positivity
+  apply mul_left_cancel₀ hf
+  rw [h, ← pow_succ', Nat.sub_add_cancel hn]
+
+/-- `g_n = 1` for `n = 1, 2`: then `g_n` is a constant by `deg g_n = binom(n - 1, 2) = 0`, and
+`g_n(1) = 1`. -/
+theorem ladderPoly_eq_one_of_le_two {n : ℕ} (hn1 : 1 ≤ n) (hn2 : n ≤ 2) : ladderPoly n = 1 := by
+  have hdeg : (ladderPoly n).natDegree = 0 := by
+    rw [natDegree_ladderPoly]
+    interval_cases n <;> rfl
+  have he := ladderPoly_eval_one hn1
+  rw [eq_C_of_natDegree_eq_zero hdeg, eval_C] at he
+  rw [eq_C_of_natDegree_eq_zero hdeg, he]
+  interval_cases n <;> simp
+
+/-- `g_1 = 1`. -/
+theorem ladderPoly_one : ladderPoly 1 = 1 := ladderPoly_eq_one_of_le_two le_rfl (by norm_num)
+
+/-- `g_2 = 1`. -/
+theorem ladderPoly_two : ladderPoly 2 = 1 := ladderPoly_eq_one_of_le_two (by norm_num) le_rfl
+
+/-! ### Corollary 3.2 -/
+
+section Lucas
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+/-- The reduction of `J_n = (t + n - 1) ^ n (t)_{n-1} g_n` modulo `p`. -/
+theorem map_circuitPolyLoops_eq_ladderPoly (n : ℕ) :
+    (circuitPolyLoops n).map (Int.castRingHom (ZMod p)) =
+      (X + (n : (ZMod p)[X]) - 1) ^ n * ascPochhammer (ZMod p) (n - 1) *
+        (ladderPoly n).map (Int.castRingHom (ZMod p)) := by
+  rw [circuitPolyLoops_eq_ladderPoly, Polynomial.map_mul, Polynomial.map_mul, Polynomial.map_pow,
+    ascPochhammer_map]
+  simp
+
+/-- **Corollary 3.2.** For a prime `p` and `m ≥ 1`, in `(ZMod p)[t]`:
+`(t + m - 1) g_{p+m}(t) = g_p(t + m) g_m(t) (t ^ p - t) ^ m`. -/
+theorem map_ladderPoly_add {m : ℕ} (hm : 1 ≤ m) :
+    (X + C ((m : ZMod p) - 1)) * (ladderPoly (p + m)).map (Int.castRingHom (ZMod p)) =
+      ((ladderPoly p).map (Int.castRingHom (ZMod p))).comp (X + C (m : ZMod p)) *
+        (ladderPoly m).map (Int.castRingHom (ZMod p)) * (X ^ p - X) ^ m := by
+  have h := circuitPolyLoops_add_modEq p m
+  simp only [map_circuitPolyLoops_eq_ladderPoly] at h
+  have hp1 := hp.out.one_lt
+  set L : (ZMod p)[X] := X + C ((m : ZMod p) - 1) with hL
+  set B : (ZMod p)[X] := (ascPochhammer (ZMod p) (p - 1)).comp (X + C (m : ZMod p)) with hB
+  have hA : ascPochhammer (ZMod p) (p + m - 1) = ascPochhammer (ZMod p) (m - 1) * L * B := by
+    obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+    rw [show p + (k + 1) - 1 = (k + 1) + (p - 1) by omega, ← ascPochhammer_mul,
+      ascPochhammer_succ_right, Nat.add_sub_cancel, hB, hL]
+    simp only [C_sub, C_add, C_1, map_natCast, Nat.cast_add, Nat.cast_one]
+    ring
+  have e1 : X + (((p + m : ℕ) : (ZMod p)[X])) - 1 = L := by
+    rw [hL]; simp [map_natCast, C_sub]; ring
+  have e2 : (X + (p : (ZMod p)[X]) - 1).comp (X + C (m : ZMod p)) = L := by
+    rw [hL]; simp [map_natCast, C_sub]; ring
+  have e3 : X + (m : (ZMod p)[X]) - 1 = L := by
+    rw [hL]; simp [map_natCast, C_sub]; ring
+  rw [mul_comp, mul_comp, pow_comp, e1, e2, e3, hA] at h
+  have hLm : L.Monic := by rw [hL]; exact monic_X_add_C _
+  have hBm : B.Monic := (monic_ascPochhammer (ZMod p) (p - 1)).comp_X_add_C _
+  have hne : L ^ (p + m) * ascPochhammer (ZMod p) (m - 1) * B ≠ 0 :=
+    (((hLm.pow _).mul (monic_ascPochhammer _ _)).mul hBm).ne_zero
+  apply mul_left_cancel₀ hne
+  linear_combination h
+
+/-- `t + c` divides `t ^ p - t` in `(ZMod p)[t]` for every `c`. -/
+theorem X_add_C_dvd_X_pow_sub_X (c : ZMod p) : X + C c ∣ (X ^ p - X : (ZMod p)[X]) := by
+  have e : X + C c = X - C (-c) := by rw [C_neg, sub_neg_eq_add]
+  rw [e, dvd_iff_isRoot]
+  simp [IsRoot, ZMod.pow_card]
+
+/-- **Corollary 3.2**, second statement. For a prime `p` and `m ≥ 1`, `(t + m - 1) ^ (m - 1)` divides
+`g_{p+m}` modulo `p`. -/
+theorem pow_dvd_map_ladderPoly_add {m : ℕ} (hm : 1 ≤ m) :
+    (X + C ((m : ZMod p) - 1)) ^ (m - 1) ∣ (ladderPoly (p + m)).map (Int.castRingHom (ZMod p)) := by
+  have h := map_ladderPoly_add p hm
+  obtain ⟨Q, hQ⟩ := X_add_C_dvd_X_pow_sub_X p ((m : ZMod p) - 1)
+  rw [hQ, mul_pow] at h
+  set L : (ZMod p)[X] := X + C ((m : ZMod p) - 1)
+  have hL : L ≠ 0 := (monic_X_add_C _).ne_zero
+  obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+  refine ⟨((ladderPoly p).map (Int.castRingHom (ZMod p))).comp (X + C ((k + 1 : ℕ) : ZMod p)) *
+    (ladderPoly (k + 1)).map (Int.castRingHom (ZMod p)) * Q ^ (k + 1), ?_⟩
+  apply mul_left_cancel₀ hL
+  rw [h, Nat.add_sub_cancel]
+  ring
+
+end Lucas
+
+/-! ### Proposition 4.1: the ladder reduction -/
+
+section Ladder
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+/-- **Proposition 4.1.** For a prime `p`, `m ≥ 3` and `n = p + m`:
+`g_n(1 - n) ≡ g_n(1 - m) (mod p ^ 2)`, and `p ∣ g_n(1 - m)`. -/
+theorem ladderPoly_eval_modEq {m : ℕ} (hm : 3 ≤ m) :
+    (ladderPoly (p + m)).eval (1 - ((p + m : ℕ) : ℤ)) ≡ (ladderPoly (p + m)).eval (1 - m)
+        [ZMOD (p : ℤ) ^ 2] ∧
+      (p : ℤ) ∣ (ladderPoly (p + m)).eval (1 - m) := by
+  have hd := pow_dvd_map_ladderPoly_add p (m := m) (by omega)
+  have e : X + C ((m : ZMod p) - 1) = X - C (((1 - m : ℤ)) : ZMod p) := by
+    push_cast
+    rw [C_sub, C_sub]
+    ring
+  rw [e] at hd
+  have := eval_sub_modEq_of_pow_dvd_map hm _ _ hd
+  rwa [show (1 - (m : ℤ)) - p = 1 - ((p + m : ℕ) : ℤ) by push_cast; ring] at this
+
+/-- `g_p(1) = ((p - 1)!) ^ (p - 1) ≡ 1 (mod p)` by Wilson's theorem. -/
+theorem map_ladderPoly_prime_eval_one :
+    ((ladderPoly p).map (Int.castRingHom (ZMod p))).eval 1 = 1 := by
+  have := eval_intCast_map (Int.castRingHom (ZMod p)) (ladderPoly p) 1
+  rw [Int.cast_one] at this
+  rw [this, Int.cast_id, ladderPoly_eval_one hp.out.one_lt.le, eq_intCast]
+  push_cast
+  rw [ZMod.wilsons_lemma]
+  exact ZMod.pow_card_sub_one_eq_one (neg_ne_zero.2 one_ne_zero)
+
+/-- If `t ^ p - t = (t + 1) Q(t)` in `(ZMod p)[t]`, then `Q(-1) = -1`: `Q(-1)` is the derivative of
+`t ^ p - t` at `-1`. -/
+theorem eval_neg_one_of_X_pow_sub_X_eq {Q : (ZMod p)[X]}
+    (hQ : (X ^ p - X : (ZMod p)[X]) = (X + C 1) * Q) : Q.eval (-1) = -1 := by
+  have h := congrArg (fun f => (derivative f).eval (-1)) hQ
+  simp only [derivative_sub, derivative_X_pow, derivative_X, derivative_mul, derivative_add,
+    derivative_C, eval_sub, eval_mul, eval_add, eval_C, eval_X, eval_one, eval_zero, CharP.cast_eq_zero] at h
+  linear_combination -h
+
+/-- **Proposition A.1.** For a prime `p` and `n = p + 2`: `g_n(1 - n) ≡ g_n(-1) - p (mod p ^ 2)`. -/
+theorem ladderPoly_eval_modEq_two :
+    (ladderPoly (p + 2)).eval (1 - ((p + 2 : ℕ) : ℤ)) ≡ (ladderPoly (p + 2)).eval (-1) - p
+      [ZMOD (p : ℤ) ^ 2] := by
+  have h := map_ladderPoly_add p (m := 2) (by norm_num)
+  rw [ladderPoly_two, Polynomial.map_one, mul_one] at h
+  obtain ⟨Q, hQ⟩ := X_add_C_dvd_X_pow_sub_X p 1
+  have hQ1 := eval_neg_one_of_X_pow_sub_X_eq p hQ
+  have e1 : ((2 : ℕ) : ZMod p) - 1 = 1 := by norm_num
+  rw [e1, hQ] at h
+  set G := (ladderPoly (p + 2)).map (Int.castRingHom (ZMod p)) with hGdef
+  set R := ((ladderPoly p).map (Int.castRingHom (ZMod p))).comp (X + C ((2 : ℕ) : ZMod p)) * Q ^ 2
+    with hR
+  have hG : G = (X + C 1) * R :=
+    mul_left_cancel₀ (monic_X_add_C (1 : ZMod p)).ne_zero (by rw [h, hR]; ring)
+  have hgp := map_ladderPoly_prime_eval_one p
+  have hR1 : R.eval (-1) = 1 := by
+    rw [hR, eval_mul, eval_comp, eval_pow, hQ1]
+    simp only [eval_add, eval_X, eval_C]
+    push_cast
+    rw [show (-1 + 2 : ZMod p) = 1 by ring, hgp]
+    ring
+  have hd : (((derivative (ladderPoly (p + 2))).eval (-1) : ℤ) : ZMod p) = 1 := by
+    have := eval_intCast_map (Int.castRingHom (ZMod p)) (derivative (ladderPoly (p + 2))) (-1)
+    rw [← derivative_map, ← hGdef, hG, derivative_mul] at this
+    simp only [eq_intCast, Int.cast_neg, Int.cast_one, eval_add, eval_mul, derivative_add,
+      derivative_X, derivative_C, eval_X, eval_C, eval_one, eval_zero, hR1] at this
+    rw [← this]
+    ring
+  obtain ⟨k, hk⟩ : (p : ℤ) ∣ (derivative (ladderPoly (p + 2))).eval (-1) - 1 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [hd, sub_self]
+  have h2 := eval_add_modEq (ladderPoly (p + 2)) (-1) (-p)
+  rw [neg_sq, show (-1 : ℤ) + -p = 1 - ((p + 2 : ℕ) : ℤ) by push_cast; ring] at h2
+  refine h2.trans ?_
+  rw [Int.modEq_iff_dvd]
+  exact ⟨k, by linear_combination p * hk⟩
+
+end Ladder
+
+/-! ### Consequences for `U_n` and `D_n` -/
+
+section Counts
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+/-- For `n = p + m` with `m ≥ 3`: `U_n ≡ (-1) ^ (n - 1) g_n(1 - m) (mod p ^ 2)` and `p ∣ U_n`. -/
+theorem unipotentSignedCount_modEq {m n : ℕ} [NeZero n] (hn : n = p + m) (hm : 3 ≤ m) :
+    unipotentSignedCount n ≡ (-1) ^ (n - 1) * (ladderPoly n).eval (1 - (m : ℤ)) [ZMOD (p : ℤ) ^ 2] ∧
+      (p : ℤ) ∣ unipotentSignedCount n := by
+  subst hn
+  obtain ⟨h1, h2⟩ := ladderPoly_eval_modEq p hm
+  have h3 : (p : ℤ) ∣ (ladderPoly (p + m)).eval (1 - ((p + m : ℕ) : ℤ)) := by
+    have h4 := dvd_trans (dvd_pow_self (p : ℤ) two_ne_zero) (Int.modEq_iff_dvd.1 h1)
+    simpa using dvd_sub h2 h4
+  rw [unipotentSignedCount_eq_ladderPoly]
+  exact ⟨h1.mul_left _, dvd_mul_of_dvd_right h3 _⟩
+
+/-- For even `n = p + m` with `m ≥ 3`: `U_n ≡ -g_n(1 - m) (mod p ^ 2)` and `p ∣ U_n`. -/
+theorem unipotentSignedCount_modEq_of_even {m n : ℕ} [NeZero n] (hn : n = p + m) (heven : Even n)
+    (hm : 3 ≤ m) :
+    unipotentSignedCount n ≡ -(ladderPoly n).eval (1 - (m : ℤ)) [ZMOD (p : ℤ) ^ 2] ∧
+      (p : ℤ) ∣ unipotentSignedCount n := by
+  have hodd : Odd (n - 1) := Nat.Even.sub_odd (NeZero.one_le) heven odd_one
+  have h := unipotentSignedCount_modEq p hn hm
+  rwa [hodd.neg_one_pow, neg_one_mul] at h
+
+/-- For `n = p + 2`: `U_n ≡ (-1) ^ (n - 1) (g_n(-1) - p) (mod p ^ 2)` and `p ∣ U_n`. -/
+theorem unipotentSignedCount_modEq_two {n : ℕ} [NeZero n] (hn : n = p + 2) :
+    unipotentSignedCount n ≡ (-1) ^ (n - 1) * ((ladderPoly n).eval (-1) - p) [ZMOD (p : ℤ) ^ 2] ∧
+      (p : ℤ) ∣ unipotentSignedCount n := by
+  subst hn
+  have h1 := ladderPoly_eval_modEq_two p
+  have h2 : (p : ℤ) ∣ (ladderPoly (p + 2)).eval (-1) := by
+    have hd := pow_dvd_map_ladderPoly_add p (m := 2) (by norm_num)
+    rw [show 2 - 1 = 1 from rfl, pow_one,
+      show X + C (((2 : ℕ) : ZMod p) - 1) = X - C (((-1 : ℤ)) : ZMod p) by
+        push_cast; rw [C_neg]; norm_num] at hd
+    have h0 := dvd_iff_isRoot.1 hd
+    rwa [IsRoot, eval_intCast_map, eq_intCast, ZMod.intCast_zmod_eq_zero_iff_dvd] at h0
+  have h3 : (p : ℤ) ∣ (ladderPoly (p + 2)).eval (1 - ((p + 2 : ℕ) : ℤ)) := by
+    have h4 := dvd_trans (dvd_pow_self (p : ℤ) two_ne_zero) (Int.modEq_iff_dvd.1 h1)
+    have h5 := dvd_sub (dvd_sub h2 (dvd_refl (p : ℤ))) h4
+    simpa using h5
+  rw [unipotentSignedCount_eq_ladderPoly]
+  exact ⟨h1.mul_left _, dvd_mul_of_dvd_right h3 _⟩
+
+/-- `p ∣ U_n` for `n = p + m` with `m ≥ 2`. -/
+theorem dvd_unipotentSignedCount {m n : ℕ} [NeZero n] (hn : n = p + m) (hm : 2 ≤ m) :
+    (p : ℤ) ∣ unipotentSignedCount n := by
+  rcases (show m = 2 ∨ 3 ≤ m by omega) with rfl | hm3
+  · exact (unipotentSignedCount_modEq_two p hn).2
+  · exact (unipotentSignedCount_modEq p hn hm3).2
+
+/-- For even `n = p + m` with `m ≥ 3`, write `g_n(1 - m) = p c` and `U_n = p V`. Then `V ≡ -c (mod p)`:
+the second `p`-adic digit of `U_n` is minus the second digit of the ladder value `g_n(1 - m)`. -/
+theorem unipotentSignedCount_div_modEq {m n : ℕ} [NeZero n] (hn : n = p + m) (heven : Even n)
+    (hm : 3 ≤ m) :
+    ∃ c V : ℤ, (ladderPoly n).eval (1 - (m : ℤ)) = p * c ∧ unipotentSignedCount n = p * V ∧
+      V ≡ -c [ZMOD p] := by
+  obtain ⟨h1, ⟨V, hV⟩⟩ := unipotentSignedCount_modEq_of_even p hn heven hm
+  have hn' : n = p + m := hn
+  subst hn'
+  obtain ⟨c, hc⟩ := (ladderPoly_eval_modEq p hm).2
+  refine ⟨c, V, hc, hV, ?_⟩
+  rw [hV, hc, Int.modEq_iff_dvd, sq] at h1
+  rw [Int.modEq_iff_dvd]
+  have hp0 : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.2 hp.out.ne_zero
+  exact (mul_dvd_mul_iff_left hp0).1 (by convert h1 using 1; ring)
+
+/-- The frame of Theorem 1.1. For even `n = p + m` with `m ≥ 2`: `U_n = p V` and `D_n = p ^ 3 W` with
+`W ≡ m! (m - 1)! V (mod p)`, where `D_n = n! (n - 1)! U_n`. In particular `p ^ 3 ∣ D_n`, and
+`D_n` is divisible by exactly `p ^ 3` if and only if `p ∤ V` (for `m < p`). -/
+theorem signedLatinCount_eq_prime_cube_mul {m n : ℕ} [NeZero n] (hn : n = p + m) (heven : Even n)
+    (hm : 2 ≤ m) :
+    ∃ V W : ℤ, unipotentSignedCount n = p * V ∧
+      DeterminantFormula.signedLatinCount n = (p : ℤ) ^ 3 * W ∧
+      (W : ZMod p) = (m ! : ZMod p) * ((m - 1)! : ZMod p) * V := by
+  obtain ⟨V, hV⟩ := dvd_unipotentSignedCount p hn hm
+  have hD := signedLatinCount_eq_unipotent n heven
+  subst hn
+  obtain ⟨W, hW, hW'⟩ := factorial_mul_factorial_mul_eq p (m := m) (by omega) hD hV
+  exact ⟨V, W, hV, hW, hW'⟩
+
+/-- Drisko's theorem for unipotent squares: `U_p ≡ 1 (mod p)` for a prime `p`, since
+`1 - p ≡ 1` and `g_p(1) = ((p - 1)!) ^ (p - 1) ≡ 1 (mod p)`. -/
+theorem unipotentSignedCount_prime_modEq : unipotentSignedCount p ≡ 1 [ZMOD p] := by
+  rw [← ZMod.intCast_eq_intCast_iff, unipotentSignedCount_eq_ladderPoly]
+  push_cast
+  have h := eval_intCast_map (Int.castRingHom (ZMod p)) (ladderPoly p) (1 - p)
+  rw [Int.cast_id, eq_intCast] at h
+  rw [← h]
+  push_cast
+  rw [ZMod.natCast_self, sub_zero, map_ladderPoly_prime_eval_one,
+    ZMod.pow_card_sub_one_eq_one (neg_ne_zero.2 one_ne_zero), one_mul]
+
+end Counts
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.LadderReduction -/
+
+
+/- Begin AlonTarsiOrders.MainTheorems -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# The main theorems: Corollary 7.3, Theorem 1.1, Corollary 1.2 and Theorem 7.15
+
+This file assembles the main results of the paper "The Alon-Tarsi conjecture at orders 26, 94 and 118" from the
+lemmas proved in the other files of the library. Throughout, `D_n = signedLatinCount n` is the signed count of the
+Latin squares of order `n` (equal to the Alon-Tarsi number `L_n^re - L_n^ro`, `alonTarsiNumber n`), and
+`U_n = unipotentSignedCount n` is the signed count of the unipotent Latin squares with first row in order.
+
+## Unconditional statements
+
+* `fullLayer_corollary` (**Corollary 7.3**): for a prime `p`, odd `m` with `3 ≤ m < p`, `n = p + m` and
+  `A = A_{m-1}(n, 1)`: `p ∣ A`, and with `A = p B`, `U_n = p V`, `D_n = p ^ 3 W` one has, modulo `p`,
+  `m ^ 2 (m - 1)! V ≡ B` and `m W ≡ (m - 1)! B`. The quotient form is `fullLayer_corollary_zmod`.
+* `fullLayer_corollary_exact`: if moreover `p ^ 2 ∤ A`, then `p ^ 3` divides `D_n` exactly, so `D_n ≠ 0` and the
+  Alon-Tarsi number of order `n` is nonzero.
+
+## Statements depending on Theorem 5.5
+
+The closed form of the ladder value `g_n(-2)` (Theorem 5.5 of the paper) is the proposition `TheoremFiveSix`:
+`g_n(-2) = ladderTwo n` for all `n ≥ 4` (the name keeps an earlier numbering). The statements below take it as a
+hypothesis; it is proved in `AlonTarsiOrders.OrderTwentySix` (`theoremFiveSix`, via the Leibniz expansion of
+Sections 5.3 and 5.4 in `AlonTarsiOrders.Classification`), where the unconditional versions of Theorem 1.1 and
+Corollary 1.2 are stated.
+
+* `unipotentSignedCount_add_three` and `alonTarsi_add_three` (**Theorem 1.1**): for a prime `p ≥ 5` and `n = p + 3`,
+  `D_n = n! (n - 1)! U_n`, `p ∣ U_n` and `U_n / p ≡ -6 (4 K_6(p) - 5) (mod p)`; if `4 K_6(p) ≢ 5 (mod p)`, then
+  `p ^ 3` divides `D_n` exactly and the Alon-Tarsi conjecture holds for `n`.
+* `alonTarsi_twentySix` (**Corollary 1.2**): `D_26 ≠ 0`, `L_26^re - L_26^ro ≠ 0` and `D_26 / 23 ^ 3 ≡ 1 (mod 23)`.
+
+## Statements depending on the residues of `A_4`
+
+The residues `A_4(94, 1) ≡ 89 · 41 (mod 89 ^ 2)` and `A_4(118, 1) ≡ 113 · 20 (mod 113 ^ 2)` of Theorem 7.15 are
+computer-assisted and are not derived here; they are the propositions `FullLayerResidue94` and
+`FullLayerResidue118`. Given them, Corollary 7.3 gives (**Theorem 1.3**, `alonTarsi_ninetyFour` and
+`alonTarsi_oneHundredEighteen`): `D_94 / 89 ^ 3 ≡ 1 (mod 89)` and `D_118 / 113 ^ 3 ≡ 96 (mod 113)`, so the
+Alon-Tarsi conjecture holds for `n = 94` and `n = 118`.
+-/
+
+namespace AlonTarsiOrders
+
+open Polynomial DeterminantFormula
+open scoped Nat
+
+/-! ### Exact divisibility by `p ^ 3` -/
+
+/-- If `D = p ^ 3 W` with `p ∤ W`, then `p ^ 3` divides `D` exactly; in particular `D ≠ 0`. -/
+theorem exact_prime_cube_of_ne_zero {p : ℕ} (hp : p.Prime) {D W : ℤ} (hD : D = (p : ℤ) ^ 3 * W)
+    (hW : (W : ZMod p) ≠ 0) : (p : ℤ) ^ 3 ∣ D ∧ ¬ (p : ℤ) ^ 4 ∣ D ∧ D ≠ 0 := by
+  have hp0 : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
+  have hpW : ¬ (p : ℤ) ∣ W := fun h => hW ((ZMod.intCast_zmod_eq_zero_iff_dvd W p).2 h)
+  refine ⟨⟨W, hD⟩, fun h => hpW ?_, fun h0 => hpW ?_⟩
+  · rw [hD, pow_succ, mul_dvd_mul_iff_left (pow_ne_zero 3 hp0)] at h
+    exact h
+  · rw [h0, eq_comm, mul_eq_zero] at hD
+    rcases hD with h | h
+    · exact absurd h (pow_ne_zero 3 hp0)
+    · rw [h]; exact dvd_zero _
+
+/-! ### Corollary 7.3 -/
+
+
+/-! ### Theorem 5.5 as a hypothesis -/
+
+/-- **Theorem 5.5** of the paper, as a proposition: for every `n ≥ 4`, the ladder value `g_n(-2)` equals the closed
+form `ladderTwo n = ((n-2)!)^n / (2 n^2 (n-4)!) · S_n`. By Lemma 5.1 (`ladderPoly_eval_neg_two`), `g_n(-2)` is
+`((n-2)!)^n / (2 n^2 (n-4)!)` times an explicit sum over pairs of arc-disjoint partial derangements, so the
+proposition amounts to the identification of that sum with `S_n = ladderS n` (Sections 5.3 and 5.4 of the paper;
+proved as `theoremFiveSix`). Here `ladderS` uses an equivalent form of the series; the form stated in the paper is
+`ladderS_eq_leibniz`. -/
+def TheoremFiveSix : Prop :=
+  ∀ n : ℕ, 4 ≤ n → (((ladderPoly n).eval (-2 : ℤ) : ℤ) : ℚ) = ladderTwo n
+
+/-! ### Theorem 1.1 -/
+
+section TheoremOneOne
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+/-- Theorem 5.5 and Theorem 6.1: for a prime `p ≥ 5`, `g_{p+3}(-2) = p c` with `c ≡ 6 (4 K_6(p) - 5) (mod p)`. -/
+theorem ladderPoly_add_three_eval_neg_two (h56 : TheoremFiveSix) (hp5 : 5 ≤ p) :
+    ∃ c : ℤ, (ladderPoly (p + 3)).eval (-2) = p * c ∧ (c : ZMod p) = 6 * (4 * kurepaSum 6 p - 5) := by
+  have hp0 : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.2 hp.out.ne_zero
+  obtain ⟨-, c, hc⟩ := ladderPoly_eval_modEq p (m := 3) le_rfl
+  rw [show (1 : ℤ) - (3 : ℕ) = -2 by norm_num] at hc
+  refine ⟨c, hc, ?_⟩
+  obtain ⟨t, ht, htρ⟩ := ladderTwo_add_three_modSq (p := p) hp5
+  rw [← h56 (p + 3) (by omega), hc] at ht
+  have hct : ((c : ℤ_[p]) : ℚ_[p]) = (t : ℚ_[p]) := by
+    have hp0' : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast hp.out.ne_zero
+    apply mul_left_cancel₀ hp0'
+    rw [← ht]
+    push_cast
+    rfl
+  have hct' : (c : ℤ_[p]) = t := Subtype.ext hct
+  rw [← htρ, ← hct', map_intCast]
+
+/-- **Theorem 1.1**, first part (assuming Theorem 5.5). For a prime `p ≥ 5` and `n = p + 3`:
+`D_n = n! (n - 1)! U_n`, and `U_n = p V` with `V ≡ -6 (4 K_6(p) - 5) (mod p)`. -/
+theorem unipotentSignedCount_add_three (h56 : TheoremFiveSix) (hp5 : 5 ≤ p) {n : ℕ} [NeZero n] (hn : n = p + 3) :
+    signedLatinCount n = n ! * (n - 1)! * unipotentSignedCount n ∧
+      ∃ V : ℤ, unipotentSignedCount n = p * V ∧ (V : ZMod p) = -6 * (4 * kurepaSum 6 p - 5) := by
+  have hpodd : Odd p := hp.out.odd_of_ne_two (by omega)
+  have heven : Even n := hn ▸ hpodd.add_odd (by decide)
+  refine ⟨signedLatinCount_eq_unipotent n heven, ?_⟩
+  obtain ⟨c, V, hc, hV, hVc⟩ := unipotentSignedCount_div_modEq p hn heven le_rfl
+  obtain ⟨c', hc', hc'ρ⟩ := ladderPoly_add_three_eval_neg_two p h56 hp5
+  subst hn
+  rw [show (1 : ℤ) - (3 : ℕ) = -2 by norm_num, hc'] at hc
+  have hcc : c' = c := mul_left_cancel₀ (Nat.cast_ne_zero.2 hp.out.ne_zero) hc
+  subst hcc
+  refine ⟨V, hV, ?_⟩
+  rw [(ZMod.intCast_eq_intCast_iff _ _ p).2 hVc]
+  push_cast
+  rw [hc'ρ]
+  ring
+
+/-- **Theorem 1.1**, second part (assuming Theorem 5.5). For a prime `p ≥ 5` and `n = p + 3`, if
+`4 K_6(p) ≢ 5 (mod p)`, then `D_n = p ^ 3 W` with `W ≡ 12 V ≡ -72 (4 K_6(p) - 5) (mod p)`, `p ^ 3` divides `D_n`
+exactly, and the Alon-Tarsi conjecture holds for `n`: `D_n ≠ 0` and `L_n^re - L_n^ro ≠ 0`. -/
+theorem alonTarsi_add_three (h56 : TheoremFiveSix) (hp5 : 5 ≤ p) {n : ℕ} [NeZero n] (hn : n = p + 3)
+    (hK : 4 * kurepaSum 6 p ≠ 5) :
+    (∃ W : ℤ, signedLatinCount n = (p : ℤ) ^ 3 * W ∧ (W : ZMod p) = -72 * (4 * kurepaSum 6 p - 5)) ∧
+      (p : ℤ) ^ 3 ∣ signedLatinCount n ∧ ¬ (p : ℤ) ^ 4 ∣ signedLatinCount n ∧ signedLatinCount n ≠ 0 ∧
+      alonTarsiNumber n ≠ 0 := by
+  have hpodd : Odd p := hp.out.odd_of_ne_two (by omega)
+  have heven : Even n := hn ▸ hpodd.add_odd (by decide)
+  obtain ⟨-, V, hV, hVρ⟩ := unipotentSignedCount_add_three p h56 hp5 hn
+  obtain ⟨V', W, hV', hW, hWV⟩ := signedLatinCount_eq_prime_cube_mul p hn heven (by norm_num : 2 ≤ 3)
+  have hVV : V' = V := mul_left_cancel₀ (Nat.cast_ne_zero.2 hp.out.ne_zero) (hV'.symm.trans hV)
+  subst hVV
+  have hW' : (W : ZMod p) = -72 * (4 * kurepaSum 6 p - 5) := by
+    rw [hWV, hVρ]
+    norm_num [Nat.factorial]
+    ring
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    have := zmod_natCast_ne_zero_of_lt (p := p) (m := 2) (by norm_num) (by omega)
+    exact_mod_cast this
+  have h3 : (3 : ZMod p) ≠ 0 := by
+    have := zmod_natCast_ne_zero_of_lt (p := p) (m := 3) (by norm_num) (by omega)
+    exact_mod_cast this
+  have h72 : (72 : ZMod p) ≠ 0 := by
+    have : (72 : ZMod p) = 2 ^ 3 * 3 ^ 2 := by norm_num
+    rw [this]
+    exact mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)
+  have hW0 : (W : ZMod p) ≠ 0 := by
+    rw [hW']
+    exact mul_ne_zero (neg_ne_zero.2 h72) (sub_ne_zero.2 hK)
+  obtain ⟨h3, h4, h5⟩ := exact_prime_cube_of_ne_zero hp.out hW hW0
+  exact ⟨⟨W, hW, hW'⟩, h3, h4, h5, by rwa [← ldf_signedLatinCount_eq_alonTarsi]⟩
+
+end TheoremOneOne
+
+/-! ### Corollary 1.2: the order 26 -/
+
+/-- **Corollary 1.2** (assuming Theorem 5.5). The Alon-Tarsi conjecture holds for `n = 26`: `23 ^ 3` divides `D_26`
+exactly, `D_26 / 23 ^ 3 ≡ 1 (mod 23)`, `D_26 ≠ 0` and `L_26^re - L_26^ro ≠ 0`. -/
+theorem alonTarsi_twentySix (h56 : TheoremFiveSix) :
+    (23 : ℤ) ^ 3 ∣ signedLatinCount 26 ∧ ¬ (23 : ℤ) ^ 4 ∣ signedLatinCount 26 ∧
+      signedLatinCount 26 / 23 ^ 3 ≡ 1 [ZMOD 23] ∧ signedLatinCount 26 ≠ 0 ∧ alonTarsiNumber 26 ≠ 0 := by
+  have hK : 4 * kurepaSum 6 23 ≠ 5 := by rw [kurepaSum_six_23]; decide
+  obtain ⟨-, h3, h4, h5, h6⟩ := alonTarsi_add_three 23 h56 (by norm_num) (n := 26) rfl hK
+  obtain ⟨hD, V, hV, hVρ⟩ := unipotentSignedCount_add_three 23 h56 (by norm_num) (n := 26) rfl
+  have hV2 : V ≡ 2 [ZMOD 23] := by
+    rw [kurepaSum_six_23] at hVρ
+    have : (V : ZMod 23) = ((2 : ℤ) : ZMod 23) := by rw [hVρ]; decide
+    exact (ZMod.intCast_eq_intCast_iff _ _ 23).1 this
+  obtain ⟨-, h7, -⟩ := order26_arith (D := signedLatinCount 26) (by rw [hD]) (by rw [hV]; norm_num) hV2
+  push_cast at h3 h4
+  exact ⟨h3, h4, h7, h5, h6⟩
+
+/-! ### Theorem 7.15: the orders 94 and 118, given the residues of `A_4` -/
+
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.MainTheorems -/
+
+
+/- Begin AlonTarsiOrders.OrderTwentySix -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Theorem 5.5, Theorem 1.1 and the order 26 without hypotheses
+
+`theoremFiveSix` proves the proposition `TheoremFiveSix` (Theorem 5.5 of the paper; the Lean name keeps the earlier
+numbering): Lemma 5.1 for `k = 2` (`ladderPoly_eval_neg_two`) writes `g_n(-2)` as `((n-2)!)^n / (2 n^2 (n-4)!)`
+times the pair sum `S_n`, and `pairSum_eq_ladderS` identifies `S_n` with the closed form `ladderS n` (an equivalent
+form of the series of the paper, see `ladderS_eq_leibniz`). Theorem 1.1 and Corollary 1.2 then hold
+unconditionally (`alonTarsi_add_three_uncond`, `alonTarsi_26`).
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv DeterminantFormula
+open scoped Nat
+
+/-- **Theorem 5.5.** For every `n ≥ 4`, `g_n(-2) = ((n-2)!)^n / (2 n^2 (n-4)!) · S_n` with
+`S_n = n! [z^n] e^{n(n-1)z/(n-3)} (1-2y)/(1+x) 𝒟(z)` (`ladderS n`), which equals the form
+`n! [z^n] e^{n(n-1)z/(n-3)} (1-2y)/(1+x)^3 𝒟'(z)`, `𝒟' = (1 + M + M' + C)^2 + J`, of the paper by
+`ladderS_eq_leibniz`. -/
+theorem theoremFiveSix : TheoremFiveSix := by
+  intro n hn
+  rw [ladderPoly_eval_neg_two hn, ladderTwo, ← pairSum_eq_ladderS hn, pairSum]
+  congr 1
+  refine sum_congr rfl fun σ _ => sum_congr rfl fun τ _ => ?_
+  simp only [ArcDisjoint, ladderLam, supportDeg, permArcs]
+  congr 1
+
+/-- **Theorem 1.1.** For a prime `p ≥ 5` and `n = p + 3` with `4 K_6(p) ≢ 5 (mod p)`: `D_n = p ^ 3 W` with
+`W ≡ -72 (4 K_6(p) - 5) (mod p)`, `p ^ 3` divides `D_n` exactly, and the Alon-Tarsi conjecture holds for `n`:
+`D_n ≠ 0` and `L_n^re - L_n^ro ≠ 0`. -/
+theorem alonTarsi_add_three_uncond (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {n : ℕ} [NeZero n] (hn : n = p + 3)
+    (hK : 4 * kurepaSum 6 p ≠ 5) :
+    (∃ W : ℤ, signedLatinCount n = (p : ℤ) ^ 3 * W ∧ (W : ZMod p) = -72 * (4 * kurepaSum 6 p - 5)) ∧
+      (p : ℤ) ^ 3 ∣ signedLatinCount n ∧ ¬ (p : ℤ) ^ 4 ∣ signedLatinCount n ∧ signedLatinCount n ≠ 0 ∧
+      alonTarsiNumber n ≠ 0 :=
+  alonTarsi_add_three p theoremFiveSix hp5 hn hK
+
+/-- **Corollary 1.2.** The Alon-Tarsi conjecture holds for `n = 26`: `D_26 ≠ 0`, `L_26^re - L_26^ro ≠ 0`,
+`23 ^ 3` divides `D_26` exactly, and `D_26 / 23 ^ 3 ≡ 1 (mod 23)`. -/
+theorem alonTarsi_26 :
+    signedLatinCount 26 ≠ 0 ∧ alonTarsiNumber 26 ≠ 0 ∧ (23 : ℤ) ^ 3 ∣ signedLatinCount 26 ∧
+      ¬ (23 : ℤ) ^ 4 ∣ signedLatinCount 26 ∧ signedLatinCount 26 / 23 ^ 3 ≡ 1 [ZMOD 23] := by
+  obtain ⟨h3, h4, h7, h5, h6⟩ := alonTarsi_twentySix theoremFiveSix
+  exact ⟨h5, h6, h3, h4, h7⟩
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.OrderTwentySix -/
+
+
+/- Begin AlonTarsiOrders.Janssen -/
+section
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+
+/-!
+# Janssen's sign identity for Latin squares
+
+For a Latin square `L` of order `n` there are three families of `n` permutations: the rows (`rowPerm`, column ↦
+symbol), the columns (`colPerm`, row ↦ symbol) and the symbols (`symbolRowPerm`, row ↦ column). Janssen's identity
+[J. C. M. Janssen, On even and odd Latin squares, J. Combin. Theory Ser. A 69 (1995), Theorem 3.2; see also
+I. M. Wanless, Cycle switches in Latin squares, Graphs Combin. 20 (2004), Proposition 2] states
+
+  `(∏ rows sgn) · (∏ columns sgn) · (∏ symbols sgn) = (-1)^(n(n-1)/2)`
+
+(`janssen_sign_identity`). As used in Section 1 of the paper, it turns the signed count `D_n` into the difference
+`L_n^e - L_n^o` of the Alon–Tarsi conjecture, where a Latin square is even if the product of the signs of its rows and
+columns is `1`: `alonTarsiEvenOdd n = (-1)^(n(n-1)/2) D_n` (`alonTarsiEvenOdd_eq`). Consequently
+`L_26^e - L_26^o ≠ 0` (`alonTarsiEvenOdd_26_ne_zero`), and likewise for the orders 94 and 118 given the residues of
+Theorem 7.15 (`alonTarsiEvenOdd_94_ne_zero`, `alonTarsiEvenOdd_118_ne_zero`).
+
+## Proof
+
+Consider the following permutations of the cells `Fin n × Fin n`, writing `s = L r c`:
+* `α : (r, c) ↦ (r, s)`, which acts on the second coordinate by the row permutation of `r`, so
+  `sgn α = ∏ rows sgn` (`Equiv.Perm.sign_prodCongrRight`);
+* `β : (r, c) ↦ (s, c)`, which acts on the first coordinate by the column permutation of `c`, so
+  `sgn β = ∏ columns sgn` (`Equiv.Perm.sign_prodCongrLeft`);
+* `γ : (s, r) ↦ (s, c)`, which acts on the second coordinate by the symbol permutation of `s`, so
+  `sgn γ = ∏ symbols sgn`;
+* `τ : (a, b) ↦ (b, a)`, an involution with `n` fixed points, so `sgn τ = (-1)^((n^2 - n)/2)`.
+
+Then `β = γ ∘ τ ∘ α` (`colPerms_eq`): `(r, c) ↦ (r, s) ↦ (s, r) ↦ (s, c)`. Taking signs gives
+`∏ columns = ∏ symbols · sgn τ · ∏ rows`, and since all signs are `±1` this is the identity. For `n = 2` and the square
+`[[0, 1], [1, 0]]` the three products are `-1, -1, -1` and `(-1)^1 = -1`.
+-/
+
+namespace AlonTarsiOrders
+
+open Finset Equiv DeterminantFormula LatinSquare
+
+variable {n : ℕ}
+
+/-- Column `j` of a Latin square as a permutation row ↦ symbol. -/
+noncomputable def colPerm {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (j : Fin n) : Equiv.Perm (Fin n) :=
+  Equiv.ofBijective (fun i => L i j) (hL.col_bij rfl j)
+
+/-- `colPerm hL j i = L i j`. -/
+@[simp] lemma colPerm_apply {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (j i : Fin n) :
+    colPerm hL j i = L i j := rfl
+
+/-- `rowPerm hL i j = L i j`. -/
+@[simp] lemma rowPerm_apply {L : Fin n → Fin n → Fin n} (hL : IsLatin L) (i j : Fin n) :
+    rowPerm hL i j = L i j := rfl
+
+/-- The sign of the coordinate swap `(a, b) ↦ (b, a)` of `Fin n × Fin n` is `(-1)^(n(n-1)/2)`. -/
+lemma sign_prodComm_fin (n : ℕ) :
+    Perm.sign (Equiv.prodComm (Fin n) (Fin n)) = (-1) ^ (n * (n - 1) / 2) := by
+  classical
+  have h2 : (Equiv.prodComm (Fin n) (Fin n) : Perm (Fin n × Fin n)) ^ 2 = 1 := by
+    ext x <;> simp [sq]
+  rw [Perm.sign_of_pow_two_eq_one h2]
+  have hfix : Fintype.card (Function.fixedPoints (Equiv.prodComm (Fin n) (Fin n) : Perm (Fin n × Fin n))) = n := by
+    have h : Fintype.card (Fin n) =
+        Fintype.card (Function.fixedPoints (Equiv.prodComm (Fin n) (Fin n) : Perm (Fin n × Fin n))) := by
+      refine Fintype.card_of_bijective (f := fun a : Fin n => ⟨(a, a), ?_⟩) ⟨?_, ?_⟩
+      · simp [Function.IsFixedPt]
+      · intro a b h
+        simpa using congrArg (fun x => x.1.1) h
+      · rintro ⟨⟨a, b⟩, hx⟩
+        have hab : b = a := by
+          have := congrArg Prod.fst (show (Equiv.prodComm (Fin n) (Fin n)) (a, b) = (a, b) from hx)
+          simpa using this
+        subst hab
+        exact ⟨b, rfl⟩
+    rw [← h, Fintype.card_fin]
+  rw [hfix, Fintype.card_prod, Fintype.card_fin]
+  congr 1
+  rw [Nat.mul_sub_one]
+
+/-- The cell permutation `(r, c) ↦ (L r c, c)` (columns) factors as `(r, c) ↦ (r, L r c)` (rows), then the coordinate
+swap, then `(s, r) ↦ (s, column of s in row r)` (symbols). -/
+lemma colPerms_eq {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    Equiv.prodCongrLeft (fun j => colPerm hL j) =
+      Equiv.prodCongrRight (fun k => symbolRowPerm hL k) *
+        ((Equiv.prodComm (Fin n) (Fin n) : Perm (Fin n × Fin n)) * Equiv.prodCongrRight (fun i => rowPerm hL i)) := by
+  ext ⟨r, c⟩
+  · simp [Perm.mul_apply]
+  · simp only [Perm.mul_apply, prodCongrRight_apply, prodComm_apply, Prod.swap_prod_mk, prodCongrLeft_apply,
+      rowPerm_apply]
+    rw [(ldf_symbolRowPerm_eq_iff hL _ r c).2 rfl]
+
+/-- **Janssen's identity** (unit form): the product of the signs of the rows, the columns and the symbol permutations
+of a Latin square of order `n` is `(-1)^(n(n-1)/2)`. -/
+theorem janssen_sign_identity_units {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    (∏ i, Perm.sign (rowPerm hL i)) * (∏ j, Perm.sign (colPerm hL j)) * (∏ k, Perm.sign (symbolRowPerm hL k)) =
+      (-1) ^ (n * (n - 1) / 2) := by
+  have h := congrArg Perm.sign (colPerms_eq hL)
+  rw [map_mul, map_mul, Perm.sign_prodCongrLeft, Perm.sign_prodCongrRight, Perm.sign_prodCongrRight,
+    sign_prodComm_fin] at h
+  rw [h]
+  set R := ∏ i, Perm.sign (rowPerm hL i)
+  set S := ∏ k, Perm.sign (symbolRowPerm hL k)
+  set T : ℤˣ := (-1) ^ (n * (n - 1) / 2)
+  calc R * (S * (T * R)) * S = T * (R * R) * (S * S) := by
+        simp only [mul_comm, mul_left_comm, mul_assoc]
+    _ = T := by rw [Int.units_mul_self, Int.units_mul_self, mul_one, mul_one]
+
+/-- **Janssen's identity** [Janssen 1995, Theorem 3.2]: for a Latin square of order `n`,
+`(∏ rows sgn) · (∏ columns sgn) · (∏ symbols sgn) = (-1)^(n(n-1)/2)`. -/
+theorem janssen_sign_identity {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    (∏ i, ((Perm.sign (rowPerm hL i) : ℤˣ) : ℤ)) * (∏ j, ((Perm.sign (colPerm hL j) : ℤˣ) : ℤ)) *
+      (∏ k, ((Perm.sign (symbolRowPerm hL k) : ℤˣ) : ℤ)) = (-1) ^ (n * (n - 1) / 2) := by
+  have h := congrArg (fun u : ℤˣ => (u : ℤ)) (janssen_sign_identity_units hL)
+  simpa [Units.val_mul, Units.coe_prod] using h
+
+open Classical in
+/-- The Alon–Tarsi difference `L_n^e - L_n^o`: the sum over all Latin squares of the product of the signs of the rows
+(column ↦ symbol) and of the columns (row ↦ symbol). -/
+noncomputable def alonTarsiEvenOdd (n : ℕ) : ℤ :=
+  ∑ L : {L : Fin n → Fin n → Fin n // IsLatin L},
+    (∏ i, ((Perm.sign (rowPerm L.2 i) : ℤˣ) : ℤ)) * ∏ j, ((Perm.sign (colPerm L.2 j) : ℤˣ) : ℤ)
+
+/-- For a Latin square the row-column sign equals `(-1)^(n(n-1)/2)` times the product of the symbol signs. -/
+lemma rowColSign_eq {L : Fin n → Fin n → Fin n} (hL : IsLatin L) :
+    (∏ i, ((Perm.sign (rowPerm hL i) : ℤˣ) : ℤ)) * (∏ j, ((Perm.sign (colPerm hL j) : ℤˣ) : ℤ)) =
+      (-1) ^ (n * (n - 1) / 2) * ∏ k, ((Perm.sign (symbolRowPerm hL k) : ℤˣ) : ℤ) := by
+  have hS : (∏ k, ((Perm.sign (symbolRowPerm hL k) : ℤˣ) : ℤ)) * ∏ k, ((Perm.sign (symbolRowPerm hL k) : ℤˣ) : ℤ)
+      = 1 := by
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_eq_one fun k _ => by rw [← Units.val_mul, Int.units_mul_self, Units.val_one]
+  rw [← janssen_sign_identity hL, mul_assoc _ _ (∏ k, _), hS, mul_one]
+
+/-- `L_n^e - L_n^o = (-1)^(n(n-1)/2) D_n`: the Alon–Tarsi difference (rows and columns) is, up to the sign
+`(-1)^(n(n-1)/2)`, the signed count `D_n = signedLatinCount n` (symbols). -/
+theorem alonTarsiEvenOdd_eq (n : ℕ) :
+    alonTarsiEvenOdd n = (-1) ^ (n * (n - 1) / 2) * signedLatinCount n := by
+  classical
+  unfold alonTarsiEvenOdd signedLatinCount
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun L _ => rowColSign_eq L.2
+
+/-- `L_n^e - L_n^o ≠ 0` iff `D_n ≠ 0`. -/
+theorem alonTarsiEvenOdd_ne_zero_iff (n : ℕ) : alonTarsiEvenOdd n ≠ 0 ↔ signedLatinCount n ≠ 0 := by
+  rw [alonTarsiEvenOdd_eq]
+  constructor
+  · intro h h0; exact h (by rw [h0, mul_zero])
+  · intro h; exact mul_ne_zero (pow_ne_zero _ (by norm_num)) h
+
+/-- **Corollary 1.2** in the form `L_26^e - L_26^o ≠ 0`: the Alon–Tarsi conjecture holds for `n = 26`. -/
+theorem alonTarsiEvenOdd_26_ne_zero : alonTarsiEvenOdd 26 ≠ 0 :=
+  (alonTarsiEvenOdd_ne_zero_iff 26).2 alonTarsi_26.1
+
+
+end AlonTarsiOrders
+
+end
+/- End AlonTarsiOrders.Janssen -/
+/-
+Nils Juenemann, Alon–Tarsi results for order p + 3. Adapted from:
+https://github.com/totallyunknown/latin-squares-lean/tree/alon-tarsi-26-v1
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+-/
+
+namespace Mode5AlonTarsi
+
+open AlonTarsiOrders
+
+theorem sign_count_ten_ne_zero : alonTarsiEvenOdd 10 ≠ 0 := by
+  letI : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
+  apply (alonTarsiEvenOdd_ne_zero_iff 10).mpr
+  have hK : 4 * kurepaSum 6 7 ≠ 5 := by decide +kernel
+  exact (alonTarsi_add_three_uncond 7 (by decide) (n := 10) rfl hK).2.2.2.1
+
+
+open LatinSquare in
+private noncomputable def rowsEquiv (n : ℕ) :
+    {L : Fin n → Fin n → Fin n // IsLatin L} ≃
+      {r : Fin n → Equiv.Perm (Fin n) //
+        ∀ j : Fin n, Function.Bijective (fun i : Fin n => r i j)} where
+  toFun L := ⟨(fun i => Equiv.ofBijective (L.1 i) (L.2.row_bij rfl i)), L.2.col_bij rfl⟩
+  invFun r := ⟨fun i j => r.1 i j, ⟨fun i => (r.1 i).injective, fun j => (r.2 j).injective⟩⟩
+  left_inv L := Subtype.ext rfl
+  right_inv r := Subtype.ext (funext fun i => Equiv.ext fun _ => rfl)
+
+theorem locked_sum_eq_sign_count (n : ℕ) :
+    AlonTarsiLatinDag.Specs.alonTarsiSum n = alonTarsiEvenOdd n := by
+  classical
+  unfold AlonTarsiLatinDag.Specs.alonTarsiSum alonTarsiEvenOdd
+  let p (r : Fin n → Equiv.Perm (Fin n)) :=
+    ∀ j : Fin n, Function.Bijective (fun i : Fin n => r i j)
+  let term (r : Fin n → Equiv.Perm (Fin n)) : ℤ :=
+    if h : p r then
+      (∏ i : Fin n, (Equiv.Perm.sign (r i) : ℤ)) *
+        ∏ j : Fin n, (Equiv.Perm.sign (Equiv.ofBijective _ (h j)) : ℤ)
+    else 0
+  change (∑ r, term r) = _
+  calc
+    _ = ∑ r ∈ Finset.univ.filter p, term r := by
+      rw [Finset.sum_filter]
+      refine Finset.sum_congr rfl (fun r _ => ?_)
+      by_cases h : p r
+      · have hp : ∀ j : Fin n, Function.Bijective (fun i : Fin n => r i j) := h
+        rw [if_pos hp]
+      · simp only [ite_self, term, dite_eq_right h]
+    _ = ∑ r : {r // p r}, term r.val := Finset.sum_subtype _ (by simp) _
+    _ = _ := by
+      symm
+      apply Fintype.sum_equiv (rowsEquiv n)
+      intro L
+      change _ = term ((fun i => Equiv.ofBijective (L.1 i) (L.2.row_bij rfl i)))
+      have h : p ((fun i => Equiv.ofBijective (L.1 i) (L.2.row_bij rfl i))) := L.2.col_bij rfl
+      simp only [term, dite_eq_left h]
+      rfl
+
+theorem order_ten_ne_zero : AlonTarsiLatinDag.Specs.alonTarsiSum 10 ≠ 0 := by
+  rw [locked_sum_eq_sign_count]
+  exact sign_count_ten_ne_zero
+
+end Mode5AlonTarsi
+
+#print axioms Mode5AlonTarsi.order_ten_ne_zero
+
+namespace SharpBounds
+
+private theorem prior_prefix_six : AlonTarsiEvenVerifiedPrefixBound (6 : ℝ) := by
+  refine ⟨by norm_num, ?_⟩
+  intro m hm hbound
+  change AlonTarsiLatinDag.Specs.alonTarsiSum (2 * m) ≠ 0
+  have hm₆ : m ≤ 6 := by exact_mod_cast hbound
+  by_cases hm₄ : m ≤ 4
+  · exact prior_prefix_four.2 m hm (by exact_mod_cast hm₄)
+  have cases : m = 5 ∨ m = 6 := by omega
+  rcases cases with rfl | rfl
+  · exact Mode5AlonTarsi.order_ten_ne_zero
+  · exact Mode5AlonTarsi.drisko_order_twelve
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.prior_prefix_six
+
+namespace Mode5AlonTarsi
+
+theorem order_14_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 14 ≠ 0 := by
+  rw [sum_eq_delta]
+  intro hz
+  have h := AlonTarsi.Proofs.drisko_1997_proved 13 (by norm_num) (by decide)
+  rw [show (13 : ℕ) + 1 = 14 by decide, hz] at h
+  norm_num [Int.ModEq] at h
+
+theorem order_16_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 16 ≠ 0 := by
+  rw [locked_sum_eq_sign_count]
+  letI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  apply (AlonTarsiOrders.alonTarsiEvenOdd_ne_zero_iff 16).mpr
+  have hK : 4 * AlonTarsiOrders.kurepaSum 6 13 ≠ 5 := by decide +kernel
+  exact (AlonTarsiOrders.alonTarsi_add_three_uncond 13 (by decide) (n := 16) rfl hK).2.2.2.1
+
+theorem order_18_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 18 ≠ 0 := by
+  rw [sum_eq_delta]
+  intro hz
+  have h := AlonTarsi.Proofs.drisko_1997_proved 17 (by norm_num) (by decide)
+  rw [show (17 : ℕ) + 1 = 18 by decide, hz] at h
+  norm_num [Int.ModEq] at h
+
+theorem order_20_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 20 ≠ 0 := by
+  rw [sum_eq_delta]
+  intro hz
+  have h := AlonTarsi.Proofs.drisko_1997_proved 19 (by norm_num) (by decide)
+  rw [show (19 : ℕ) + 1 = 20 by decide, hz] at h
+  norm_num [Int.ModEq] at h
+
+theorem order_22_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 22 ≠ 0 := by
+  rw [locked_sum_eq_sign_count]
+  letI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+  apply (AlonTarsiOrders.alonTarsiEvenOdd_ne_zero_iff 22).mpr
+  have hK : 4 * AlonTarsiOrders.kurepaSum 6 19 ≠ 5 := by decide +kernel
+  exact (AlonTarsiOrders.alonTarsi_add_three_uncond 19 (by decide) (n := 22) rfl hK).2.2.2.1
+
+theorem order_24_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 24 ≠ 0 := by
+  rw [sum_eq_delta]
+  intro hz
+  have h := AlonTarsi.Proofs.drisko_1997_proved 23 (by norm_num) (by decide)
+  rw [show (23 : ℕ) + 1 = 24 by decide, hz] at h
+  norm_num [Int.ModEq] at h
+
+theorem order_26_nonzero : AlonTarsiLatinDag.Specs.alonTarsiSum 26 ≠ 0 := by
+  rw [locked_sum_eq_sign_count]
+  exact AlonTarsiOrders.alonTarsiEvenOdd_26_ne_zero
+
+end Mode5AlonTarsi
+
+namespace SharpBounds
+
+theorem target_bound : AlonTarsiEvenVerifiedPrefixBound (13 : ℝ) := by
+  refine ⟨by norm_num, ?_⟩
+  intro m hm hbound
+  change AlonTarsiLatinDag.Specs.alonTarsiSum (2 * m) ≠ 0
+  have hmax : m ≤ 13 := by exact_mod_cast hbound
+  by_cases hsmall : m ≤ 6
+  · exact prior_prefix_six.2 m hm (by exact_mod_cast hsmall)
+  interval_cases m
+  · exact Mode5AlonTarsi.order_14_nonzero
+  · exact Mode5AlonTarsi.order_16_nonzero
+  · exact Mode5AlonTarsi.order_18_nonzero
+  · exact Mode5AlonTarsi.order_20_nonzero
+  · exact Mode5AlonTarsi.order_22_nonzero
+  · exact Mode5AlonTarsi.order_24_nonzero
+  · exact Mode5AlonTarsi.order_26_nonzero
+
+end SharpBounds
+
 #print axioms SharpBounds.target_bound

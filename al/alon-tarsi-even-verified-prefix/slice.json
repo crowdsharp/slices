@@ -3,15 +3,15 @@
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
-  "offsite_author": "Arthur A. Drisko (theorem); paper_alon-tarsi-1992-congruences v1.60 contributors (Lean proof)",
-  "offsite_source": "https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60/lean",
+  "offsite_author": "Arthur A. Drisko, Dave Goel and contributors, and Nils Juenemann",
+  "offsite_source": "https://github.com/totallyunknown/latin-squares-lean/tree/57f595ada67e2de391d15ea9907c8fd84fba9fd3",
   "reference_url": "",
-  "value_exact": "4",
-  "value_display": "4",
-  "notes": "Ports the published formal Drisko congruence and matches the locked row-permutation sign sum. The new cases are orders 6 and 8 using primes 5 and 7.",
+  "value_exact": "13",
+  "value_display": "13 (all even orders through 26)",
+  "notes": "Extends accepted prefix 6 through m=13. Uses Drisko congruences formalized by Dave Goel and contributors at orders 14, 18, 20 and 24, and the Apache-2.0 factorial-sum route by Nils Juenemann at orders 16, 22 and 26. Retains the upstream source notices and licenses. The exact SharpBounds.target_bound passed Lean v4.36.0 at trust=0 using only the standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2d65e7f599f0d67a4772180392d21f88db6405c49c735a5e4d51a445211d912b",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "0a5f6a251a5173d0f91beadd2d0c04c47de7b80288e4fe4f2dbbbb5b9cd22ca5",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 13.0
 }
