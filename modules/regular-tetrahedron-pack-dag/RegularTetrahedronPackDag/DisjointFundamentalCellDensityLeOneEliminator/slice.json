@@ -1,0 +1,16 @@
+{
+  "slug": "mod-regular-tetrahedron-pack-dag-disjoint-fundamental-cell-density-le-one-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "445 LOC",
+  "value_display": "445 LOC (v4.36.0)",
+  "notes": "Exact locked density-one bound. The standard simplex contains at least one sixth unit volume by the six permuted ordered chambers. Contracting toward each barycenter gives positive barycentric weights, so the specified separating planes strictly separate the contracted tetrahedra from each other and all distinct lattice translates. The explicit floor fundamental domain and Mathlib IsAddFundamentalDomain bound the disjoint union by the lattice determinant. Letting the contraction factor approach one yields the claim. Uses the locked CrowdSharp Specs and Mathlib Haar and determinant lemmas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "96b894fc3a8a4cf59cd5fdc8169c05da1e641b78ffaa361523981fb2daa129da",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
