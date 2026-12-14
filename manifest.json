@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T20:51:53Z",
-  "manifest_sha256": "62b86f165939ada39e54375334dc95247d94f383e16b345534927a2f59699090",
-  "slice_count": 24240,
+  "generated_at": "2026-12-14T21:05:50Z",
+  "manifest_sha256": "81499ac13cf384c2903375a69c4db30fff046573b70414541ad0bbc171b17ac2",
+  "slice_count": 24241,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484804,6 +484804,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "A finite positive log series bounds log(1+sqrt(2)) below, then a rational upper bracket for sqrt(2) proves the exact proposed bound."
+    },
+    "kaplansky-char0-zero-divisor-min-support-product": {
+      "rel_dir": "ka/kaplansky-char0-zero-divisor-min-support-product",
+      "sha256": "08b6279ce7c3bf220b7c1c263a87adbf206062efd7f09eefa5fbd6f102a4ca92",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12 (coefficient-sign exclusion of 3 by 3)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 325,
+      "source_kb": 19.18,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Lean v4.36.0 Lake build at trust zero, standard axioms only. Reuses the existing support-nine orbit argument. New coefficient-sign analysis excludes 3 by 3, so every nonzero zero-divisor pair has support product at least 12."
     }
   },
   "summit_slices": {
