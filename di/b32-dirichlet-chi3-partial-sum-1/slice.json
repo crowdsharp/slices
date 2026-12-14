@@ -1,0 +1,17 @@
+{
+  "slug": "b32-dirichlet-chi3-partial-sum-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1 (exact)",
+  "notes": "The character is the first difference of a periodic indicator taking only 0 and 1. Every interval sum is the difference of its endpoint indicator values.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "65559c8ca686d5b3617058dfe4e91e662e733721cbd777554a7847bdd0948d96",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}
