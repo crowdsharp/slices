@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mahler-volume-product-dag-dim-one-interval-exact-four-mahler-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "88 LOC",
+  "value_display": "88 LOC (v4.36.0)",
+  "notes": "Classifies the compact centrally symmetric convex body using the maximum of its single coordinate. The polar is the reciprocal-radius interval, and the Lebesgue volume product is exactly four. Verified against the locked export with Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "40fca82a3f6209e28d076ce42125ae3894416c8fd86ace5dd9925a60204ff76c",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
