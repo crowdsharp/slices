@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gallai-path-decomp-dag-lovasz-linear-path-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4824 LOC",
+  "value_display": "4824 LOC (v4.36.0)",
+  "notes": "Uses Idris Ali Shaik, gallai-two-exception at 5f4130a2e14b836cfaa86cad6ae59beb9768b9ea, with full Apache-2.0 text and modifications noted. New strong induction attaches a pendant at each even-degree vertex: one more vertex and one fewer even vertex preserve the (vertices + evens)/2 budget. Return across the pendant preserves the path count. The adapter proves the exact unique edge slot lock. https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a46d92f4b58d248325e8d601c2200f281f306bc09e5017dcc010da6a1ba496d8",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

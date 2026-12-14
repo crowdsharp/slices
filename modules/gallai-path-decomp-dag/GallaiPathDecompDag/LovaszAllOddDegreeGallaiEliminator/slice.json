@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gallai-path-decomp-dag-lovasz-all-odd-degree-gallai-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3410 LOC",
+  "value_display": "3410 LOC (v4.36.0)",
+  "notes": "Attributed Apache-2.0 port of Idris Ali Shaik (gallai-two-exception at 5f4130a2e14b836cfaa86cad6ae59beb9768b9ea). Locally replayed 44 modules on Lean v4.36.0 and proved the exact locked unique-edge-ticket adapter. The upstream floor(n/2) budget implies the module budget (n+1)/2. Source and license are preserved in the submitted file.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "34de4e6df47baa33cca163dbe2c7af5d950a3578e1b5ff163be35a07e516e30c",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
