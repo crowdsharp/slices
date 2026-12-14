@@ -1,17 +1,17 @@
 {
   "slug": "euler-mascheroni-gamma-width",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "3/1000000000000000000",
-  "value_display": "3e-18",
-  "notes": "Tightened the accepted accelerated Euler squeeze by certifying the harmonic blocks at scale 10^23 and using the shared rational logarithm enclosure.",
+  "value_exact": "2263/5000000000000000000000000",
+  "value_display": "4.526e-22",
+  "notes": "Euler gamma enclosure from 65,536 rounded harmonic terms and the accepted accelerated squeeze, adapted from ChubbyChaCha record 47191. Lean 4.36.0 --trust=0 and standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "572b3e6ee170258ba7ab1fe0ba35b63fc314d934afd425b529d1334cd24c5f06",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "1dbd7a676305567100f08d5469b34c17354aac9408ba622ceccb2d32c6911954",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 3e-18
+  "value_float": 4.526e-22
 }
