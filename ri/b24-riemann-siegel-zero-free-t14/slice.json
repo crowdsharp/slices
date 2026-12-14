@@ -1,0 +1,17 @@
+{
+  "slug": "b24-riemann-siegel-zero-free-t14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Thomas Lince and zeta-lab contributors",
+  "offsite_source": "zeta-lab, via the RSBounds compatibility port",
+  "reference_url": "https://github.com/teal-sea/zeta-lab",
+  "value_exact": "1413/100",
+  "value_display": "14.13",
+  "notes": "A folded argument-principle count through height 20 gives at most one root with multiplicity, using seven certified rational boxes for the top leg. The certified first-zero bracket (14.13, 14.14) rules out every lower positive root. The low-height estimate extends to the real axis by continuity, and conjugation covers negative ordinates. Standalone Lean 4.36.0, trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3e615839bcffd4c06b13c816ba30e0c092cd6fd52b1b3fb017d638e7e963550f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 14.13
+}
