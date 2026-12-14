@@ -1,0 +1,16 @@
+{
+  "slug": "mod-moser-worm-cover-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12417 LOC",
+  "value_display": "12417 LOC (v4.36.0)",
+  "notes": "Exact locked ApexClosure on Lean 4.36.0 at trust zero, including the named target predicate and a definitional equality check. Reuses Toru Tanaka (truth-mines), MIT, moser-worm-direct-cover commit 8c9f6fe9a80e06eeeb2981d685cf5ade3fc1513c, for the mirror-symmetric kite and 3367 pure-kernel certificate leaves. The new arclength and orientation-preserving coordinate adapters prove the CrowdSharp polygonal-worm formulation. Certified area 6586486847528767067/25548294529600000000 < 13/50.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9102ec45820359c653dd2531537998e12471c809d8dcd756cdf657da653e3eda",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
