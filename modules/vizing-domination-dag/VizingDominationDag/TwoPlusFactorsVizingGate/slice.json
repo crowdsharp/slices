@@ -6,11 +6,11 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "9 LOC",
-  "value_display": "9 LOC (v4.36.0)",
-  "notes": "Splits the locked product inequality at domination lower bound one and applies the supplied theorem for the remaining regime.",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Partitions the revised exact specification by kG <= 1 or kH <= 1 and supplies the four explicit graph hypotheses to the complementary branch.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bea12d0c927ad646a0d8cf8d31440c865425ed2cdb978f8cb2f7e951fbbc54b9",
-  "recorded_date": "2026-12-13",
+  "proof_sha256": "5e97793a56f66425232b8caba8235c4f2848a56f36042064cd4da892b3a88c53",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper"
 }
