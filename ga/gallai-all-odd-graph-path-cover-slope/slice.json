@@ -1,0 +1,17 @@
+{
+  "slug": "gallai-all-odd-graph-path-cover-slope",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Idris Ali Shaik",
+  "offsite_source": "https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea",
+  "reference_url": "",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Attributed Apache-2.0 port of Idris Ali Shaik and his Lovász endpoint-count proof. Standalone Lean 4.36.0 port and a new adapter from Mathlib walks to the exact locked dependent unique edge tickets. The n/2 integer bound implies the sharp real slope 1/2. Copyright and license included in the proof. Source: https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb168f0bb739a7066c30c48a7400fe1ed9d0787b07b5414feaf335d0e2d53c33",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
