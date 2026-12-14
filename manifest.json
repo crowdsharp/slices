@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T03:55:44Z",
-  "manifest_sha256": "5e80a18a247570b678631ff04fb8ac623520bc047f1db6b39c6922b228cd7d1b",
-  "slice_count": 24226,
+  "generated_at": "2026-12-14T04:12:32Z",
+  "manifest_sha256": "4374e269eaceccf5b4b83bb921d9e01f88756041fb22364ac51fbd656cd0ffcf",
+  "slice_count": 24227,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484524,6 +484524,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Guth–Katz n/log n bound using Ali Uyar's Apache-2.0 Lean proof from Left to Solve PR #39219 (git blob ad49b8f1305b619e8daf76ace378be4a915ba866), preserving Mario Ullrich and OMA credits. New adaptation removes FormalConjectures imports and proves the exact squared-distance lock for every n >= 3. Lean v4.36.0 trust zero, standard axioms only."
+    },
+    "b24-riemann-siegel-zero-free-t14": {
+      "rel_dir": "ri/b24-riemann-siegel-zero-free-t14",
+      "sha256": "3e615839bcffd4c06b13c816ba30e0c092cd6fd52b1b3fb017d638e7e963550f",
+      "value_exact": "1413/100",
+      "value_float": 14.13,
+      "value_display": "14.13",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 13848,
+      "source_kb": 667.89,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "A folded argument-principle count through height 20 gives at most one root with multiplicity, using seven certified rational boxes for the top leg. The certified first-zero bracket (14.13, 14.14) rules out every lower positive root. The low-height estimate extends to the real axis by continuity, and conjugation covers negative ordinates. Standalone Lean 4.36.0, trust zero."
     }
   },
   "summit_slices": {
