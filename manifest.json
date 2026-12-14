@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T09:28:47Z",
-  "manifest_sha256": "63b3e8ac9f6cbede88a22e47769bb8ad04950c17edcced320bbfa71956d6d44a",
+  "generated_at": "2026-12-14T11:07:57Z",
+  "manifest_sha256": "3fb2c9adad3df38bdba9851236572c2193b4f566b5bfe1c4113361e1691b1730",
   "slice_count": 24232,
   "summit_slice_count": 4,
   "slices": {
@@ -247,23 +247,23 @@
     },
     "alon-tarsi-even-verified-prefix": {
       "rel_dir": "al/alon-tarsi-even-verified-prefix",
-      "sha256": "6fb85f646263b9b596b7cc06506273cc5724e87cb0b17780413d85ecd1262dd8",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "sha256": "0a5f6a251a5173d0f91beadd2d0c04c47de7b80288e4fe4f2dbbbb5b9cd22ca5",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13 (all even orders through 26)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 28997,
-      "source_kb": 1430.19,
+      "line_count": 29069,
+      "source_kb": 1433.16,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Extends CrowdSharp record 56581 through m=6. At order 10, ports the Apache-2.0 Lean proof by Nils Juenemann from latin-squares-lean tag alon-tarsi-26-v1 and identifies its signed count with the locked sum. At order 12, uses Drisko at p=11. Includes the original attribution and license. Verified with lake build SharpBoundsTarget on Lean 4.36.0 at trust zero."
+      "notes": "Extends accepted prefix 6 through m=13. Uses Drisko congruences formalized by Dave Goel and contributors at orders 14, 18, 20 and 24, and the Apache-2.0 factorial-sum route by Nils Juenemann at orders 16, 22 and 26. Retains the upstream source notices and licenses. The exact SharpBounds.target_bound passed Lean v4.36.0 at trust=0 using only the standard axioms."
     },
     "anning-erdos-triangle-345-integer-locus-cap": {
       "rel_dir": "an/anning-erdos-triangle-345-integer-locus-cap",
