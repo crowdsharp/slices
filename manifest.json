@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T12:39:42Z",
-  "manifest_sha256": "afec75f1343959896879a1985dc7f9af3652d467cbee84bc7b80b7024e88fccf",
-  "slice_count": 24237,
+  "generated_at": "2026-12-14T12:49:18Z",
+  "manifest_sha256": "8247aa94d384ce7ad5949551fe09915b3af5041a2a762437a87c53e73b643ccb",
+  "slice_count": 24239,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484744,6 +484744,46 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "The character is the first difference of a periodic indicator taking only 0 and 1. Every interval sum is the difference of its endpoint indicator values."
+    },
+    "b38-dirichlet-l1-chi5-golden-unit-lower": {
+      "rel_dir": "di/b38-dirichlet-l1-chi5-golden-unit-lower",
+      "sha256": "71b152e32e0f2957dad33690da1b1cd7e3c322bc97a71f0888d05c10f4db50aa",
+      "value_exact": "4304089409/10000000000",
+      "value_float": 0.4304089409,
+      "value_display": "0.4304089409",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 51,
+      "source_kb": 5.84,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "The positive root is (1+sqrt(5))/2. A finite positive log series at a rational lower argument and an upper bracket for sqrt(5) prove the exact rational lower bound."
+    },
+    "b38-dirichlet-l1-chi7-imaginary-lower": {
+      "rel_dir": "di/b38-dirichlet-l1-chi7-imaginary-lower",
+      "sha256": "3daea0dd9bdc61d865ef4749550277cfe50a310e6c23e24956770c46534f24bd",
+      "value_exact": "11874104117/10000000000",
+      "value_float": 1.1874104117,
+      "value_display": "1.1874104117",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 33,
+      "source_kb": 4.74,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "A rational upper bracket for the positive root of seven and Mathlib Real.pi_gt_d20 give the exact proposed lower bound."
     }
   },
   "summit_slices": {
