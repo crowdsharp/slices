@@ -1,17 +1,17 @@
 {
   "slug": "borsuk-dim4-partition-pieces-cap",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
+  "offsite_author": "Eonwoo Yoo",
+  "offsite_source": "https://github.com/yooeonwoo/borsuk-4d-nine-parts-lean/tree/7465c305ad7d1ace06bba5dc05461647d19d9a38",
   "reference_url": "",
-  "value_exact": "24",
-  "value_display": "24",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "9",
+  "value_display": "9 (Lassak 1982, Yoo Lean port)",
+  "notes": "Ports the Apache-2.0 Lean formalization by Eonwoo Yoo of the 1982 Lassak nine-piece cover and adds the exact CrowdSharp coordinate adapter. The theorem produces a nonnegative common radius r < 1. Locally built under Lean 4.36.0 with --trust=0 and standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0564986c476b8e53e097779f59e50042ef80d1c563499a06744bdeff4a3b3262",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "b39f0c1b526a11c07918588830c6dd49a9690ce8b4c5e60c2d184f2bb0696a12",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 24.0
+  "value_float": 9.0
 }
