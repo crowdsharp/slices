@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T06:16:45Z",
-  "manifest_sha256": "ced8ddbff01bd8955a9e88786db955fdd9be51e6db07b4e5188484666c19a6ab",
+  "generated_at": "2026-12-14T06:22:20Z",
+  "manifest_sha256": "a0597bb597f47c7ee5055c8a5c489cafe006f540733926dee96e4441c3774e5a",
   "slice_count": 24230,
   "summit_slice_count": 4,
   "slices": {
@@ -315327,23 +315327,23 @@
     },
     "fermat-squarefree-wieferich-exclusion-bound": {
       "rel_dir": "fe/fermat-squarefree-wieferich-exclusion-bound",
-      "sha256": "5e41f7d3fc76bafca7cdd15d0ac98bdca1fab8202e9849f5d1acd1422694c7ad",
-      "value_exact": "1048576",
-      "value_float": 1048576.0,
-      "value_display": "1048576",
+      "sha256": "acef3d3dfa024d00dfa1b3bd58bb3b925592d32241a953356b1a763cb89846f4",
+      "value_exact": "4194304",
+      "value_float": 4194304.0,
+      "value_display": "4,194,304",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 294,
-      "source_kb": 15.89,
+      "line_count": 780,
+      "source_kb": 35.95,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-12",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "All Fermat indices. Reuses albenweeks's modular order and Wieferich reduction from CrowdSharp record 47570. Handles F0 through F4 by primality and checks only p congruent to 1 mod 64 in kernel-reduced modular exponentiation blocks. All standard axioms."
+      "notes": "Extends ChubbyChaCha's modular reduction and certified prefix (record 49954) from 2^20 through 2^22. Every possible p=64k+1 with 1 <= k <= 65535 is excluded by kernel-checked base-2 Wieferich residue tests. Small Fermat numbers use prime certificates."
     },
     "fibonacci-prime-indices-le100-count": {
       "rel_dir": "fi/fibonacci-prime-indices-le100-count",
