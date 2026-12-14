@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T05:27:42Z",
-  "manifest_sha256": "140d16f50894a3ca9ee807aff6fcd1f135c37fc15f454d2988c943f684eca350",
-  "slice_count": 24229,
+  "generated_at": "2026-12-14T05:33:03Z",
+  "manifest_sha256": "21c3a7cbe03ea5689f91fb72f24941e4e7c1d0669baf6ce3405348cf5bf1573f",
+  "slice_count": 24230,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484584,6 +484584,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Seven certified rational horizontal boxes at height 20 and a folded argument-principle estimate give fewer than two zeros counted with multiplicity. The earlier critical-line sign certificate supplies one, so every finite set from the exact locked strip has cardinal at most one. Standalone Lean 4.36.0 at trust zero."
+    },
+    "pi-upper-rosser-schoenfeld": {
+      "rel_dir": "pi/pi-upper-rosser-schoenfeld",
+      "sha256": "50a36e77f245b4fd6e775d4ff7c5e3e7ff3df6c79674c15e5601e46a7e3fa401",
+      "value_exact": "1255059/1000000",
+      "value_float": 1.255059,
+      "value_display": "1.255059",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1058,
+      "source_kb": 288.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Unconditional exact all-real-x bound. The period-30 Chebyshev factorial identity yields psi(n) <= 1.1064*n + 11*sqrt(n), and explicit Abel summation bounds pi(floor x) above one million. Below one million, the kernel verifies an OR of structural divisor bitmasks, exact survivor counts in contiguous blocks, and rational logarithm upper bounds. Only the three standard axioms on Lean 4.36.0 at trust zero."
     }
   },
   "summit_slices": {
