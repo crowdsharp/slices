@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T03:10:12Z",
-  "manifest_sha256": "7fcaca1871f83a23943ae1d496251d6ef35ac1e7b8b59db4ae50912fb1b9f62f",
-  "slice_count": 24223,
+  "generated_at": "2026-12-14T03:15:22Z",
+  "manifest_sha256": "a31a6cfb709bb315fc34f32be4196e7e8ffe2a6aca8c7418d50eda4de12db710",
+  "slice_count": 24224,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484464,6 +484464,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Attributed Apache-2.0 port of Idris Ali Shaik and his Lovász endpoint-count proof. Standalone Lean 4.36.0 port and a new adapter from Mathlib walks to the exact locked dependent unique edge tickets. The n/2 integer bound implies the sharp real slope 1/2. Copyright and license included in the proof. Source: https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea"
+    },
+    "b24-riemann-siegel-first-zero-14134": {
+      "rel_dir": "ri/b24-riemann-siegel-first-zero-14134",
+      "sha256": "28807d343766d6f40b9c83e9735ce933ea5c22f158b4a35fb9dcba5f16a78cfd",
+      "value_exact": "1/100000000",
+      "value_float": 1e-08,
+      "value_display": "1e-8 (existential rational enclosure)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 3576,
+      "source_kb": 174.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Kernel-checked Euler-Maclaurin and complex interval certificates from zeta-lab give a critical-line zero strictly between 14.13 and 14.14. The exact lock asks for existential rational endpoints around that zero. Rational density gives the stated width 1/100000000. Lean 4.36 port, trust zero and only the standard three axioms."
     }
   },
   "summit_slices": {
