@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-13T23:57:38Z",
-  "manifest_sha256": "88209e39c80b427102979c4a892eb01cff28a41e87369a486465cde49e1bca08",
-  "slice_count": 24217,
+  "generated_at": "2026-12-14T01:32:23Z",
+  "manifest_sha256": "1840b232906071a73c6c027c544844815a0a0361550b6f5ba9f7d172c8c62395",
+  "slice_count": 24220,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -322007,23 +322007,23 @@
     },
     "seymour-second-neighborhood-csy-ratio": {
       "rel_dir": "se/seymour-second-neighborhood-csy-ratio",
-      "sha256": "7908593a795e4c3a5954810a7a924ee929d0c85f2af68b21508ecb4f1f1a71db",
-      "value_exact": "65729810613837599/100000000000000000",
-      "value_float": 0.657298106138376,
-      "value_display": "0.65730",
+      "sha256": "07000ba57660092485b0d387cc7310a672fd305b6b3c4f5841e92ee279b4e926",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 37,
-      "source_kb": 4.88,
+      "line_count": 5228,
+      "source_kb": 210.99,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 65729810613837599/100000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "The locked numerical bound holds at 1. The same file also proves the full second-neighborhood inequality for every nonempty finite oriented graph, adapting the Apache-licensed OpenAI Math proof at 4eaee87548250b2682affda7d05d947c05554bae. Independently verified on Lean 4.36.0 with standard axioms."
     },
     "shamir-2of3-secrecy-leakage": {
       "rel_dir": "sh/shamir-2of3-secrecy-leakage",
@@ -484344,6 +484344,66 @@
       "recorded_date": "2026-12-13",
       "git_commit": "",
       "notes": "The exported theorem certifies the exact arithmetic predicate on the catalog parameter."
+    },
+    "bridgeless-universal-nowhere-zero-flow-k": {
+      "rel_dir": "br/bridgeless-universal-nowhere-zero-flow-k",
+      "sha256": "6177dfc70bf433630e5f611785e30e8defc6fc701b2f1ef9e80f628b96a26380",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 14107,
+      "source_kb": 561.52,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Seymour six-flow theorem, formalized by IIIS Lean following Matt DeVos and Kathryn Nurse (arXiv:2307.04768). Ported to Lean 4.36.0, extended by a connected-component adapter, CRT, and a residual-path lift to integer flows. Verified standalone at trust=0, standard axioms only."
+    },
+    "tme-totient-sum-error": {
+      "rel_dir": "tm/tme-totient-sum-error",
+      "sha256": "0ac16d4dc3662b918c360746124337d8f1f4a3e3598b751c0ceba5f205970b0d",
+      "value_exact": "61/125",
+      "value_float": 0.488,
+      "value_display": "0.488 (61/125)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4622,
+      "source_kb": 564.25,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "The unchanged predicate holds with coefficient 61/125 for every real x >= 3. The Möbius floor estimate and the harmonic saving from omitting multiples of four cover x >= 32768. A trust-zero structural totient verifier checks every earlier floor interval using rational bounds for pi and log 2."
+    },
+    "b22-weird-number-density-lower": {
+      "rel_dir": "we/b22-weird-number-density-lower",
+      "sha256": "392b29df7237a15ecf0aaef7ee214bcbb2d8ffb76bc92555bf40b0e11b5c411b",
+      "value_exact": "67/100000",
+      "value_float": 0.00067,
+      "value_display": "0.00067 (67/100000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 592,
+      "source_kb": 30.56,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Sharpens my accepted 17/100000. In the exceptional-multiplier double count, contributing divisors must be coprime to 30. Split by quotient and the eight coprime residues mod 30; the resulting reciprocal-square tail is at most 8/(900*99). Retain the exact 3/50 totient factor and inject good multipliers by m -> 70m. The coefficient holds above the explicit threshold 1000000*3000!."
     }
   },
   "summit_slices": {

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brocard-ramanujan-dag-half-shift-coprime-split-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37 LOC",
+  "value_display": "37 LOC (v4.36.0)",
+  "notes": "Since 4! divides n!, the square is odd and m ≥ 5. Consecutive half shifts are coprime. Expanding (2u+1)^2 with u=(m−1)/2 gives the exact factorial identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4f775612b0ecedabccd63e0016e808cffb47e6cb1f78e5db2af1d8101f871bbe",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

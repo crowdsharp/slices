@@ -1,0 +1,16 @@
+{
+  "slug": "mod-landau-n2-plus-1-dag-mod10-quadratic-prime-tail-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Use the locked finite-prefix hypothesis for N at most 100,000, and the restricted tail witness at larger N. Its size and primality are precisely the required conclusion.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c62810f6b207adfd3741de16da30ca4df3b9e325fc5781ccc06a22adcf68fb3e",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

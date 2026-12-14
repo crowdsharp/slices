@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wolstenholme-primes-dag-half-binomial-third-wolstenholme-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Pascal's identity and symmetry give choose(2p,p)=2·choose(2p−1,p−1). Subtracting two leaves twice the assumed multiple of p⁴.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fccfb7433d1619bd51b7ac8b1374d13c2c40fc99d841340e525eee1bc10bc792",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

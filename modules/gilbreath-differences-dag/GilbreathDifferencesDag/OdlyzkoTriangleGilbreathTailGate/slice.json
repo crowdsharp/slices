@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbreath-differences-dag-odlyzko-triangle-gilbreath-tail-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Use the certified first ten rows. For a later row, repeatedly apply the supplied zero-or-two tail propagation lemma from the frontier witness, shrinking its certified tail by one at each step.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "85d964939a46c6c6337711bd3c3b0ac76d6cb9370570500b0226089acfe086cc",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

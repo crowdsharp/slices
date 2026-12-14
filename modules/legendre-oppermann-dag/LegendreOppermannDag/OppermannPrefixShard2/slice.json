@@ -1,0 +1,16 @@
+{
+  "slug": "mod-legendre-oppermann-dag-oppermann-prefix-shard2",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "821 LOC",
+  "value_display": "821 LOC (v4.36.0)",
+  "notes": "Extend the finite Oppermann procedure to indices 501–1,000. Each witness and both strict endpoint inequalities are independently checked in blocks of eight indices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a3d398cac25866b3a2b6f91621ea6649848b439172f2c72bce734a01d7eb29ea",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

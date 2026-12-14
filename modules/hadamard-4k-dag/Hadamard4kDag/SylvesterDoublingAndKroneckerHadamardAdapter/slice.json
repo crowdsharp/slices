@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadamard-4k-dag-sylvester-doubling-and-kronecker-hadamard-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Use the order-two Sylvester seed and identify Fin (2*n) with Fin 2 × Fin n. Each row dot product of the tensor matrix factors into the two original dot products, giving orthogonality and the correct diagonal value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d662a2913799d441433eff271a6e58756b0fac1f366f9c7f7d9268ce4e5c5706",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

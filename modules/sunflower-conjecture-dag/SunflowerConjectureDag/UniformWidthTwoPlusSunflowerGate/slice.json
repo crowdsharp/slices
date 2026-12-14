@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sunflower-conjecture-dag-uniform-width-two-plus-sunflower-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Use the frontier's constant C≥r. At width one the cardinality exceeds r−1, so the singleton witness applies. All greater widths use the supplied frontier.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "af02988a1aef9766b67fe6d7dd5f566f77fc0fc975de6502e463150540f466b6",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

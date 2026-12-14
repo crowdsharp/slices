@@ -1,17 +1,17 @@
 {
   "slug": "seymour-second-neighborhood-csy-ratio",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "65729810613837599/100000000000000000",
-  "value_display": "0.65730",
-  "notes": "Proved the locked predicate at 65729810613837599/100000000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The locked numerical bound holds at 1. The same file also proves the full second-neighborhood inequality for every nonempty finite oriented graph, adapting the Apache-licensed OpenAI Math proof at 4eaee87548250b2682affda7d05d947c05554bae. Independently verified on Lean 4.36.0 with standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "38ffa402cdf16a87026552106a3c76e215bb698b4e992bbfcbf8fe366da6ce18",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "67a184065e9195a1a39d324f3f45ef3f1262012d25789ed0a32bae4743e322af",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.657298106138376
+  "value_float": 1.0
 }

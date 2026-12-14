@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wolstenholme-primes-dag-small-primes-non-wolstenholme-quartic-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Rule out composite candidates and kernel-check the quartic divisibility test for each prime through 19. Rewrite the central binomial coefficient using the descending factorial to keep evaluation small.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "47b4c42e7669e5663cfb12fa94028109d05bb281f60dbff615bcec3cf226d0af",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

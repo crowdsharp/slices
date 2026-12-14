@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadwiger-nelson-six-dag-rational-plane-two-colorable-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "153 LOC",
+  "value_display": "153 LOC (v4.36.0)",
+  "notes": "Formalizes the odd-denominator proof for the rational plane. For a rational unit edge, repeated division by 2 yields an odd common denominator and odd sum of numerators. Within each odd-denominator equivalence class, choose a representative and color by numerator-sum parity, which is independent of the common denominator.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "620142de3d950a3bf46adf2dd80408209445db8ab9851b72318dca57e137fe91",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

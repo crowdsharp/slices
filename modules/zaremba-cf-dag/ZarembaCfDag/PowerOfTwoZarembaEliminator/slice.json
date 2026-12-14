@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zaremba-cf-dag-power-of-two-zaremba-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "190 LOC",
+  "value_display": "190 LOC (v4.36.0)",
+  "notes": "Construct bounded continued-fraction words by folding. The two central blocks square the denominator or produce twice its square, as verified by the 2×2 continuant identities. Start from the small dyadic words, keep both endpoints between 2 and 4, and extract the exact Euclidean remainder chain.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b34850a69a94608be65066b4b7ba2b6b3383e130789d03b9b344f26754906356",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

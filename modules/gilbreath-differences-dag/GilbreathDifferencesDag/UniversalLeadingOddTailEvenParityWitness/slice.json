@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbreath-differences-dag-universal-leading-odd-tail-even-parity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41 LOC",
+  "value_display": "41 LOC (v4.36.0)",
+  "notes": "The zeroth prime is two and all later primes are odd. Taking absolute differences gives the initial odd leading entry and even tail. Parity then propagates inductively.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d5b9b8c65e6fb7aaf3be02f45e848a7233f46d7d01e4d53cc6f88b79f011ce1e",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

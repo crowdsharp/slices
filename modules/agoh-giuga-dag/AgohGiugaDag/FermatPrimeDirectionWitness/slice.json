@@ -1,0 +1,16 @@
+{
+  "slug": "mod-agoh-giuga-dag-fermat-prime-direction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Apply Fermat's little theorem in ZMod p to every index from 1 through p−1. The p−1 unit contributions plus one add up to zero modulo p.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "de9c2acb6f647a468201966dc6a06fe7ea6344897c6b57e28fff40d3484adc51",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

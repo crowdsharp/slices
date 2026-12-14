@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sunflower-conjecture-dag-erdos-rado-factorial-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "95 LOC",
+  "value_display": "95 LOC (v4.36.0)",
+  "notes": "Classical Erdős–Rado induction. The locked hitting-set adapter bounds the number of fibers, deletion is injective in each fiber, and reinsertion lifts a smaller sunflower. The width-one step reuses the argument from CrowdSharp module #9347.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fb31edc9446e98bbb1a889ec30a8051e1d3b77b051788876555e86c7d61a3111",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

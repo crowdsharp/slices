@@ -1,0 +1,16 @@
+{
+  "slug": "mod-perfect-euler-cuboid-dag-unique-odd-and-four-divisible-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "68 LOC",
+  "value_display": "68 LOC (v4.36.0)",
+  "notes": "The three face-diagonal equations give the modulo-16 square restrictions from CrowdSharp field note #501. Primitivity guarantees an odd edge, and each face adjoining it forces the other edge to be divisible by four.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a491fe7ab2d912182d8c02d770df9e53c9aab27bd78ec4e98a34a91c76aa2b3",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

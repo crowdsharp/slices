@@ -1,0 +1,16 @@
+{
+  "slug": "mod-singmaster-multiplicity-dag-outer-three-columns-bound-six-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "69 LOC",
+  "value_display": "69 LOC (v4.36.0)",
+  "notes": "Encode each outer occurrence by its side and its reflected column in {1,2,3}. Equal codes fix the reflected column and then the row by strict monotonicity of that fixed column. The side recovers the original column, so the encoding injects into six slots.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a27082e01491258396c0605dca9d23ea1740da76e45803bcfcb015603b687649",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

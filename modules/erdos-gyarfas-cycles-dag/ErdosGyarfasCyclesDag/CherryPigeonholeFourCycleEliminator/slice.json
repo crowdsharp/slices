@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-gyarfas-cycles-dag-cherry-pigeonhole-four-cycle-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "77 LOC",
+  "value_display": "77 LOC (v4.36.0)",
+  "notes": "Count ordered pairs of distinct neighbors over all centers. The hypothesis exceeds the number of ordered distinct endpoint pairs. Two cherries with those same endpoints have distinct centers, and looplessness makes all four vertices distinct. Use them in cyclic order to witness length four.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a53d2852b11d09f7241844c5ead3d01a16d017c4143ec0760c4d3c793274b86b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

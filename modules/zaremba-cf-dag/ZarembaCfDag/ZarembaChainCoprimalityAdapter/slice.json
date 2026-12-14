@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zaremba-cf-dag-zaremba-chain-coprimality-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Each Euclidean step preserves the gcd of consecutive entries. At the final pair one entry is 1, so the initial pair is coprime.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "98386d00c0174aaa9fd705da48e02e72667da8cc5de2262bd4324c155caa5fa8",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

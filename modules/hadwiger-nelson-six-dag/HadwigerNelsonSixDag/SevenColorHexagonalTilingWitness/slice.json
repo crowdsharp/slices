@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadwiger-nelson-six-dag-seven-color-hexagonal-tiling-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "126 LOC",
+  "value_display": "126 LOC (v4.36.0)",
+  "notes": "Explicit seven-color planar lattice construction. Centers have basis (4/5,0), (2/5,7/10), with color i+3j modulo 7. A barycentric variance bound gives squared covering radius at most 11/50; distinct centers of the same color have squared separation at least 112/25. Two- and three-term squared-distance bounds rule out monochromatic unit edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0c2325f89b59b193f368c8cc6141300ac7f0e139b5584acdf447ea4749fa522f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

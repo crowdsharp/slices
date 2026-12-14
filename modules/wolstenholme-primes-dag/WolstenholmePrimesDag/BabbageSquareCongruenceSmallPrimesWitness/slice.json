@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wolstenholme-primes-dag-babbage-square-congruence-small-primes-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Check the eleven integer candidates from 3 through 13. Composite cases contradict primality. The remaining finite binomial divisibilities reduce in the kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1bfeac71a8f6c804817f47e34dd2ac337c0caba308142fc13c58f4e39bd3dd07",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-markov-uniqueness-dag-markov-uniqueness-shard100",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "114 LOC",
+  "value_display": "114 LOC (v4.36.0)",
+  "notes": "Reuse the accepted repeated-coordinate classification. Vieta descent sends every other ordered triple to an ordered triple with smaller maximum. The seven listed triples are closed under the inverse step whenever the new maximum is at most 100. This proves the complete catalogue and hence uniqueness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df86fbb1ecd760deeb074ac5c3fe3a48d54b41ec291ce6b8378d9292087fd21c",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

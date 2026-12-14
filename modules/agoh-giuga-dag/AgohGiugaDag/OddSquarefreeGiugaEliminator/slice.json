@@ -1,0 +1,16 @@
+{
+  "slug": "mod-agoh-giuga-dag-odd-squarefree-giuga-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "107 LOC",
+  "value_display": "107 LOC (v4.36.0)",
+  "notes": "Adapts the prime-divisor criterion from the verified Giuga shard #9359. A square prime divisor forces n/p ≡ 0 (mod p), and an even n ≥ 4 has a prime divisor of n/2, which contradicts either the parity of n−1 or the residue condition at 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8e416db6efcc88d949e95aacd2ac0b3825cd9e28470f58aea2606852c91a912e",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

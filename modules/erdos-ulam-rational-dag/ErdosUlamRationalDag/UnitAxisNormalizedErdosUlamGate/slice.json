@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ulam-rational-dag-unit-axis-normalized-erdos-ulam-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "91 LOC",
+  "value_display": "91 LOC (v4.36.0)",
+  "notes": "Choose two distinct points of the dense set. An explicit surjective affine similarity sends them to the origin and the unit x-axis point. Its squared distances scale by the reciprocal square of their rational distance, so the image remains dense and rational-distance.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7330d60f45559eb4fed30e0c42c93cefcee0dae61eddc2d72d7e0afc01631a2b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

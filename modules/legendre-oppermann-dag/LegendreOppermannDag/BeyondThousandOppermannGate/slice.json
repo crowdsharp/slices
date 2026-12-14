@@ -1,0 +1,16 @@
+{
+  "slug": "mod-legendre-oppermann-dag-beyond-thousand-oppermann-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Apply the first locked prefix through 500 and the second through 1,000. Every larger index is covered by the supplied frontier.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "25c57e0b281858271e06401d3d2342f12fd072032e0712a5b27950c2cd05f14d",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

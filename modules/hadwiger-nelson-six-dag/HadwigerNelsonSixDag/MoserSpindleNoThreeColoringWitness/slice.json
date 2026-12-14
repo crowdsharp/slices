@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadwiger-nelson-six-dag-moser-spindle-no-three-coloring-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "78 LOC",
+  "value_display": "78 LOC (v4.36.0)",
+  "notes": "Explicit Moser spindle coordinates. The second diamond is a rotation of the first by the matrix with cosine 5/6 and sine sqrt(11)/6. Lean checks all eleven unit edges. Each diamond forces its opposite tips to agree in every three-coloring, while the final edge makes this impossible.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6c07bf59558b79cf1ba9da7b4b107c206094156732987d3a3216622a07b77528",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

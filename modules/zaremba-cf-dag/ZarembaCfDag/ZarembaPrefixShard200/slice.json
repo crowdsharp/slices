@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zaremba-cf-dag-zaremba-prefix-shard200",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "338 LOC",
+  "value_display": "338 LOC (v4.36.0)",
+  "notes": "For each denominator 2–200, provide an explicit numerator and Euclidean remainder chain. The kernel checks the endpoints, every positive divisor, every remainder, and all partial quotients in the range 1–5.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dddb71af73cc142a763560d77e8f833ffe3a44bd35b35449bb60f1c5ed71fb7f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

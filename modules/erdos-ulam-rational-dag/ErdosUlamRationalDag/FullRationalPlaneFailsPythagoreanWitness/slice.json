@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ulam-rational-dag-full-rational-plane-fails-pythagorean-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "The rational points (0,0) and (1,1) have squared distance two. A rational distance would make sqrt(2) the cast of that rational or its negative, contradicting irrational_sqrt_two.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6258802ad8a308ae3b6cd55adafea32cfdee58dc4481d15123807c8ee2d12bfd",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

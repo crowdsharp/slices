@@ -1,0 +1,16 @@
+{
+  "slug": "mod-robin-lagarias-rh-dag-prime-power-robin-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "61 LOC",
+  "value_display": "61 LOC (v4.36.0)",
+  "notes": "The divisor sum of p^k is strictly less than 2p^k by induction on the geometric sum. For n > 5040, exp 8 < n and exp 2 < 8 give log(log n) > 2. The positive Euler–Mascheroni constant then yields the strict Robin inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "73faa21a0251c602a6c8479d0efe8d86086c6511ec5e80d868b3821a01ebefef",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sum-product-exponent-dag-one-to-two-epsilon-unconditional-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "For a nonempty set the exponent is at most one, so the cardinality floor applies. The empty-set value is zero because the exponent is strictly positive in the locked interval.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ea1af2db99c22114decaa98722c26e26a4881f5af693cd5054cc7b78f84f3369",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

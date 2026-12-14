@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brocard-ramanujan-dag-brocard-prefix-shard40",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "For each n from 1 to 40 other than 4, 5 and 7, two consecutive integer squares strictly enclose n! + 1. The supplied integers are checked by kernel arithmetic, and square monotonicity excludes every natural m.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c5f38e5f42fb54b128ad8f08b6bd5233d94c721d17d1ae7e8b99216b14f603d0",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

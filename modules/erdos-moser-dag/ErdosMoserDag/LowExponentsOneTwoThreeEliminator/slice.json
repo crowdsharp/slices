@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-moser-dag-low-exponents-one-two-three-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "73 LOC",
+  "value_display": "73 LOC (v4.36.0)",
+  "notes": "Derive the first three power-sum identities by induction in the integers. Cancelling the nonzero base gives m=3 for degree one and the quadratic equations 2m²-9m+1=0 and m²-6m+1=0 for degrees two and three. The latter are excluded by a short initial range and a positivity argument above it.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "78c799e533c288028199d9121822fe467b66dec52a0f52a376f9faeb92beb4e2",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

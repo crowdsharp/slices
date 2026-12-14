@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lander-parkin-selfridge-dag-mod7-four-of-five-divisible-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "48 LOC",
+  "value_display": "48 LOC (v4.36.0)",
+  "notes": "Sixth powers modulo seven are zero on multiples of seven and one elsewhere. Five residues sum to at most five, so the congruence determines their integer sum exactly. This forces zero nonmultiples for a divisible target and one otherwise.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "176d5d1df3aae198464e8f1b3e3a6d4f6e639ec5d1ea0e661039b40a708485ee",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

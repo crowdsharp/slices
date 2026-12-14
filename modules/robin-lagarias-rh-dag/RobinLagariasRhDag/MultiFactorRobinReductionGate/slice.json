@@ -1,0 +1,16 @@
+{
+  "slug": "mod-robin-lagarias-rh-dag-multi-factor-robin-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Uses the locked prefix for n ≤ 10000, then splits between prime powers, ordered semiprimes, and the supplied remaining frontier.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "72628efd4503f8829b0a8822e41e112212065bb5b6724d152b3fddf39d928f62",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kls-isoperimetric-dag-zero-lipschitz-constant-function-kls-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Unit volume ensures K is nonempty. A zero Lipschitz bound makes the function constant on K. Its integral equals that constant because the volume is one, so the centered integrand vanishes pointwise.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0e67bc88f724dfc6a78e876f46283bdfdc1a315162f704d8576eecc873b9cb60",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

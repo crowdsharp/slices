@@ -1,0 +1,16 @@
+{
+  "slug": "mod-frankl-union-closed-dag-singleton-and-doubleton-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "66 LOC",
+  "value_display": "66 LOC (v4.36.0)",
+  "notes": "Adjoining a singleton or doubleton injects members avoiding it into members containing it. In the doubleton case count each member by how many of the two points it contains. The resulting total incidence is at least the family size, so one of the two points occurs in at least half the members.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d9bb37537e1a23ece1b7f558eedc04931869519ddc6edcf27032772e6a0d1d5c",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

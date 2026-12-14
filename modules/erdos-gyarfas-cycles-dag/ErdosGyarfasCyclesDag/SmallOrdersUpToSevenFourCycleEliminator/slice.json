@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-gyarfas-cycles-dag-small-orders-up-to-seven-four-cycle-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "43 LOC",
+  "value_display": "43 LOC (v4.36.0)",
+  "notes": "At most six vertices give a strict ordered-cherry surplus from minimum degree three. On seven vertices the degree sum is even, so one vertex has degree at least four. The resulting strict surplus invokes the locked cherry eliminator.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa3c18b7304b9b9374d8c38a74e65730da07c9140c590a75c226b4eabbb5b39b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-frankl-union-closed-dag-sparse-min-card-three-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "The small universe, small nonempty member, and high-average cases use the locked eliminators. The remaining case meets all four supplied frontier hypotheses.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ff18098d71c7716dc518463c92a1c1b85eb96d09e83779eea2ba3ab8dbb070db",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

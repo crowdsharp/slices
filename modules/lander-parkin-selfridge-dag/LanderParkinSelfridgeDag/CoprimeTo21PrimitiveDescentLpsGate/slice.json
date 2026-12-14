@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lander-parkin-selfridge-dag-coprime-to21-primitive-descent-lps-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Use strong induction on the target base. If it is divisible by 3 or 7, the supplied modulo lemmas make all terms divisible by the same prime, and division preserves positivity and the equality while reducing the target. Otherwise use the small-target or frontier hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a86f226ea1b220e1065d21daa9a8cce1cb77d070961c07a89da3464f22f2b65c",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

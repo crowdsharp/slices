@@ -1,0 +1,16 @@
+{
+  "slug": "mod-danzer-convex-piercing-dag-half-integer-lattice-quadratic-density-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "53 LOC",
+  "value_display": "53 LOC (v4.36.0)",
+  "notes": "The lattice points in the radius-R ball lie in the image of the product of two integer intervals from -floor(2R) to floor(2R). Each interval has at most 5R elements for R at least one, giving the quadratic bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b3bb7a87e8f1fc58b37d9998adcf5b9657ab11db07a87068468d3663b920a906",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

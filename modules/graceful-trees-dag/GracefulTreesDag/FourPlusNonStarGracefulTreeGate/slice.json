@@ -1,0 +1,16 @@
+{
+  "slug": "mod-graceful-trees-dag-four-plus-non-star-graceful-tree-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Apply the supplied small-tree and star cases. Every remaining tree has at least four edges and no center adjacent to all other vertices, so the non-star frontier applies.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bee016ea8f24ff5d7832cc95d290ff93efe81e035dc2db05c489785129f1eca5",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

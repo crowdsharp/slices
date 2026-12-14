@@ -1,0 +1,16 @@
+{
+  "slug": "mod-legendre-oppermann-dag-oppermann-implies-double-legendre-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Take the prime above n² and the prime below (n+1)² from the respective Oppermann hypotheses. Their intervals meet only at the excluded endpoint n(n+1), so the primes are distinct and ordered.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a306279000505268d60972041a0fdf393157a409051a8f5cfd262a2d24e20b1",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

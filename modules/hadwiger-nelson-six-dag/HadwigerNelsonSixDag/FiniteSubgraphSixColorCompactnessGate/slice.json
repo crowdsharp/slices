@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadwiger-nelson-six-dag-finite-subgraph-six-color-compactness-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "36 LOC",
+  "value_display": "36 LOC (v4.36.0)",
+  "notes": "De Bruijn–Erdos compactness for the exact locked six-coloring condition. Following CrowdSharp field note #483, consider the compact product of six-element discrete color spaces. Each edge defines a closed constraint and every finite intersection is inhabited via the given finite configuration coloring.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6b9c8be59d040634cee3c0c75329c4230f5b8c90c1c5b331d67883fe6b68186e",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

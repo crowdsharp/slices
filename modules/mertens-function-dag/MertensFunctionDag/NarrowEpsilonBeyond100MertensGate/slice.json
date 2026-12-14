@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mertens-function-dag-narrow-epsilon-beyond100-mertens-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Use the wide-epsilon bound directly. For smaller positive epsilon, keep the frontier constant C≥1 and absorb the finite prefix using sqrt(N) ≤ N^(1/2+epsilon).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "255e7262e8b761cb63a7c639c9074c4394f2cbebd7d6df82eee78260b0b959ce",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

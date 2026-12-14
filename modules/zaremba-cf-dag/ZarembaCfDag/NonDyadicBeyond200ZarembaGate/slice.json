@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zaremba-cf-dag-non-dyadic-beyond200-zaremba-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Use the finite prefix through denominator 200, the supplied power-of-two theorem for dyadic denominators, and the frontier for all remaining denominators.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9efae95672ec370079c5760ee06f18dd2a501bb6a7b63b4e35919ffbc56b9fcf",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

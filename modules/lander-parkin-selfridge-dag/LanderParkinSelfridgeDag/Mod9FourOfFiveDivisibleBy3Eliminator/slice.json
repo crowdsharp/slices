@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lander-parkin-selfridge-dag-mod9-four-of-five-divisible-by3-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "50 LOC",
+  "value_display": "50 LOC (v4.36.0)",
+  "notes": "Reuse the verified five-term residue argument from the modulo-seven companion. Kernel-check the nine possible residues to show sixth powers modulo nine are zero on multiples of three and one elsewhere. The sum of five residues is already less than nine.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b0dc091810a60d8ecd56f718e96fd6c6631e002cc62bb9279be5afee282a8485",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

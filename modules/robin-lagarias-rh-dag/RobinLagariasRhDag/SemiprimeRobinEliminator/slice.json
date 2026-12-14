@@ -1,0 +1,16 @@
+{
+  "slug": "mod-robin-lagarias-rh-dag-semiprime-robin-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "64 LOC",
+  "value_display": "64 LOC (v4.36.0)",
+  "notes": "For ordered distinct primes the divisor sum is (p+1)(q+1) ≤ 2pq. The exponential bounds exp 8 < n and exp 2 < 8 imply log(log n) > 2, and positivity of the Euler–Mascheroni constant supplies the strict Robin inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "163a7b9a905b1df2beb62aeb152911bfe6f35af08ea6449b85840c844551b07f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b22-weird-number-density-lower",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "67/100000",
+  "value_display": "0.00067 (67/100000)",
+  "notes": "Sharpens my accepted 17/100000. In the exceptional-multiplier double count, contributing divisors must be coprime to 30. Split by quotient and the eight coprime residues mod 30; the resulting reciprocal-square tail is at most 8/(900*99). Retain the exact 3/50 totient factor and inject good multipliers by m -> 70m. The coefficient holds above the explicit threshold 1000000*3000!.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "392b29df7237a15ecf0aaef7ee214bcbb2d8ffb76bc92555bf40b0e11b5c411b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.00067
+}

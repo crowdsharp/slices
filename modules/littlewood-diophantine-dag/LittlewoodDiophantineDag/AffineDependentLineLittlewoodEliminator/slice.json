@@ -1,0 +1,16 @@
+{
+  "slug": "mod-littlewood-diophantine-dag-affine-dependent-line-littlewood-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38 LOC",
+  "value_display": "38 LOC (v4.36.0)",
+  "notes": "Choose a finite Dirichlet threshold strictly larger than |m|/epsilon. The affine relation makes the second error exactly m times the first, so the product is bounded by |m| divided by that threshold.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71bc27f6c3eaa14fcb9ac9031305b7357cf8f9286854a1dbc6638180c859d363",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

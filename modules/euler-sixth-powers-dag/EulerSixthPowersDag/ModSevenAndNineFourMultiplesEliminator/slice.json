@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euler-sixth-powers-dag-mod-seven-and-nine-four-multiples-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "66 LOC",
+  "value_display": "66 LOC (v4.36.0)",
+  "notes": "Check the sixth-power residues modulo seven and nine. The sum of residues counts nonmultiples and lies between zero and five, so congruence determines the actual count. A zero count would give a common divisor of all six entries, contradicting primitiveness. Thus exactly four of the five summands are multiples of each specified prime.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b177eb0fb8b3ad38c63157e7faf53359812bde5f6e55648e7afb0d25507f120f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euler-sixth-powers-dag-primitive-filtered-sixth-powers-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Reduce any positive-target solution to a primitive one. Apply the locked small-target and modular eliminators before applying the supplied restricted frontier. A zero target forces all five terms to vanish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "23dfb18fb126de59132789223cf5d7e7dfbe64854f98403380b3d0446a442513",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

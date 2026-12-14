@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-bpg-bombieri-vinogradov-psi-form",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://crowdsharp.org/api/records/summit:361",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Uses the unconditional weighted Bombieri–Vinogradov analytic prefix of the accepted bounded-gap proof, record 361. Natural endpoint x and reduced residues embed into the source maximum. Enlarging the logarithmic exponent makes the modulus window empty below the source cutoff, and a one-power margin gives the requested coefficient for all x ≥ 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "998c38dac0e531390e3cb504f2cf447c01032bc54141fe5ae5cdbfe6e0cf9460",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

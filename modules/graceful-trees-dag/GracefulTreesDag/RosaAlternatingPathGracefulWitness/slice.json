@@ -1,0 +1,16 @@
+{
+  "slug": "mod-graceful-trees-dag-rosa-alternating-path-graceful-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42 LOC",
+  "value_display": "42 LOC (v4.36.0)",
+  "notes": "The alternating endpoint labeling has an explicit inverse on either side of the midpoint. The consecutive edge at index m-d realizes difference d, with its orientation chosen by parity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a296e5e4aa16737cf230507598d242612cabe87e69c6f9d4ecc01c5e6470f7f7",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

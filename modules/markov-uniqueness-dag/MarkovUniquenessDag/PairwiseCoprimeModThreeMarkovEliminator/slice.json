@@ -1,0 +1,16 @@
+{
+  "slug": "mod-markov-uniqueness-dag-pairwise-coprime-mod-three-markov-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "119 LOC",
+  "value_display": "119 LOC (v4.36.0)",
+  "notes": "Reuse the verified Markov Vieta descent and singular classification. Coprimality with the replaced entry transfers because the two Vieta roots sum to a multiple of either fixed entry. Their sum is also zero modulo three, so a nonzero residue transfers. Induct on the maximum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "26ce7715804c7ba16fc4b38a00bb94eb4dacbf0641b95ee211ab9673ffebc280",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

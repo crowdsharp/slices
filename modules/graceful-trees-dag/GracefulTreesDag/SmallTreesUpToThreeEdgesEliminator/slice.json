@@ -1,0 +1,16 @@
+{
+  "slug": "mod-graceful-trees-dag-small-trees-up-to-three-edges-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "166 LOC",
+  "value_display": "166 LOC (v4.36.0)",
+  "notes": "The path premise rules out isolated vertices for nonzero edge count. Encode the symmetric graph by at most six upper-triangle bits, then kernel-check the edge count, isolated-vertex contradictions, or explicit graceful labeling in each finite case.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ce4ecbf44aedffd60a18407c9ed08bef640f062a0bcf49ec121b808d939d190",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

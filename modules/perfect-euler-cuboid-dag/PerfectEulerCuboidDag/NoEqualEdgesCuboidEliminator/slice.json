@@ -1,0 +1,16 @@
+{
+  "slug": "mod-perfect-euler-cuboid-dag-no-equal-edges-cuboid-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35 LOC",
+  "value_display": "35 LOC (v4.36.0)",
+  "notes": "Any two equal positive edges give a face diagonal whose ratio to the edge is a nonnegative rational with square two. Mathlib's irrationality theorem for sqrt(2) rules out each equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "163b87f01191ed1290650403e04570d7c2a3fd729504efefc01b248f4eabb8fc",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

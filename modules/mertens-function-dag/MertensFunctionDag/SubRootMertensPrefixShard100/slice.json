@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mertens-function-dag-sub-root-mertens-prefix-shard100",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "99 LOC",
+  "value_display": "99 LOC (v4.36.0)",
+  "notes": "Reuse the verified CrowdSharp b29 structural Möbius evaluator and prefix scan. Check the integer inequality M(N)^2 ≤ N for every N from 1 through 100 in the kernel, then transfer it to the locked real square-root inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b83c8e068d4ab44bbc2427543228eff04e4e459dbd958ad80eb043a897118351",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

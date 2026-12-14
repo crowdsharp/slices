@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ulam-rational-dag-orthogonal-rational-frame-forces-rational-coords-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Subtract the squared-distance equation at each axis anchor from the one at the origin. The two differences give independent linear equations with nonzero rational coefficients, yielding rational coordinates.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5adde91703099b486201aad97f77386b5e752add62ca3aaae086c5c8c819f2b7",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

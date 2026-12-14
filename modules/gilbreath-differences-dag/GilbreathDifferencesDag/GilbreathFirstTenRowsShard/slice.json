@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbreath-differences-dag-gilbreath-first-ten-rows-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "337 LOC",
+  "value_display": "337 LOC (v4.36.0)",
+  "notes": "Verify each of the first eleven primes by its primality and exact prime count below it. Compute the sixty-six entries of the finite difference triangle using small kernel-checked equalities, yielding leading one in each of the first ten rows.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7cc38d489d11c801609f21f59304988ae06a4adce9fd96c8356266d9aa9d5e32",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

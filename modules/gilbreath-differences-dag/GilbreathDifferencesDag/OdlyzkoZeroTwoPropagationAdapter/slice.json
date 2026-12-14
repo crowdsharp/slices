@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbreath-differences-dag-odlyzko-zero-two-propagation-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Parity and the upper bound force the first tail entry to be zero or two, so its absolute difference from one is one. Each pair in the remaining certified tail has absolute difference at most two.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d2fa258b68f4a73693ee88b463d6f0631f214c56d916cc8152b4728d37cb9fbf",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

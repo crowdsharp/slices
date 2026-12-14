@@ -1,0 +1,17 @@
+{
+  "slug": "tme-totient-sum-error",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "61/125",
+  "value_display": "0.488 (61/125)",
+  "notes": "The unchanged predicate holds with coefficient 61/125 for every real x >= 3. The Möbius floor estimate and the harmonic saving from omitting multiples of four cover x >= 32768. A trust-zero structural totient verifier checks every earlier floor interval using rational bounds for pi and log 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0ac16d4dc3662b918c360746124337d8f1f4a3e3598b751c0ceba5f205970b0d",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.488
+}

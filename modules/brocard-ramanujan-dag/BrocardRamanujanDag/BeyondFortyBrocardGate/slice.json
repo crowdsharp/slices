@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brocard-ramanujan-dag-beyond-forty-brocard-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Use the checked finite prefix through 40. Above that range, the supplied half-shift decomposition and small-prime exclusion establish all premises of the frontier.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bd1e4a7a529974ca1c7c43358c00c35e9a6da9c82633a2ab089708e702fa3448",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-markov-uniqueness-dag-strict-coprime-beyond100-markov-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "The finite-prefix hypothesis handles z at most 100. For larger z, the supplied singular classification makes the order strict, and the coprimality and mod-3 hypothesis supplies the rest of the frontier conditions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dbb7a23cd71d65f6dc58c4bf6a32dcfd2efb9233bd97852d37a3ad7a2c95e8b8",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

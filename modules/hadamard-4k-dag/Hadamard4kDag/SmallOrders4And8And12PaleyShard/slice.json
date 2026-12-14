@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadamard-4k-dag-small-orders4-and8-and12-paley-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "92 LOC",
+  "value_display": "92 LOC (v4.36.0)",
+  "notes": "Construct Walsh matrices of orders 4 and 8 from binary dot products and the order-12 Paley matrix from the quadratic residues modulo 11. Verify the signs and all row dot products directly in small kernel-checked row cases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b5be51e1752eb5e573c4342878e89e7b6b9e76d5bcff35720014011d76a087fd",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

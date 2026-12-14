@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kls-isoperimetric-dag-unit-lipschitz-zero-mean-high-dim-kls-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "59 LOC",
+  "value_display": "59 LOC (v4.36.0)",
+  "notes": "Use the zero-Lipschitz and one-dimensional cases directly. For positive Lipschitz constant in higher dimensions, subtract the mean and divide by the constant. The unit hypothesis applies, and rescaling multiplies the variance by the squared Lipschitz constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fc59394124b48c831a9c4fa072f6e18cc385e398f3d0b41e9add3c79c46eec7f",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
