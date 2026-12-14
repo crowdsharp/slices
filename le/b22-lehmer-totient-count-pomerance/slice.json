@@ -1,0 +1,17 @@
+{
+  "slug": "b22-lehmer-totient-count-pomerance",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://msp.org/pjm/1977/69-1/pjm-v69-n1-p16-p.pdf",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Formal proof of the locked Pomerance exponent with explicit constant 78 for x ≥ 2. It uses a coprime-factor bound, multiplicative divisor spacing, the exact fixed-divisor CRT count, and an elementary odd-integer product bound for the Euler ratio.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fccdb9562a2ac23561b06063884935a50bcc3fb8ee426dce1c6d5fa2867e8a1a",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}
