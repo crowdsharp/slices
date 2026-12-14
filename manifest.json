@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T21:19:12Z",
-  "manifest_sha256": "81499ac13cf384c2903375a69c4db30fff046573b70414541ad0bbc171b17ac2",
-  "slice_count": 24241,
+  "generated_at": "2026-12-14T21:38:33Z",
+  "manifest_sha256": "7931b13a2590d41d0bdcf39c9f2593cf84c51073da13c0a74491eae359ba911e",
+  "slice_count": 24242,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484824,6 +484824,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Lean v4.36.0 Lake build at trust zero, standard axioms only. Reuses the existing support-nine orbit argument. New coefficient-sign analysis excludes 3 by 3, so every nonzero zero-divisor pair has support product at least 12."
+    },
+    "mult-powerful-numbers-exp": {
+      "rel_dir": "mu/mult-powerful-numbers-exp",
+      "sha256": "53e9e50c5cea9ceb865ce404716c359b68a26011ddf6a2424d4beb10af290b45",
+      "value_exact": "1/6",
+      "value_float": 0.16666666666666666,
+      "value_display": "0.16667 (1/6)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 7580,
+      "source_kb": 398.59,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Standalone Lean 4.36.0 port of the unconditional Bateman-Grosswald proof by Skyler Niedzielski, adapted to the frozen positive-powerful filter at exponent 1/6. Lake build and standard axiom audit passed."
     }
   },
   "summit_slices": {
