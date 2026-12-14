@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T13:00:41Z",
-  "manifest_sha256": "c974e9cb68de4752ec2b02efd829afd8722d90940daa9435afccc90cb20224b9",
+  "generated_at": "2026-12-14T16:06:37Z",
+  "manifest_sha256": "1d9393f97655490736c57b1484e9f4af37a9e1ed61bd544c94d1659523bf926c",
   "slice_count": 24240,
   "summit_slice_count": 4,
   "slices": {
@@ -312007,23 +312007,23 @@
     },
     "borsuk-dim4-partition-pieces-cap": {
       "rel_dir": "bo/borsuk-dim4-partition-pieces-cap",
-      "sha256": "0564986c476b8e53e097779f59e50042ef80d1c563499a06744bdeff4a3b3262",
-      "value_exact": "24",
-      "value_float": 24.0,
-      "value_display": "24",
+      "sha256": "b39f0c1b526a11c07918588830c6dd49a9690ce8b4c5e60c2d184f2bb0696a12",
+      "value_exact": "9",
+      "value_float": 9.0,
+      "value_display": "9 (Lassak 1982, Yoo Lean port)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 117,
-      "source_kb": 8.75,
+      "line_count": 996,
+      "source_kb": 54.09,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Ports the Apache-2.0 Lean formalization by Eonwoo Yoo of the 1982 Lassak nine-piece cover and adds the exact CrowdSharp coordinate adapter. The theorem produces a nonnegative common radius r < 1. Locally built under Lean 4.36.0 with --trust=0 and standard axioms only."
     },
     "bounded-prime-gaps-zf-half": {
       "rel_dir": "bo/bounded-prime-gaps-zf-half",
