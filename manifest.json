@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T03:31:28Z",
-  "manifest_sha256": "550a3dc0222b2c5f91cc9211569c111bfdfe94f2ae495bbd07df1f12135e3102",
-  "slice_count": 24225,
+  "generated_at": "2026-12-14T03:51:05Z",
+  "manifest_sha256": "e05800a91aa48be090e5de3173b370974ceb9033602ab9486bf4259c66aae106",
+  "slice_count": 24226,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484504,6 +484504,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Lean 4.36.0 port of the Apache-2.0 IIIS Lean group-valued proof, following DeVos and Nurse. New ordered-edge cut and matrix adapters and a Hall-matching integral lift give the exact integer bound 1 <= |f| < 6. Attribution and license included. Source: https://github.com/iiis-lean/SeymourSixFlow/tree/fd1ef4da389dbc6c2d35d9ebe48ffd3e07262312"
+    },
+    "erdos-planar-distinct-distances-log-exponent": {
+      "rel_dir": "er/erdos-planar-distinct-distances-log-exponent",
+      "sha256": "f03d2dd1777442db7edc96839c591bea95e0db501f7a33d0a715fbf787983c13",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 5537,
+      "source_kb": 252.86,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Guth–Katz n/log n bound using Ali Uyar's Apache-2.0 Lean proof from Left to Solve PR #39219 (git blob ad49b8f1305b619e8daf76ace378be4a915ba866), preserving Mario Ullrich and OMA credits. New adaptation removes FormalConjectures imports and proves the exact squared-distance lock for every n >= 3. Lean v4.36.0 trust zero, standard axioms only."
     }
   },
   "summit_slices": {
