@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T23:17:33Z",
-  "manifest_sha256": "fb0d4f9a3cacd91da207c88ea38c1fc767026a0dee83daa61a762a39913fd388",
-  "slice_count": 24244,
+  "generated_at": "2026-12-14T23:22:44Z",
+  "manifest_sha256": "7bafd0ddf8c77510eb4af74b179ed7d36ec4fdcea0e4fe98b4c46a3e0a1a62b6",
+  "slice_count": 24245,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484884,6 +484884,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Ports the Hughes prime certificate to Lean 4.36 and proves the exact locked strict bound 10^40747 < n from the modular power sum."
+    },
+    "b19-giuga-min-omega-8000": {
+      "rel_dir": "gi/b19-giuga-min-omega-8000",
+      "sha256": "40f8e717da88b2f1d3586ab55692774fc0408ebaff7209c8222dc4348021c70f",
+      "value_exact": "8138",
+      "value_float": 8138.0,
+      "value_display": "8138",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 7579,
+      "source_kb": 945.53,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Ports the Hughes prime-support certificate to Lean 4.36 and proves the exact locked 8138 distinct prime factors from the modular power sum."
     }
   },
   "summit_slices": {
