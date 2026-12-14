@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T22:49:17Z",
-  "manifest_sha256": "5ac3e5795115746e48bb6af50142553a8a7cac694c5a2529db1aae8f48bba2cc",
+  "generated_at": "2026-12-14T23:11:21Z",
+  "manifest_sha256": "9b70819180fc6465d71a143771262869cebbf1c79997770809e579df4c0249f5",
   "slice_count": 24243,
   "summit_slice_count": 4,
   "slices": {
@@ -314467,23 +314467,23 @@
     },
     "erdos-minimum-overlap-asymptotic-floor": {
       "rel_dir": "er/erdos-minimum-overlap-asymptotic-floor",
-      "sha256": "eb444f460d157ee8397df286686fd0584c23df1c1ebc9053b4046c57f77dba58",
-      "value_exact": "5857/20000",
-      "value_float": 0.29285,
-      "value_display": "0.29285 (5857/20000)",
+      "sha256": "1857a6972270b57dcc755486924948c5d9159b0f229f555fe6b4d3cdfe7c101a",
+      "value_exact": "707106781/2000000000",
+      "value_float": 0.3535533905,
+      "value_display": "0.35355 (707106781/2000000000)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 237,
-      "source_kb": 14.69,
+      "line_count": 1527,
+      "source_kb": 78.74,
       "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Adapts the already verified CrowdSharp Scherk sibling module to the exact standalone asymptotic lock. The discrete estimate applies from n=100000 and proves the rational lower bound 5857/20000."
+      "notes": "Exact standalone uniform finite bound 0.3535533905 via Moser variance and the finite endpoint bridge. Reuses the Apache-2.0 formalization of Moser variance by J. P. Samar and the Erdos36LowerBound authors at commit 6cd3294, credited in source."
     },
     "erdos-sos-greedy-core-edge-multiplier": {
       "rel_dir": "er/erdos-sos-greedy-core-edge-multiplier",
