@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T03:15:22Z",
-  "manifest_sha256": "a31a6cfb709bb315fc34f32be4196e7e8ffe2a6aca8c7418d50eda4de12db710",
-  "slice_count": 24224,
+  "generated_at": "2026-12-14T03:20:36Z",
+  "manifest_sha256": "550a3dc0222b2c5f91cc9211569c111bfdfe94f2ae495bbd07df1f12135e3102",
+  "slice_count": 24225,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484484,6 +484484,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Kernel-checked Euler-Maclaurin and complex interval certificates from zeta-lab give a critical-line zero strictly between 14.13 and 14.14. The exact lock asks for existential rational endpoints around that zero. Rational density gives the stated width 1/100000000. Lean 4.36 port, trust zero and only the standard three axioms."
+    },
+    "seymour-bridgeless-nowhere-zero-6flow-cap": {
+      "rel_dir": "se/seymour-bridgeless-nowhere-zero-6flow-cap",
+      "sha256": "9f7be63b544cdd496aca215a34f4604d36d012299dff0f8587c5138641dfdb0d",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 13466,
+      "source_kb": 548.64,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Lean 4.36.0 port of the Apache-2.0 IIIS Lean group-valued proof, following DeVos and Nurse. New ordered-edge cut and matrix adapters and a Hall-matching integral lift give the exact integer bound 1 <= |f| < 6. Attribution and license included. Source: https://github.com/iiis-lean/SeymourSixFlow/tree/fd1ef4da389dbc6c2d35d9ebe48ffd3e07262312"
     }
   },
   "summit_slices": {
