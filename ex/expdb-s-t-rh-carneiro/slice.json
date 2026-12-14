@@ -1,0 +1,17 @@
+{
+  "slug": "expdb-s-t-rh-carneiro",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://arxiv.org/abs/1309.1526",
+  "value_exact": "1/1000000",
+  "value_display": "0.000001 for the locked principal-argument spec",
+  "notes": "The locked predicate uses the principal Complex.log, whose imaginary part is in [-pi,pi]. The checked bound holds for every positive C with a finite cutoff and does not use RH. This submission concerns the exact locked predicate. The classical S(T) uses an argument continued along a path.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a16d637bcbb393d1f5964b2c2ea71862ff7d51de9b6832b8ea94c8c3fa97ea38",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-06
+}
