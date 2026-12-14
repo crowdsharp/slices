@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-w11-s0c-0098-siegel-zeros",
+  "item_kind": "lemma",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Induct on the length and expand the added summand. The two terms telescope together to the product difference, plus the affine first-difference term.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c030851f9929a9d30d2d0ca8fc6c7b520e61e5aba90a48bdee0d8e5c7cc44c2c",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
