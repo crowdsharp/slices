@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T21:38:33Z",
-  "manifest_sha256": "7931b13a2590d41d0bdcf39c9f2593cf84c51073da13c0a74491eae359ba911e",
-  "slice_count": 24242,
+  "generated_at": "2026-12-14T22:49:17Z",
+  "manifest_sha256": "5ac3e5795115746e48bb6af50142553a8a7cac694c5a2529db1aae8f48bba2cc",
+  "slice_count": 24243,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484844,6 +484844,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Standalone Lean 4.36.0 port of the unconditional Bateman-Grosswald proof by Skyler Niedzielski, adapted to the frozen positive-powerful filter at exponent 1/6. Lake build and standard axiom audit passed."
+    },
+    "b22-lehmer-totient-count-pomerance": {
+      "rel_dir": "le/b22-lehmer-totient-count-pomerance",
+      "sha256": "904bc390cc4eae3ece07c8d51f419d14d218b6769b7631a683d0fa683cc9e0f8",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 657,
+      "source_kb": 34.1,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Formal proof of the locked Pomerance exponent with explicit constant 78 for x ≥ 2. It uses a coprime-factor bound, multiplicative divisor spacing, the exact fixed-divisor CRT count, and an elementary odd-integer product bound for the Euler ratio."
     }
   },
   "summit_slices": {
