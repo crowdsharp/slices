@@ -1,17 +1,17 @@
 {
   "slug": "erdos-minimum-overlap-asymptotic-floor",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "5857/20000",
-  "value_display": "0.29285 (5857/20000)",
-  "notes": "Adapts the already verified CrowdSharp Scherk sibling module to the exact standalone asymptotic lock. The discrete estimate applies from n=100000 and proves the rational lower bound 5857/20000.",
+  "value_exact": "707106781/2000000000",
+  "value_display": "0.35355 (707106781/2000000000)",
+  "notes": "Exact standalone uniform finite bound 0.3535533905 via Moser variance and the finite endpoint bridge. Reuses the Apache-2.0 formalization of Moser variance by J. P. Samar and the Erdos36LowerBound authors at commit 6cd3294, credited in source.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "eb444f460d157ee8397df286686fd0584c23df1c1ebc9053b4046c57f77dba58",
-  "recorded_date": "2026-12-13",
+  "proof_sha256": "1857a6972270b57dcc755486924948c5d9159b0f229f555fe6b4d3cdfe7c101a",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.29285
+  "value_float": 0.3535533905
 }
