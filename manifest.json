@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T02:49:20Z",
-  "manifest_sha256": "2292762f10642d30acfd598b4f994c6dca71538a2e642fdee73f2bb4f83c3a57",
-  "slice_count": 24222,
+  "generated_at": "2026-12-14T02:54:30Z",
+  "manifest_sha256": "7fcaca1871f83a23943ae1d496251d6ef35ac1e7b8b59db4ae50912fb1b9f62f",
+  "slice_count": 24223,
   "summit_slice_count": 3,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484444,6 +484444,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "All N >= 1. Integer windows of length ceil(N^(3/4)) give sqrt(N)+N^(1/4)+1/2, covering N below 10^7. Above that threshold, the direct Sidon-set form of the explicit 2*sqrt(2)/3 bound by Nakamoto Umaru gives the locked inequality. This version removes the upstream Finset namespace wrapper and verifies the exact CrowdSharp lock."
+    },
+    "gallai-all-odd-graph-path-cover-slope": {
+      "rel_dir": "ga/gallai-all-odd-graph-path-cover-slope",
+      "sha256": "eb168f0bb739a7066c30c48a7400fe1ed9d0787b07b5414feaf335d0e2d53c33",
+      "value_exact": "1/2",
+      "value_float": 0.5,
+      "value_display": "0.5 (1/2)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 5078,
+      "source_kb": 212.8,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Attributed Apache-2.0 port of Idris Ali Shaik and his Lovász endpoint-count proof. Standalone Lean 4.36.0 port and a new adapter from Mathlib walks to the exact locked dependent unique edge tickets. The n/2 integer bound implies the sharp real slope 1/2. Copyright and license included in the proof. Source: https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea"
     }
   },
   "summit_slices": {
