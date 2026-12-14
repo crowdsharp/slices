@@ -1,0 +1,17 @@
+{
+  "slug": "b18-egz-slice-rank-base",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Samuel Schlesinger",
+  "offsite_source": "CSLib Frontier, Apache-2.0",
+  "reference_url": "https://github.com/cslib-community/cslib-frontier/blob/475f7e0432519773d2c0640a8f48506afcaa7f35/CslibFrontier/Foundations/Combinatorics/Additive/EllenbergGijswijtCapSetAndNaslundSawin.lean",
+  "value_exact": "275510463/100000000",
+  "value_display": "2.75510463",
+  "notes": "The rational slice-rank weight 593/1000 gives base 2.75510463. The cap-set bound transfers to arbitrary sequences with the constant 3 in the locked prefactor. Uses only Mathlib tactics, Lean 4.36 trust zero, and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a595a399fa44189c1c330e563f834965a96ca2aa7e1a5669ff9afc988487527",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.75510463
+}

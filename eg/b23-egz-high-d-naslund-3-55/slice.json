@@ -1,0 +1,17 @@
+{
+  "slug": "b23-egz-high-d-naslund-3-55",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Samuel Schlesinger",
+  "offsite_source": "CSLib Frontier, Apache-2.0",
+  "reference_url": "https://github.com/cslib-community/cslib-frontier/blob/475f7e0432519773d2c0640a8f48506afcaa7f35/CslibFrontier/Foundations/Combinatorics/Additive/EllenbergGijswijtCapSetAndNaslundSawin.lean",
+  "value_exact": "551021/200000",
+  "value_display": "2.755105",
+  "notes": "Sharpens the literature upper bound using Cramer weight 593/1000, the Ellenberg-Gijswijt cap-set proof, and the exact sequence transfer. Uses only Mathlib tactics, trust zero, and standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c6b54ec901548866a7ce319f39177b94ce343aa6448d613f0e94313f276eb26b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.755105
+}
