@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tutte-petersen-4flow-dag-up-to-nine-vertices-bridgeless4-flow-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3909 LOC",
+  "value_display": "3909 LOC (v4.36.0)",
+  "notes": "Exact up-to-nine-vertices 4-flow eliminator. Finite multigraph proof by Squee451 from Left to Solve PR 173383, Apache-2.0, pinned commit 9216dc925398623ef389006f00d98fa3d411ef5f; definitions credited to pyaf. Ported the finite list checks to direct kernel reduction and connected the exact CrowdSharp cuts to single-edge-deletion walks. The integer edge labels lift to the locked antisymmetric vertex-pair flow, and an injection of Petersen branch sets proves the order exclusion. Verified at trust zero on Lean 4.36.0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c46b295caa095f877069f59d3d0300d83c2b45b0c28fee9bc6a3209caea4bfe1",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
