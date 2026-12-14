@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T17:21:32Z",
-  "manifest_sha256": "1d9393f97655490736c57b1484e9f4af37a9e1ed61bd544c94d1659523bf926c",
+  "generated_at": "2026-12-14T20:51:53Z",
+  "manifest_sha256": "62b86f165939ada39e54375334dc95247d94f383e16b345534927a2f59699090",
   "slice_count": 24240,
   "summit_slice_count": 4,
   "slices": {
@@ -171226,24 +171226,24 @@
       "notes": "Packed 65,511 modular witnesses into 512-step kernel checkpoints. Refactored from #2961. Lean 4.36.0 --trust=0 on Windows: 46.97 s; peak working set 1383.7 MiB. All n from 8 through 65536 excluded. Reuses the square-distance donor through 25. Every subsequent factorial residue has an explicit non-square witness modulo a prime congruent to 3 mod 4. All modular recurrences and witnesses are kernel checked."
     },
     "b31-carmichael-totient-prefix-100": {
-      "rel_dir": "b3/b31-carmichael-totient-prefix-100",
-      "sha256": "52eceb782ad7a099cd80489eaee0e914d290e12ad859a7f8c85da7e5f0638ac5",
-      "value_exact": "2048/1",
-      "value_float": 2048.0,
-      "value_display": "2048",
+      "rel_dir": "ca/b31-carmichael-totient-prefix-100",
+      "sha256": "e78289e354188f1b885182deb7da329cdc7cecae9de540c6a30091fb6cdcad67",
+      "value_exact": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "value_float": 1e+308,
+      "value_display": "10^308",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 137,
-      "source_kb": 20.52,
+      "line_count": 5019,
+      "source_kb": 237.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-14",
       "git_commit": "",
-      "notes": "Explicit distinct equal-totient witnesses for every positive n through 2048, verified in 32 small kernel certificates."
+      "notes": "Exact finite-prefix lock at 10^308. The same standalone proof verifies a distinct positive totient partner for every positive n through 10^23362, using 24 new Lucas-certified primes across the two branches of the Hughes ladder."
     },
     "b31-catalan-g-first-5-terms-lower": {
       "rel_dir": "ca/b31-catalan-g-first-5-terms-lower",
