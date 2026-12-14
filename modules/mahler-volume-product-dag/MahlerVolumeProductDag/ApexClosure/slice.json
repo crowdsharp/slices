@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mahler-volume-product-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "porter",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/OAI/Analysis/Mahler/MainTheorem.lean",
+  "value_exact": "17754 LOC",
+  "value_display": "17754 LOC (v4.36.0)",
+  "notes": "Lean 4.36.0 port of OpenAI's Apache-2.0 symmetric Mahler proof, certifying the exact locked coordinate-polar bound for d >= 4. Supersedes rejected record 9391 by expanding all five upstream local conjugation notations to their underlying terms. The resulting file passes local Lake build at trust zero and the axiom audit reports only propext, Classical.choice and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d043d657e1fe262f93243d1f97fb510afadcafb5437656737e0e5613219d6abd",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

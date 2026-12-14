@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadamard-4k-matrices-dag-dyadic-walsh-hadamard-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "70 LOC",
+  "value_display": "70 LOC (v4.36.0)",
+  "notes": "Uses an explicit order-two sign matrix and iterated checked block doubling to produce each dyadic order.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d055613ef6dfb09e348a33b0c8702a89c7ba56ed8f24f429877bb800077a9a5d",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

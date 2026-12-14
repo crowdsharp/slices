@@ -1,0 +1,16 @@
+{
+  "slug": "summit-irrationality-zeta",
+  "item_kind": "summit",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Apache-2.0 Axiom Math formalization by Kenny Lau and collaborators of Aabir Fauzan's proof of zeta(5) irrationality, source commit ac05f15d9eb58a190361f7461e794f539db041ff. Ported to Lean and Mathlib v4.36.0 and switched the prime-number-theorem dependency to Mathlib WeakPNT. The exact locked real-series predicate comes before the source declarations. The complete standalone file passed lake build SharpBoundsTarget at trust zero with only propext, Classical.choice, and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "edbcc0650c295bf4bb432f189fdcd92ecc0ae1f7463e2317e43e73e2caf84380",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
