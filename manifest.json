@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T23:27:55Z",
-  "manifest_sha256": "fbde9f7a315f8f4d21cce4c398e0000a310eb7582a30d8d8b5d70490f0c39765",
-  "slice_count": 24246,
+  "generated_at": "2026-12-14T23:48:15Z",
+  "manifest_sha256": "f959ed31d11045b59638065c5b21a6d4c94384c0f91a38ffba83ed74a4d93f68",
+  "slice_count": 24247,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484924,6 +484924,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Ports the Hughes theorem at 40748 digits to Lean 4.36 and the exact CrowdSharp modular power-sum and logarithmic predicate. All computations are checked by the standard kernel."
+    },
+    "b23-erdos-straus-vaughan-exceptional": {
+      "rel_dir": "er/b23-erdos-straus-vaughan-exceptional",
+      "sha256": "fcb15e654f10731dcd4f71d9d428e0cb367fd15b06f556b7212268733a316dc8",
+      "value_exact": "3/4",
+      "value_float": 0.75,
+      "value_display": "0.75 (3/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 18701,
+      "source_kb": 920.04,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Ports Trybushnyi Corollary E.2 from the public v3 formalization to Lean 4.36. The proof checks the exact exceptional-set count and absorbs the finite range into a uniform multiplier."
     }
   },
   "summit_slices": {
