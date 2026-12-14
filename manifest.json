@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T11:32:33Z",
-  "manifest_sha256": "ac640375f7218eb625d694e4969459559d2ac827fd113108c2a0fd424cc99852",
-  "slice_count": 24233,
+  "generated_at": "2026-12-14T12:10:40Z",
+  "manifest_sha256": "3e16286112abaaf1e9eca4c1f342b05e53fecba297179f0b9085fa0b434ada97",
+  "slice_count": 24234,
   "summit_slice_count": 4,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484664,6 +484664,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "The locked predicate uses the principal Complex.log, whose imaginary part is in [-pi,pi]. The checked bound holds for every positive C with a finite cutoff and does not use RH. This submission concerns the exact locked predicate. The classical S(T) uses an argument continued along a path."
+    },
+    "b14-schoenfeld-psi-rh": {
+      "rel_dir": "sc/b14-schoenfeld-psi-rh",
+      "sha256": "b48da672c70131cad1933f33559b3fb52903214d7500af5ac011de5afa6e082a",
+      "value_exact": "39789/1000000",
+      "value_float": 0.039789,
+      "value_display": "0.039789",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 18427,
+      "source_kb": 840.16,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Standalone Lean v4.36.0 port of the conditional Schoenfeld estimate. The exact predicate is declared before the vendored namespaces. The finite interval is checked with the structural lcm walk, and the large range uses the smoothed formula. The locked critical-strip hypothesis is equivalent to Mathlib RH. The verified 1/(8*pi) coefficient implies 39789/1000000."
     }
   },
   "summit_slices": {
