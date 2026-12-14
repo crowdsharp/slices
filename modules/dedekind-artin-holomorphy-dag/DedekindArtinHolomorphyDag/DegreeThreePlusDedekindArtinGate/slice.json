@@ -1,16 +1,16 @@
 {
   "slug": "mod-dedekind-artin-holomorphy-dag-degree-three-plus-dedekind-artin-gate",
   "item_kind": "module",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "13 LOC",
-  "value_display": "13 LOC (v4.36.0)",
-  "notes": "Verified the locked Lean 4.36.0 export.",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Uses positive degree and partitions the revised arbitrary-number-field target into degrees one, two and at least three.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "dab2589a7cf881c82719fe62ce71a86357b3bbf87865bcb8c5e4b861f2de3d03",
-  "recorded_date": "2026-12-13",
+  "proof_sha256": "ce03e5c226a3e2be552c6181eadf8a5ce092b9f3552e3e339261a43bc60da593",
+  "recorded_date": "2026-12-14",
   "verified_by": "crowdsharp-gatekeeper"
 }

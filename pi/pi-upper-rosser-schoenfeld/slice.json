@@ -1,0 +1,17 @@
+{
+  "slug": "pi-upper-rosser-schoenfeld",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1255059/1000000",
+  "value_display": "1.255059",
+  "notes": "Unconditional exact all-real-x bound. The period-30 Chebyshev factorial identity yields psi(n) <= 1.1064*n + 11*sqrt(n), and explicit Abel summation bounds pi(floor x) above one million. Below one million, the kernel verifies an OR of structural divisor bitmasks, exact survivor counts in contiguous blocks, and rational logarithm upper bounds. Only the three standard axioms on Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50a36e77f245b4fd6e775d4ff7c5e3e7ff3df6c79674c15e5601e46a7e3fa401",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.255059
+}
