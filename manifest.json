@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T23:48:15Z",
-  "manifest_sha256": "f959ed31d11045b59638065c5b21a6d4c94384c0f91a38ffba83ed74a4d93f68",
-  "slice_count": 24247,
+  "generated_at": "2026-12-14T23:53:27Z",
+  "manifest_sha256": "518ea99639c2f9bb3e3963cc6d0044cbd7ff71ee7ed82e3193a1bbcdaabb4f32",
+  "slice_count": 24249,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484944,6 +484944,46 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Ports Trybushnyi Corollary E.2 from the public v3 formalization to Lean 4.36. The proof checks the exact exceptional-set count and absorbs the finite range into a uniform multiplier."
+    },
+    "b18-erdos-straus-exceptional-exp": {
+      "rel_dir": "er/b18-erdos-straus-exceptional-exp",
+      "sha256": "d2a058d9e4bcd0f71c3fa1be8f04239452c61840ccfbe671d672d94f11f8823a",
+      "value_exact": "3/4",
+      "value_float": 0.75,
+      "value_display": "0.75 (3/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 18701,
+      "source_kb": 920.0,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Ports the kernel-verified Corollary E.2 and transfers its rational solution count to the exact all-range integer-count predicate at exponent 3/4."
+    },
+    "b28-erdos-straus-exceptional-exp": {
+      "rel_dir": "er/b28-erdos-straus-exceptional-exp",
+      "sha256": "2f9018cbff1525305c6b9d4a3b7e574c4d9d56971d29c60a1e1a282da988cc92",
+      "value_exact": "1/4",
+      "value_float": 0.25,
+      "value_display": "0.25 (1/4)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 18701,
+      "source_kb": 919.99,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-14",
+      "git_commit": "",
+      "notes": "Ports Trybushnyi Corollary E.2 to the frozen complementary exponent C = 1/4. Its power 1-C equals 3/4, and the proof checks all N starting at the locked cutoff 10."
     }
   },
   "summit_slices": {
