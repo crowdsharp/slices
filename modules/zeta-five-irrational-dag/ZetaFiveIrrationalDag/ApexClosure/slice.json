@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zeta-five-irrational-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25121 LOC",
+  "value_display": "25121 LOC (v4.36.0)",
+  "notes": "Exact DAG port of accepted CrowdSharp summit record 985. Mathematical proof by Aabir Fauzan, Apache-2.0 Lean formalization by Axiom Math, Kenny Lau and contributors at ac05f15d9eb58a190361f7461e794f539db041ff. The legacy-compatible Lean 4.36.0 module imports the exact Specs and verified sibling modules, uses Mathlib leaf imports only, and passes the exact target/axiom audit at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "94337cf82ac1f5c8536ef1e3129e5aafd05128397816c838ae76acfbc7bfd2dc",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}
