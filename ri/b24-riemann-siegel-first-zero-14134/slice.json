@@ -1,0 +1,17 @@
+{
+  "slug": "b24-riemann-siegel-first-zero-14134",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Thomas Lince (teal-sea/zeta-lab)",
+  "offsite_source": "zeta-lab hardy_first_zero commit b09fa4dd2f2182cf14b248e7ffc64ff03df2c534, with RSBounds compatibility adaptations",
+  "reference_url": "https://github.com/teal-sea/zeta-lab/tree/b09fa4dd2f2182cf14b248e7ffc64ff03df2c534/hunts/hardy_first_zero",
+  "value_exact": "1/100000000",
+  "value_display": "1e-8 (existential rational enclosure)",
+  "notes": "Kernel-checked Euler-Maclaurin and complex interval certificates from zeta-lab give a critical-line zero strictly between 14.13 and 14.14. The exact lock asks for existential rational endpoints around that zero. Rational density gives the stated width 1/100000000. Lean 4.36 port, trust zero and only the standard three axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "28807d343766d6f40b9c83e9735ce933ea5c22f158b4a35fb9dcba5f16a78cfd",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-08
+}
