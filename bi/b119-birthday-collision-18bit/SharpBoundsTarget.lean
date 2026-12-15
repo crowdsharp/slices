@@ -1,24 +1,7 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.RealSqrt
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bi/b119-birthday-collision-18bit/ (exclude .lake/) -/
-
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 
@@ -26,12 +9,13 @@ namespace SharpBounds
 noncomputable def target_pred (C : ℝ) : Prop :=
   Real.sqrt (2 * ((2 : ℝ) ^ 18) * Real.log 2) ≤ C
 
-theorem target_bound : target_pred (6079 / 10) := by
+theorem target_bound : target_pred (6029/10) := by
   unfold target_pred
   rw [Real.sqrt_le_iff]
   constructor
   · norm_num
-  · norm_num <;> linarith only [Real.log_two_lt_d9]
+  · norm_num
+    linarith only [Real.log_two_lt_d9]
 
 end SharpBounds
 
