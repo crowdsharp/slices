@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:23:52Z",
-  "manifest_sha256": "11e71d1fe78baf35a72b9c82c78f19f68fa690ac60e76bc924f521fee166d3eb",
+  "generated_at": "2026-12-15T20:24:57Z",
+  "manifest_sha256": "60659cb7a6e74353e436712c788d31c985063149dab14b3be5a277bebd7a069e",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -303326,24 +303326,24 @@
       "notes": "Checked the ordered witness (10, 3). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-113": {
-      "rel_dir": "b9/b92-fermat-two-squares-113",
-      "sha256": "9730ba995c7de32eb01359c8cc2d5072aef5e4ee60eaade86825bb2ab616a44d",
-      "value_exact": "10",
-      "value_float": 10.0,
-      "value_display": "10",
+      "rel_dir": "fe/b92-fermat-two-squares-113",
+      "sha256": "175cfec49b771f68530fbec301a34799b4ece62cf8bcd8930bcb0f5c8581a2f8",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.17,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the ordered witness (8, 7). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-13": {
       "rel_dir": "b9/b92-fermat-two-squares-13",
@@ -303986,64 +303986,64 @@
       "notes": "Verified the witness x = 19 and y = 6 in the frozen Pell equation."
     },
     "b92-pell-fundamental-d11": {
-      "rel_dir": "b9/b92-pell-fundamental-d11",
-      "sha256": "a8a2d08b1f7897c568806e6bfc87eb50da5c5add6a2a56ac515c0040cd6b9397",
-      "value_exact": "20",
-      "value_float": 20.0,
-      "value_display": "20",
+      "rel_dir": "pe/b92-pell-fundamental-d11",
+      "sha256": "b5af342fb7ccde8cc37e738df9d7f871efbf926816dbc8bb2ed291e30ba4fcdf",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.2,
+      "line_count": 29,
+      "source_kb": 4.35,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the solution x = 10 and y = 3 in the frozen Pell equation."
     },
     "b92-pell-fundamental-d12": {
-      "rel_dir": "b9/b92-pell-fundamental-d12",
-      "sha256": "dba8bfb967642e29ea7d26a16945a7ee52158fe5d69cd114c4fb75673ab26d74",
-      "value_exact": "17",
-      "value_float": 17.0,
-      "value_display": "17",
+      "rel_dir": "pe/b92-pell-fundamental-d12",
+      "sha256": "2bc68414b5b9d0395a18bb0c48db432c4b6b31a6407d8a81eafd174125de92ed",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.19,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the solution x = 7 and y = 2 in the frozen Pell equation."
     },
     "b92-pell-fundamental-d13": {
-      "rel_dir": "b9/b92-pell-fundamental-d13",
-      "sha256": "a12a1d859c01f25de4adef1474a40551030c029ed80a3e01c1ff06210bac3457",
-      "value_exact": "659",
-      "value_float": 659.0,
-      "value_display": "659",
+      "rel_dir": "pe/b92-pell-fundamental-d13",
+      "sha256": "7f50627cb099b7766f855241993c1c3e0177a9298ccc0e57192009dc9be91d19",
+      "value_exact": "649",
+      "value_float": 649.0,
+      "value_display": "649",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.21,
+      "line_count": 29,
+      "source_kb": 4.37,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the solution x = 649 and y = 180 in the frozen Pell equation."
     },
     "b92-pell-fundamental-d14": {
       "rel_dir": "b9/b92-pell-fundamental-d14",
