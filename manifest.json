@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:18:05Z",
-  "manifest_sha256": "e4b0da976b092635aa9241b416d9b67be3297a9f171d7c4173f2e880f5b986e7",
+  "generated_at": "2026-12-15T22:20:57Z",
+  "manifest_sha256": "d40326ea46e54a2c1544e304e4961a0a5688729de9d8a39d4f735c3d15974fe0",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -74006,24 +74006,24 @@
       "notes": "Certifies the count 23758664096 and the exact power comparison for the sharper order-20 rate."
     },
     "b175-involutions-rate-n21": {
-      "rel_dir": "b1/b175-involutions-rate-n21",
-      "sha256": "0ed1a5d8dae947122e32d50e7987f79fd228375319e06fcba5a29cc191b58c38",
-      "value_exact": "31/78",
-      "value_float": 0.3974358974358974,
-      "value_display": "0.39744 (31/78)",
+      "rel_dir": "in/b175-involutions-rate-n21",
+      "sha256": "e40bc51445bd62104c6f2a21f2d5054a67be6150188d8d04905333ad7c882feb",
+      "value_exact": "160/401",
+      "value_float": 0.39900249376558605,
+      "value_display": "0.39900 (160/401)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.21,
+      "line_count": 53,
+      "source_kb": 5.76,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "Checks the exact order-21 involution count and integer power comparison before taking logarithms."
     },
     "b175-pentatope-n10": {
       "rel_dir": "b1/b175-pentatope-n10",
@@ -321267,23 +321267,23 @@
     },
     "rademacher-half-mass-chebyshev-radius": {
       "rel_dir": "ra/rademacher-half-mass-chebyshev-radius",
-      "sha256": "8b67f194e88dd134eca02cb909c0a5bcf712d20e84be2db4429cbac6d40cb2b7",
-      "value_exact": "1414213563/1000000000",
-      "value_float": 1.414213563,
-      "value_display": "1.41421 (1414213563/1000000000)",
+      "sha256": "4a23b8f69eccc3acace4bf52d93b752aa22e6f3ff21571002d4fbed39c3194bd",
+      "value_exact": "1414213562373095049/1000000000000000000",
+      "value_float": 1.4142135623730951,
+      "value_display": "1.414213562373095049",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 117,
-      "source_kb": 9.06,
+      "line_count": 110,
+      "source_kb": 8.61,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Tightens the rational upper bracket on the Chebyshev radius sqrt(2), keeping the verified finite sign-cube second-moment proof."
     },
     "radon-planar-min-points-threshold": {
       "rel_dir": "ra/radon-planar-min-points-threshold",
