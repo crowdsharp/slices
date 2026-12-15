@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T23:32:37Z",
-  "manifest_sha256": "1bc70926d3021c044be5ff2e22e25ebc6e5fedf9237e60fac84ca88e9f697777",
+  "generated_at": "2026-12-15T23:37:51Z",
+  "manifest_sha256": "5f81d4cb0f372eec13cde8d88c7c3b937b902d6f42ce33497dff100c19224765",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -72127,23 +72127,23 @@
     },
     "b173-motzkin-rate-n16": {
       "rel_dir": "mo/b173-motzkin-rate-n16",
-      "sha256": "89da28765355ec859439dfb6079fff4fc80e4d1354ea4254f98ee66e0eb8bf83",
-      "value_exact": "7469/10000",
-      "value_float": 0.7469,
-      "value_display": "0.7469 (7469/10000)",
+      "sha256": "6977634cbd60512655b632dc54f8f0ab568ee9c5078fbdfd8b4b7f0ba4da4231",
+      "value_exact": "101/130",
+      "value_float": 0.7769230769230769,
+      "value_display": "0.77692 (101/130)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 5.97,
+      "line_count": 52,
+      "source_kb": 5.46,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Kernel-checks the Motzkin count and compares integer powers to certify the locked logarithmic rate."
+      "notes": "The exact count 853467 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b173-motzkin-rate-n17": {
       "rel_dir": "mo/b173-motzkin-rate-n17",
@@ -72307,23 +72307,23 @@
     },
     "b173-motzkin-rate-n25": {
       "rel_dir": "mo/b173-motzkin-rate-n25",
-      "sha256": "a5b58cc51001efcff6d56f7c628fc995f403cfe594f53a9c34bbdded9c36e9b5",
-      "value_exact": "8047/10000",
-      "value_float": 0.8047,
-      "value_display": "0.8047 (8047/10000)",
+      "sha256": "cb83476464bddc68a66f099cd447d2f3ab61ee47cc682ee67214983f63eeda54",
+      "value_exact": "1323/1585",
+      "value_float": 0.8347003154574133,
+      "value_display": "0.83470 (1323/1585)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 5.98,
+      "line_count": 52,
+      "source_kb": 5.48,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Kernel-checks the Motzkin count and compares integer powers to certify the locked logarithmic rate."
+      "notes": "The exact count 9043402501 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b174-lah-n10-k4": {
       "rel_dir": "b1/b174-lah-n10-k4",
