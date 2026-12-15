@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T03:06:15Z",
-  "manifest_sha256": "be59223f1ae9896a850d4863525fc0c351e466d023de5c1a05d4827af3f8e0db",
+  "generated_at": "2026-12-15T03:10:17Z",
+  "manifest_sha256": "b36a5fd4f36ce5c16f54120ca8bae3020decbd8a8cc15e0febedf7a6199ecec4",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -21547,23 +21547,23 @@
     },
     "b121-abundance-excess-120": {
       "rel_dir": "ab/b121-abundance-excess-120",
-      "sha256": "939bca7ef2275c66a0daaaa179088922a2132190d2f793eea02ff39ea1b47e3d",
-      "value_exact": "118",
-      "value_float": 118.0,
-      "value_display": "118",
+      "sha256": "a64d7b95c174fc6d6d215f9c6804876cbd3e0422b881ff51a15f910ee3be4c3a",
+      "value_exact": "120",
+      "value_float": 120.0,
+      "value_display": "120",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.33,
+      "line_count": 33,
+      "source_kb": 4.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Expanded Nat.divisors 120 with the existing Mathlib simproc and evaluated the exact divisor sum and excess 120. Lean 4.36.0 at trust zero."
     },
     "b121-abundance-excess-1260": {
       "rel_dir": "ab/b121-abundance-excess-1260",
@@ -21607,23 +21607,23 @@
     },
     "b121-abundance-excess-180": {
       "rel_dir": "ab/b121-abundance-excess-180",
-      "sha256": "5ba0127fbed5c750b036dcee54871a4c2dc0921f2d9cb1e096706587336b9fc3",
-      "value_exact": "184",
-      "value_float": 184.0,
-      "value_display": "184",
+      "sha256": "c245a6c91c28d53fd3696dfdcee3a573576e97dc33b7399bf85850f5819c77e9",
+      "value_exact": "186",
+      "value_float": 186.0,
+      "value_display": "186",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.33,
+      "line_count": 33,
+      "source_kb": 4.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Expanded Nat.divisors 180 with the existing Mathlib simproc and evaluated the exact divisor sum and excess 186. Lean 4.36.0 at trust zero."
     },
     "b121-abundance-excess-24": {
       "rel_dir": "ab/b121-abundance-excess-24",
@@ -21647,23 +21647,23 @@
     },
     "b121-abundance-excess-240": {
       "rel_dir": "ab/b121-abundance-excess-240",
-      "sha256": "62467fb330357abc8e10282c0bf1547218e0192eca15c4c2d6f351baf3e35251",
-      "value_exact": "262",
-      "value_float": 262.0,
-      "value_display": "262",
+      "sha256": "383886faeef21f2b405dbacab30b38a8c68f11c1f2c653719ae43882084644d5",
+      "value_exact": "264",
+      "value_float": 264.0,
+      "value_display": "264",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.33,
+      "line_count": 33,
+      "source_kb": 4.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Expanded Nat.divisors 240 with the existing Mathlib simproc and evaluated the exact divisor sum and excess 264. Lean 4.36.0 at trust zero."
     },
     "b121-abundance-excess-2520": {
       "rel_dir": "ab/b121-abundance-excess-2520",
@@ -21707,23 +21707,23 @@
     },
     "b121-abundance-excess-360": {
       "rel_dir": "ab/b121-abundance-excess-360",
-      "sha256": "340975feea528d8d764e2540b21d41d1a16eedd7b5bb1d79ff784e59aa3ac5f0",
-      "value_exact": "448",
-      "value_float": 448.0,
-      "value_display": "448",
+      "sha256": "325e86d5dce16df2c38137c417cef25af2adb357a5b5da60a56403c0a507228c",
+      "value_exact": "450",
+      "value_float": 450.0,
+      "value_display": "450",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.33,
+      "line_count": 33,
+      "source_kb": 4.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Expanded Nat.divisors 360 with the existing Mathlib simproc and evaluated the exact divisor sum and excess 450. Lean 4.36.0 at trust zero."
     },
     "b121-abundance-excess-48": {
       "rel_dir": "ab/b121-abundance-excess-48",
@@ -21787,23 +21787,23 @@
     },
     "b121-abundance-excess-720": {
       "rel_dir": "ab/b121-abundance-excess-720",
-      "sha256": "e731fe387ac962d3e5a083024d8184e1640c0665f310da4df963c618fe4946ac",
-      "value_exact": "976",
-      "value_float": 976.0,
-      "value_display": "976",
+      "sha256": "306b143bdd31de10b1e634c3c911ff36f17b7584788d66ef1d784cd360091167",
+      "value_exact": "978",
+      "value_float": 978.0,
+      "value_display": "978",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.33,
+      "line_count": 33,
+      "source_kb": 4.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Expanded Nat.divisors 720 with the existing Mathlib simproc and evaluated the exact divisor sum and excess 978. Lean 4.36.0 at trust zero."
     },
     "b121-abundance-excess-840": {
       "rel_dir": "ab/b121-abundance-excess-840",
