@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T19:29:36Z",
-  "manifest_sha256": "f15e0872665e558ba21b92a495658e6d3d055d2b7413ffd3faeb2a828784557b",
+  "generated_at": "2026-12-15T19:30:48Z",
+  "manifest_sha256": "434110859b8f6a7ac20925a8f09d77a368dcdeaf2d1daa9a74c749de30a27e24",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -3166,24 +3166,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b102-waring-cubes-15": {
-      "rel_dir": "b1/b102-waring-cubes-15",
-      "sha256": "c7756c99b394f59616f0a17765899abf77b726995afe99b78c6f5825ed162ab7",
-      "value_exact": "9",
-      "value_float": 9.0,
-      "value_display": "9",
+      "rel_dir": "wa/b102-waring-cubes-15",
+      "sha256": "7437e798cc6198c99abaa2cd33c115e9e4f103df31e1d42ad801817f0345a6e1",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.23,
+      "line_count": 29,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified an explicit sum of 8 cubes and the length of its witness list."
     },
     "b102-waring-cubes-23": {
       "rel_dir": "b1/b102-waring-cubes-23",
@@ -3206,8 +3206,28 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b102-waring-cubes-31": {
-      "rel_dir": "b1/b102-waring-cubes-31",
-      "sha256": "bb27810bc703eeee9f55a14d467c42a25b355b6ad7eaff8f3380dfb1af37d391",
+      "rel_dir": "wa/b102-waring-cubes-31",
+      "sha256": "8843ab04acf86b233ecdd420f6a20d2562df32973cb5032e44eaa35ccddbdefe",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 29,
+      "source_kb": 4.39,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Certified an explicit sum of 5 cubes and the length of its witness list."
+    },
+    "b102-waring-cubes-39": {
+      "rel_dir": "wa/b102-waring-cubes-39",
+      "sha256": "dc061da1ee19c547d314055615bb70fcba6c3622e4cdc0a94d5360a4424566c4",
       "value_exact": "6",
       "value_float": 6.0,
       "value_display": "6",
@@ -3217,33 +3237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.22,
+      "line_count": 29,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
-    },
-    "b102-waring-cubes-39": {
-      "rel_dir": "b1/b102-waring-cubes-39",
-      "sha256": "afb6ec2d5f5d72cc2dc815a1bf4728ce4625f1d204cac5dfc10bff38d98e81ad",
-      "value_exact": "7",
-      "value_float": 7.0,
-      "value_display": "7",
-      "versions": [
-        "v4.36.0"
-      ],
-      "toolchain": "v4.36.0",
-      "file_count": 5,
-      "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.23,
-      "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
-      "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified an explicit sum of 6 cubes and the length of its witness list."
     },
     "b102-waring-cubes-47": {
       "rel_dir": "b1/b102-waring-cubes-47",
