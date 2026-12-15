@@ -1,17 +1,8 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.NormNum
 
 @[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/za/b107-zarankiewicz-cr-k5-7/ (exclude .lake/) -/
-
 
 namespace SharpBounds
 
@@ -19,13 +10,11 @@ namespace SharpBounds
 noncomputable def target_pred (C : ℝ) : Prop :=
   (((5 / 2) * ((5 - 1) / 2) * (7 / 2) * ((7 - 1) / 2) : ℕ) : ℝ) ≤ C
 
-theorem target_bound : target_pred (37) := by
-  dsimp only [target_pred]
-  first
-  | solve | norm_num [Fin.sum_univ_succ, Fin.prod_univ_succ, Fin.sum_univ_zero, Fin.prod_univ_zero, Fintype.card_fin, Nat.factorial, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  | solve | intros; norm_cast; omega
+theorem target_bound : target_pred (36) := by
+  have h : ((5 / 2) * ((5 - 1) / 2) * (7 / 2) * ((7 - 1) / 2) : ℕ) = 36 := rfl
+  unfold target_pred
+  rw [h, Nat.cast_ofNat]
 
 end SharpBounds
 
-set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
