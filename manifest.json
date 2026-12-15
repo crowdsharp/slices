@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T23:37:51Z",
-  "manifest_sha256": "5f81d4cb0f372eec13cde8d88c7c3b937b902d6f42ce33497dff100c19224765",
-  "slice_count": 24259,
+  "generated_at": "2026-12-15T23:43:38Z",
+  "manifest_sha256": "73961c1f7be8ae053b7d5f18e300bc37eee6a345f00f213b454b9232f6f4809a",
+  "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -73926,24 +73926,24 @@
       "notes": "The exact count 46206736 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b175-involutions-rate-n17": {
-      "rel_dir": "b1/b175-involutions-rate-n17",
-      "sha256": "ea527539b91fd64dddb771706a73f05f3c113246cfb46f83f3aaf9cfe804117d",
-      "value_exact": "31/78",
-      "value_float": 0.3974358974358974,
-      "value_display": "0.39744 (31/78)",
+      "rel_dir": "in/b175-involutions-rate-n17",
+      "sha256": "6dcb3adf673813c00e8c1f8cab38f4bc98a6407128c7e649ef3f06f2f415c550",
+      "value_exact": "80/201",
+      "value_float": 0.39800995024875624,
+      "value_display": "0.39801 (80/201)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.21,
+      "line_count": 54,
+      "source_kb": 5.74,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "The exact count 211799312 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b175-involutions-rate-n18": {
       "rel_dir": "b1/b175-involutions-rate-n18",
@@ -101206,24 +101206,24 @@
       "notes": "The exact count 1355345464406015082330 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b205-balanced-trinomial-rate-n17": {
-      "rel_dir": "b2/b205-balanced-trinomial-rate-n17",
-      "sha256": "e1da724dde8cb52259f11a2f803a502f3b4a8dfca197ee6eabc054a8a337d62a",
-      "value_exact": "25/27",
-      "value_float": 0.9259259259259259,
-      "value_display": "0.92593 (25/27)",
+      "rel_dir": "ba/b205-balanced-trinomial-rate-n17",
+      "sha256": "912829aafd3922620f0bf096a869564069bd8e00768f5edf246b090f9bec1773",
+      "value_exact": "1368/1477",
+      "value_float": 0.926201760324983,
+      "value_display": "0.92620 (1368/1477)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.22,
+      "line_count": 54,
+      "source_kb": 5.77,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "The exact count 34469858696831179429500 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b205-balanced-trinomial-rate-n18": {
       "rel_dir": "ba/b205-balanced-trinomial-rate-n18",
@@ -485184,6 +485184,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "Reused the half-column injection from ChubbyChaCha record 47104. The central binomial recurrence proves (19/5)^(k-1) <= choose(2k,k) for k >= 1, yielding a sharper coefficient without changing the additive 2."
+    },
+    "prime-gaps-ford-green-konyagin": {
+      "rel_dir": "pr/prime-gaps-ford-green-konyagin",
+      "sha256": "e3c5dc4257d9872474fc7e67173726aab1647a6739e7aaa140d287e023384a74",
+      "value_exact": "1000000",
+      "value_float": 1000000.0,
+      "value_display": "1,000,000",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4855,
+      "source_kb": 245.72,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "The stronger upstream large-gap scale gives every positive multiplier of the locked scale. This record uses 1000000 and retains the general positive-multiplier theorem."
     }
   },
   "summit_slices": {
