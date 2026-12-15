@@ -1,9 +1,3 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/re/b198-redundancy-floor-n31-t3/ (exclude .lake/) -/
-
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Choose.Basic
@@ -30,16 +24,18 @@ private theorem certified_rate {t b n p q : ℕ}
     _ = ((p : ℝ) * n * Real.log (b : ℝ)) / q := by ring
     _ ≤ Real.log (t : ℝ) := (div_le_iff₀ hq').2 (by rwa [mul_comm (Real.log (t : ℝ))])
 
-theorem target_bound : target_pred (909 / 74) := by
+theorem target_bound : target_pred (11192/911) := by
   have hv : (∑ j ∈ Finset.range (3 + 1), Nat.choose 31 j : ℕ) = 4992 := by
     norm_num [Finset.sum_range_succ, Nat.choose_eq_descFactorial_div_factorial,
       Nat.descFactorial, Nat.factorial]
   unfold target_pred
   rw [hv]
   simpa only [Nat.cast_one, Nat.cast_ofNat, one_mul] using
-    (certified_rate (t := 4992) (b := 2) (n := 1) (p := 909) (q := 74)
+    (certified_rate (t := 4992) (b := 2) (n := 1) (p := 11192) (q := 911)
       (by decide) (by decide) (by decide) (by decide +kernel))
 
-#print axioms target_bound
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

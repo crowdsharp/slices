@@ -1,9 +1,4 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/mo/b36-mod3-prime-race-normalized-peak-2000/ (exclude .lake/) -/
-
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -91,23 +86,65 @@ private theorem rcount (r : ℕ) :
       count (primeAt 2 (fun p => decide (p%3=r))) 60 :=
   prime_count 2 59 _ _ (fun _ => by simp only [decide_eq_true_eq])
 
-theorem target_bound : target_pred (53/25 : ℝ) := by
+private def logPartial (x : ℚ) (n : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range n, x^(2*i+1) / (2*i+1 : ℕ)
+
+private def logRemainder (x : ℚ) (n : ℕ) : ℚ :=
+  2 * x^(2*n+1) / (1-x^2)
+
+private theorem log_bounds (x : ℚ) (hx0 : 0 ≤ x) (hx1 : x < 1) (n : ℕ) :
+    (logPartial x n : ℝ) ≤ Real.log ((1+x)/(1-x) : ℝ) ∧
+      Real.log ((1+x)/(1-x) : ℝ) ≤ ((logPartial x n + logRemainder x n : ℚ) : ℝ) := by
+  have h0 : (0 : ℝ) ≤ x := by exact_mod_cast hx0
+  have h1 : (x : ℝ) < 1 := by exact_mod_cast hx1
+  have hL := Real.sum_range_le_log_div h0 h1 n
+  have hU := Real.log_div_le_sum_range_add h0 h1 n
+  unfold logPartial logRemainder
+  push_cast
+  constructor
+  · linarith only [hL]
+  · rw [mul_div_assoc]
+    linarith only [hU]
+
+private theorem log59_bounds :
+    (4077537443905719450616/1000000000000000000000 : ℝ) ≤ Real.log 59 ∧ Real.log 59 ≤ (4077537443905719450617/1000000000000000000000 : ℝ) := by
+  obtain ⟨h2L,h2U⟩ := log_bounds (1/3) (by norm_num) (by norm_num) 26
+  obtain ⟨hmL,hmU⟩ := log_bounds (27/91) (by norm_num) (by norm_num) 26
+  rw [show ((1 + ((1/3 : ℚ) : ℝ)) / (1 - ((1/3 : ℚ) : ℝ))) = 2 by norm_num] at h2L h2U
+  rw [show ((1 + ((27/91 : ℚ) : ℝ)) / (1 - ((27/91 : ℚ) : ℝ))) = 59/32 by norm_num] at hmL hmU
+  have hl : (4077537443905719450616/1000000000000000000000 : ℚ) ≤ 5 * logPartial (1/3) 26 + logPartial (27/91) 26 := by
+    decide +kernel
+  have hu : 5 * (logPartial (1/3) 26 + logRemainder (1/3) 26) +
+      (logPartial (27/91) 26 + logRemainder (27/91) 26) ≤ (4077537443905719450617/1000000000000000000000 : ℚ) := by
+    decide +kernel
+  have hl' := (Rat.cast_le (K := ℝ)).2 hl
+  have hu' := (Rat.cast_le (K := ℝ)).2 hu
+  push_cast at hl' hu'
+  simp only [Rat.cast_add] at h2U hmU
+  have hm : Real.log (59/32 : ℝ) = Real.log 59 - 5 * Real.log 2 := by
+    rw [Real.log_div (by norm_num) (by norm_num), show (32 : ℝ) = 2^5 by norm_num,
+      Real.log_pow]
+    norm_num
+  rw [hm] at hmL hmU
+  constructor <;> linarith only [h2L,h2U,hmL,hmU,hl',hu']
+
+
+theorem target_bound : target_pred (2123400637222471212/1000000000000000000 : ℝ) := by
   refine ⟨59,by norm_num,by norm_num,?_⟩
   rw [rcount 2,rcount 1]
   have ha : count (primeAt 2 (fun p => decide (p%3=2))) 60 = 10 := by decide +kernel
   have hb : count (primeAt 2 (fun p => decide (p%3=1))) 60 = 6 := by decide +kernel
   rw [ha,hb]
-  have h1 : Real.log (64/59 : ℝ) ≤ 5/59 := by
-    have h := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 64/59)
-    norm_num at h ⊢
-    linarith
-  have h2 : Real.log 59 + Real.log (64/59 : ℝ) = 6*Real.log 2 := by
-    rw [← Real.log_mul (by norm_num) (by norm_num)]
-    rw [show (59 : ℝ)*(64/59) = 2^6 by norm_num,Real.log_pow]
-    norm_num
-  have hs : Real.sqrt 59 ≤ 7682/1000 := (Real.sqrt_le_left (by norm_num)).2 (by norm_num)
-  linarith [Real.log_two_gt_d9]
-
-#print axioms target_bound
+  have hs : Real.sqrt 59 ≤ 7681145747868608175770/1000000000000000000000 :=
+    (Real.sqrt_le_left (by norm_num)).2 (by norm_num)
+  have hh := mul_le_mul_of_nonneg_left hs
+    (by norm_num : (0 : ℝ) ≤ 2123400637222471212/1000000000000000000)
+  have hcalc : (2123400637222471212/1000000000000000000 : ℝ) * (7681145747868608175770/1000000000000000000000) ≤
+      4 * (4077537443905719450616/1000000000000000000000) := by norm_num
+  norm_num only [Nat.cast_ofNat] at *
+  linarith only [hh,hcalc,log59_bounds.1]
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
