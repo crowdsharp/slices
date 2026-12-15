@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:28:49Z",
-  "manifest_sha256": "8710242fdfaa6be6dfb0b88960cf9892e0bd5142a60a1d8a31944b747f461b4f",
+  "generated_at": "2026-12-15T22:47:25Z",
+  "manifest_sha256": "8f17c6eb52dc6fb66a686c5952a452c2f86e8c85dd4a5d8129ffddcdbbabdb4f",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -157367,23 +157367,23 @@
     },
     "b28-grimm-base-verification": {
       "rel_dir": "gr/b28-grimm-base-verification",
-      "sha256": "2859920c483eff7798ae4ef9dde4794470364056f4723fa1cdd48bfd924a6ba4",
-      "value_exact": "4096",
-      "value_float": 4096.0,
-      "value_display": "4096",
+      "sha256": "ed4569eb706e4aedfaaed51e19925505b2819cd3ac78bdb1526c9afe9335f354",
+      "value_exact": "8192",
+      "value_float": 8192.0,
+      "value_display": "8192",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1771,
-      "source_kb": 161.96,
+      "line_count": 514,
+      "source_kb": 51.17,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Standalone verified Grimm assignments for every composite block with endpoints in [2,4096]. Reuses a balanced interval certificate and an explicit distinct prime factor assignment per maximal composite run."
+      "notes": "Checks injective prime-divisor assignments for 1,027 composite runs in small structural Boolean certificates, joined across verified primes."
     },
     "b28-inverse-galois-sporadic-25": {
       "rel_dir": "in/b28-inverse-galois-sporadic-25",
