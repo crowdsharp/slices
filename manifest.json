@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:05:15Z",
-  "manifest_sha256": "14b3cda98e990649305ef7cc894bdbab2411853809f9d2feb17cc4f9b0592701",
+  "generated_at": "2026-12-15T21:10:30Z",
+  "manifest_sha256": "453c8538710888d6d057edf70974661c23fd270e94264defd2132a1e93714acd",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -157646,24 +157646,24 @@
       "notes": "Verifies three Thabit ibn Qurra amicable pairs at exponents 2, 4 and 7, including prime factors, both exact divisor sums, and distinctness."
     },
     "b28-thabit-first-five-primes": {
-      "rel_dir": "b2/b28-thabit-first-five-primes",
-      "sha256": "f37d36e38be2c4d6b44e484bc54e198aebf0a543a4e24c34cde98dab2f582b1e",
-      "value_exact": "43",
-      "value_float": 43.0,
-      "value_display": "43",
+      "rel_dir": "th/b28-thabit-first-five-primes",
+      "sha256": "7f366358dba34a89ebea89fcd9b78af7582de116ac698041220bc0c275fc4d1a",
+      "value_exact": "143",
+      "value_float": 143.0,
+      "value_display": "143",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 73,
-      "source_kb": 6.22,
+      "line_count": 97,
+      "source_kb": 8.93,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certified primality of 26388279066623 at exponent 43 using a recursive Lucas certificate."
+      "notes": "Ported the existing PrimePrefixExtension Lucas certificate. The factor tree and modular power checks certify that 3 * 2^143 - 1 is prime."
     },
     "b28-wagstaff-first-five-primes": {
       "rel_dir": "wa/b28-wagstaff-first-five-primes",
@@ -310706,24 +310706,24 @@
       "notes": "Proves the rational logarithm ratio by comparing exact integer powers and using monotonicity of the logarithm."
     },
     "b99-mm-schonhage-2548": {
-      "rel_dir": "b9/b99-mm-schonhage-2548",
-      "sha256": "b95b984feabddbe585888bc5fc9e5d232b8f174da2fc43578e09cfb9198cc7a4",
-      "value_exact": "13/5",
-      "value_float": 2.6,
-      "value_display": "2.6 (13/5)",
+      "rel_dir": "mm/b99-mm-schonhage-2548",
+      "sha256": "7820e04734c919c92af654bad4c0f8d4572e2693f350ee3f0f3e32446fab3bf0",
+      "value_exact": "51/20",
+      "value_float": 2.55,
+      "value_display": "2.55",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 69,
-      "source_kb": 6.99,
+      "line_count": 46,
+      "source_kb": 5.61,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the sharper logarithm ratio using dyadic decompositions and rational bounds on the numerator and denominator."
     },
     "b99-mm-strassen-2x2-7": {
       "rel_dir": "b9/b99-mm-strassen-2x2-7",
