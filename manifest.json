@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:10:30Z",
-  "manifest_sha256": "453c8538710888d6d057edf70974661c23fd270e94264defd2132a1e93714acd",
+  "generated_at": "2026-12-15T21:24:50Z",
+  "manifest_sha256": "238d6c82c777d758580534a44a0c14e332d0e9337baa153e707581240b876055",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -176146,24 +176146,24 @@
       "notes": "The consecutive positive square gap is at least three, attained by four and one."
     },
     "b32-chebyshev-bias-mod3-prefix-1000": {
-      "rel_dir": "b3/b32-chebyshev-bias-mod3-prefix-1000",
-      "sha256": "5a2c685fb28c23b8b65ad98d92fa724a94a3416be35fea7b64b3bc571040513e",
-      "value_exact": "10000",
-      "value_float": 10000.0,
-      "value_display": "10000",
+      "rel_dir": "ch/b32-chebyshev-bias-mod3-prefix-1000",
+      "sha256": "0bda2771e01216a3beba70993ac84c69b8fc6c01100995869d43759890a2a45a",
+      "value_exact": "100000",
+      "value_float": 100000.0,
+      "value_display": "100000",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 270,
-      "source_kb": 14.35,
+      "line_count": 943,
+      "source_kb": 44.18,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Verified exact chunk states through 100,000 with zero reversals. A certified finite table of primes below 317 makes the trial-division checks faster."
     },
     "b32-chebyshev-bias-mod8-nonres-100": {
       "rel_dir": "b3/b32-chebyshev-bias-mod8-nonres-100",
