@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T02:34:49Z",
-  "manifest_sha256": "d600e1cd0858c33b1a6a517e3748e896196699549aaf7e35ea7476e8ee572328",
+  "generated_at": "2026-12-15T02:37:54Z",
+  "manifest_sha256": "20e8b79d2e80c2ce8334ab06ca3f686fec61a855d20c58bee03e01d09e432717",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -4026,84 +4026,84 @@
       "notes": "Evaluated the two locked Nat.fib terms at Lucas index 15 by kernel reduction, yielding the exact value 1364. Lean 4.36.0 checked at trust zero."
     },
     "b103-lucas-exact-16": {
-      "rel_dir": "b1/b103-lucas-exact-16",
-      "sha256": "a317b6b255273583993f992818ecb20978971413ef60d596378c1d8e73679b6a",
-      "value_exact": "2206",
-      "value_float": 2206.0,
-      "value_display": "2206",
+      "rel_dir": "lu/b103-lucas-exact-16",
+      "sha256": "546e7695d79051f56138053010115c2c3f4ac54970db057a17d2d14441787361",
+      "value_exact": "2207",
+      "value_float": 2207.0,
+      "value_display": "2207",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.3,
+      "line_count": 33,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by kernel reduction of both locked Nat.fib terms at Lucas index 16, yielding exact value 2207. Lean 4.36.0 at trust zero."
     },
     "b103-lucas-exact-17": {
-      "rel_dir": "b1/b103-lucas-exact-17",
-      "sha256": "89af48a989040a4f3d872fb0b0febb316c0500fbb2e58188305caeb7e534d474",
-      "value_exact": "3570",
-      "value_float": 3570.0,
-      "value_display": "3570",
+      "rel_dir": "lu/b103-lucas-exact-17",
+      "sha256": "b82a7d1b9111cd3a4dda1c616c7d27e3f01e0e4cf5256bf7eacb1fc1ac12dc87",
+      "value_exact": "3571",
+      "value_float": 3571.0,
+      "value_display": "3571",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.3,
+      "line_count": 33,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by kernel reduction of both locked Nat.fib terms at Lucas index 17, yielding exact value 3571. Lean 4.36.0 at trust zero."
     },
     "b103-lucas-exact-18": {
-      "rel_dir": "b1/b103-lucas-exact-18",
-      "sha256": "6fd9a7b2a3c49b4f6c65d866c3e3cd38c8d25bcd07efb5eab891ac0c2568d9ed",
-      "value_exact": "5777",
-      "value_float": 5777.0,
-      "value_display": "5777",
+      "rel_dir": "lu/b103-lucas-exact-18",
+      "sha256": "89eaec948321832363c53c15eb3878e2b1d7095193388651cacd07a214084961",
+      "value_exact": "5778",
+      "value_float": 5778.0,
+      "value_display": "5778",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.3,
+      "line_count": 33,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by kernel reduction of both locked Nat.fib terms at Lucas index 18, yielding exact value 5778. Lean 4.36.0 at trust zero."
     },
     "b103-lucas-exact-19": {
-      "rel_dir": "b1/b103-lucas-exact-19",
-      "sha256": "612971a2ba16859fb846aba03325768c088069e7cbea321fb7f5d276a94675e9",
-      "value_exact": "9348",
-      "value_float": 9348.0,
-      "value_display": "9348",
+      "rel_dir": "lu/b103-lucas-exact-19",
+      "sha256": "07b5c3ba8d1c3336d81c487e89888315349bc0f73e9a3fa55b6e1630c88a85ea",
+      "value_exact": "9349",
+      "value_float": 9349.0,
+      "value_display": "9349",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.3,
+      "line_count": 33,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by kernel reduction of both locked Nat.fib terms at Lucas index 19, yielding exact value 9349. Lean 4.36.0 at trust zero."
     },
     "b103-lucas-exact-20": {
       "rel_dir": "b1/b103-lucas-exact-20",
@@ -8166,44 +8166,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b107-zarankiewicz-cr-k4-5": {
-      "rel_dir": "b1/b107-zarankiewicz-cr-k4-5",
-      "sha256": "6df805ab91806f718b11e66e3cfcc04caa42ab27939b34d208750e0eab59843c",
-      "value_exact": "9",
-      "value_float": 9.0,
-      "value_display": "9",
+      "rel_dir": "za/b107-zarankiewicz-cr-k4-5",
+      "sha256": "134331f0d3e28dae90e9deda9d0db29537f05d88e1e4736b065cf1d9e09f16a5",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 43,
-      "source_kb": 5.26,
+      "line_count": 32,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zarankiewicz formula for K_{4,5} exactly as 8 via kernel reduction. Lean 4.36.0 at trust zero."
     },
     "b107-zarankiewicz-cr-k4-6": {
-      "rel_dir": "b1/b107-zarankiewicz-cr-k4-6",
-      "sha256": "0945bdcc0613c589c2eba75651ef16906370eaba9e29cbf6cf1429d903dcf24e",
-      "value_exact": "13",
-      "value_float": 13.0,
-      "value_display": "13",
+      "rel_dir": "za/b107-zarankiewicz-cr-k4-6",
+      "sha256": "8e09af3e341911d11d7c828871f9a651bf0af5691382ba5414d77d58dbdf0046",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 43,
-      "source_kb": 5.27,
+      "line_count": 32,
+      "source_kb": 4.46,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zarankiewicz formula for K_{4,6} exactly as 12 via kernel reduction. Lean 4.36.0 at trust zero."
     },
     "b107-zarankiewicz-cr-k4-7": {
       "rel_dir": "b1/b107-zarankiewicz-cr-k4-7",
