@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:35:34Z",
-  "manifest_sha256": "5c81076d19661ed7d34b67980bfdb208284b77371fd59ed2b34230e340747822",
-  "slice_count": 24258,
+  "generated_at": "2026-12-15T20:36:36Z",
+  "manifest_sha256": "beacdbc0315e3902991274f80e7da23bf0f8edf15e6b75fcdf55fee7ec36f0bd",
+  "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -303366,44 +303366,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b92-fermat-two-squares-137": {
-      "rel_dir": "b9/b92-fermat-two-squares-137",
-      "sha256": "1ba4b6f66b8d78e22c6b34cb02d185a5bf647608f2ca1f9100aa57b5638694d9",
-      "value_exact": "13",
-      "value_float": 13.0,
-      "value_display": "13",
+      "rel_dir": "fe/b92-fermat-two-squares-137",
+      "sha256": "ba9b75969461f63411244d1e2ff0662605a90cab8a0a83170bdfd62d3d679b6e",
+      "value_exact": "4",
+      "value_float": 4.0,
+      "value_display": "4",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.17,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the ordered witness (11, 4). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-149": {
-      "rel_dir": "b9/b92-fermat-two-squares-149",
-      "sha256": "5e42b026e2f221924b5e17d181360c82faf122ae3d7801ec315ffbf159762f77",
-      "value_exact": "12",
-      "value_float": 12.0,
-      "value_display": "12",
+      "rel_dir": "fe/b92-fermat-two-squares-149",
+      "sha256": "43671df2c5007685841ce6552e2fa591dc57198dda571054d8df877ef0fee0e5",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.17,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the ordered witness (10, 7). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-157": {
       "rel_dir": "b9/b92-fermat-two-squares-157",
@@ -485164,6 +485164,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "Exact locked eventual Axler bound at 24000001/1000000. The general theorem establishes every c4>24. The locked predicate elaborates immediately after the Mathlib leaf imports. Abel summation and a fourth-order antiderivative apply the bundled Apache-2.0 StrongPNT proof (PrimeNumberTheoremAnd 127b50e33f6033e2147921167a117af96d9ba4ea) and the theta transfer adapted from Jason Davies. Lean 4.36.0 Lake build and standard-axiom audit passed. The cutoff is existential as in the lock."
+    },
+    "b23-singmaster-elem-log2-upper": {
+      "rel_dir": "si/b23-singmaster-elem-log2-upper",
+      "sha256": "6ee82409232739cdc80b988fa1a957e67fb0cf1d6adac619d3cf9b80dfa96d57",
+      "value_exact": "26/25",
+      "value_float": 1.04,
+      "value_display": "1.04",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 191,
+      "source_kb": 11.79,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Reused the half-column injection from ChubbyChaCha record 47104. The central binomial recurrence proves (19/5)^(k-1) <= choose(2k,k) for k >= 1, yielding a sharper coefficient without changing the additive 2."
     }
   },
   "summit_slices": {
