@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "119",
-  "value_display": "119",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "120",
+  "value_display": "120",
+  "notes": "Evaluated the locked Zaslavsky binomial sum for 7 hyperplanes in dimension 5 to 120 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "df73b0e9c981c2ae18deaf172d68222ca985f6113dd26a8e076866f4e6eedb1c",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "695aaaf6956b929ed73fc5cb8ff099c8b616c5bf50e3ed3077c93b33aed3975b",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 119.0
+  "value_float": 120.0
 }

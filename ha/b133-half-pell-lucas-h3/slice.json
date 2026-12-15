@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "6",
-  "value_display": "6",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Evaluated the locked half Pell–Lucas binomial sum at index 3 to the exact value 7. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e2b133d160a355fc32b0dcc3420860a7b75683083111b9b820698d59b01d9dbb",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "4968df6fb15ab6903e794ad8ee1d8c8e6b3658a97c1202ce2ede62aa14f2fe61",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 6.0
+  "value_float": 7.0
 }
