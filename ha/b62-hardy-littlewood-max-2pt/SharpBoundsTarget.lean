@@ -13,9 +13,9 @@ end SharpBounds
 
 namespace SharpBounds
 private theorem larger_and_mean (x y : ℝ) :
-    x^2 + ((x+y)/2)^2 ≤ (1309017/1000000:ℝ)*(x^2+y^2) := by
-  let u := (1309017/1000000:ℝ)-5/4
-  let v := (1309017/1000000:ℝ)-1/4
+    x^2 + ((x+y)/2)^2 ≤ (130901699437495/100000000000000:ℝ)*(x^2+y^2) := by
+  let u := (130901699437495/100000000000000:ℝ)-5/4
+  let v := (130901699437495/100000000000000:ℝ)-1/4
   have hu : 0<u := by norm_num [u]
   have hd : 0≤u*v-1/16 := by norm_num [u,v]
   refine le_of_mul_le_mul_left ?_ hu
@@ -24,7 +24,7 @@ private theorem larger_and_mean (x y : ℝ) :
   dsimp [u,v] at hs hp ⊢
   nlinarith only [hs,hp]
 
-theorem target_bound : target_pred (1309017/1000000 : ℝ) := by
+theorem target_bound : target_pred (130901699437495/100000000000000 : ℝ) := by
   refine ⟨by norm_num,?_⟩
   intro a b ha hb
   rcases le_total a b with hab|hba

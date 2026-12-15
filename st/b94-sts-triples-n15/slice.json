@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "34",
-  "value_display": "34",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Evaluated Nat.choose 15 2 at 105 and verified both conjuncts of the frozen block-count predicate.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c4b557a55056ec1d63bfd8371376fda7ad9051aa35d0fc7f0b940dcd5b931269",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "047bd4b321fd570c2e069224c376f6699688595bdbba1442773f8d7f026b23dc",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 34.0
+  "value_float": 35.0
 }
