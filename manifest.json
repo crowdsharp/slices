@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:33:59Z",
-  "manifest_sha256": "d16b486321b3018e5cfa17f6cc16625c31d86d3b325388096204913e4b465520",
+  "generated_at": "2026-12-15T21:37:53Z",
+  "manifest_sha256": "df32b9620cd298fafdf25f628830c298f328b447a47848140b1f7367c24866dc",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -101226,24 +101226,24 @@
       "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
     },
     "b205-balanced-trinomial-rate-n18": {
-      "rel_dir": "b2/b205-balanced-trinomial-rate-n18",
-      "sha256": "a272a82da476f699b5d22eb45b94aff1e9010e5daf8b076e4bb2c7124d18224e",
-      "value_exact": "13/14",
-      "value_float": 0.9285714285714286,
-      "value_display": "0.92857 (13/14)",
+      "rel_dir": "ba/b205-balanced-trinomial-rate-n18",
+      "sha256": "58392424d981163b1e356cc230059e5f28229df60cd1bdbd9c1d7d3a0d71eed3",
+      "value_exact": "171/184",
+      "value_float": 0.9293478260869565,
+      "value_display": "0.92935 (171/184)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.23,
+      "line_count": 53,
+      "source_kb": 5.82,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "Certifies the exact multinomial count 879619727485803060256500 and the integer comparison 27^(171*18) <= 879619727485803060256500^184 before taking logarithms."
     },
     "b205-balanced-trinomial-rate-n19": {
       "rel_dir": "b2/b205-balanced-trinomial-rate-n19",
