@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "35",
-  "value_display": "35",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "36",
+  "value_display": "36",
+  "notes": "Evaluated the locked Gutman energy formula for K_19 to 36 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "488a074b05d5095bfed475c5b1d767c778e70d8daec5c0ae7e5916ab5a57c625",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "03950bc03a568d29653c84b0bbd01430429656e190f83443011b3ae4cc796ab3",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 35.0
+  "value_float": 36.0
 }
