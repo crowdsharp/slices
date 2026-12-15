@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1414213563/1000000000",
-  "value_display": "1.41421 (1414213563/1000000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "1414213562373095049/1000000000000000000",
+  "value_display": "1.414213562373095049",
+  "notes": "Tightens the rational upper bracket on the Chebyshev radius sqrt(2), keeping the verified finite sign-cube second-moment proof.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8b67f194e88dd134eca02cb909c0a5bcf712d20e84be2db4429cbac6d40cb2b7",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "4a23b8f69eccc3acace4bf52d93b752aa22e6f3ff21571002d4fbed39c3194bd",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.414213563
+  "value_float": 1.4142135623730951
 }

@@ -10,13 +10,6 @@ import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.RademacherHalfMassRadiusBound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : RademacherHalfMassRadiusBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ra/rademacher-half-mass-chebyshev-radius/ (exclude .lake/) -/
-
-
 open scoped Classical
 
 namespace SharpBounds
@@ -72,8 +65,8 @@ private theorem sign_cube_second_moment (n : ℕ) (a : Fin n → ℝ) :
           nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat, Fin.sum_univ_succ, pow_succ]
         ring
 
-theorem target_bound : RademacherHalfMassRadiusBound (1414213563/1000000000) := by
-  let R : ℝ := 1414213563 / 1000000000
+theorem target_bound : RademacherHalfMassRadiusBound (1414213562373095049/1000000000000000000) := by
+  let R : ℝ := 1414213562373095049 / 1000000000000000000
   have hR : (2 : ℝ) ≤ R^2 := by norm_num [R]
   refine ⟨by norm_num, ?_⟩
   intro n a ha
