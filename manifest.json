@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T03:10:17Z",
-  "manifest_sha256": "b36a5fd4f36ce5c16f54120ca8bae3020decbd8a8cc15e0febedf7a6199ecec4",
+  "generated_at": "2026-12-15T03:15:25Z",
+  "manifest_sha256": "7619f4a0e289ec05b7186b1659a7970ced7dc248d5c5f759e35db99384664d1c",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -25706,24 +25706,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b125-zaslavsky-n10-d5": {
-      "rel_dir": "b1/b125-zaslavsky-n10-d5",
-      "sha256": "f1e58f1f0d83dce192edcf06debb198b37a94a95ce0602ec500d806c34aa7186",
-      "value_exact": "637",
-      "value_float": 637.0,
-      "value_display": "637",
+      "rel_dir": "za/b125-zaslavsky-n10-d5",
+      "sha256": "38bcbb814c424d749ccf7c446159b3ea31a47f5f4b97dfbb25fa19a1b37c4eee",
+      "value_exact": "638",
+      "value_float": 638.0,
+      "value_display": "638",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.43,
+      "line_count": 35,
+      "source_kb": 4.73,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zaslavsky binomial sum for 10 hyperplanes in dimension 5 to 638 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero."
     },
     "b125-zaslavsky-n12-d3": {
       "rel_dir": "b1/b125-zaslavsky-n12-d3",
@@ -25746,44 +25746,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b125-zaslavsky-n12-d4": {
-      "rel_dir": "b1/b125-zaslavsky-n12-d4",
-      "sha256": "919bdd5f75fac3df15cb7ba97ea6fbb4f340f553554129d2c76f06a34c3f9352",
-      "value_exact": "793",
-      "value_float": 793.0,
-      "value_display": "793",
+      "rel_dir": "za/b125-zaslavsky-n12-d4",
+      "sha256": "0c9a2cc161635e535464fadf52000e8513afb87a9442051908ae80df1f8dc8b4",
+      "value_exact": "794",
+      "value_float": 794.0,
+      "value_display": "794",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.43,
+      "line_count": 35,
+      "source_kb": 4.73,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zaslavsky binomial sum for 12 hyperplanes in dimension 4 to 794 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero."
     },
     "b125-zaslavsky-n12-d5": {
-      "rel_dir": "b1/b125-zaslavsky-n12-d5",
-      "sha256": "d5d0963c397e785cb71e6bb26d002d8d0705061429ae8a80073f457e60869b0c",
-      "value_exact": "1585",
-      "value_float": 1585.0,
-      "value_display": "1585",
+      "rel_dir": "za/b125-zaslavsky-n12-d5",
+      "sha256": "9d6584600354576f853c1067be43b712d3cefe628f9aaba7f906f186d11e06f7",
+      "value_exact": "1586",
+      "value_float": 1586.0,
+      "value_display": "1586",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.44,
+      "line_count": 35,
+      "source_kb": 4.74,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zaslavsky binomial sum for 12 hyperplanes in dimension 5 to 1586 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero."
     },
     "b125-zaslavsky-n5-d3": {
       "rel_dir": "b1/b125-zaslavsky-n5-d3",
@@ -25886,24 +25886,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b125-zaslavsky-n7-d5": {
-      "rel_dir": "b1/b125-zaslavsky-n7-d5",
-      "sha256": "e799d9910f717c4f5b988d21e1646dbb3a89b10916544cb094d6ea6e0ace4342",
-      "value_exact": "119",
-      "value_float": 119.0,
-      "value_display": "119",
+      "rel_dir": "za/b125-zaslavsky-n7-d5",
+      "sha256": "695aaaf6956b929ed73fc5cb8ff099c8b616c5bf50e3ed3077c93b33aed3975b",
+      "value_exact": "120",
+      "value_float": 120.0,
+      "value_display": "120",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.43,
+      "line_count": 35,
+      "source_kb": 4.73,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zaslavsky binomial sum for 7 hyperplanes in dimension 5 to 120 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero."
     },
     "b125-zaslavsky-n8-d3": {
       "rel_dir": "b1/b125-zaslavsky-n8-d3",
@@ -25946,24 +25946,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b125-zaslavsky-n8-d5": {
-      "rel_dir": "b1/b125-zaslavsky-n8-d5",
-      "sha256": "4487db8dbcf349d3e7f8d3b4be4e3d7a5206e75e144e2fc068ac5cdc613b769d",
-      "value_exact": "218",
-      "value_float": 218.0,
-      "value_display": "218",
+      "rel_dir": "za/b125-zaslavsky-n8-d5",
+      "sha256": "974cb1604b495342010031ad6da45ac80cea41e1628abbe392f87cea65142250",
+      "value_exact": "219",
+      "value_float": 219.0,
+      "value_display": "219",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.43,
+      "line_count": 35,
+      "source_kb": 4.73,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zaslavsky binomial sum for 8 hyperplanes in dimension 5 to 219 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero."
     },
     "b125-zaslavsky-n9-d4": {
       "rel_dir": "b1/b125-zaslavsky-n9-d4",
@@ -25986,24 +25986,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b125-zaslavsky-n9-d5": {
-      "rel_dir": "b1/b125-zaslavsky-n9-d5",
-      "sha256": "f385e7d695590181262824fcc397d88f532e512a84e18f865ca498e53fedb0ff",
-      "value_exact": "381",
-      "value_float": 381.0,
-      "value_display": "381",
+      "rel_dir": "za/b125-zaslavsky-n9-d5",
+      "sha256": "982aee2ec2c052eed2be89c9baef9daf263ae1b10034c5305a526cdeec5fb6e5",
+      "value_exact": "382",
+      "value_float": 382.0,
+      "value_display": "382",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.43,
+      "line_count": 35,
+      "source_kb": 4.73,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zaslavsky binomial sum for 9 hyperplanes in dimension 5 to 382 with Mathlib finite sums and exact binomial coefficients. Lean 4.36.0 at trust zero."
     },
     "b126-crown-edges-n10": {
       "rel_dir": "b1/b126-crown-edges-n10",
@@ -33066,24 +33066,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b133-half-pell-lucas-h3": {
-      "rel_dir": "b1/b133-half-pell-lucas-h3",
-      "sha256": "b8ebf9c749363aac2c0d3b1a236510aac78cb627a92b0ca3912fcf2e75c2776d",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "ha/b133-half-pell-lucas-h3",
+      "sha256": "4968df6fb15ab6903e794ad8ee1d8c8e6b3658a97c1202ce2ede62aa14f2fe61",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.47,
+      "line_count": 35,
+      "source_kb": 4.7,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked half Pell–Lucas binomial sum at index 3 to the exact value 7. Lean 4.36.0 at trust zero."
     },
     "b133-half-pell-lucas-h4": {
       "rel_dir": "b1/b133-half-pell-lucas-h4",
