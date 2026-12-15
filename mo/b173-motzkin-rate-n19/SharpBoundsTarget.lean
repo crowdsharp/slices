@@ -7,13 +7,6 @@ import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under mo/b173-motzkin-rate-n19/ (exclude .lake/) -/
-
-
 namespace SharpBounds
 
 /-- Motzkin Log₃ Rate log₃(M_19)/19 (n = 19). -/
@@ -28,15 +21,15 @@ private theorem logPowerComparison (x y a b : ℕ)
   rw [← Real.log_pow, ← Real.log_pow]
   exact Real.log_le_log (pow_pos hxReal _) hReal
 
-theorem target_bound : target_pred (1927/2500) := by
+theorem target_bound : target_pred (189/236) := by
   have count_eq : (∑ k ∈ Finset.range (19 / 2 + 1),
       Nat.choose 19 (2 * k) * (Nat.choose (2 * k) k / (k + 1))) = 18199284 := by
     decide +kernel
   unfold target_pred
   rw [count_eq]
-  have powers : (3 : ℕ) ^ 36613 ≤ (18199284 : ℕ) ^ 2500 := by
-    set_option exponentiation.threshold 36613 in norm_num
-  have logs := logPowerComparison 3 18199284 36613 2500 (by decide) powers
+  have powers : (3 : ℕ) ^ 3591 ≤ (18199284 : ℕ) ^ 236 := by
+    set_option exponentiation.threshold 3591 in norm_num
+  have logs := logPowerComparison 3 18199284 3591 236 (by decide) powers
   norm_num only [Nat.cast_ofNat] at logs
   apply (le_div_iff₀ (mul_pos (by norm_num) (Real.log_pos (by norm_num : (1 : ℝ) < 3)))).2
   nlinarith only [logs]

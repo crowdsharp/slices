@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1927/2500",
-  "value_display": "0.7708 (1927/2500)",
-  "notes": "Kernel-checks the Motzkin count and compares integer powers to certify the locked logarithmic rate.",
+  "value_exact": "189/236",
+  "value_display": "0.80085 (189/236)",
+  "notes": "The exact Motzkin count 18199284 gives the rate via 3^3591 <= 18199284^236.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "054728cdd27b75137bcb86d36ccd2a3972e255cf26e0ea06a00f9e678cfa84c7",
-  "recorded_date": "2026-12-13",
+  "proof_sha256": "a915aee903d37771ad5af65adcb6d4d1c00eff1acbd885f73be01a9f2d19b246",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.7708
+  "value_float": 0.8008474576271186
 }
