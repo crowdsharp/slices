@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-14T23:53:27Z",
-  "manifest_sha256": "518ea99639c2f9bb3e3963cc6d0044cbd7ff71ee7ed82e3193a1bbcdaabb4f32",
-  "slice_count": 24249,
+  "generated_at": "2026-12-15T00:11:13Z",
+  "manifest_sha256": "401c035f59558f0a20134afbc2122f41eacfafef787fc57bb32cfccf750fafb0",
+  "slice_count": 24250,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -484984,6 +484984,26 @@
       "recorded_date": "2026-12-14",
       "git_commit": "",
       "notes": "Ports Trybushnyi Corollary E.2 to the frozen complementary exponent C = 1/4. Its power 1-C equals 3/4, and the proof checks all N starting at the locked cutoff 10."
+    },
+    "b18-hardy-littlewood-p-plus-sq": {
+      "rel_dir": "ha/b18-hardy-littlewood-p-plus-sq",
+      "sha256": "802ea33d8d95a85070bd6b5ed5628a11bc9c739b32f530c954a4f79c59856cf4",
+      "value_exact": "1/10000000000",
+      "value_float": 1e-10,
+      "value_display": "0.0000000001",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 707,
+      "source_kb": 34.52,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Ordinary prime-ordered convergence at the locked width. A finite mod-four character convolution and Chebyshev bound give bounded twisted von Mangoldt sums. Dirichlet summation, an absolutely summable prime-power removal, and an inverse-square log correction give the product limit. Rational density supplies endpoints at every positive width, as required by the existential lock. The proof reuses the finite convolution reindex by Gershon Bialer and adapts the Mathlib prime-power summability argument by Michael Stoll."
     }
   },
   "summit_slices": {
