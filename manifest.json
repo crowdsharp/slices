@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:44:17Z",
-  "manifest_sha256": "cae203300bda3a4d787d7e82596cccc73482cc4da48d1674f2574e938d37fcd2",
+  "generated_at": "2026-12-15T20:49:34Z",
+  "manifest_sha256": "beb311bf8d8802e671aa6ac25ba168a366a65ff7abf8f72792cb94fcd7d44f45",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -113706,24 +113706,24 @@
       "notes": "Simplified reusable proof from 139 to 136 lines (5190 to 5086 bytes). Refactors CrowdSharp record #45841 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-gauss-circle-elem-sqrt": {
-      "rel_dir": "b2/b22-gauss-circle-elem-sqrt",
-      "sha256": "0101d89af0f325840bd207266d8bd3bad16c66abab5ffc0b0433bb50f30c4659",
-      "value_exact": "4494/1000",
-      "value_float": 4.494,
-      "value_display": "4.494",
+      "rel_dir": "ga/b22-gauss-circle-elem-sqrt",
+      "sha256": "62963ad4d341760b7507518b85c95aa3abe50982dde34d9eb9f63d52f270fe6d",
+      "value_exact": "4443/1000",
+      "value_float": 4.443,
+      "value_display": "4.443",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 330,
-      "source_kb": 14.62,
+      "line_count": 297,
+      "source_kb": 17.0,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "The union of half-open unit lattice cells lies between two Euclidean disks. Their areas yield the tail estimate from radius 31. The Stage 1 integer-radius certificate covers 1 through 30."
+      "notes": "Used the inner disk estimate of CrazyChao record 4573. For the upper side, assigned disjoint inward unit cells to all off-axis points and counted the axis points separately."
     },
     "b22-gauss-circle-jacobi-r2-avg": {
       "rel_dir": "b2/b22-gauss-circle-jacobi-r2-avg",
@@ -171026,24 +171026,24 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b30-twin-prime-prefix-sum-1000": {
-      "rel_dir": "b3/b30-twin-prime-prefix-sum-1000",
-      "sha256": "a28cebfe181306661ae559eb923d1ff0f10c3c99c59e7e7dc6fca52a6a38dff0",
-      "value_exact": "1518032463559/1000000000000",
-      "value_float": 1.518032463559,
-      "value_display": "1.51803",
+      "rel_dir": "tw/b30-twin-prime-prefix-sum-1000",
+      "sha256": "cc11f1836dff02ff9298db37ccfb0809f4a1638316735d8ab32d042d0f63ff27",
+      "value_exact": "289727844677230951674328324519671053099749060227664564158027470697817134185697406678243338281801455859479887855358576654475913061114067421999675884313670407772/190857476129236656474568798111487404644877300851671758298731841876722162936763618260858518623939482283450421978932728735524913023500376921453969050177757338655",
+      "value_float": 1.518032463559591,
+      "value_display": "Exact reciprocal sum through 1000",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 164,
-      "source_kb": 10.29,
+      "line_count": 332,
+      "source_kb": 22.84,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Used the existing exact twin-prime enumeration to attain the full rational value of the locked finite prefix."
     },
     "b30-von-mangoldt-main-term-ratio": {
       "rel_dir": "b3/b30-von-mangoldt-main-term-ratio",
