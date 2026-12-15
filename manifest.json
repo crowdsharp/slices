@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:47:25Z",
-  "manifest_sha256": "8f17c6eb52dc6fb66a686c5952a452c2f86e8c85dd4a5d8129ffddcdbbabdb4f",
+  "generated_at": "2026-12-15T22:52:42Z",
+  "manifest_sha256": "7175c6d823a150b3dc924731eab47dfa77379975eca89a8686e4bb2651daa417",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -72247,23 +72247,23 @@
     },
     "b173-motzkin-rate-n22": {
       "rel_dir": "mo/b173-motzkin-rate-n22",
-      "sha256": "d4930de93d73ab5712588846bda5d5afc84a7d0af33bb6df8ee103ffacb9a42a",
-      "value_exact": "1579/2000",
-      "value_float": 0.7895,
-      "value_display": "0.7895 (1579/2000)",
+      "sha256": "252520cbe6028e0d4b3dd82fb93f124efc0c23281f064a96f282cfbcf473b1a5",
+      "value_exact": "268/327",
+      "value_float": 0.8195718654434251,
+      "value_display": "0.81957 (268/327)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 5.97,
+      "line_count": 52,
+      "source_kb": 5.49,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Kernel-checks the Motzkin count and compares integer powers to certify the locked logarithmic rate."
+      "notes": "The exact Motzkin value M22 = 400763223 certifies the sharper logarithmic rate by comparison of integer powers."
     },
     "b173-motzkin-rate-n23": {
       "rel_dir": "mo/b173-motzkin-rate-n23",
@@ -200067,23 +200067,23 @@
     },
     "b35-lagarias-rh-criterion-verified-prefix-100": {
       "rel_dir": "la/b35-lagarias-rh-criterion-verified-prefix-100",
-      "sha256": "9c15b158055b4f3f379fd8a878af3897d5d009b5860e40da4d5b3f55b8b23132",
-      "value_exact": "512",
-      "value_float": 512.0,
-      "value_display": "512 (verified prefix)",
+      "sha256": "2de375f62b7678f0dc1dd686d3cb5295cf827d94f86402eaa4fe748ad45601fc",
+      "value_exact": "2048",
+      "value_float": 2048.0,
+      "value_display": "2048",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 233,
-      "source_kb": 16.82,
+      "line_count": 520,
+      "source_kb": 29.85,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-07",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Reuses the Stage 1 prefix through 256 and extends the kernel-checked block certificate through 512. Rational Taylor and logarithm bounds are combined with exact divisor sums."
+      "notes": "Extends record 2258 with twenty certified blocks through 2048. Structural prime-factor evaluation is adapted from CrazyChao, record 2263. Rational exponential and logarithm lower bounds certify the analytic inequality."
     },
     "b35-landau-n2-plus-1-primes-le-100": {
       "rel_dir": "b3/b35-landau-n2-plus-1-primes-le-100",
@@ -232026,24 +232026,24 @@
       "notes": "Simplified reusable proof from 150 to 146 lines (6243 to 6080 bytes). Refactors CrowdSharp record #47138 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b38-euler-lucky-n2-plus-n-plus-41-density-200": {
-      "rel_dir": "b3/b38-euler-lucky-n2-plus-n-plus-41-density-200",
-      "sha256": "1bca72937e81888e1b741d0705941075ff0e257f61f3fad064a81430998f79bf",
-      "value_exact": "7/10",
-      "value_float": 0.7,
-      "value_display": "0.7 (7/10)",
+      "rel_dir": "eu/b38-euler-lucky-n2-plus-n-plus-41-density-200",
+      "sha256": "ea223232a1278c1b5066f129c9b81dea9500be3f6e00dae393033b923c335e1d",
+      "value_exact": "39/50",
+      "value_float": 0.78,
+      "value_display": "0.78",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 61,
-      "source_kb": 7.73,
+      "line_count": 47,
+      "source_kb": 6.86,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Uses the verified 156-element set of prime-producing inputs to reach the full catalogue endpoint."
     },
     "b38-factorial-minus1-primes-count-n15-lower": {
       "rel_dir": "fa/b38-factorial-minus1-primes-count-n15-lower",
