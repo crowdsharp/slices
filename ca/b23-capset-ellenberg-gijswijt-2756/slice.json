@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1377552307/500000000",
-  "value_display": "2.75510 (2755104614/1000000000)",
-  "notes": "Verified on Lean 4.36.0 at --trust=0 with standard axioms only. Uses Gabriel Dahia’s Apache-2.0 LeanPool slice-rank development, tensor powers, and an exact rational certificate for the base 2.755104614.",
+  "value_exact": "2755104613023633001/1000000000000000000",
+  "value_display": "2.755104613023633001",
+  "notes": "Tightens the exact Ellenberg–Gijswijt rational bound by choosing a parameter near the algebraic minimizer and checking the cubed coefficient inequality. The verified slice-rank and tensor-power argument is retained.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b741f7bb4c5d8e2e6e0174bd1576630ce301a96ebe771755c6c4e9178d315f43",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "02a543d5238da59d0b4e04ddac7e7e96213f1cf015e53d48d087e074037acc34",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.755104614
+  "value_float": 2.755104613023633
 }
