@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:12:08Z",
-  "manifest_sha256": "826114d9e9d8780e4f5d325795aa803e4ed8f2da2196d0a41ebcd97a7d420110",
+  "generated_at": "2026-12-15T20:16:05Z",
+  "manifest_sha256": "e37cd0df98c5cd6b10b14c452ea8dfbed708ff58c1be9148b26d1df19e5eb106",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -39066,64 +39066,64 @@
       "notes": "Used a certified lower bound on the nested logarithm, then bounded the ratio by exact rational arithmetic."
     },
     "b139-balls-bins-load-2pow13": {
-      "rel_dir": "b1/b139-balls-bins-load-2pow13",
-      "sha256": "1f558f78c6daadf4cf34f06f7eaf071ee8f15eaef51cbac7553ebe5b8d676692",
-      "value_exact": "4199/1000",
-      "value_float": 4.199,
-      "value_display": "4.199 (4199/1000)",
+      "rel_dir": "ba/b139-balls-bins-load-2pow13",
+      "sha256": "8e7851e3afc1a068f43ba6e60c396f0e19e5a5ba2e8f977aa2f50f2edd03c1ab",
+      "value_exact": "4099/1000",
+      "value_float": 4.099,
+      "value_display": "4.099",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 6.42,
+      "line_count": 44,
+      "source_kb": 5.61,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Used a certified lower bound on the nested logarithm, then bounded the ratio by exact rational arithmetic."
     },
     "b139-balls-bins-load-2pow14": {
-      "rel_dir": "b1/b139-balls-bins-load-2pow14",
-      "sha256": "5ee0d6db14e765076486974dcdaca2f771320c6fe0131037d8fb14dd9472d849",
-      "value_exact": "4371/1000",
-      "value_float": 4.371,
-      "value_display": "4.371 (4371/1000)",
+      "rel_dir": "ba/b139-balls-bins-load-2pow14",
+      "sha256": "9ee0a7d8548809d460f2403f6917cc669608ec1199da0e4d0a5b8b5fa96afdf7",
+      "value_exact": "4271/1000",
+      "value_float": 4.271,
+      "value_display": "4.271",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 6.41,
+      "line_count": 44,
+      "source_kb": 5.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Used a certified lower bound on the nested logarithm, then bounded the ratio by exact rational arithmetic."
     },
     "b139-balls-bins-load-2pow15": {
-      "rel_dir": "b1/b139-balls-bins-load-2pow15",
-      "sha256": "10354a52e43a0bce67fa562de9fd57366df237952b6aa825360ab507755e57d8",
-      "value_exact": "4541/1000",
-      "value_float": 4.541,
-      "value_display": "4.541 (4541/1000)",
+      "rel_dir": "ba/b139-balls-bins-load-2pow15",
+      "sha256": "0381736ba28a27183573f3d9fb56a1638241e5f1bd36777330a8467aba39edd5",
+      "value_exact": "4441/1000",
+      "value_float": 4.441,
+      "value_display": "4.441",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 6.41,
+      "line_count": 44,
+      "source_kb": 5.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Used a certified lower bound on the nested logarithm, then bounded the ratio by exact rational arithmetic."
     },
     "b139-balls-bins-load-2pow16": {
       "rel_dir": "b1/b139-balls-bins-load-2pow16",
@@ -272086,24 +272086,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b59-weil-legendre-p7": {
-      "rel_dir": "b5/b59-weil-legendre-p7",
-      "sha256": "f122e3cfcf1375e6ea6881cfc54d7d78a68b201a343ae47c7be03e6f713a6fee",
-      "value_exact": "2",
-      "value_float": 2.0,
-      "value_display": "2",
+      "rel_dir": "we/b59-weil-legendre-p7",
+      "sha256": "0c63b7a69807d0d918142c0fc11312b2f88015974728794e074b0351f5cad8d2",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 57,
-      "source_kb": 5.68,
+      "line_count": 37,
+      "source_kb": 4.64,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked all 49 affine pairs over ZMod 7 and added the point at infinity, giving exactly eight points and zero gap."
     },
     "b59-wilson-theorem": {
       "rel_dir": "b5/b59-wilson-theorem",
@@ -272667,23 +272667,23 @@
     },
     "b60-er-isolated-vertex-exp": {
       "rel_dir": "er/b60-er-isolated-vertex-exp",
-      "sha256": "78f3d694ccea68710c2fc6db2aed64d9657e7e682f277089683ec6038520fa50",
-      "value_exact": "14423/10000",
-      "value_float": 1.4423,
-      "value_display": "1.4423 (14423/10000)",
+      "sha256": "e8bc2f0b12a88c4c29b960cb18570c3a9f63c4430cc4d231f14e2f4d523b557e",
+      "value_exact": "6025458717/5000000000",
+      "value_float": 1.2050917434,
+      "value_display": "1.2050917434",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 74,
-      "source_kb": 6.12,
+      "line_count": 104,
+      "source_kb": 7.86,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 14423/10000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Used a quadratic upper bound on log(1-y) and a uniform tail bound of 6/(5n) for n at least 4. The exact small case n=3 gives the sharper endpoint."
     },
     "b60-exponential-memoryless-var": {
       "rel_dir": "b6/b60-exponential-memoryless-var",
