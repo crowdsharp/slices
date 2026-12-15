@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:30:23Z",
-  "manifest_sha256": "faf7bd86025d21a4caee584470e902f5f29bcd65bdc3c1182357c0660c7ad8c1",
+  "generated_at": "2026-12-15T20:35:34Z",
+  "manifest_sha256": "5c81076d19661ed7d34b67980bfdb208284b77371fd59ed2b34230e340747822",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -21286,44 +21286,44 @@
       "notes": "Certified the explicit set of 60 prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-240": {
-      "rel_dir": "b1/b120-primepow-count-240",
-      "sha256": "e6b36c683c8621555acd3781fee28288fc8709bada3518629e1515534d60bb70",
-      "value_exact": "65",
-      "value_float": 65.0,
-      "value_display": "65",
+      "rel_dir": "pr/b120-primepow-count-240",
+      "sha256": "0c394db60fbac8859387a37e67ecd5c799b63351775d62c48406791efae3c811",
+      "value_exact": "66",
+      "value_float": 66.0,
+      "value_display": "66",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 128,
-      "source_kb": 12.53,
+      "line_count": 112,
+      "source_kb": 11.64,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the explicit set of prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-280": {
-      "rel_dir": "b1/b120-primepow-count-280",
-      "sha256": "7d838a36e8c5670b0b23dd924427de818d9d253abaa1bcdafd5848cad78d766c",
-      "value_exact": "74",
-      "value_float": 74.0,
-      "value_display": "74",
+      "rel_dir": "pr/b120-primepow-count-280",
+      "sha256": "b0e44a830a4cc2e3e8914cda4df247ad07e3b44a2267cd1141b50f8b965c64b4",
+      "value_exact": "75",
+      "value_float": 75.0,
+      "value_display": "75",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 137,
-      "source_kb": 13.44,
+      "line_count": 121,
+      "source_kb": 12.55,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the explicit set of prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-30": {
       "rel_dir": "pr/b120-primepow-count-30",
