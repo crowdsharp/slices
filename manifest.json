@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:24:50Z",
-  "manifest_sha256": "238d6c82c777d758580534a44a0c14e332d0e9337baa153e707581240b876055",
+  "generated_at": "2026-12-15T21:27:05Z",
+  "manifest_sha256": "eab0f03e1dcecc95e3f08936eacfe98a82bdddaf944f0fbd600e818143edffa6",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -117106,24 +117106,24 @@
       "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b23-weyl-hua-lemma-k2": {
-      "rel_dir": "b2/b23-weyl-hua-lemma-k2",
-      "sha256": "15256a377f1646baee15409e7de707d26c0cb0f6198c5eaad12ff73458e5c088",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "we/b23-weyl-hua-lemma-k2",
+      "sha256": "cb4bda696dce263b7cf524989eeab43f491ce922b21c6dd2cfc8a1ff9ca6be43",
+      "value_exact": "11/2",
+      "value_float": 5.5,
+      "value_display": "Hua quadratic moment bound with the reduced-ratio correction",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 443,
-      "source_kb": 23.41,
+      "line_count": 450,
+      "source_kb": 23.83,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Improves the literature coefficient 8 to 6. Off-diagonal solutions are encoded by reduced difference ratios and a parity-determined factor, then summed using a harmonic estimate."
+      "notes": "Keeps the inverse-square correction term in the canonical pair count. Summing the first twelve correction terms gives 11/2 for X at least 13. A cubic bound and logarithm brackets handle X from 2 through 12."
     },
     "b23-weyl-van-der-corput-b-process": {
       "rel_dir": "b2/b23-weyl-van-der-corput-b-process",
