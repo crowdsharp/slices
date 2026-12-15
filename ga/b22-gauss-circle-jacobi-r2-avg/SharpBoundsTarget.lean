@@ -1,9 +1,3 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B22GaussCircleJacobiR2AvgBound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B22GaussCircleJacobiR2AvgBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit OR PR to https://github.com/crowdsharp/slices under slices/ga/b22-gauss-circle-jacobi-r2-avg/ (exclude .lake/) -/
-
 import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
@@ -11,10 +5,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Tactic
-
+import Mathlib.Tactic.Finiteness
+import Mathlib.Tactic.Ring
 
 open Classical
 
@@ -28,10 +21,6 @@ def B22GaussCircleJacobiR2AvgBound (C : ℝ) : Prop :=
     let N := ((Finset.Icc (-(R : ℤ)) R ×ˢ Finset.Icc (-(R : ℤ)) R).filter
       (fun p => p.1 ^ 2 + p.2 ^ 2 ≤ (x : ℤ))).card
     |(N : ℝ) - Real.pi * (x : ℝ)| ≤ C * Real.sqrt (x : ℝ)
-
-end SharpBounds
-
-namespace SharpBounds
 
 open MeasureTheory Set
 private def center (p : ℤ × ℤ) : ℂ := ⟨p.1, p.2⟩
@@ -138,7 +127,7 @@ private theorem rows_eq (x : ℕ) : (box x).card = rows x := by
   rw [Finset.card_filter, Finset.sum_product]
 
 private def cert (x : ℕ) : Prop :=
-  10000 * rows x ≤ 31415*x + 46000*x.sqrt ∧ 31416*x ≤ 10000*rows x + 46000*x.sqrt
+  10000 * rows x ≤ 31415*x + 44430*x.sqrt ∧ 31416*x ≤ 10000*rows x + 44430*x.sqrt
 private instance (x : ℕ) : Decidable (cert x) := by unfold cert; infer_instance
 
 private theorem batch_0 : ∀ i : Fin 10, cert (1+10*0+i.val) := by decide +kernel
@@ -170,36 +159,178 @@ private theorem small_cert {x : ℕ} (hx : 1 ≤ x) (hx' : x ≤ 100) : cert x :
   · exact batch_8 i
   · exact batch_9 i
 
-theorem target_bound : B22GaussCircleJacobiR2AvgBound (46/10) := by
+private noncomputable def cornerStrip (i : ℤ) := Ico (i : ℝ) ((i : ℝ) + 1)
+
+private noncomputable def cornerCell (p : ℤ × ℤ) : Set ℂ :=
+  Complex.measurableEquivRealProd ⁻¹' (cornerStrip p.1 ×ˢ cornerStrip p.2)
+
+private theorem floor_of_corner {p : ℤ × ℤ} {z : ℂ} (h : z ∈ cornerCell p) :
+    (⌊z.re⌋, ⌊z.im⌋) = p := by
+  change (_ ≤ z.re ∧ z.re < _) ∧ (_ ≤ z.im ∧ z.im < _) at h
+  exact Prod.ext (Int.floor_eq_iff.mpr h.1) (Int.floor_eq_iff.mpr h.2)
+
+private theorem corner_area (s : Finset (ℤ × ℤ)) :
+    volume (⋃ p ∈ s, cornerCell p) = s.card := by
+  have meas (p : ℤ × ℤ) : MeasurableSet (cornerStrip p.1 ×ˢ cornerStrip p.2) :=
+    measurableSet_Ico.prod measurableSet_Ico
+  rw [measure_biUnion_finset (fun i _ j _ h => Set.disjoint_left.mpr (fun z hi hj =>
+    h ((floor_of_corner hi).symm.trans (floor_of_corner hj))))
+    (fun p _ => (meas p).preimage Complex.measurableEquivRealProd.measurable)]
+  have area (p : ℤ × ℤ) : volume (cornerCell p) = 1 := by
+    rw [cornerCell, Complex.volume_preserving_equiv_real_prod.measure_preimage (meas p).nullMeasurableSet,
+      Measure.volume_eq_prod, Measure.prod_prod, cornerStrip, cornerStrip, Real.volume_Ico, Real.volume_Ico]
+    ring_nf
+    simp
+  simp only [area, Finset.sum_const, nsmul_eq_mul, mul_one]
+
+private def inwardCoord (a : ℤ) := if 0 < a then a - 1 else a
+
+private def inwardPair (p : ℤ × ℤ) := (inwardCoord p.1, inwardCoord p.2)
+
+private theorem inwardCoord_inj {a b : ℤ} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : inwardCoord a = inwardCoord b) : a = b := by
+  unfold inwardCoord at h
+  split at h <;> split at h <;> omega
+
+private theorem inward_sq_le {x : ℝ} {a : ℤ} (ha : a ≠ 0)
+    (hx : x ∈ cornerStrip (inwardCoord a)) : x ^ 2 ≤ (a : ℝ) ^ 2 := by
+  have hb : -|(a : ℝ)| ≤ x ∧ x ≤ |(a : ℝ)| := by
+    by_cases hp : 0 < a
+    · have h1 : (1 : ℝ) ≤ a := by exact_mod_cast (show 1 ≤ a by omega)
+      have h0 : (0 : ℝ) ≤ a := by linarith
+      simp only [cornerStrip, inwardCoord, ite_eq_left hp, mem_Ico, Int.cast_sub, Int.cast_one] at hx
+      rw [abs_of_nonneg h0]
+      exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+    · have hn : (a : ℝ) ≤ -1 := by exact_mod_cast (show a ≤ -1 by omega)
+      have h0 : (a : ℝ) ≤ 0 := by linarith
+      simp only [cornerStrip, inwardCoord, ite_eq_right hp, mem_Ico] at hx
+      rw [abs_of_nonpos h0]
+      exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  simpa only [sq_abs] using sq_le_sq' hb.1 hb.2
+
+private theorem inward_norm_le {p : ℤ × ℤ} {z : ℂ} (ha : p.1 ≠ 0) (hb : p.2 ≠ 0)
+    (hz : z ∈ cornerCell (inwardPair p)) : ‖z‖ ≤ ‖center p‖ := by
+  change z.re ∈ cornerStrip (inwardCoord p.1) ∧ z.im ∈ cornerStrip (inwardCoord p.2) at hz
+  apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  have h1 := Complex.sq_norm z
+  have h2 := Complex.sq_norm (center p)
+  simp only [Complex.normSq_apply, center] at h1 h2
+  change ‖center p‖ ^ 2 = _ at h2
+  nlinarith only [h1, h2, inward_sq_le ha hz.1, inward_sq_le hb hz.2]
+
+private theorem interior_card_le_area (s : Finset (ℤ × ℤ)) (r : ℝ) (hr : 0 ≤ r)
+    (hn : ∀ p ∈ s, p.1 ≠ 0 ∧ p.2 ≠ 0) (hd : ∀ p ∈ s, ‖center p‖ ≤ r) :
+    (s.card : ℝ) ≤ Real.pi * r ^ 2 := by
+  let u := s.image inwardPair
+  have hc : u.card = s.card := by
+    apply Finset.card_image_of_injOn
+    intro p hp q hq h
+    have hp' := hn p hp
+    have hq' := hn q hq
+    exact Prod.ext (inwardCoord_inj hp'.1 hq'.1 (congrArg Prod.fst h))
+      (inwardCoord_inj hp'.2 hq'.2 (congrArg Prod.snd h))
+  have hsub : (⋃ p ∈ u, cornerCell p) ⊆ Metric.closedBall (0 : ℂ) r := by
+    intro z hz
+    obtain ⟨q, hz⟩ := mem_iUnion.mp hz
+    obtain ⟨hq, hz⟩ := mem_iUnion.mp hz
+    obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq
+    have hp' := hn p hp
+    have hz' := (inward_norm_le hp'.1 hp'.2 hz).trans (hd p hp)
+    simpa using hz'
+  have hm := measure_mono (μ := volume) hsub
+  rw [corner_area, hc, Complex.volume_closedBall] at hm
+  have hreal := ENNReal.toReal_mono (by finiteness) hm
+  simpa [hr, ENNReal.toReal_ofReal hr, mul_comm] using hreal
+
+private theorem disk_upper_axis (s : Finset (ℤ × ℤ)) (r : ℕ) (radius : ℝ) (h_radius : 0 ≤ radius)
+    (hbox : s ⊆ Finset.Icc (-(r : ℤ)) r ×ˢ Finset.Icc (-(r : ℤ)) r)
+    (hd : ∀ p ∈ s, ‖center p‖ ≤ radius) :
+    (s.card : ℝ) ≤ Real.pi * radius ^ 2 + 4 * (r : ℝ) + 1 := by
+  let u := s.filter (fun p => p.1 ≠ 0 ∧ p.2 ≠ 0)
+  let I := Finset.Icc (-(r : ℤ)) (r : ℤ)
+  let X := I.image (fun a => (a, (0 : ℤ)))
+  let Y := (I.erase 0).image (fun b => ((0 : ℤ), b))
+  have hI : I.card = 2 * r + 1 := by
+    dsimp [I]
+    rw [Int.card_Icc]
+    omega
+  have h0 : (0 : ℤ) ∈ I := by simp [I, Finset.mem_Icc]
+  have hX : X.card ≤ 2 * r + 1 := Finset.card_image_le.trans_eq hI
+  have hY : Y.card ≤ 2 * r := by
+    refine Finset.card_image_le.trans_eq ?_
+    rw [Finset.card_erase_of_mem h0, hI]
+    omega
+  have hcov : s ⊆ u ∪ (X ∪ Y) := by
+    rintro ⟨a, b⟩ hp
+    obtain ⟨ha, hb⟩ := Finset.mem_product.mp (hbox hp)
+    simp only [Finset.mem_union]
+    by_cases hb0 : b = 0
+    · subst b
+      exact Or.inr (Or.inl (Finset.mem_image.mpr ⟨a, ha, rfl⟩))
+    · by_cases ha0 : a = 0
+      · subst a
+        exact Or.inr (Or.inr (Finset.mem_image.mpr ⟨b, Finset.mem_erase.mpr ⟨hb0, hb⟩, rfl⟩))
+      · exact Or.inl (Finset.mem_filter.mpr ⟨hp, ha0, hb0⟩)
+  have hc0 := Finset.card_le_card hcov
+  have hc1 := Finset.card_union_le u (X ∪ Y)
+  have hc2 := Finset.card_union_le X Y
+  have hc : s.card ≤ u.card + 4 * r + 1 := by omega
+  have harea := interior_card_le_area u radius h_radius
+    (fun p hp => (Finset.mem_filter.mp hp).2)
+    (fun p hp => hd p (Finset.mem_filter.mp hp).1)
+  have hcr : (s.card : ℝ) ≤ (u.card : ℝ) + 4 * (r : ℝ) + 1 := by exact_mod_cast hc
+  linarith only [harea, hcr]
+
+theorem target_bound : B22GaussCircleJacobiR2AvgBound (4443 / 1000) := by
   intro x hx
-  change |((box x).card:ℝ) - Real.pi * x| ≤ _
-  let r := Real.sqrt (x:ℝ)
-  have sqr : r^2 = x := Real.sq_sqrt (Nat.cast_nonneg _)
+  change |((box x).card : ℝ) - Real.pi * x| ≤ _
+  let r := Real.sqrt (x : ℝ)
+  have sqr : r ^ 2 = x := Real.sq_sqrt (Nat.cast_nonneg _)
   have hr : 1 ≤ r := (Real.one_le_sqrt).mpr (by exact_mod_cast hx)
+  have hr0 : 0 ≤ r := by linarith
   by_cases h : x ≤ 100
-  · obtain ⟨ha,hb⟩ := small_cert hx h
-    have A : (10000:ℝ)*rows x ≤ 31415*x+46000*x.sqrt := by exact_mod_cast ha
-    have B : (31416:ℝ)*x ≤ 10000*rows x+46000*x.sqrt := by exact_mod_cast hb
-    have P := mul_le_mul_of_nonneg_right Real.pi_gt_d4.le (Nat.cast_nonneg x : (0:ℝ) ≤ x)
-    have T := mul_le_mul_of_nonneg_right Real.pi_lt_d4.le (Nat.cast_nonneg x : (0:ℝ) ≤ x)
-    rw [rows_eq,abs_le]
-    constructor <;> linarith only [A,B,P,T,Real.nat_sqrt_le_real_sqrt (a := x)]
+  · obtain ⟨ha, hb⟩ := small_cert hx h
+    have A : (10000 : ℝ) * rows x ≤ 31415*x + 44430*x.sqrt := by exact_mod_cast ha
+    have B : (31416 : ℝ) * x ≤ 10000*rows x + 44430*x.sqrt := by exact_mod_cast hb
+    have P := mul_le_mul_of_nonneg_right Real.pi_gt_d4.le (Nat.cast_nonneg x : (0 : ℝ) ≤ x)
+    have T := mul_le_mul_of_nonneg_right Real.pi_lt_d4.le (Nat.cast_nonneg x : (0 : ℝ) ≤ x)
+    rw [rows_eq, abs_le]
+    constructor <;> linarith only [A, B, P, T, Real.nat_sqrt_le_real_sqrt (a := x)]
+  have hrlt : r < ((x.sqrt : ℕ) : ℝ) + 1 := by
+    simpa using (Real.real_sqrt_lt_nat_sqrt_succ (a := x))
   have hs (p : ℤ × ℤ) : p ∈ box x ↔ ‖center p‖ ≤ r := by
-    have hm : r ≤ ((x.sqrt+1 : ℕ):ℝ) := by simpa using (Real.real_sqrt_lt_nat_sqrt_succ (a := x)).le
-    rw [← grid_norm p (x.sqrt+1) r (by linarith) hm, sqr]
+    have hm : r ≤ ((x.sqrt + 1 : ℕ) : ℝ) := by exact_mod_cast hrlt.le
+    rw [← grid_norm p (x.sqrt + 1) r hr0 hm, sqr]
     simp only [box, Finset.mem_filter, and_congr_right_iff]
     intro _
     norm_cast
-  have ⟨lo,hi⟩ := disk_sandwich (box x) r hr hs
+  have hbox : box x ⊆ Finset.Icc (-(x.sqrt : ℤ)) x.sqrt ×ˢ Finset.Icc (-(x.sqrt : ℤ)) x.sqrt := by
+    intro p hp
+    have hsum : (p.1 : ℝ) ^ 2 + (p.2 : ℝ) ^ 2 ≤ (x : ℝ) := by
+      exact_mod_cast (Finset.mem_filter.mp hp).2
+    have coord (a b : ℤ) (hab : (a : ℝ)^2 + (b : ℝ)^2 ≤ x) :
+        a ∈ Finset.Icc (-(x.sqrt : ℤ)) x.sqrt := by
+      have hsq : (a : ℝ) ^ 2 ≤ r ^ 2 := by rw [sqr]; nlinarith [sq_nonneg (b : ℝ)]
+      have habs : |(a : ℝ)| ≤ r :=
+        (sq_le_sq₀ (abs_nonneg _) hr0).mp (by simpa only [sq_abs] using hsq)
+      have hi : |a| < (x.sqrt : ℤ) + 1 := by exact_mod_cast habs.trans_lt hrlt
+      exact Finset.mem_Icc.mpr (abs_le.mp (show |a| ≤ (x.sqrt : ℤ) by omega))
+    exact Finset.mem_product.mpr ⟨coord _ _ hsum, coord p.2 p.1 (by linarith only [hsum])⟩
+  have hlo := (disk_sandwich (box x) r hr hs).1
+  have hhi := disk_upper_axis (box x) x.sqrt r hr0 hbox (fun p hp => (hs p).mp hp)
+  have hxS : (x.sqrt : ℝ) ≤ r := Real.nat_sqrt_le_real_sqrt (a := x)
   have large : 10 ≤ r := by
-    apply (sq_le_sq₀ (by norm_num) (by linarith)).mp
-    rw [sqr]; exact_mod_cast (show 10^2 ≤ x by omega)
-  have pib := Real.pi_lt_d6.le
-  have pir := mul_le_mul_of_nonneg_right pib (by linarith : 0 ≤ r)
-  change |((box x).card:ℝ) - Real.pi * x| ≤ (46/10:ℝ)*r
-  rw [← sqr,abs_le]
-  constructor <;> nlinarith only [lo,hi,large,pib,pir,Real.pi_pos]
+    apply (sq_le_sq₀ (by norm_num) hr0).mp
+    rw [sqr]
+    exact_mod_cast (show 10 ^ 2 ≤ x by omega)
+  have pir := mul_le_mul_of_nonneg_right Real.pi_lt_d6.le hr0
+  change |((box x).card : ℝ) - Real.pi * (x : ℝ)| ≤ (4443 / 1000 : ℝ) * r
+  rw [← sqr, abs_le]
+  constructor
+  · nlinarith only [hlo, pir, hr0, Real.pi_pos]
+  · linarith only [hhi, hxS, large]
 
 end SharpBounds
+
 set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
