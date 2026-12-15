@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:54:29Z",
-  "manifest_sha256": "40387f249516180a9e6f1f5bf02e2ce74c3d0f19a82f770b72f1120f8135ddbd",
+  "generated_at": "2026-12-15T22:03:13Z",
+  "manifest_sha256": "7040b05a13731f7e1cd23fafb466825867a0a221e5c83634ad85037917e2d97d",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -267546,24 +267546,24 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b55-gautschi-gamma-half": {
-      "rel_dir": "b5/b55-gautschi-gamma-half",
-      "sha256": "23c6f4f738530db430ff25caaa0fb33cfdf9d33b3f6cf1385f83bd99131ccc14",
-      "value_exact": "1/2",
-      "value_float": 0.5,
-      "value_display": "0.5 (1/2)",
+      "rel_dir": "ga/b55-gautschi-gamma-half",
+      "sha256": "93d6df0bf19b74d2c5677fbcc81ff37e3c4f1b9c9d250380edc43b9a3c55d9ff",
+      "value_exact": "54647909/200000000",
+      "value_float": 0.273239545,
+      "value_display": "0.273239545",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 75,
-      "source_kb": 6.66,
+      "line_count": 154,
+      "source_kb": 9.94,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "The gamma recurrence makes the squared ratio divided by n+C nondecreasing for n>=2. Any value above 1 would contradict the uniform Gautschi n+1/2 estimate at large n. The n=1 value is evaluated exactly via Gamma(1/2)=sqrt(pi)."
     },
     "b55-geometric-series-e": {
       "rel_dir": "b5/b55-geometric-series-e",
