@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "7",
-  "value_display": "7",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Certified an explicit sum of 6 cubes and the length of its witness list.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a925322a8822be69fdbcd36385c92928e0090262247a3e2c21ab75414a2c537f",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "7cff806382ee6300f9f666df30d5a9ec8a474bd632bca38679999fb86ef5da5a",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 7.0
+  "value_float": 6.0
 }
