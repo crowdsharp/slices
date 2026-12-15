@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "6",
-  "value_display": "6",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "5",
+  "value_display": "5",
+  "notes": "Sharpened by explicit square legs (1, 2, 5), each at most 5. Lean 4.36.0 checked at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "361f1bf0ca6405efaa7c962d31470ec397421a5cb413976a58292ae108e3b6f9",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "4d3652ebd1d42300838cd625ec626f02355e986a273153db238be86fd29bc5e9",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 6.0
+  "value_float": 5.0
 }
