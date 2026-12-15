@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:49:14Z",
-  "manifest_sha256": "616bda601c376c46e00ee84c58507c8863f021da90e4b91f05c5ec8a6139ec23",
+  "generated_at": "2026-12-15T21:54:29Z",
+  "manifest_sha256": "40387f249516180a9e6f1f5bf02e2ce74c3d0f19a82f770b72f1120f8135ddbd",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -272246,24 +272246,24 @@
       "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b60-berry-esseen-shevtsova": {
-      "rel_dir": "b6/b60-berry-esseen-shevtsova",
-      "sha256": "77fded281d7c37d0bbab2c0a41194dae40d670523c23373060585a793dcb885e",
-      "value_exact": "1187/2500",
-      "value_float": 0.4748,
-      "value_display": "0.4748 (1187/2500)",
+      "rel_dir": "be/b60-berry-esseen-shevtsova",
+      "sha256": "1a18fa6fb952136e136604ba899287e0af017b3fdb9c942cebd82bbf41d00349",
+      "value_exact": "409732183703/1000000000000",
+      "value_float": 0.409732183703,
+      "value_display": "0.409732183703",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 64,
-      "source_kb": 6.18,
+      "line_count": 48,
+      "source_kb": 5.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Uses rational upper and lower square-root brackets and Mathlib's 20-place pi bounds to sharpen the locked Esseen lower-envelope coefficient."
     },
     "b60-biased-walk-martingale": {
       "rel_dir": "b6/b60-biased-walk-martingale",
@@ -484367,23 +484367,23 @@
     },
     "tme-totient-sum-error": {
       "rel_dir": "tm/tme-totient-sum-error",
-      "sha256": "0ac16d4dc3662b918c360746124337d8f1f4a3e3598b751c0ceba5f205970b0d",
-      "value_exact": "61/125",
-      "value_float": 0.488,
-      "value_display": "0.488 (61/125)",
+      "sha256": "b3ca51696eccae3b1e9c0b73c5d4fc6eb18e88bf60dda80b5d44ea96831fe891",
+      "value_exact": "91/200",
+      "value_float": 0.455,
+      "value_display": "0.455",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 4622,
-      "source_kb": 564.25,
+      "line_count": 4680,
+      "source_kb": 567.03,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-14",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "The unchanged predicate holds with coefficient 61/125 for every real x >= 3. The Möbius floor estimate and the harmonic saving from omitting multiples of four cover x >= 32768. A trust-zero structural totient verifier checks every earlier floor interval using rational bounds for pi and log 2."
+      "notes": "The tail uses inclusion-exclusion for the harmonic weight of multiples of 4 and 9, retaining their intersection at 36. The finite totient prefix certificate is replayed with the smaller coefficient."
     },
     "b22-weird-number-density-lower": {
       "rel_dir": "we/b22-weird-number-density-lower",
