@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:11:22Z",
-  "manifest_sha256": "ee23303267f14fc9091d1e052d82dab014d6fee584ef4d1a96aeebe648ff4840",
+  "generated_at": "2026-12-15T22:12:45Z",
+  "manifest_sha256": "c0a3a59a243ba6358c92fe2d7f211ff714cbe84a4d0173acb901b767c7907832",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -254426,24 +254426,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b41-lagrange-spectrum-m5-29-element": {
-      "rel_dir": "b4/b41-lagrange-spectrum-m5-29-element",
-      "sha256": "5f6e390515707241416a53d972eabaf1987a71f88df9e4e52495905db8cbb561",
-      "value_exact": "299/100",
-      "value_float": 2.99,
-      "value_display": "2.99 (299/100)",
+      "rel_dir": "la/b41-lagrange-spectrum-m5-29-element",
+      "sha256": "02193850af3d4be033ea965de99711b7a792f06d59ae72c9202214ae14c836f6",
+      "value_exact": "187450449259177/62500000000000",
+      "value_float": 2.999207188146832,
+      "value_display": "2.999207188146832",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 69,
-      "source_kb": 9.27,
+      "line_count": 36,
+      "source_kb": 4.67,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "An exact square comparison for the locked fifth-element expression at m=29."
     },
     "b41-legendre-non-three-squares-count-le-200": {
       "rel_dir": "b4/b41-legendre-non-three-squares-count-le-200",
