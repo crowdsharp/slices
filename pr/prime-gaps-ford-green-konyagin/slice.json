@@ -1,0 +1,17 @@
+{
+  "slug": "prime-gaps-ford-green-konyagin",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "OpenAI",
+  "offsite_source": "OpenAI / LongGapsBetweenPrimes",
+  "reference_url": "https://github.com/openai/LongGapsBetweenPrimes/tree/03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b",
+  "value_exact": "1000000",
+  "value_display": "1,000,000",
+  "notes": "The stronger upstream large-gap scale gives every positive multiplier of the locked scale. This record uses 1000000 and retains the general positive-multiplier theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7c283acbadbb2c1ecf1e8e5cfc23868e0d7536c6c61526136877e6687c111b10",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1000000.0
+}

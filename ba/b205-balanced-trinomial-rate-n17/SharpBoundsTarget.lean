@@ -1,9 +1,3 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ba/b205-balanced-trinomial-rate-n17/ (exclude .lake/) -/
-
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Choose.Basic
@@ -32,15 +26,17 @@ private theorem certified_rate {t b n p q : ℕ}
     _ ≤ Real.log (t : ℝ) := (div_le_iff₀ hq').2 (by rwa [mul_comm (Real.log (t : ℝ))])
 
 set_option maxRecDepth 4096 in
-theorem target_bound : target_pred (25 / 27) := by
+theorem target_bound : target_pred (1368/1477) := by
   have hcount : (Nat.choose (3 * 17) 17 * Nat.choose (2 * 17) 17 : ℕ) = 34469858696831179429500 := by
     norm_num [Nat.choose_eq_factorial_div_factorial (show 17 ≤ 3 * 17 by decide),
       Nat.choose_eq_factorial_div_factorial (show 17 ≤ 2 * 17 by decide), Nat.factorial]
   unfold target_pred
   rw [hcount]
-  exact certified_rate (t := 34469858696831179429500) (b := 27) (n := 17) (p := 25) (q := 27)
+  exact certified_rate (t := 34469858696831179429500) (b := 27) (n := 17) (p := 1368) (q := 1477)
     (by decide) (by decide) (by decide) (by decide +kernel)
 
-#print axioms target_bound
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
