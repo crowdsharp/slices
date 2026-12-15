@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T23:43:38Z",
-  "manifest_sha256": "73961c1f7be8ae053b7d5f18e300bc37eee6a345f00f213b454b9232f6f4809a",
+  "generated_at": "2026-12-15T23:48:54Z",
+  "manifest_sha256": "57f9b398c117c5666b56fe0c36983688839dd9a8ba6249387ef7690af74fe8f5",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -116186,24 +116186,24 @@
       "notes": "Proved the locked predicate at 23548201/10000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
     },
     "b23-capset-ellenberg-gijswijt-2756": {
-      "rel_dir": "b2/b23-capset-ellenberg-gijswijt-2756",
-      "sha256": "b741f7bb4c5d8e2e6e0174bd1576630ce301a96ebe771755c6c4e9178d315f43",
-      "value_exact": "2755104614/1000000000",
-      "value_float": 2.755104614,
-      "value_display": "2.75510 (2755104614/1000000000)",
+      "rel_dir": "ca/b23-capset-ellenberg-gijswijt-2756",
+      "sha256": "567f8e4fb01efa6632c10c563d2f7d25390cd22f581cb2c4cf6276b6c7fc143a",
+      "value_exact": "2755104613023633001/1000000000000000000",
+      "value_float": 2.755104613023633,
+      "value_display": "2.755104613023633001",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 609,
-      "source_kb": 31.9,
+      "line_count": 603,
+      "source_kb": 31.41,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Verified on Lean 4.36.0 at --trust=0 with standard axioms only. Uses Gabriel Dahia’s Apache-2.0 LeanPool slice-rank development, tensor powers, and an exact rational certificate for the base 2.755104614."
+      "notes": "Tightens the exact Ellenberg–Gijswijt rational bound by choosing a parameter near the algebraic minimizer and checking the cubed coefficient inequality. The verified slice-rank and tensor-power argument is retained."
     },
     "b23-egz-1d-exact-2n-minus-1": {
       "rel_dir": "b2/b23-egz-1d-exact-2n-minus-1",
