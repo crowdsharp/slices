@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:39:06Z",
-  "manifest_sha256": "8a6990fffa6669b6f6c4d26d273284395b72603b5d3e9743b2eba7e9d9ba3d56",
+  "generated_at": "2026-12-15T20:44:17Z",
+  "manifest_sha256": "cae203300bda3a4d787d7e82596cccc73482cc4da48d1674f2574e938d37fcd2",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -21346,44 +21346,44 @@
       "notes": "Kernel-checks the finite prime-power count using Mathlib’s decidable natural-number predicate."
     },
     "b120-primepow-count-320": {
-      "rel_dir": "b1/b120-primepow-count-320",
-      "sha256": "a115b843dbe46b312689a5b3826446663b4d45c8e6a234cdb03b8e66205f9c9e",
-      "value_exact": "82",
-      "value_float": 82.0,
-      "value_display": "82",
+      "rel_dir": "pr/b120-primepow-count-320",
+      "sha256": "a0beb75f3b11103571b5e0f328802f6d49f8175fe5a1845d60adccb6ca68d411",
+      "value_exact": "83",
+      "value_float": 83.0,
+      "value_display": "83",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 145,
-      "source_kb": 14.25,
+      "line_count": 129,
+      "source_kb": 13.36,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the explicit set of prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-360": {
-      "rel_dir": "b1/b120-primepow-count-360",
-      "sha256": "1cb92bf878dd0aad5a6f3b5984fb1d2e7b2a32d0e01cfeb6d52aef458ba9476c",
-      "value_exact": "89",
-      "value_float": 89.0,
-      "value_display": "89",
+      "rel_dir": "pr/b120-primepow-count-360",
+      "sha256": "7cb125b1c2e852c665dd002fd0b2076aa22cf9eba6ddceb85d2f5649b2edee70",
+      "value_exact": "90",
+      "value_float": 90.0,
+      "value_display": "90",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 152,
-      "source_kb": 14.96,
+      "line_count": 136,
+      "source_kb": 14.07,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the explicit set of prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-40": {
       "rel_dir": "pr/b120-primepow-count-40",
@@ -21406,24 +21406,24 @@
       "notes": "Kernel-checks the finite prime-power count using Mathlib’s decidable natural-number predicate."
     },
     "b120-primepow-count-400": {
-      "rel_dir": "b1/b120-primepow-count-400",
-      "sha256": "07a31f491abef80ddb7617da1247ff8de69acbf8cc7a1bdf4db9967d69b977e4",
-      "value_exact": "96",
-      "value_float": 96.0,
-      "value_display": "96",
+      "rel_dir": "pr/b120-primepow-count-400",
+      "sha256": "3a9064e275cf2605fcdbf191226b1d280bd1e2da07c54816f3d725f914a94d40",
+      "value_exact": "97",
+      "value_float": 97.0,
+      "value_display": "97",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 159,
-      "source_kb": 15.67,
+      "line_count": 143,
+      "source_kb": 14.78,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the explicit set of prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-50": {
       "rel_dir": "pr/b120-primepow-count-50",
