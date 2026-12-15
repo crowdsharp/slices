@@ -1,0 +1,17 @@
+{
+  "slug": "b385-hamming-q16-t2-n50",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "276376",
+  "value_display": "276376",
+  "notes": "Exact radius-two 16-ary Hamming ball expression 1 + 15·50 + 225·choose(50,2) = 276376.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b75f9d4a0bffae348733e267a6930e1e058f80fcfd4770e4e915dbef27d683a9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 276376.0
+}

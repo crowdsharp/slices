@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/13",
+  "value_display": "0.69231 (9/13)",
+  "notes": "The kernel verifies 9 squarefree integers in the closed interval from 1 to 13, giving the exact density 9/13.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "31b7831e12a79680014b4709ac1e3fe485fb8ae0156117cf7e0c3d59179f298d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6923076923076923
+}

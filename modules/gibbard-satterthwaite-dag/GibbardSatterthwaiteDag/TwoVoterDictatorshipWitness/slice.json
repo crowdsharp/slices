@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gibbard-satterthwaite-dag-two-voter-dictatorship-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1493 LOC",
+  "value_display": "1493 LOC (v4.36.0)",
+  "notes": "Solved by instantiating the complete Arrow-based Gibbard–Satterthwaite proof already ported to Lean 4.36.0 from CrowdSharp summit record 129. Preserves AB Support and ChubbyChaCha attribution. The local helper namespaces keep the two witnesses import-compatible.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a39a57b6090d06017ae31c8a176a42db1f6f158f968779d3730cd002de9d5cef",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

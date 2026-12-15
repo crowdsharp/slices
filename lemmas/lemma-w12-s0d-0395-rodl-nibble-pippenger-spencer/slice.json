@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0395-rodl-nibble-pippenger-spencer",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2489 to 2420 bytes). Refactors CrowdSharp record #8496 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "11866c9c66636ba485eb040861bb1892b624df774129d1f619ba8f4864ba3f6e",
+  "proof_sha256": "b2d47f19f9f8b681e3f405b7894553430ec82197102ec9975f05916564d95a95",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

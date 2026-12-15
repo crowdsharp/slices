@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0152-borsuk-four-dimensional-partition",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 61 lines (3213 to 3109 bytes). Refactors CrowdSharp record #8906 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4c0baf45f183ed9f3ddd38386f8609fcdf73e6f66cce63074605d0323db58deb",
+  "proof_sha256": "fbe03812cc4b583568f77fcdd8118efc667b0d2a83017fa66fc05cf0d75e6e00",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

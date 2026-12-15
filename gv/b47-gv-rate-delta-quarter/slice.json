@@ -2,16 +2,16 @@
   "slug": "b47-gv-rate-delta-quarter",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1887218749/10000000000",
-  "value_display": "0.1887218749",
-  "notes": "Apply the binary entropy maximum and certify the decimal using Mathlib's rigorous logarithm bounds.",
+  "value_exact": "188721875540867136090304207/1000000000000000000000000000",
+  "value_display": "0.188721875540867136090304207",
+  "notes": "Simplified reusable proof from 106 to 101 lines (5539 to 5321 bytes). Refactors CrowdSharp record #58764 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "008baf34b01e0019ae90a868676945b5a9a788e7a7ee4d00313f101238de240b",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "30cf2f210bde6e9f127f367a143ab60f5c314de1a5dab050594c7dbe75168e01",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.1887218749
+  "value_float": 0.18872187554086714
 }

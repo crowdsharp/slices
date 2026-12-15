@@ -2,16 +2,16 @@
   "slug": "b58-shannon-max-entropy-n4",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "277259/200000",
-  "value_display": "277259/200000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "693147180559945309417233/500000000000000000000000",
+  "value_display": "1.386294361119890618834466",
+  "notes": "Simplified reusable proof from 138 to 124 lines (6099 to 5508 bytes). Refactors CrowdSharp record #54414 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5a1c2b24327ffa231dbf91edc1cee03a1b8ab01c29cc043210a12097baf6ab43",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "a19ad8b22b8caa8177e9c0d3eb61fb6ced2b4a4c956d39400e6f4f577af05755",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.386295
+  "value_float": 1.3862943611198906
 }

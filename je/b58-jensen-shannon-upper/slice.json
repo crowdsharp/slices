@@ -2,16 +2,16 @@
   "slug": "b58-jensen-shannon-upper",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "173287/250000",
-  "value_display": "173287/250000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "693147180559945309417233/1000000000000000000000000",
+  "value_display": "0.693147180559945309417233",
+  "notes": "Simplified reusable proof from 139 to 128 lines (6318 to 5871 bytes). Refactors CrowdSharp record #54378 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3d55fe450082631069e420a1ee0ec8f22100c0defdf287954bc9bb9af6e326ce",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "569e7fcdc556551d2ef2a1d3cbd08de394e48430f29f59a5f8362d377bb9a56e",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.693148
+  "value_float": 0.6931471805599453
 }

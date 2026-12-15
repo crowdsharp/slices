@@ -1,17 +1,17 @@
 {
   "slug": "b61-brocard-four-primes-20",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "5",
   "value_display": "5",
-  "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 163 to 160 lines (6135 to 6025 bytes). Refactors CrowdSharp record #47509 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1f964955b56b20ca1ee7c5a974b1f6c641bde76652a4dcaca7e5a652de3fb721",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "aa685a4b1bdf0d0df95dd9af273a2d0c59def5bfe714d793c13724fed42f2446",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 5.0
 }

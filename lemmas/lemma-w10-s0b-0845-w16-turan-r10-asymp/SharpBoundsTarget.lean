@@ -30,9 +30,7 @@ private theorem pairEnergy (n : ℕ) (x : Fin n → ℝ) :
       (n : ℝ)*(x i)^2+(∑ j : Fin n, (x j)^2)-(2*x i)*(∑ j : Fin n, x j) := by
     calc
       _ = ∑ j : Fin n, ((x i)^2+(x j)^2-(2*x i)*x j) := by
-        apply Finset.sum_congr rfl
-        intro j hj
-        ring
+        exact Finset.sum_congr rfl (fun j _ => by ring)
       _ = _ := by
         rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
         simp [nsmul_eq_mul]

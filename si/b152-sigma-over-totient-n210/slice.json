@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n210",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Lean verifies the exact ratio: sigma(210) = 576 and phi(210) = 48, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a050b644a1496601afcbb1a1f56c2e02f13cb350d817d806660fdee2da787288",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

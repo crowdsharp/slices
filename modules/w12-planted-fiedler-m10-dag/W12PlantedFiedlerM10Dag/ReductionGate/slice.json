@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-planted-fiedler-m10-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Use the within-cluster identities and nonnegativity for both clusters, then supply the cross expansion to the balanced algebraic bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5b03d77a6aa1b243873bb0f0292283d4dbe2018893dd86a3cd48be2f42d7301f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

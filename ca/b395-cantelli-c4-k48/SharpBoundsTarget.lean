@@ -1,0 +1,18 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.NormNum
+
+namespace SharpBounds
+
+/-- Scaled Cantelli Tail 1/(1 + 4k²) at k = 48 -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  ((1 : ℝ) / (1 + 4 * ((48 : ℝ) ^ 2))) ≤ C
+
+end SharpBounds
+
+namespace SharpBounds
+
+theorem target_bound : target_pred (1/9217 : ℝ) := by norm_num [target_pred]
+
+end SharpBounds
+
+#print axioms SharpBounds.target_bound

@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0749-w16-hendecagonal-mid",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 39 lines (1926 to 1866 bytes). Refactors CrowdSharp record #9187 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7a3c0e94995a3d70bad73761300627dbe4bde83ffe758ece17132d1ce1d6a16b",
+  "proof_sha256": "a4840845066cc610d17872d51b7f790458c520e18d413a8ceeedf2d504bc661c",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

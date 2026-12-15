@@ -1,0 +1,17 @@
+{
+  "slug": "b179-birthday-survival-k21",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "313563449778103255645997178911847896843712724992/563647087772680428789087689436841040069580078125",
+  "value_display": "0.55631",
+  "notes": "Exact no-collision product for 21 draws from 365 days. The finite product evaluates to the submitted rational by a certified recurrence, with no rounding. Lean 4.36.0 standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eba57ddca68dbc74d9d9596c13ebd6b798477bb9e96d6e79688b7adfa61d80c3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5563116648347942
+}

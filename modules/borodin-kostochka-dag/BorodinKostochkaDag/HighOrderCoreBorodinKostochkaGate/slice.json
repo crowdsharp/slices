@@ -1,0 +1,16 @@
+{
+  "slug": "mod-borodin-kostochka-dag-high-order-core-borodin-kostochka-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "The supplied small-order theorem forces n ≥ D+1 and gives a coloring at n=D+1. The supplied core theorem handles n≥D+2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fe32d269436233ce4d05366fb1526aed7e664fd1a3277c5e0cc27c71f53847fa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

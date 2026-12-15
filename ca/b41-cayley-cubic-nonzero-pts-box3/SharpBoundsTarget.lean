@@ -1,4 +1,3 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Fintype.Fin

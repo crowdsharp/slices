@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kls-isoperimetric-dag-trivial-two-dim-trace-bound-kls-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "129 LOC",
+  "value_display": "129 LOC (v4.36.0)",
+  "notes": "Choose a point minimizing squared norm on the compact body. Its norm squared is at most the average d. Centering by the mean minimizes the integrated squared error, which is bounded by the squared Lipschitz constant times the mean squared distance to the chosen point. Isotropic moments make that distance at most 2d.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "98d5594926af987178a1e39d4185be11f76a4fa0d9bbfdda3f35c6d653904c0b",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

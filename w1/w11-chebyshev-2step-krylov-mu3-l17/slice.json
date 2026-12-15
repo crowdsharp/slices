@@ -1,0 +1,17 @@
+{
+  "slug": "w11-chebyshev-2step-krylov-mu3-l17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49/151",
+  "value_display": "0.32450 (49/151)",
+  "notes": "Uses the normalized quadratic Chebyshev polynomial and bounds its values using the midpoint square and the product of distances from the interval endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f7e0c7694cf9f896dd6c5f40b541feaf295f60a54939bb1b171ebfb4cc4c750f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.32450331125827814
+}

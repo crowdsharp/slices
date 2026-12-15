@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1071-hadwiger-nelson-plane-chromatic",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 58 lines (3060 to 2948 bytes). Refactors CrowdSharp record #10501 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "be582c5c264bf868958173333719c633215d8cf68d72e2a9e0bb352825366620",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "84947fbd33d208d88111cb63418cdc3dcf2600ee2fe56c7062a26009b950e0c6",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

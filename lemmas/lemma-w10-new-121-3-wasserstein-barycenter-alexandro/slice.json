@@ -2,15 +2,15 @@
   "slug": "lemma-w10-new-121-3-wasserstein-barycenter-alexandro",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 46 to 44 lines (2026 to 2024 bytes). Refactors CrowdSharp record #7553 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c123ed038d7bbd7276b652b1fbfc046de9e830d57d640e0a687a673091db6b3c",
+  "proof_sha256": "ac43635c37a4398e26ef86ec3dd218953cce583fead260361117a681a5b1408a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

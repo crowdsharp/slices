@@ -1,0 +1,16 @@
+{
+  "slug": "mod-carmichael-totient-dag-four-divisible-non-dyadic-beyond1000-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Apply the supplied witnesses to powers of two, the bounded prefix, odd inputs, or residue two modulo four. Presburger arithmetic reduces the remaining inputs to multiples of four beyond the prefix.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2cd85fe1adb6908144f3eddcc30bd88975d9b517da760189c356a315dfb4ea52",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

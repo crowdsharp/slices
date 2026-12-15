@@ -34,11 +34,8 @@ private theorem booleanInversion {α : Type*} [DecidableEq α]
         ring
       _ = _ := ih (fun U => f (insert a U))
 
-theorem target_lemma : lemma_b75_rota_mobius_inversion_spec := by
-  intro n f
-  dsimp
-  intro S
-  exact (booleanInversion S f).symm
+theorem target_lemma : lemma_b75_rota_mobius_inversion_spec :=
+  fun _ f S => (booleanInversion S f).symm
 
 end CrowdSharp.Lemmas
 

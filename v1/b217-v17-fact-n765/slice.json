@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n765",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "47",
+  "value_display": "47",
+  "notes": "Legendre’s formula reduces the exact valuation of 765! to the two nonzero quotients floor(765/17)+floor(765/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c141aafd79a92b76cd1c53b5fa8a155718d168507fd99b237dba6024a3e21931",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 47.0
+}

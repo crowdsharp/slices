@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-688-covering-dag-greedy-sieve-complement-product-covering-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "81 LOC",
+  "value_display": "81 LOC (v4.36.0)",
+  "notes": "For each modulus choose a largest residue class among the remaining integers. The survivor count obeys the complementary product bound by induction, and the strict bound below one forces the survivor set to be empty.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5beff40b328fd3fa67ba0b67117aaf7ea47495aba5bbb88415ba62fcdf84ce32",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

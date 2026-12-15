@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-doeblin-markov-s2-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Sum the residual column bounds, identify the original kernel using the zero-sum shift, and evaluate the remaining mass using the row-stochastic identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "42e25c5a9a1e681ab3012d645949401e4688fdbb9575cdd1b49bfcdd34f3ed77",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

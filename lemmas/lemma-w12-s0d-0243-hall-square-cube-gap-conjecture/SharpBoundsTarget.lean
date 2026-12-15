@@ -37,9 +37,8 @@ def w12_s0d_0243_spec : Prop :=
     (∑ j ∈ Finset.range N, ((39 : ℝ) * (f (j + 2) - (2 : ℝ) * f (j + 1) + f j) + (7 : ℝ) * (f (j + 1) - f j))) =
       (39 : ℝ) * ((f (N + 1) - f N) - (f 1 - f 0)) + (7 : ℝ) * (f N - f 0)
 
-theorem target_lemma : w12_s0d_0243_spec := by
-  intro N f
-  exact weighted_second_difference_boundary N f 39 7
+theorem target_lemma : w12_s0d_0243_spec :=
+  fun N f => weighted_second_difference_boundary N f 39 7
 
 end CrowdSharp.Lemmas
 

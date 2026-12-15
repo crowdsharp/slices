@@ -1,0 +1,93 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under w1/w10-gruss-covariance-box-9-by-15/ (exclude .lake/) -/
+
+
+open scoped Classical
+
+namespace SharpBounds
+
+/-- Locked CrowdSharp Wave 10 Constant Specification (`w10-gruss-covariance-box-9-by-15` — Probability & Numerical Integration · Grüss Bounds):
+    Grüss Exact Discrete Covariance Ceiling on Box [0, 9] × [0, 15].
+    Gerhard Grüss's (1935) exact covariance upper bound AB/4 = 135/4 for arbitrary probability measures on [0, 9] × [0, 15], 4× sharper than the uncentered product bound 135. -/
+def target_pred (C : ℝ) : Prop :=
+  0 < C ∧ ∀ (n : ℕ) (w u v : Fin n → ℝ),
+    (∀ i : Fin n, 0 ≤ w i ∧ 0 ≤ u i ∧ u i ≤ (9 : ℝ) ∧ 0 ≤ v i ∧ v i ≤ (15 : ℝ)) →
+    (∑ i : Fin n, w i) = 1 →
+    |(∑ i : Fin n, w i * u i * v i) - (∑ i : Fin n, w i * u i) * (∑ i : Fin n, w i * v i)| ≤ C
+
+private theorem weightedVariance_nonneg (n : ℕ) (w z : Fin n → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hmass : ∑ i, w i = 1) :
+    0 ≤ (∑ i, w i * (z i)^2) - (∑ i, w i * z i)^2 := by
+  apply sub_nonneg.mpr
+  have h := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul Finset.univ
+    (r := fun i => w i * z i) (f := w) (g := fun i => w i * (z i)^2)
+    (fun i _ => hw i) (fun i _ => mul_nonneg (hw i) (sq_nonneg _))
+    (fun i _ => by rw [mul_pow, pow_two, mul_assoc])
+  simpa only [hmass, one_mul] using h
+
+private theorem weightedVariance_le (n : ℕ) (w z : Fin n → ℝ) (D : ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, 0 ≤ z i ∧ z i ≤ D) :
+    (∑ i, w i * (z i)^2) - (∑ i, w i * z i)^2 ≤ D^2 / 4 := by
+  have hsecond : (∑ i, w i * (z i)^2) ≤ D * (∑ i, w i * z i) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    simpa only [pow_two, ← mul_assoc, mul_comm D (w i)] using
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hz i).2 (hw i)) (hz i).1)
+  nlinarith only [hsecond, sq_nonneg ((∑ i, w i * z i) - D / 2)]
+
+theorem target_bound : target_pred (135/4) := by
+  refine ⟨by norm_num, ?_⟩
+  intro n w u v h hmass
+  have hw : ∀ i, 0 ≤ w i := fun i => (h i).1
+  have hu := weightedVariance_le n w u 9 hw (fun i => ⟨(h i).2.1, (h i).2.2.1⟩)
+  have hv := weightedVariance_le n w v 15 hw (fun i => ⟨(h i).2.2.2.1, (h i).2.2.2.2⟩)
+  let mu : ℝ := ∑ i : Fin n, w i * u i
+  let mv : ℝ := ∑ i : Fin n, w i * v i
+  let uu : ℝ := ∑ i : Fin n, w i * (u i)^2
+  let vv : ℝ := ∑ i : Fin n, w i * (v i)^2
+  let uv : ℝ := ∑ i : Fin n, w i * u i * v i
+  have hcov (s : ℝ) :
+      0 ≤ (15 : ℝ)^2*(uu-mu^2) + (s*9)^2*(vv-mv^2) +
+        (2*15*s*9)*(uv-mu*mv) := by
+    let z (i : Fin n) : ℝ := 15 * u i + s * 9 * v i
+    have hzMean : (∑ i, w i * z i) = 15 * mu + (s*9) * mv := by
+      calc
+        _ = ∑ i, (15*(w i*u i) + (s*9)*(w i*v i)) := by
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          dsimp only [z]
+          ring1
+        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, mu, mv]
+    have hzSecond : (∑ i, w i * (z i)^2) =
+        (15 : ℝ)^2*uu + (s*9)^2*vv + (2*15*s*9)*uv := by
+      calc
+        _ = ∑ i, ((15 : ℝ)^2*(w i*(u i)^2) + (s*9)^2*(w i*(v i)^2) +
+                (2*15*s*9)*(w i*u i*v i)) := by
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          dsimp only [z]
+          ring1
+        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, uu, vv, uv]
+    have hz := weightedVariance_nonneg n w z hw hmass
+    rw [hzMean, hzSecond] at hz
+    convert hz using 1
+    ring1
+  have hp := hcov 1
+  have hm := hcov (-1)
+  change uu - mu^2 ≤ (9 : ℝ)^2 / 4 at hu
+  change vv - mv^2 ≤ (15 : ℝ)^2 / 4 at hv
+  change |uv - mu * mv| ≤ (135/4 : ℝ)
+  exact abs_le.2 ⟨by nlinarith only [hp, hu, hv], by nlinarith only [hm, hu, hv]⟩
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

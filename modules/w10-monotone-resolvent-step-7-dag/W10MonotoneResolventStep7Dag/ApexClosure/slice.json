@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-monotone-resolvent-step-7-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Combines the kernel-accepted monotone-resolvent dependencies #5654, #5602, #5590, #5596 and checks definitional equality with the locked target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6c049cc81a6989ed2c4325473940429f310bbbecdb9fb141402836bf9239cf3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

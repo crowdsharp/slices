@@ -1,0 +1,17 @@
+{
+  "slug": "b216-v13-fact-n624",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51",
+  "value_display": "51",
+  "notes": "Legendre’s formula reduces the exact valuation of 624! to the two nonzero quotients floor(624/13)+floor(624/169).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6a7eb846f8d97ad3dd54579bd1085d5d7f06d357924767757882d3e005997498",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 51.0
+}

@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Order.Interval.Finset.Nat

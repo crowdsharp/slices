@@ -1,0 +1,17 @@
+{
+  "slug": "w10-dp-chi2-ceiling-ratio-11-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49/44",
+  "value_display": "1.11364 (49/44)",
+  "notes": "Multiplies the two likelihood-ratio slacks pointwise and sums the resulting Pearson divergence bound using unit mass.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9b12a31d26999dff91b28513935c79159fc26760f4a939b7d20e4f8fc36e5e53",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.1136363636363635
+}

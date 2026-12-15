@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-20-mean-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "99",
+  "value_display": "99",
+  "notes": "Uses x(20-x) >= 0 pointwise, then the unit mass and prescribed mean 9, to prove the exact Bhatia-Davis cap 99.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d1e32993aac3f439b596686b6fc7526e66b823a99011d3c8c49c9d3191e2d10e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 99.0
+}

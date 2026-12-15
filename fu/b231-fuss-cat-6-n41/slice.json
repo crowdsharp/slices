@@ -1,0 +1,17 @@
+{
+  "slug": "b231-fuss-cat-6-n41",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "452570380400321616221072901372196209650362866",
+  "value_display": "4.5257e+44",
+  "notes": "Evaluates the exact 6-ary Fuss-Catalan number at n=41 via choose(6n,n)/(5n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "69cc176f85be3a6e4f4f92a639188f326205cf22d510c17f2add8606b47f0b75",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.525703804003216e+44
+}

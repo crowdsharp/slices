@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0049-zauner-sic-povm-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3184 to 3116 bytes). Refactors CrowdSharp record #10310 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "153fede221cf3a380f9a871a4e274125597e4fb8c9f1b8c23fd7cc58e5e513f0",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "b1d8a3513e9168d43f5f38e9db287cca089b329e2152ba819d724fe393df8b3b",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

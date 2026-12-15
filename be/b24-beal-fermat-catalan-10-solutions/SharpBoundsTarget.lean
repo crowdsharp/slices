@@ -1,10 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.NormNum.Inv
 import Mathlib.Tactic.NormNum.GCD
 
 set_option maxHeartbeats 400000

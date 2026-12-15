@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 

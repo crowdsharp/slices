@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.List.Nodup
 import Mathlib.NumberTheory.PrimeCounting
 
 /- @donor: finite-prime-counting-by-trial-division | Certifies prime counts using a kernel-reducible list and bounded trial division. -/

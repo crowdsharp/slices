@@ -1,13 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Nat
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 

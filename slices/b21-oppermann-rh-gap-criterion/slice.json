@@ -1,10 +1,17 @@
 {
+  "slug": "b21-oppermann-rh-gap-criterion",
+  "item_kind": "constant",
   "contributor": "albenweeks",
-  "role": "solver",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
   "value_exact": "1",
-  "notes": "Formal gap-to-Oppermann reduction using the index of the next prime.",
-  "recorded_date": "2026-12-05",
-  "value_float": 1.0,
+  "value_display": "1",
+  "notes": "Simplified reusable proof from 78 to 75 lines (3538 to 3352 bytes). Refactors CrowdSharp record #1405 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "92f8a63c9e98d372a287456e616946952dcccc77ae25bc2bba0acc14a5dd4136"
+  "proof_sha256": "ce25293b812b122b3e89b1cdfe3903f14432f901a63d9d26768e39019ca4fe03",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
 }

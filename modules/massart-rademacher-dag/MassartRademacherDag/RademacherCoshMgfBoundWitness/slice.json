@@ -1,0 +1,16 @@
+{
+  "slug": "mod-massart-rademacher-dag-rademacher-cosh-mgf-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "Adapted the standalone sign-MGF argument from CrowdSharp summit record #160 by albenweeks. Factors the finite sign sum into cosh factors and bounds the product by the exact exponential.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f304fba44d1d94e2d98770379886849602b5f4c0c6604653cd4b178dfa071e1c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

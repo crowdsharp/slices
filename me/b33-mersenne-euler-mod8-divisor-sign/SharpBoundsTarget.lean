@@ -1,9 +1,5 @@
 import Mathlib.NumberTheory.LucasLehmer
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 set_option maxHeartbeats 400000
 

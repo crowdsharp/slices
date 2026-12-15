@@ -1,0 +1,17 @@
+{
+  "slug": "w11-prophet-bounded-cap-ratio-3-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/4",
+  "value_display": "0.75 (3/4)",
+  "notes": "Chooses the stopping probability 3/4 and verifies equality in the payoff comparison for every allowed arrival probability.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a98afa869f0f05feaf3e0ca188287e5eed4d5294ad515139154fbdb2954a465d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.75
+}

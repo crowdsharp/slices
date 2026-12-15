@@ -1,0 +1,30 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp 2D Pareto Frontier Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: CrowdSharp.Pareto.pareto_pred (v_aux mse_c : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_point : pareto_pred (<x_exact>) (<y_exact>) := ... inside `namespace CrowdSharp.Pareto` (standard axioms only)
+   Submit Proof:     POST /api/pareto/submit (JSON `slug`: `pareto-w10-kalman-sensor-cost-vs-mse-v1-85`) -/
+
+
+
+namespace CrowdSharp.Pareto
+
+/-- 2D Pareto Frontier (`pareto-w10-kalman-sensor-cost-vs-mse-v1-85`): Auxiliary sensor variance allowance `v_aux` (higher allows noisier/cheaper hardware)
+    vs. achievable fused posterior variance `mse_c` (lower is sharper estimation) with primary variance `85`. -/
+def pareto_pred (v_aux mse_c : ℝ) : Prop :=
+  0 < v_aux ∧ 0 < mse_c ∧ ∃ w₁ w₂ : ℝ,
+    w₁ + w₂ = 1 ∧ (85 : ℝ) * w₁ ^ 2 + v_aux * w₂ ^ 2 ≤ mse_c
+
+theorem target_point : pareto_pred (1) (85/86) := by
+  refine ⟨by norm_num, by norm_num, (1/86 : ℝ), (85/86 : ℝ), ?_, ?_⟩
+  · norm_num
+  · norm_num
+
+end CrowdSharp.Pareto
+
+set_option pp.fullNames true in
+#print axioms CrowdSharp.Pareto.target_point

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fisher-bose-design-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Applies the verified Bose quadratic-form identity, row linear independence, and dimension cap through the verified Fisher reduction gate. Exact apex lock preserved. Lean 4.36 trust=0 audit lists standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50cc65cfac9976a8073af16a5b5fccdc92e659be9bc2b042cf224886b7820f10",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

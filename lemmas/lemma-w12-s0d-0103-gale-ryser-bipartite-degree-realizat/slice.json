@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0103-gale-ryser-bipartite-degree-realizat",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2506 to 2437 bytes). Refactors CrowdSharp record #7383 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ac3df6ca65ad671d1afca3f9404e24697c6ec6523d61feae622d3e2994047a8f",
+  "proof_sha256": "d39bdb3876fad14a39638f837e0fbba6b65e7cc4b811877542e34a2db726f3b7",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

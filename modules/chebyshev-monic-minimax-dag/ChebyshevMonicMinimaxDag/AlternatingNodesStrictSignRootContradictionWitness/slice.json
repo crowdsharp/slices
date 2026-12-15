@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chebyshev-monic-minimax-dag-alternating-nodes-strict-sign-root-contradiction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "50 LOC",
+  "value_display": "50 LOC (v4.36.0)",
+  "notes": "Uses the intermediate value theorem to choose a root strictly between each pair of adjacent nodes. These roots are distinct, and the finite root count contradicts the locked degree hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f7551c3a07e53fe4c270edfd4c2f7b91b923bdf5cc2b92da5231e94809489995",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

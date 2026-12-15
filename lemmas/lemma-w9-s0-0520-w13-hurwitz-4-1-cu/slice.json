@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0520-w13-hurwitz-4-1-cu",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 46 lines (1924 to 1908 bytes). Refactors CrowdSharp record #7024 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "267280ab298ec0709d7a379b0807fe4b080a7cd5e0e8df2b5eb521f5d31baef8",
+  "proof_sha256": "fbf25732e312fd7f1a6bc8f8f558590813cea47eec7c1ddb00229189b246e283",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

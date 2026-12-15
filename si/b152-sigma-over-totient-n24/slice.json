@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n24",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15/2",
+  "value_display": "7.5 (15/2)",
+  "notes": "Lean verifies the exact ratio: sigma(24) = 60 and phi(24) = 8, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7f1d2473d13fd7f1d2d0c3da96c307c1db20f5fc42c848f4f6ac40ed613e7b19",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.5
+}

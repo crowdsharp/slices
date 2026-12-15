@@ -1,11 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /- @donor: gruss-weighted-box-covariance | Sharp weighted covariance bound on two intervals. -/
 private theorem centered_identity {n : ℕ} (w x : Fin n → ℝ)
@@ -14,12 +11,11 @@ private theorem centered_identity {n : ℕ} (w x : Fin n → ℝ)
       (∑ i, w i*(x i)^2) - (∑ i, w i*x i)^2 + ((∑ i, w i*x i)-c)^2 := by
   calc
     _ = ∑ i, (w i*(x i)^2 - (2*c)*(w i*x i) + c^2*w i) := by
-      apply Finset.sum_congr rfl
-      intro i _
-      ring
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      ring1
     _ = _ := by
       simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hw, mul_one]
-      ring
+      ring1
 
 private theorem box_centered_variance {n : ℕ} (w x : Fin n → ℝ) (A : ℝ)
     (hw : (∑ i, w i) = 1) (hn : ∀ i, 0 ≤ w i)
@@ -44,25 +40,24 @@ theorem weighted_box_covariance {n : ℕ} (w u v : Fin n → ℝ) (A B : ℝ)
   have hcov : (∑ i, w i * (u i-mu) * (v i-mv)) = (∑ i, w i * u i * v i)-mu*mv := by
     calc
       _ = ∑ i, (w i*u i*v i - mu*(w i*v i) - mv*(w i*u i) + (mu*mv)*w i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        ring1
       _ = _ := by
         simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hw, mul_one]
         dsimp [mu,mv]
-        ring
+        ring1
   have hu0 (i : Fin n) : 0 ≤ w i*(u i-mu)^2 := mul_nonneg (hn i) (sq_nonneg _)
   have hv0 (i : Fin n) : 0 ≤ w i*(v i-mv)^2 := mul_nonneg (hn i) (sq_nonneg _)
   have hcs := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul
     (r := fun i => w i*(u i-mu)*(v i-mv)) Finset.univ
-    (fun i _ => hu0 i) (fun i _ => hv0 i) (fun i _ => le_of_eq (by ring))
+    (fun i _ => hu0 i) (fun i _ => hv0 i) (fun i _ => le_of_eq (by ring1))
   rw [hcov] at hcs
   have hproduct := mul_le_mul (box_centered_variance w u A hw hn hu)
     (box_centered_variance w v B hw hn hv) (Finset.sum_nonneg fun i _ => hv0 i) (sq_nonneg (A/2))
   change |(∑ i, w i * u i * v i)-mu*mv| ≤ A*B/4
   apply (sq_le_sq₀ (abs_nonneg _) (div_nonneg (mul_nonneg hA hB) (by norm_num))).mp
   rw [sq_abs]
-  exact hcs.trans (hproduct.trans_eq (by ring))
+  exact hcs.trans (hproduct.trans_eq (by ring1))
 
 example (w u v : Fin 1 → ℝ) (hw : (∑ i, w i) = 1) (hn : ∀ i, 0 ≤ w i)
     (hu : ∀ i, 0 ≤ u i ∧ u i ≤ 1) (hv : ∀ i, 0 ≤ v i ∧ v i ≤ 1) :

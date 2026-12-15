@@ -2,16 +2,16 @@
   "slug": "goemans-williamson-universal-cut-ratio",
   "item_kind": "constant",
   "contributor": "ChubbyChaCha",
-  "contributor_role": "golfer",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "175713441/200000000",
-  "value_display": "0.87857 (175713441/200000000)",
-  "notes": "Simplified reusable constant proof from 227 to 222 lines",
+  "value_exact": "17571344115697/20000000000000",
+  "value_display": "0.87856720578485",
+  "notes": "Refines the earlier ChubbyChaCha Taylor and cosine tangent certificate using 20-digit pi bounds, a sharper rational tangent point, and explicit sine and cosine remainder estimates. Lean 4.36.0 --trust=0, standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "506ccebc6d7df38e886846ac25491326267bb28c1fe5b8a1eb972ad38fb478ec",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "4b56465e38ef385242308c9359d752bda1e80689452480e8905c46062fdbbb0a",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.878567205
+  "value_float": 0.87856720578485
 }

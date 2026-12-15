@@ -1,0 +1,17 @@
+{
+  "slug": "w10-dp-chi2-ceiling-ratio-3-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4/3",
+  "value_display": "1.33333 (4/3)",
+  "notes": "Uses both likelihood-ratio bounds to obtain a pointwise quadratic bound, then sums using the normalization of p.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ded63fc09423bc3e71e02adcd08493e423b9e7419ad8c6de37c49e9903c300f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.3333333333333333
+}

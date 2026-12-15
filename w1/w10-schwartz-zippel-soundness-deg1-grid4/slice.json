@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg1-grid4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Injects the grid zeros into the polynomial root multiset and applies the degree bound to obtain the exact error cap 1/4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0d5f38d1f546efbfa0d64a1e8617affbe56ef90556ecae2efc6b339f9b5c127a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}

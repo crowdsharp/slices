@@ -1,0 +1,16 @@
+{
+  "slug": "mod-maurey-caratheodory-dag-product-empirical-mean-variance-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "116 LOC",
+  "value_display": "116 LOC (v4.36.0)",
+  "notes": "Split finite product tuples into head and tail, then proved zero first moment and exact additive second moment by induction. Summed the centered coordinate variances to certify the locked R squared over k bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "410f6f33ffdf3ddbfe6ddf4375f500ba1b559cbc662fe66d176bf84a0b7bc62e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

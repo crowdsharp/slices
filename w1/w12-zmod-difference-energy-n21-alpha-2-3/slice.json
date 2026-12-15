@@ -1,17 +1,17 @@
 {
   "slug": "w12-zmod-difference-energy-n21-alpha-2-3",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1741/8000",
   "value_display": "0.21763 (1741/8000)",
-  "notes": "Proved the locked predicate at 1741/8000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 204 to 199 lines (9089 to 9050 bytes). Refactors CrowdSharp record #58929 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1e1c6726e4959cef684c0ed29c2a7a1ccedf3b5ec69c6425d477c63eb48d5a00",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "354b5f4f36fe3efd5484ad16b7f01aac058d99cb4c7bd79870e5752c411421b4",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.217625
 }

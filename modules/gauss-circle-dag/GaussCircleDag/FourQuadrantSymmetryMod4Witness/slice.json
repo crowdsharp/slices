@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gauss-circle-dag-four-quadrant-symmetry-mod4-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "85 LOC",
+  "value_display": "85 LOC (v4.36.0)",
+  "notes": "Rewrites the lattice count as a double sum of the radius indicator and reflects each coordinate separately. The origin contributes one, the four half-axes contribute 4R, and the four open quadrants have identical counts.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d31db746e939cd7e389ccdf7d4665706f79df99c8e0b211784aa79f1a367655a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

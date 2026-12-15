@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gibbard-satterthwaite-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Assembled the locked Gibbard–Satterthwaite theorem through the three verified witnesses and the induction reduction gate. Restates the exact strategy-proofness helper and the locked target. Lean v4.36.0 trust zero with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "59d4e92611d206ac3679f374c6908cef8bf6840071295cb2bdfc6c7ea60cfb37",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

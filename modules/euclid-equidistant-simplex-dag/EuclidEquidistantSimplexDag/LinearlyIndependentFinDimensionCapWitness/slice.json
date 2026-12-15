@@ -1,0 +1,16 @@
+{
+  "slug": "mod-euclid-equidistant-simplex-dag-linearly-independent-fin-dimension-cap-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Converted the coordinate hypothesis to linear independence, then used the finite-dimensional cardinal bound and the dimension of Fin d to real functions.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6a66b3b502ade15dc6740eab54b1499ba2bb176a73544085d8bd79bacfb47886",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

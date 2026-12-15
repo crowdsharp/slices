@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /- @donor: doeblin-uniform-floor-contraction | Exact finite Markov contraction under a uniform entrywise floor. -/
@@ -20,18 +17,15 @@ theorem doeblin_uniform_floor {n : ℕ} (ε : ℝ) (P : Fin n → Fin n → ℝ)
   calc
     _ = ∑ j, |∑ i, d i*(P i j-ε)| := by simp only [hremove]
     _ ≤ ∑ j, ∑ i, |d i| * (P i j-ε) := by
-      apply Finset.sum_le_sum
-      intro j _
+      refine Finset.sum_le_sum fun j _ => ?_
       calc
         _ ≤ ∑ i, |d i*(P i j-ε)| := Finset.abs_sum_le_sum_abs _ _
         _ = _ := by
-          apply Finset.sum_congr rfl
-          intro i _
-          rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (hentry i j))]
+          exact Finset.sum_congr rfl (fun i _ => by rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (hentry i j))])
     _ = _ := by
       rw [Finset.sum_comm]
       simp only [← Finset.mul_sum, hr, ← Finset.sum_mul]
-      ring
+      exact mul_comm _ _
 
 example (P : Fin 2 → Fin 2 → ℝ) (u v : Fin 2 → ℝ)
     (hentry : ∀ i j, (1/8 : ℝ) ≤ P i j) (hrow : ∀ i, (∑ j, P i j) = 1)
@@ -54,9 +48,6 @@ def target_pred (C : ℝ) : Prop :=
     (∑ i : Fin 14, u i) = (∑ i : Fin 14, v i) →
     (∑ j : Fin 14, |∑ i : Fin 14, (u i - v i) * P i j|) ≤ C * (∑ i : Fin 14, |u i - v i|)
 
-end SharpBounds
-
-namespace SharpBounds
 theorem target_bound : target_pred (85/99 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro P u v hP hrow hmass
@@ -81,8 +72,7 @@ theorem lower_bound_for_any_valid_constant (C : ℝ) (hc : target_pred C) : (85/
       _ = (∑ i, (u i-v i)*(1/99 : ℝ)) + ∑ i, if i=j then (u i-v i)*(85/99 : ℝ) else 0 := by
         simp only [P, mul_add, Finset.sum_add_distrib]
         congr 1
-        apply Finset.sum_congr rfl
-        intro i _
+        refine Finset.sum_congr rfl (fun i _ => ?_)
         by_cases hi : i=j <;> simp [hi]
       _ = _ := by
         simp only [← Finset.sum_mul, Finset.sum_sub_distrib, hmass, sub_self, zero_mul, zero_add,

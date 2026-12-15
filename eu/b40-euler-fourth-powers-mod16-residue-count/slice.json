@@ -1,17 +1,17 @@
 {
   "slug": "b40-euler-fourth-powers-mod16-residue-count",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "4",
   "value_display": "4",
-  "notes": "The exact finite image has four residues, 0, 1, 2, and 3.",
+  "notes": "Simplified reusable proof from 76 to 72 lines (3341 to 3193 bytes). Refactors CrowdSharp record #47607 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "91397b9d813f65668dc6f95506b0f5a4159a3bbdf8bbb78b5b30fda68d40624b",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "3d9d203b5c447208ba2b77231ffab5f5ced699577d17565b328bc7320c303eb3",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 4.0
 }

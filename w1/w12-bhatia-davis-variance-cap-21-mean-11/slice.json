@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-21-mean-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "110",
+  "value_display": "110",
+  "notes": "Uses x(21-x) >= 0 pointwise, then the unit mass and prescribed mean 11, to prove the exact Bhatia-Davis cap 110.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ace8c4ab87402b1209c773a262c5cb5163aed84bb7a5f2311ac511d154627cf1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 110.0
+}

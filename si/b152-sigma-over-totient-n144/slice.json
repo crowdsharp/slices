@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n144",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "403/48",
+  "value_display": "8.39583 (403/48)",
+  "notes": "Lean verifies the exact ratio: sigma(144) = 403 and phi(144) = 48, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "154490b17ff819eced32a02ff93bc4680d44d3b2a1947a95d8e0b655bb70ef92",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.395833333333334
+}

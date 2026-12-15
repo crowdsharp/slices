@@ -1,0 +1,16 @@
+{
+  "slug": "mod-caccetta-haggkvist-dag-sparse-outdegree-two-plus-caccetta-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Apply the supplied outdegree-one theorem when d=1, the supplied dense theorem when n≤2d, and the supplied sparse theorem when d≥2 and 2d<n.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3c5094dcdd14c32b1c4880109feefcbc8c393dfb19f0f323b5c1e1b43248878c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

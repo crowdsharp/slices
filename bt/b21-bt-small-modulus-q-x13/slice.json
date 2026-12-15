@@ -1,0 +1,17 @@
+{
+  "slug": "b21-bt-small-modulus-q-x13",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2 (unconditional for q ≤ x^(1/3), Lean verified)",
+  "notes": "Standalone Lean 4.36.0 proof of the locked small-modulus Brun–Titchmarsh predicate at coefficient 2. The proof includes the unconditional all-range Montgomery–Vaughan bound and transfers the prime progression finset to the locked convention. SharpBounds.target_bound verifies at trust zero using only propext, Classical.choice and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7c256ed6deb8153b41b98e421318c930f950ae1ccfd058f172bfd73b1fed5260",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

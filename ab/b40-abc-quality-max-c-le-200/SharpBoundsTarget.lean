@@ -1,10 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open Classical
 

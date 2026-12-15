@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-polyak-cond-7-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Assembles the kernel-accepted Polyak contraction modules #5741, #5722, #5742, #5728 and checks definitional equality with the locked target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7645bf8a1fd79ca723f203a21ecc16bfe838f91d8ae53b1e8ab0ea95518d049e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

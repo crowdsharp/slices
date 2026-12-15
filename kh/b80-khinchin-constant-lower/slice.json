@@ -1,17 +1,17 @@
 {
   "slug": "b80-khinchin-constant-lower",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "5370904001/2000000000",
   "value_display": "2.68545 (5370904001/2000000000)",
-  "notes": "Proved the locked predicate at 5370904001/2000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 648 to 641 lines (38539 to 38256 bytes). Refactors CrowdSharp record #47341 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c462f97bfbae7018ddabe82a54bd1b58f47633bd40a0628062d21f21496956d8",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "e9d6f9d66c2921c47c5f5cc81aeebbe8c5bc458b9da8af95b248984f441787d8",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.6854520005
 }

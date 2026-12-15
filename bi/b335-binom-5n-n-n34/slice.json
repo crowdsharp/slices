@@ -1,0 +1,17 @@
+{
+  "slug": "b335-binom-5n-n-n34",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "671815302057403533732685082348060085",
+  "value_display": "6.7182e+35",
+  "notes": "The kernel certifies the exact integer bound 671815302057403533732685082348060085 using the descending factorial formula for choose(170, 34).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "176b23461ee8c159c321fb0a309ec140dbce3f9d91b403d91044787a0d6b2bd0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.718153020574035e+35
+}

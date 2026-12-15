@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1216-pierce-birkhoff-piecewise-polynomial",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 73 lines (3540 to 3371 bytes). Refactors CrowdSharp record #9057 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0bd4b1bbd77a1240eb0b0f273c1c6fa8b6365dc01d0ab0b0c5e9365775443170",
+  "proof_sha256": "b9cc53b34e087c1e84d4ade576853feb53ad4acf60ed9f44be56b8c1c2d380ee",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

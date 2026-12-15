@@ -1,0 +1,17 @@
+{
+  "slug": "b403-beta1-alt-n29",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4075520848199724411379/5132792460157432044975",
+  "value_display": "0.79402",
+  "notes": "The exact sum of the first 29 terms of the alternating Dirichlet beta series at 1 is 4075520848199724411379/5132792460157432044975. The Lean proof evaluates the finite sum by its one-term recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cb1bbd02c63a6d3a609b5dc72451a5a8eaf1bf4cfe9bb0d6c90db1708706feed",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7940162942171094
+}

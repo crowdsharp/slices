@@ -1,0 +1,16 @@
+{
+  "slug": "mod-primorial-primes-dag-small-primorial-primes-up-to11-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Computes the five exact locked primorial-plus-one values 3, 7, 31, 211, and 2311 by Lean kernel reduction and checks their primality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0aabe0b324caf3a5604a61bf7cc37d3187861512af3fbbbea5180649b31f4003",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

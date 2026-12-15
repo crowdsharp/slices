@@ -2,16 +2,16 @@
   "slug": "b67-potts-2d-q3-tc",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "248743/250000",
-  "value_display": "0.99497 (248743/250000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "19899457221436339349831/20000000000000000000000",
+  "value_display": "0.99497286107181696749155",
+  "notes": "Simplified reusable proof from 133 to 124 lines (7011 to 6667 bytes). Refactors CrowdSharp record #60997 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b460a68bec2dcebed7bbcc93bc00e57aa4c16ba72d9a090fd9ebb812bae47088",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "a8ef9360808541bd7e4c87102ed09c349619c6d9fd96fea00865dc1cd2c23dd7",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.994972
+  "value_float": 0.9949728610718169
 }

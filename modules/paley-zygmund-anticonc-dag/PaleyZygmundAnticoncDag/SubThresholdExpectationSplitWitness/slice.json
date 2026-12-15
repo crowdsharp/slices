@@ -1,0 +1,16 @@
+{
+  "slug": "mod-paley-zygmund-anticonc-dag-sub-threshold-expectation-split-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Splits the expectation at the threshold and bounds the lower part by the threshold times its mass, using normalization and nonnegative weights.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fe761b51e04ed5cf06a6797b1208881bc04fd14013585d4b9ed9dc48e07cd0d8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

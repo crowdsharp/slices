@@ -1,0 +1,13 @@
+import W12FrankWolfeGapL4Dag.Specs
+
+open scoped Classical
+
+namespace W12FrankWolfeGapL4Dag.ReductionGate
+
+
+theorem reduction_gate_ok : W12FrankWolfeGapL4Dag.Specs.ReductionGateSpec := by
+  intro hbase _ htel K h _ h₀ hstep
+  let A (j : ℕ) : ℝ := (((j + 1 : ℕ) : ℝ) * ((j + 2 : ℕ) : ℝ)) * h j
+  exact htel K A (hbase (h 0) h₀) hstep
+
+end W12FrankWolfeGapL4Dag.ReductionGate

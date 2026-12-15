@@ -1,0 +1,17 @@
+{
+  "slug": "w9-telescoping-rational-tail-step-2-cutoff-21",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "45/1012",
+  "value_display": "0.04447 (45/1012)",
+  "notes": "Subtracts consecutive windows of reciprocals, telescopes on the finite interval, and drops the nonpositive endpoint to obtain the exact all-horizon coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a1d2e9e4278f956ae2f98a57694f8b1c1a9e0ef8c04f41ac0b7793df881bed80",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.044466403162055336
+}

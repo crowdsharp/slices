@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dittert-permanent-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Assembles the verified AM-GM, zero-boundary, and positive-marginal Dittert modules via ReductionGate.reduction_gate_ok. Uses accepted witness module record 3555 and proves the exact locked target by definitional equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "df0a5507d7b0746128c9ebba5a1ff9a5f3d6d7959c64a52c5eed73a0e5e669ab",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-waring-universal-dag-nine-cubes-universal-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4739 LOC",
+  "value_display": "4739 LOC (v4.36.0)",
+  "notes": "Proves the exact all-n nine-cube witness. Explicit finite certificates use structural kernel reduction, and an integer-only Wieferich–Kempner argument handles larger n via the Gauss–Legendre theorem. Credits Nathanson and Juan Pablo Traverso Gianini ThreeSquaresLib at 783ec66 (Apache-2.0). Lean v4.36.0 trust zero, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "48725beb1905ffcc9159eff93d0e2cf2ce35e78887ee56528e00277904685d19",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

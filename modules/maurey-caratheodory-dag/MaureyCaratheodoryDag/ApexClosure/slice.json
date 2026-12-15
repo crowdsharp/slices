@@ -1,0 +1,16 @@
+{
+  "slug": "mod-maurey-caratheodory-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Replays all four accepted sources by hash, including the product variance witness in record #4541. The reduction gate turns the product variance estimate into existence of a tuple via the verified minimum adapter.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6b1fde3f164ad736cb0c58420c60bfe3340f0ef96d89dfb82595021cfd960229",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0755-w16-centered-sq-mid",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 41 lines (1922 to 1831 bytes). Refactors CrowdSharp record #8542 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "96f982d9077b6d721f0752bc1d785fb157c2391b1ab6c4e683c748f3885fc823",
+  "proof_sha256": "34cbc84580b3cc75463640d8aaeb3056cf138245ed6d75334905951c9bf1f908",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

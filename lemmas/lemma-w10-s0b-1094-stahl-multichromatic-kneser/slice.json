@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1094-stahl-multichromatic-kneser",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2561 to 2502 bytes). Refactors CrowdSharp record #6244 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "89bddbbe1da05af6e701eb5930f3e705c95eda748cfcfc5823ae0bff599db78d",
+  "proof_sha256": "6fa956d6272eedde74c973319bf792125a043e420fcc1839d20750f680aa1ca7",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

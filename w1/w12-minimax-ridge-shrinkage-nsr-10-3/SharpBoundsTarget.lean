@@ -1,12 +1,5 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -35,25 +28,18 @@ private theorem expected_squared_risk (d n : ℕ) (w : ℝ) (θ : Fin d → ℝ)
   have mixed : (∑ s, prob s * (∑ i, θ i * ξ s i)) = 0 := by
     simp only [Finset.mul_sum]
     rw [Finset.sum_comm]
-    apply Finset.sum_eq_zero
-    intro i _
+    refine Finset.sum_eq_zero fun i _ => ?_
     calc
-      _ = θ i * (∑ s, prob s * ξ s i) := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro s _
-        ring
-      _ = 0 := by rw [hcenter, mul_zero]
+      _ = ∑ s, θ i * (prob s * ξ s i) :=
+        Finset.sum_congr rfl (fun _ _ => mul_left_comm _ _ _)
+      _ = 0 := by rw [← Finset.mul_sum, hcenter, mul_zero]
   calc
     _ = ∑ s, (prob s * ((w-1)^2 * (∑ i, (θ i)^2)) +
           w^2 * (prob s * (∑ i, (ξ s i)^2)) +
           (2*w*(w-1)) * (prob s * (∑ i, θ i * ξ s i))) := by
-      apply Finset.sum_congr rfl
-      intro s _
+      refine Finset.sum_congr rfl (fun s _ => ?_)
       simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro i _
-      ring
+      exact Finset.sum_congr rfl (fun i _ => by ring)
     _ = _ := by
       simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, hmass, mixed,
         mul_zero, one_mul, add_zero]
@@ -71,7 +57,7 @@ theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (10/1
   let ξ : Fin 2 → Fin 1 → ℝ := fun s _ =>
     (![Real.sqrt (10/3 : ℝ), -Real.sqrt (10/3 : ℝ)] : Fin 2 → ℝ) s
   have hsignal : (∑ i, (θ i)^2) = 1 := by norm_num [θ, Fin.sum_univ_one]
-  have hnonneg : ∀ s, 0 ≤ prob s := by intro s; fin_cases s <;> norm_num [prob]
+  have hnonneg : ∀ s, 0 ≤ prob s := by norm_num [Fin.forall_fin_two, prob]
   have hmass : (∑ s, prob s) = 1 := by norm_num [prob, Fin.sum_univ_two]
   have hcenter : ∀ i, (∑ s, prob s * ξ s i) = 0 := by
     intro i

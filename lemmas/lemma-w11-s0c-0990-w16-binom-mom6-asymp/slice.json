@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0990-w16-binom-mom6-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 50 lines (2622 to 2521 bytes). Refactors CrowdSharp record #7509 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8e67dc50fe2d93bea459325cff252d8f40dbe16c30f5052fe6a845bf3d0e8fae",
+  "proof_sha256": "439e09ccd19061e1fa07bc689c30029d95e45faf4aa2421c962b2ca150aee397",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

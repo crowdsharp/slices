@@ -25,16 +25,15 @@ theorem target_lemma : lemma_lgv_catalan_diagonal_det_identity_spec := by
   let b := (2 * m).choose m
   let c := (2 * m).choose (m + 1)
   have hsame : (2 * m).choose (m - 1) = c := by
-    have h := Nat.choose_symm (show m + 1 ≤ 2 * m by omega)
-    simpa only [c, show 2 * m - (m + 1) = m - 1 by omega] using h
+    simpa only [c, show 2 * m - (m + 1) = m - 1 by omega] using
+      Nat.choose_symm (show m + 1 ≤ 2 * m by omega)
   have hrel : c * (m + 1) = b * m := by
     simpa only [b, c, show 2 * m - m = m by omega] using Nat.choose_succ_right_eq (2 * m) m
   change (m + 1)^2 * (b^2 - (2*m).choose (m-1) * c) = (2*m+1) * b^2
   rw [hsame, Nat.mul_sub_left_distrib]
   have hprod : (m + 1)^2 * (c * c) = (b * m)^2 := by
-    calc
-      _ = (c * (m + 1))^2 := by ring
-      _ = _ := by rw [hrel]
+    rw [← hrel]
+    ring
   rw [hprod]
   have hring : (m + 1)^2 * b^2 = (2*m+1) * b^2 + (b * m)^2 := by ring
   omega

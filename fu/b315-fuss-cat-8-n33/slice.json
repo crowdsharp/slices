@@ -1,0 +1,17 @@
+{
+  "slug": "b315-fuss-cat-8-n33",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5036793587493875434629124655270175878040",
+  "value_display": "5.0368e+39",
+  "notes": "Evaluates the exact eight-ary Fuss-Catalan number at n=33 using choose(8n,n)/(7n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d399698e2b964ee69b05636cf951b60dd812f1439ec53d0d8317c566c51760dd",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.036793587493875e+39
+}

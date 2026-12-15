@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berge-fulkerson-6matchings-dag-small-cubic-up-to-four-vertices-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "231 LOC",
+  "value_display": "231 LOC (v4.36.0)",
+  "notes": "Double-counting cubic incidences leaves orders 0, 2 and 4. At order two, use two copies of each indexed edge. At order four, equal degree sums on opposite vertex pairs imply equal numbers of opposite internal edges. Pair the indexed edges incident to vertex zero with their opposite edges by matching the cardinalities of the three label fibers, then duplicate each of the three perfect matchings.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6ba86aab210595fd53e22e34515d8111cf2f6599b32b942414bfef5ebd3c3fc5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

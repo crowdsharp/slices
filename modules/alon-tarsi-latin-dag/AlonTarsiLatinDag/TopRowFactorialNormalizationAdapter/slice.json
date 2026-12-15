@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-tarsi-latin-dag-top-row-factorial-normalization-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "101 LOC",
+  "value_display": "101 LOC (v4.36.0)",
+  "notes": "Relabel all symbols by a fixed permutation. Each row and column sign acquires its sign, so the total contribution is invariant. Relabeling bijectively carries the identity-first-row fiber to any other first-row fiber, and summing over the (2m)! choices gives the locked normalization.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9ee7c0f0a1bf362631011a192f7c73c36a371bd544f0bc00c38e290c060e7877",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

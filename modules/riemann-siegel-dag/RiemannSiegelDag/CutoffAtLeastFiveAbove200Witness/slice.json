@@ -1,0 +1,16 @@
+{
+  "slug": "mod-riemann-siegel-dag-cutoff-at-least-five-above200-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Uses pi < 4 to prove 25 < t/(2*pi) and monotonicity of sqrt and natural floor. Lean v4.36.0 trust zero with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ac32c166a72c25d639f9f32a2c30a19ca062ad54299a1be38e6dab3790537ffe",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

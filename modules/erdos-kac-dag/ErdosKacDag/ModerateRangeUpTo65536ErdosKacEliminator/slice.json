@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-kac-dag-moderate-range-up-to65536-erdos-kac-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "46 LOC",
+  "value_display": "46 LOC (v4.36.0)",
+  "notes": "The empirical count is bounded by the full interval cardinality, putting the empirical CDF in [0,1]. Real.log_pow and the elementary bounds 1/2 ≤ log 2 < 1 verify 0 < sqrt(log(log N)) ≤ 2 throughout the requested range.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5448c19de839c285e8092c77d629f3cd1f4a2c30186401ed0db87ccd73081dc8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

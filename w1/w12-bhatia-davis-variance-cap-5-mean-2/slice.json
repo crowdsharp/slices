@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-5-mean-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Uses x(5-x) >= 0 pointwise, then the unit mass and prescribed mean 2, to prove the exact Bhatia-Davis cap 6.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd4f6ed4da280e8b20a673ff31683df01bcc373f896b03e90a33d6b36f6d8a31",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b290-sum-sigma3-n52",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2060322",
+  "value_display": "2060322",
+  "notes": "Lean verifies the exact summatory cubed-divisor value 2060322 through 52 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "283e0a68895d7515cc4be6c8d89aeafe1cedb70c02c11059a4e7a77eab8f8353",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2060322.0
+}

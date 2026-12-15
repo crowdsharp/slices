@@ -1,0 +1,16 @@
+{
+  "slug": "summit-large-sieve-constants",
+  "item_kind": "summit",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Grand Problem Theorem (--trust=0)",
+  "notes": "Exact unconditional Montgomery–Vaughan large sieve bound with N-1+1/delta. Includes the notation-free Selberg–Vaaler construction. Lean 4.36.0 trust zero with standard axioms only. The prior request failed before staging with a database lock.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "24c85fbfed912a73f25e477e2336c674905f3856e0b206af54c411ae7b498352",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper"
+}

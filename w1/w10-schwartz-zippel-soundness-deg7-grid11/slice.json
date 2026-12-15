@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg7-grid11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/11",
+  "value_display": "0.63636 (7/11)",
+  "notes": "Counts the grid zeros as a subset of the polynomial roots and uses the degree bound to verify the rate 7/11.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f178607075cf8351d91738a04df45f81a79fe317abd3dc7dde1051eda135429c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6363636363636364
+}

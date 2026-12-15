@@ -1,17 +1,17 @@
 {
   "slug": "b76-packing-density-8d-viazovska",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2536695077/10000000000",
-  "value_display": "0.25367 (2536695077/10000000000)",
-  "notes": "Certified rational lower bound for the locked packing-density formula using the CrowdSharp pi and square-root brackets and exact arithmetic in Lean v4.36.0.",
+  "value_exact": "25366950790104801363/100000000000000000000",
+  "value_display": "0.25366950790104801363",
+  "notes": "A tighter rational enclosure of the locked exact density formula using the certified Mathlib bounds on π and rational square-root brackets.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0cd2143d587ffabdc1e5f509440ce8f55c55fdde3790605eb510b3b12320ff5e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "5c263df38d66972d1cd312452b742009a26eded0f5ddc00cb8042e22da66822c",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.2536695077
+  "value_float": 0.25366950790104803
 }

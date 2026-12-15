@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0129-no-three-in-line-2n-grid",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 61 lines (3125 to 3021 bytes). Refactors CrowdSharp record #10505 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "07209a2b29a2f5ec19334173d30be0410fa1ddbd084dbeedcf1393d7a1bae163",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "d314ac2c8814c193066aaa55f22be2a4190cfe9725b2e55f197d65c84e36790d",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

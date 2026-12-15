@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0810-w1-ramsey-cages-moore-bounds",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 49 to 43 lines (2615 to 2240 bytes). Refactors CrowdSharp record #10630 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c26bd5a2dce21a2d4ad706d010271646b88c4f3c5076cf0406ade0aece139f13",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "7761f76df448addb1596cb13406448d9e3ab9519e2c962610b9f657ef32368e6",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

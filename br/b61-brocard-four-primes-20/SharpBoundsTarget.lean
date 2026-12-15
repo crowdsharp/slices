@@ -1,10 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.Prime
 
 open Classical

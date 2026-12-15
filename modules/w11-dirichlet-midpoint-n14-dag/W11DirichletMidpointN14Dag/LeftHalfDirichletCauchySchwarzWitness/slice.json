@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-dirichlet-midpoint-n14-dag-left-half-dirichlet-cauchy-schwarz-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Apply finite Cauchy–Schwarz to the left-half differences, then telescope the sum using the clamped boundary value.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5b79a1347396f578edd7a4f14b35adba9d87c55fd7e4aaabce1fae3d1e4e41fa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

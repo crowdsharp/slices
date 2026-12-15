@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cereceda-recoloring-dag-recoloring-walk-transitivity-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "31 LOC",
+  "value_display": "31 LOC (v4.36.0)",
+  "notes": "Concatenates the two valid walks at their common coloring and checks the endpoint and every consecutive change, including the join.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d78e2d5df78dc03b583963c058e514287fbea728b949e53486047f94ced48455",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

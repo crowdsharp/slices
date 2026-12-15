@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.NormNum
 

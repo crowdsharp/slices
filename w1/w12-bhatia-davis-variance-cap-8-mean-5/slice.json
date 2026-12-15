@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-8-mean-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Uses x(8-x) >= 0 pointwise, then the unit mass and prescribed mean 5, to prove the exact Bhatia-Davis cap 15.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7edb3d045aa33a91340d5cef9926088a6a75401fe08582fa7a3c37becef0ea8f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15.0
+}

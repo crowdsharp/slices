@@ -1,0 +1,17 @@
+{
+  "slug": "b179-birthday-survival-k19",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13134097753962606000083654976620922210091008/21153953378595625024923538729098931884765625",
+  "value_display": "0.62088",
+  "notes": "Exact no-collision product for 19 draws from 365 days. The finite product evaluates to the submitted rational by a certified recurrence, with no rounding. Lean 4.36.0 standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4743e4641e92c760d55541f5c4f4c1dbd90c5baaf575fac95ffb75c725c4d674",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6208814739684633
+}

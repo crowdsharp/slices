@@ -1,10 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Choose.Vandermonde
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
 
 /- @donor: weighted-squared-binomial-third-moment | Vandermonde exact cubic moment -/
 namespace CrowdSharp.CubicallyWeightedSquaredBinomial
@@ -89,15 +86,11 @@ noncomputable def target_pred (C : ℝ) : Prop :=
 theorem target_bound : target_pred (627389564529054717117000) := by
   unfold target_pred
   rw [CrowdSharp.CubicallyWeightedSquaredBinomial.third_moment _ (by decide)]
-  have h1 : Nat.choose (35-1+35) (35-1) = 56093138908331422716 := by
-    rw [Nat.choose_eq_descFactorial_div_factorial]
-    rfl
-  have h2 : Nat.choose (35-2+35) (35-2) = 27640097433090845976 := by
-    rw [Nat.choose_eq_descFactorial_div_factorial]
-    rfl
-  have h3 : Nat.choose (35-3+35) (35-3) = 13413576695470557606 := by
-    rw [Nat.choose_eq_descFactorial_div_factorial]
-    rfl
+  have hchoose (a b c : ℕ) (h : a.descFactorial b / b.factorial = c) : a.choose b = c :=
+    (Nat.choose_eq_descFactorial_div_factorial a b).trans h
+  have h1 : Nat.choose (35-1+35) (35-1) = 56093138908331422716 := hchoose _ _ _ rfl
+  have h2 : Nat.choose (35-2+35) (35-2) = 27640097433090845976 := hchoose _ _ _ rfl
+  have h3 : Nat.choose (35-3+35) (35-3) = 13413576695470557606 := hchoose _ _ _ rfl
   rw [h1,h2,h3]
   norm_num [Nat.choose_eq_descFactorial_div_factorial, Nat.descFactorial_succ,
     Nat.descFactorial_zero, Nat.factorial_succ, Nat.factorial_zero]

@@ -54,22 +54,20 @@ theorem target_bound : target_pred (178) := by
   rw [show d-1+1=d by omega] at hchecked
   have hclean : apBits oneMask d 4 = 0 ∧ apBits zeroMask d 4 = 0 := of_decide_eq_true hchecked
   fin_cases col
-  · have hAP : False := by
-      have hbits : ∀ j ≤ 4, zeroMask.testBit (a+j*d) = true := by
-        intro j hj
-        have hjN := (Nat.add_le_add_left (Nat.mul_le_mul_right d hj) a).trans_lt hroom
-        have h := hcol j (by omega)
-        have hbit : oneMask.testBit (a+j*d) = false := by
-          cases hh : oneMask.testBit (a+j*d)
-          · rfl
-          · have he : (1 : Fin 2) = 0 := by simpa [colors,hh] using h
-            exact ((by decide : (1 : Fin 2) ≠ 0) he).elim
-        rw [zeroMask_eq,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,decide_eq_true hjN,hbit]
-        rfl
-      have h := testBit_apBits zeroMask a d 4 hbits
-      rw [hclean.2,Nat.zero_testBit] at h
-      contradiction
-    exact hAP
+  · have hbits : ∀ j ≤ 4, zeroMask.testBit (a+j*d) = true := by
+      intro j hj
+      have hjN := (Nat.add_le_add_left (Nat.mul_le_mul_right d hj) a).trans_lt hroom
+      have h := hcol j (by omega)
+      have hbit : oneMask.testBit (a+j*d) = false := by
+        cases hh : oneMask.testBit (a+j*d)
+        · rfl
+        · have he : (1 : Fin 2) = 0 := by simpa [colors,hh] using h
+          exact ((by decide : (1 : Fin 2) ≠ 0) he).elim
+      rw [zeroMask_eq,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,decide_eq_true hjN,hbit]
+      rfl
+    have h := testBit_apBits zeroMask a d 4 hbits
+    rw [hclean.2,Nat.zero_testBit] at h
+    contradiction
   · have hbits : ∀ j ≤ 4, oneMask.testBit (a+j*d) = true := by
       intro j hj
       have h := hcol j (by omega)

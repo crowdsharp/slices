@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1160-gottschalk-surjunctivity-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 60 lines (3157 to 3090 bytes). Refactors CrowdSharp record #9823 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bc5d9f272fe859f318c8c87739707d28b5160a1a7c347ceb51bf031468a9d827",
+  "proof_sha256": "5e6917987e624b1b299be16aa86a822be5596ea0685ba72c1377a9ed34b80b27",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

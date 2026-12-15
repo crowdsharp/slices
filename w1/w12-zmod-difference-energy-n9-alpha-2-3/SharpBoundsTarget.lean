@@ -3,10 +3,7 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.Group.Translate
 import Mathlib.Data.Finset.CastCard
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 
 open scoped BigOperators
 
@@ -24,9 +21,9 @@ private theorem cyclicQuadratic_mono {n a b : ℝ} (hn : 1 < n)
   unfold cyclicQuadratic
   apply (le_of_mul_le_mul_right ?_ hp)
   calc
-    _ = (n-1)*a^2 + (1-a)^2 := by field_simp
-    _ ≤ (n-1)*b^2 + (1-b)^2 := by nlinarith only [hprod]
-    _ = _ := by field_simp
+    _ = a^2*(n-1) + (1-a)^2 := by rw [add_mul, div_mul_cancel₀ _ hp.ne']
+    _ ≤ b^2*(n-1) + (1-b)^2 := by nlinarith only [hprod]
+    _ = _ := by rw [add_mul, div_mul_cancel₀ _ hp.ne']
 
 private theorem square_sum_floor {G : Type*} [Fintype G] [Zero G]
     (f : G → ℝ) (hn : 1 < (Fintype.card G : ℝ)) (hm : (∑ x, f x) = 1) :
@@ -72,8 +69,8 @@ theorem cyclic_difference_energy_floor {G : Type*} [Fintype G] [AddCommGroup G]
     apply (le_of_mul_le_mul_right ?_ hp)
     have hid : (n*b-1)*(n-1) = (n*a-1)^2 := by
       dsimp [b, cyclicQuadratic]
-      field_simp
-      ring
+      rw [sub_mul, mul_assoc, add_mul, div_mul_cancel₀ _ hp.ne']
+      ring1
     nlinarith only [hid, sq_nonneg (n*a-1)]
   have ho : b ≤ correlation f 0 := by
     have hq := (cyclicQuadratic_mono hn ha hfa).trans (square_sum_floor f hn hf)
@@ -94,10 +91,13 @@ private theorem sum_flat {G : Type*} [Fintype G] [Zero G] (f : G → ℝ) (u : �
   rw [← Finset.sum_erase_add Finset.univ f (Finset.mem_univ (0 : G))]
   have hflat : (∑ x ∈ Finset.univ.erase 0, f x) = ∑ x ∈ (Finset.univ : Finset G).erase 0, u :=
     Finset.sum_congr rfl (fun x hx => h x (Finset.mem_erase.mp hx).1)
-  rw [hflat]
-  simp only [Finset.sum_const, nsmul_eq_mul,
+  simp only [hflat, Finset.sum_const, nsmul_eq_mul,
     Finset.cast_card_erase_of_mem (Finset.mem_univ (0 : G)), Finset.card_univ]
-  ring
+  ring1
+
+private theorem mul_div_square_cancel {x q : ℝ} (hq : q ≠ 0) :
+    q * (x / q)^2 = x^2 / q := by
+  rw [div_pow, pow_two q, ← div_div, ← mul_div_assoc, mul_div_cancel₀ _ hq]
 
 private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
     (a : ℝ) (hn : 1 < (Fintype.card G : ℝ)) (ha : 0 ≤ a) (ha1 : a ≤ 1) :
@@ -106,7 +106,7 @@ private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
         cyclicQuadratic (Fintype.card G) (cyclicQuadratic (Fintype.card G) a) := by
   classical
   let n : ℝ := Fintype.card G
-  have hn0 : n - 1 ≠ 0 := ne_of_gt (sub_pos.mpr hn)
+  have hn0 : (Fintype.card G : ℝ) - 1 ≠ 0 := ne_of_gt (sub_pos.mpr hn)
   let u := (1-a)/(n-1)
   let bump : G → ℝ := fun x => if x=0 then 1 else 0
   let f : G → ℝ := fun x => u + (a-u)*bump x
@@ -116,8 +116,8 @@ private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
   have hm : (∑ x, f x) = 1 := by
     rw [sum_flat f u hoff, hzero]
     change a + (n-1)*((1-a)/(n-1)) = 1
-    field_simp
-    ring
+    rw [mul_div_cancel₀ _ hn0]
+    ring1
   refine ⟨f, ?_, hm, hzero.ge, ?_⟩
   · intro x
     by_cases hx : x = 0
@@ -129,8 +129,7 @@ private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
     change (∑ x, f x * f (x-0)) = b
     simp only [sub_zero, ← pow_two]
     rw [sum_flat (fun x => f x^2) (u^2) (fun x hx => by rw [hoff x hx]), hzero]
-    change a^2 + (n-1)*((1-a)/(n-1))^2 = a^2+(1-a)^2/(n-1)
-    field_simp
+    simp only [u, b, n, cyclicQuadratic, mul_div_square_cancel hn0]
   have hsb : (∑ x, bump x) = 1 := by simp [bump]
   have hflat (d : G) (hd : d ≠ 0) : g d = n*u^2 + 2*u*(a-u) := by
     have hshift : (∑ x, bump (x-d)) = 1 :=
@@ -149,19 +148,18 @@ private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
         simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
           nsmul_eq_mul, ← Finset.mul_sum, hsb, hshift]
         change n*u^2 + (u*(a-u))*1 + (u*(a-u))*1 = _
-        ring
+        ring1
   let v := n*u^2 + 2*u*(a-u)
   have hmass := correlation_mass f hm
   change (∑ d, g d) = 1 at hmass
   rw [sum_flat g v hflat, hg0] at hmass
   have hv : v = (1-b)/(n-1) := by
-    apply (eq_div_iff (ne_of_gt (sub_pos.mpr hn))).2
+    apply (eq_div_iff hn0).2
     change b + (n-1)*v = 1 at hmass
     linarith only [hmass]
   change (∑ d, g d^2) = cyclicQuadratic n b
   rw [sum_flat (fun d => g d^2) (v^2) (fun d hd => by rw [hflat d hd]), hg0,hv]
-  change b^2+(n-1)*((1-b)/(n-1))^2 = b^2+(1-b)^2/(n-1)
-  field_simp
+  simp only [n, cyclicQuadratic, mul_div_square_cancel hn0]
 
 end SharpBounds
 
@@ -179,9 +177,6 @@ def target_pred (C : ℝ) : Prop :=
     ((2 : ℝ) / (3 : ℝ)) ≤ f 0 →
     C ≤ (∑ d : ZMod 9, (∑ x : ZMod 9, f x * f (x - d)) ^ 2)
 
-end SharpBounds
-
-namespace SharpBounds
 theorem target_bound : target_pred (379/1536 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro f _ hf hfa

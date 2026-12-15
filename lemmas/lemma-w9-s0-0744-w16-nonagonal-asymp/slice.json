@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0744-w16-nonagonal-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 44 lines (1912 to 1925 bytes). Refactors CrowdSharp record #6959 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2f8361f800ed42f05865b09e05b4fbfa96967e49e5c3b75fa7d98139a109b802",
+  "proof_sha256": "03131899a9d31bd22a0f63c31509162077b2b6f8e39f66f64248e45e2fcf280a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

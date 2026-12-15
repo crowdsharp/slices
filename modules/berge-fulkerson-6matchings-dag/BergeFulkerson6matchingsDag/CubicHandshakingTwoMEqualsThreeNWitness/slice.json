@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berge-fulkerson-6matchings-dag-cubic-handshaking-two-m-equals-three-n-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Double-count the edge-vertex incidence indicators. Each indexed edge has two distinct endpoints, while each vertex has exactly three incident indexed edges.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6673381573f60f7d65da39ca1867041eba64f67184c9ecc7cde833ed768f2e3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-borsuk-dim4-partition-dag-sub-half-radius-ball-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Take a single piece with radius bound 2r₀. The coordinatewise squared triangle inequality and the two anchor-radius bounds give the required squared diameter at most (2r₀)^2, with 2r₀<1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e059a38062ad3e1bd83ae1c35d62f5f25040d683fbe13589511f008f342eccad",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

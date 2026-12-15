@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1126-hadamard-max-det-order-23",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 51 lines (3064 to 2323 bytes). Refactors CrowdSharp record #10478 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "338371c69e882f0c23187806b50a9331f74b0a2f516a3c246a3256d60e693993",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "0b359b2f2a5116613b3c8e11c8db24492794b71dc35c90d7c9fc119daeb4afc3",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

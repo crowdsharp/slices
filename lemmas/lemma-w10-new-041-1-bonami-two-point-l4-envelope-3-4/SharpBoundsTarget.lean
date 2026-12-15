@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 
@@ -12,8 +10,6 @@ set_option maxHeartbeats 400000
    Locked Target:    CrowdSharp.Lemmas.w10_new_041_1_spec : Prop (DO NOT MODIFY)
    Required Export:  theorem target_lemma : w10_new_041_1_spec := ... inside `namespace CrowdSharp.Lemmas` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w10-new-041-1-bonami-two-point-l4-envelope-3-4`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w10-new-041-1-bonami-two-point-l4-envelope-3-4/ (exclude .lake/) -/
-
-
 
 open scoped Classical
 
@@ -31,14 +27,13 @@ theorem target_lemma : w10_new_041_1_spec := by
   let F (j : ℕ) : ℝ := (23 : ℝ) * ((u j)^2 + 36 * u j)
   calc
     _ = ∑ j ∈ Finset.range N, (F (j+1) - F j) := by
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl (fun j _ => ?_)
       dsimp only [F]
-      ring
+      ring1
     _ = _ := by
       rw [Finset.sum_range_sub]
       dsimp only [F]
-      ring
+      ring1
 
 end CrowdSharp.Lemmas
 

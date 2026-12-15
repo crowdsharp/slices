@@ -1,0 +1,16 @@
+{
+  "slug": "mod-submodular-greedy-dag-submodular-step-marginal-deficit-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Inducts over the comparison set, bounds each new marginal by diminishing returns and the greedy oracle, and then uses the cardinality bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d4fa9cf95a92a04af25b44ef4eebd18690696f3f17654c1cee371415a3549200",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

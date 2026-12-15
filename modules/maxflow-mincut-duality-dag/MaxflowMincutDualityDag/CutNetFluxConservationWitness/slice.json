@@ -1,0 +1,16 @@
+{
+  "slug": "mod-maxflow-mincut-duality-dag-cut-net-flux-conservation-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30 LOC",
+  "value_display": "30 LOC (v4.36.0)",
+  "notes": "Sums conservation over the source side, separates internal from crossing flows, and cancels internal flow using finite exchange of summation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fee932de06f94167f34bfdefed894d061ba76c1e3572d78c7998bd9931361e77",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

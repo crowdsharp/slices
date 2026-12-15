@@ -2,16 +2,16 @@
   "slug": "b119-binary-entropy-2-40",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "143/500",
-  "value_display": "143/500",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "28639695711595612876647/100000000000000000000000",
+  "value_display": "0.28639695711595612876647",
+  "notes": "Simplified reusable proof from 123 to 116 lines (5994 to 5583 bytes). Refactors CrowdSharp record #54868 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0e858efcd9d993c5fa853e9c6bc46dcd656def5b769ac5e3140fd7bd7dc9da1e",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "0fe147068f958b6ff45a2574fc8203d62c722e830e0fa1f8a4d7f5fc6637c9ac",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.286
+  "value_float": 0.28639695711595614
 }

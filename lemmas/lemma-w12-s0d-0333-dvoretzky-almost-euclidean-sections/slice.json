@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0333-dvoretzky-almost-euclidean-sections",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 62 lines (3202 to 3140 bytes). Refactors CrowdSharp record #6341 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ab5b0ea8a3ca020ecb47bfe5cbbedb4d810cf10b14addc6bd531d2b637e19de8",
+  "proof_sha256": "12bb967ff7fd974ddf5775ee619925189982d58a585723b6d3ae2897ff869c02",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

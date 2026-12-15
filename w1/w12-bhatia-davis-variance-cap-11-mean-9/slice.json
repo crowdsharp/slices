@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-11-mean-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18",
+  "value_display": "18",
+  "notes": "Uses x(11-x) >= 0 pointwise, then the unit mass and prescribed mean 9, to prove the exact Bhatia-Davis cap 18.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cda6e0475fda0afa083d349e3613085d31cc8add39135d3ffccbdf293513976b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 18.0
+}

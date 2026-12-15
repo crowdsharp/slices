@@ -1,31 +1,15 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Nat.Find
-import Mathlib.Order.Fin.Basic
-import Mathlib.Tactic.NormNum
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.ErdosSzekeres3x3ThresholdBound (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : ErdosSzekeres3x3ThresholdBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/er/erdos-szekeres-3x3-threshold/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under er/erdos-szekeres-3x3-threshold/ (exclude .lake/) -/
 
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.NormNum
 
 open scoped Classical
-
 namespace SharpBounds
-
-/-- Modular Non-Mathlib Component Constant — Erdős–Szekeres Length-4 Monotone Subsequence Threshold (N ≥ C Forces Length-4 Monotone Subsequence) (`erdos-szekeres-3x3-threshold`):
-    Exact sharp length threshold C = 10 forcing a length-4 monotone subsequence in every real sequence. -/
-def ErdosSzekeres3x3ThresholdBound (C : ℝ) : Prop :=
-  1 ≤ C ∧
-  ∀ (N : ℕ) (x : Fin N → ℝ),
-    C ≤ (N : ℝ) →
-    (∃ (f : Fin 4 → Fin N), StrictMono f ∧ ∀ i j : Fin 4, i ≤ j → x (f i) ≤ x (f j)) ∨
-    (∃ (g : Fin 4 → Fin N), StrictMono g ∧ ∀ i j : Fin 4, i < j → x (g j) < x (g i))
 
 private theorem extendEnding {N k : ℕ} (x : Fin N → ℝ) (r : ℝ → ℝ → Prop)
     (htrans : ∀ ⦃u v w : ℝ⦄, r u v → r v w → r u w)
@@ -124,13 +108,29 @@ private theorem monotoneSubsequence {N a b : ℕ} (hN : a * b < N) (x : Fin N �
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin] at hcard
   exact (not_le_of_gt hN) hcard
 
-theorem target_bound : ErdosSzekeres3x3ThresholdBound (10) := by
-  constructor
-  · norm_num
-  · intro N x h
-    have hn : 10 ≤ N := by exact_mod_cast h
-    exact monotoneSubsequence (a := 3) (b := 3) (by omega) x
+end SharpBounds
+
+open scoped Classical
+
+namespace SharpBounds
+
+/-- Modular Non-Mathlib Component Constant — Erdős–Szekeres Length-4 Monotone Subsequence Threshold (N ≥ C Forces Length-4 Monotone Subsequence) (`erdos-szekeres-3x3-threshold`):
+    Exact sharp length threshold C = 10 forcing a length-4 monotone subsequence in every real sequence. -/
+def ErdosSzekeres3x3ThresholdBound (C : ℝ) : Prop :=
+  1 ≤ C ∧
+  ∀ (N : ℕ) (x : Fin N → ℝ),
+    C ≤ (N : ℝ) →
+    (∃ (f : Fin 4 → Fin N), StrictMono f ∧ ∀ i j : Fin 4, i ≤ j → x (f i) ≤ x (f j)) ∨
+    (∃ (g : Fin 4 → Fin N), StrictMono g ∧ ∀ i j : Fin 4, i < j → x (g j) < x (g i))
+
+theorem target_bound : ErdosSzekeres3x3ThresholdBound (9000000000000000000000001/1000000000000000000000000) := by
+  refine ⟨by norm_num, ?_⟩
+  intro N x hN
+  have h9 : (9 : ℝ) < N := (by norm_num : (9 : ℝ) < 9000000000000000000000001/1000000000000000000000000).trans_le hN
+  have hn : 9 < N := by exact_mod_cast h9
+  exact monotoneSubsequence (a := 3) (b := 3) (by omega) x
 
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

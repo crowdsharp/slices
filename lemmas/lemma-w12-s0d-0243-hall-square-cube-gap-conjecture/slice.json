@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0243-hall-square-cube-gap-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 47 to 46 lines (2346 to 2289 bytes). Refactors CrowdSharp record #5944 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f9c9805d58c0a713aada700771136bde02712466c23030624ce267b2cb58f1e7",
+  "proof_sha256": "3aaf243d21e3bd4b811039d5548704b814c2fc3b1e7f396ed570f895f9dd068a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

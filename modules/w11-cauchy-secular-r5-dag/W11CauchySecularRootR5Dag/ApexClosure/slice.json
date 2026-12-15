@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-cauchy-secular-r5-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Apply the locked reduction gate to its three kernel-accepted inputs. Verified against the server's Gold sources for #7433 by ChubbyChaCha, #7461 by albenweeks, #7470 by ChubbyChaCha, #7477 by albenweeks.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a38aef0365677f65de525175ac34eff88cb62b9c201b054563a460b14eb61dec",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

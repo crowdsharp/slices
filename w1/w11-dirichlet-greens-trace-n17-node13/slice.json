@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n17-node13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "52/17",
+  "value_display": "3.05882 (52/17)",
+  "notes": "Splits at the chosen node and applies Cauchy-Schwarz to each telescoping side, giving the exact Dirichlet trace coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ac21bc3f66ff45a8d30bf6b378e5f7ce24b0eae7174dd4961409cb13b3919363",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0588235294117645
+}

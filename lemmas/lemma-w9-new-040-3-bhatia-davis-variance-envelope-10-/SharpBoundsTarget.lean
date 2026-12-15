@@ -30,16 +30,13 @@ theorem target_lemma : w9_new_040_3_spec := by
   let θ : ℝ := 15 / 2
   let center : ℝ := ∑ i : Fin n, w i * x i
   have hcenter : (∑ i : Fin n, w i * (x i - center)) = 0 := by
-    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hw, one_mul]
-    exact sub_self center
+    simp only [center, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hw, one_mul, sub_self]
   have hsum : (∑ i : Fin n, w i * (x i - θ)^2) =
       (∑ i : Fin n, w i * (x i - center)^2) + (center - θ)^2 := by
     calc
       _ = ∑ i : Fin n, (w i * (x i-center)^2 +
           (2*(center-θ)) * (w i*(x i-center)) + w i*(center-θ)^2) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+        exact Finset.sum_congr rfl (fun i _ => by ring)
       _ = _ := by
         simp only [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.sum_mul,hcenter,hw,one_mul,mul_zero,add_zero]
   change (∑ i : Fin n, w i * (x i - center)^2) ≤ (∑ i : Fin n, w i * (x i - θ)^2)

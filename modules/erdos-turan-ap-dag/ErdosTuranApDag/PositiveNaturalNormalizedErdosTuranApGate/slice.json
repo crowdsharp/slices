@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-turan-ap-dag-positive-natural-normalized-erdos-turan-ap-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Applies the supplied tail-deletion theorem at zero, invokes the positive-natural hypothesis on the remaining set, and includes each resulting progression term back into the original set.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c7d1aa0a060063a92d507f4d1fb0432e8b75b0726cc39776a5d77237c92c49d7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

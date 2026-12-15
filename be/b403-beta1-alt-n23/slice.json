@@ -1,0 +1,17 @@
+{
+  "slug": "b403-beta1-alt-n23",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "234389556075339277/294362129962575675",
+  "value_display": "0.79626",
+  "notes": "The exact sum of the first 23 terms of the alternating Dirichlet beta series at 1 is 234389556075339277/294362129962575675. The Lean proof evaluates the finite sum by its one-term recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c45a2884f37774329d8bf4e121a5beb6fce927928187b003d6ea29417dc5214",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7962626038381325
+}

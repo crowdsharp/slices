@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lovasz-vt-hamiltonian-dag-prime-order-circulant-lovasz-vt-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "89 LOC",
+  "value_display": "89 LOC (v4.36.0)",
+  "notes": "Formalizes the regular-cycle step requested in field note #352. Orbit-stabilizer and Cauchy produce an automorphism of prime order, and a suitable power is an n-cycle whose successive positions follow a fixed graph edge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "04d742a0b627400f4075000285bc48019760c6ad932c44152e16a2e8ca0f04ad",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

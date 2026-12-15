@@ -1,9 +1,6 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Fintype.Prod
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000
 
@@ -28,24 +25,11 @@ def w11_s0c_0710_spec : Prop :=
 
 theorem target_lemma : w11_s0c_0710_spec := by
   intro rows cols M
-  let v (i : Fin rows) (j : Fin cols) := (23:ℝ)*M i j + 18
-  have hr (i : Fin rows) : (∑ j : Fin cols, v i j)^2 ≤
-      (cols:ℝ)*∑ j : Fin cols, (v i j)^2 := by
-    simpa only [one_mul, one_pow, Finset.sum_const, Finset.card_univ,
-      Fintype.card_fin, nsmul_eq_mul, mul_one] using
-      Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ : Fin cols => (1:ℝ)) (v i)
-  have hrow : (∑ i : Fin rows, ∑ j : Fin cols, v i j)^2 ≤
-      (rows:ℝ) * ∑ i : Fin rows, (∑ j : Fin cols, v i j)^2 := by
-    simpa only [one_mul, one_pow, Finset.sum_const, Finset.card_univ,
-      Fintype.card_fin, nsmul_eq_mul, mul_one] using
-      Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ : Fin rows => (1:ℝ))
-        (fun i => ∑ j : Fin cols, v i j)
-  change (∑ i : Fin rows, ∑ j : Fin cols, v i j)^2 ≤
-    (rows:ℝ)*(cols:ℝ)*(∑ i : Fin rows, ∑ j : Fin cols, (v i j)^2)
-  rw [mul_assoc]
-  refine hrow.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-  rw [Finset.mul_sum]
-  exact Finset.sum_le_sum (fun i _ => hr i)
+  let v (p : Fin rows × Fin cols) : ℝ := 23 * M p.1 p.2 + 18
+  have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ : Fin rows × Fin cols => (1 : ℝ)) v
+  simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
+    Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul, mul_one] at h
+  simpa only [← Finset.univ_product_univ, Finset.sum_product, v] using h
 
 end CrowdSharp.Lemmas
 

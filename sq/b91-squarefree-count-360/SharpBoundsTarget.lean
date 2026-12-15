@@ -6,8 +6,6 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Squarefree
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 

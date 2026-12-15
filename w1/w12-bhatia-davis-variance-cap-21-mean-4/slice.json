@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-21-mean-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "68",
+  "value_display": "68",
+  "notes": "Uses x(21-x) >= 0 pointwise, then the unit mass and prescribed mean 4, to prove the exact Bhatia-Davis cap 68.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ad44bdc8eb8b6f2c88e3348b10ce7a8a0d621f41e4ac10f992229fe6cb0ed7a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 68.0
+}

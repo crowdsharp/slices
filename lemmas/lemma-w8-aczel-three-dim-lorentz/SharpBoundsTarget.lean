@@ -5,7 +5,6 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w8-aczel-three-dim-lorentz`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w8-aczel-three-dim-lorentz/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

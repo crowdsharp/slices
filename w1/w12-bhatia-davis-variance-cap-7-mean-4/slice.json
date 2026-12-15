@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-7-mean-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Uses x(7-x) >= 0 pointwise, then the unit mass and prescribed mean 4, to prove the exact Bhatia-Davis cap 12.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa10aaae85469f296b881a17c598f310bddb2cbf5903d0220e9843675f772605",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

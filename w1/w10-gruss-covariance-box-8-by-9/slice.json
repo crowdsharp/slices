@@ -1,0 +1,17 @@
+{
+  "slug": "w10-gruss-covariance-box-8-by-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18",
+  "value_display": "18",
+  "notes": "Bounds each weighted variance by one quarter of the squared range and applies the nonnegative variance of both signed combinations to bound the absolute covariance.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "78f47c134bf8178a790d701db590d225f6b3708e1aee180586f3c9c240aefd14",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 18.0
+}

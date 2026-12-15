@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kobon-ten-lines-dag-three-lines-at-most-one-bounded-triangle-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "The exact locked disjunction follows by cases on universal agreement of the three signs, with a failed agreement providing the differing index. The export proves this precise disjunction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "176ec15d39f624d8349f4035f8a71e63211bab30c15d0f8fba6c806ad8de9a59",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-gruss-box-10-12-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Assembles the exact locked box covariance bound from kernel-accepted variance #6129, centering #5937, Cauchy-Schwarz #6132, and reduction #5816.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "40a01a8195b8798587ab92eaf82d0db09a4ae22fcebdf37b8baf12531e399e86",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

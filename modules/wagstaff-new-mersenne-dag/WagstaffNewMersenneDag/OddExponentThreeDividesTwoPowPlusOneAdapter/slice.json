@@ -1,0 +1,16 @@
+{
+  "slug": "mod-wagstaff-new-mersenne-dag-odd-exponent-three-divides-two-pow-plus-one-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "The even exponent has residue one modulo three, so an odd exponent has residue two. Exact natural-number division supplies the second conjunct.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6b82c01b361bf390fc4e6dd49be3df94daef4e575373bc4896572d40448ecbb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

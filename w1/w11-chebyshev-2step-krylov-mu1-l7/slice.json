@@ -1,0 +1,17 @@
+{
+  "slug": "w11-chebyshev-2step-krylov-mu1-l7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/23",
+  "value_display": "0.39130 (9/23)",
+  "notes": "Uses the rescaled degree-two Chebyshev polynomial and proves its signed interval bounds at radius 9/23.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "21714af737a4bf45a230fdb8a35e6795e7b6efa171656083568c82bf608350cb",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.391304347826087
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0999-w9-farey-sequence-order",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3155 to 3077 bytes). Refactors CrowdSharp record #5576 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8f75940971e3d09c421ec2378cb77601c696acb9656d0c28276e739063b4432f",
+  "proof_sha256": "1ac8ca7bb701685798d9546a4012e852002899e8dcf59d97f792798fbcce5d7f",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

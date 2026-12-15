@@ -1,0 +1,16 @@
+{
+  "slug": "mod-thomassen-line-graph-dag-edge-counts9-to14-chvatal-erdos-line-graph-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "418 LOC",
+  "value_display": "418 LOC (v4.36.0)",
+  "notes": "Formalizes the longest-cycle proof of Chvatal and Erdos (1972), https://users.renyi.hu/~p_erdos/1972-02.pdf . On any independent family of edge indices, each exterior edge meets at most two members, so degree at least four and m at most 14 give independence number at most four. The formal proof rules out consecutive attachments and chords between their successors by constructing longer cycles, then uses four-connectivity to produce five independent vertices if a maximum cycle omits a vertex. Lean v4.36.0 at trust zero with the exact locked cyclic order checked.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f2e762b4e4867a4010be85b94e7c62e8499c85653ccdaaac901abe07bcf2d718",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

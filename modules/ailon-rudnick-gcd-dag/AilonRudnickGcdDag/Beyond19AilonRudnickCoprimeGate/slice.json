@@ -1,0 +1,16 @@
+{
+  "slug": "mod-ailon-rudnick-gcd-dag-beyond19-ailon-rudnick-coprime-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Uses the checked coprimality witness at n=19 for all cutoffs at most 19, otherwise applies the locked tail assumption.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5e460bb07c42c7940c31f3242e64cee94205646b96af6f05c34d1ffb0415c57d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

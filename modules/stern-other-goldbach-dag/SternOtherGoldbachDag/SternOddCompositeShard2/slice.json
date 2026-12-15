@@ -1,0 +1,16 @@
+{
+  "slug": "mod-stern-other-goldbach-dag-stern-odd-composite-shard2",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "291 LOC",
+  "value_display": "291 LOC (v4.36.0)",
+  "notes": "Reuses the first shard's verified primality and representation checker in 47 small kernel-evaluated chunks. The checker skips only the two explicitly excluded Stern exceptions, and each other odd composite through 6001 has a verified representation.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fe4d74dd70baa80de41343cc5d4bd203006800eaf583c165b92f28d5f6f9f1c2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

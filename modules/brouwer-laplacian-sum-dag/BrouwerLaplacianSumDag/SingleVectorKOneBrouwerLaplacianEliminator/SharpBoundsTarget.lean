@@ -1,106 +1,106 @@
 import BrouwerLaplacianSumDag.Specs
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+open scoped Classical
 
 namespace BrouwerLaplacianSumDag.SingleVectorKOneBrouwerLaplacianEliminator
 
-open BrouwerLaplacianSumDag.Specs
+open scoped BigOperators
 
-private noncomputable def edgeVector {n : ℕ} (p : Fin n × Fin n) :
-    EuclideanSpace ℝ (Fin n) :=
-  EuclideanSpace.single p.1 1 - EuclideanSpace.single p.2 1
+private def incidence {n : ℕ} (e : Fin n × Fin n) (i : Fin n) : ℝ :=
+  (if i = e.1 then 1 else 0) - (if i = e.2 then 1 else 0)
 
-private theorem edge_inner_abs {n : ℕ} {p q : Fin n × Fin n}
-    (hp : p.1 < p.2) (hq : q.1 < q.2) :
-    |inner ℝ (edgeVector p) (edgeVector q)| ≤ if p = q then 2 else 1 := by
-  simp only [edgeVector, inner_sub_left, inner_sub_right, EuclideanSpace.inner_single_left]
-  by_cases h : p = q
-  · subst q
-    norm_num [hp.ne, hp.ne.symm]
-  rw [if_neg h]
-  by_cases h₁ : p.1 = q.1 <;> by_cases h₂ : p.1 = q.2 <;>
-    by_cases h₃ : p.2 = q.1 <;> by_cases h₄ : p.2 = q.2
-  all_goals first
-    | exact False.elim (h (Prod.ext h₁ h₄))
-    | exact False.elim (hp.ne (h₁.trans h₃.symm))
-    | exact False.elim (hp.ne (h₂.trans h₄.symm))
-    | exact False.elim (hq.ne (h₁.symm.trans h₂))
-    | exact False.elim (hq.ne (h₃.symm.trans h₄))
-    | exact False.elim (lt_asymm hp (by simpa only [← h₂, ← h₃] using hq))
-    | norm_num [h₁, h₂, h₃, h₄, hp.ne, hq.ne, eq_comm]
+private theorem incidence_dot {n : ℕ} (e : Fin n × Fin n) (x : Fin n → ℝ) :
+    (∑ i : Fin n, incidence e i * x i) = x e.1 - x e.2 := by
+  simp [incidence, sub_mul, Finset.sum_sub_distrib, ite_mul]
 
-private theorem ordered_edge_energy {n : ℕ} (s : Finset (Fin n × Fin n))
-    (hs : ∀ p ∈ s, p.1 < p.2) (x : EuclideanSpace ℝ (Fin n)) (hx : ‖x‖ ^ 2 = 1) :
-    (∑ p ∈ s, (x p.1 - x p.2) ^ 2) ≤ (s.card : ℝ) + 1 := by
-  classical
-  let z (p : Fin n × Fin n) := x p.1 - x p.2
-  let T := ∑ p ∈ s, z p ^ 2
-  let y := ∑ p ∈ s, z p • edgeVector p
-  have hInner : inner ℝ x y = T := by
-    simp [y, T, inner_sum, real_inner_smul_right, edgeVector, inner_sub_right,
-      EuclideanSpace.inner_single_right, z, pow_two]
-  have hExpand :
-      ‖y‖ ^ 2 = ∑ p ∈ s, ∑ q ∈ s, z p * z q * inner ℝ (edgeVector p) (edgeVector q) := by
-    rw [← real_inner_self_eq_norm_sq]
-    simp only [y, sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right, mul_assoc]
-    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by
-      rw [real_inner_comm (edgeVector p) (edgeVector q)]
-  let w (p q : Fin n × Fin n) : ℝ := if p = q then 2 else 1
-  have hW (p : Fin n × Fin n) (hp : p ∈ s) : ∑ q ∈ s, w p q = (s.card : ℝ) + 1 := by
-    have he (q : Fin n × Fin n) : w p q = 1 + if q = p then 1 else 0 := by
-      by_cases h : q = p
-      · subst q
-        norm_num [w]
-      · simp [w, h, Ne.symm h]
-    simp [he, Finset.sum_add_distrib, hp]
-  have hPair (p) (hp : p ∈ s) (q) (hq : q ∈ s) :
-      z p * z q * inner ℝ (edgeVector p) (edgeVector q) ≤
-        w p q * (z p ^ 2 + z q ^ 2) / 2 := by
-    have hprod : |z p| * |z q| ≤ (z p ^ 2 + z q ^ 2) / 2 := by
-      nlinarith [sq_nonneg (|z p| - |z q|), sq_abs (z p), sq_abs (z q)]
-    have hw : 0 ≤ w p q := by unfold w; split <;> norm_num
+private theorem incidence_pair_bound {n : ℕ} (e f : Fin n × Fin n)
+    (he : e.1 < e.2) (hf : f.1 < f.2) (hne : e ≠ f) :
+    |(∑ i : Fin n, incidence e i * incidence f i)| ≤ 1 := by
+  rw [incidence_dot]
+  have hdiag : ¬ (e.1 = f.1 ∧ e.2 = f.2) := fun h => hne (Prod.ext h.1 h.2)
+  have hrev : ¬ (e.1 = f.2 ∧ e.2 = f.1) := by
+    rintro ⟨h₁, h₂⟩
+    exact (ne_of_lt he) (le_antisymm he.le (by simpa [h₁, h₂] using hf.le))
+  unfold incidence
+  split_ifs <;> simp_all
+
+private theorem incidence_pair_self {n : ℕ} (e : Fin n × Fin n) (he : e.1 ≠ e.2) :
+    (∑ i : Fin n, incidence e i * incidence e i) = 2 := by
+  rw [incidence_dot]
+  norm_num [incidence, he, Ne.symm he]
+
+private theorem pair_energy {n : ℕ} (e f : Fin n × Fin n) (he : e.1 < e.2)
+    (hf : f.1 < f.2) (d : (Fin n × Fin n) → ℝ) :
+    d e * d f * (∑ i : Fin n, incidence e i * incidence f i) ≤
+      |d e| * |d f| + if e = f then (d e)^2 else 0 := by
+  by_cases h : e = f
+  · subst f
+    rw [incidence_pair_self e (ne_of_lt he)]
+    simp only [eq_self, ite_true]
+    nlinarith only [sq_abs (d e)]
+  · rw [ite_eq_right h, add_zero]
     calc
-      _ ≤ |z p * z q * inner ℝ (edgeVector p) (edgeVector q)| := le_abs_self _
-      _ = (|z p| * |z q|) * |inner ℝ (edgeVector p) (edgeVector q)| := by simp [abs_mul]
-      _ ≤ (|z p| * |z q|) * w p q :=
-        mul_le_mul_of_nonneg_left (edge_inner_abs (hs p hp) (hs q hq)) (by positivity)
-      _ ≤ _ := by
-        rw [mul_comm (|z p| * |z q|), mul_div_assoc]
-        exact mul_le_mul_of_nonneg_left hprod hw
-  have hSumL : (∑ p ∈ s, ∑ q ∈ s, w p q * z p ^ 2) = ((s.card : ℝ) + 1) * T := by
-    simp_rw [← Finset.sum_mul]
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun p hp => by rw [hW p hp]
-  have hSumR : (∑ p ∈ s, ∑ q ∈ s, w p q * z q ^ 2) = ((s.card : ℝ) + 1) * T := by
-    rw [Finset.sum_comm, ← hSumL]
-    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by
-      unfold w
-      by_cases h : p = q <;> simp [h, eq_comm]
-  have hY : ‖y‖ ^ 2 ≤ ((s.card : ℝ) + 1) * T := calc
-    _ ≤ ∑ p ∈ s, ∑ q ∈ s, w p q * (z p ^ 2 + z q ^ 2) / 2 :=
-      hExpand ▸ Finset.sum_le_sum fun p hp => Finset.sum_le_sum fun q hq => hPair p hp q hq
-    _ = _ := by
-      simp_rw [mul_add, add_div, Finset.sum_add_distrib, ← Finset.sum_div]
-      rw [hSumL, hSumR]
-      ring
-  have hCS := real_inner_mul_inner_self_le x y
-  rw [hInner, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, hx, one_mul] at hCS
-  have hSq : T * T ≤ ((s.card : ℝ) + 1) * T := hCS.trans hY
-  by_cases hpos : 0 < T
-  · exact le_of_mul_le_mul_right hSq hpos
-  · exact (not_lt.mp hpos).trans (by positivity)
+      _ ≤ |d e * d f * (∑ i : Fin n, incidence e i * incidence f i)| := le_abs_self _
+      _ = |d e| * |d f| * |(∑ i : Fin n, incidence e i * incidence f i)| := by simp only [abs_mul]
+      _ ≤ _ := mul_le_of_le_one_right (mul_nonneg (abs_nonneg _) (abs_nonneg _))
+        (incidence_pair_bound e f he hf h)
 
-theorem k1_brouwer_laplacian_ok : SingleVectorKOneBrouwerLaplacianEliminatorSpec := by
+private theorem energy_le {n : ℕ} (E : Finset (Fin n × Fin n)) (x : Fin n → ℝ)
+    (hE : ∀ e ∈ E, e.1 < e.2) (hx : ∑ i : Fin n, (x i)^2 = 1) :
+    (∑ e ∈ E, (x e.1 - x e.2)^2) ≤ (E.card : ℝ) + 1 := by
   classical
-  intro n _ G _ u hu
-  let s := Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2 ∧ G.Adj p.1 p.2)
-  let x : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 (u 0)
-  have hx : ‖x‖ ^ 2 = 1 := by
-    rw [EuclideanSpace.real_norm_sq_eq]
-    simpa [x, pow_two] using hu 0 0
-  have h := ordered_edge_energy s (fun _ hp => (Finset.mem_filter.mp hp).2.1) x hx
-  simpa [s, x, Fin.sum_univ_one] using h
+  let d (e : Fin n × Fin n) := x e.1 - x e.2
+  let S : ℝ := ∑ e ∈ E, (d e)^2
+  let y (i : Fin n) := ∑ e ∈ E, d e * incidence e i
+  have hdot : (∑ i : Fin n, x i * y i) = S := by
+    simp only [y]
+    simp_rw [Finset.mul_sum, mul_left_comm (x _)]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun e _ => ?_
+    rw [← Finset.mul_sum]
+    simp_rw [mul_comm (x _), incidence_dot]
+    exact (pow_two (d e)).symm
+  have hexpand : (∑ i : Fin n, (y i)^2) =
+      ∑ e ∈ E, ∑ f ∈ E, d e * d f * (∑ i : Fin n, incidence e i * incidence f i) := by
+    calc
+      _ = ∑ i : Fin n, ∑ e ∈ E, ∑ f ∈ E, d e * d f * (incidence e i * incidence f i) := by
+        simp only [y, pow_two]
+        simp_rw [Finset.sum_mul, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        refine Finset.sum_congr rfl fun e _ => ?_
+        refine Finset.sum_congr rfl fun f _ => ?_
+        ring
+      _ = _ := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun e _ => ?_
+        rw [Finset.sum_comm]
+        simp_rw [Finset.mul_sum]
+  have hsum : (∑ e ∈ E, ∑ f ∈ E, (|d e| * |d f| + (if e = f then (d e)^2 else 0))) =
+      (∑ e ∈ E, |d e|)^2 + S := by
+    rw [pow_two, Finset.sum_mul]
+    simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    congr 1
+    exact Finset.sum_congr rfl fun e he => by simp [he]
+  have hs₁ := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x y
+  rw [hdot, hx, one_mul, hexpand] at hs₁
+  have hs₂ : (∑ e ∈ E, |d e|)^2 ≤ (E.card : ℝ) * S := by
+    simpa [S, sq_abs] using Finset.sum_mul_sq_le_sq_mul_sq E (fun _ => (1 : ℝ)) (fun e => |d e|)
+  have hs₃ := hs₁.trans (Finset.sum_le_sum fun e he =>
+    Finset.sum_le_sum fun f hf => pair_energy e f (hE e he) (hE f hf) d)
+  rw [hsum] at hs₃
+  have hineq : S * S ≤ ((E.card : ℝ) + 1) * S := by nlinarith only [hs₂, hs₃]
+  change S ≤ (E.card : ℝ) + 1
+  by_cases hs : 0 < S
+  · exact le_of_mul_le_mul_right hineq hs
+  · have hc : (0 : ℝ) ≤ E.card := Nat.cast_nonneg _
+    linarith only [le_of_not_gt hs, hc]
 
-#print axioms k1_brouwer_laplacian_ok
+theorem k1_brouwer_laplacian_ok : BrouwerLaplacianSumDag.Specs.SingleVectorKOneBrouwerLaplacianEliminatorSpec := by
+  intro n _ G _ u hu
+  let E := Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2 ∧ G.Adj p.1 p.2)
+  have hu₀ : (∑ i : Fin n, (u 0 i)^2) = 1 := by simpa [pow_two] using hu 0 0
+  have he : ∀ e ∈ E, e.1 < e.2 := fun e he => (Finset.mem_filter.mp he).2.1
+  simpa [E] using energy_le E (u 0) he hu₀
 
 end BrouwerLaplacianSumDag.SingleVectorKOneBrouwerLaplacianEliminator

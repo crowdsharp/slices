@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n168",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10",
+  "value_display": "10",
+  "notes": "Lean verifies the exact ratio: sigma(168) = 480 and phi(168) = 48, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "34967da5ae8682b78f11dc6b3d1a91a323eebf31d12ee9f5f1c80ab3b970fbac",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.0
+}

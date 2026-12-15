@@ -1,8 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 
@@ -22,9 +18,9 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (C ≤ 1 + (p * Real.log p + (1 - p) * Real.log (1 - p)) / Real.log 2)
 
 private theorem log_bracket_of_series (q l u : ℝ) (hq : 1 ≤ q)
-    (hlo : l ≤ 2*∑ j ∈ Finset.range 16, ((q-1)/(q+1))^(2*j+1)/(2*j+1))
-    (hhi : 2*((∑ j ∈ Finset.range 16, ((q-1)/(q+1))^(2*j+1)/(2*j+1)) +
-      ((q-1)/(q+1))^33/(1-((q-1)/(q+1))^2)) ≤ u) :
+    (hlo : l ≤ 2*∑ j ∈ Finset.range 12, ((q-1)/(q+1))^(2*j+1)/(2*j+1))
+    (hhi : 2*((∑ j ∈ Finset.range 12, ((q-1)/(q+1))^(2*j+1)/(2*j+1)) +
+      ((q-1)/(q+1))^25/(1-((q-1)/(q+1))^2)) ≤ u) :
     l ≤ Real.log q ∧ Real.log q ≤ u := by
   let z := (q-1)/(q+1)
   have hden : 0 < q+1 := by linarith
@@ -36,20 +32,16 @@ private theorem log_bracket_of_series (q l u : ℝ) (hq : 1 ≤ q)
     dsimp only [z]
     field_simp [hden.ne']
     ring
-  have hl := Real.sum_range_le_log_div h0 h1 16
-  have hu := Real.log_div_le_sum_range_add h0 h1 16
+  have hl := Real.sum_range_le_log_div h0 h1 12
+  have hu := Real.log_div_le_sum_range_add h0 h1 12
   rw [heq] at hl hu
   constructor <;> linarith only [hl, hu, hlo, hhi]
 
-private theorem log_two_checked : (138629436111989/200000000000000) ≤ Real.log 2 ∧ Real.log 2 ≤ (346573590279973/500000000000000) := by
+private theorem log_two_checked : (0.6931471805598) ≤ Real.log 2 ∧ Real.log 2 ≤ (0.693147180563) := by
   exact log_bracket_of_series _ _ _ (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
 
-private theorem log_supp_checked : 0 ≤ Real.log 1 ∧ Real.log 1 ≤ 0 := by
-  exact log_bracket_of_series _ _ _ (by norm_num)
-    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
-
-private theorem log_inv_complement_checked : (14384103622589/50000000000000) ≤ Real.log (4/3) ∧ Real.log (4/3) ≤ (287682072451781/1000000000000000) := by
+private theorem log_inv_complement_checked : (0.2876820724517) ≤ Real.log (4/3) ∧ Real.log (4/3) ≤ (0.28768207245185) := by
   exact log_bracket_of_series _ _ _ (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
 
@@ -60,16 +52,15 @@ theorem target_bound : target_pred (9436093777/50000000000) := by
   have hscale : Real.log (4:ℝ) = 2*Real.log 2 := by
     rw [show (4:ℝ) = 2^2 by norm_num,Real.log_pow]
     norm_num
-  have hp : Real.log ((1:ℝ)/4) = -(2*Real.log 2+Real.log 1) := by
-    rw [one_div,Real.log_inv,← hscale,← Real.log_mul (by norm_num) (by norm_num)]
-    norm_num
+  have hp : Real.log ((1:ℝ)/4) = -(2*Real.log 2) := by
+    rw [one_div, Real.log_inv, hscale]
   have hn : Real.log (1-(1:ℝ)/4) = -Real.log (4/3) := by
     rw [show (1:ℝ)-1/4 = ((4/3):ℝ)⁻¹ by norm_num,Real.log_inv]
   have hL : (9436093777/50000000000)-1 ≤ (((1:ℝ)/4)*Real.log ((1:ℝ)/4)+
       (1-(1:ℝ)/4)*Real.log (1-(1:ℝ)/4))/Real.log 2 := by
     apply (le_div_iff₀ hden).2
     rw [hp,hn]
-    linarith only [log_two_checked.1,log_two_checked.2,log_supp_checked.2,log_inv_complement_checked.2]
+    linarith only [log_two_checked.1,log_inv_complement_checked.2]
   linarith only [hL]
 
 end SharpBounds

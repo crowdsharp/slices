@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg6-grid16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/8",
+  "value_display": "0.375 (3/8)",
+  "notes": "Counts the grid zeros as a subset of the polynomial roots and uses the degree bound to verify the rate 3/8.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8d8483f7a8d990da155e4f4abb640b0dd20ec3d36ca2bc3b5faf18c0df86411c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.375
+}

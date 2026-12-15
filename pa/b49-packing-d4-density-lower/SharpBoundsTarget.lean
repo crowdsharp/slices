@@ -1,12 +1,12 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.LinearAlgebra.Matrix.Notation
+/- CrowdSharp Record #49435 | b49-packing-d4-density-lower = 0.61685 (1542125687/2500000000) (exact: 1542125687/2500000000)
+   Contributor: albenweeks (golfer)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/pa/b49-packing-d4-density-lower
+   SHA-256: b8fa11013e3254db298fbc555ba564f7198818bbaa29e24c1e5ff7f5a4cc8bed
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace SharpBounds
@@ -70,20 +70,20 @@ private theorem root_lattice : ∃ B : Matrix (Fin 4) (Fin 4) ℝ,
   rw [form]
   linarith only [show (1:ℝ) ≤ q by exact_mod_cast hiq]
 
-theorem target_bound : target_pred (1542125687/2500000000) := by
+theorem target_bound : target_pred (0.61685027506808491367) := by
   obtain ⟨B,hB,minimum⟩ := root_lattice
   have hn : B.det ≠ 0 := by intro h; rw [h] at hB; norm_num at hB
   let r := Real.sqrt 2 / 2
   have hr : 0 < r := by dsimp [r]; positivity
   have hr2 : r^2 = 1/2 := by dsimp [r]; rw [div_pow,Real.sq_sqrt (by norm_num)]; norm_num
   refine ⟨B,r,hr,hn,?_,?_⟩
-  · have hp : (3141592653/1000000000:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
+  · have hp : (3.14159265358979323846:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
     have hd : |B.det| = 2 := by
       exact (sq_eq_sq₀ (abs_nonneg _) (by norm_num)).mp (by rw [sq_abs,hB]; norm_num)
     rw [hd]
     have hrn : r^4 = (1/2:ℝ)^2 := by rw [show 4 = 2*2 by decide, pow_mul, hr2]
     rw [hrn]
-    have bound := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3141592653/1000000000) hp 2
+    have bound := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3.14159265358979323846) hp 2
     linarith only [bound]
   · intro z hz
     rw [hr2]

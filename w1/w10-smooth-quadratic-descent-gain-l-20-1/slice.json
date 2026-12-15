@@ -1,0 +1,17 @@
+{
+  "slug": "w10-smooth-quadratic-descent-gain-l-20-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/40",
+  "value_display": "0.025 (1/40)",
+  "notes": "Completes the square pointwise and sums the resulting bound at the exact coefficient 1/40.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a2d2e406ea4da67d031527d3347e0173ddab9b9420eb811ee441979cc002a687",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.025
+}

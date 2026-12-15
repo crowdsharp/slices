@@ -2,15 +2,15 @@
   "slug": "lemma-w9-new-040-3-bhatia-davis-variance-envelope-10-",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 52 to 49 lines (2429 to 2411 bytes). Refactors CrowdSharp record #8139 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8bafb22606e26b9045789da55709dbe5c4b18d34d8ae551f34224830ceb8b092",
+  "proof_sha256": "2c9aa5efdc9188ee9e0cf4b7b8560501cde07349de20fe9496a184e1c24055a9",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

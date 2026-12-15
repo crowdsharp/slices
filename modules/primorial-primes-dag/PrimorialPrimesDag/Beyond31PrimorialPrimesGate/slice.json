@@ -1,0 +1,16 @@
+{
+  "slug": "mod-primorial-primes-dag-beyond31-primorial-primes-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Uses the locked p=31 shard for all thresholds at most 31 and applies the supplied tail for thresholds at least 32.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3be65f12ec0061daeea69963a1610216d4c62df1c152ab000c2cf631776390a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

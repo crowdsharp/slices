@@ -2,15 +2,15 @@
   "slug": "lemma-w11-new-025-3-petrov-paley-zygmund-anticoncent",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 49 to 46 lines (2365 to 2345 bytes). Refactors CrowdSharp record #8922 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "8e4a2bcff08e8a660cf3878954c324fbb406cb91d0fe892b35f493ad00ad4f8a",
+  "proof_sha256": "766d9f163f8ba36018ccb2148bfa51be9e0e11d4f44997ad00c0793d41067fb7",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Convex.Radon
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 

@@ -1,16 +1,16 @@
 {
   "slug": "bridge-yao-minimax-to-unstructured-search",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 72 to 68 lines (3094 to 2979 bytes). Refactors CrowdSharp record #10037 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3447b9d0fdac4531b8996dbf80b566abf5ba07987375ad4e86ec01a1017ec311",
+  "proof_sha256": "214d97f31cd0cc66ad005951ea74c0597760c475f50364c1b2af1e9635ac3128",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

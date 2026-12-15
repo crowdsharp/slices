@@ -35,9 +35,7 @@ theorem target_lemma : w11_s0c_0187_spec := by
       (∑ i : Fin n, w i * (x i)^2) - 2*z*m + z^2 := by
     calc
       _ = ∑ i : Fin n, (w i * (x i)^2 - (2*z)*(w i*x i) + z^2*w i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+        exact Finset.sum_congr rfl (fun i _ => by ring)
       _ = _ := by
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hw, mul_one]
   rw [hexpand θ, hexpand m]

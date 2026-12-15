@@ -1,0 +1,17 @@
+{
+  "slug": "b21-diamond-erdos-elem-pnt",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "PrimeNumberTheoremAnd contributors and Jason Davies",
+  "offsite_source": "PNT+ revision 127b50e33f6033e2147921167a117af96d9ba4ea and Iwaniec linear sieve revision c8d0154, Apache 2.0",
+  "reference_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/StrongPNT.lean",
+  "value_exact": "1/2",
+  "value_display": "0.5 (1/2)",
+  "notes": "Standalone Lean 4.36 port of the analytic half exponent. The exact adapter includes every real x >= 2, using monotonicity of psi and x*pntE(x) >= 1 on the bounded initial interval. Added complex derivative lemmas use a project namespace and the locked statement is unchanged.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eb2922b0f033c5a18c03572c7a5829bb70834dae1a8d1b0d0b6b7d54c5bb55c3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.5
+}

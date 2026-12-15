@@ -1,0 +1,17 @@
+{
+  "slug": "b290-sum-sigma3-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "427475",
+  "value_display": "427475",
+  "notes": "Lean verifies the exact summatory cubed-divisor value 427475 through 35 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d04a2da850d09d3a0fb94ec37066c4ca3174bb8eb368725f30ff7a3bf89e89f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 427475.0
+}

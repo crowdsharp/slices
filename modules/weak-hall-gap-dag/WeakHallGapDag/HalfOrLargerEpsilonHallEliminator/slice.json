@@ -1,0 +1,16 @@
+{
+  "slug": "mod-weak-hall-gap-dag-half-or-larger-epsilon-hall-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Uses c=1. The exponent is nonpositive and the base at least one, so the power is at most one. A nonzero integer difference has natural absolute value at least one.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0452d79e80143d402b781c4c44611881a08878c914994d78e9c15ba4b7e54a38",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

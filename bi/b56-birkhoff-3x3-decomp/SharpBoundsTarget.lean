@@ -1,11 +1,4 @@
 import Mathlib.Analysis.Convex.Birkhoff
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 namespace SharpBounds

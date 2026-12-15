@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-17-mean-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "66",
+  "value_display": "66",
+  "notes": "Uses x(17-x) >= 0 pointwise, then the unit mass and prescribed mean 11, to prove the exact Bhatia-Davis cap 66.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0e9d6c133c49f8c432824952317d56d4fb54a0f0a37bb21182bb8bd328294f7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 66.0
+}

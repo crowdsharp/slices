@@ -4,10 +4,8 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pa/b57-partition-p10-exact/ (exclude .lake/) -/
 
-import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Combinatorics.Enumerative.Partition.Basic
-import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.NormNum
 
 namespace SharpBounds

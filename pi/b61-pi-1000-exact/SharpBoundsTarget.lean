@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.NormNum
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-paley-zygmund-anticonc-dag-subset-weighted-cauchy-schwarz-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Uses Mathlib's squared Cauchy–Schwarz on the subset directly, then enlarges the nonnegative second-moment sum to the universe.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "29456db6b8e3f723ecea26aef3cc1efff7ad7742e30a405689445d2c8b95f303",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

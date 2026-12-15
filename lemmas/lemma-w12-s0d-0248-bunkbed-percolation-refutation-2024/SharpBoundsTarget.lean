@@ -7,9 +7,6 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 /- @donor: finite-concordant-chebyshev | Chebyshev sum inequality on any finite set via pairwise concordance. -/
 section CrowdSharpDonor
 

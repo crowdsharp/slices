@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zeta-one-line-dag-compact-band-log-log-envelope-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Solved Adapter ZetaOneLineDag.CompactBandLogLogEnvelopeAdapter directly against the unchanged locked Specs. Replayed the exact export in Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0a0a3acaf67a4ba6294d29fa8cb1cacda8d708baf48fbd874839c2e34af48ae5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

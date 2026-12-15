@@ -1,0 +1,17 @@
+{
+  "slug": "w11-paley-zygmund-shifted-m2-7d1-th-1d2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/25",
+  "value_display": "0.04 (1/25)",
+  "notes": "Bounds the positive shifted first moment by weighted Cauchy-Schwarz and uses the shifted second-moment budget to obtain the stated tail floor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9bf383e5906ade143158524e32ca2ec557df71c0c298bb54857990724505b097",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.04
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-15-mean-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56",
+  "value_display": "56",
+  "notes": "Uses x(15-x) >= 0 pointwise, then the unit mass and prescribed mean 7, to prove the exact Bhatia-Davis cap 56.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f1953f10c8dea0a8a9c92d434b6bd0918457a28b2a3045268e10718cdc9d5e24",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 56.0
+}

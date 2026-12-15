@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lovasz-vt-hamiltonian-dag-regularity-and-dirac-half-degree-vt-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "248 LOC",
+  "value_display": "248 LOC (v4.36.0)",
+  "notes": "Adapt the longest-path argument in Diestel, Graph Theory, Theorem 10.1.1. A nonspanning longest path has intersecting endpoint-neighbor index sets, and the degree bound forces an edge across the resulting cycle's vertex cut. Rotating and prepending contradicts maximality. The degree hypothesis alone suffices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "784778c9c59b8f5fca3f7431730606676d34d679a296553a766f597c7577bb32",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

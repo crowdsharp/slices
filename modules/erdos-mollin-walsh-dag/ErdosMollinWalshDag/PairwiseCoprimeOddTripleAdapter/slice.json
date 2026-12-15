@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-mollin-walsh-dag-pairwise-coprime-odd-triple-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Reduces separation by two to coprimality with two, which follows from n≡3 mod 4, and uses coprimality of neighbors.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "46ad9d42c097ec27d658cba612057f4876b5f62698d98c14e5d2aefba9282deb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

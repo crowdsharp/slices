@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0124-pick-lattice-polygon-ehrhart-area",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 61 lines (3167 to 3063 bytes). Refactors CrowdSharp record #8904 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d06008a0421f6baf677a24ec44ddb5a146feabc39e9a02ea0e6299be037b43d9",
+  "proof_sha256": "c93f65de626ada01a45711cf4d63e10b43abf831a9ad67333a7c49d78348aded",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

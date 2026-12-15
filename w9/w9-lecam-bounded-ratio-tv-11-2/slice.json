@@ -1,0 +1,17 @@
+{
+  "slug": "w9-lecam-bounded-ratio-tv-11-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9/13",
+  "value_display": "0.69231 (9/13)",
+  "notes": "Uses both likelihood-ratio inequalities to bound the absolute difference, then multiplies by that difference and sums the pointwise quotient bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c377f544ab5d3aa0db3fc22fea28a6e428268ecce1264650fae5e08d1d16cb2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6923076923076923
+}

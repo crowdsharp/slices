@@ -2,15 +2,15 @@
   "slug": "lemma-w12-new-078-3-minimax-ridge-shrinkage-risk-nsr",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 58 to 37 lines (2955 to 1826 bytes). Refactors CrowdSharp record #8743 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f26fdc9c8d910d7d0bdc5925050598d77dae557e93c08342d43088f8d1251655",
+  "proof_sha256": "4206e4fc38c910ded9eb49e98228de993a5ff224ea20931c4b76777bfd5b847a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

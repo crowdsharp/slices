@@ -1,17 +1,17 @@
 {
   "slug": "b87-ppsz-3sat-1307",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1307/1000",
-  "value_display": "1307/1000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "261399/200000",
+  "value_display": "1.306995",
+  "notes": "Reached the exact rational floor of the locked PPSZ scalar predicate. Lean 4.36.0 checks the locked arithmetic statement.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "961f33780b4ded786da73f11b9f2088c73d44f93eb24ea5b203f4012b7edf0ce",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "dbe26ea7cd3787dddeb89b797d288d60dd8e071e69b90548b81478d466dbdb23",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.307
+  "value_float": 1.306995
 }

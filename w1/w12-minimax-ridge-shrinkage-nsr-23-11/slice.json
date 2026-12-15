@@ -1,0 +1,17 @@
+{
+  "slug": "w12-minimax-ridge-shrinkage-nsr-23-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23/34",
+  "value_display": "0.67647 (23/34)",
+  "notes": "Chooses shrinkage weight 11/34, expands the risk, and cancels the cross term using the coordinatewise zero-mean hypothesis.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "618ef20bdbd2d4a29814409fb85c2b26e741b1e4710943cd73a859fd84303424",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6764705882352942
+}

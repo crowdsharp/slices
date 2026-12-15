@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-polyak-cond-10-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Applies the locked gradient-step sum expansion and the co-coercive cancellation bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "068ab3b527f00581bc2dbee03fc9b3b8939ddcc0f40d8954e31619dddfd8599b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

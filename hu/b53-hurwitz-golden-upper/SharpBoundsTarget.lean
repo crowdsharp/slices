@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Basic.Real.Basic
 public import Mathlib.NumberTheory.DiophantineApproximation.Hurwitz
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
@@ -57,7 +55,6 @@ theorem target_bound : target_pred (2236067977499789 / 1000000000000000) := by
       have qs : (1:ℝ) ≤ (q.den:ℝ)^2 := by nlinarith only [q1,sq_nonneg ((q.den:ℝ)-1)]
       have hp : 1 ≤ Real.sqrt 5 := Real.le_sqrt_of_sq_le (by norm_num)
       have hErr : |a-(q:ℝ)| < 1 := by
-        have hden : 0 < Real.sqrt 5 * (q.den:ℝ)^2 := mul_pos (Real.sqrt_pos.2 (by norm_num)) (sq_pos_of_pos hq0)
         have hpdt : (1:ℝ)*1 ≤ Real.sqrt 5 * (q.den:ℝ)^2 := mul_le_mul hp qs zero_le_one (Real.sqrt_nonneg _)
         have hge : (1:ℝ) ≤ Real.sqrt 5 * (q.den:ℝ)^2 := by simpa only [one_mul,mul_one] using hpdt
         have hi := one_div_le_one_div_of_le (show (0:ℝ) < 1 by norm_num) hge

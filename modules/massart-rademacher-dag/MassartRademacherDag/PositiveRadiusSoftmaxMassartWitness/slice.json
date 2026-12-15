@@ -1,0 +1,16 @@
+{
+  "slug": "mod-massart-rademacher-dag-positive-radius-softmax-massart-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "85 LOC",
+  "value_display": "85 LOC (v4.36.0)",
+  "notes": "Adapted the positive-radius argument of CrowdSharp summit record #160 by albenweeks. Jensen, softmax domination and the factorized sign MGF bound yield the exact optimized estimate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "24c5532656dc75c6b630e3d3c390eb274616c63cadd03ee9f17f9d65ba50918c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0138-conway-99-graph-existence",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2569 to 2510 bytes). Refactors CrowdSharp record #6044 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bbd1eb95c0312e9a531090334ec2e2999b936ca36250da627868fdef299f25e4",
+  "proof_sha256": "bce76e7ecf3f8b819c5adda52f2b1a53701be7795d761096a2eae15e874c66cb",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

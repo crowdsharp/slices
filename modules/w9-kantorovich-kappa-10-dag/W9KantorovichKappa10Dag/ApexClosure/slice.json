@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-kantorovich-kappa-10-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Assembles the locked Kantorovich inequality from kernel-accepted pointwise secant #5837, aggregation #6007, scaled AM-GM #6003, and reduction #5845.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bd166aa1de7d89b36df17f319c4f8454903301c2e239c24b19f9b7f105717a41",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

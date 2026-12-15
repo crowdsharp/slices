@@ -1,29 +1,16 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- @donor: two-block-fiedler-poincare | Sharp Poincaré bound for two complete blocks with uniform cross conductance. -/
 private theorem block_cross_energy {a b : ℕ} (u : Fin a → ℝ) (v : Fin b → ℝ) :
     (∑ i, ∑ j, (u i - v j)^2) =
       (b : ℝ)*(∑ i, (u i)^2) + (a : ℝ)*(∑ j, (v j)^2) -
         2*(∑ i, u i)*(∑ j, v j) := by
-  calc
-    _ = ∑ i, ∑ j, ((u i)^2 + (v j)^2 - 2*u i*v j) := by
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
-    _ = ∑ i, ((b : ℝ)*(u i)^2 + (∑ j, (v j)^2) - (2*u i)*(∑ j, v j)) := by
-      apply Finset.sum_congr rfl
-      intro i _
-      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
-        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Finset.mul_sum]
-    _ = _ := by
-      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
-        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] <;> ring
+  have hs (i : Fin a) (j : Fin b) :
+      (u i - v j)^2 = (u i)^2 + (v j)^2 - 2*u i*v j := by ring1
+  simp only [hs, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul]
 
 theorem two_block_poincare {a b : ℕ} (u : Fin a → ℝ) (v : Fin b → ℝ) (γ : ℝ)
     (hγ : 0 < γ) (hγ₂ : γ ≤ 2) (hab : 0 < (a : ℝ) + b)
@@ -69,9 +56,6 @@ def target_pred (C : ℝ) : Prop :=
         (∑ j₁ : Fin 9, ∑ j₂ : Fin 9, (v j₁ - v j₂) ^ 2) +
         ((11 : ℝ) / (25 : ℝ)) * (∑ i : Fin 6, ∑ j : Fin 9, (u i - v j) ^ 2))
 
-end SharpBounds
-
-namespace SharpBounds
 theorem target_bound : target_pred (5/33 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro u v hmean

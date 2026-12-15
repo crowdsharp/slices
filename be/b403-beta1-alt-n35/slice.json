@@ -1,0 +1,17 @@
+{
+  "slug": "b403-beta1-alt-n35",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "75454987789826394512538029/95206588022703235484688975",
+  "value_display": "0.79254",
+  "notes": "The exact sum of the first 35 terms of the alternating Dirichlet beta series at 1 is 75454987789826394512538029/95206588022703235484688975. The Lean proof evaluates the finite sum by its one-term recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "942a07de35fcd2f90bef32baa96cd0557061555e59896aefa084ea602edbbb0b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7925395642981469
+}

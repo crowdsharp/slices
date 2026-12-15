@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berlekamp-welch-rs-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Chained the agreement-root set, polynomial-degree bound, and root-count vanishing witness, then converted zero difference to the locked equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5078eec95c4cc3c71f53908697166f96df8161d589af862ee90cb85def7df366",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

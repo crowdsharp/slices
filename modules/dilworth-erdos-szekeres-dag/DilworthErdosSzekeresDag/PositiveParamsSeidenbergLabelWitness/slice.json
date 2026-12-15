@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dilworth-erdos-szekeres-dag-positive-params-seidenberg-label-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "105 LOC",
+  "value_display": "105 LOC (v4.36.0)",
+  "notes": "Adapts ChubbyChaCha's verified record #57319. The best ending lengths increase along the appropriate comparison, so the two labels inject Fin (a*b+1) into Fin a × Fin b if neither subsequence exists.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "026bdda6ad99300f6120192f8539170f9f328922e585873674a4da8eeb45a499",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

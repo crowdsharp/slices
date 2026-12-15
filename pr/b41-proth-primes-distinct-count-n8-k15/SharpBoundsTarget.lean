@@ -1,10 +1,7 @@
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Data.Finset.Interval
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Finset.Prod
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berlekamp-welch-rs-dag-difference-polynomial-degree-cap-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Combines the product degree cap with the maximum degree bound for differences. The zero Q branch also satisfies the positive natural degree cap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c74a1226dda3466d3afec6f10bbff1d86a975a498e2691379bb330e3bf8c5387",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

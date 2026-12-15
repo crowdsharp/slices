@@ -1,17 +1,17 @@
 {
   "slug": "b49-hermite-gamma6-lower",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "64/3",
-  "value_display": "64/3",
-  "notes": "Proved the locked predicate at 64/3 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_display": "21.33333 (64/3)",
+  "notes": "Simplified reusable proof from 79 to 74 lines (3686 to 3517 bytes). Refactors CrowdSharp record #25979 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0bc4c846965a7af999e9eb2e2db44d57c58dde7c03ca13b11bfa211f1cd7de7d",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "792d034f15fa4dfcaa2e5be748332d009c5644b33f4805d8b9f124d46385c473",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 21.333333333333332
 }

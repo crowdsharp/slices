@@ -1,16 +1,16 @@
 {
   "slug": "bridge-fw-all-k-to-first-step",
   "item_kind": "bridge",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Bridge Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified the locked transfer bridge.",
+  "notes": "Simplified reusable proof from 51 to 49 lines (2191 to 2128 bytes). Refactors CrowdSharp record #6507 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ab5fe22b163085bec364df3a7c09db62dd2e372ed3255f3b40675b2f5a240348",
+  "proof_sha256": "635dd0985a8666982314a61ffccb2896f8b7564cee1000c1663dfb45561e5277",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-siegel-regular-primes-dag-first-irregular-prime37-obstruction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Uses the verified p=37 obstruction from CrowdSharp #2061 at k=16 and the exact locked definition. The finite power sum is divisible by 37^2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8c7316024360c847b46d6d51713f9ce49ec068dca33d8ee8bca50c1f8a1a1d83",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

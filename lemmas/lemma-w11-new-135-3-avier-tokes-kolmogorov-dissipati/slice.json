@@ -2,15 +2,15 @@
   "slug": "lemma-w11-new-135-3-avier-tokes-kolmogorov-dissipati",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 38 lines (2740 to 1962 bytes). Refactors CrowdSharp record #8650 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "465d30eb2bb33422a18f1e62000e2af7a2f2789cb204b01eb54ae4a250a1f31a",
+  "proof_sha256": "90eff0be7e8a0ec1360d820744c22334a3a2cedfbfc3ae7b2eb9c5c796cb36eb",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,19 +1,14 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pa/b76-packing-density-2d-thue/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under pa/b76-packing-density-2d-thue/ (exclude .lake/) -/
 
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace SharpBounds
 
@@ -23,21 +18,16 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 24, (1 : ℕ)) = 24 ∧
   (C ≤ d)
 
-theorem target_bound : target_pred (9068996817/10000000000) := by
-  unfold target_pred
-  dsimp
-  constructor
-  · simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,mul_one]
-    rfl
-  · have hp : (3141592653 / 1000000000 : ℝ) ≤ Real.pi := by
-      linarith only [Real.pi_gt_d20]
-    have hs : Real.sqrt 3 ≤ (1732050808 / 1000000000 : ℝ) :=
-      Real.sqrt_le_iff.mpr ⟨by norm_num,by norm_num⟩
-    apply (le_div_iff₀ (by positivity)).mpr
-    calc
-      (9068996817 / 10000000000 : ℝ) * (2 * Real.sqrt 3) ≤ 3141592653 / 1000000000 := by
-        linarith only [hs]
-      _ ≤ Real.pi := hp
+theorem target_bound : target_pred (0.90689968211710892529) := by
+  refine ⟨by simp, ?_⟩
+  have hs : Real.sqrt 3 ≤ 1.73205080756887729352744634152 :=
+    (Real.sqrt_le_left (by norm_num)).2 (by norm_num)
+  apply (le_div_iff₀ (show 0 < (2 : ℝ)*Real.sqrt 3 by positivity)).2
+  calc
+    _ ≤ (0.90689968211710892529 : ℝ)*(2*1.73205080756887729352744634152) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hs (by norm_num)) (by norm_num)
+    _ ≤ (3.14159265358979323846 : ℝ) := by norm_num
+    _ ≤ Real.pi := Real.pi_gt_d20.le
 
 end SharpBounds
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-zmod-energy-n12-dag-monotone-quadratic-energy-floor-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Expand the energy at the lower endpoint. The squared displacement and its linear term are both nonnegative on the locked range.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b54e1f419622767cdbb8460426eb9870d8735281578afbe5e45e116726c65ec",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

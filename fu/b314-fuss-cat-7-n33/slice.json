@@ -1,0 +1,17 @@
+{
+  "slug": "b314-fuss-cat-7-n33",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "52341998421676653093598547442110906675",
+  "value_display": "5.2342e+37",
+  "notes": "Evaluates the exact seven-ary Fuss-Catalan number at n=33 using choose(7n,n)/(6n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a1fae6c13c6e6a0f037211526709081fd25a224f584ab77f16e4e826d04f5595",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.234199842167665e+37
+}

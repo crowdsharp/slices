@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0042-dim6-mutually-unbiased-bases",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3184 to 3108 bytes). Refactors CrowdSharp record #7061 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4c8a0e5efe22726a8e1a5d72e265b8d3f7ab0f4c23d1f5da9a30a1df3538b238",
+  "proof_sha256": "ba7643b61971c9e8e9a90ee288b2eb71952d4581fac3ee9f61a4b8c136e751e3",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-mixture-chi2-tv-floor-1-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/6",
+  "value_display": "0.16667 (1/6)",
+  "notes": "Weighted Cauchy–Schwarz with the normalized denominator gives the sharp 1/6 coefficient. A binary pair with equal mixture denominators and differences of ±1/4 attains it.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8bb44e79e3ab3b967c86a2ba8a6d529974b02f1c01de4a245fd7f87e1654c5f7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.16666666666666666
+}

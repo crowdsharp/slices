@@ -1,0 +1,16 @@
+{
+  "slug": "mod-gilbert-pollak-steiner-dag-universal-half-ratio-euler-shortcut-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "234 LOC",
+  "value_display": "234 LOC (v4.36.0)",
+  "notes": "Adapts albenweeks' CrowdSharp record #30828 for the exact locked terminal realization. It grows a covering walk using two traversals per added edge, shortcuts nonterminal vertices by the Euclidean triangle inequality, and turns the terminal walk into an undirected connecting edge set without increasing length.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bc3edd0c7ece993c52b7216db3c3e45d77a2988b1de4e28909cc213e2551bed4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

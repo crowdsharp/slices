@@ -1,0 +1,16 @@
+{
+  "slug": "mod-roth-3ap-density-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "The live locked Specs now elaborate in Lean v4.36.0. Apply the density-iteration adapter to the locked invariance and increment inputs. Standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cf01417c23407c1628ce457a5a9f9b1fa32efbcf3b0bf8ec0a423e362279ab06",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

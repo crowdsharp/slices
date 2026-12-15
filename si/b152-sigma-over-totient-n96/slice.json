@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n96",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "63/8",
+  "value_display": "7.875 (63/8)",
+  "notes": "Lean verifies the exact ratio: sigma(96) = 252 and phi(96) = 32, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "824e0fb5b033750615a7c5bc7663d2fa9af41e75e6e4981ba0d3e49256c22365",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.875
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lindelof-subconvexity-dag-half-exponent-convexity-zeta-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "717 LOC",
+  "value_display": "717 LOC (v4.36.0)",
+  "notes": "Adapts first-order Euler–Maclaurin and zeta continuation from PrimeNumberTheoremAnd at c6c73610b406689c4b58325cbe1342ecca25d755, through the TwinChen port, under Apache-2.0. Setting the cutoff to ceil |t| bounds the Dirichlet polynomial, pole term, and Bernoulli remainder by constants times sqrt |t|. Real-power monotonicity covers ε≥1/2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "15ca79fc9f67c999d4ea2acfd523883a64ed255e304f48e02013c7cf500a303a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

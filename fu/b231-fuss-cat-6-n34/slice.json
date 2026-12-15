@@ -1,0 +1,17 @@
+{
+  "slug": "b231-fuss-cat-6-n34",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3619258166580503322446396527173370780",
+  "value_display": "3.6193e+36",
+  "notes": "Evaluates the exact 6-ary Fuss-Catalan number at n=34 via choose(6n,n)/(5n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5601d33e3f53d2d59473a5dbbc2f16b6631bc9081158519b101f3b8b43a9495a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.619258166580503e+36
+}

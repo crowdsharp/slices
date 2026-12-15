@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-turan-ap-dag-dyadic-positive-density-divergence-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "69 LOC",
+  "value_display": "69 LOC (v4.36.0)",
+  "notes": "At dyadic cutoff 2^k let H_k be the reciprocal sum and C_k the count. The next block gives H_(k+1) - C_(k+1)/2^(k+1) at least H_k - C_k/2^k + delta/2, yielding unbounded reciprocal sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a9257831932c4e139c6a59caa05f579a1ab8485568fa219681f6113f991fe081",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

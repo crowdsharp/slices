@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-nullstellensatz-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Composes the CrowdSharp kernel-accepted zero-variable base #3584, univariate root-count adapter #3591, inductive slice witness #3588, and reduction gate #3573. The submission uses the locked summit predicate, definitionally equal to the imported apex specification. Thanks to the upstream module authors and Mathlib's combinatorial Nullstellensatz development.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a6b47a4b33265eb256644352ee167bcd3fa7d8211d43ff982f54729d0066113",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

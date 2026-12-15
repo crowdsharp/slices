@@ -1,17 +1,17 @@
 {
   "slug": "b53-rudin-shapiro-upper",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1414213563/1000000000",
-  "value_display": "1414213563/1000000000",
-  "notes": "Proved the locked predicate at 1414213563/1000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_display": "1.41421 (1414213563/1000000000)",
+  "notes": "Simplified reusable proof from 87 to 80 lines (3449 to 3206 bytes). Refactors CrowdSharp record #26562 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "80d377f57c7d5e173fafd3e2ead17cf172c0b9546e787c5a6514b4c391452886",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "78eaa565dc4d75cc30daa6fff0e55507221eb541e6777a8b2d00201afd2fba36",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.414213563
 }

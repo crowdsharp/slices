@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n840",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Lean verifies the exact ratio: sigma(840) = 2880 and phi(840) = 192, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5acfdee7739e55fa2b6bb292c0964de8320c68c7374b870bc291d3caff2d91e4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15.0
+}

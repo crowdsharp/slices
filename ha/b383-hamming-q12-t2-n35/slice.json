@@ -1,0 +1,17 @@
+{
+  "slug": "b383-hamming-q12-t2-n35",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "72381",
+  "value_display": "72381",
+  "notes": "Exact radius-two 12-ary Hamming ball expression 1 + 11·35 + 121·choose(35,2) = 72381.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71fcf450586d1f0efab842ce43ae53221959cd9f8a80196340ce799850468876",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 72381.0
+}

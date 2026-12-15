@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cerny-synchronizing-dag-three-plus-non-constant-cerny-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Apply the supplied small-state theorem for at most two states, the supplied one-step result when a constant letter exists, and the supplied remaining-case theorem otherwise.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ed0f7b9dc21c291249b76c1eaaff11370380b5d0d6466242260bcfa14d013011",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1094-klartag-lehec-bourgain-slicing-2024",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 62 lines (3157 to 3095 bytes). Refactors CrowdSharp record #7291 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5ab6f87a2cfaa939f20cf17570366d9f4467299096430fb8a58f03edf783e158",
+  "proof_sha256": "4bf8b022c07940cb06427338a5d983a52a7fc215397cd885ce406e39bfd7f474",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

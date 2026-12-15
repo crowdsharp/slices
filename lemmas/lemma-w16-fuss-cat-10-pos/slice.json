@@ -2,15 +2,15 @@
   "slug": "lemma-w16-fuss-cat-10-pos",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w16-fuss-cat-10-pos",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Uses the binomial quotient for the Fuss–Catalan numbers.",
+  "notes": "Simplified reusable proof from 45 to 42 lines (1779 to 1657 bytes). Refactors CrowdSharp record #1243 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "dd68649e94dadf33f1a68d4e59cf7116fd053ffc18541d4e0c110fdf11eb0c6e",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "b173e216b2d28b9fb42bbdbd8e915c87dae6280972986c1cdc1e56476f0ecdda",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

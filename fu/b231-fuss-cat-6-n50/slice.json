@@ -1,0 +1,17 @@
+{
+  "slug": "b231-fuss-cat-6-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12401324006537530640628915453604862255464281654754854816",
+  "value_display": "1.2401e+55",
+  "notes": "Evaluates the exact 6-ary Fuss-Catalan number at n=50 via choose(6n,n)/(5n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "01b63adc38f918598a1f6912ffe512155f43282923669d7d1c09d6a3a12c35e9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.240132400653753e+55
+}

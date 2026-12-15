@@ -1,0 +1,16 @@
+{
+  "slug": "mod-amicable-numbers-dag-abundant-deficient-asymmetry-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "The common divisor sum m+n lies strictly between 2m and 2n. A prime member would have divisor sum itself plus one, forcing the other member to be one, which is incompatible with the locked equations.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b666ee80db6acc20e572c7976df062304077550761cab0365a92cef0789895d5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

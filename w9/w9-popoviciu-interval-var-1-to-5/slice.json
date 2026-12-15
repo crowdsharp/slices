@@ -1,0 +1,17 @@
+{
+  "slug": "w9-popoviciu-interval-var-1-to-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Sums the secant-line bound on x^2 over [1, 5] to certify the exact variance cap 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "caa3b6db0fa3a1e257dd5560dbc103f5ded0be8528e838ca6add59ed5c6e8a86",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

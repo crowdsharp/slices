@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1114-squarefreeness-of-fermat-numbers",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 72 to 70 lines (3504 to 3307 bytes). Refactors CrowdSharp record #6897 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7d4bec7764087613979218b004c1ec1a38ce9787b7f88b8122f53aa386187542",
+  "proof_sha256": "be7f8cce9f6bd1851ac3fdcde61980cf1c26100f4f00308a52dba0c0cb5f21dc",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

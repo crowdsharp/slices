@@ -1,16 +1,16 @@
 {
   "slug": "mod-w9-riccati-lqr-p-2-dag-apex-closure",
   "item_kind": "module",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "19 LOC",
   "value_display": "19 LOC (v4.36.0)",
-  "notes": "Combines the kernel-accepted Riccati dependencies #5865, #5886, #5879, #5872. Definitional equality checks the locked finite-horizon theorem.",
+  "notes": "Uses the currently verified Riccati Bellman, telescope, and stage-cost siblings to close the unchanged all-horizon LQR summit statement.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f770fd30660bd03b82f684e1278bff110176527d61d075776c76cd6315ef25f6",
+  "proof_sha256": "693f766a87ceaab95a009d4632de3256dbe52fabdf1f84c52f21be0e2d8bc6bf",
   "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1041-vizing-cartesian-domination",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 49 to 43 lines (2636 to 2261 bytes). Refactors CrowdSharp record #10625 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "83a26642e03c5424bf493fd7e04a018dee013568ce6e0e7cacac8937dab4e385",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "49d50075f49a4639bc29deffdb615c766fcb354239b8ec16975fe89ca7f8f844",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

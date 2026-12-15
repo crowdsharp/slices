@@ -1,0 +1,17 @@
+{
+  "slug": "w10-spiked-covariance-rayleigh-n3-a3-b4",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Exact Rayleigh coefficient 15 = 3 + 3·4. Finite Cauchy–Schwarz gives the upper bound and the all-ones vector attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "436f70ca61ace219b84a2c66c860b7d659f08024841d0954afa0695ca1af27e9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15.0
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chebyshev-monic-minimax-dag-monic-same-degree-sub-degree-lt-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Uses Mathlib's degree cancellation lemma for two monic polynomials of equal positive degree.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9309cca11934f54d03c116641c9a35121263fa114ac6c66335b8651787f9ca92",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

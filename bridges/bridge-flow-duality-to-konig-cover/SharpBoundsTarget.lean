@@ -5,10 +5,7 @@
 -/
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Finset.Lattice.Lemmas
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 

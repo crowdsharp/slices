@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-shifted-quad-cutoff-9-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Assembles the locked shifted-quadratic tail bound from kernel-accepted partial fractions #5924, stride-two telescoping #6051, positive-tail cutoff #6027, and reduction #5914.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f9bd7fbb048cea29c8655ac9fd3f3d0b485995cc64328286d5deb6b7c005105",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

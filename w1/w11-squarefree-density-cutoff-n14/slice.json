@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n14",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/7",
+  "value_display": "0.71429 (5/7)",
+  "notes": "The kernel verifies 10 squarefree integers in the closed interval from 1 to 14, giving the exact density 5/7.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0b01cd9240c86c12d15ea13e31587dd6422bc3904f0fae52e1fcc067ba6e7ce3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7142857142857143
+}

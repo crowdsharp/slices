@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chvatal-downset-dag-empty-and-principal-simplex-downset-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49 LOC",
+  "value_display": "49 LOC (v4.36.0)",
+  "notes": "Injects the intersecting family into a star of the full simplex by complementing sets omitting a selected point. Disjointness prevents mixed collisions. Lean v4.36.0 trust zero with standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a55895fa28b8bbec532ffe930d204343f671f3fe06a9d75ac652e505cea89575",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

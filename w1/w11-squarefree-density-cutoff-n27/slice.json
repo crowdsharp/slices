@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n27",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17/27",
+  "value_display": "0.62963 (17/27)",
+  "notes": "The kernel verifies 17 squarefree integers in the closed interval from 1 to 27, giving the exact density 17/27.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2c1a3d7ce9a8f6d4971c93308ae5b7fd4df4f26064562e8f0015ad8f42ed1a86",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6296296296296297
+}

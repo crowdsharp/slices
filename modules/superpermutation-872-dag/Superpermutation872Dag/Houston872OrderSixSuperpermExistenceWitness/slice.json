@@ -1,0 +1,16 @@
+{
+  "slug": "mod-superpermutation-872-dag-houston872-order-six-superperm-existence-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "62 LOC",
+  "value_display": "62 LOC (v4.36.0)",
+  "notes": "Uses Robin Houston's published 872-symbol word (https://gist.github.com/robinhouston/09734286f0c1a2ae532c), with digits shifted to 0–5. A packed table assigns each permutation a start and the Lean Boolean checker verifies every window by kernel reduction.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6165e1ac5373d54bcdd754984349af8ae771933e79c5c69f0102eace0246b28",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fisher-bose-design-dag-bose-rows-linearly-independent-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55 LOC",
+  "value_display": "55 LOC (v4.36.0)",
+  "notes": "Computes the real Gram entries from the binary incidence matrix. A putative zero linear combination yields the diagonal-plus-constant quadratic form, whose nonnegative summands and strictly positive diagonal gaps force all coefficients to vanish.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "441ff7d6c5c36b1a5d4850e3252e08c0c4e7deb0b3addabd50fe3b80927c5a3d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-finite-circle-point-count-p41",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Checks the exact count 40 of unit-circle points over the finite grid modulo 41 in the Lean kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b183e2c47cf391dff83590d45b23666fd346c85d30a9edcb2352f4aa83709a88",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 40.0
+}

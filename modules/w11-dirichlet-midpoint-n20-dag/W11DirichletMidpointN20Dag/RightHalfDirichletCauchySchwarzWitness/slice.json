@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-dirichlet-midpoint-n20-dag-right-half-dirichlet-cauchy-schwarz-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Apply finite Cauchy–Schwarz to the shifted half-chain, telescope to the right clamp minus the midpoint, and square.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f504269c3d225d8349d82f7598b1651986b2cfc41d119c9fdf0cf5b9cd7c3153",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

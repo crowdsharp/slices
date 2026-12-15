@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n45",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1686",
+  "value_display": "1686",
+  "notes": "Lean verifies the exact summatory divisor value 1686 through 45 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4ce4b5520a0b7aeeda4671a5beb646b9bc34f1c6271335e47246ad3d98dc9671",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1686.0
+}

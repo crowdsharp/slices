@@ -2,10 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fin.Tuple.Basic
 
 open scoped Classical
 
@@ -48,7 +45,7 @@ theorem weighted_cassels {n : ℕ} {p q : ℝ}
   calc
     A*B*(4*p*q) ≤ (A+p*q*B)^2 := by nlinarith only [sq_nonneg (A-p*q*B)]
     _ ≤ ((p+q)*T)^2 := hsq
-    _ = (p+q)^2*T^2 := by ring
+    _ = (p+q)^2*T^2 := mul_pow _ _ _
 
 theorem target_bound : target_pred (1089/128 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
@@ -57,11 +54,10 @@ theorem target_bound : target_pred (1089/128 : ℝ) := by
     (fun _ => 1) u v (by
       intro i
       obtain ⟨hu, hu', hv, hv'⟩ := h i
-      refine ⟨by norm_num, by linarith only [hv], ?_, ?_⟩
+      refine ⟨zero_le_one, zero_le_one.trans hv, ?_, ?_⟩
       · linarith only [hu, hv']
       · linarith only [hu', hv])
-  norm_num at hw
-  exact hw
+  simpa only [one_mul, show ((1/16 : ℝ) + 2)^2 / (4*(1/16)*2) = 1089/128 by norm_num] using hw
 
 theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (1089/128 : ℝ) ≤ C := by
   let u : Fin (16+2) → ℝ := Fin.append (fun _ : Fin 16 => 2) (fun _ : Fin 2 => 1)
@@ -72,7 +68,9 @@ theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (1089
     · norm_num [u, v, Fin.append_left]
     · norm_num [u, v, Fin.append_right])
   norm_num [Fin.sum_univ_add, u, v, Fin.sum_const, nsmul_eq_mul] at hw
-  linarith only [hw]
+  have bound := (div_le_iff₀ (by norm_num : (0 : ℝ) < 4096)).2 hw
+  norm_num at bound
+  exact bound
 
 end SharpBounds
 

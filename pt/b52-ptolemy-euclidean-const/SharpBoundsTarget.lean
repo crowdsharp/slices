@@ -1,7 +1,5 @@
 import Mathlib.Geometry.Euclidean.Inversion.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000

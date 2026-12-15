@@ -1,0 +1,16 @@
+{
+  "slug": "mod-andrews-curtis-dag-two-plus-generators-andrews-curtis-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Applies the locked single-generator eliminator at n=1 and the supplied tail at n≥2, preserving the exact normal closure and AC moves.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a058c65157540860ad472e3cc8174168720fbe2084b1e57ba50c85b54d354b41",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

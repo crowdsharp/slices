@@ -1,9 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
 
 /- @donor: binomial-eighth-moment | Exact eighth moment of the binomial coefficients -/
 namespace CrowdSharp.BinomialEighthMoment
@@ -13,16 +10,14 @@ theorem sum_choose_product (n r : ℕ) (hr : r ≤ n) :
       Nat.choose n r * 2^(n-r) := by
   let f (k : ℕ) := Nat.choose n k * Nat.choose k r
   have hzero : (∑ k ∈ Finset.range r, f k) = 0 := by
-    apply Finset.sum_eq_zero
-    intro i hi
-    simp only [f, Nat.choose_eq_zero_of_lt (Finset.mem_range.1 hi), Nat.mul_zero]
+    exact Finset.sum_eq_zero (fun i hi => by
+      simp only [f, Nat.choose_eq_zero_of_lt (Finset.mem_range.1 hi), Nat.mul_zero])
   change (∑ k ∈ Finset.range (n+1), f k) = _
   rw [show n+1=r+(n-r+1) by omega, Finset.sum_range_add, hzero, zero_add]
   calc
     _ = ∑ k ∈ Finset.range (n-r+1), Nat.choose n r * Nat.choose (n-r) k := by
-      apply Finset.sum_congr rfl
-      intro k _
-      simp only [f, Nat.choose_mul (Nat.le_add_right r k), Nat.add_sub_cancel_left]
+      exact Finset.sum_congr rfl (fun k _ => by
+        simp only [f, Nat.choose_mul (Nat.le_add_right r k), Nat.add_sub_cancel_left])
     _ = _ := by rw [← Finset.mul_sum, Nat.sum_range_choose]
 
 theorem pow_eight_choose (k : ℕ) :
@@ -49,7 +44,9 @@ theorem pow_eight_choose (k : ℕ) :
       Nat.cast_ofNat,Nat.cast_sub (show 1 ≤ k by omega),Nat.cast_sub (show 2 ≤ k by omega),
       Nat.cast_sub (show 3 ≤ k by omega),Nat.cast_sub (show 4 ≤ k by omega),Nat.cast_sub (show 5 ≤ k by omega),Nat.cast_sub (show 6 ≤ k by omega),Nat.cast_sub (show 7 ≤ k by omega)] at h1 h2 h3 h4 h5 h6 h7 h8
     linear_combination h1 + 127*h2 + 966*h3 + 1701*h4 + 1050*h5 + 266*h6 + 28*h7 + h8
-  · interval_cases k <;> norm_num [Nat.choose_eq_descFactorial_div_factorial,
+  · have hsmall : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 := by omega
+    rcases hsmall with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num [Nat.choose_eq_descFactorial_div_factorial,
       Nat.descFactorial_succ,Nat.descFactorial_zero,Nat.factorial_succ,Nat.factorial_zero]
 
 theorem eighth_moment (n : ℕ) (hn : 8 ≤ n) :

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-hypergraph-matching-dag-single-edge-s1-erdos-ko-rado-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Converts absence of a two-edge matching into an intersecting uniform family and applies Mathlib's Erdős–Ko–Rado theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ecc28c9118dfa09e5e98b97dc6acc50d1167cc7cd597f6d3ef4eb54165e7218c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

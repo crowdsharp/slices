@@ -1,0 +1,17 @@
+{
+  "slug": "b335-binom-5n-n-n36",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "97301671389318251423236086488923281975",
+  "value_display": "9.7302e+37",
+  "notes": "The kernel certifies the exact integer bound 97301671389318251423236086488923281975 using the descending factorial formula for choose(180, 36).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "597c104f21093bba14691649ecfcdb3f4af4964e91ebccef0d1032ce9a07029e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.730167138931824e+37
+}

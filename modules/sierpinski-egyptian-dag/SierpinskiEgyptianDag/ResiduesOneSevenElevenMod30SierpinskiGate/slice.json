@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sierpinski-egyptian-dag-residues-one-seven-eleven-mod30-sierpinski-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "29 LOC",
+  "value_display": "29 LOC (v4.36.0)",
+  "notes": "Reduces the remaining residue classes to 1, 7, and 11 modulo 30 after dispatching the bounded cases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c0c5fb63144d271fa6b692395fe637ee1b760ec42a5e363b2b7de52bbdddea15",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

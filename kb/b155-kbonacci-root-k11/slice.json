@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k11",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "999755200989/500000000000",
+  "value_display": "1.99951 (999755200989/500000000000)",
+  "notes": "Exact rational lower certificate for the k=11 polynomial. The rational value 999755200989/500000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1ce30905cf79dcda6ae8db0c8d26bb09d4b6c729290a1ed66ab8561968eade30",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.999510401978
+}

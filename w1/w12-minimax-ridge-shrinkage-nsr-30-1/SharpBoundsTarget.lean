@@ -1,12 +1,6 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -35,25 +29,18 @@ private theorem expected_squared_risk (d n : ℕ) (w : ℝ) (θ : Fin d → ℝ)
   have mixed : (∑ s, prob s * (∑ i, θ i * ξ s i)) = 0 := by
     simp only [Finset.mul_sum]
     rw [Finset.sum_comm]
-    apply Finset.sum_eq_zero
-    intro i _
+    refine Finset.sum_eq_zero fun i _ => ?_
     calc
-      _ = θ i * (∑ s, prob s * ξ s i) := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro s _
-        ring
-      _ = 0 := by rw [hcenter, mul_zero]
+      _ = ∑ s, θ i * (prob s * ξ s i) :=
+        Finset.sum_congr rfl (fun _ _ => mul_left_comm _ _ _)
+      _ = 0 := by rw [← Finset.mul_sum, hcenter, mul_zero]
   calc
     _ = ∑ s, (prob s * ((w-1)^2 * (∑ i, (θ i)^2)) +
           w^2 * (prob s * (∑ i, (ξ s i)^2)) +
           (2*w*(w-1)) * (prob s * (∑ i, θ i * ξ s i))) := by
-      apply Finset.sum_congr rfl
-      intro s _
+      refine Finset.sum_congr rfl (fun s _ => ?_)
       simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro i _
-      ring
+      exact Finset.sum_congr rfl (fun i _ => by ring)
     _ = _ := by
       simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, hmass, mixed,
         mul_zero, one_mul, add_zero]

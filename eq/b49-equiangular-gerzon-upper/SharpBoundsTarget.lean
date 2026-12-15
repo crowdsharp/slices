@@ -1,9 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Sym.Card
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-riesel-minimum-dag-small-odd-multipliers-up-to19-riesel-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Finite case split gives exponents 2,1,2,1,1,2,3,1,2,1 for odd multipliers 1 through 19. Lean checks each resulting prime directly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "477b4d2442a948d0446cd2dee4ec808c5e953ea0327f058c4ebff1bbc1b37540",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

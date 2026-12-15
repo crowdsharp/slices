@@ -1,7 +1,4 @@
 import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
 
 set_option maxHeartbeats 400000

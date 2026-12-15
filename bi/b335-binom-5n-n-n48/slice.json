@@ -1,0 +1,17 @@
+{
+  "slug": "b335-binom-5n-n-n48",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "923071809041738653116257279481708761841220937020975",
+  "value_display": "9.2307e+50",
+  "notes": "The kernel certifies the exact integer bound 923071809041738653116257279481708761841220937020975 using the descending factorial formula for choose(240, 48).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3b2ddb13bfd08aa9311f735c94ca22828361dcd798a92a17d0a0e8afddabc87d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.230718090417386e+50
+}

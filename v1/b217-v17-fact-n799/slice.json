@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n799",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "49",
+  "value_display": "49",
+  "notes": "Legendre’s formula reduces the exact valuation of 799! to the two nonzero quotients floor(799/17)+floor(799/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a5fece10170b746394d78d884d497ae9cef3ed0cac9e4d8e4087f103a8ef07d1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 49.0
+}

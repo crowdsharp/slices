@@ -1,0 +1,17 @@
+{
+  "slug": "b179-birthday-survival-k15",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22260661357059825189048886571532288/29796146005797507000413918212890625",
+  "value_display": "0.74710",
+  "notes": "Exact no-collision product for 15 draws from 365 days. The finite product evaluates to the submitted rational by a certified recurrence, with no rounding. Lean 4.36.0 standard-axiom audit passed.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c381cf9e98352844dc1c704a85c3c9f08f52b7fc5ed67d9a26dbf5977db93d9f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7470986802363137
+}

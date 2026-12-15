@@ -2,10 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fin.Tuple.Basic
 
 open scoped Classical
 
@@ -48,7 +45,7 @@ theorem weighted_cassels {n : ℕ} {p q : ℝ}
   calc
     A*B*(4*p*q) ≤ (A+p*q*B)^2 := by nlinarith only [sq_nonneg (A-p*q*B)]
     _ ≤ ((p+q)*T)^2 := hsq
-    _ = (p+q)^2*T^2 := by ring
+    _ = (p+q)^2*T^2 := mul_pow _ _ _
 
 theorem target_bound : target_pred (81/32 : ℝ) := by
   refine ⟨by norm_num, ?_⟩

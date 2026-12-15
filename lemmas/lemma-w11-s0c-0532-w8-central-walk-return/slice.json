@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0532-w8-central-walk-return",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 54 to 52 lines (2314 to 2246 bytes). Refactors CrowdSharp record #6231 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7872f72a007a22e841bb3effaa56d1830762313d0d103cf7bc8c7c4ba271f37f",
+  "proof_sha256": "3a6df8a44079e86fb0f71d9b018c82bae7741687f5c122e9bc5f0947bedb5b8b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0142-dynamic-optimality-splay-trees",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 58 to 53 lines (2668 to 2525 bytes). Refactors CrowdSharp record #10156 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e43d58763a99672b1218ae80d9f4c23afb9701148efd04191348e6cc07c2dddf",
+  "proof_sha256": "14abdd70be9fd11bb0db195d79c82621d5038cb69ef6a40ec47ab2232981cfec",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

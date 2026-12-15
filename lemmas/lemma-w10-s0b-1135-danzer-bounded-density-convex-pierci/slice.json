@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1135-danzer-bounded-density-convex-pierci",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 62 lines (3070 to 3017 bytes). Refactors CrowdSharp record #5827 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6731c3777c70fac9598948fd32782d52fa8450d91477b0e569c24bf68eeb0081",
+  "proof_sha256": "b49f4ec530bf48ffb13778e139d654cb949324d372a327faa1a95a1d5d896646",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

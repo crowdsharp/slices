@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-turan-basis-dag-basis-prefix-square-card-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Chooses one representation of each n in the prefix and injects the prefix into the Cartesian square of its basis members by recovering n from the sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a4eafed36841bf1841e29e7b2dfb8f9f6149c197d5e0cae1fdc2514b63266bc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-trapezoidal-peano-n10-dag-weighted-second-difference-triangle-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Apply the finite triangle inequality and use the nonnegative kernel weight to transfer the pointwise second-difference cap.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aeff3c4a52a25e5ca47982c32407c1bda6474f6ab289bea23927651c001ac7de",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -4,9 +4,7 @@
    Toolchain: leanprover/lean4:v4.36.0 (--trust=0, zero sorry)
 -/
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
 
 open scoped Classical
 

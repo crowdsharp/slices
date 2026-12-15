@@ -1,9 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 
 open scoped Classical
 
@@ -23,10 +19,9 @@ namespace SharpBounds
 private theorem real_root_count (P : Polynomial ℝ) (S : Finset ℝ) (hP : P ≠ 0) :
     (S.filter (fun x : ℝ => Polynomial.eval x P = 0)).card ≤ P.natDegree := by
   classical
-  have hs : S.filter (fun x : ℝ => Polynomial.eval x P = 0) ⊆ P.roots.toFinset := by
-    intro x hx
-    exact Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hP).mpr (Finset.mem_filter.mp hx).2)
-  exact (Finset.card_le_card hs).trans ((Multiset.toFinset_card_le P.roots).trans P.card_roots')
+  refine (Finset.card_le_card ?_).trans ((Multiset.toFinset_card_le P.roots).trans P.card_roots')
+  intro x hx
+  exact Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hP).mpr (Finset.mem_filter.mp hx).2)
 
 private noncomputable def grid (n : ℕ) : Finset ℝ :=
   (Finset.range n).image (fun j : ℕ => (j : ℝ))
@@ -62,10 +57,8 @@ private theorem witnessPoly_roots_lower (n : ℕ) (hn : 9 ≤ n) :
 theorem target_bound : target_pred (9/19 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro P S hP hdeg hS
-  have hN := (real_root_count P S hP).trans hdeg
-  have hR : (((S.filter (fun x : ℝ => Polynomial.eval x P = 0)).card : ℕ) : ℝ) ≤ 9 := by exact_mod_cast hN
   calc
-    _ ≤ (9 : ℝ) := hR
+    _ ≤ (9 : ℝ) := by exact_mod_cast (real_root_count P S hP).trans hdeg
     _ = _ := by rw [hS]; norm_num
 
 theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (9/19 : ℝ) ≤ C := by
@@ -73,9 +66,8 @@ theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (9/19
   have hn := witnessPoly_roots_lower 19 (by norm_num)
   have hr : (9 : ℝ) ≤ (((grid 19).filter (fun x : ℝ => Polynomial.eval x witnessPoly = 0)).card : ℝ) :=
     by exact_mod_cast hn
-  rw [grid_card 19] at htest
-  norm_num only [Nat.cast_ofNat] at htest
-  linarith only [hr, htest]
+  apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 19)).2
+  simpa only [grid_card, Nat.cast_ofNat] using hr.trans htest
 end SharpBounds
 
 #print axioms SharpBounds.target_bound

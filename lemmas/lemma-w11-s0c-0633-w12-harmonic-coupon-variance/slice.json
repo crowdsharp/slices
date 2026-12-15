@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0633-w12-harmonic-coupon-variance",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 46 to 45 lines (1707 to 1651 bytes). Refactors CrowdSharp record #6209 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "38391a33463ca70473510351268c28918eda0e90405f4b91c19c69b7cecb034d",
+  "proof_sha256": "e6d62941861f0b6a76073a048be33bd5fadf951fdacbdd74f0b09156dd206a50",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

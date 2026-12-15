@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-dirichlet-midpoint-n6-dag-two-halves-energy-split-sum-identity-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Split the full finite sum into its two equal ranges, shifting the index of the second range by the midpoint.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ff7a7aa4d03f3cf01d41dd71cc981202eaddc037859dd35c760fb15fb0a95ea9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

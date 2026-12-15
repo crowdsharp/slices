@@ -1,17 +1,17 @@
 {
   "slug": "b119-binary-entropy-4-40",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "117/250",
-  "value_display": "117/250",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "23449779679464061062679/50000000000000000000000",
+  "value_display": "0.46899559358928122125358",
+  "notes": "Exact rational lower endpoint from ChubbyChaCha’s rational atanh-series donor with 36 terms and a geometric tail.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bb65c4136a0b7487f1a5d0b6360a57cf38b454b21c1aa70f7c8906ab36b49cd3",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "7c1544bba13a277c00630ade6db788d647f24050a5c50e7ba8955883e75cb27c",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.468
+  "value_float": 0.4689955935892812
 }

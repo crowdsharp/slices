@@ -1,0 +1,16 @@
+{
+  "slug": "mod-robin-lagarias-rh-dag-robin-prefix-shard10000",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2216 LOC",
+  "value_display": "2216 LOC (v4.36.0)",
+  "notes": "Certified every n from 5041 to 10000. A divisor-pair identity makes the exact sum a 101-step Nat computation. Small structural Boolean chunks check 100*sigma(n) <= 370*n except at 7560 and 9240, where they check <=381*n. Rational exponential bounds and the 40th Euler–Mascheroni lower approximant yield strict analytic bounds in both cases.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7655f74663a8f87f1be72d5c1d457a3e8e59d54b720bbf36499eeaf3b06db335",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

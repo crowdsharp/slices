@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-30-mean-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "29",
+  "value_display": "29",
+  "notes": "Uses x(30-x) >= 0 pointwise, then the unit mass and prescribed mean 1, to prove the exact Bhatia-Davis cap 29.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f38186ae4884cfc13099f76e737d36cec053aede4494e3dfa5a8dd8de085f261",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 29.0
+}

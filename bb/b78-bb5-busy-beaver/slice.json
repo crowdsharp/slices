@@ -1,17 +1,17 @@
 {
   "slug": "b78-bb5-busy-beaver",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "47176870",
   "value_display": "47176870",
-  "notes": "Verifies the Marxen–Buntrock machine directly with three symbolic tape sweeps and 15 macro transitions following Buro’s analysis. Source credits and trajectory: https://wiki.bbchallenge.org/wiki/5-state_busy_beaver_winner.",
+  "notes": "Simplified reusable proof from 556 to 554 lines (23773 to 23703 bytes). Refactors CrowdSharp record #47030 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a39a6e20bdc5aff9698ea5855b866fe075bf173d58fca8403d4f5d32345e7ab1",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "6b3d30bba059ee5157654c793a2cdbbf87f4a917c7a24f3fbd532f04c09ec1d5",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 47176870.0
 }

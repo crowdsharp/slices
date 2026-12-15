@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ko-rado-dag-katona-cyclic-window-at-most-k-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "83 LOC",
+  "value_display": "83 LOC (v4.36.0)",
+  "notes": "Fixes a qualifying window and maps all qualifying starts into k slots. A shared point forces each relative offset into one of two short intervals, and a collision between the intervals would force separation n−k, contradicting intersection.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d79bf299e4d0c60661ce35850f2b93049829997250f41f72b7898ef75ead54da",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

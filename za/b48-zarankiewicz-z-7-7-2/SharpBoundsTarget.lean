@@ -5,9 +5,7 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/za/b48-zarankiewicz-z-7-7-2/ (exclude .lake/) -/
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum
 
 namespace SharpBounds

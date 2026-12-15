@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dim6-mub-three-dag-seven-mubs-ceiling-dim6-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "62 LOC",
+  "value_display": "62 LOC (v4.36.0)",
+  "notes": "Uses five rank-one projector differences per basis. The overlaps in the locked spec give coordinate probes separating all forty differences, yielding forty linearly independent vectors in a 36-dimensional complex space.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0aadc3473a84fdb0ca520bb8b5a816ca8f6986b0a2d049affb1ed7d304938633",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

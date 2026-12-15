@@ -1,0 +1,17 @@
+{
+  "slug": "b403-beta1-alt-n25",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "77030060483083029083/96845140757687397075",
+  "value_display": "0.79539",
+  "notes": "The exact sum of the first 25 terms of the alternating Dirichlet beta series at 1 is 77030060483083029083/96845140757687397075. The Lean proof evaluates the finite sum by its one-term recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4b7a6c02254ac97f83ddf848b0823ae6ff1105a3e1097a2905d386df4e5c45eb",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7953941713587578
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0845-w16-turan-r10-asymp",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 56 to 54 lines (1759 to 1692 bytes). Refactors CrowdSharp record #7067 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5bef98ee22696133a43f38a9201938f48f88d11f3b55cf96a32b56a73249c26c",
+  "proof_sha256": "9ed8be82cca37678df7310b30e17f633949fce4232ed43e1b135b0029042e33c",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

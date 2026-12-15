@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chernoff-kl-tail-dag-binary-kl-quadratic-hoeffding-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "74 LOC",
+  "value_display": "74 LOC (v4.36.0)",
+  "notes": "Verified binary Pinsker on the locked interval by differentiating the KL deficit twice. Its second derivative is nonnegative by the square of 2 x minus 1, and both the deficit and its slope vanish at p.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a50408d68634b1381ffc35def00efe352fda9ae35d87ee86a115b68cdab6ea5a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

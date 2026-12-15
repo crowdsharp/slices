@@ -1,0 +1,17 @@
+{
+  "slug": "w10-diaz-metcalf-slopes-1-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Sums the pointwise product (v-1u)(3u-v) >= 0 to certify the exact Diaz-Metcalf constant 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a70b324d115205ac04177f6163ccbcf44fb312f55df85c1cec9195c6ccf5dca",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

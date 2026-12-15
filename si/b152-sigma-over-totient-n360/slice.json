@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n360",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "195/16",
+  "value_display": "12.1875 (195/16)",
+  "notes": "Lean verifies the exact ratio: sigma(360) = 1170 and phi(360) = 96, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e0f17dea531b8dd1a8a204344dc2bcf10f68424a89523972ddaf62dc5644a53d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.1875
+}

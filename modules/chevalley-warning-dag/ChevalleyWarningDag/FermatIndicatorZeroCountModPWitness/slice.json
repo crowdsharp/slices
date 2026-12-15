@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chevalley-warning-dag-fermat-indicator-zero-count-mod-p-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Uses Mathlib's Chevalley–Warning theorem, whose proof constructs the Fermat indicator polynomial. Identifies the subtype cardinality with the locked filtered count and converts divisibility to a zero remainder.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d698a2ed0e02c68a6c323f49d01e4adac61612072ea1144c49260131fbc56ece",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "w12-sbm-fiedler-poincare-a10-b10-g9-20",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/9",
   "value_display": "0.11111 (1/9)",
-  "notes": "Proved the locked predicate at 1/9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 91 to 75 lines (4531 to 3950 bytes). Refactors CrowdSharp record #57141 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "edd884fa887691ea97a5cda0c6e661d7221f64e0317a75699e42a610d60a8b32",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "9c1f2cf2d22d6abb8fb0f174976e0a12a3465b2afd7347d0a71ea2a02b199c49",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.1111111111111111
 }

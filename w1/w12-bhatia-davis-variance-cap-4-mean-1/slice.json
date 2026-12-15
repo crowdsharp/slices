@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-4-mean-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Uses x(4-x) >= 0 pointwise, then the unit mass and prescribed mean 1, to prove the exact Bhatia-Davis cap 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d40034c616a1732307c379e4264056f6d1205462239c103944fc408da066df86",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n6",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Lean verifies the exact ratio: sigma(6) = 12 and phi(6) = 2, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b8b5e66ad28381003cc8187e1e7de9aff8de88f4a0b84b0973279c82fb479db0",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

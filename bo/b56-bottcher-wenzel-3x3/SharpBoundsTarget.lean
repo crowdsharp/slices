@@ -1,14 +1,4 @@
-import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Adapted from @tmarkovich's proof in Left to Solve PR #141891,
 commit d46a992d99f866b7d786aeae58dfb8bbf5f7fcae.

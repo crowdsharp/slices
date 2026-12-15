@@ -1,0 +1,16 @@
+{
+  "slug": "lemma-ramanujan-partition-mod5-congruence",
+  "item_kind": "lemma",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "Meta ATLAS contributors",
+  "offsite_source": "https://github.com/facebookresearch/atlas-lean/tree/8e7cc22d71f59e1fee0171fb89e999c6a826e5f9",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Lemma Theorem (--trust=0)",
+  "notes": "Ported the ATLAS modulo-five proof and verified the exact Nat.Partition lock on Lean 4.36.0 with standard axioms. Includes the unbounded residue-zero consequence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fc11bdeb643c1643d4bd69de1c0f97abcfbf04fe40c0bd6aee80681857cf0b97",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
+}

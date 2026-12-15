@@ -1,0 +1,16 @@
+{
+  "slug": "mod-artin-primitive-roots-dag-safe-prime-three-check-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37 LOC",
+  "value_display": "37 LOC (v4.36.0)",
+  "notes": "At a safe prime p=2q+1, the order of the nonzero element divides 2q and hence is one of 1, 2, q, or 2q. The three given residues exclude the first three possibilities. The full order excludes every locked lower exponent.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "98969f56306f494a5d5ae0de26bd80d6f99772fe2c20034b71b8264b9b1d4c46",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

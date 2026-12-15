@@ -1,3 +1,10 @@
+/- CrowdSharp Record #27026 | b49-packing-d24-density-lower = 0.00193 (385914861/200000000000) (exact: 385914861/200000000000)
+   Contributor: ChubbyChaCha (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/pa/b49-packing-d24-density-lower
+   SHA-256: 2ff2c1ada6123db979609d77949ab985d943d6e3cb6e8358ac08727b6acdbada
+-/
+
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -34,526 +41,159 @@ private def J : Matrix (Fin 24) (Fin 24) ℤ := Matrix.of ![![4, 2, 2, 2, 2, 2, 
 
 private def T : Matrix (Fin 24) (Fin 24) ℤ := Matrix.of ![![4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 0, 0, 0, 2, 2, 2, 0, 2, 0, -3], ![0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 0, 0, 1, 2, 2, 1, 1, 1, -1], ![0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, 2, 2, 1, 1, 1, 0, -1], ![0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 0, 2, 0, -1], ![0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, -1], ![0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 2, 1, 1, 0, -1], ![0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 1, 2, 1, 0, 1, 2, 1, 1, 1, 2, 0, -1], ![0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 2, 2, 1, 0, 2, 1, -1], ![0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 1, 1, 2, 1, 1, 0, 2, 1, -1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1, 0, 1, 1, 1, 2, 0, 2, 1, -1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 1, 0, 1, 0, 1, 2, 2, 1, 2, 1, -1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 0, 0, 1, 2, 2, 1, 1, 1, 1, -1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 2, 2, 2, 2, 2], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 2, 2, 2, 1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 2], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2], ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]]
 
-private def tab : Fin 3 → Fin 16 → Fin 24 → ℤ := ![![![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]], ![![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], ![1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], ![1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], ![1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], ![1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], ![0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0], ![0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0], ![1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], ![1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], ![0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0], ![0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0], ![0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], ![0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0], ![1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], ![1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]], ![![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], ![1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], ![1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0], ![0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], ![0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0], ![1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0], ![1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0], ![1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], ![1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1], ![0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1], ![0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1], ![1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1], ![1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1], ![0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1], ![0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1]]]
+private def bits0 : ℕ → ℕ
+  | 1 => 7973
+  | 2 => 8559
+  | 3 => 15946
+  | 4 => 17118
+  | 5 => 24059
+  | 6 => 25521
+  | 7 => 31892
+  | 8 => 34236
+  | 9 => 39577
+  | 10 => 42195
+  | 11 => 48118
+  | 12 => 51042
+  | 13 => 55367
+  | 14 => 58893
+  | 15 => 63784
+  | _ => 0
+private def bits1 : ℕ → ℕ
+  | 1 => 68472
+  | 2 => 133589
+  | 3 => 197293
+  | 4 => 265359
+  | 5 => 329719
+  | 6 => 394586
+  | 7 => 462370
+  | 8 => 525883
+  | 9 => 593219
+  | 10 => 659438
+  | 11 => 722070
+  | 12 => 789172
+  | 13 => 852428
+  | 14 => 918369
+  | 15 => 985113
+  | _ => 0
+private def bits2 : ℕ → ℕ
+  | 1 => 1051766
+  | 2 => 2099145
+  | 3 => 3148735
+  | 4 => 4198290
+  | 5 => 5243876
+  | 6 => 6293595
+  | 7 => 7341101
+  | 8 => 16777215
+  | 9 => 15725449
+  | 10 => 14678070
+  | 11 => 13628480
+  | 12 => 12578925
+  | 13 => 11533339
+  | 14 => 10483620
+  | 15 => 9436114
+  | _ => 0
+
+private def chunkMask : ℕ → ℕ → ℕ
+  | 0 => bits0
+  | 1 => bits1
+  | _ => bits2
+
+private def tab (g : Fin 3) (m : Fin 16) (k : Fin 24) : ℤ :=
+  (((chunkMask g.val m.val).testBit k.val).toNat : ℤ)
 private def idx (g : Fin 3) (l : Fin 4) : Fin 24 := ⟨12+4*g.val+l.val, by omega⟩
 private def bit (m : Fin 16) (l : Fin 4) : ℤ := ((m.val / 2^l.val % 2 : ℕ) : ℤ)
 private def par (a b c : Fin 16) (k : Fin 24) := (tab 0 a k + tab 1 b k + tab 2 c k)%2
 private def wt (a b c : Fin 16) := ∑ k, par a b c k
 
-private theorem weight_0_0 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 0 c := by decide
-private theorem weight_0_1 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 1 c := by decide
-private theorem weight_0_2 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 2 c := by decide
-private theorem weight_0_3 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 3 c := by decide
-private theorem weight_0_4 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 4 c := by decide
-private theorem weight_0_5 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 5 c := by decide
-private theorem weight_0_6 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 6 c := by decide
-private theorem weight_0_7 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 7 c := by decide
-private theorem weight_0_8 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 8 c := by decide
-private theorem weight_0_9 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 9 c := by decide
-private theorem weight_0_10 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 10 c := by decide
-private theorem weight_0_11 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 11 c := by decide
-private theorem weight_0_12 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 12 c := by decide
-private theorem weight_0_13 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 13 c := by decide
-private theorem weight_0_14 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 14 c := by decide
-private theorem weight_0_15 : ∀ c : Fin 16, (0 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 0 15 c := by decide
-private theorem weight_1_0 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 0 c := by decide
-private theorem weight_1_1 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 1 c := by decide
-private theorem weight_1_2 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 2 c := by decide
-private theorem weight_1_3 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 3 c := by decide
-private theorem weight_1_4 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 4 c := by decide
-private theorem weight_1_5 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 5 c := by decide
-private theorem weight_1_6 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 6 c := by decide
-private theorem weight_1_7 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 7 c := by decide
-private theorem weight_1_8 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 8 c := by decide
-private theorem weight_1_9 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 9 c := by decide
-private theorem weight_1_10 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 10 c := by decide
-private theorem weight_1_11 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 11 c := by decide
-private theorem weight_1_12 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 12 c := by decide
-private theorem weight_1_13 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 13 c := by decide
-private theorem weight_1_14 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 14 c := by decide
-private theorem weight_1_15 : ∀ c : Fin 16, (1 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 1 15 c := by decide
-private theorem weight_2_0 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 0 c := by decide
-private theorem weight_2_1 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 1 c := by decide
-private theorem weight_2_2 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 2 c := by decide
-private theorem weight_2_3 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 3 c := by decide
-private theorem weight_2_4 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 4 c := by decide
-private theorem weight_2_5 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 5 c := by decide
-private theorem weight_2_6 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 6 c := by decide
-private theorem weight_2_7 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 7 c := by decide
-private theorem weight_2_8 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 8 c := by decide
-private theorem weight_2_9 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 9 c := by decide
-private theorem weight_2_10 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 10 c := by decide
-private theorem weight_2_11 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 11 c := by decide
-private theorem weight_2_12 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 12 c := by decide
-private theorem weight_2_13 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 13 c := by decide
-private theorem weight_2_14 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 14 c := by decide
-private theorem weight_2_15 : ∀ c : Fin 16, (2 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 2 15 c := by decide
-private theorem weight_3_0 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 0 c := by decide
-private theorem weight_3_1 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 1 c := by decide
-private theorem weight_3_2 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 2 c := by decide
-private theorem weight_3_3 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 3 c := by decide
-private theorem weight_3_4 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 4 c := by decide
-private theorem weight_3_5 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 5 c := by decide
-private theorem weight_3_6 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 6 c := by decide
-private theorem weight_3_7 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 7 c := by decide
-private theorem weight_3_8 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 8 c := by decide
-private theorem weight_3_9 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 9 c := by decide
-private theorem weight_3_10 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 10 c := by decide
-private theorem weight_3_11 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 11 c := by decide
-private theorem weight_3_12 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 12 c := by decide
-private theorem weight_3_13 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 13 c := by decide
-private theorem weight_3_14 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 14 c := by decide
-private theorem weight_3_15 : ∀ c : Fin 16, (3 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 3 15 c := by decide
-private theorem weight_4_0 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 0 c := by decide
-private theorem weight_4_1 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 1 c := by decide
-private theorem weight_4_2 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 2 c := by decide
-private theorem weight_4_3 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 3 c := by decide
-private theorem weight_4_4 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 4 c := by decide
-private theorem weight_4_5 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 5 c := by decide
-private theorem weight_4_6 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 6 c := by decide
-private theorem weight_4_7 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 7 c := by decide
-private theorem weight_4_8 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 8 c := by decide
-private theorem weight_4_9 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 9 c := by decide
-private theorem weight_4_10 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 10 c := by decide
-private theorem weight_4_11 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 11 c := by decide
-private theorem weight_4_12 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 12 c := by decide
-private theorem weight_4_13 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 13 c := by decide
-private theorem weight_4_14 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 14 c := by decide
-private theorem weight_4_15 : ∀ c : Fin 16, (4 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 4 15 c := by decide
-private theorem weight_5_0 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 0 c := by decide
-private theorem weight_5_1 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 1 c := by decide
-private theorem weight_5_2 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 2 c := by decide
-private theorem weight_5_3 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 3 c := by decide
-private theorem weight_5_4 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 4 c := by decide
-private theorem weight_5_5 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 5 c := by decide
-private theorem weight_5_6 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 6 c := by decide
-private theorem weight_5_7 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 7 c := by decide
-private theorem weight_5_8 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 8 c := by decide
-private theorem weight_5_9 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 9 c := by decide
-private theorem weight_5_10 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 10 c := by decide
-private theorem weight_5_11 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 11 c := by decide
-private theorem weight_5_12 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 12 c := by decide
-private theorem weight_5_13 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 13 c := by decide
-private theorem weight_5_14 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 14 c := by decide
-private theorem weight_5_15 : ∀ c : Fin 16, (5 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 5 15 c := by decide
-private theorem weight_6_0 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 0 c := by decide
-private theorem weight_6_1 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 1 c := by decide
-private theorem weight_6_2 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 2 c := by decide
-private theorem weight_6_3 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 3 c := by decide
-private theorem weight_6_4 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 4 c := by decide
-private theorem weight_6_5 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 5 c := by decide
-private theorem weight_6_6 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 6 c := by decide
-private theorem weight_6_7 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 7 c := by decide
-private theorem weight_6_8 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 8 c := by decide
-private theorem weight_6_9 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 9 c := by decide
-private theorem weight_6_10 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 10 c := by decide
-private theorem weight_6_11 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 11 c := by decide
-private theorem weight_6_12 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 12 c := by decide
-private theorem weight_6_13 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 13 c := by decide
-private theorem weight_6_14 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 14 c := by decide
-private theorem weight_6_15 : ∀ c : Fin 16, (6 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 6 15 c := by decide
-private theorem weight_7_0 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 0 c := by decide
-private theorem weight_7_1 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 1 c := by decide
-private theorem weight_7_2 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 2 c := by decide
-private theorem weight_7_3 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 3 c := by decide
-private theorem weight_7_4 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 4 c := by decide
-private theorem weight_7_5 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 5 c := by decide
-private theorem weight_7_6 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 6 c := by decide
-private theorem weight_7_7 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 7 c := by decide
-private theorem weight_7_8 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 8 c := by decide
-private theorem weight_7_9 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 9 c := by decide
-private theorem weight_7_10 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 10 c := by decide
-private theorem weight_7_11 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 11 c := by decide
-private theorem weight_7_12 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 12 c := by decide
-private theorem weight_7_13 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 13 c := by decide
-private theorem weight_7_14 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 14 c := by decide
-private theorem weight_7_15 : ∀ c : Fin 16, (7 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 7 15 c := by decide
-private theorem weight_8_0 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 0 c := by decide
-private theorem weight_8_1 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 1 c := by decide
-private theorem weight_8_2 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 2 c := by decide
-private theorem weight_8_3 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 3 c := by decide
-private theorem weight_8_4 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 4 c := by decide
-private theorem weight_8_5 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 5 c := by decide
-private theorem weight_8_6 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 6 c := by decide
-private theorem weight_8_7 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 7 c := by decide
-private theorem weight_8_8 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 8 c := by decide
-private theorem weight_8_9 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 9 c := by decide
-private theorem weight_8_10 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 10 c := by decide
-private theorem weight_8_11 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 11 c := by decide
-private theorem weight_8_12 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 12 c := by decide
-private theorem weight_8_13 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 13 c := by decide
-private theorem weight_8_14 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 14 c := by decide
-private theorem weight_8_15 : ∀ c : Fin 16, (8 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 8 15 c := by decide
-private theorem weight_9_0 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 0 c := by decide
-private theorem weight_9_1 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 1 c := by decide
-private theorem weight_9_2 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 2 c := by decide
-private theorem weight_9_3 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 3 c := by decide
-private theorem weight_9_4 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 4 c := by decide
-private theorem weight_9_5 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 5 c := by decide
-private theorem weight_9_6 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 6 c := by decide
-private theorem weight_9_7 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 7 c := by decide
-private theorem weight_9_8 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 8 c := by decide
-private theorem weight_9_9 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 9 c := by decide
-private theorem weight_9_10 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 10 c := by decide
-private theorem weight_9_11 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 11 c := by decide
-private theorem weight_9_12 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 12 c := by decide
-private theorem weight_9_13 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 13 c := by decide
-private theorem weight_9_14 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 14 c := by decide
-private theorem weight_9_15 : ∀ c : Fin 16, (9 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 9 15 c := by decide
-private theorem weight_10_0 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 0 c := by decide
-private theorem weight_10_1 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 1 c := by decide
-private theorem weight_10_2 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 2 c := by decide
-private theorem weight_10_3 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 3 c := by decide
-private theorem weight_10_4 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 4 c := by decide
-private theorem weight_10_5 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 5 c := by decide
-private theorem weight_10_6 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 6 c := by decide
-private theorem weight_10_7 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 7 c := by decide
-private theorem weight_10_8 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 8 c := by decide
-private theorem weight_10_9 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 9 c := by decide
-private theorem weight_10_10 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 10 c := by decide
-private theorem weight_10_11 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 11 c := by decide
-private theorem weight_10_12 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 12 c := by decide
-private theorem weight_10_13 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 13 c := by decide
-private theorem weight_10_14 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 14 c := by decide
-private theorem weight_10_15 : ∀ c : Fin 16, (10 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 10 15 c := by decide
-private theorem weight_11_0 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 0 c := by decide
-private theorem weight_11_1 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 1 c := by decide
-private theorem weight_11_2 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 2 c := by decide
-private theorem weight_11_3 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 3 c := by decide
-private theorem weight_11_4 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 4 c := by decide
-private theorem weight_11_5 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 5 c := by decide
-private theorem weight_11_6 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 6 c := by decide
-private theorem weight_11_7 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 7 c := by decide
-private theorem weight_11_8 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 8 c := by decide
-private theorem weight_11_9 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 9 c := by decide
-private theorem weight_11_10 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 10 c := by decide
-private theorem weight_11_11 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 11 c := by decide
-private theorem weight_11_12 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 12 c := by decide
-private theorem weight_11_13 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 13 c := by decide
-private theorem weight_11_14 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 14 c := by decide
-private theorem weight_11_15 : ∀ c : Fin 16, (11 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 11 15 c := by decide
-private theorem weight_12_0 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 0 c := by decide
-private theorem weight_12_1 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 1 c := by decide
-private theorem weight_12_2 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 2 c := by decide
-private theorem weight_12_3 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 3 c := by decide
-private theorem weight_12_4 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 4 c := by decide
-private theorem weight_12_5 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 5 c := by decide
-private theorem weight_12_6 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 6 c := by decide
-private theorem weight_12_7 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 7 c := by decide
-private theorem weight_12_8 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 8 c := by decide
-private theorem weight_12_9 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 9 c := by decide
-private theorem weight_12_10 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 10 c := by decide
-private theorem weight_12_11 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 11 c := by decide
-private theorem weight_12_12 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 12 c := by decide
-private theorem weight_12_13 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 13 c := by decide
-private theorem weight_12_14 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 14 c := by decide
-private theorem weight_12_15 : ∀ c : Fin 16, (12 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 12 15 c := by decide
-private theorem weight_13_0 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 0 c := by decide
-private theorem weight_13_1 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 1 c := by decide
-private theorem weight_13_2 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 2 c := by decide
-private theorem weight_13_3 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 3 c := by decide
-private theorem weight_13_4 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 4 c := by decide
-private theorem weight_13_5 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 5 c := by decide
-private theorem weight_13_6 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 6 c := by decide
-private theorem weight_13_7 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 7 c := by decide
-private theorem weight_13_8 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 8 c := by decide
-private theorem weight_13_9 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 9 c := by decide
-private theorem weight_13_10 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 10 c := by decide
-private theorem weight_13_11 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 11 c := by decide
-private theorem weight_13_12 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 12 c := by decide
-private theorem weight_13_13 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 13 c := by decide
-private theorem weight_13_14 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 14 c := by decide
-private theorem weight_13_15 : ∀ c : Fin 16, (13 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 13 15 c := by decide
-private theorem weight_14_0 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 0 c := by decide
-private theorem weight_14_1 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 1 c := by decide
-private theorem weight_14_2 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 2 c := by decide
-private theorem weight_14_3 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 3 c := by decide
-private theorem weight_14_4 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 4 c := by decide
-private theorem weight_14_5 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 5 c := by decide
-private theorem weight_14_6 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 6 c := by decide
-private theorem weight_14_7 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 7 c := by decide
-private theorem weight_14_8 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 8 c := by decide
-private theorem weight_14_9 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 9 c := by decide
-private theorem weight_14_10 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 10 c := by decide
-private theorem weight_14_11 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 11 c := by decide
-private theorem weight_14_12 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 12 c := by decide
-private theorem weight_14_13 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 13 c := by decide
-private theorem weight_14_14 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 14 c := by decide
-private theorem weight_14_15 : ∀ c : Fin 16, (14 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 14 15 c := by decide
-private theorem weight_15_0 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (0:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 0 c := by decide
-private theorem weight_15_1 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (1:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 1 c := by decide
-private theorem weight_15_2 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (2:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 2 c := by decide
-private theorem weight_15_3 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (3:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 3 c := by decide
-private theorem weight_15_4 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (4:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 4 c := by decide
-private theorem weight_15_5 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (5:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 5 c := by decide
-private theorem weight_15_6 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (6:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 6 c := by decide
-private theorem weight_15_7 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (7:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 7 c := by decide
-private theorem weight_15_8 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (8:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 8 c := by decide
-private theorem weight_15_9 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (9:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 9 c := by decide
-private theorem weight_15_10 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (10:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 10 c := by decide
-private theorem weight_15_11 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (11:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 11 c := by decide
-private theorem weight_15_12 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (12:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 12 c := by decide
-private theorem weight_15_13 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (13:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 13 c := by decide
-private theorem weight_15_14 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (14:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 14 c := by decide
-private theorem weight_15_15 : ∀ c : Fin 16, (15 : Fin 16) = 0 ∧ (15:Fin 16) = 0 ∧ c = 0 ∨ 8 ≤ wt 15 15 c := by decide
+
+private def word (a b c : ℕ) := bits0 a ^^^ bits1 b ^^^ bits2 c
+private def count (v : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => count v n + (v.testBit n).toNat
+
+private theorem count_eq (v k : ℕ) :
+    ∑ i ∈ Finset.range k, ((v.testBit i).toNat : ℤ) = (count v k : ℤ) := by
+  induction k with
+  | zero => simp [count]
+  | succ k ih => rw [Finset.sum_range_succ,ih,count,Nat.cast_add]
+
+private theorem parity_bit (u v w : Bool) :
+    ((u.toNat : ℤ) + v.toNat + w.toNat) % 2 = ((u ^^ v ^^ w).toNat : ℤ) := by
+  cases u <;> cases v <;> cases w <;> decide
+
+private theorem wt_count (a b c : Fin 16) :
+    wt a b c = (count (word a.val b.val c.val) 24 : ℤ) := by
+  have coord (k : Fin 24) : par a b c k = (((word a.val b.val c.val).testBit k.val).toNat : ℤ) := by
+    unfold word par tab
+    rw [Nat.testBit_xor,Nat.testBit_xor]
+    exact parity_bit _ _ _
+  unfold wt
+  simp_rw [coord]
+  exact (Fin.sum_univ_eq_sum_range (fun k => (((word a.val b.val c.val).testBit k).toNat : ℤ)) 24).trans (count_eq _ _)
+
+private def every (f : ℕ → Bool) : ℕ → Bool
+  | 0 => true
+  | n+1 => every f n && f n
+
+private theorem every_at {f : ℕ → Bool} {n : ℕ} (h : every f n = true) (k : ℕ) (hk : k < n) :
+    f k = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    change (every f n && f n) = true at h
+    have both := Bool.and_eq_true_iff.mp h
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk) with v|v
+    · exact ih both.1 v
+    · simpa only [v] using both.2
+
+
+private def ok (a b c : ℕ) : Bool :=
+  decide (a=0 ∧ b=0 ∧ c=0 ∨ 8 ≤ count (word a b c) 24)
+private def rowOK (a : ℕ) := every (fun b => every (ok a b) 16) 16
+private theorem row0 : rowOK 0 = true := rfl
+private theorem row1 : rowOK 1 = true := rfl
+private theorem row2 : rowOK 2 = true := rfl
+private theorem row3 : rowOK 3 = true := rfl
+private theorem row4 : rowOK 4 = true := rfl
+private theorem row5 : rowOK 5 = true := rfl
+private theorem row6 : rowOK 6 = true := rfl
+private theorem row7 : rowOK 7 = true := rfl
+private theorem row8 : rowOK 8 = true := rfl
+private theorem row9 : rowOK 9 = true := rfl
+private theorem row10 : rowOK 10 = true := rfl
+private theorem row11 : rowOK 11 = true := rfl
+private theorem row12 : rowOK 12 = true := rfl
+private theorem row13 : rowOK 13 = true := rfl
+private theorem row14 : rowOK 14 = true := rfl
+private theorem row15 : rowOK 15 = true := rfl
+
 private theorem weight (a b c : Fin 16) : a=0 ∧ b=0 ∧ c=0 ∨ 8 ≤ wt a b c := by
-  fin_cases a <;> fin_cases b
-  · exact weight_0_0 c
-  · exact weight_0_1 c
-  · exact weight_0_2 c
-  · exact weight_0_3 c
-  · exact weight_0_4 c
-  · exact weight_0_5 c
-  · exact weight_0_6 c
-  · exact weight_0_7 c
-  · exact weight_0_8 c
-  · exact weight_0_9 c
-  · exact weight_0_10 c
-  · exact weight_0_11 c
-  · exact weight_0_12 c
-  · exact weight_0_13 c
-  · exact weight_0_14 c
-  · exact weight_0_15 c
-  · exact weight_1_0 c
-  · exact weight_1_1 c
-  · exact weight_1_2 c
-  · exact weight_1_3 c
-  · exact weight_1_4 c
-  · exact weight_1_5 c
-  · exact weight_1_6 c
-  · exact weight_1_7 c
-  · exact weight_1_8 c
-  · exact weight_1_9 c
-  · exact weight_1_10 c
-  · exact weight_1_11 c
-  · exact weight_1_12 c
-  · exact weight_1_13 c
-  · exact weight_1_14 c
-  · exact weight_1_15 c
-  · exact weight_2_0 c
-  · exact weight_2_1 c
-  · exact weight_2_2 c
-  · exact weight_2_3 c
-  · exact weight_2_4 c
-  · exact weight_2_5 c
-  · exact weight_2_6 c
-  · exact weight_2_7 c
-  · exact weight_2_8 c
-  · exact weight_2_9 c
-  · exact weight_2_10 c
-  · exact weight_2_11 c
-  · exact weight_2_12 c
-  · exact weight_2_13 c
-  · exact weight_2_14 c
-  · exact weight_2_15 c
-  · exact weight_3_0 c
-  · exact weight_3_1 c
-  · exact weight_3_2 c
-  · exact weight_3_3 c
-  · exact weight_3_4 c
-  · exact weight_3_5 c
-  · exact weight_3_6 c
-  · exact weight_3_7 c
-  · exact weight_3_8 c
-  · exact weight_3_9 c
-  · exact weight_3_10 c
-  · exact weight_3_11 c
-  · exact weight_3_12 c
-  · exact weight_3_13 c
-  · exact weight_3_14 c
-  · exact weight_3_15 c
-  · exact weight_4_0 c
-  · exact weight_4_1 c
-  · exact weight_4_2 c
-  · exact weight_4_3 c
-  · exact weight_4_4 c
-  · exact weight_4_5 c
-  · exact weight_4_6 c
-  · exact weight_4_7 c
-  · exact weight_4_8 c
-  · exact weight_4_9 c
-  · exact weight_4_10 c
-  · exact weight_4_11 c
-  · exact weight_4_12 c
-  · exact weight_4_13 c
-  · exact weight_4_14 c
-  · exact weight_4_15 c
-  · exact weight_5_0 c
-  · exact weight_5_1 c
-  · exact weight_5_2 c
-  · exact weight_5_3 c
-  · exact weight_5_4 c
-  · exact weight_5_5 c
-  · exact weight_5_6 c
-  · exact weight_5_7 c
-  · exact weight_5_8 c
-  · exact weight_5_9 c
-  · exact weight_5_10 c
-  · exact weight_5_11 c
-  · exact weight_5_12 c
-  · exact weight_5_13 c
-  · exact weight_5_14 c
-  · exact weight_5_15 c
-  · exact weight_6_0 c
-  · exact weight_6_1 c
-  · exact weight_6_2 c
-  · exact weight_6_3 c
-  · exact weight_6_4 c
-  · exact weight_6_5 c
-  · exact weight_6_6 c
-  · exact weight_6_7 c
-  · exact weight_6_8 c
-  · exact weight_6_9 c
-  · exact weight_6_10 c
-  · exact weight_6_11 c
-  · exact weight_6_12 c
-  · exact weight_6_13 c
-  · exact weight_6_14 c
-  · exact weight_6_15 c
-  · exact weight_7_0 c
-  · exact weight_7_1 c
-  · exact weight_7_2 c
-  · exact weight_7_3 c
-  · exact weight_7_4 c
-  · exact weight_7_5 c
-  · exact weight_7_6 c
-  · exact weight_7_7 c
-  · exact weight_7_8 c
-  · exact weight_7_9 c
-  · exact weight_7_10 c
-  · exact weight_7_11 c
-  · exact weight_7_12 c
-  · exact weight_7_13 c
-  · exact weight_7_14 c
-  · exact weight_7_15 c
-  · exact weight_8_0 c
-  · exact weight_8_1 c
-  · exact weight_8_2 c
-  · exact weight_8_3 c
-  · exact weight_8_4 c
-  · exact weight_8_5 c
-  · exact weight_8_6 c
-  · exact weight_8_7 c
-  · exact weight_8_8 c
-  · exact weight_8_9 c
-  · exact weight_8_10 c
-  · exact weight_8_11 c
-  · exact weight_8_12 c
-  · exact weight_8_13 c
-  · exact weight_8_14 c
-  · exact weight_8_15 c
-  · exact weight_9_0 c
-  · exact weight_9_1 c
-  · exact weight_9_2 c
-  · exact weight_9_3 c
-  · exact weight_9_4 c
-  · exact weight_9_5 c
-  · exact weight_9_6 c
-  · exact weight_9_7 c
-  · exact weight_9_8 c
-  · exact weight_9_9 c
-  · exact weight_9_10 c
-  · exact weight_9_11 c
-  · exact weight_9_12 c
-  · exact weight_9_13 c
-  · exact weight_9_14 c
-  · exact weight_9_15 c
-  · exact weight_10_0 c
-  · exact weight_10_1 c
-  · exact weight_10_2 c
-  · exact weight_10_3 c
-  · exact weight_10_4 c
-  · exact weight_10_5 c
-  · exact weight_10_6 c
-  · exact weight_10_7 c
-  · exact weight_10_8 c
-  · exact weight_10_9 c
-  · exact weight_10_10 c
-  · exact weight_10_11 c
-  · exact weight_10_12 c
-  · exact weight_10_13 c
-  · exact weight_10_14 c
-  · exact weight_10_15 c
-  · exact weight_11_0 c
-  · exact weight_11_1 c
-  · exact weight_11_2 c
-  · exact weight_11_3 c
-  · exact weight_11_4 c
-  · exact weight_11_5 c
-  · exact weight_11_6 c
-  · exact weight_11_7 c
-  · exact weight_11_8 c
-  · exact weight_11_9 c
-  · exact weight_11_10 c
-  · exact weight_11_11 c
-  · exact weight_11_12 c
-  · exact weight_11_13 c
-  · exact weight_11_14 c
-  · exact weight_11_15 c
-  · exact weight_12_0 c
-  · exact weight_12_1 c
-  · exact weight_12_2 c
-  · exact weight_12_3 c
-  · exact weight_12_4 c
-  · exact weight_12_5 c
-  · exact weight_12_6 c
-  · exact weight_12_7 c
-  · exact weight_12_8 c
-  · exact weight_12_9 c
-  · exact weight_12_10 c
-  · exact weight_12_11 c
-  · exact weight_12_12 c
-  · exact weight_12_13 c
-  · exact weight_12_14 c
-  · exact weight_12_15 c
-  · exact weight_13_0 c
-  · exact weight_13_1 c
-  · exact weight_13_2 c
-  · exact weight_13_3 c
-  · exact weight_13_4 c
-  · exact weight_13_5 c
-  · exact weight_13_6 c
-  · exact weight_13_7 c
-  · exact weight_13_8 c
-  · exact weight_13_9 c
-  · exact weight_13_10 c
-  · exact weight_13_11 c
-  · exact weight_13_12 c
-  · exact weight_13_13 c
-  · exact weight_13_14 c
-  · exact weight_13_15 c
-  · exact weight_14_0 c
-  · exact weight_14_1 c
-  · exact weight_14_2 c
-  · exact weight_14_3 c
-  · exact weight_14_4 c
-  · exact weight_14_5 c
-  · exact weight_14_6 c
-  · exact weight_14_7 c
-  · exact weight_14_8 c
-  · exact weight_14_9 c
-  · exact weight_14_10 c
-  · exact weight_14_11 c
-  · exact weight_14_12 c
-  · exact weight_14_13 c
-  · exact weight_14_14 c
-  · exact weight_14_15 c
-  · exact weight_15_0 c
-  · exact weight_15_1 c
-  · exact weight_15_2 c
-  · exact weight_15_3 c
-  · exact weight_15_4 c
-  · exact weight_15_5 c
-  · exact weight_15_6 c
-  · exact weight_15_7 c
-  · exact weight_15_8 c
-  · exact weight_15_9 c
-  · exact weight_15_10 c
-  · exact weight_15_11 c
-  · exact weight_15_12 c
-  · exact weight_15_13 c
-  · exact weight_15_14 c
-  · exact weight_15_15 c
+  have ha : rowOK a.val = true := by
+    fin_cases a
+    · exact row0
+    · exact row1
+    · exact row2
+    · exact row3
+    · exact row4
+    · exact row5
+    · exact row6
+    · exact row7
+    · exact row8
+    · exact row9
+    · exact row10
+    · exact row11
+    · exact row12
+    · exact row13
+    · exact row14
+    · exact row15
+  have hb := every_at (f:=fun b => every (ok a.val b) 16) ha b.val b.isLt
+  have hc := every_at hb c.val c.isLt
+  unfold ok at hc
+  rcases of_decide_eq_true hc with ⟨ea,eb,ec⟩|h
+  · exact Or.inl ⟨Fin.ext ea,Fin.ext eb,Fin.ext ec⟩
+  · right
+    rw [wt_count]
+    exact_mod_cast h
 
 private theorem pack (f : Fin 4 → ℤ) : ∃ m : Fin 16, ∀ l, bit m l = f l % 2 := by
   let u (l : Fin 4) := (f l % 2).toNat
@@ -592,7 +232,7 @@ private theorem repr (x : Fin 24 → ℤ) : ∃ a b c : Fin 16, ∀ k, (J.mulVec
   simpa only [decomp,par,Int.ModEq,zero_add] using h
 
 private theorem detH : H.det = 68719476736 := by
-  have tri (i j : Fin 24) : i ≤ j ∨ H i j=0 := by fin_cases i <;> fin_cases j <;> decide
+  have tri (i j : Fin 24) : i ≤ j ∨ H i j=0 := by first | (revert j; fin_cases i <;> decide) | (fin_cases i <;> fin_cases j <;> decide)
   rw [Matrix.det_of_isUpperTriangular (show H.IsUpperTriangular from fun i j h => (tri i j).resolve_left (not_le.mpr h))]
   decide
 
@@ -628,9 +268,9 @@ private theorem minH (z : Fin 24 → ℤ) (hz : z ≠ 0) : (32 : ℤ) ≤ ∑ k,
   let t := z 23
   have wd : w ≠ 0 := fun e => hz (H.mulVec_injective_of_det_ne_zero (by rw [detH]; decide) (e.trans H.mulVec_zero.symm))
   have coeff (k j : Fin 24) : H k j = (if j=23 then 1 else 2)*J k j := by
-    fin_cases k <;> fin_cases j <;> decide
+    first | (revert j; fin_cases k <;> decide) | (fin_cases k <;> fin_cases j <;> decide)
   have oddcoeff (k j : Fin 24) : H k j % 2 = (if j=23 then 1 else 0) := by
-    fin_cases k <;> fin_cases j <;> decide
+    first | (revert j; fin_cases k <;> decide) | (fin_cases k <;> fin_cases j <;> decide)
   have wmod (k : Fin 24) : w k ≡ t [ZMOD 2] := by
     have h : ∑ j, H k j * z j ≡ ∑ j : Fin 24, (if j=23 then 1 else 0)*z j [ZMOD 2] := by
       apply Int.ModEq.sum
@@ -732,12 +372,12 @@ private theorem leech : ∃ B : Matrix (Fin 24) (Fin 24) ℝ, B.det = 6871947673
     simp_rw [rows]
     exact_mod_cast minH z hz
 
-theorem target_bound : target_pred (385914861/200000000000) := by
+theorem target_bound : target_pred (12059839433774519/6250000000000000000) := by
   obtain ⟨B,d,h⟩ := leech
   have r2 := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 8)
   refine ⟨B,Real.sqrt 8,by positivity,by rw [d]; norm_num,?_,?_⟩
-  · have hp : (3141592653/1000000000:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
-    have q := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3141592653/1000000000) hp 12
+  · have hp : (3.14159265358979323846:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
+    have q := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3.14159265358979323846) hp 12
     rw [d,abs_of_pos (by norm_num),show 24=2*12 by decide,pow_mul,r2]
     linarith only [q]
   · intro z hz

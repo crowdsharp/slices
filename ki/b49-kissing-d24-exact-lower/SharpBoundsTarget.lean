@@ -1,17 +1,7 @@
-import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.Ring.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
 set_option maxHeartbeats 400000
@@ -167,389 +157,330 @@ private theorem bit_xor (a b : ℕ) (i : Fin 24) :
   cases ha : (golay a).testBit i.val <;> cases hb : (golay b).testBit i.val <;>
     simp only [bit,h,ha,hb] <;> decide
 
-set_option maxRecDepth 8192 in
+section GolayWeightChecks
+set_option maxRecDepth 8192
+
 private theorem verify_weights_0 (j : Fin 64) :
     weight (0*64+j.val) % 4=0 ∧ (0*64+j.val ≠ 0 → 8 ≤ weight (0*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_1 (j : Fin 64) :
     weight (1*64+j.val) % 4=0 ∧ (1*64+j.val ≠ 0 → 8 ≤ weight (1*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_2 (j : Fin 64) :
     weight (2*64+j.val) % 4=0 ∧ (2*64+j.val ≠ 0 → 8 ≤ weight (2*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_3 (j : Fin 64) :
     weight (3*64+j.val) % 4=0 ∧ (3*64+j.val ≠ 0 → 8 ≤ weight (3*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_4 (j : Fin 64) :
     weight (4*64+j.val) % 4=0 ∧ (4*64+j.val ≠ 0 → 8 ≤ weight (4*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_5 (j : Fin 64) :
     weight (5*64+j.val) % 4=0 ∧ (5*64+j.val ≠ 0 → 8 ≤ weight (5*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_6 (j : Fin 64) :
     weight (6*64+j.val) % 4=0 ∧ (6*64+j.val ≠ 0 → 8 ≤ weight (6*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_7 (j : Fin 64) :
     weight (7*64+j.val) % 4=0 ∧ (7*64+j.val ≠ 0 → 8 ≤ weight (7*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_8 (j : Fin 64) :
     weight (8*64+j.val) % 4=0 ∧ (8*64+j.val ≠ 0 → 8 ≤ weight (8*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_9 (j : Fin 64) :
     weight (9*64+j.val) % 4=0 ∧ (9*64+j.val ≠ 0 → 8 ≤ weight (9*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_10 (j : Fin 64) :
     weight (10*64+j.val) % 4=0 ∧ (10*64+j.val ≠ 0 → 8 ≤ weight (10*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_11 (j : Fin 64) :
     weight (11*64+j.val) % 4=0 ∧ (11*64+j.val ≠ 0 → 8 ≤ weight (11*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_12 (j : Fin 64) :
     weight (12*64+j.val) % 4=0 ∧ (12*64+j.val ≠ 0 → 8 ≤ weight (12*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_13 (j : Fin 64) :
     weight (13*64+j.val) % 4=0 ∧ (13*64+j.val ≠ 0 → 8 ≤ weight (13*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_14 (j : Fin 64) :
     weight (14*64+j.val) % 4=0 ∧ (14*64+j.val ≠ 0 → 8 ≤ weight (14*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_15 (j : Fin 64) :
     weight (15*64+j.val) % 4=0 ∧ (15*64+j.val ≠ 0 → 8 ≤ weight (15*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_16 (j : Fin 64) :
     weight (16*64+j.val) % 4=0 ∧ (16*64+j.val ≠ 0 → 8 ≤ weight (16*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_17 (j : Fin 64) :
     weight (17*64+j.val) % 4=0 ∧ (17*64+j.val ≠ 0 → 8 ≤ weight (17*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_18 (j : Fin 64) :
     weight (18*64+j.val) % 4=0 ∧ (18*64+j.val ≠ 0 → 8 ≤ weight (18*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_19 (j : Fin 64) :
     weight (19*64+j.val) % 4=0 ∧ (19*64+j.val ≠ 0 → 8 ≤ weight (19*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_20 (j : Fin 64) :
     weight (20*64+j.val) % 4=0 ∧ (20*64+j.val ≠ 0 → 8 ≤ weight (20*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_21 (j : Fin 64) :
     weight (21*64+j.val) % 4=0 ∧ (21*64+j.val ≠ 0 → 8 ≤ weight (21*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_22 (j : Fin 64) :
     weight (22*64+j.val) % 4=0 ∧ (22*64+j.val ≠ 0 → 8 ≤ weight (22*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_23 (j : Fin 64) :
     weight (23*64+j.val) % 4=0 ∧ (23*64+j.val ≠ 0 → 8 ≤ weight (23*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_24 (j : Fin 64) :
     weight (24*64+j.val) % 4=0 ∧ (24*64+j.val ≠ 0 → 8 ≤ weight (24*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_25 (j : Fin 64) :
     weight (25*64+j.val) % 4=0 ∧ (25*64+j.val ≠ 0 → 8 ≤ weight (25*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_26 (j : Fin 64) :
     weight (26*64+j.val) % 4=0 ∧ (26*64+j.val ≠ 0 → 8 ≤ weight (26*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_27 (j : Fin 64) :
     weight (27*64+j.val) % 4=0 ∧ (27*64+j.val ≠ 0 → 8 ≤ weight (27*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_28 (j : Fin 64) :
     weight (28*64+j.val) % 4=0 ∧ (28*64+j.val ≠ 0 → 8 ≤ weight (28*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_29 (j : Fin 64) :
     weight (29*64+j.val) % 4=0 ∧ (29*64+j.val ≠ 0 → 8 ≤ weight (29*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_30 (j : Fin 64) :
     weight (30*64+j.val) % 4=0 ∧ (30*64+j.val ≠ 0 → 8 ≤ weight (30*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_31 (j : Fin 64) :
     weight (31*64+j.val) % 4=0 ∧ (31*64+j.val ≠ 0 → 8 ≤ weight (31*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_32 (j : Fin 64) :
     weight (32*64+j.val) % 4=0 ∧ (32*64+j.val ≠ 0 → 8 ≤ weight (32*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_33 (j : Fin 64) :
     weight (33*64+j.val) % 4=0 ∧ (33*64+j.val ≠ 0 → 8 ≤ weight (33*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_34 (j : Fin 64) :
     weight (34*64+j.val) % 4=0 ∧ (34*64+j.val ≠ 0 → 8 ≤ weight (34*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_35 (j : Fin 64) :
     weight (35*64+j.val) % 4=0 ∧ (35*64+j.val ≠ 0 → 8 ≤ weight (35*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_36 (j : Fin 64) :
     weight (36*64+j.val) % 4=0 ∧ (36*64+j.val ≠ 0 → 8 ≤ weight (36*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_37 (j : Fin 64) :
     weight (37*64+j.val) % 4=0 ∧ (37*64+j.val ≠ 0 → 8 ≤ weight (37*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_38 (j : Fin 64) :
     weight (38*64+j.val) % 4=0 ∧ (38*64+j.val ≠ 0 → 8 ≤ weight (38*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_39 (j : Fin 64) :
     weight (39*64+j.val) % 4=0 ∧ (39*64+j.val ≠ 0 → 8 ≤ weight (39*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_40 (j : Fin 64) :
     weight (40*64+j.val) % 4=0 ∧ (40*64+j.val ≠ 0 → 8 ≤ weight (40*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_41 (j : Fin 64) :
     weight (41*64+j.val) % 4=0 ∧ (41*64+j.val ≠ 0 → 8 ≤ weight (41*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_42 (j : Fin 64) :
     weight (42*64+j.val) % 4=0 ∧ (42*64+j.val ≠ 0 → 8 ≤ weight (42*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_43 (j : Fin 64) :
     weight (43*64+j.val) % 4=0 ∧ (43*64+j.val ≠ 0 → 8 ≤ weight (43*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_44 (j : Fin 64) :
     weight (44*64+j.val) % 4=0 ∧ (44*64+j.val ≠ 0 → 8 ≤ weight (44*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_45 (j : Fin 64) :
     weight (45*64+j.val) % 4=0 ∧ (45*64+j.val ≠ 0 → 8 ≤ weight (45*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_46 (j : Fin 64) :
     weight (46*64+j.val) % 4=0 ∧ (46*64+j.val ≠ 0 → 8 ≤ weight (46*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_47 (j : Fin 64) :
     weight (47*64+j.val) % 4=0 ∧ (47*64+j.val ≠ 0 → 8 ≤ weight (47*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_48 (j : Fin 64) :
     weight (48*64+j.val) % 4=0 ∧ (48*64+j.val ≠ 0 → 8 ≤ weight (48*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_49 (j : Fin 64) :
     weight (49*64+j.val) % 4=0 ∧ (49*64+j.val ≠ 0 → 8 ≤ weight (49*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_50 (j : Fin 64) :
     weight (50*64+j.val) % 4=0 ∧ (50*64+j.val ≠ 0 → 8 ≤ weight (50*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_51 (j : Fin 64) :
     weight (51*64+j.val) % 4=0 ∧ (51*64+j.val ≠ 0 → 8 ≤ weight (51*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_52 (j : Fin 64) :
     weight (52*64+j.val) % 4=0 ∧ (52*64+j.val ≠ 0 → 8 ≤ weight (52*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_53 (j : Fin 64) :
     weight (53*64+j.val) % 4=0 ∧ (53*64+j.val ≠ 0 → 8 ≤ weight (53*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_54 (j : Fin 64) :
     weight (54*64+j.val) % 4=0 ∧ (54*64+j.val ≠ 0 → 8 ≤ weight (54*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_55 (j : Fin 64) :
     weight (55*64+j.val) % 4=0 ∧ (55*64+j.val ≠ 0 → 8 ≤ weight (55*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_56 (j : Fin 64) :
     weight (56*64+j.val) % 4=0 ∧ (56*64+j.val ≠ 0 → 8 ≤ weight (56*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_57 (j : Fin 64) :
     weight (57*64+j.val) % 4=0 ∧ (57*64+j.val ≠ 0 → 8 ≤ weight (57*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_58 (j : Fin 64) :
     weight (58*64+j.val) % 4=0 ∧ (58*64+j.val ≠ 0 → 8 ≤ weight (58*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_59 (j : Fin 64) :
     weight (59*64+j.val) % 4=0 ∧ (59*64+j.val ≠ 0 → 8 ≤ weight (59*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_60 (j : Fin 64) :
     weight (60*64+j.val) % 4=0 ∧ (60*64+j.val ≠ 0 → 8 ≤ weight (60*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_61 (j : Fin 64) :
     weight (61*64+j.val) % 4=0 ∧ (61*64+j.val ≠ 0 → 8 ≤ weight (61*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_62 (j : Fin 64) :
     weight (62*64+j.val) % 4=0 ∧ (62*64+j.val ≠ 0 → 8 ≤ weight (62*64+j.val)) := by
   revert j
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_weights_63 (j : Fin 64) :
     weight (63*64+j.val) % 4=0 ∧ (63*64+j.val ≠ 0 → 8 ≤ weight (63*64+j.val)) := by
   revert j
   decide +kernel
+
+end GolayWeightChecks
 
 private theorem verify_weights (i j : Fin 64) :
     weight (i.val*64+j.val) % 4=0 ∧
@@ -800,101 +731,90 @@ private def octWord (i : Fin 759) : ℕ := octAt i.val
 private def octFacts (i : ℕ) : Prop :=
   octAt i < 4096 ∧ weight (octAt i)=8 ∧ (i+1<759 → octAt i < octAt (i+1))
 
-set_option maxRecDepth 8192 in
+section OctadChecks
+set_option maxRecDepth 8192
+
 private theorem verify_octs_0 (j : Fin 48) : 0*48+j.val < 759 → octFacts (0*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_1 (j : Fin 48) : 1*48+j.val < 759 → octFacts (1*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_2 (j : Fin 48) : 2*48+j.val < 759 → octFacts (2*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_3 (j : Fin 48) : 3*48+j.val < 759 → octFacts (3*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_4 (j : Fin 48) : 4*48+j.val < 759 → octFacts (4*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_5 (j : Fin 48) : 5*48+j.val < 759 → octFacts (5*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_6 (j : Fin 48) : 6*48+j.val < 759 → octFacts (6*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_7 (j : Fin 48) : 7*48+j.val < 759 → octFacts (7*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_8 (j : Fin 48) : 8*48+j.val < 759 → octFacts (8*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_9 (j : Fin 48) : 9*48+j.val < 759 → octFacts (9*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_10 (j : Fin 48) : 10*48+j.val < 759 → octFacts (10*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_11 (j : Fin 48) : 11*48+j.val < 759 → octFacts (11*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_12 (j : Fin 48) : 12*48+j.val < 759 → octFacts (12*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_13 (j : Fin 48) : 13*48+j.val < 759 → octFacts (13*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_14 (j : Fin 48) : 14*48+j.val < 759 → octFacts (14*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
 
-set_option maxRecDepth 8192 in
 private theorem verify_octs_15 (j : Fin 48) : 15*48+j.val < 759 → octFacts (15*48+j.val) := by
   revert j
   unfold octFacts
   decide +kernel
+
+end OctadChecks
 
 private theorem verify_octs (i : Fin 16) (j : Fin 48) :
     i.val*48+j.val < 759 → octFacts (i.val*48+j.val) := by

@@ -1,17 +1,17 @@
 {
   "slug": "b68-hilbert-double-series-2x2",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "158449/125000",
-  "value_display": "1.26759 (158449/125000)",
-  "notes": "A rational upper bound at the advertised precision follows by completing the square for the positive semidefinite difference C²I − H².",
+  "value_exact": "12675918792439982155199/10000000000000000000000",
+  "value_display": "1.2675918792439982155199",
+  "notes": "Certified rational sharpening of the exact locked expression with Lean 4.36.0 --trust=0. The Hilbert and Carleman inequalities reuse the prior albenweeks proofs with refined rational coefficients.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "63b5c8b9c682e4e810169a746102c5d07903a3bb44b4d308b7eef54ece030af6",
+  "proof_sha256": "5b8f40e0e47a56b6ec1cde8fe2097516388a988e146a32ee3c9129b1fab7cf69",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.267592
+  "value_float": 1.2675918792439982
 }

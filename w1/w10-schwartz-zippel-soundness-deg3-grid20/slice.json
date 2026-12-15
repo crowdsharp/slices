@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg3-grid20",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3/20",
+  "value_display": "0.15 (3/20)",
+  "notes": "Counts the grid zeros as a subset of the polynomial roots and uses the degree bound to verify the rate 3/20.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4738296f7aad5f8fd4e491aa74b5eabe52e571c5a9d4371c198d55bda4dc93ae",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.15
+}

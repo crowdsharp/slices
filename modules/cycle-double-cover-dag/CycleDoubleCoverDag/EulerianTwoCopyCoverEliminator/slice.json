@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cycle-double-cover-dag-eulerian-two-copy-cover-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Take two copies of the full edge set. Each copy is Eulerian by hypothesis and each indexed edge occurs in both copies.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bae3f441f1f3b8cea10dd535cf650fb9a09b9873e035c682932697c269d3ef6d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

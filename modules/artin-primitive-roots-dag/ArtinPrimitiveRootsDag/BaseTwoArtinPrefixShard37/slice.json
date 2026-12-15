@@ -1,0 +1,16 @@
+{
+  "slug": "mod-artin-primitive-roots-dag-base-two-artin-prefix-shard37",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Use the single witness p=37 for every threshold through 37. Exact kernel-checked modular arithmetic excludes 2^k = 1 modulo 37 for all k from 1 through 35.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "018948ac8b318f3a3a80e21348e4365196e03213b42e787d622b7fd8a8be2445",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

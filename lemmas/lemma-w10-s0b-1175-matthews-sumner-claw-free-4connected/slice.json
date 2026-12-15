@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1175-matthews-sumner-claw-free-4connected",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2634 to 2575 bytes). Refactors CrowdSharp record #6245 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6351084732ca6f4f8202ebeee70c9c06d2b249ac639854f38a20bad708a58905",
+  "proof_sha256": "aba2b5b42d97e7551471adb7455a3b486863933c26afbc340cea6533837d0efa",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

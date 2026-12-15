@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-1034-w16-moment-tail-k4",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2340 to 2330 bytes). Refactors CrowdSharp record #8923 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "014372c509e3f2a52783fceca3e4ff85cb474d13b6b34df0c8d556e6ae159dba",
+  "proof_sha256": "7a2943d39048ad76f5cb6cd9370be4dfbdf8811213a1c1f7c0d519e15a518945",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

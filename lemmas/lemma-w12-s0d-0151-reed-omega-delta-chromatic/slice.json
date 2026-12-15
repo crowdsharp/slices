@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0151-reed-omega-delta-chromatic",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2567 to 2508 bytes). Refactors CrowdSharp record #6045 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "65095dd3aba38b4885f921b825e8a8d9489b8063e19cb24de8d2fd2a281d6762",
+  "proof_sha256": "da76f4f3a0b443cc847fc00cf9c9fb68c0c4b205b20a2b3d5d782781e98bf1be",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

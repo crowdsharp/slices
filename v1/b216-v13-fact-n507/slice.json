@@ -1,0 +1,17 @@
+{
+  "slug": "b216-v13-fact-n507",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Legendre’s formula reduces the exact valuation of 507! to the two nonzero quotients floor(507/13)+floor(507/169).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fafadfdfc57cfbe586da75adcd51849eaceb0729651fc881e90681fc22b17a22",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 42.0
+}

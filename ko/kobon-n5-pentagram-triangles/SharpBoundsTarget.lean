@@ -1,9 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.Push
 
 set_option maxHeartbeats 400000
 

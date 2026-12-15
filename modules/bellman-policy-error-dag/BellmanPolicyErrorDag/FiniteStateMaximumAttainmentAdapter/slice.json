@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bellman-policy-error-dag-finite-state-maximum-attainment-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Used the nonempty finite state set and Finset.exists_max_image to obtain a maximizer of the error function.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "be2d11a6b4d8cbf1d7c73ebb4c460b22345bf5c6c6daa5b25c634b875c20b9fd",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

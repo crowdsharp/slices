@@ -1,0 +1,17 @@
+{
+  "slug": "w10-schwartz-zippel-soundness-deg8-grid19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8/19",
+  "value_display": "0.42105 (8/19)",
+  "notes": "Counts the grid zeros as a subset of the polynomial roots and uses the degree bound to verify the rate 8/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c979a589ce1965472fefa268072d2753c0a26fb609c2f448c2dd6806886161f6",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.42105263157894735
+}

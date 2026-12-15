@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ko-rado-dag-fixed-k-set-cyclic-perm-count-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "147 LOC",
+  "value_display": "147 LOC (v4.36.0)",
+  "notes": "Counts the event for each start by splitting a permutation into bijections of the chosen set and its complement. Distinct starts give distinct windows, so these events are disjoint.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bdc2002396301cb00772ae9c31ff0760f291b257d80db1102d3215c74ce05d74",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

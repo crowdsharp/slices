@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n42",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Lean verifies the exact ratio: sigma(42) = 96 and phi(42) = 12, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6b8ac4c5960a4dc578bc9ae5d41a80eafd5236fa793158d688f7dc49182d80e4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
+}

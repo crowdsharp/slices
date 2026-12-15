@@ -1,0 +1,16 @@
+{
+  "slug": "mod-smooth-numbers-dickman-dag-product-smoothness-closure-adapter",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "A prime divisor of a product divides one factor, so inherits its smoothness bound. Lean v4.36.0 trust zero, standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7ee9e178fa95d94cca4cd4390c8f2065a8eb183ed469c7f132c06e63b3530678",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

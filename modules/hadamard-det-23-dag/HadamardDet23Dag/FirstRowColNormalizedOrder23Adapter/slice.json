@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hadamard-det-23-dag-first-row-col-normalized-order23-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42 LOC",
+  "value_display": "42 LOC (v4.36.0)",
+  "notes": "Multiplies on the right and left by diagonal sign matrices to make the first row and column positive. Both factors have unit absolute determinant, so the locked normalized bound transfers unchanged.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e8a132f606b92f1eee99e0a3ac93f8a3a175f7edf567ab8deb8441328429785b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

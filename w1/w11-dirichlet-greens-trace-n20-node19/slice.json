@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n20-node19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19/20",
+  "value_display": "0.95 (19/20)",
+  "notes": "Combines the two telescoping Dirichlet energy bounds across the chosen node to obtain the exact parallel-resistance constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c4cce447c7897f1d8e03f73e320ce245c1e5b4ec574a2db546cf833b68ce404f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.95
+}

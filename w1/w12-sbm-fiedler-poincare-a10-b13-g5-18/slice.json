@@ -1,17 +1,17 @@
 {
   "slug": "w12-sbm-fiedler-poincare-a10-b13-g5-18",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "18/115",
   "value_display": "0.15652 (18/115)",
-  "notes": "Proved the locked predicate at 18/115 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 91 to 75 lines (4541 to 3960 bytes). Refactors CrowdSharp record #57140 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2ce98bbe74164158a59385fdb54114bd8214f10471cd31ea7ebff0aeda3edf56",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "764b7cfd40848690b675d87e1d9faa6271cf9bb33c26ea1385512df7f88ddc2a",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.1565217391304348
 }

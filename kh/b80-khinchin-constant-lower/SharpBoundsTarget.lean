@@ -1,12 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.SuccPred
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

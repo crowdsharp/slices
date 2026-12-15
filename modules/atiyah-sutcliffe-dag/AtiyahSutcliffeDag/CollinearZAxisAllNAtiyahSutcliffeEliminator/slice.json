@@ -1,0 +1,16 @@
+{
+  "slug": "mod-atiyah-sutcliffe-dag-collinear-z-axis-all-n-atiyah-sutcliffe-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "112 LOC",
+  "value_display": "112 LOC (v4.36.0)",
+  "notes": "For any injective collinear configuration, specialize Z0 to 1 and Z1 to X. The exact locked spinor factors give nonzero scalar powers of X with distinct degrees, indexed by the number of vertices below each z-coordinate. Taking the corresponding coefficient proves linear independence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6620fd1feeb9d2b769fb99a3a243541b91dbfe0034d7fdb0fa73f6ca3ca48eb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

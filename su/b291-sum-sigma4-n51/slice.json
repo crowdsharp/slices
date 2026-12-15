@@ -1,0 +1,17 @@
+{
+  "slug": "b291-sum-sigma4-n51",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "75017964",
+  "value_display": "75017964",
+  "notes": "Lean verifies the exact summatory fourth-power divisor value 75017964 through 51 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f34e8daf442c0a1f9fe723561e76cb5632a4933169166ac04e69fbe2bf39f15",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 75017964.0
+}

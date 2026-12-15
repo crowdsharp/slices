@@ -1,0 +1,16 @@
+{
+  "slug": "mod-factoring-jacobsthal-dag-iwaniec-sieve-bridge",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18782 LOC",
+  "value_display": "18782 LOC (v4.36.0)",
+  "notes": "Port of the Palomar-verified formalization of the Iwaniec interval-covering bound by Jason Davies (c8d0154). An interval one longer than the bound contains a coprime shift. For a single prime factor, two consecutive integers suffice.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8e19b4c6a4701c8252f0ebff596581305f332244d91c3b266927a5284b528c1f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

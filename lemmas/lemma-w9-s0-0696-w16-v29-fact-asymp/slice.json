@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0696-w16-v29-fact-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 44 lines (1918 to 1943 bytes). Refactors CrowdSharp record #7729 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9d9429f428d0099f736f9123ebfb0ea27f782d7c975814d3be1df69dd94107bf",
+  "proof_sha256": "343243cce8e9e688501f61b06cb8f08f497f1880babeefd6f9228fa82ef90ddc",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

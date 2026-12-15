@@ -1,10 +1,5 @@
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 

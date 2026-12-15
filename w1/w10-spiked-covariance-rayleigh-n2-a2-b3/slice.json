@@ -1,0 +1,17 @@
+{
+  "slug": "w10-spiked-covariance-rayleigh-n2-a2-b3",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Exact Rayleigh coefficient 8 = 2 + 2·3. Finite Cauchy–Schwarz gives the upper bound and the all-ones vector attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9635cbf1fae1b0a92db122d4058333426f8ba344e8fd82a39025609a3e74633e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
+}

@@ -1,3 +1,10 @@
+/- CrowdSharp Record #49338 | b49-packing-d8-density-lower = 0.25367 (2536695077/10000000000) (exact: 2536695077/10000000000)
+   Contributor: albenweeks (golfer)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/pa/b49-packing-d8-density-lower
+   SHA-256: fcb5ec240f422c46ad53256eedf12919ceee11234c30db0950a54b7405b7eb91
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -63,20 +70,20 @@ private theorem root_lattice : ∃ B : Matrix (Fin 8) (Fin 8) ℝ,
   rw [form]
   linarith only [show (1:ℝ) ≤ q by exact_mod_cast hiq]
 
-theorem target_bound : target_pred (2536695077/10000000000) := by
+theorem target_bound : target_pred (25366950790104801363/100000000000000000000) := by
   obtain ⟨B,hB,minimum⟩ := root_lattice
   have hn : B.det ≠ 0 := by intro h; rw [h] at hB; norm_num at hB
   let r := Real.sqrt 2 / 2
   have hr : 0 < r := by dsimp [r]; positivity
   have hr2 : r^2 = 1/2 := by dsimp [r]; rw [div_pow,Real.sq_sqrt (by norm_num)]; norm_num
   refine ⟨B,r,hr,hn,?_,?_⟩
-  · have hp : (3141592653/1000000000:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
+  · have hp : (3.14159265358979323846:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
     have hd : |B.det| = 1 := by
       exact (sq_eq_sq₀ (abs_nonneg _) (by norm_num)).mp (by rw [sq_abs,hB]; norm_num)
     rw [hd]
     have hrn : r^8 = (1/2:ℝ)^4 := by rw [show 8 = 2*4 by decide, pow_mul, hr2]
     rw [hrn]
-    have bound := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3141592653/1000000000) hp 4
+    have bound := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3.14159265358979323846) hp 4
     linarith only [bound]
   · intro z hz
     rw [hr2]

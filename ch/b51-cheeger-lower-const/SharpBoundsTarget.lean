@@ -7,7 +7,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.Linarith

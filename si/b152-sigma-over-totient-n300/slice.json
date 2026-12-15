@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n300",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "217/20",
+  "value_display": "10.85 (217/20)",
+  "notes": "Lean verifies the exact ratio: sigma(300) = 868 and phi(300) = 80, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49f0f09c62aeeafdf7e8be3a9110093c500cd055da23a290f287345a4d3dc5bb",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.85
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w10-opial-discrete-weighted-b2-n21",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17141894231615609/6845630929362225",
+  "value_display": "2.50406",
+  "notes": "Bounds the absolute differences by telescoping the squared accumulated increments, then applies weighted Cauchy–Schwarz. The coefficient is the exact sum of the reciprocal weights.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b05d961b39b4d03a5880bcad7931499827f725672c1f4a04f398aff14fe4485d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.504063454266974
+}

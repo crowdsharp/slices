@@ -1,0 +1,16 @@
+{
+  "slug": "mod-submodular-greedy-dag-geometric-deficit-contraction-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30 LOC",
+  "value_display": "30 LOC (v4.36.0)",
+  "notes": "Rearranges the recurrence into a one-step bound on the deficit and inducts through the horizon using the nonnegative contraction factor.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e28bd52b6836810910fd6271d3c83d91082881c28b2b877e4b912502bd6077e4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

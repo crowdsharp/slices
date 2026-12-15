@@ -1,0 +1,16 @@
+{
+  "slug": "mod-freiman-3k4-doubling-dag-card-three-exact-ap-freiman-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51 LOC",
+  "value_display": "51 LOC (v4.36.0)",
+  "notes": "Orders the three integers and exhibits five distinct sums. The sixth candidate, twice the middle element, must coincide with the sum of the endpoints, which supplies the positive step and the length-three progression.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fbe50ecafd69c5097fada81863cf7bc1619463fb538968f07e37d32b186dbb27",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

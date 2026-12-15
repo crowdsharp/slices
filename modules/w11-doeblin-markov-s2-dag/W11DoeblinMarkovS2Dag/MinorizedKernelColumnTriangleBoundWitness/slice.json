@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-doeblin-markov-s2-dag-minorized-kernel-column-triangle-bound-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Apply the finite triangle inequality and use minorization to remove the absolute value of the residual kernel entries.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "05ace4ca4e26fbd92856a528fa54f22c8e7ba0937c8b3df67968515780409689",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

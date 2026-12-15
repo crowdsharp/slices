@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n12",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Lean verifies the exact ratio: sigma(12) = 28 and phi(12) = 4, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1f814fbe214343aeb1e7a3943f029622361f7977d4266c762202cda9602ecdf7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.0
+}

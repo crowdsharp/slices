@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berlekamp-welch-rs-dag-injective-nodes-root-degree-vanishing-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18 LOC",
+  "value_display": "18 LOC (v4.36.0)",
+  "notes": "Mapped the agreement indices injectively into the polynomial roots. The finite-set root degree bound contradicts the locked strict degree cap unless the polynomial is zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "033f5cf0492fb8c5831a58f1cd7d064f14aaa8bc4feeca0452c39d9c96409ddf",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

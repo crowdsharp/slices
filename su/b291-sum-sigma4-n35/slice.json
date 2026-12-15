@@ -1,0 +1,17 @@
+{
+  "slug": "b291-sum-sigma4-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11652495",
+  "value_display": "11652495",
+  "notes": "Lean verifies the exact summatory fourth-power divisor value 11652495 through 35 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "13525997fb52a63adee6c9de4699fdb1e37b787ee5fe43c783123b73c26497b5",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 11652495.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b290-sum-sigma3-n48",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1502524",
+  "value_display": "1502524",
+  "notes": "Lean verifies the exact summatory cubed-divisor value 1502524 through 48 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4b8547f8a6a1af5c38edb4c688e7e3200382afb045054e095b2389e7b45748ca",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1502524.0
+}

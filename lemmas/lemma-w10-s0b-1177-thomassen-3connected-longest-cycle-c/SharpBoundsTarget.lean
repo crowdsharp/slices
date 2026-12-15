@@ -6,7 +6,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.Basic
 
 /- @donor: finite-lagrange-square-differences | Expresses ordered squared differences as a finite second moment minus the squared first moment. -/
 section CrowdSharpDonor
@@ -15,12 +15,10 @@ theorem lagrange_pairwise_squares {ι : Type*} [Fintype ι] (x : ι → ℝ) :
     (∑ i, ∑ j, (x i - x j) ^ 2) =
       2 * ((Fintype.card ι : ℝ) * (∑ i, (x i) ^ 2) - (∑ i, x i) ^ 2) := by
   have h (i j : ι) :
-      (x i - x j) ^ 2 = (x i) ^ 2 + (x j) ^ 2 - (2 * x i) * x j := by
-    ring
+      (x i - x j) ^ 2 = (x i) ^ 2 + (x j) ^ 2 - (2 * x i) * x j := by ring1
   simp only [h, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  simp only [← Finset.mul_sum, ← Finset.sum_mul]
-  ring
+    Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul]
+  ring1
 
 example (x : Fin 3 → ℝ) :
     (∑ i, ∑ j, (x i - x j) ^ 2) =
@@ -44,7 +42,7 @@ def w10_s0b_1177_spec : Prop :=
 theorem target_lemma : w10_s0b_1177_spec := by
   intro n x
   rw [lagrange_pairwise_squares, Fintype.card_fin]
-  ring
+  ring1
 
 end CrowdSharp.Lemmas
 

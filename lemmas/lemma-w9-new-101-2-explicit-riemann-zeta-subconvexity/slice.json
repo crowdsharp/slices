@@ -2,15 +2,15 @@
   "slug": "lemma-w9-new-101-2-explicit-riemann-zeta-subconvexity",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 44 lines (2044 to 2068 bytes). Refactors CrowdSharp record #8341 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9e4baa8ace72ee0d10803218dcc915fccd476501bc80fcc2572da7e67e2a6b7a",
+  "proof_sha256": "01cc3291a03a4f92353347d8721cb8e60881bcc62facea5432f6fd1521262754",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

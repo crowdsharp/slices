@@ -1,17 +1,13 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under fi/b61-firoozbakht-conjecture-50/ (exclude .lake/) -/
+
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Data.Nat.Nth
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-
-namespace SharpBounds
-
-/-- Firoozbakht's conjecture on the first `30` primes: `p_{n+1}^(1/(n+2)) ≤ C * p_n^(1/(n+1))` (`C = 1`). -/
-def target_pred (C : ℝ) : Prop :=
-  0 < C ∧ ∀ n : ℕ, n < 30 →
-    ((Nat.nth Nat.Prime (n + 1) : ℝ) ^ ((1 : ℝ) / ((n + 2 : ℕ) : ℝ))) ≤
-      C * ((Nat.nth Nat.Prime n : ℝ) ^ ((1 : ℝ) / ((n + 1 : ℕ) : ℝ)))
-
-end SharpBounds
 
 namespace SharpBounds
 private theorem count_start : Nat.count Nat.Prime 2 = 0 := by decide
@@ -321,15 +317,15 @@ private theorem prime_at_30 : Nat.nth Nat.Prime 30 = 127 := by
   rwa [count_at_30] at h
 
 private theorem rational_power_check {p q a b : ℕ}
-    (h : q^a*10000^(a*b) ≤ 9987^(a*b)*p^b) :
-    (q:ℝ)^a ≤ (9987/10000:ℝ)^(a*b)*(p:ℝ)^b := by
+    (h : q^a*1000000000000000^(a*b) ≤ 998685370489562^(a*b)*p^b) :
+    (q:ℝ)^a ≤ (998685370489562/1000000000000000:ℝ)^(a*b)*(p:ℝ)^b := by
   rw [div_pow, div_mul_eq_mul_div]
   apply (le_div_iff₀ (by positivity)).mpr
   exact_mod_cast h
 
 private theorem root_bound (p q a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0)
-    (h : (q:ℝ)^a ≤ (9987/10000:ℝ)^(a*b)*(p:ℝ)^b) :
-    (q:ℝ) ^ ((1:ℝ)/(b:ℝ)) ≤ (9987/10000:ℝ)*(p:ℝ)^((1:ℝ)/(a:ℝ)) := by
+    (h : (q:ℝ)^a ≤ (998685370489562/1000000000000000:ℝ)^(a*b)*(p:ℝ)^b) :
+    (q:ℝ) ^ ((1:ℝ)/(b:ℝ)) ≤ (998685370489562/1000000000000000:ℝ)*(p:ℝ)^((1:ℝ)/(a:ℝ)) := by
   have ha' : (a:ℝ) ≠ 0 := by exact_mod_cast ha
   have hb' : (b:ℝ) ≠ 0 := by exact_mod_cast hb
   have ha_mul : (1/(a:ℝ))*((a*b:ℕ):ℝ) = b := by push_cast; field_simp
@@ -339,131 +335,142 @@ private theorem root_bound (p q a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0)
     ← Real.rpow_mul_natCast (Nat.cast_nonneg p), ha_mul, Real.rpow_natCast]
   exact h
 
+end SharpBounds
+
+namespace SharpBounds
+
+/-- Firoozbakht's conjecture on the first `30` primes: `p_{n+1}^(1/(n+2)) ≤ C * p_n^(1/(n+1))` (`C = 1`). -/
+def target_pred (C : ℝ) : Prop :=
+  0 < C ∧ ∀ n : ℕ, n < 30 →
+    ((Nat.nth Nat.Prime (n + 1) : ℝ) ^ ((1 : ℝ) / ((n + 2 : ℕ) : ℝ))) ≤
+      C * ((Nat.nth Nat.Prime n : ℝ) ^ ((1 : ℝ) / ((n + 1 : ℕ) : ℝ)))
+
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2200000 in
-theorem target_bound : target_pred (9987/10000) := by
+theorem target_bound : target_pred (998685370489562/1000000000000000) := by
   refine ⟨by norm_num,?_⟩
   intro n hn
   interval_cases n
 
   · rw [prime_at_0,prime_at_1]
     exact root_bound 2 3 1 2 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_1,prime_at_2]
     exact root_bound 3 5 2 3 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_2,prime_at_3]
     exact root_bound 5 7 3 4 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_3,prime_at_4]
     exact root_bound 7 11 4 5 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_4,prime_at_5]
     exact root_bound 11 13 5 6 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_5,prime_at_6]
     exact root_bound 13 17 6 7 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_6,prime_at_7]
     exact root_bound 17 19 7 8 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_7,prime_at_8]
     exact root_bound 19 23 8 9 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_8,prime_at_9]
     exact root_bound 23 29 9 10 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_9,prime_at_10]
     exact root_bound 29 31 10 11 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_10,prime_at_11]
     exact root_bound 31 37 11 12 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_11,prime_at_12]
     exact root_bound 37 41 12 13 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_12,prime_at_13]
     exact root_bound 41 43 13 14 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_13,prime_at_14]
     exact root_bound 43 47 14 15 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_14,prime_at_15]
     exact root_bound 47 53 15 16 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_15,prime_at_16]
     exact root_bound 53 59 16 17 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_16,prime_at_17]
     exact root_bound 59 61 17 18 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_17,prime_at_18]
     exact root_bound 61 67 18 19 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_18,prime_at_19]
     exact root_bound 67 71 19 20 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_19,prime_at_20]
     exact root_bound 71 73 20 21 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_20,prime_at_21]
     exact root_bound 73 79 21 22 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_21,prime_at_22]
     exact root_bound 79 83 22 23 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_22,prime_at_23]
     exact root_bound 83 89 23 24 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_23,prime_at_24]
     exact root_bound 89 97 24 25 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_24,prime_at_25]
     exact root_bound 97 101 25 26 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_25,prime_at_26]
     exact root_bound 101 103 26 27 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_26,prime_at_27]
     exact root_bound 103 107 27 28 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_27,prime_at_28]
     exact root_bound 107 109 28 29 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_28,prime_at_29]
     exact root_bound 109 113 29 30 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
   · rw [prime_at_29,prime_at_30]
     exact root_bound 113 127 30 31 (by decide) (by decide)
-      (rational_power_check (by decide))
+      (rational_power_check (by decide +kernel))
 
 end SharpBounds
 

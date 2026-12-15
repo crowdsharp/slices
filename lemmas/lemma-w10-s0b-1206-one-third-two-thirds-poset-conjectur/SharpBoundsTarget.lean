@@ -7,8 +7,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 
 /- @donor: complete-clique-ordered-energy | Expansion of pairwise squared differences with a free scale over arbitrary finite subsets. -/
 section CrowdSharpDonor

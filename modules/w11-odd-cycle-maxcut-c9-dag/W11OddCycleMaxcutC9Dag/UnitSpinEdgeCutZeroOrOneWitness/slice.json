@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-odd-cycle-maxcut-c9-dag-unit-spin-edge-cut-zero-or-one-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Use cycle closure at the last edge and check the four possible pairs of unit spins.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a9ef89076739bfd4da119dd23d678f9302481937a86d4d823b436d5c644d3896",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

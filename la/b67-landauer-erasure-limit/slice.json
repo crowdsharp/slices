@@ -2,16 +2,16 @@
   "slug": "b67-landauer-erasure-limit",
   "item_kind": "constant",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "693147/1000000",
-  "value_display": "693147/1000000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "69314718055994530941723/100000000000000000000000",
+  "value_display": "0.69314718055994530941723",
+  "notes": "Simplified reusable proof from 109 to 100 lines (5060 to 4716 bytes). Refactors CrowdSharp record #61001 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7c378d0b75174141a86d1471e234a70123ee9aebace6b80b07c0c04133591066",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "a483889db2a2e40b6c23e699e9df6ce055d138105c684a7ba8decb623490a7ad",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.693147
+  "value_float": 0.6931471805599453
 }

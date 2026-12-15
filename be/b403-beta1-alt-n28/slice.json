@@ -1,0 +1,17 @@
+{
+  "slug": "b403-beta1-alt-n28",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3985471857670646656204/5132792460157432044975",
+  "value_display": "0.77647",
+  "notes": "The exact sum of the first 28 terms of the alternating Dirichlet beta series at 1 is 3985471857670646656204/5132792460157432044975. The Lean proof evaluates the finite sum by its one-term recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a17250df5b385fd7956bc4c12b9c7959f623f081ae33cac48a1a3b137ea0c6a4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7764724345679866
+}

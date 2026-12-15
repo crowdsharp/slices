@@ -1,20 +1,105 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith.Frontend
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under po/b67-potts-2d-q3-tc/ (exclude .lake/) -/
 
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+/- @donor: rational-scaled-log-enclosure | Two-sided rational bounds for logarithms via the atanh series and powers of two. -/
+section CrowdSharpDonor
+namespace CrowdSharpRationalLog
+
+/-- The first `terms` terms of the atanh expansion of the logarithm. -/
+def lower (q : ℚ) (terms : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range terms, ((q - 1) / (q + 1)) ^ (2 * i + 1) / (2 * i + 1 : ℕ)
+
+/-- The lower sum plus a geometric majorant of the remaining terms. -/
+def upper (q : ℚ) (terms : ℕ) : ℚ :=
+  lower q terms + 2 * ((q - 1) / (q + 1)) ^ (2 * terms + 1) /
+    (1 - ((q - 1) / (q + 1)) ^ 2)
+
+private theorem transform {q : ℚ} (hq : 1 ≤ q) :
+    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
+    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hden : (0 : ℝ) < (q : ℝ) + 1 := by linarith
+  refine ⟨div_nonneg (by linarith) hden.le, (div_lt_one hden).2 (by linarith), ?_⟩
+  field_simp
+  ring
+
+theorem lower_le_log {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    (lower q terms : ℝ) ≤ Real.log (q : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.sum_range_le_log_div hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold lower
+  push_cast
+  linarith only [h]
+
+theorem log_le_upper {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    Real.log (q : ℝ) ≤ (upper q terms : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.log_div_le_sum_range_add hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold upper lower
+  push_cast
+  rw [mul_div_assoc]
+  linarith only [h]
+
+theorem scaled_bounds (k terms : ℕ) {q lo hi : ℚ} (hq : 1 ≤ q)
+    (hlo : lo ≤ k * lower 2 terms + lower q terms)
+    (hhi : k * upper 2 terms + upper q terms ≤ hi) :
+    (lo : ℝ) ≤ Real.log ((2 : ℝ) ^ k * q) ∧ Real.log ((2 : ℝ) ^ k * q) ≤ hi := by
+  have hq₀ : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℚ) < 1) hq)
+  rw [Real.log_mul (by positivity) hq₀.ne', Real.log_pow]
+  have hlo' := (Rat.cast_le (K := ℝ)).2 hlo
+  have hhi' := (Rat.cast_le (K := ℝ)).2 hhi
+  push_cast at hlo' hhi'
+  have h₂ : (1 : ℚ) ≤ 2 := by norm_num
+  exact ⟨hlo'.trans (add_le_add
+      (mul_le_mul_of_nonneg_left (lower_le_log h₂ terms) (Nat.cast_nonneg k))
+      (lower_le_log hq terms)),
+    (add_le_add (mul_le_mul_of_nonneg_left (log_le_upper h₂ terms) (Nat.cast_nonneg k))
+      (log_le_upper hq terms)).trans hhi'⟩
+
+example : (0.69314718055994 : ℝ) ≤ Real.log 2 := by
+  have h : (69314718055994 / 10^14 : ℚ) ≤ lower 2 18 := by decide +kernel
+  have h' := ((Rat.cast_le (K := ℝ)).2 h).trans
+    (lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 18)
+  norm_num at h' ⊢
+  exact h'
+
+end CrowdSharpRationalLog
+end CrowdSharpDonor
+/- @end_donor -/
+
+private theorem log_lower_argument :
+    (100505253874238100902113923437 / 100000000000000000000000000000 : ℝ) ≤ Real.log (5464101615137754587054892683 / 2000000000000000000000000000 : ℝ) ∧
+    Real.log (5464101615137754587054892683 / 2000000000000000000000000000 : ℝ) ≤ (1256315673427976261276424043 / 1250000000000000000000000000 : ℝ) := by
+  have h := CrowdSharpRationalLog.scaled_bounds 0 47 (q := 5464101615137754587054892683 / 2000000000000000000000000000)
+    (lo := 100505253874238100902113923437 / 100000000000000000000000000000) (hi := 1256315673427976261276424043 / 1250000000000000000000000000) (by norm_num) (by decide +kernel) (by decide +kernel)
+  convert h using 2 <;> norm_num
+
+private theorem log_upper_argument :
+    (1256315673427976261276424043 / 1250000000000000000000000000 : ℝ) ≤ Real.log (3415063509461096616909307927 / 1250000000000000000000000000 : ℝ) ∧
+    Real.log (3415063509461096616909307927 / 1250000000000000000000000000 : ℝ) ≤ (100505253874238100902113923443 / 100000000000000000000000000000 : ℝ) := by
+  have h := CrowdSharpRationalLog.scaled_bounds 0 47 (q := 3415063509461096616909307927 / 1250000000000000000000000000)
+    (lo := 1256315673427976261276424043 / 1250000000000000000000000000) (hi := 100505253874238100902113923443 / 100000000000000000000000000000) (by norm_num) (by decide +kernel) (by decide +kernel)
+  convert h using 2 <;> norm_num
+
+private theorem temperature_log :
+    (100505253874238100902113923437 / 100000000000000000000000000000 : ℝ) ≤ Real.log (1 + Real.sqrt (3 : ℝ)) ∧
+    Real.log (1 + Real.sqrt (3 : ℝ)) ≤ (100505253874238100902113923443 / 100000000000000000000000000000 : ℝ) := by
+  have hl : (3464101615137754587054892683 / 2000000000000000000000000000 : ℝ) ≤ Real.sqrt 3 :=
+    (Real.le_sqrt (by norm_num) (by norm_num)).2 (by norm_num)
+  have hu : Real.sqrt 3 ≤ (2165063509461096616909307927 / 1250000000000000000000000000 : ℝ) :=
+    (Real.sqrt_le_left (by norm_num)).2 (by norm_num)
+  refine ⟨log_lower_argument.1.trans ?_, le_trans ?_ log_upper_argument.2⟩
+  · apply (Real.log_le_log_iff (by norm_num) (by positivity)).2
+    linarith only [hl]
+  · apply (Real.log_le_log_iff (by positivity) (by norm_num)).2
+    linarith only [hu]
 
 namespace SharpBounds
 
@@ -24,24 +109,14 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 3, (1 : ℕ)) = 3 ∧
   (C ≤ 1 / Real.log (1 + Real.sqrt q))
 
-theorem target_bound : target_pred (248743/250000) := by
-  refine ⟨by simp,?_⟩
-  have hs : Real.sqrt 3 ≤ (4330127019/2500000000 : ℝ) := by
-    apply (Real.sqrt_le_iff).2
-    norm_num
-  have ha : 1 < 1 + Real.sqrt 3 := by
-    have hp : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
-    linarith only [hp]
-  have hb : 1 + Real.sqrt 3 ≤ Real.exp (250000/248743) := calc
-    _ ≤ 1 + (4330127019/2500000000 : ℝ) := add_le_add_right hs 1
-    _ ≤ ∑ i ∈ Finset.range 11, (250000/248743 : ℝ)^i / (Nat.factorial i : ℝ) := by
-      norm_num [Finset.sum_range_succ, Nat.factorial_succ]
-    _ ≤ _ := Real.sum_le_exp_of_nonneg (by norm_num) 11
-  have hl := (Real.log_le_iff_le_exp (show 0 < 1 + Real.sqrt 3 by linarith only [ha])).2 hb
-  apply (le_div_iff₀ (Real.log_pos ha)).2
-  calc
-    _ ≤ (248743/250000 : ℝ) * (250000/248743 : ℝ) := mul_le_mul_of_nonneg_left hl (by norm_num)
-    _ = 1 := by norm_num
+theorem target_bound : target_pred (19899457221436339349831 / 20000000000000000000000) := by
+  refine ⟨by simp, ?_⟩
+  change (19899457221436339349831 / 20000000000000000000000 : ℝ) ≤ 1 / Real.log (1 + Real.sqrt (3 : ℝ))
+  have hpos : 0 < Real.log (1 + Real.sqrt (3 : ℝ)) :=
+    Real.log_pos (lt_add_of_pos_right 1 (Real.sqrt_pos.2 (by norm_num)))
+  apply (le_div_iff₀ hpos).2
+  have h := mul_le_mul_of_nonneg_left temperature_log.2 (by norm_num : (0 : ℝ) ≤ 19899457221436339349831 / 20000000000000000000000)
+  exact h.trans (by norm_num)
 
 end SharpBounds
 

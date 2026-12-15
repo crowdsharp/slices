@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dim6-mub-three-dag-three-mubs-exist-in-dim6-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "131 LOC",
+  "value_display": "131 LOC (v4.36.0)",
+  "notes": "Constructs three explicit bases in dimension six from the tensor product of exact dimension-two and dimension-three bases. The file checks each smaller inner product and obtains the exact dimension-six value 1/6 by multiplicativity of the squared norm.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5b7e15c47dd47e72a0fbeb48edb2e2c6f9337a845358a69c16f3b54c886c0af6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-19-mean-17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34",
+  "value_display": "34",
+  "notes": "Uses x(19-x) >= 0 pointwise, then the unit mass and prescribed mean 17, to prove the exact Bhatia-Davis cap 34.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a6bc1f8573cdf2947220c277293c4fbd4c378fb94dc60b3ee7de7d1fc616c6c6",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 34.0
+}

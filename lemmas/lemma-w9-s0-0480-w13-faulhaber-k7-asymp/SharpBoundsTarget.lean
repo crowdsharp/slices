@@ -37,9 +37,8 @@ theorem target_lemma : w9_s0_0480_spec := by
     positivity
   have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
   have ht := Finset.sum_pos hpos Finset.univ_nonempty
-  have hh := (div_le_iff₀ ht).1
+  exact (div_le_iff₀ ht).1
     (Finset.sq_sum_div_le_sum_sq_div Finset.univ lam hpos)
-  exact hh
 
 end CrowdSharp.Lemmas
 

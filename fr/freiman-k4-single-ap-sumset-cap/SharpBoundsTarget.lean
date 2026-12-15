@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Int.Basic
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic.NormNum
 

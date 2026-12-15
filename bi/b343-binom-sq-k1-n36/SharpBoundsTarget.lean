@@ -1,10 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Choose.Vandermonde
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /- @donor: weighted-squared-binomial-first-moment | Exact first moment by Vandermonde and reflection -/
 namespace CrowdSharp.WeightedSquaredBinomial
@@ -36,8 +31,7 @@ theorem first_moment (n : ℕ) :
     rw [Nat.cast_sub hkn]
     ring
   rw [Finset.sum_add_distrib,hreflect] at htotal
-  change (∑ k ∈ Finset.range (n+1), f k) = _
-  linarith only [htotal]
+  exact (eq_div_iff (by norm_num)).2 (by simpa only [mul_two] using htotal)
 
 end CrowdSharp.WeightedSquaredBinomial
 

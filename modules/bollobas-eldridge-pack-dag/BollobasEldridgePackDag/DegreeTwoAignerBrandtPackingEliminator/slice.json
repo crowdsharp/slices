@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bollobas-eldridge-pack-dag-degree-two-aigner-brandt-packing-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5637 LOC",
+  "value_display": "5637 LOC (v4.36.0)",
+  "notes": "Ported the Fan–Kierstead square-path and cycle labelling by JackTerok (open-math-agents PR 23407) and the pendant-edge reduction by mucoucah (PR 2769), then composed them against the exact CrowdSharp lock. Apache-2.0 and upstream credits are included. Lean 4.36 trust-zero audit: standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2254d9e09ea27f3c65c4d29c36d36966c736010f564737adc5056b7f7ae810b7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

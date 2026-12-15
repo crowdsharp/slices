@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1068-petty-equilateral-general-norms",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 58 lines (3071 to 2959 bytes). Refactors CrowdSharp record #10512 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bc68690ca460296565c410f6a7f85fb614a2229c968e1dc24c12b045ec7f1598",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "8d84a4d87122097c54ab030b87179c95723a8cec8f2d9886f396f8164964cc6e",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

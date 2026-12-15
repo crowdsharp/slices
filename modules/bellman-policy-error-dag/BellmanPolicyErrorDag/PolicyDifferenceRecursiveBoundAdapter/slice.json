@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bellman-policy-error-dag-policy-difference-recursive-bound-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Evaluates the recursive inequality at a maximizing finite state. Its weighted continuation is no larger than that maximum, and division by the positive discount gap proves the bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "342fce4e905c9d5060908ddc11c95eaf6a77998c9cf431bf497f3e97e243cbff",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

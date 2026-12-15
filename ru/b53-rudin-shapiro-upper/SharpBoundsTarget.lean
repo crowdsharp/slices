@@ -1,12 +1,5 @@
-import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 

@@ -1,17 +1,17 @@
 {
   "slug": "b61-firoozbakht-conjecture-50",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "golfer",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "9987/10000",
-  "value_display": "0.9987 (9987/10000)",
-  "notes": "Simplified reusable proof from 476 to 471 lines (16949 to 16783 bytes). Refactors CrowdSharp record #47519 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "value_exact": "499342685244781/500000000000000",
+  "value_display": "0.998685370489562",
+  "notes": "Reuses the prime-index and root comparison lemmas of record 48343 and checks the sharper rational coefficient by integer powers.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "acb9cca65f9c3d7ee9b71f1810ee0c1f5e598e388b98bad4e26d79f35c74b569",
+  "proof_sha256": "333be7c3cedc092163d2d59e8cc9e018d5b3ec0b0ba705625b968d11c8d455c9",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.9987
+  "value_float": 0.998685370489562
 }

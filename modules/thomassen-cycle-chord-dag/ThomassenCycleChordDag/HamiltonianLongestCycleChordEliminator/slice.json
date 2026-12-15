@@ -1,0 +1,16 @@
+{
+  "slug": "mod-thomassen-cycle-chord-dag-hamiltonian-longest-cycle-chord-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37 LOC",
+  "value_display": "37 LOC (v4.36.0)",
+  "notes": "Uses the degree-three witness at one cycle vertex and finds a neighbor outside its two cyclic neighbors.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "43a5deff25d030f96b09c635c950244a8e5a3414b726bd4714481545d98cfcd9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

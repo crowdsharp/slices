@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-boppana-spectral-dag-degree-three-plus-nilli-radial-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "410 LOC",
+  "value_display": "410 LOC (v4.36.0)",
+  "notes": "Proved the exact degree-three-plus specification with a quadratic radial weight on two separated graph-distance balls. The local neighbor-sum estimate and a cardinal bound give the required mean-zero Rayleigh witness, using verified bipolar adapter record 4024 credited to albenweeks. Lean 4.36.0 trust-zero audit is standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c036247177af57b07feddd51210edb45a52f7603ddaae29f72f29f611620847e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

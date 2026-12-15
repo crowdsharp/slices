@@ -1,0 +1,17 @@
+{
+  "slug": "w9-bhatia-davis-skew-var-6-10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "60",
+  "value_display": "60",
+  "notes": "Sums the secant-line bound on x^2 over [-6, 10] to certify the exact variance cap 60.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c769064b43cc0aae665a0176c1c1a21d8688a5a6f291ec24d2e9d6969e39afbf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 60.0
+}

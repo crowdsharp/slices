@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lp-minimax-duality-dag-ville-separating-simplex-minimax-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "45 LOC",
+  "value_display": "45 LOC (v4.36.0)",
+  "notes": "Applies Mathlib's Sion saddle theorem to the bilinear payoff on compact finite simplexes. Evaluating the saddle inequalities at the row and column vertices yields the exact locked witness.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d84cc6e92c8dd8930ec5dec96d161bec2384cf0a60f10b383db1a5d362e40fc3",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

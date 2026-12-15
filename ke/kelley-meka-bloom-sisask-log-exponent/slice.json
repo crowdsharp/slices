@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1/9",
-  "value_display": "0.11111 (1/9)",
-  "notes": "Proved the locked predicate at 1/9 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "1/7",
+  "value_display": "0.14286 (1/7)",
+  "notes": "Literature-backed benchmark from Rushil Raghavan, arXiv:2603.27045v3, Theorem 1.4. Lean verifies the exact locked scalar predicate and the conditional conversion from the (log N/log log N)^(1/6) estimate to a (log N)^(1/7) estimate. The input 3AP estimate is supplied by the cited paper.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "43343c72ce7c86208a4ca4ae7338d357a0631b68ade2bbc4a911c1808a952657",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "d72111a621a61e7bbb4c21f58ff156dbfaacd5fd481109c3240aaeb0678e80e0",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.1111111111111111
+  "value_float": 0.14285714285714285
 }

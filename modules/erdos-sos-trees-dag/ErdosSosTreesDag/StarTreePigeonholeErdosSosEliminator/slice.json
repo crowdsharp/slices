@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-sos-trees-dag-star-tree-pigeonhole-erdos-sos-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "64 LOC",
+  "value_display": "64 LOC (v4.36.0)",
+  "notes": "Builds on ranked field note #469. The degree sum supplies a hub of degree at least k-1. The guest hub already accounts for all guest edges, and an embedding of its leaves into the host hub's neighbourhood gives the required graph embedding.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "37dd7a6edc4a4da9bbc02655c904a35754bf176afb8e1b2f81124891eb560db9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -37,9 +37,7 @@ theorem target_lemma : w9_s0_1034_spec := by
     calc
       _ = ∑ i : Fin n, (w i * (x i-center)^2 +
           (2*(center-θ)) * (w i*(x i-center)) + w i*(center-θ)^2) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
+        exact Finset.sum_congr rfl (fun i _ => by ring)
       _ = _ := by
         simp only [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.sum_mul,hcenter,hw,one_mul,mul_zero,add_zero]
   change (∑ i : Fin n, w i * (x i - center)^2) ≤ (∑ i : Fin n, w i * (x i - θ)^2)

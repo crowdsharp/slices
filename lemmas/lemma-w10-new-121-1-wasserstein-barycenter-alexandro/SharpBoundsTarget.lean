@@ -30,9 +30,7 @@ theorem target_lemma : w10_new_121_1_spec := by
   have hsum :
     (∑ i : Fin d, (u i + a*v i)^2) =
       (∑ i : Fin d, ((u i)^2 + a^2*(v i)^2 + (2*a)*(u i*v i))) := by
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
+    exact Finset.sum_congr rfl (fun i _ => by ring)
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
   change (∑ i : Fin d, (u i + a*v i)^2) - (∑ i : Fin d, (u i)^2) -
       a^2 * (∑ i : Fin d, (v i)^2) = _ 

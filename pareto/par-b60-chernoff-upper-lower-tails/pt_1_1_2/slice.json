@@ -1,0 +1,18 @@
+{
+  "slug": "par-b60-chernoff-upper-lower-tails",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1,1/2",
+  "value_display": "(1, 1/2)",
+  "notes": "The upper bound is the rationalized logarithm lower bound. The lower bound follows by differentiating the excess and using log(1-d) <= -d.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50cbee48c49a5b2a9f3daba5c36b459ff8f62e23739d9a4e409ffa6e669bed90",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1",
+  "y_exact": "1/2"
+}

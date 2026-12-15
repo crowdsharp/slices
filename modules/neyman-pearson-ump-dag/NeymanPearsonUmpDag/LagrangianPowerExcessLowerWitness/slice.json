@@ -1,0 +1,16 @@
+{
+  "slug": "mod-neyman-pearson-ump-dag-lagrangian-power-excess-lower-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Uses the locked likelihood-ratio rule to show each pointwise product of test difference and Lagrangian density difference is nonnegative, then sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fbcee9231c3a9111588a57300cefc07b1aab7b55fe765a5b512c670d07d8658f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

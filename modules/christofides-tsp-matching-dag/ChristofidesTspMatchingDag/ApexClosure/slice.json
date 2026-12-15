@@ -1,0 +1,16 @@
+{
+  "slug": "mod-christofides-tsp-matching-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Replay the four verified ancestors and apply the reduction gate to the alternating matchings, parity sum, and half-sum bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0e9f3e45ba61f065ddf5208b2ddaef2954254664721072c58bc4be44bfc2a68",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

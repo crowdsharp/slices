@@ -2,15 +2,15 @@
   "slug": "lemma-w9-new-059-2-discrete-riccati-lqr-all-horizon-p",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 39 lines (2046 to 1986 bytes). Refactors CrowdSharp record #9808 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "15da496c740130618a95703bd40bf2bed4836c0d03deec6e7600552e8d3bfee6",
+  "proof_sha256": "7560b193ec81542c7b0013f65770642efa33af6d45f89f74c35f62563a3568d7",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

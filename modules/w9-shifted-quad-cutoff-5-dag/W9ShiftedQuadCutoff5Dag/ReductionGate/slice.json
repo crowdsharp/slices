@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-shifted-quad-cutoff-5-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Splits the empty range from the nonempty range and turns the sum into the exact two-stride telescope.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a7c1ce85834f1324409f72e393b21e001e8529e89c9840e3247ba5b4895cd3d7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

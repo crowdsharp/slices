@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n60",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21/2",
+  "value_display": "10.5 (21/2)",
+  "notes": "Lean verifies the exact ratio: sigma(60) = 168 and phi(60) = 16, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4b9dc79bbdb8c5f49c508c8f30cef220defbe9f2e638ef3a1b2fccd7e9a5739a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 10.5
+}

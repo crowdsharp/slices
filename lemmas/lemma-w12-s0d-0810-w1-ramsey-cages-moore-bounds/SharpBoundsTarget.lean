@@ -6,21 +6,15 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
 
 /- @donor: finite-pairwise-square-trace | The sum of pairwise squared differences is twice the unnormalized variance. -/
 theorem crowdsharp_pairwise_square_trace (n : ℕ) (x : Fin n → ℝ) :
     (∑ i, ∑ j, (x i - x j) ^ 2) =
       2 * ((n : ℝ) * (∑ i, (x i) ^ 2) - (∑ i, x i) ^ 2) := by
-  have h (i : Fin n) : (∑ j, (x i - x j) ^ 2) =
-      (n : ℝ) * (x i) ^ 2 - (2 * x i) * (∑ j, x j) + (∑ j, (x j) ^ 2) := by
-    have hconst : (n : ℝ) * (x i) ^ 2 = ∑ _j : Fin n, (x i) ^ 2 := by
-      simp [Finset.sum_const, nsmul_eq_mul]
-    rw [hconst, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl (fun j _ => by ring)
-  simp only [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
-    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  ring
+  have h (i j : Fin n) : (x i - x j)^2 = (x i)^2 + (x j)^2 - (2 * x i) * x j := by ring1
+  simp only [h, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul]
+  ring1
 
 example (x : Fin 8 → ℝ) :
     (∑ i, ∑ j, (x i - x j) ^ 2) = 2 * (8 * (∑ i, (x i) ^ 2) - (∑ i, x i) ^ 2) :=
@@ -41,7 +35,7 @@ def w12_s0d_0810_spec : Prop :=
 theorem target_lemma : w12_s0d_0810_spec := by
   intro n x
   rw [crowdsharp_pairwise_square_trace n x]
-  ring
+  ring1
 
 end CrowdSharp.Lemmas
 

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-finite-circle-point-count-p79",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "80",
+  "value_display": "80",
+  "notes": "Checks the exact count 80 of unit-circle points over the finite grid modulo 79 in the Lean kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ecc24b4f3a188abeac9ca7b088de7d2dbb95b9ffeac423f79ac4b36a07c9bd38",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 80.0
+}

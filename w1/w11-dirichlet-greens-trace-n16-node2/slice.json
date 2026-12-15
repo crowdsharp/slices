@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n16-node2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7/4",
+  "value_display": "1.75 (7/4)",
+  "notes": "Combines the two telescoping Dirichlet energy bounds across the chosen node to obtain the exact parallel-resistance constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c330229e4c7a249e69d5333275995cfafa9e758c4b04c56df0a7e4717a7e1711",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.75
+}

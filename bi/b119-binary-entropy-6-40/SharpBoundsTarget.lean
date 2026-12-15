@@ -1,23 +1,101 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bi/b119-binary-entropy-6-40/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under bi/b119-binary-entropy-6-40/ (exclude .lake/) -/
 
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+/- @donor: rational-scaled-log-enclosure | Two-sided rational bounds for logarithms via the atanh series and powers of two. -/
+section CrowdSharpDonor
+namespace CrowdSharpRationalLog
+
+/-- The first `terms` terms of the atanh expansion of the logarithm. -/
+def lower (q : ℚ) (terms : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range terms, ((q - 1) / (q + 1)) ^ (2 * i + 1) / (2 * i + 1 : ℕ)
+
+/-- The lower sum plus a geometric majorant of the remaining terms. -/
+def upper (q : ℚ) (terms : ℕ) : ℚ :=
+  lower q terms + 2 * ((q - 1) / (q + 1)) ^ (2 * terms + 1) /
+    (1 - ((q - 1) / (q + 1)) ^ 2)
+
+private theorem transform {q : ℚ} (hq : 1 ≤ q) :
+    let z : ℝ := ((q : ℝ) - 1) / ((q : ℝ) + 1)
+    0 ≤ z ∧ z < 1 ∧ (1 + z) / (1 - z) = (q : ℝ) := by
+  have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hden : (0 : ℝ) < (q : ℝ) + 1 := by linarith
+  refine ⟨div_nonneg (by linarith) hden.le, (div_lt_one hden).2 (by linarith), ?_⟩
+  field_simp
+  ring
+
+theorem lower_le_log {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    (lower q terms : ℝ) ≤ Real.log (q : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.sum_range_le_log_div hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold lower
+  push_cast
+  linarith only [h]
+
+theorem log_le_upper {q : ℚ} (hq : 1 ≤ q) (terms : ℕ) :
+    Real.log (q : ℝ) ≤ (upper q terms : ℝ) := by
+  obtain ⟨hz₀, hz₁, ratio⟩ := transform hq
+  have h := Real.log_div_le_sum_range_add hz₀ hz₁ terms
+  rw [ratio] at h
+  unfold upper lower
+  push_cast
+  rw [mul_div_assoc]
+  linarith only [h]
+
+theorem scaled_bounds (k terms : ℕ) {q lo hi : ℚ} (hq : 1 ≤ q)
+    (hlo : lo ≤ k * lower 2 terms + lower q terms)
+    (hhi : k * upper 2 terms + upper q terms ≤ hi) :
+    (lo : ℝ) ≤ Real.log ((2 : ℝ) ^ k * q) ∧ Real.log ((2 : ℝ) ^ k * q) ≤ hi := by
+  have hq₀ : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℚ) < 1) hq)
+  rw [Real.log_mul (by positivity) hq₀.ne', Real.log_pow]
+  have hlo' := (Rat.cast_le (K := ℝ)).2 hlo
+  have hhi' := (Rat.cast_le (K := ℝ)).2 hhi
+  push_cast at hlo' hhi'
+  have h₂ : (1 : ℚ) ≤ 2 := by norm_num
+  exact ⟨hlo'.trans (add_le_add
+      (mul_le_mul_of_nonneg_left (lower_le_log h₂ terms) (Nat.cast_nonneg k))
+      (lower_le_log hq terms)),
+    (add_le_add (mul_le_mul_of_nonneg_left (log_le_upper h₂ terms) (Nat.cast_nonneg k))
+      (log_le_upper hq terms)).trans hhi'⟩
+
+example : (0.69314718055994 : ℝ) ≤ Real.log 2 := by
+  have h : (69314718055994 / 10^14 : ℚ) ≤ lower 2 18 := by decide +kernel
+  have h' := ((Rat.cast_le (K := ℝ)).2 h).trans
+    (lower_le_log (by norm_num : (1 : ℚ) ≤ 2) 18)
+  norm_num at h' ⊢
+  exact h'
+
+end CrowdSharpRationalLog
+end CrowdSharpDonor
+/- @end_donor -/
+
+private theorem logtwo : (0.69314718055994530941723212144 : ℝ) ≤ Real.log (2/1 : ℝ) ∧
+    Real.log (2/1 : ℝ) ≤ (0.69314718055994530941723212147 : ℝ) := by
+  have h := CrowdSharpRationalLog.scaled_bounds 1 36 (q := 1/1)
+    (lo := 0.69314718055994530941723212144) (hi := 0.69314718055994530941723212147) (by norm_num) (by decide +kernel) (by decide +kernel)
+  convert h using 2 <;> norm_num
+
+private theorem la : (1.89711998488588130203997833921 : ℝ) ≤ Real.log (20/3 : ℝ) ∧
+    Real.log (20/3 : ℝ) ≤ (1.89711998488588130203997833924 : ℝ) := by
+  have h := CrowdSharpRationalLog.scaled_bounds 2 36 (q := 5/3)
+    (lo := 1.89711998488588130203997833921) (hi := 1.89711998488588130203997833924) (by norm_num) (by decide +kernel) (by decide +kernel)
+  convert h using 2 <;> norm_num
+
+private theorem lb : (0.16251892949777491318568895825 : ℝ) ≤ Real.log (20/17 : ℝ) ∧
+    Real.log (20/17 : ℝ) ≤ (0.16251892949777491318568895828 : ℝ) := by
+  have h := CrowdSharpRationalLog.scaled_bounds 0 36 (q := 20/17)
+    (lo := 0.16251892949777491318568895825) (hi := 0.16251892949777491318568895828) (by norm_num) (by decide +kernel) (by decide +kernel)
+  convert h using 2 <;> norm_num
 
 namespace SharpBounds
 
@@ -26,48 +104,17 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   C ≤ -(((6 : ℝ) / 40) * (Real.log ((6 : ℝ) / 40) / Real.log 2) +
     (((34 : ℝ) / 40) * (Real.log ((34 : ℝ) / 40) / Real.log 2)))
 
-theorem target_bound : target_pred (609 / 1000) := by
+theorem target_bound : target_pred (0.60984030471640042363630) := by
   unfold target_pred
-  have hlog6 : Real.log 6 = (2:ℝ)*Real.log 2 + Real.log (3/2:ℝ) := by
-    calc Real.log 6 = Real.log ((2:ℝ)^2 * (3/2:ℝ)) := by norm_num
-         _ = _ := by rw [Real.log_mul (by norm_num) (by norm_num),Real.log_pow]; norm_num
-  have hlo6 := Real.sum_range_le_log_div (show (0:ℝ) ≤ (1/5:ℝ) by norm_num) (by norm_num : (1/5:ℝ) < 1) 12
-  rw [show (1+(1/5:ℝ))/(1-(1/5:ℝ)) = (3/2:ℝ) by norm_num] at hlo6
-  norm_num [Finset.sum_range_succ] at hlo6
-  have hhi6 := Real.log_div_le_sum_range_add (show (0:ℝ) ≤ (1/5:ℝ) by norm_num) (by norm_num : (1/5:ℝ) < 1) 12
-  rw [show (1+(1/5:ℝ))/(1-(1/5:ℝ)) = (3/2:ℝ) by norm_num] at hhi6
-  norm_num [Finset.sum_range_succ] at hhi6
-  have hlog34 : Real.log 34 = (5:ℝ)*Real.log 2 + Real.log (17/16:ℝ) := by
-    calc Real.log 34 = Real.log ((2:ℝ)^5 * (17/16:ℝ)) := by norm_num
-         _ = _ := by rw [Real.log_mul (by norm_num) (by norm_num),Real.log_pow]; norm_num
-  have hlo34 := Real.sum_range_le_log_div (show (0:ℝ) ≤ (1/33:ℝ) by norm_num) (by norm_num : (1/33:ℝ) < 1) 12
-  rw [show (1+(1/33:ℝ))/(1-(1/33:ℝ)) = (17/16:ℝ) by norm_num] at hlo34
-  norm_num [Finset.sum_range_succ] at hlo34
-  have hhi34 := Real.log_div_le_sum_range_add (show (0:ℝ) ≤ (1/33:ℝ) by norm_num) (by norm_num : (1/33:ℝ) < 1) 12
-  rw [show (1+(1/33:ℝ))/(1-(1/33:ℝ)) = (17/16:ℝ) by norm_num] at hhi34
-  norm_num [Finset.sum_range_succ] at hhi34
-  have hlog40 : Real.log 40 = (5:ℝ)*Real.log 2 + Real.log (5/4:ℝ) := by
-    calc Real.log 40 = Real.log ((2:ℝ)^5 * (5/4:ℝ)) := by norm_num
-         _ = _ := by rw [Real.log_mul (by norm_num) (by norm_num),Real.log_pow]; norm_num
-  have hlo40 := Real.sum_range_le_log_div (show (0:ℝ) ≤ (1/9:ℝ) by norm_num) (by norm_num : (1/9:ℝ) < 1) 12
-  rw [show (1+(1/9:ℝ))/(1-(1/9:ℝ)) = (5/4:ℝ) by norm_num] at hlo40
-  norm_num [Finset.sum_range_succ] at hlo40
-  have hhi40 := Real.log_div_le_sum_range_add (show (0:ℝ) ≤ (1/9:ℝ) by norm_num) (by norm_num : (1/9:ℝ) < 1) 12
-  rw [show (1+(1/9:ℝ))/(1-(1/9:ℝ)) = (5/4:ℝ) by norm_num] at hhi40
-  norm_num [Finset.sum_range_succ] at hhi40
+  have hlog (a b : ℝ) (he : a = b⁻¹) : Real.log a = -Real.log b := by
+    rw [he, Real.log_inv]
+  rw [hlog (6/40) (40/6) (by norm_num), hlog (34/40) (40/34) (by norm_num)]
+  rw [show -((6/40 : ℝ) * (-Real.log (40/6) / Real.log 2) +
+     (34/40 : ℝ) * (-Real.log (40/34) / Real.log 2)) =
+      ((6/40 : ℝ)*Real.log (40/6)+(34/40 : ℝ)*Real.log (40/34))/Real.log 2 by ring]
   have hpos : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have he : -(((6 : ℝ) / 40) * (Real.log ((6 : ℝ) / 40) / Real.log 2) +
-      ((34 : ℝ) / 40) * (Real.log ((34 : ℝ) / 40) / Real.log 2)) =
-      - (((6 : ℝ) / 40) * (Real.log 6 - Real.log 40) +
-         ((34 : ℝ) / 40) * (Real.log 34 - Real.log 40)) / Real.log 2 := by
-    rw [Real.log_div (show (6 : ℝ) ≠ 0 by norm_num) (show (40 : ℝ) ≠ 0 by norm_num)]
-    try rw [Real.log_div (show (34 : ℝ) ≠ 0 by norm_num) (show (40 : ℝ) ≠ 0 by norm_num)]
-    ring
-  rw [he]
-  apply (le_div_iff₀ hpos).mpr
-  rw [hlog6, hlog34, hlog40]
-  try simp only [Real.log_one, add_zero, zero_mul]
-  linarith only [Real.log_two_lt_d9, Real.log_two_gt_d9, hlo6, hhi6, hlo34, hhi34, hlo40, hhi40]
+  apply (le_div_iff₀ hpos).2
+  linarith only [la.1, lb.1, logtwo.2]
 
 end SharpBounds
 

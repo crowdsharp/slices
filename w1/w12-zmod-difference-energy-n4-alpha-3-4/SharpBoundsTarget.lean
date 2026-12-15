@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
@@ -41,8 +40,7 @@ theorem target_bound : target_pred (43/108) := by
       Nat.cast_ofNat] at htail
     have hsum := Finset.sum_erase_add Finset.univ g (Finset.mem_univ 0)
     rw [hs] at hsum
-    have htailMass : (∑ x ∈ (Finset.univ : Finset (ZMod 4)).erase 0, g x) = 1-g 0 := by
-      linarith only [hsum]
+    have htailMass := eq_sub_of_add_eq hsum
     rw [htailMass] at htail
     have hsumSq := Finset.sum_erase_add Finset.univ (fun x : ZMod 4 => (g x)^2)
       (Finset.mem_univ 0)

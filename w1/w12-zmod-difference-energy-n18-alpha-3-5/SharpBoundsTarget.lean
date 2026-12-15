@@ -3,9 +3,7 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.Group.Translate
 import Mathlib.Data.Finset.CastCard
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
 open scoped BigOperators
@@ -24,9 +22,9 @@ private theorem cyclicQuadratic_mono {n a b : ℝ} (hn : 1 < n)
   unfold cyclicQuadratic
   apply (le_of_mul_le_mul_right ?_ hp)
   calc
-    _ = (n-1)*a^2 + (1-a)^2 := by field_simp
-    _ ≤ (n-1)*b^2 + (1-b)^2 := by nlinarith only [hprod]
-    _ = _ := by field_simp
+    _ = a^2*(n-1) + (1-a)^2 := by rw [add_mul, div_mul_cancel₀ _ hp.ne']
+    _ ≤ b^2*(n-1) + (1-b)^2 := by nlinarith only [hprod]
+    _ = _ := by rw [add_mul, div_mul_cancel₀ _ hp.ne']
 
 private theorem square_sum_floor {G : Type*} [Fintype G] [Zero G]
     (f : G → ℝ) (hn : 1 < (Fintype.card G : ℝ)) (hm : (∑ x, f x) = 1) :
@@ -73,7 +71,7 @@ theorem cyclic_difference_energy_floor {G : Type*} [Fintype G] [AddCommGroup G]
     have hid : (n*b-1)*(n-1) = (n*a-1)^2 := by
       dsimp [b, cyclicQuadratic]
       field_simp
-      ring
+      ring1
     nlinarith only [hid, sq_nonneg (n*a-1)]
   have ho : b ≤ correlation f 0 := by
     have hq := (cyclicQuadratic_mono hn ha hfa).trans (square_sum_floor f hn hf)
@@ -97,7 +95,7 @@ private theorem sum_flat {G : Type*} [Fintype G] [Zero G] (f : G → ℝ) (u : �
   rw [hflat]
   simp only [Finset.sum_const, nsmul_eq_mul,
     Finset.cast_card_erase_of_mem (Finset.mem_univ (0 : G)), Finset.card_univ]
-  ring
+  ring1
 
 private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
     (a : ℝ) (hn : 1 < (Fintype.card G : ℝ)) (ha : 0 ≤ a) (ha1 : a ≤ 1) :
@@ -116,8 +114,8 @@ private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
   have hm : (∑ x, f x) = 1 := by
     rw [sum_flat f u hoff, hzero]
     change a + (n-1)*((1-a)/(n-1)) = 1
-    field_simp
-    ring
+    rw [mul_div_cancel₀ _ hn0]
+    ring1
   refine ⟨f, ?_, hm, hzero.ge, ?_⟩
   · intro x
     by_cases hx : x = 0
@@ -149,7 +147,7 @@ private theorem cyclic_energy_equality {G : Type*} [Fintype G] [AddCommGroup G]
         simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
           nsmul_eq_mul, ← Finset.mul_sum, hsb, hshift]
         change n*u^2 + (u*(a-u))*1 + (u*(a-u))*1 = _
-        ring
+        ring1
   let v := n*u^2 + 2*u*(a-u)
   have hmass := correlation_mass f hm
   change (∑ d, g d) = 1 at hmass

@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n38",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1196",
+  "value_display": "1196",
+  "notes": "Lean verifies the exact summatory divisor value 1196 through 38 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e5eb6cf91fcef929ffd8bb11bdb72e348a1b9f9694c9e55e01295a6698c9861c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1196.0
+}

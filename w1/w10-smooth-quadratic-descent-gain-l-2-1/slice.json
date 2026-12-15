@@ -1,0 +1,17 @@
+{
+  "slug": "w10-smooth-quadratic-descent-gain-l-2-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Completing the square gives the sharp conjugate coefficient 1/4. Equality holds with s = -(1/2)g.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "93a5e28e62cb7006a96698f4f551026a3653bb5c377a4bdf2f00caaaaf74b2bf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}

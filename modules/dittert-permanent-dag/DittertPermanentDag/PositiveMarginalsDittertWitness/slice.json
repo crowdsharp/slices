@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dittert-permanent-dag-positive-marginals-dittert-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7353 LOC",
+  "value_display": "7353 LOC (v4.36.0)",
+  "notes": "Solved the positive-marginals witness via the complete pinned DittertAux.resolved development and its finite certificates, including matrices with zero entries. Uses explicit standard tactics and declarations and retains upstream attribution from the summit development.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "739060ca34506d78e1cecfac4248e634e6dee7b57802022cd44f8195f246ccc7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

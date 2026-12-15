@@ -1,0 +1,17 @@
+{
+  "slug": "b231-fuss-cat-6-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51748450055497441795483854253930592178",
+  "value_display": "5.1748e+37",
+  "notes": "Evaluates the exact 6-ary Fuss-Catalan number at n=35 via choose(6n,n)/(5n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ddd6b8c99a4017ca6cb770316c9761070e7a89fe69a627c8a23dd2c2fc8b2a4f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 5.174845005549744e+37
+}

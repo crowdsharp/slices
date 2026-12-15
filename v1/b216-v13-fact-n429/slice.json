@@ -1,0 +1,17 @@
+{
+  "slug": "b216-v13-fact-n429",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35",
+  "value_display": "35",
+  "notes": "Legendre’s formula reduces the exact valuation of 429! to the two nonzero quotients floor(429/13)+floor(429/169).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0575e7666094cad26c3fc48d4cdf518b2a612e32269d9a8a60a7745edd234208",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 35.0
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kurepa-left-factorial-dag-kurepa-prime-shard2",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "348 LOC",
+  "value_display": "348 LOC (v4.36.0)",
+  "notes": "A sound primitive recursion computes factorial and left-factorial residues. Kernel-reduced certificates on intervals of at most sixteen moduli cover the complete locked interval, even without primality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "29ad2723cba6de4642d1aa425468642bc8604f1fb002cbebc2e1754025e47779",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

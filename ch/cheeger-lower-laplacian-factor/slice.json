@@ -1,17 +1,17 @@
 {
   "slug": "cheeger-lower-laplacian-factor",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1/2",
   "value_display": "0.5 (1/2)",
-  "notes": "Proved the locked predicate at 1/2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 83 to 81 lines (4444 to 4385 bytes). Refactors CrowdSharp record #30579 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d857b416d616b6c2b8cfd7788474cb17a803f7d416850cf806854016553eeac6",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "1778dc19584c91cb20c1aabb9b473f274b78d67bd2d4e3b36c3ad4dfde51fc1c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.5
 }

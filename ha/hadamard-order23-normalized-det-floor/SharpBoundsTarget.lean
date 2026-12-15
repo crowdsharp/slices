@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 /- Matrix data: class 1 of Ali Uyar's December 2026 order-23 verification,
 https://github.com/aliuyar1234/verified-math-bounds/blob/main/179-hadamard-maximal-det-23/designs_r2.txt.
@@ -19,9 +16,6 @@ def HadamardOrder23NormalizedDetFloor (C : ℝ) : Prop :=
     (∀ i j : Fin 23, M i j = 1 ∨ M i j = -1) ∧
     C * ((2 : ℝ) ^ 22) ≤ ((|Matrix.det M| : ℤ) : ℝ)
 
-end SharpBounds
-
-namespace SharpBounds
 private abbrev Mat := Matrix (Fin 23) (Fin 23) ℤ
 private def mask : Array ℕ := #[0,5862658,5331540,4902264,8130001,3202248,1526881,3086156,630693,1921468,3920657,506322,2701435,6657074,4404377,6443495,7240352,8102116,7539626,6199311,5550953,6678797,5096139]
 private def A : Mat := fun i j => if (mask[i.val]!).testBit j.val then 1 else -1

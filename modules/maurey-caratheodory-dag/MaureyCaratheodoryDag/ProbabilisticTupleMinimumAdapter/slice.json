@@ -1,0 +1,16 @@
+{
+  "slug": "mod-maurey-caratheodory-dag-probabilistic-tuple-minimum-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "At least one weight is positive because the total mass is one. If all errors exceeded B, the weighted sum would strictly exceed B at that positive mass, contradicting the assumed bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f2e83e009b13ba7a0e25e544f068d7a9d6c2dcd85fea8385f68feae200fa9d49",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

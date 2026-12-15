@@ -1,0 +1,16 @@
+{
+  "slug": "mod-eckart-young-svd-dag-orthogonal-projection-frobenius-lower-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "56 LOC",
+  "value_display": "56 LOC (v4.36.0)",
+  "notes": "Uses orthonormality to expand each column residual as the projection error plus a sum of squared coordinate differences, then sums over the columns.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "aee0fc066c4a6f793b7e487099f77458f39ed071791068c312f264d348b38144",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

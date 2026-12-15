@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
@@ -30,22 +27,12 @@ def target_pred (C : ℝ) : Prop :=
 private theorem weightedVariance_nonneg (n : ℕ) (w z : Fin n → ℝ)
     (hw : ∀ i, 0 ≤ w i) (hmass : ∑ i, w i = 1) :
     0 ≤ (∑ i, w i * (z i)^2) - (∑ i, w i * z i)^2 := by
-  let m : ℝ := ∑ i, w i * z i
-  have hpos : 0 ≤ ∑ i, w i * (z i - m)^2 :=
-    Finset.sum_nonneg (fun i _ => mul_nonneg (hw i) (sq_nonneg _))
-  have heq : (∑ i, w i * (z i - m)^2) =
-      (∑ i, w i * (z i)^2) - (2*m)*m + m^2 := by
-    calc
-      _ = ∑ i, (w i * (z i)^2 - (2*m)*(w i*z i) + m^2*w i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
-      _ = _ := by
-        simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hmass, mul_one]
-        rfl
-  rw [heq] at hpos
-  change 0 ≤ (∑ i, w i * (z i)^2) - m^2
-  nlinarith only [hpos]
+  apply sub_nonneg.mpr
+  have h := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul Finset.univ
+    (r := fun i => w i * z i) (f := w) (g := fun i => w i * (z i)^2)
+    (fun i _ => hw i) (fun i _ => mul_nonneg (hw i) (sq_nonneg _))
+    (fun i _ => by rw [mul_pow, pow_two, mul_assoc])
+  simpa only [hmass, one_mul] using h
 
 private theorem weightedVariance_le (n : ℕ) (w z : Fin n → ℝ) (D : ℝ)
     (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, 0 ≤ z i ∧ z i ≤ D) :
@@ -54,11 +41,8 @@ private theorem weightedVariance_le (n : ℕ) (w z : Fin n → ℝ) (D : ℝ)
     rw [Finset.mul_sum]
     apply Finset.sum_le_sum
     intro i _
-    have hp := mul_nonneg (hz i).1 (sub_nonneg.mpr (hz i).2)
-    have h : (z i)^2 ≤ D*z i := by nlinarith only [hp]
-    calc
-      _ ≤ w i * (D*z i) := mul_le_mul_of_nonneg_left h (hw i)
-      _ = _ := by ring
+    simpa only [pow_two, ← mul_assoc, mul_comm D (w i)] using
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hz i).2 (hw i)) (hz i).1)
   nlinarith only [hsecond, sq_nonneg ((∑ i, w i * z i) - D / 2)]
 
 theorem target_bound : target_pred (45/4) := by
@@ -79,30 +63,29 @@ theorem target_bound : target_pred (45/4) := by
     have hzMean : (∑ i, w i * z i) = 15 * mu + (s*3) * mv := by
       calc
         _ = ∑ i, (15*(w i*u i) + (s*3)*(w i*v i)) := by
-          apply Finset.sum_congr rfl
-          intro i _
+          refine Finset.sum_congr rfl (fun i _ => ?_)
           dsimp only [z]
-          ring
-        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum]; rfl
+          ring1
+        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, mu, mv]
     have hzSecond : (∑ i, w i * (z i)^2) =
         (15 : ℝ)^2*uu + (s*3)^2*vv + (2*15*s*3)*uv := by
       calc
         _ = ∑ i, ((15 : ℝ)^2*(w i*(u i)^2) + (s*3)^2*(w i*(v i)^2) +
                 (2*15*s*3)*(w i*u i*v i)) := by
-          apply Finset.sum_congr rfl
-          intro i _
+          refine Finset.sum_congr rfl (fun i _ => ?_)
           dsimp only [z]
-          ring
-        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum]; rfl
+          ring1
+        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, uu, vv, uv]
     have hz := weightedVariance_nonneg n w z hw hmass
     rw [hzMean, hzSecond] at hz
-    convert hz using 1; ring
+    convert hz using 1
+    ring1
   have hp := hcov 1
   have hm := hcov (-1)
   change uu - mu^2 ≤ (3 : ℝ)^2 / 4 at hu
   change vv - mv^2 ≤ (15 : ℝ)^2 / 4 at hv
   change |uv - mu * mv| ≤ (45/4 : ℝ)
-  exact abs_le.2 ⟨by nlinarith only [hp, hu, hv], by nlinarith only [hm, hu, hv]⟩
+  exact abs_le.2 ⟨by linarith only [hp, hu, hv], by linarith only [hm, hu, hv]⟩
 
 end SharpBounds
 

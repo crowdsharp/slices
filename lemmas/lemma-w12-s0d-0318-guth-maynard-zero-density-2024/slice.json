@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0318-guth-maynard-zero-density-2024",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3227 to 3151 bytes). Refactors CrowdSharp record #7064 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f5b0b66290b55c7f02ffb4f628b9139f7409c337689abf9b7efc14c7464f17a3",
+  "proof_sha256": "6f9896971900603732080780f353d74f7db43838427b9a7b43e65148c129a2d1",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

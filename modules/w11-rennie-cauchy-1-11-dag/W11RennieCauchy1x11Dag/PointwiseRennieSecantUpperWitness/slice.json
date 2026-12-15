@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-rennie-cauchy-1-11-dag-pointwise-rennie-secant-upper-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "On the locked interval [1, 11], use nonnegativity of (x - 1)(11 - x) and cancel the positive denominator.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "11113a2fa0b6975fd10b911863c53a387a893a675a4421912668eb031443dc06",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

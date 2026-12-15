@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-16-mean-9",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "63",
+  "value_display": "63",
+  "notes": "Uses x(16-x) >= 0 pointwise, then the unit mass and prescribed mean 9, to prove the exact Bhatia-Davis cap 63.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c935e0a13559d35d697e93fba124219775c9aa83d27bb7307a50d71d24de4fdb",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 63.0
+}

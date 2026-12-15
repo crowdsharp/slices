@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-22-mean-7",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "105",
+  "value_display": "105",
+  "notes": "Uses x(22-x) >= 0 pointwise, then the unit mass and prescribed mean 7, to prove the exact Bhatia-Davis cap 105.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b1600919ddde8ba66f5d65e7ea403113c78a366e2b435f1ac80cac28dc74abca",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 105.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/8",
+  "value_display": "0.625 (5/8)",
+  "notes": "The kernel verifies 20 squarefree integers in the closed interval from 1 to 32, giving the exact density 5/8.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8bf0f5955828036e9c1e15195c7dba2035886ee26987da0e64f8cba540712f4b",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.625
+}

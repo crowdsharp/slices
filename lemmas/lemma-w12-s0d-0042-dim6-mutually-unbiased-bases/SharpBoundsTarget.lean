@@ -56,9 +56,8 @@ def w12_s0d_0042_spec : Prop :=
     (∑ j ∈ Finset.range N, ((2 : ℝ) * (f (j + 2) - (2 : ℝ) * f (j + 1) + f j) + (3 : ℝ) * (f (j + 1) - f j))) =
       (2 : ℝ) * ((f (N + 1) - f N) - (f 1 - f 0)) + (3 : ℝ) * (f N - f 0)
 
-theorem target_lemma : w12_s0d_0042_spec := by
-  intro N f
-  exact crowdsharp_weighted_second_difference_telescope N f 2 3
+theorem target_lemma : w12_s0d_0042_spec :=
+  fun N f => crowdsharp_weighted_second_difference_telescope N f 2 3
 
 end CrowdSharp.Lemmas
 

@@ -1,9 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.FrobeniusNumber
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 open scoped Classical

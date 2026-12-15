@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n816",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "50",
+  "value_display": "50",
+  "notes": "Legendre’s formula reduces the exact valuation of 816! to the two nonzero quotients floor(816/17)+floor(816/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a072fff5ea6ca5bb5461af60c48c618dbb3fa253313052f929f6e79a83fbdab2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 50.0
+}

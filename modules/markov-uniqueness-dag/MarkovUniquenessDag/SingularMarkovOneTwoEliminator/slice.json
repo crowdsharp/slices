@@ -1,0 +1,16 @@
+{
+  "slug": "mod-markov-uniqueness-dag-singular-markov-one-two-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "50 LOC",
+  "value_display": "50 LOC (v4.36.0)",
+  "notes": "A repeated entry a forces a² to divide the remaining entry b squared, so b=a·s. Cancelling gives 2+s²=3as, hence s divides 2 and a=1. Check z=1 and z=2 directly in the ordered coordinates.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "92b19c1d4b48fb15745dd308160a306a8567778bc4760390b177bdac3c64ec79",
+  "recorded_date": "2026-12-14",
+  "verified_by": "crowdsharp-gatekeeper"
+}

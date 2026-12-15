@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n49",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1987",
+  "value_display": "1987",
+  "notes": "Lean verifies the exact summatory divisor value 1987 through 49 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ba4bf7dd0f677189b8e5cd5ccefa81ad0d660e8fea53648e02afa1635746df88",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1987.0
+}

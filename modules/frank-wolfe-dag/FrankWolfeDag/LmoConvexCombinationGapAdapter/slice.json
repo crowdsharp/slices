@@ -1,0 +1,16 @@
+{
+  "slug": "mod-frank-wolfe-dag-lmo-convex-combination-gap-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "Averages the atomwise oracle inequality with the normalized nonnegative weights, exchanges the two finite sums, and applies the first-order convexity inequality at the resulting point.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "347109af55a4ab4eeae14c3b5d426ffefae92cbde1e0d608a6f02a9076ec2567",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

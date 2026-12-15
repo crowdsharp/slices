@@ -1,0 +1,17 @@
+{
+  "slug": "b291-sum-sigma4-n48",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "55750690",
+  "value_display": "55750690",
+  "notes": "Lean verifies the exact summatory fourth-power divisor value 55750690 through 48 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "95a951257c1610fd71275d2d645a5c3c0eb0e99c2f1227b5dc7688098b18fbf4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 55750690.0
+}

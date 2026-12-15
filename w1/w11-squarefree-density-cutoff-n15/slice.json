@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11/15",
+  "value_display": "0.73333 (11/15)",
+  "notes": "The kernel verifies 11 squarefree integers in the closed interval from 1 to 15, giving the exact density 11/15.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fcc4ee0fc9a690273049ac08fef618394682dabfb71bac881447593e20ebb87d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7333333333333333
+}

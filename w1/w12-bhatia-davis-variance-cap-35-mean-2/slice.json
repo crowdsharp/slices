@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-35-mean-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "66",
+  "value_display": "66",
+  "notes": "Uses x(35-x) >= 0 pointwise, then the unit mass and prescribed mean 2, to prove the exact Bhatia-Davis cap 66.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4ece1f7f5492400c5e56ffb5338a281283cd1dc3e4c87de918ac48313ab03887",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 66.0
+}

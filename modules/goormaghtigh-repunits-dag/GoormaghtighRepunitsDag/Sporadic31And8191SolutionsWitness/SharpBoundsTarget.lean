@@ -1,0 +1,10 @@
+import GoormaghtighRepunitsDag.Specs
+
+namespace GoormaghtighRepunitsDag.Sporadic31And8191SolutionsWitness
+
+theorem sporadic_31_8191_goormaghtigh_ok : Specs.Sporadic31And8191SolutionsWitnessSpec := by
+  unfold Specs.Sporadic31And8191SolutionsWitnessSpec
+  decide
+
+#print axioms sporadic_31_8191_goormaghtigh_ok
+end GoormaghtighRepunitsDag.Sporadic31And8191SolutionsWitness

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chevalley-warning-dag-low-degree-mv-poly-grid-sum-zero-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Specializes Mathlib's multivariate grid-sum theorem to ZMod p on Fin n and normalizes the two cardinalities and product order.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5b99b194082c3fdcbcac0cbb01945ac53696da1e9b80ff05af2c9ef38e755041",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

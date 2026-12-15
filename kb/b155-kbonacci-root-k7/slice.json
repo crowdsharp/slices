@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k7",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "398392839321/200000000000",
+  "value_display": "1.99196 (398392839321/200000000000)",
+  "notes": "Exact rational lower certificate for the k=7 polynomial. The rational value 398392839321/200000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f7616eeb1bdbbf478398781223a1637fb643d093a2f49f33804f337113a22246",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.991964196605
+}

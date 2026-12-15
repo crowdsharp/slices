@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-0536-w13-wheel-zagreb2-asymp",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 60 to 58 lines (1775 to 1704 bytes). Refactors CrowdSharp record #7364 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fdbdc1b0327e77248d3fe48a7c7e58343e0c7a75fb365813179b7468fd41bb56",
+  "proof_sha256": "d7e49753b531d15a5ad4dcc74447562038cb57ed7ee319ddc71817d1a8f54bbb",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

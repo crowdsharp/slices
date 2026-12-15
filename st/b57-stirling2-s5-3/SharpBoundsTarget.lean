@@ -1,7 +1,4 @@
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.List.Nodup
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.FinCases

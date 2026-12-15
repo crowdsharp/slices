@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bulow-klemperer-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Combines the conditional zero-mean maximum comparison with the profile tower formula and the last-bidder maximum split. All three hypotheses and the conclusion use the unchanged locked Specs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f0b96bf4c3df3d2eede0b796d0cff1ed954819a6e5e9d42c6fc964aaf97d8729",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

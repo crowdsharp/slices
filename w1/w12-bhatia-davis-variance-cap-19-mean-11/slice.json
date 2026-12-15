@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-19-mean-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "88",
+  "value_display": "88",
+  "notes": "Uses x(19-x) >= 0 pointwise, then the unit mass and prescribed mean 11, to prove the exact Bhatia-Davis cap 88.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9e05abd864517e54bcd42b46140adf1786a61c28f76088e9ddd3c5a122d1c5cc",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 88.0
+}

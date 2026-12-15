@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-ternary-2n-dag-mod18-fourteen-of-eighteen-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "45 LOC",
+  "value_display": "45 LOC (v4.36.0)",
+  "notes": "Uses the exact period 18 modulo 27 and 14 small residue witnesses, then transfers each digit to the full power.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2edaf22af4b0359c6504e525c069baeb58138eaa15802c7d79a5b67da70f9e72",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

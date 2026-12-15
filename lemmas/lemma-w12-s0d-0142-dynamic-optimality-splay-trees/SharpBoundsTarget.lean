@@ -5,9 +5,6 @@
    Submit Proof:     POST /api/lemmas/submit (JSON `slug`: `lemma-w12-s0d-0142-dynamic-optimality-splay-trees`) OR PR to https://github.com/crowdsharp/slices under lemmas/lemma-w12-s0d-0142-dynamic-optimality-splay-trees/ (exclude .lake/) -/
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Fin
@@ -19,9 +16,7 @@ theorem quadratic_jensen_defect {ι : Type*} (s : Finset ι) (u v : ι → ℝ) 
     (∑ i ∈ s, (p * (u i)^2 + (1-p) * (v i)^2 - (p*u i+(1-p)*v i)^2)) =
       (p*(1-p)) * (∑ i ∈ s, (u i-v i)^2) := by
   rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
+  exact Finset.sum_congr rfl (fun i _ => by ring1)
 
 example {n : ℕ} (u v : Fin n → ℝ) :
     (∑ i, ((1/2 : ℝ) * (u i)^2 + (1/2 : ℝ) * (v i)^2 -

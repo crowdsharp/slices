@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-16-mean-15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15",
+  "value_display": "15",
+  "notes": "Uses x(16-x) >= 0 pointwise, then the unit mass and prescribed mean 15, to prove the exact Bhatia-Davis cap 15.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6d55a7ea64ec5d7b2f0c67207bbf274984685ace90cdc816cafcc934a39dac51",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 15.0
+}

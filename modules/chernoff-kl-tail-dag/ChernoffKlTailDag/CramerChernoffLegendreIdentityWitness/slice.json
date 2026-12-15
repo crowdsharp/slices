@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chernoff-kl-tail-dag-cramer-chernoff-legendre-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30 LOC",
+  "value_display": "30 LOC (v4.36.0)",
+  "notes": "Chooses log(A/B) with A=a/p and B=(1-a)/(1-p). The Bernoulli MGF becomes B inverse and its product with the tilt simplifies to the locked KL expression.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ccdf640ca5b17cb3965fa4b7782e135c2eb53fae707a2ac6ef6276048a795f7c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -4,11 +4,6 @@
    Required Export:  theorem target_bound : AgmTriangleJoinExponentBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ag/agm-triangle-join-exponent/ (exclude .lake/) -/
 
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Positivity
 

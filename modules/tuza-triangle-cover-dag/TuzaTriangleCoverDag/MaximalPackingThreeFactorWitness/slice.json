@@ -1,0 +1,16 @@
+{
+  "slug": "mod-tuza-triangle-cover-dag-maximal-packing-three-factor-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "82 LOC",
+  "value_display": "82 LOC (v4.36.0)",
+  "notes": "Chooses a maximum packing of triangles with disjoint edge sets and covers with their union. A triangle missed by the union would extend the packing. The union has cardinality at most three times the packing size.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b262592649a2fe2cc03e39379f96428e59868bd3c1b6280f6801e1666a943603",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

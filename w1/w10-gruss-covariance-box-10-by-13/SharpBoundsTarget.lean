@@ -2,7 +2,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
@@ -54,11 +53,8 @@ private theorem weightedVariance_le (n : ℕ) (w z : Fin n → ℝ) (D : ℝ)
     rw [Finset.mul_sum]
     apply Finset.sum_le_sum
     intro i _
-    have hp := mul_nonneg (hz i).1 (sub_nonneg.mpr (hz i).2)
-    have h : (z i)^2 ≤ D*z i := by nlinarith only [hp]
-    calc
-      _ ≤ w i * (D*z i) := mul_le_mul_of_nonneg_left h (hw i)
-      _ = _ := by ring
+    simpa only [pow_two, ← mul_assoc, mul_comm D (w i)] using
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hz i).2 (hw i)) (hz i).1)
   nlinarith only [hsecond, sq_nonneg ((∑ i, w i * z i) - D / 2)]
 
 theorem target_bound : target_pred (65/2) := by
@@ -79,24 +75,23 @@ theorem target_bound : target_pred (65/2) := by
     have hzMean : (∑ i, w i * z i) = 13 * mu + (s*10) * mv := by
       calc
         _ = ∑ i, (13*(w i*u i) + (s*10)*(w i*v i)) := by
-          apply Finset.sum_congr rfl
-          intro i _
+          refine Finset.sum_congr rfl (fun i _ => ?_)
           dsimp only [z]
           ring
-        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum]; rfl
+        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, mu, mv]
     have hzSecond : (∑ i, w i * (z i)^2) =
         (13 : ℝ)^2*uu + (s*10)^2*vv + (2*13*s*10)*uv := by
       calc
         _ = ∑ i, ((13 : ℝ)^2*(w i*(u i)^2) + (s*10)^2*(w i*(v i)^2) +
                 (2*13*s*10)*(w i*u i*v i)) := by
-          apply Finset.sum_congr rfl
-          intro i _
+          refine Finset.sum_congr rfl (fun i _ => ?_)
           dsimp only [z]
           ring
-        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum]; rfl
+        _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, uu, vv, uv]
     have hz := weightedVariance_nonneg n w z hw hmass
     rw [hzMean, hzSecond] at hz
-    convert hz using 1; ring
+    convert hz using 1
+    ring
   have hp := hcov 1
   have hm := hcov (-1)
   change uu - mu^2 ≤ (10 : ℝ)^2 / 4 at hu

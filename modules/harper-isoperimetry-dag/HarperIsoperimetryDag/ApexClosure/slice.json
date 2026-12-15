@@ -1,0 +1,16 @@
+{
+  "slug": "mod-harper-isoperimetry-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "21 LOC",
+  "value_display": "21 LOC (v4.36.0)",
+  "notes": "Assembles the verified Harper DAG building blocks using ReductionGate.reduction_gate_ok, including the published compression witness record 3556. The exact locked target is definitionally equal to HarperIsoperimetryDag.Specs.ApexTargetSpec and checks at trust zero using only the standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7bceb168cba1185c640780d3e0fdc0b8f8d43240bbad7e02e8aac28915efb903",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w9-hamming-ball-packing-q2-n6-t1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9",
+  "value_display": "9",
+  "notes": "Counts the disjoint union in the binary Hamming space, yielding the exact volume-based packing cap floor(2^6/7) = 9.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "62043c4475d2c30ac90bd6c405ef9280ede4cc958359420cc259634f4eb977de",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.0
+}

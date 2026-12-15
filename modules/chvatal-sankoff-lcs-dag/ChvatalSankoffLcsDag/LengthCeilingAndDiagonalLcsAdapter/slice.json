@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chvatal-sankoff-lcs-dag-length-ceiling-and-diagonal-lcs-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Uses recursion on the sum of both input lengths for the exact locked binLcsLen ceiling and list induction for the diagonal equality. The module imports the locked recursion directly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5b55d1e29a9c926317d1ef0a37e8ab515302d1cca702a346616ac2e4176c84eb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

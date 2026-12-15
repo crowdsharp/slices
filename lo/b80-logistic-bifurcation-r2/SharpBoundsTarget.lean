@@ -1,23 +1,15 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.RealSqrt
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/lo/b80-logistic-bifurcation-r2/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under lo/b80-logistic-bifurcation-r2/ (exclude .lake/) -/
 
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -27,14 +19,11 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 27, (1 : ℕ)) = 27 ∧
   (C ≤ r)
 
-theorem target_bound : target_pred (86237 / 25000) := by
-  dsimp only [target_pred]
-  constructor
-  · norm_num [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  · have hs : (86237 / 25000 - 1 : ℝ) ≤ Real.sqrt 6 := by
-      apply Real.le_sqrt_of_sq_le
-      norm_num
-    linarith only [hs]
+theorem target_bound : target_pred (3.4494897427831780981972) := by
+  change (∑ j ∈ Finset.range 27, (1 : ℕ)) = 27 ∧ (3.4494897427831780981972 : ℝ) ≤ 1 + Real.sqrt 6
+  refine ⟨by simp,?_⟩
+  have h : (3.4494897427831780981972 : ℝ) - 1 ≤ Real.sqrt 6 := Real.le_sqrt_of_sq_le (by norm_num)
+  linarith only [h]
 
 end SharpBounds
 

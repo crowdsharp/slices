@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-5-mean-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4",
+  "value_display": "4",
+  "notes": "Uses x(5-x) >= 0 pointwise, then the unit mass and prescribed mean 4, to prove the exact Bhatia-Davis cap 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a72b5ff5a8ba8fd1afc14cdd485d926d723d6c9df25d37bf00da04a429ee3c3c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.0
+}

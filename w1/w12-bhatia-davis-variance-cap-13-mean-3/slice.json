@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-13-mean-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "30",
+  "value_display": "30",
+  "notes": "Uses x(13-x) >= 0 pointwise, then the unit mass and prescribed mean 3, to prove the exact Bhatia-Davis cap 30.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a91c0a5ab766cf775f8dbb85e6d41bca98666a7c88f651f876ae8ef91ae8df5",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 30.0
+}

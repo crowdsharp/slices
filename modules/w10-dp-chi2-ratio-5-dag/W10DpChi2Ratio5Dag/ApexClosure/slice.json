@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-dp-chi2-ratio-5-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Combines the kernel-accepted χ² modules #5622, #5609, #5615, #5551 and checks definitional equality with the locked target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ae8b33e862e66231016d33480d541577ad992c92b5eeed5e03901efd583a8a5f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,7 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -33,8 +31,7 @@ theorem crowd_discrete_peano (n : ℕ) (f : ℕ → ℝ) :
           (∑ j ∈ Finset.range (n + 1), crowdPeanoWeight n j * (f (j + 2) - 2 * f (j + 1) + f j)) +
           (∑ j ∈ Finset.range (n + 1), ((j : ℝ) + 1) * (f (j + 2) - 2 * f (j + 1) + f j)) / 2 := by
       rw [Finset.sum_div, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl (fun j _ => ?_)
       simp only [crowdPeanoWeight, Nat.cast_add, Nat.cast_one]
       ring
     rw [Finset.sum_range_succ _ (n + 1), hstep, ih, crowd_peano_first_moment,
@@ -76,14 +73,11 @@ theorem target_bound : target_pred (680) := by
     _ ≤ ∑ j ∈ Finset.range 15, |crowdPeanoWeight 14 j * (f (j+2) - 2*f (j+1) + f j)| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ j ∈ Finset.range 15, crowdPeanoWeight 14 j * (2 : ℝ) := by
-      apply Finset.sum_le_sum
-      intro j hj
-      have hjr : (j : ℝ) < 15 := by exact_mod_cast Finset.mem_range.mp hj
-      have hw : 0 ≤ crowdPeanoWeight 14 j := by
-        unfold crowdPeanoWeight
-        have hcast : ((14 : ℕ) : ℝ) + 1 = (15 : ℝ) := by norm_num
-        rw [hcast]
-        exact div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hjr.le)) (by norm_num)
+      refine Finset.sum_le_sum fun j hj => ?_
+      have hjr : (j : ℝ) ≤ ((14 : ℕ) : ℝ) + 1 := by
+        exact_mod_cast (Finset.mem_range.mp hj).le
+      have hw : 0 ≤ crowdPeanoWeight 14 j :=
+        div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hjr)) (by norm_num)
       rw [abs_mul, abs_of_nonneg hw]
       exact mul_le_mul_of_nonneg_left (hc j hj) hw
     _ = 680 := by norm_num [crowdPeanoWeight, Finset.sum_range_succ]

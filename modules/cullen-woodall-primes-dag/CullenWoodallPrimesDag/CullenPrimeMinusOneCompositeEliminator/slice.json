@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cullen-woodall-primes-dag-cullen-prime-minus-one-composite-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Applies Fermat's little theorem in ZMod p to p−1 and proves p is a proper divisor of the resulting Cullen number.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "10b07d00fd4137a509cfef5ed34a9357355dbb74eaf370daa29435f77e1d0321",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

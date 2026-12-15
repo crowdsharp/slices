@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-jaeger-tarsi-dag-large-field-hyperplane-counting-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "64 LOC",
+  "value_display": "64 LOC (v4.36.0)",
+  "notes": "As in ChubbyChaCha field note #84, delete a chosen nonzero pivot coordinate to inject the vectors annihilated by one row into the remaining unit coordinates. The union of n bad sets has size at most n*(p-1)^(n-1), strictly below the full unit torus for n+2 <= p. The determinant hypothesis ensures each row has a nonzero pivot.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d508d8ee074676c3343c4c4e31c374a675367f77b3dee742f94d43aa1bfa4e4f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

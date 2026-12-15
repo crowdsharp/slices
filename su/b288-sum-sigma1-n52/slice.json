@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n52",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2250",
+  "value_display": "2250",
+  "notes": "Lean verifies the exact summatory divisor value 2250 through 52 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d3c8577f0e3b5ee36b8ed854c1a156b5b5a55c6e7e3544e369ee1a96f89d90e2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2250.0
+}

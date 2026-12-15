@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-16-mean-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39",
+  "value_display": "39",
+  "notes": "Uses x(16-x) >= 0 pointwise, then the unit mass and prescribed mean 3, to prove the exact Bhatia-Davis cap 39.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f573f11f0c6ccac9964bd05fef96732ecb530aa1db8a72674e2ef22d92b34048",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 39.0
+}

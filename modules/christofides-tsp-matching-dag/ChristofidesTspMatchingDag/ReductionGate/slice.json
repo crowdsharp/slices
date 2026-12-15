@@ -1,0 +1,16 @@
+{
+  "slug": "mod-christofides-tsp-matching-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Reindexes the tour by parity, then applies the disjoint matching and halving witnesses to choose the cheaper parity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07e396ac69f2b469ed3290f383c228639ef20a38611c49c9927055d72bfb39a9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

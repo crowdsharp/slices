@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1542125687/2500000000",
-  "value_display": "1542125687/2500000000",
-  "notes": "Proved the locked predicate at 1542125687/2500000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "61685027506808491367/100000000000000000000",
+  "value_display": "0.61685027506808491367",
+  "notes": "Tightens the certified numerical bound in record #49435, credited to albenweeks, using the same lattice basis and minimum-norm proof.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "482af150b15e810d24fc0c981ced32e1b7b1e2e3d0eb563de34d11b2b6535faf",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "3317ceff088135e24bb72b53af492def4dbaaa921be74dbd3062c9a8d15bcb6b",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.6168502748
+  "value_float": 0.6168502750680849
 }

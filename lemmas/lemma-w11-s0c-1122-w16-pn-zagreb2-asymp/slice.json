@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-1122-w16-pn-zagreb2-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 50 lines (2646 to 2545 bytes). Refactors CrowdSharp record #7048 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a1237e91b2f9b5a6c59d636e9fb79d00608306217758986624e006528b712a52",
+  "proof_sha256": "bd688028d444a954925c0c9a7c3f88663187fd52b21a5aa9931623787152e9e2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

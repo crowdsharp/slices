@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0875-w4-farey-sequence-lengths",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 68 to 67 lines (3170 to 3092 bytes). Refactors CrowdSharp record #5573 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fec303cdff29fab4e7157ebadf10e5951498853e19718e7a806fb4c13e12b0c3",
+  "proof_sha256": "d461e427455f2a13a17b4d2aef900f28cd7514f6e8fbb09cdff8257c99e28a67",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

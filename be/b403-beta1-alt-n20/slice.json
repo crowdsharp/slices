@@ -1,0 +1,17 @@
+{
+  "slug": "b403-beta1-alt-n20",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "129049485078524/166966608033225",
+  "value_display": "0.77291",
+  "notes": "The exact sum of the first 20 terms of the alternating Dirichlet beta series at 1 is 129049485078524/166966608033225. The Lean proof evaluates the finite sum by its one-term recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9332a84738e9f4108212353cdfecb134b3681567163cc0a2c574b21c6ed0d1e4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7729059516669596
+}

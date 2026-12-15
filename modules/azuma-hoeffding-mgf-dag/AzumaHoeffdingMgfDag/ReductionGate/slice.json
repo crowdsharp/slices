@@ -1,0 +1,16 @@
+{
+  "slug": "mod-azuma-hoeffding-mgf-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Splits at zero bound. For positive bound, sums the secant estimate, cancels its linear term by the centered mean, and applies the cosh bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1c2e772fe9cd403978d2ce44069e58275618f58cc798b840769070fa8478ffc8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

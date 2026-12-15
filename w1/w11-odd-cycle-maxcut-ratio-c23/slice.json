@@ -1,0 +1,17 @@
+{
+  "slug": "w11-odd-cycle-maxcut-ratio-c23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22/23",
+  "value_display": "0.95652 (22/23)",
+  "notes": "Simplified reusable proof from 79 to 76 lines (3568 to 3523 bytes). Refactors CrowdSharp record #52956 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "529f76bea897cf738f3fc59a57cc40f93be52848fa85dd9df6d082199320e203",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.9565217391304348
+}

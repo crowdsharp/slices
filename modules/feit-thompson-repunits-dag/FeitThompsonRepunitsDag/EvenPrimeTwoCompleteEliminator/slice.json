@@ -1,0 +1,16 @@
+{
+  "slug": "mod-feit-thompson-repunits-dag-even-prime-two-complete-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "41 LOC",
+  "value_display": "41 LOC (v4.36.0)",
+  "notes": "When the first prime is 2 the proposed divisor is even and the dividend odd. When the second is 2 the proposed divisor exceeds the dividend.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e2afd619b5d66fa1bed91167aca6c1bd815685dc49fda5fc39d31aa27ccd7176",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

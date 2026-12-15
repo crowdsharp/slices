@@ -1,0 +1,17 @@
+{
+  "slug": "b216-v13-fact-n468",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38",
+  "value_display": "38",
+  "notes": "Legendre’s formula reduces the exact valuation of 468! to the two nonzero quotients floor(468/13)+floor(468/169).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a8bd11d60478d04e4eae89ef69411e46242fda4930f58d361f3e897ada0d9b06",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 38.0
+}

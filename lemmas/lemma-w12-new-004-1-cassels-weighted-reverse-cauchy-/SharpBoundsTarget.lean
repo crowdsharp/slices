@@ -1,11 +1,6 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Algebra.Order.Monovary
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.Ring.RingNF
 
 set_option maxHeartbeats 400000
 
@@ -31,26 +26,9 @@ def w12_new_004_1_spec : Prop :=
 
 theorem target_lemma : w12_new_004_1_spec := by
   intro n a b h
-  have first : (∑ i : Fin n, ∑ _j : Fin n, a i * b i) =
-      (n : ℝ) * ∑ i : Fin n, a i * b i := by
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_mul, Finset.mul_sum]
-  have second : (∑ _i : Fin n, ∑ j : Fin n, a j * b j) =
-      (n : ℝ) * ∑ j : Fin n, a j * b j := by
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  have cross : (∑ i : Fin n, ∑ j : Fin n, a i * b j) =
-      (∑ i : Fin n, a i) * ∑ j : Fin n, b j := by
-    simp only [← Finset.mul_sum, ← Finset.sum_mul]
-  have cross' : (∑ i : Fin n, ∑ j : Fin n, a j * b i) =
-      (∑ i : Fin n, a i) * ∑ j : Fin n, b j := by
-    rw [Finset.sum_comm, cross]
-  have hid (i j : Fin n) : (a i - a j) * (b i - b j) =
-      (a i * b i + a j * b j) - (a i * b j + a j * b i) := by ring
-  have hn := Finset.sum_nonneg (s := Finset.univ) (fun i _ =>
-    Finset.sum_nonneg (s := Finset.univ) (fun j _ => h i j))
-  simp_rw [hid, Finset.sum_sub_distrib, Finset.sum_add_distrib] at hn
-  rw [first, second, cross, cross'] at hn
-  exact mul_le_mul_of_nonneg_left (by linarith) (by norm_num)
+  have hm : Monovary a b := monovary_iff_forall_mul_nonneg.mpr fun i j => h j i
+  apply mul_le_mul_of_nonneg_left _ (div_nonneg (Nat.cast_nonneg 40) (Nat.cast_nonneg 2))
+  simpa only [Fintype.card_fin] using hm.sum_mul_sum_le_card_mul_sum
 
 end CrowdSharp.Lemmas
 

@@ -5,7 +5,7 @@
 
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 
@@ -57,22 +57,19 @@ private theorem primeBetweenOfSqrtGap
 theorem SharpBounds.target_bound : SharpBounds.B21OppermannRhGapCriterionBound (1 : ℝ) := by
   refine ⟨rfl, ?_⟩
   intro hg n hn
-  have hg' (k : ℕ) (hk : 11 ≤ Nat.nth Nat.Prime k) :
-      (Nat.nth Nat.Prime (k + 1) : ℝ) - (Nat.nth Nat.Prime k : ℝ) <
-        Real.sqrt (Nat.nth Nat.Prime k : ℝ) := by
-    simpa only [one_mul] using hg k hk
+  simp only [one_mul] at hg
   have hn2 : 16 ≤ n ^ 2 := by simpa [pow_two] using Nat.mul_le_mul hn hn
   constructor
-  · apply primeBetweenOfSqrtGap hg' (by omega : 11 ≤ n ^ 2)
+  · apply primeBetweenOfSqrtGap hg (by omega : 11 ≤ n ^ 2)
     push_cast
     rw [Real.sqrt_sq (Nat.cast_nonneg n)]
     linarith
-  · apply primeBetweenOfSqrtGap hg' (by omega : 11 ≤ n ^ 2 + n)
+  · apply primeBetweenOfSqrtGap hg (by omega : 11 ≤ n ^ 2 + n)
     push_cast
     have hs : Real.sqrt ((n : ℝ)^2 + n) ≤ (n : ℝ) + 1 := by
       have hh : (n : ℝ)^2 + n ≤ ((n : ℝ) + 1)^2 := by
         nlinarith only [Nat.cast_nonneg (α := ℝ) n]
-      simpa only [Real.sqrt_sq (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1)] using Real.sqrt_le_sqrt hh
+      simpa only [Real.sqrt_sq (add_nonneg (Nat.cast_nonneg n) zero_le_one)] using Real.sqrt_le_sqrt hh
     linarith
 
 #print axioms SharpBounds.target_bound

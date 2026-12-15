@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bellman-forest-escape-dag-origin-translation-invariance-bellman-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Subtracting the initial vertex preserves every pairwise coordinate difference. This preserves both directional widths and the individual segment lengths.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ebc0f6b061a6db8883c9af392218b801262e164b1b29d13c39d75bb8b7ec79aa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

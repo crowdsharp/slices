@@ -1,0 +1,16 @@
+{
+  "slug": "mod-conway-thrackle-dag-order-three-complete-thrackle-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Encodes a sorted endpoint pair by the sum of its indices minus one. For order three the coding is injective and embeds the edges into Fin 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7b3a34c1863d5202239f1b3297cb886d17f335360b033f600a5b9f756c871e95",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b335-binom-5n-n-n49",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11152809363920536353718913623703629322591010669305175",
+  "value_display": "1.1153e+52",
+  "notes": "The kernel certifies the exact integer bound 11152809363920536353718913623703629322591010669305175 using the descending factorial formula for choose(245, 49).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bb5d3f967d762a806061c6a61bd88a2e876356d99d7ae6eff1c03e40b5e75f87",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.1152809363920536e+52
+}

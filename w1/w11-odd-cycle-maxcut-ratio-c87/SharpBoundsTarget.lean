@@ -1,20 +1,12 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open scoped BigOperators
 
 namespace SharpBounds
 
-private theorem alternating_sign (j : ℕ) : (-1 : ℝ)^j = 1 ∨ (-1 : ℝ)^j = -1 := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rcases ih with h | h
-    · right; rw [pow_succ, h]; norm_num
-    · left; rw [pow_succ, h]; norm_num
+private theorem alternating_sign (j : ℕ) : (-1 : ℝ)^j = 1 ∨ (-1 : ℝ)^j = -1 := neg_one_pow_eq_or ℝ j
 
 /- @donor: odd-cycle-parity-maxcut-chubbychacha | A sign labeling on an odd closed cycle must have a non-cut edge. -/
 theorem odd_cycle_cut_bound (k : ℕ) (s : ℕ → ℝ) (hclose : s (2*k+1) = s 0)
@@ -39,12 +31,10 @@ theorem odd_cycle_cut_bound (k : ℕ) (s : ℕ → ℝ) (hclose : s (2*k+1) = s 
       induction j with
       | zero => simp
       | succ j ih =>
-        rw [hneg j (by omega), ih (by omega), pow_succ]
-        ring
+        rw [hneg j (by omega), ih (by omega), pow_succ, mul_neg, mul_one, neg_mul]
     have h := hp (2*k+1) le_rfl
     rw [hclose, pow_succ, pow_mul] at h
-    norm_num at h
-    rcases hav 0 (by omega) with he | he <;> linarith only [h,he]
+    rcases hav 0 (by omega) with he | he <;> norm_num [he] at h
   obtain ⟨e,he,hflat⟩ := hex
   have hi (i : ℕ) (hmem : i ∈ (Finset.range (2*k+1)).erase e) :
       (s (i+1)-s i)^2/4 ≤ (1 : ℝ) := by
@@ -103,9 +93,6 @@ def target_pred (C : ℝ) : Prop :=
     (∀ j ∈ Finset.range 87, s j = 1 ∨ s j = -1) →
     (∑ j ∈ Finset.range 87, ((s (j + 1) - s j) ^ 2) / 4) ≤ C * (87 : ℝ)
 
-end SharpBounds
-
-namespace SharpBounds
 theorem target_bound : target_pred (86/87 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro s hc hs
@@ -118,7 +105,7 @@ theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (86/8
   have hw := h.2 s hclosed hs
   rw [hcount] at hw
   norm_num at hw
-  linarith only [hw]
+  exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 87)).2 hw
 
 end SharpBounds
 

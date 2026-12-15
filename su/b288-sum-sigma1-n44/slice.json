@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n44",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1608",
+  "value_display": "1608",
+  "notes": "Lean verifies the exact summatory divisor value 1608 through 44 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a28246753f8ec1b82c43d6a363594d63adadf9ff22fabbfbba88737554cef0c7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1608.0
+}

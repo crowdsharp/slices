@@ -1,0 +1,16 @@
+{
+  "slug": "mod-berge-fulkerson-6matchings-dag-tait-three-edge-colorable-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Duplicate each of the three supplied perfect matchings. The exact partition of indexed edges among the three originals gives multiplicity two in the six copies.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b25a0f2ef459dd5c565d04080ab9f11dadfb94387f0be570b556a4c27e5c932f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

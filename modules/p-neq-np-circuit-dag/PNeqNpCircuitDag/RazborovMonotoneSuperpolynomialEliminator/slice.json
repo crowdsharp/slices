@@ -1,0 +1,16 @@
+{
+  "slug": "mod-p-neq-np-circuit-dag-razborov-monotone-superpolynomial-eliminator",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5940 LOC",
+  "value_display": "5940 LOC (v4.36.0)",
+  "notes": "Ports the pinned Apache-2.0 CSLib Frontier Razborov lower bound to Lean 4.36.0, with credit in the source. Universal-vertex padding and an exact flat-circuit evaluation bridge transfer the lower bound to the locked half-clique problem. Projection and padding cost two constant gates, absorbed by the proved parameter choice. Local trust-zero audit uses only standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "99ec42ca7cc1db40fe1ea25c3e5299f46d9abd46b97fa65549179d1dd5ca3507",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

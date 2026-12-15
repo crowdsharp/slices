@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1256-marcus-spielman-srivastava-ramanujan",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2525 to 2456 bytes). Refactors CrowdSharp record #8435 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "13690b21e34ae147aa7e7dff4630edbec9f3b126c8b5d9c23dd5eed124d2e2d1",
+  "proof_sha256": "585d9b96d1b8d6d92a192db40cd079ef3ab35a6900968e16053e173652838307",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bellman-policy-error-dag-single-step-greedy-suboptimality-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "25 LOC",
+  "value_display": "25 LOC (v4.36.0)",
+  "notes": "Transfers the sup-norm error through each stochastic row, then combines the optimal action at V_star with the greedy comparison at V_hat.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a344bc10a6d3db4a60ddb6cf30a407aed173555ccf5ea33f0aeb0f676feb2797",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

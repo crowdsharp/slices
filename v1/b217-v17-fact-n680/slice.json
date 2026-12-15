@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n680",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "42",
+  "value_display": "42",
+  "notes": "Legendre’s formula reduces the exact valuation of 680! to the two nonzero quotients floor(680/17)+floor(680/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e2eb9744a50b17346dd58d5b67c6825f8932cc38631772d7397fdb5df92fd94f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 42.0
+}

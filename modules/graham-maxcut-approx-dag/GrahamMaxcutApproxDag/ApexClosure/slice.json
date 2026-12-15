@@ -1,0 +1,16 @@
+{
+  "slug": "mod-graham-maxcut-approx-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Assembled the Graham list scheduling and weighted Max-Cut guarantees using the locked reduction gate and verified upstream modules.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b43be102c9f3b9ffdfbd4255cc1fc31c9307511fa17b6d60c46662b19c2156c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

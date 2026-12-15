@@ -1,0 +1,16 @@
+{
+  "slug": "mod-matthews-sumner-dag-small-orders-five-to-eight-dirac-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "227 LOC",
+  "value_display": "227 LOC (v4.36.0)",
+  "notes": "Formalizes the classical longest-path proof of Dirac for the exact 4-connected, order at most 8 lock. Deleting a deficient vertex's neighborhood gives minimum degree four. Endpoint neighbor positions overlap on a longest path by counting, yielding an injective cyclic order after reversing a suffix. Rotating that cycle to any incident exterior neighbor would extend the path, so connectedness makes the order spanning. Lean 4.36.0, trust 0 and standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "11999bb63a21e7ea5c9d6f3266bc023b40317e9c727b00f0ca29376382dfe816",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

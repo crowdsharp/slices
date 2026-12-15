@@ -2,15 +2,15 @@
   "slug": "lemma-w10-new-109-2-crouzeix-numerical-range-1-plus-",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 46 to 43 lines (1942 to 1882 bytes). Refactors CrowdSharp record #8113 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5b4f1b1dfe47634118ccbd0f7ed0b7a266fedab533447ee0a6ffe98c27259787",
+  "proof_sha256": "2ddb4370575d085fe13ed3b4025635773b932c54ed1c718933a06f9454a2991d",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-frank-wolfe-primal-gap-d1-l2-k2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5/6",
+  "value_display": "0.83333 (5/6)",
+  "notes": "Telescopes the weighted primal-gap recurrence through horizon 2, giving the exact bound 5/6.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71fccc50a379de9e338912de00ce46ec4932dc1b70b6326c02a3b0234e54b84a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.8333333333333334
+}

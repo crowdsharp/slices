@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bollobas-set-pairs-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Applies separation-event disjointness and the exact permutation counts to convert the event union bound into the locked reciprocal-binomial sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "733790c2bbdf8b5df8a033c7616a5b44456f294d317f1f3d420339b3cf42f67a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

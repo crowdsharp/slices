@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bunyakovsky-polynomial-dag-fixed-even-divisor-counterexample-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Split n into its even and odd forms to exhibit an exact factor of two. For n>=2 the value is strictly greater than two, so the even value is composite.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2b5add89966c3e04dce3adc79fbca7e280e1d6d2cf79f3c7fdef7dfe6dfda152",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

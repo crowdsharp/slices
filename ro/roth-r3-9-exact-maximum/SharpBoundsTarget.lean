@@ -57,20 +57,12 @@ theorem target_bound : target_pred (5) := by
   have b9 := fb 9
   have p1_2_3 := trip 1 2 3 (by decide) (by decide)
   have p2_3_4 := trip 2 3 4 (by decide) (by decide)
-  have p1_3_5 := trip 1 3 5 (by decide) (by decide)
-  have p3_4_5 := trip 3 4 5 (by decide) (by decide)
-  have p2_4_6 := trip 2 4 6 (by decide) (by decide)
   have p1_4_7 := trip 1 4 7 (by decide) (by decide)
-  have p4_5_6 := trip 4 5 6 (by decide) (by decide)
-  have p3_5_7 := trip 3 5 7 (by decide) (by decide)
   have p2_5_8 := trip 2 5 8 (by decide) (by decide)
   have p1_5_9 := trip 1 5 9 (by decide) (by decide)
-  have p5_6_7 := trip 5 6 7 (by decide) (by decide)
   have p4_6_8 := trip 4 6 8 (by decide) (by decide)
-  have p3_6_9 := trip 3 6 9 (by decide) (by decide)
   have p6_7_8 := trip 6 7 8 (by decide) (by decide)
   have p5_7_9 := trip 5 7 9 (by decide) (by decide)
-  have p7_8_9 := trip 7 8 9 (by decide) (by decide)
   omega
 end SharpBounds
 

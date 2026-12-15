@@ -1,16 +1,16 @@
 {
   "slug": "mod-turan-caro-wei-dag-clique-free-turan-quadratic-edge-witness",
   "item_kind": "module",
-  "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "23 LOC",
-  "value_display": "23 LOC (v4.36.0)",
-  "notes": "Apply the Mathlib Turan edge bound to the locked Boolean adjacency matrix and count both orientations of each edge.",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Shortens the accepted Turan witness using the same exact lock. The Mathlib clique-free edge bound and quadratic Turan number estimate are combined directly after rewriting the directed count. Lean 4.36 trust=0 audit uses standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bed4d2a70ba1adce7f58c864c5cd2fe6b9c33ac38213c6b1dc3f8c34662512d9",
+  "proof_sha256": "44e2bdf50eaa78c3851e029952811714b18b809952cb3f0256143f5daadb77a0",
   "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-maurey-caratheodory-dag-single-draw-centered-variance-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "35 LOC",
+  "value_display": "35 LOC (v4.36.0)",
+  "notes": "Expands the centered second moment in each coordinate, subtracts the square of its mean, and invokes the assumed radius bound with unit total weight.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e80b55f6882d33928c29fe2348746ce16ef620e5586ebe237103ab7020f0f5ea",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b85-gauss-bonnet-sphere-4pi",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1256637/100000",
-  "value_display": "1256637/100000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "157079632679489661923/12500000000000000000",
+  "value_display": "12.56637061435917295384",
+  "notes": "Exact rational lower bound for 4π from Mathlib’s certified 20-place π inequality.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "48bbcf2b9145baad37fec4821b305288b21618119722e8e2a8637ab7af170f33",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "a9c2493485cebeb5a542c9fadc53fcd62fc9cbed6bd93cb45970fdc0dafcb30d",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 12.56637
+  "value_float": 12.566370614359172
 }

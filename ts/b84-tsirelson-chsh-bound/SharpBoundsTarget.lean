@@ -1,22 +1,43 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.RealSqrt
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ts/b84-tsirelson-chsh-bound/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ts/b84-tsirelson-chsh-bound/ (exclude .lake/) -/
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+/- @donor: real-inner-product-chsh-bound | Four norm-bounded vectors satisfy the sharp Tsirelson CHSH inequality in any real inner-product space. -/
+section CrowdSharpDonor
+
+open scoped InnerProductSpace
+
+theorem real_inner_product_chsh {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a₀ a₁ b₀ b₁ : E) (ha₀ : ‖a₀‖ ≤ 1) (ha₁ : ‖a₁‖ ≤ 1)
+    (hb₀ : ‖b₀‖ ≤ 1) (hb₁ : ‖b₁‖ ≤ 1) :
+    abs (⟪a₀, b₀⟫_ℝ + ⟪a₀, b₁⟫_ℝ + ⟪a₁, b₀⟫_ℝ - ⟪a₁, b₁⟫_ℝ) ≤
+      2 * Real.sqrt 2 := by
+  have h0 := (sq_le_sq₀ (norm_nonneg b₀) (by norm_num : (0 : ℝ) ≤ 1)).2 hb₀
+  have h1 := (sq_le_sq₀ (norm_nonneg b₁) (by norm_num : (0 : ℝ) ≤ 1)).2 hb₁
+  have hs := parallelogram_law_with_norm ℝ b₀ b₁
+  have hnorm : ‖b₀ + b₁‖ + ‖b₀ - b₁‖ ≤ 2 * Real.sqrt 2 := by
+    apply (sq_le_sq₀ (by positivity) (by positivity)).1
+    have hsq := sq_nonneg (‖b₀ + b₁‖ - ‖b₀ - b₁‖)
+    have hr := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+    nlinarith only [h0, h1, hs, hsq, hr]
+  rw [add_sub_assoc, ← inner_add_right, ← inner_sub_right]
+  refine (abs_add_le _ _).trans ((add_le_add ?_ ?_).trans hnorm)
+  · exact (abs_real_inner_le_norm _ _).trans (mul_le_of_le_one_left (norm_nonneg _) ha₀)
+  · exact (abs_real_inner_le_norm _ _).trans (mul_le_of_le_one_left (norm_nonneg _) ha₁)
+
+example : |(1 : ℝ) + 1 + 1 - 1| ≤ 2 * Real.sqrt 2 := by
+  simpa using real_inner_product_chsh (1 : ℝ) 1 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+end CrowdSharpDonor
+/- @end_donor -/
 
 
 namespace SharpBounds
@@ -27,14 +48,12 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 6, (1 : ℕ)) = 6 ∧
   (s ≤ C)
 
-theorem target_bound : target_pred (282843 / 100000) := by
-  dsimp only [target_pred]
-  constructor
-  · norm_num [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  · have hs : Real.sqrt 2 ≤ (282843 / 200000 : ℝ) := by
-      rw [Real.sqrt_le_iff]
-      constructor <;> norm_num
-    linarith only [hs]
+theorem target_bound : target_pred (141421356237309504880169 / 50000000000000000000000) := by
+  refine ⟨by simp, ?_⟩
+  change 2 * Real.sqrt 2 ≤ (141421356237309504880169 / 50000000000000000000000 : ℝ)
+  have h := (Real.sqrt_le_left (by norm_num : (0 : ℝ) ≤ 141421356237309504880169 / 100000000000000000000000)).2
+    (by norm_num : (2 : ℝ) ≤ _)
+  linarith only [h]
 
 end SharpBounds
 

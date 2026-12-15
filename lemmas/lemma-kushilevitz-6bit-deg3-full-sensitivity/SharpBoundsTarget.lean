@@ -36,8 +36,8 @@ set_option maxRecDepth 2048 in
 private theorem kushilevitz_boolean : ∀ S : Finset (Fin 6),
     (∑ T ∈ S.powerset, kushilevitz_coeff T) = 0 ∨ (∑ T ∈ S.powerset, kushilevitz_coeff T) = 1 := by decide
 
-theorem target_lemma : lemma_kushilevitz_6bit_deg3_full_sensitivity_spec := by
-  exact ⟨kushilevitz_coeff, by decide, kushilevitz_boolean, by decide, by decide⟩
+theorem target_lemma : lemma_kushilevitz_6bit_deg3_full_sensitivity_spec :=
+  ⟨kushilevitz_coeff, by decide, kushilevitz_boolean, rfl, by decide⟩
 
 end CrowdSharp.Lemmas
 

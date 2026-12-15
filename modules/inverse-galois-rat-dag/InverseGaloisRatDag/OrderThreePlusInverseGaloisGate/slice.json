@@ -1,0 +1,16 @@
+{
+  "slug": "mod-inverse-galois-rat-dag-order-three-plus-inverse-galois-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Combines the supplied order-one and order-two results with the general-order premise. A finite group has positive cardinality, so the remaining case has order at least three.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1225d9dc0b024e121bf83f7b6e1e57a36d75af97fd7fd5c3962ad76cdc9b5bb4",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

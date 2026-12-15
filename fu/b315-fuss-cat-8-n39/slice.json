@@ -1,0 +1,17 @@
+{
+  "slug": "b315-fuss-cat-8-n39",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "280536684619905765814146367076932305825500734900",
+  "value_display": "2.8054e+47",
+  "notes": "Evaluates the exact eight-ary Fuss-Catalan number at n=39 using choose(8n,n)/(7n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9ba0e07e933f42f992cd37c838fb1d973f18985acda4581079feb100e8a59667",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.8053668461990575e+47
+}

@@ -1,22 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Permanent
 import Mathlib.Analysis.Convex.DoublyStochasticMatrix
 import Mathlib.Analysis.Complex.Polynomial.GaussLucas
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,18 @@
+{
+  "slug": "pareto-bqp-query-degree-vs-q",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4,1",
+  "value_display": "(1/4, 1)",
+  "notes": "Matches the published frontier point using the catalog axes (quantum query exponent, classical deterministic exponent). The exact weighted-square inequality follows termwise.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b6c522b27656e949ec5ac5af70ff3bed69721b3cdb862218ec3bec81158f520d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1/4",
+  "y_exact": "1"
+}

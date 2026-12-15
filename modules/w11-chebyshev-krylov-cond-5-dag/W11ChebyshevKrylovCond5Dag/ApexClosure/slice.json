@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-chebyshev-krylov-cond-5-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Apply the locked reduction gate to its three kernel-accepted inputs. Verified against the server's Gold sources for #7831 by albenweeks, #7838 by ChubbyChaCha, #7862 by ChubbyChaCha, #7863 by ChubbyChaCha.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6c7fcee740bc732e973b758fd916edb1f0309800b8df5a7132b1cea1256539b2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0267-heilbronn-triangle-area-cpz-bounds",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 62 lines (3204 to 3142 bytes). Refactors CrowdSharp record #7146 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "dce266f01fbe24a7b9b82cf981e434364079a4478be662430606bb1700563898",
+  "proof_sha256": "dc9b992e99a19565b2ec13789cbb617c10f75458fd5404612e0e4eb41d7e7c4b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-thabit-primes-dag-mod-eleven-two-mod-ten-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20 LOC",
+  "value_display": "20 LOC (v4.36.0)",
+  "notes": "Uses 2¹⁰ ≡ 1 modulo 11 and a numerical lower bound to exhibit 11 as a proper divisor throughout the exponent class.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9335b4a53cdb93206065941949d943f5cacd3f2eabca884f0e7ec449a6c92969",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0139-missing-moore-graph-deg57",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 49 to 43 lines (2647 to 2272 bytes). Refactors CrowdSharp record #10629 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9b182a82fb91571d212c85c9ead8d14a1685aac904c1d1060a6076d3289dd7f5",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "148040eb42434a3e1472723e73057d947f82f5ea47f2c82cb3c7d17ad9d1cee9",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

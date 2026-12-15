@@ -1,6 +1,4 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Int.Basic
-import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

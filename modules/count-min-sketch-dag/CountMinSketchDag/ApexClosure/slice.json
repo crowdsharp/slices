@@ -1,0 +1,16 @@
+{
+  "slug": "mod-count-min-sketch-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Assembled the locked Count-Min Sketch apex from the verified pointwise nonunderestimation, collision double count, strict finite Markov, and reduction gate modules.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dcbbf71db352afc05ee794afdb153f635506a0b0aa771978b38726ec7d9a5130",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

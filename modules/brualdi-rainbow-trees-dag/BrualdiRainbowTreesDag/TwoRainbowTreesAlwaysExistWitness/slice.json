@@ -1,0 +1,16 @@
+{
+  "slug": "mod-brualdi-rainbow-trees-dag-two-rainbow-trees-always-exist-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "43 LOC",
+  "value_display": "43 LOC (v4.36.0)",
+  "notes": "The exact locked interface selects two distinct edges for every color. Choose one incident to vertex 0, then use the same color at a vertex outside the first edge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd3fa2db74cffe7ee0302a8cb6cc77c0c9efaf3c9e9f7cea73c81ac5c11b9c0d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w9-chi2-l2-minmass-1-8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Multiplies the pointwise reference-mass floor by the squared coordinate difference and sums the resulting bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fe1db96012e3c54ca4b389098d8e242f29d7505a63282ec1b49868d14a04e3ce",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.0
+}

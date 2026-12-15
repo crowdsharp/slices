@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0762-w13-hamming-q6-t2-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 46 to 45 lines (2142 to 2106 bytes). Refactors CrowdSharp record #7469 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c9ea5cbe562cb6e8acd267bcf2188d734c2420efd182294cc3349454247841af",
+  "proof_sha256": "98c8d9fc3ee482e1daec65391a343fe23410bf67a2f024a3eba782729759ddc3",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

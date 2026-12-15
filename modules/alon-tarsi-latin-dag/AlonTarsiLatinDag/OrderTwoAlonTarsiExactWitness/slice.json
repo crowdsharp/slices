@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-tarsi-latin-dag-order-two-alon-tarsi-exact-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "132 LOC",
+  "value_display": "132 LOC (v4.36.0)",
+  "notes": "The only permutations of Fin 2 are the identity and the swap. Exactly two ordered row assignments make the columns bijections, and each has signed contribution +1. The signed contribution lemma is adapted from the verified CrowdSharp Alon–Tarsi even-order prefix proof.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a54f34c1477ca3a792fa5f3cc18e8ee49d8180ed62f0f6e3ed5b26e49510e05",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

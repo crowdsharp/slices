@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-20-mean-13",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "91",
+  "value_display": "91",
+  "notes": "Uses x(20-x) >= 0 pointwise, then the unit mass and prescribed mean 13, to prove the exact Bhatia-Davis cap 91.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ec253f27060701395b53b315aae2fd6f7f52571e57de4894c40fad316619c61a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 91.0
+}

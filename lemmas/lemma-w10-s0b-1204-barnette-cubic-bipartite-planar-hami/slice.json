@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1204-barnette-cubic-bipartite-planar-hami",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2628 to 2569 bytes). Refactors CrowdSharp record #6613 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "89d0eb2b2695d4593021c030fac6349354e88c551270e11a2080c5822c7fa3ae",
+  "proof_sha256": "cfc1cbaf91c6a2f7f5b1f066ffdfc3713c4c181197b0d2570e165db00556bfb8",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

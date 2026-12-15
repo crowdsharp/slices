@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0388-chudnovsky-strong-perfect-graph",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2587 to 2528 bytes). Refactors CrowdSharp record #6467 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "979620f2fda469ad5ab8eb3bd18938bd5645f6f5dbde7f902f91b3d6f8f09c47",
+  "proof_sha256": "d6c1a95f5bdc7700a3621afd6328ea2d30e3db4ad67f1701732741b881f7cbe9",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

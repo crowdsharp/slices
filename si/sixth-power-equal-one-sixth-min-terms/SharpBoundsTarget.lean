@@ -1,8 +1,14 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Fin.VecNotation
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_prop (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_prop (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under si/sixth-power-equal-one-sixth-min-terms/ (exclude .lake/) -/
+
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
@@ -16,17 +22,17 @@ def target_prop (C : ℝ) : Prop :=
     2 ≤ m ∧ (m : ℝ) ≤ C ∧ 1 ≤ b ∧ (∀ i, 1 ≤ a i) ∧
     (∑ i : Fin m, (a i) ^ 6) = b ^ 6
 
-end SharpBounds
+-- John Pearson, “A Sixth Power That Is a Sum of Six Sixth Powers” (2026).
+-- https://doi.org/10.5281/zenodo.24809896
+private def pearsonBases : Fin 6 → ℕ :=
+  ![10874440, 14329791, 16860816, 17333484, 21743400, 31884216]
 
-namespace SharpBounds
-theorem target_bound : target_prop (7) := by
-  let a : Fin 7 → ℕ := ![74,234,402,474,702,894,1077]
-  refine ⟨by norm_num, 7, a, 1141, by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+theorem target_bound : target_prop 6 := by
+  refine ⟨le_rfl, 6, pearsonBases, 32673727, by decide, le_rfl, by decide, ?_, ?_⟩
   · intro i
     fin_cases i <;> decide
-  · rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ,
-      Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
-    decide
+  · norm_num [pearsonBases, Fin.sum_univ_succ]
+
 end SharpBounds
 
 #print axioms SharpBounds.target_bound

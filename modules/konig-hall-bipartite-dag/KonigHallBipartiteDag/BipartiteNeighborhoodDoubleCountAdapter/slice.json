@@ -1,0 +1,16 @@
+{
+  "slug": "mod-konig-hall-bipartite-dag-bipartite-neighborhood-double-count-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Writes filtered degrees as sums of indicator weights and switches the order of the finite edge sum. All edges from S land in its neighborhood.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3a0a9bc5dcb4d8b66b675b4344669db0657dc74d1760f6158ab8cc150636d796",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

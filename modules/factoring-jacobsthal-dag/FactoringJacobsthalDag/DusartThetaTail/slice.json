@@ -1,0 +1,16 @@
+{
+  "slug": "mod-factoring-jacobsthal-dag-dusart-theta-tail",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "3045 LOC",
+  "value_display": "3045 LOC (v4.36.0)",
+  "notes": "An elementary Chebyshev psi bound uses a balanced linear combination of log factorials. Lean checks the integer floor ranges by structural reduction and verifies the logarithm bounds with rational arithmetic. The prime-factor transfer holds independently with C₀ = 4.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d1ac5c44f69c5d014c1d2dd05f67c10b8cebf22114cbf9850790e077aee72ebb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

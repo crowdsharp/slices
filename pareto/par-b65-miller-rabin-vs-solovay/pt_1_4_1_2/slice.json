@@ -1,0 +1,18 @@
+{
+  "slug": "par-b65-miller-rabin-vs-solovay",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4,1/2",
+  "value_display": "(1/4, 1/2)",
+  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2f84b5f812768bb92938a3da5af9f6ed3489dc39b05c418a41a39ad2c7abd61d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "1/4",
+  "y_exact": "1/2"
+}

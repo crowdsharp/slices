@@ -1,13 +1,10 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -79,28 +76,18 @@ private theorem skewed_probability_upper (a b C : ℝ) (ha : 0 < a) (hb : 0 < b)
   simp only [p,q,Fin.sum_univ_two,Matrix.cons_val_zero,Matrix.cons_val_one] at hh
   let D := (a-b)^2*t
   have hD : 0 < D := mul_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hab)) ht
+  have hdiv (x : ℝ) (hx : x ≠ 0) : (b*t-a*t)^2 / (x*t) = D/x := by
+    dsimp only [D]
+    field_simp [hx, ht.ne']
+    ring
   have htri : (b*t-a*t)^2 / (b*t+a*t) = D/(a+b) := by
-    have hd : 0 < b*t+a*t := add_pos (mul_pos hb ht) (mul_pos ha ht)
+    rw [show b*t+a*t = (a+b)*t by ring, hdiv _ hsum.ne']
+  have hrem_eq (den : ℝ) : (1-b*t-(1-a*t))^2 / den = D*(t/den) := by
+    rw [← mul_div_assoc]
+    congr 1
     dsimp only [D]
-    field_simp [hd.ne', hsum.ne']
     ring
-  have hdivA : (b*t-a*t)^2 / (a*t) = D/a := by
-    dsimp only [D]
-    field_simp [ha.ne', ht.ne']
-    ring
-  have hdivB : (b*t-a*t)^2 / (b*t) = D/b := by
-    dsimp only [D]
-    field_simp [hb.ne', ht.ne']
-    ring
-  have hremA : (1-b*t-(1-a*t))^2 / (1-a*t) = D*(t/(1-a*t)) := by
-    dsimp only [D]
-    field_simp [haTail.ne']
-    ring
-  have hremB : (1-b*t-(1-a*t))^2 / (1-b*t) = D*(t/(1-b*t)) := by
-    dsimp only [D]
-    field_simp [hbTail.ne']
-    ring
-  rw [htri, hdivA, hdivB, hremA, hremB] at hh
+  rw [htri, hdiv _ ha.ne', hdiv _ hb.ne', hrem_eq (1-a*t), hrem_eq (1-b*t)] at hh
   have hrem : 0 ≤ (1-b*t-(1-a*t))^2 / ((1-b*t)+(1-a*t)) := by positivity
   have hL := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (a := D/(a+b)) hrem) hC.le
   have hRA := mul_le_mul_of_nonneg_left

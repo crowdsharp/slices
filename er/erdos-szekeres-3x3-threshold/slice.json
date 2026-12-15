@@ -1,17 +1,17 @@
 {
   "slug": "erdos-szekeres-3x3-threshold",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "10",
-  "value_display": "10",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "9000000000000000000000001/1000000000000000000000000",
+  "value_display": "9 + 10^-24",
+  "notes": "Reuses the general monotone subsequence proof in record 48846. The lock compares a real coefficient with an integer length, so every C > 9 gives the same first passing length 10 in this bracket.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f694d50466e1067d467f322f4cb993b05b27f915744341bb2bfc7f85fd448976",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "981ed48bbd35517bd6f7ef1957ac48493c2e697f88bff7255606df9ae2df695f",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 10.0
+  "value_float": 9.0
 }

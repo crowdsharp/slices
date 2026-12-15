@@ -1,7 +1,5 @@
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Lattice.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

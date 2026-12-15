@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-24-mean-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "143",
+  "value_display": "143",
+  "notes": "Uses x(24-x) >= 0 pointwise, then the unit mass and prescribed mean 11, to prove the exact Bhatia-Davis cap 143.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f9fe824e8ba1f3a829b4ca7b02b5d4263fda047e78dac60b4924878018f7a0aa",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 143.0
+}

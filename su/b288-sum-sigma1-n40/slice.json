@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n40",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1342",
+  "value_display": "1342",
+  "notes": "Lean verifies the exact summatory divisor value 1342 through 40 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "163c5d0531a5c407ea54a3a520dcefffb4740c482c476ea36585b3c2f8cb16a6",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1342.0
+}

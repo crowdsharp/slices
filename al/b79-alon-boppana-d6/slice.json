@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "894427191/200000000",
-  "value_display": "4.47214 (894427191/200000000)",
-  "notes": "Certifies the locked numerical comparison 2√(6−1) ≤ 894427191/200000000 by exact squaring.",
+  "value_exact": "4472135954999579393/1000000000000000000",
+  "value_display": "4.472135954999579393",
+  "notes": "Lean computes the rational square comparison at 18 decimal places for the exact locked spectral expression.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5476657edcb268f382fa07d4bfc2313014e69284d1349c71472ff18405d4384e",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "0250b86fcdb1e0e4d533cb803816b841a4cc1857bd00a55ff2d06eb192b872b3",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.472135955
+  "value_float": 4.47213595499958
 }

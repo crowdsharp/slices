@@ -1,0 +1,17 @@
+{
+  "slug": "w11-cantelli-onesided-tail-sig13-t21",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "169/610",
+  "value_display": "0.27705 (169/610)",
+  "notes": "Squares the optimally shifted threshold, bounds the tail moment by the total shifted moment and uses zero mean to obtain the exact Cantelli coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6f8cdc814a592bedfd996159df07425790986b28160665f9ec9be1b1bf5315af",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.27704918032786885
+}

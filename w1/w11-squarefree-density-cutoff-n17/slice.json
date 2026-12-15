@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n17",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12/17",
+  "value_display": "0.70588 (12/17)",
+  "notes": "The kernel verifies 12 squarefree integers in the closed interval from 1 to 17, giving the exact density 12/17.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f01059884997bbda87b70f85ed3fe9566206e28ac2fd97d571064036ff72015f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7058823529411765
+}

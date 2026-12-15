@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-univariate-sz-deg-5-dag-finset-zero-filter-card-le-nat-degree-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Reuses the verified degree-four sibling argument for the degree-independent locked root filter lemma. Embeds the filtered set into the root multiset and applies Mathlib degree bound. Lean 4.36 trust=0, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f20a8d7574bb7348784b39abf7cfabedb2481c441211859b9ea030b5ae76bf0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

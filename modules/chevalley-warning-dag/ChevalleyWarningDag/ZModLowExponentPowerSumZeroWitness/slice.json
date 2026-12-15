@@ -1,0 +1,16 @@
+{
+  "slug": "mod-chevalley-warning-dag-z-mod-low-exponent-power-sum-zero-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Specializes Mathlib's finite-field power-sum vanishing theorem to ZMod p and rewrites its cardinality to p.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eca9d2cc77029925c42ada45df452c3c810ed45247376edd510296d8d1e8db87",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

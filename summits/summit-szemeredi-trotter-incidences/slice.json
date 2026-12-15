@@ -2,15 +2,15 @@
   "slug": "summit-szemeredi-trotter-incidences",
   "item_kind": "summit",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Grand Problem Theorem (--trust=0)",
-  "notes": "Exact incidence theorem with both published export names. Credits Peyton Thalman and Claude for Left to Solve PR 164401, and JaviSoto for the Erdos 105 planar drawing and crossing machinery. Apache-2.0. Lean 4.36.0 trust=0 with standard axioms.",
+  "notes": "Simplified reusable proof from 2489 to 2455 lines (120272 to 118842 bytes). Refactors CrowdSharp record #90 by albenweeks. Verified with Lean v4.36.0 at trust zero. Preserves the original authorship. The locked incidence helper and proposition are definitionally identical to the published proof.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "429acb1beb3778345751d9e78b5eb927fe9c0aea9f9c2c912ae81767bb0ced72",
+  "proof_sha256": "0f623d5738985fb619efe703b86ee7026a63b662ed2688fdc10c0257b380dff9",
   "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

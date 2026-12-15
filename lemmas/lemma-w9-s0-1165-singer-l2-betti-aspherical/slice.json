@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w9-s0-1165-singer-l2-betti-aspherical",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 62 lines (3095 to 3033 bytes). Refactors CrowdSharp record #7292 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fc4a7ef0c9b64749ef08a48b99f44cde5c05bb3a534d408933579c145d8f854d",
+  "proof_sha256": "7cf9e486be993df3cc1c956f8c97d52a50dda20d8f5156ddc5acb1e901d743cf",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

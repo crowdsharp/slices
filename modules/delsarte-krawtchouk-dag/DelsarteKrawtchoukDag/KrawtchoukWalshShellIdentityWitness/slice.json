@@ -1,0 +1,16 @@
+{
+  "slug": "mod-delsarte-krawtchouk-dag-krawtchouk-walsh-shell-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "83 LOC",
+  "value_display": "83 LOC (v4.36.0)",
+  "notes": "Partitions the size-k subsets by their overlap with the disagreement set. The bijection between each fiber and a product of two fixed-size powersets gives the binomial factors, and the Walsh sign is constant on each fiber.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5802ae4af45274f350206d45b789d53e7f1192e524e6e5eacdb7e5c84266d7d5",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-finite-circle-point-count-p11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12",
+  "value_display": "12",
+  "notes": "Checks the exact count 12 of unit-circle points over the finite grid modulo 11 in the Lean kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07e4eeba80dc3849c85babc3f4710516cb93db27a3b08073b37c750f22406f46",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n850",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "52",
+  "value_display": "52",
+  "notes": "Legendre’s formula reduces the exact valuation of 850! to the two nonzero quotients floor(850/17)+floor(850/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7849cef45826160c0d1940a754696e47699ced981043867a318386582dc44549",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 52.0
+}

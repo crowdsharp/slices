@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fermat-numbers-squarefree-dag-euler-lucas-order-divisibility-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38 LOC",
+  "value_display": "38 LOC (v4.36.0)",
+  "notes": "A prime Fermat divisor is odd. Modulo p, the indicated power of two is −1, so the exact multiplicative order of 2 is 2^(m+1). Fermat's little theorem gives the divisibility into p−1.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "97f3006c171672e573e071bada97c4852688b6e1a6c81ab5b88091c7a0ea0de0",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

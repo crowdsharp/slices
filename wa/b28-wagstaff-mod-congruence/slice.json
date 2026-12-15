@@ -1,0 +1,17 @@
+{
+  "slug": "b28-wagstaff-mod-congruence",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "Uses multiplicative order of 2 modulo the prime divisor. The exclusions of moduli 2 and 3 make the order exactly twice the exponent.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7882fb0c8ed291efb42734b626869389811682faa5356f80499433fd304c5833",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.0
+}

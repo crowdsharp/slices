@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w11-s0c-0557-w9-birthday-survival-prob",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 proof of the locked structural lemma, locally built and axiom-audited.",
+  "notes": "Simplified reusable proof from 46 to 45 lines (1716 to 1660 bytes). Refactors CrowdSharp record #6238 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9429361e7fd52ba8e539d6fcfdd4dffc8b09e2e27ea5a75abefc42695040ad27",
+  "proof_sha256": "c1fcc056dce0a222c140b8daa73e6aece4f296efae5e5bcb64f6ab1b21b6683a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

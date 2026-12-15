@@ -1,8 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
@@ -31,8 +29,7 @@ theorem target_lemma : w10_new_003_1_spec := by
   let F (j : ℕ) : ℝ := (32 : ℝ) * ((u j)^2 + 30 * u j)
   calc
     _ = ∑ j ∈ Finset.range N, (F (j+1) - F j) := by
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl (fun j _ => ?_)
       dsimp only [F]
       ring
     _ = _ := by

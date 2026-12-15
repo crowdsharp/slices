@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-9-mean-2",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14",
+  "value_display": "14",
+  "notes": "Uses x(9-x) >= 0 pointwise, then the unit mass and prescribed mean 2, to prove the exact Bhatia-Davis cap 14.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4bb993ef2a27a79b718637eb1ced88dc430a411c5dceb7ad166a2e0d5c7e2664",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 14.0
+}

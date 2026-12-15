@@ -1,0 +1,17 @@
+{
+  "slug": "b315-fuss-cat-8-n46",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "319205324688961719346381479542029639162419832257875316840",
+  "value_display": "3.1921e+56",
+  "notes": "Evaluates the exact eight-ary Fuss-Catalan number at n=46 using choose(8n,n)/(7n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6977a9e0ac30556be2e3416ae5a59a9f1721995978f86aa00d92e391cdd175cf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.192053246889617e+56
+}

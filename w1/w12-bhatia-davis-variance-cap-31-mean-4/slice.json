@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-31-mean-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "108",
+  "value_display": "108",
+  "notes": "Uses x(31-x) >= 0 pointwise, then the unit mass and prescribed mean 4, to prove the exact Bhatia-Davis cap 108.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f25d3e0730b7d5613291c77e237150ba1ae4c7a98947eff555848156ec022acd",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 108.0
+}

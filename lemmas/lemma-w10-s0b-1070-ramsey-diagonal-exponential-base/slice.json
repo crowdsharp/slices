@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1070-ramsey-diagonal-exponential-base",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2620 to 2561 bytes). Refactors CrowdSharp record #5751 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "d8aaa2d6fde6f081b41b0ae3caeeb4c2a5a8156038e4e77538c82ef324abe1ec",
+  "proof_sha256": "eb2a5650aa7c8f66fc9886730a6408d5ae1004e83b97763c2e2264fac9ec5e3d",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

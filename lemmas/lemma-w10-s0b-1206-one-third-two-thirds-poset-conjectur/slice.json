@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1206-one-third-two-thirds-poset-conjectur",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2630 to 2571 bytes). Refactors CrowdSharp record #6614 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6ede9ed4240f84f54cacfa63c9e4b6bf60c9244991e162702f9d78978472b943",
+  "proof_sha256": "902788abf815a6807985c1c20bb7d209aaafa7007788de6b6e5293d8e3c724df",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

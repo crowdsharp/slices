@@ -1,8 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum
 
 set_option maxHeartbeats 400000
 
@@ -32,10 +29,10 @@ theorem target_lemma : w10_s0b_0602_spec := by
   intro i _
   let x : ℝ := 29 * u i
   let y : ℝ := 16 * v i
-  have hx : 0 ≤ x := mul_nonneg (by norm_num) (h i).1
-  have hy : 0 ≤ y := mul_nonneg (by norm_num) (h i).2
-  have hab : |x-y| ≤ x+y := abs_le.mpr
-    ⟨by linarith only [hx], by linarith only [hy]⟩
+  have hx : 0 ≤ x := mul_nonneg (Nat.cast_nonneg 29) (h i).1
+  have hy : 0 ≤ y := mul_nonneg (Nat.cast_nonneg 16) (h i).2
+  have hab : |x-y| ≤ x+y := by
+    simpa only [sub_eq_add_neg, abs_neg, abs_of_nonneg hx, abs_of_nonneg hy] using abs_add_le x (-y)
   change (x-y)^2 ≤ (x+y) * |x-y|
   calc
     _ = |x-y| * |x-y| := by rw [← sq_abs,pow_two]

@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n595",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "37",
+  "value_display": "37",
+  "notes": "Legendre’s formula reduces the exact valuation of 595! to the two nonzero quotients floor(595/17)+floor(595/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "50ec3b31fb8faf42b4cc693bc1f60666d43431a7b67ccf270a3c418017752667",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 37.0
+}

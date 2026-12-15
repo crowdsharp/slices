@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n720",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "403/32",
+  "value_display": "12.59375 (403/32)",
+  "notes": "Lean verifies the exact ratio: sigma(720) = 2418 and phi(720) = 192, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d2751022c37614ee3bcc93cc92a634cc02c38cc5146d1395408862b5ae5cffd",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 12.59375
+}

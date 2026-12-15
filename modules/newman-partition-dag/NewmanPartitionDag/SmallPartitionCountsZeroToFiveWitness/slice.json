@@ -1,0 +1,16 @@
+{
+  "slug": "mod-newman-partition-dag-small-partition-counts-zero-to-five-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "69 LOC",
+  "value_display": "69 LOC (v4.36.0)",
+  "notes": "Computes all six locked cardinalities using a structurally recursive enumeration of lists of positive parts, filters to sorted lists, and proves a bijection with Mathlib Nat.Partition n. Lean kernel reduction checks only the explicit small lists and their counts.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a212ad36783a7b0a673d21b5b0e6210608213a8e6eee7f2da3333c2743ef1797",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

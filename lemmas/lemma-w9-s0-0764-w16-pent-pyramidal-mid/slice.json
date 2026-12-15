@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0764-w16-pent-pyramidal-mid",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 39 lines (1940 to 1880 bytes). Refactors CrowdSharp record #9221 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4b0ec30052b89c6508c24a30c6e4120611e5bba6e5f87f8514914c6105cf453c",
+  "proof_sha256": "673abcc9d34a42c14ff50bb8522f000f501459aef413fe82a4119a2eed3cd824",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

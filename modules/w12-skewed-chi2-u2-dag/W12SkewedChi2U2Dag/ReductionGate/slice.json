@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-skewed-chi2-u2-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Apply the reciprocal and pointwise inequalities at skew 2, then sum over coordinates.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b866a2e661a1205dca47f1e737c9491be07ae5528036781b247cf2d926b52721",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

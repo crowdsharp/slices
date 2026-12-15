@@ -1,20 +1,15 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.NormNum.Inv
-import Mathlib.Tactic.NormNum.Pow
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Analysis.Real.Sqrt
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under ca/b68-carleman-2term/ (exclude .lake/) -/
 
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 namespace SharpBounds
 
@@ -22,8 +17,8 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   0 < C ∧ ∀ a1 a2 : ℝ, 0 ≤ a1 → 0 ≤ a2 → a1 + Real.sqrt (a1 * a2) ≤ C * (a1 + a2)
 
-theorem target_bound : target_pred (1.207106781187) := by
-  let k : ℝ := 1.207106781187
+theorem target_bound : target_pred (1.2071067811865475244009) := by
+  let k : ℝ := 1.2071067811865475244009
   refine ⟨by norm_num,?_⟩
   intro a b ha hb
   have hk : 0 ≤ k := by norm_num [k]

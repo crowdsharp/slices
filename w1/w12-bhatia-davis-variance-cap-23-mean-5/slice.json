@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-23-mean-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "90",
+  "value_display": "90",
+  "notes": "Uses x(23-x) >= 0 pointwise, then the unit mass and prescribed mean 5, to prove the exact Bhatia-Davis cap 90.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c3c288314e9f3d2daa858db86c5be1bdaec6738a990c3fbe37f5887f6d0617f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 90.0
+}

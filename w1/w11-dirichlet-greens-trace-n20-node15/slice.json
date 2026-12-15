@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n20-node15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15/4",
+  "value_display": "3.75 (15/4)",
+  "notes": "Combines the two telescoping Dirichlet energy bounds across the chosen node to obtain the exact parallel-resistance constant.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b643a555f5f678158255382f5689e823e440b1f82bc64bf39cf88366ad922467",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.75
+}

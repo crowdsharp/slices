@@ -29,9 +29,7 @@ theorem target_lemma : lemma_statement := by
   have h : (eps*g^2/2+sw^2/(2*eps)) - (sw*g) = (eps*g - sw)^2/(2*eps) := by
     field_simp [heps.ne']
     <;> ring
-  apply sub_nonneg.mp
-  rw [h]
-  exact div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) heps.le)
+  exact sub_nonneg.mp (h.symm ▸ div_nonneg (sq_nonneg _) (mul_nonneg zero_le_two heps.le))
 
 end SharpBounds
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-bellman-policy-error-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Subtracts the policy fixed-point equation from the one-step greedy bound and applies the finite-state contraction adapter to the policy transition matrix.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "043610818acd031ff9edb0c42dc05fa7b3ec85aaa0704dba5edd2a1afac3e970",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

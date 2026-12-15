@@ -1,0 +1,16 @@
+{
+  "slug": "mod-dirichlet-divisor-dag-dirichlet-hyperbola-exact-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "108 LOC",
+  "value_display": "108 LOC (v4.36.0)",
+  "notes": "Counts positive lattice points under ab ≤ N by product fibers, then splits them by a ≤ sqrt N or b ≤ sqrt N and subtracts the square intersection. Each short-side fiber is the exact interval up to floor(N/a).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "785423abd29e7b6bc32ba943b04e98ff3ef1295e36266429d17cb7f4ecd69e22",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

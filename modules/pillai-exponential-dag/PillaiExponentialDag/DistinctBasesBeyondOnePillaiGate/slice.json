@@ -1,0 +1,16 @@
+{
+  "slug": "mod-pillai-exponential-dag-distinct-bases-beyond-one-pillai-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Combines the supplied finite slices by a finite union. The c=1 case uses its supplied witness, and for c≥2 the square, equal-base, and residual slices exhaust the locked solution set.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7634ee2473c1c3b992c926bf547a6bc5988818b949c6114be5635560370a3339",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

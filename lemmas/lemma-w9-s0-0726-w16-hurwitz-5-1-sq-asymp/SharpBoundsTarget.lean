@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000
 
@@ -32,14 +31,12 @@ theorem target_lemma : w9_s0_0726_spec := by
   let weight (i : Fin n) : ℝ := 24 * w i + 2
   have hpos : ∀ i ∈ Finset.univ, 0 < weight i := by
     intro i _
-    have := hw i
-    dsimp only [weight]
-    positivity
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (Nat.cast_nonneg 24) (hw i))
+      (Nat.cast_pos.mpr (by decide : 0 < (2 : ℕ)))
   have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
   have ht := Finset.sum_pos hpos Finset.univ_nonempty
-  have hh := (div_le_iff₀ ht).1
+  exact (div_le_iff₀ ht).1
     (Finset.sq_sum_div_le_sum_sq_div Finset.univ lam hpos)
-  exact hh
 
 end CrowdSharp.Lemmas
 

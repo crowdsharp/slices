@@ -1,0 +1,16 @@
+import W11DirichletMidpointN10Dag.Specs
+import Mathlib.Algebra.Order.Chebyshev
+
+open scoped Classical
+
+namespace W11DirichletMidpointN10Dag.LeftHalfDirichletCauchySchwarzWitness
+
+
+theorem left_dirichlet_cs_ok : W11DirichletMidpointN10Dag.Specs.LeftHalfDirichletCauchySchwarzWitnessSpec := by
+  intro u hzero
+  have hcs := sq_sum_le_card_mul_sum_sq
+    (s := Finset.range 5) (f := fun j => u (j + 1) - u j)
+  rw [Finset.sum_range_sub u 5] at hcs
+  simpa [Finset.card_range, hzero] using hcs
+
+end W11DirichletMidpointN10Dag.LeftHalfDirichletCauchySchwarzWitness

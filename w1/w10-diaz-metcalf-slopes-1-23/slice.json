@@ -1,0 +1,17 @@
+{
+  "slug": "w10-diaz-metcalf-slopes-1-23",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24",
+  "value_display": "24",
+  "notes": "Sums the pointwise product (v-1u)(23u-v) >= 0 to certify the exact Diaz-Metcalf constant 24.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c305814d8ae51bb8925da008b9a85c22d533223a300f8934b9a7d211bc17c10d",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 24.0
+}

@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1215-kothe-nil-ideal-conjecture",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 74 to 73 lines (3466 to 3297 bytes). Refactors CrowdSharp record #9056 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f1c4739917b2e5486568166e7bc0b6ea2757c56c14fcf6d48c0b08b297a3aac5",
+  "proof_sha256": "f8feadcc4e2b7748d5127cb387ef5ede40f80aff96fc270db612e0dfd512923b",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

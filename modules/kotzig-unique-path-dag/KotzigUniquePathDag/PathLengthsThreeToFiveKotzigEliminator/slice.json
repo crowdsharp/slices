@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kotzig-unique-path-dag-path-lengths-three-to-five-kotzig-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "583 LOC",
+  "value_display": "583 LOC (v4.36.0)",
+  "notes": "Proves all three lengths for arbitrary graph order. The locked path property gives a closed cycle of length k+1. The proof exhaustively encodes how a required path can meet this fixed cycle, adding names for vertices outside it. Every record supplies two distinct paths with the same endpoints, either immediately or after requesting one more path. Lean checks the finite records by reduction, and the labeling soundness theorem transfers the resulting collision to the original graph.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "99a4faa9e05f0e01cba5aa486620d18250be18e5843a67a3bc2ae0bc2a8ddce9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.Basic
 
 namespace SharpBounds
 
@@ -7,20 +10,36 @@ def FactoringOneFifthSaving (c1_prime : ℝ) : Prop :=
   0 < c1_prime ∧ ∃ (p : ℕ), Nat.Prime p ∧ p ≤ 7 ∧
     c1_prime ≤ (3 / 50 : ℝ) * Real.log ((p : ℝ) / ((p - 1 : ℕ) : ℝ))
 
-end SharpBounds
-namespace SharpBounds
-theorem stride_log_bound :
-    (17260924347106 / 1000000000000000 : ℝ) ≤ 3 / 50 * Real.log (4 / 3) := by
-  have h := Real.sum_range_le_log_div (x := (1/7 : ℝ)) (by norm_num) (by norm_num) 10
-  norm_num [Finset.sum_range_succ] at h
-  linarith only [h]
+theorem factoring_saving_iff (c : ℝ) :
+    FactoringOneFifthSaving c ↔ 0 < c ∧ c ≤ (3 / 50 : ℝ) * Real.log 2 := by
+  constructor
+  · rintro ⟨hc, p, hp, _, hbound⟩
+    have hp₂ : 2 ≤ p := hp.two_le
+    have hp₂' : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp₂
+    have hden : (0 : ℝ) < ((p - 1 : ℕ) : ℝ) := by
+      exact_mod_cast (show 0 < p - 1 by omega)
+    have hratio : (p : ℝ) / ((p - 1 : ℕ) : ℝ) ≤ 2 := by
+      apply (div_le_iff₀ hden).2
+      rw [Nat.cast_sub (show 1 ≤ p by omega), Nat.cast_one]
+      linarith only [hp₂']
+    have hpos : 0 < (p : ℝ) / ((p - 1 : ℕ) : ℝ) :=
+      div_pos (lt_of_lt_of_le (by norm_num) hp₂') hden
+    exact ⟨hc, hbound.trans (mul_le_mul_of_nonneg_left (Real.log_le_log hpos hratio) (by norm_num))⟩
+  · rintro ⟨hc, hbound⟩
+    exact ⟨hc, 2, Nat.prime_two, by omega, by simpa using hbound⟩
 
-theorem target_bound : FactoringOneFifthSaving (20794415416797 / 500000000000000) := by
-  refine ⟨by norm_num, 2, Nat.prime_two, by decide, ?_⟩
-  have h := Real.sum_range_le_log_div (x := (1/5 : ℝ)) (by norm_num) (by norm_num) 12
-  norm_num [Finset.sum_range_succ] at h
-  have he := Real.log_mul (by norm_num : (4 / 3 : ℝ) ≠ 0) (by norm_num : (3 / 2 : ℝ) ≠ 0)
-  norm_num at he ⊢
-  linarith only [he,h,stride_log_bound]
-end SharpBounds
+/-- The optimal locked coefficient lies in an interval of width 10⁻⁴⁰. -/
+theorem factoring_saving_enclosure :
+    (83177661667193437130067854574981188169 / 2000000000000000000000000000000000000000 : ℝ) ≤ (3 / 50 : ℝ) * Real.log 2 ∧
+      (3 / 50 : ℝ) * Real.log 2 < (415888308335967185650339272874905940846 / 10000000000000000000000000000000000000000 : ℝ) := by
+  have hlo := Real.sum_range_le_log_div (x := (1 / 3 : ℝ)) (by norm_num) (by norm_num) 44
+  have hhi := Real.log_div_le_sum_range_add (x := (1 / 3 : ℝ)) (by norm_num) (by norm_num) 44
+  norm_num [Finset.sum_range_succ] at hlo hhi
+  exact ⟨by linarith only [hlo], by linarith only [hhi]⟩
+
+theorem target_bound : FactoringOneFifthSaving (83177661667193437130067854574981188169 / 2000000000000000000000000000000000000000) :=
+  (factoring_saving_iff _).mpr ⟨by norm_num, factoring_saving_enclosure.1⟩
+
 #print axioms SharpBounds.target_bound
+
+end SharpBounds

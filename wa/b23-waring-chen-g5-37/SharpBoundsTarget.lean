@@ -1,98 +1,28 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Interval
-import Mathlib.Algebra.BigOperators.Module
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
-import Mathlib.Algebra.Order.BigOperators.Group.Multiset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.Star.BigOperators
 import Mathlib.Analysis.BoxIntegral.UnitPartition
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Interval
 import Mathlib.Data.Finset.NatDivisors
-import Mathlib.Data.Finsupp.Weight
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.ValMinAbs
-import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Finite.Extension
-import Mathlib.FieldTheory.Finite.Trace
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.Minpoly.ConjRootClass
-import Mathlib.FieldTheory.SeparableDegree
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.MeasureTheory.Integral.Asymptotics
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import Mathlib.NumberTheory.EulerProduct.Basic
 import Mathlib.NumberTheory.GaussSum
 import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import Mathlib.NumberTheory.MulChar.Duality
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Order.Interval.Finset.Basic
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Order.Interval.Set.Disjoint
 import Mathlib.RingTheory.Polynomial.DegreeLT
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Order
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /- Apache-2.0 licensed work adapted from frenzymath/FormalPantheon, Waring
    at git commit 5b7e1288f08bcfbd31470851660f51ed9d931462.
@@ -40135,13 +40065,6 @@ theorem thirtySeven_isUniversal :
 
 end Waring
 end
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B23WaringChenG537Bound (s : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B23WaringChenG537Bound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under wa/b23-waring-chen-g5-37/ (exclude .lake/) -/
-
-
 namespace SharpBounds
 
 /-- Airtight Mathlib-bound spec: Chen Jingrun's (1964) theorem `g(5) = 37`.

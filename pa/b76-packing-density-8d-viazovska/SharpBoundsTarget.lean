@@ -1,19 +1,14 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-
-set_option maxHeartbeats 400000
-
 /- CrowdSharp Submission Rules:
    Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
    Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pa/b76-packing-density-8d-viazovska/ (exclude .lake/) -/
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under pa/b76-packing-density-8d-viazovska/ (exclude .lake/) -/
 
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace SharpBounds
 
@@ -23,19 +18,11 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   (∑ j ∈ Finset.range 27, (1 : ℕ)) = 27 ∧
   (C ≤ d)
 
-theorem target_bound : target_pred (2536695077/10000000000) := by
-  unfold target_pred
-  dsimp
-  constructor
-  · simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,mul_one]
-    rfl
-  · have hp : (3141592653 / 1000000000 : ℝ) ≤ Real.pi := by
-      linarith only [Real.pi_gt_d20]
-    have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3141592653 / 1000000000) hp 4
-    apply (le_div_iff₀ (by norm_num)).mpr
-    calc
-      (2536695077 / 10000000000 : ℝ) * 384 ≤ ((3141592653 / 1000000000 : ℝ) ^ 4) := by norm_num
-      _ ≤ Real.pi ^ 4 := hh
+theorem target_bound : target_pred (0.25366950790104801363) := by
+  refine ⟨by simp, ?_⟩
+  apply (le_div_iff₀ (show (0:ℝ) < 384 by norm_num)).2
+  exact (by norm_num : (0.25366950790104801363:ℝ)*384 ≤ (3.14159265358979323846:ℝ)^4).trans
+    (pow_le_pow_left₀ (by norm_num) Real.pi_gt_d20.le 4)
 
 end SharpBounds
 

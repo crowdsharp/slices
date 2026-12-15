@@ -1,0 +1,16 @@
+{
+  "slug": "mod-catalan-dickson-aliquot-dag-prime-and-perfect-fixed-point-aliquot-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "The zero and one seeds map to zero, and a prime maps to one by its proper divisors. A fixed seed stays equal to itself under every iterate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0ec16849d385cf332b188b480b8113d7bddc9da3676eebc09bdb4fef4c4f26be",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

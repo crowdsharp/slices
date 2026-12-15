@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0078-berge-fulkerson-cubic-6matchings",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2594 to 2535 bytes). Refactors CrowdSharp record #6782 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0c91272eb2553b62e06335ba6d69ea766c398347ee2f387c88b572ce2dfed051",
+  "proof_sha256": "5e6d226bc10ece091f228e4cf3fe29de91c70d7c0032638f82947893720fc89d",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

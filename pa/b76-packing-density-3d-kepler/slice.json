@@ -1,17 +1,17 @@
 {
   "slug": "b76-packing-density-3d-kepler",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1851201223/2500000000",
-  "value_display": "0.74048 (7404804892/10000000000)",
-  "notes": "Certified rational lower bound for the locked packing-density formula using the CrowdSharp pi and square-root brackets and exact arithmetic in Lean v4.36.0.",
+  "value_exact": "18512012242326526029/25000000000000000000",
+  "value_display": "0.74048048969306104116",
+  "notes": "A tighter rational enclosure of the locked exact density formula using the certified Mathlib bounds on π and rational square-root brackets.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "60e2ba424803110a456371b32465c63bbea2883b5f2198e763eed1d7908be9f0",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "218ebd7de45557ece4a15db559d6327984a97344e41ebb8e09fe2ef0af01f928",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.7404804892
+  "value_float": 0.740480489693061
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-25-mean-8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "136",
+  "value_display": "136",
+  "notes": "Uses x(25-x) >= 0 pointwise, then the unit mass and prescribed mean 8, to prove the exact Bhatia-Davis cap 136.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3d71910685a82163329b0a0d1470c4b908bc700fde55481aa89d7fedb1bce8a2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 136.0
+}

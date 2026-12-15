@@ -1,0 +1,16 @@
+{
+  "slug": "mod-alon-jaeger-tarsi-dag-upper-triangular-all-n-alon-jaeger-tarsi-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44 LOC",
+  "value_display": "44 LOC (v4.36.0)",
+  "notes": "Induct on the trailing principal block, then add the first coordinate. Lower rows are unchanged by upper triangularity. The first diagonal coefficient is nonzero, so at least one of the two nonzero choices 1 and 2 makes the first row nonzero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d155afcba70134faa419e821b660b193c6935247aade86904c3e2407f080e75e",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

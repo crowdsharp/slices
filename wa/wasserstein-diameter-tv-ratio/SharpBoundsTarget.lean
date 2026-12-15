@@ -77,8 +77,7 @@ theorem target_bound : WassersteinDiameterTvRatioBound (1) := by
   have he i j : π i j*d i j ≤ π i j*D - (if i=j then π i i*D else 0) := by
     split_ifs with eq
     · subst j; simp [(h0 i).1]
-    · rw [sub_zero]
-      exact mul_le_mul_of_nonneg_left (hd i j).2 (hπ i j)
+    · simpa only [sub_zero] using mul_le_mul_of_nonneg_left (hd i j).2 (hπ i j)
   calc
     _ ≤ ∑ i, ∑ j, (π i j*D - (if i=j then π i i*D else 0)) :=
       Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => he i j

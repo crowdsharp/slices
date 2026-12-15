@@ -1,0 +1,17 @@
+{
+  "slug": "b392-rm-dim-r6-m44",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8295046",
+  "value_display": "8295046",
+  "notes": "Evaluates the exact Reed-Muller dimension for order 6 and 44 variables by summing the first seven binomial coefficients.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8411a5ffb58db1389b26295c084a5cd4fac546e27d972a19fb1a783cc6c46496",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8295046.0
+}

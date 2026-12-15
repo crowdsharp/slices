@@ -1,0 +1,16 @@
+{
+  "slug": "mod-shannon-kraft-coding-dag-kraft-gibbs-entropy-lower-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32 LOC",
+  "value_display": "32 LOC (v4.36.0)",
+  "notes": "Applies log(q/p) ≤ q/p - 1 to the Kraft masses q. The pointwise weighted differences sum to at most zero, yielding the exact entropy lower bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "bc7989714223cfb8a511b31ed4df6bfbe2ff5620ad6e8049e836e3f972d2a709",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

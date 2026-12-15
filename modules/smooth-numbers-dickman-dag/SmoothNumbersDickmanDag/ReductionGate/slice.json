@@ -1,0 +1,16 @@
+{
+  "slug": "mod-smooth-numbers-dickman-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Applies the smooth-product witness with product closure and then the epsilon-clamping adapter. Lean v4.36.0 trust zero, standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1918f7842b7d5b478446af0d11742deabf16bd8808d67e5f1a0c9d13b71fb4ac",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

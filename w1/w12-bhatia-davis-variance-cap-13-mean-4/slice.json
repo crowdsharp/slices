@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-13-mean-4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "36",
+  "value_display": "36",
+  "notes": "Uses x(13-x) >= 0 pointwise, then the unit mass and prescribed mean 4, to prove the exact Bhatia-Davis cap 36.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f7447bfd2b8ea408680281848455360199bdb260664b9ed630fe842f5d422c6f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 36.0
+}

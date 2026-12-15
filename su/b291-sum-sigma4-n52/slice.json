@@ -1,0 +1,17 @@
+{
+  "slug": "b291-sum-sigma4-n52",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "82815390",
+  "value_display": "82815390",
+  "notes": "Lean verifies the exact summatory fourth-power divisor value 82815390 through 52 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "13f6729affc80233eb88a2d3b893a44eb44f5e1b202fa38728602fae8fcc389f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 82815390.0
+}

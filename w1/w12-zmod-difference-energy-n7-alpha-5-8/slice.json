@@ -1,0 +1,17 @@
+{
+  "slug": "w12-zmod-difference-energy-n7-alpha-5-8",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7493/32768",
+  "value_display": "0.22867 (7493/32768)",
+  "notes": "Uses Cauchy–Schwarz off the zero coordinate twice and verifies that the shifted autocorrelation retains unit mass.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "58cb77d1c1042b9b316c7712a792b6a0a407d5106b9eb4dc6f2fc729b1c7102a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.228668212890625
+}

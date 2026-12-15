@@ -1,0 +1,16 @@
+{
+  "slug": "mod-kissing-number-dim5-dag-d5-root-lattice-forty-kissing-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "77 LOC",
+  "value_display": "77 LOC (v4.36.0)",
+  "notes": "Reuses kernel-accepted CrowdSharp auxiliary record #4836 by albenweeks. The structural Boolean certificate checks the integer dot products of all forty signed coordinate-pair vectors and is replayed by rfl. Scaling by sqrt(2)/2 gives the locked real configuration.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e459387843d8e79ab85f7c029341f730258aa3c6af37fbcfbca1c390337735b6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

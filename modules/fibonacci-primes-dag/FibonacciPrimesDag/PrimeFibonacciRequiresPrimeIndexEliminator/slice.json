@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fibonacci-primes-dag-prime-fibonacci-requires-prime-index-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Adapts accepted CrowdSharp lemma #5916 to the exact locked k >= 5 statement. A proper divisor at least 3 yields a Fibonacci divisor strictly between 1 and F_k.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6fc41955110d4f33eb262cd94e52a06570caad545716de910c215d8e10d998db",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

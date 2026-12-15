@@ -1,0 +1,17 @@
+{
+  "slug": "b29-brun-titchmarsh-mv-constant-2",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2 (unconditional all-range Brun–Titchmarsh, Lean verified)",
+  "notes": "Standalone Lean 4.36.0 proof of the locked strict bound for every real x > q and every coprime residue class. The small-ratio wheel reaches 240000q. The remaining range uses a weighted cosecant and Farey large-sieve argument with explicit modulo-six denominator estimates. Real interval estimates give the weighted circle rows. A Hermitian matrix argument proves the required coefficient 3/2 in the local-spacing inequality. SharpBounds.target_bound verifies at trust zero using only propext, Classical.choice and Quot.sound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f6c46970e11af4113333889cb75e86836863df9668cdd7d9ba4b1660a00de84c",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

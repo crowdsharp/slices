@@ -1,0 +1,16 @@
+{
+  "slug": "mod-expander-mixing-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14 LOC",
+  "value_display": "14 LOC (v4.36.0)",
+  "notes": "Replace the edge count by the indicator sum, substitute the centered bilinear form, and apply the polarization bound with the two centered squared norms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e1cd9db0cd36351a3ab519ccea3b78c3d0c5397ad28996252f6324fe55ce44c1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,17 +1,17 @@
 {
   "slug": "b61-squarefree-density-100",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "61/100",
   "value_display": "0.61 (61/100)",
-  "notes": "Proved the locked predicate at 61/100 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 94 to 92 lines (13250 to 13177 bytes). Refactors CrowdSharp record #47467 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1c0267ce40e1be3949a3631ce091b75ad1077b75fe0bdd4aabae6eca1c3b24af",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "034ca8a6af50205c4dc9f2f742e393e98f00af7b48814e3c0831c0bdf227e0ac",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.61
 }

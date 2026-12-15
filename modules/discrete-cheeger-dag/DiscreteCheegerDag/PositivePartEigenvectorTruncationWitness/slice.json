@@ -1,0 +1,16 @@
+{
+  "slug": "mod-discrete-cheeger-dag-positive-part-eigenvector-truncation-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "108 LOC",
+  "value_display": "108 LOC (v4.36.0)",
+  "notes": "Adapted the energy truncation in verified record 5121 credited to albenweeks. A nonzero mean-zero eigenvector has both signs, and a sign flip gives a nonempty positive part supported on at most half the vertices.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7bb5d25780f6970a63173a3c42dd088b705c62fb27744418c95e26c8b5431f4d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

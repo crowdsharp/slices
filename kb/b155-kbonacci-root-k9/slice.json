@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k9",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "999014735131/500000000000",
+  "value_display": "1.99803 (999014735131/500000000000)",
+  "notes": "Exact rational lower certificate for the k=9 polynomial. The rational value 999014735131/500000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fd35b558ee3280f96058a8e35daf574b8a587fe5b86329c96d91365355a84705",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.998029470262
+}

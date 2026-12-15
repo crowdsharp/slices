@@ -1,0 +1,16 @@
+{
+  "slug": "mod-quantum-klein-pinsker-dag-classical-positive-pinsker-bridge-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "112 LOC",
+  "value_display": "112 LOC (v4.36.0)",
+  "notes": "Uses the finite-alphabet Pinsker donor from ChubbyChaCha's kernel-accepted CrowdSharp summit record #105 and rewrites each log of a ratio as the difference of logs using strict positivity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4f7e5bfb9709eb8d9bd90678e803c358d83d3a5cc0e1dc955250e939e2a0f248",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

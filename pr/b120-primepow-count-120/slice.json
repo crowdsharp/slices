@@ -1,0 +1,17 @@
+{
+  "slug": "b120-primepow-count-120",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "40",
+  "value_display": "40",
+  "notes": "Kernel-checks the finite prime-power count using Mathlib’s decidable natural-number predicate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "28222eff62507eb9b0304f9551ce27ec161a58f0670933e28e5edf1b4d1a8f48",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 40.0
+}

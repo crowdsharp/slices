@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
 
 /- @donor: binomial-eighth-moment | Exact eighth moment of the binomial coefficients -/
 namespace CrowdSharp.BinomialEighthMoment
@@ -13,16 +11,14 @@ theorem sum_choose_product (n r : ℕ) (hr : r ≤ n) :
       Nat.choose n r * 2^(n-r) := by
   let f (k : ℕ) := Nat.choose n k * Nat.choose k r
   have hzero : (∑ k ∈ Finset.range r, f k) = 0 := by
-    apply Finset.sum_eq_zero
-    intro i hi
-    simp only [f, Nat.choose_eq_zero_of_lt (Finset.mem_range.1 hi), Nat.mul_zero]
+    exact Finset.sum_eq_zero (fun i hi => by
+      simp only [f, Nat.choose_eq_zero_of_lt (Finset.mem_range.1 hi), Nat.mul_zero])
   change (∑ k ∈ Finset.range (n+1), f k) = _
   rw [show n+1=r+(n-r+1) by omega, Finset.sum_range_add, hzero, zero_add]
   calc
     _ = ∑ k ∈ Finset.range (n-r+1), Nat.choose n r * Nat.choose (n-r) k := by
-      apply Finset.sum_congr rfl
-      intro k _
-      simp only [f, Nat.choose_mul (Nat.le_add_right r k), Nat.add_sub_cancel_left]
+      exact Finset.sum_congr rfl (fun k _ => by
+        simp only [f, Nat.choose_mul (Nat.le_add_right r k), Nat.add_sub_cancel_left])
     _ = _ := by rw [← Finset.mul_sum, Nat.sum_range_choose]
 
 theorem pow_eight_choose (k : ℕ) :

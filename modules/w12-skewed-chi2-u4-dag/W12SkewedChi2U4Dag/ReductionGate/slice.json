@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-skewed-chi2-u4-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Apply the reciprocal bound, pointwise dominance, and sum aggregation for skew four.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ebe0fc81bec8f5d3fa2193309ddd424ce05fa2382b6fff743ccc8dd5c9c75ff7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

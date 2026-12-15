@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0658-w13-zeta7-part",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 46 to 44 lines (2115 to 2031 bytes). Refactors CrowdSharp record #5641 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7d4e88b0948c5f19c20dc9ded4fbe86fe42cfeb74a3b190fef885242debeb017",
+  "proof_sha256": "6f534613618b5f9b3416e57b6f3d8316f40f0e1254ec4fffbecfd8ee2e9d8937",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

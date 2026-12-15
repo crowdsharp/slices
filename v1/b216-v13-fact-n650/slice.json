@@ -1,0 +1,17 @@
+{
+  "slug": "b216-v13-fact-n650",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "53",
+  "value_display": "53",
+  "notes": "Legendre’s formula reduces the exact valuation of 650! to the two nonzero quotients floor(650/13)+floor(650/169).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "833db7c323db6e7b90bdad873c629aca5de356058c17850524fe8913fcfeab24",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 53.0
+}

@@ -6,9 +6,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.BigOperators.Fin
 
 open scoped Classical
@@ -61,10 +59,8 @@ theorem target_bound : BhatiaDavisVarianceEnvelopeFactorBound 1 := by
 theorem coefficient_floor (C : ℝ) (h : BhatiaDavisVarianceEnvelopeFactorBound C) : 1 ≤ C := by
   let X (i : Fin 2) : ℝ := i.val
   have hh := h 2 (fun _ => 1/2) X 0 1 (by decide) (by norm_num)
-    (fun i => by
-      refine ⟨by norm_num,by positivity,?_⟩
-      change (i.val:ℝ) ≤ 1
-      exact_mod_cast (show i.val≤1 by have := i.isLt; omega)) (by norm_num [Fin.sum_univ_two])
+    (fun i => ⟨by norm_num, Nat.cast_nonneg _, Nat.cast_le.mpr (Nat.le_of_lt_succ i.isLt)⟩)
+    (by norm_num [Fin.sum_univ_two])
   dsimp only at hh
   norm_num [Fin.sum_univ_two,X] at hh
   linarith only [hh]

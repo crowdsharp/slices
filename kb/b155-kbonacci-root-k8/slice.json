@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k8",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "399206235947/200000000000",
+  "value_display": "1.99603 (399206235947/200000000000)",
+  "notes": "Exact rational lower certificate for the k=8 polynomial. The rational value 399206235947/200000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4e12d1f8d404b432f4a96c658040e0953445ad69048884c6c5890884b12bee41",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.996031179735
+}

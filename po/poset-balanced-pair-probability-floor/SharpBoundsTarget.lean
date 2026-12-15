@@ -1,3 +1,9 @@
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under po/poset-balanced-pair-probability-floor/ (exclude .lake/) -/
+
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -11,18 +17,13 @@ namespace SharpBounds
 def target_pred (C : ℝ) : Prop :=
   0 < C ∧ C ≤ (5 - Real.sqrt 5) / 10
 
-end SharpBounds
-
-namespace SharpBounds
-theorem target_bound : target_pred (27639320225002103 / 100000000000000000) := by
+theorem target_bound : target_pred (27639320225002103035/100000000000000000000) := by
   refine ⟨by norm_num, ?_⟩
-  have hsq := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
-  have hn : (0 : ℝ) ≤ 2236067977499789697 / 1000000000000000000 := by norm_num
-  have hu : Real.sqrt 5 ≤ (2236067977499789697 : ℝ) / 1000000000000000000 := by
-    by_contra! h
-    have hs := pow_lt_pow_left₀ h hn (n := 2) (by decide)
-    norm_num at hs
-  linarith only [hu]
+  have hs : Real.sqrt 5 ≤ 223606797749978969650/100000000000000000000 :=
+    Real.sqrt_le_iff.mpr (by constructor <;> norm_num)
+  linarith only [hs]
+
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

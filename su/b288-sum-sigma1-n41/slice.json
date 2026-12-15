@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n41",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1384",
+  "value_display": "1384",
+  "notes": "Lean verifies the exact summatory divisor value 1384 through 41 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dec01d64856ee5450fc446777d9d6300b6b843661b2f9450ffd24424837236d9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1384.0
+}

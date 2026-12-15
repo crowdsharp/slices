@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n731",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "45",
+  "value_display": "45",
+  "notes": "Legendre’s formula reduces the exact valuation of 731! to the two nonzero quotients floor(731/17)+floor(731/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fa604f2790e3fd54bc042aceddef0e5f13c348e2c34ecb75c6e221fdc01402d8",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 45.0
+}

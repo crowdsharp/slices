@@ -1,10 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.Basic
 
 /- @donor: discrete-trapezoidal-peano-identity | Exact second-difference representation of a discrete trapezoidal sum. -/
 noncomputable def crowdPeanoWeight (n j : ℕ) : ℝ :=
@@ -18,7 +16,7 @@ private theorem crowd_peano_first_moment (n : ℕ) (f : ℕ → ℝ) :
   | succ n ih =>
     rw [Finset.sum_range_succ, ih]
     simp only [Nat.cast_add, Nat.cast_one]
-    ring
+    ring1
 
 theorem crowd_discrete_peano (n : ℕ) (f : ℕ → ℝ) :
     (∑ j ∈ Finset.range (n + 1), crowdPeanoWeight n j * (f (j + 2) - 2 * f (j + 1) + f j)) =
@@ -26,21 +24,20 @@ theorem crowd_discrete_peano (n : ℕ) (f : ℕ → ℝ) :
   induction n with
   | zero =>
     norm_num [crowdPeanoWeight, Finset.sum_range_succ]
-    ring
+    ring1
   | succ n ih =>
     have hstep :
         (∑ j ∈ Finset.range (n + 1), crowdPeanoWeight (n + 1) j * (f (j + 2) - 2 * f (j + 1) + f j)) =
           (∑ j ∈ Finset.range (n + 1), crowdPeanoWeight n j * (f (j + 2) - 2 * f (j + 1) + f j)) +
           (∑ j ∈ Finset.range (n + 1), ((j : ℝ) + 1) * (f (j + 2) - 2 * f (j + 1) + f j)) / 2 := by
       rw [Finset.sum_div, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl (fun j _ => ?_)
       simp only [crowdPeanoWeight, Nat.cast_add, Nat.cast_one]
-      ring
+      ring1
     rw [Finset.sum_range_succ _ (n + 1), hstep, ih, crowd_peano_first_moment,
       Finset.sum_range_succ f (n + 3)]
     simp only [crowdPeanoWeight, Nat.cast_add, Nat.cast_one]
-    ring
+    ring1
 
 example (f : ℕ → ℝ) :
     (∑ j ∈ Finset.range (0 + 1), crowdPeanoWeight 0 j * (f (j+2) - 2*f (j+1) + f j)) =
@@ -76,14 +73,11 @@ theorem target_bound : target_pred 84 := by
     _ ≤ ∑ j ∈ Finset.range 6, |crowdPeanoWeight 5 j * (f (j+2) - 2*f (j+1) + f j)| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ j ∈ Finset.range 6, crowdPeanoWeight 5 j * (3 : ℝ) := by
-      apply Finset.sum_le_sum
-      intro j hj
-      have hjr : (j : ℝ) < 6 := by exact_mod_cast Finset.mem_range.mp hj
-      have hw : 0 ≤ crowdPeanoWeight 5 j := by
-        unfold crowdPeanoWeight
-        have hcast : ((5 : ℕ) : ℝ) + 1 = (6 : ℝ) := by norm_num
-        rw [hcast]
-        exact div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hjr.le)) (by norm_num)
+      refine Finset.sum_le_sum fun j hj => ?_
+      have hjr : (j : ℝ) ≤ ((5 : ℕ) : ℝ) + 1 := by
+        exact_mod_cast (Finset.mem_range.mp hj).le
+      have hw : 0 ≤ crowdPeanoWeight 5 j :=
+        div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hjr)) (by norm_num)
       rw [abs_mul, abs_of_nonneg hw]
       exact mul_le_mul_of_nonneg_left (hc j hj) hw
     _ = 84 := by norm_num [crowdPeanoWeight, Finset.sum_range_succ]
@@ -94,7 +88,7 @@ theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (84 :
     intro j _
     have hd : f (j+2) - 2*f (j+1) + f j = -(3 : ℝ) := by
       simp only [f, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one]
-      ring
+      ring1
     rw [hd]
     norm_num)
   have hs : (∑ j ∈ Finset.range 8, f j) = 84 := by norm_num [f, Finset.sum_range_succ]

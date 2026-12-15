@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0133-lebesgue-universal-diameter-cover",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 61 lines (3155 to 3051 bytes). Refactors CrowdSharp record #8905 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b96af98de2441cbe0fec0df61203a1237c4c901beb6cb5f27d486b718e6f6e75",
+  "proof_sha256": "3e9ca83662a2061f00019d54433cd028672b755421a43a766190c5b26be7b967",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

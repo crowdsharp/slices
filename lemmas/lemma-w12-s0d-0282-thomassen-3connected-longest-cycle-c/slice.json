@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0282-thomassen-3connected-longest-cycle-c",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2537 to 2477 bytes). Refactors CrowdSharp record #9319 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4d8f0c7df9fedfc13b076116637efd5e1153944fa727d4d8a2228a073cd45c98",
+  "proof_sha256": "422a0c1f671d1cbc14690f53d877da5bde4dad19d7058073c6fdcc9043a9210f",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

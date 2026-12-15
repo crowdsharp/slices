@@ -1,0 +1,17 @@
+{
+  "slug": "b335-binom-5n-n-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8083460401553763227844367396214783895",
+  "value_display": "8.0835e+36",
+  "notes": "The kernel certifies the exact integer bound 8083460401553763227844367396214783895 using the descending factorial formula for choose(175, 35).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b2871e7abe9fd65a9a6b2c8014d76e7a3a909d74826e5440491a4d5c96de0b4a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 8.083460401553763e+36
+}

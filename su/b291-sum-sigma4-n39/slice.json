@@ -1,0 +1,17 @@
+{
+  "slug": "b291-sum-sigma4-n39",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19897754",
+  "value_display": "19897754",
+  "notes": "Lean verifies the exact summatory fourth-power divisor value 19897754 through 39 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f792af46b4f30043bf1653c58f1f19fba0bff8fc0f177dda9f2a40ad0141eab7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 19897754.0
+}

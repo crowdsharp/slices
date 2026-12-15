@@ -1,17 +1,17 @@
 {
   "slug": "b87-goemans-williamson-maxcut",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "golfer",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "175713441/200000000",
-  "value_display": "0.87857 (175713441/200000000)",
-  "notes": "Simplified reusable proof from 234 to 229 lines (10776 to 10584 bytes). Refactors CrowdSharp record #47338 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "value_exact": "17571344115697/20000000000000",
+  "value_display": "0.87856720578485",
+  "notes": "Refines the earlier ChubbyChaCha Taylor and cosine tangent certificate using 20-digit pi bounds, a sharper rational tangent point, and explicit sine and cosine remainder estimates. Lean 4.36.0 --trust=0, standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3dff86ed779af252bbfdd057c0346d0adcb908658450e6b78467ffd8d2501db3",
+  "proof_sha256": "81f303ec642b86b874804e9ff20eae1e6887a46bcbf73ca03ec9f3e14e96d759",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.878567205
+  "value_float": 0.87856720578485
 }

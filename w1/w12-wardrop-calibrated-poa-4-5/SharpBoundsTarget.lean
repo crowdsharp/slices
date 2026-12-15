@@ -1,12 +1,9 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 open scoped Classical
 
@@ -58,7 +55,7 @@ theorem target_bound : target_pred (36 / 31) := by
   intro n a b x y h hVI
   have hc := calibrated_cost_comparison (4) (5) (by norm_num) (by norm_num)
     n a b x y h hVI
-  convert hc using 1 <;> ring
+  simpa only [show 4 * ((4 : ℝ) + 5) / (4 * 4 + 3 * 5) = 36 / 31 by norm_num] using hc
 
 theorem lower_bound_for_any_valid_constant (C : ℝ) (h : target_pred C) : (36 / 31 : ℝ) ≤ C := by
   let a : Fin 2 → ℝ := ![4, 9]

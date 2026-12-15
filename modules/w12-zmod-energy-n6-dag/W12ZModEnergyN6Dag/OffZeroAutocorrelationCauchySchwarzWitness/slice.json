@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-zmod-energy-n6-dag-off-zero-autocorrelation-cauchy-schwarz-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "34 LOC",
+  "value_display": "34 LOC (v4.36.0)",
+  "notes": "Reindex each inner sum by Equiv.subLeft to give total autocorrelation one. Apply finite Cauchy–Schwarz on the 5 nonzero shifts and add the zero-shift term.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "38e84e89a45a1f295728713ed3326dc53d7c933b634e3615cc1c310e2c53ef62",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

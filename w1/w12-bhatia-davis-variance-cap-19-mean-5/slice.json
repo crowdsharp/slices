@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-19-mean-5",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "70",
+  "value_display": "70",
+  "notes": "Uses x(19-x) >= 0 pointwise, then the unit mass and prescribed mean 5, to prove the exact Bhatia-Davis cap 70.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ff02223ef65bff69ae636dc0e8ea8eb91b48bd7e46f4243ab009287525312e75",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 70.0
+}

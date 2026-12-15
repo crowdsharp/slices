@@ -5,13 +5,10 @@
    Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bo/bollobas-set-pairs-inverse-binom-cap/ (exclude .lake/) -/
 
 import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Perm
 import Mathlib.GroupTheory.Perm.ViaEmbedding
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -195,9 +192,8 @@ private theorem bollobas (N m : ℕ) (A B : Fin m → Finset (Fin N))
     _ ≤ 1 := (div_le_one hfac).2 (by rw [← Nat.cast_sum]; exact_mod_cast hsum)
 
 theorem coefficient_floor {C : ℝ} (h : BollobasSetPairsInverseBinomCapBound C) : 1 ≤ C := by
-  have he := h 1 1 (fun _ => ∅) (fun _ => ∅) (by simp)
+  simpa using h 1 1 (fun _ => ∅) (fun _ => ∅) (by simp)
     (fun i j hij => (hij (Subsingleton.elim i j)).elim)
-  simpa using he
 
 theorem target_bound : BollobasSetPairsInverseBinomCapBound 1 := bollobas
 

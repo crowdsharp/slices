@@ -1,0 +1,16 @@
+{
+  "slug": "mod-atiyah-sutcliffe-dag-antipodal-spinor-determinant-nonzero-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "58 LOC",
+  "value_display": "58 LOC (v4.36.0)",
+  "notes": "Proves determinant nonvanishing for the exact locked SpinorDir. The generic chart uses real and imaginary parts of the determinant and the squared norm identity. The two pole charts use positivity of the norm and the nonvanishing real coordinate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "eda1ca74e65ce4e6523d061bb8b9bcaf5a7f6a0dd5d538bc4bd8a1c9da946c60",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

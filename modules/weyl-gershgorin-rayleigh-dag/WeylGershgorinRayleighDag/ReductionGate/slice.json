@@ -1,0 +1,16 @@
+{
+  "slug": "mod-weyl-gershgorin-rayleigh-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "9 LOC",
+  "value_display": "9 LOC (v4.36.0)",
+  "notes": "Use both perturbation bounds for the absolute difference and apply the row-sum cap to the second quadratic form.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4129909490e168745e58c176520564b638f3f2ec4e4343943fd9ca7a2364e036",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

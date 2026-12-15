@@ -1,17 +1,17 @@
 {
   "slug": "w11-doeblin-tv-contraction-n14-eps-1-99",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "85/99",
   "value_display": "0.85859 (85/99)",
-  "notes": "Proved the locked predicate at 85/99 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 103 to 93 lines (4932 to 4672 bytes). Refactors CrowdSharp record #57746 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "df8b6f54d4a09fa8435a871476d8b184d34676f196423ae4bfb849281f874288",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "9cf2cf9c5017deb348c9c0fee7d39851ecb7aee4045a20020d13c547a227e9f3",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.8585858585858586
 }

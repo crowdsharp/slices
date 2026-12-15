@@ -1,0 +1,17 @@
+{
+  "slug": "b159-robbins-stirling-n16",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10051947935428499237453787/10000000000000000000000000",
+  "value_display": "1.00519",
+  "notes": "Sharp rational lower bound for the locked correction factor, using a finite lower Taylor sum for the exponential. Verified on Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "fbee135044f566a66f62b37988bc7ec7f5dd62b7e7aee709e003e0c7aedf50fa",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.00519479354285
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-chebyshev-krylov-cond-10-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Choose the locked normalized quadratic coefficients. Rewrite using the expansion adapter, apply the degree-two Chebyshev bound after the affine map, and use nonnegativity of the normalization.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "07217434d2978ab1c3f8f29f96ac06737d17915de00dd03f84d74f5bf9204c48",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

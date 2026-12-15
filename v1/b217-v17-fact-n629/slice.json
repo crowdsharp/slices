@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n629",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "39",
+  "value_display": "39",
+  "notes": "Legendre’s formula reduces the exact valuation of 629! to the two nonzero quotients floor(629/17)+floor(629/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dac821f03d182d3861764643446d2087305516f54e69d31f7ea49c883e700b73",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 39.0
+}

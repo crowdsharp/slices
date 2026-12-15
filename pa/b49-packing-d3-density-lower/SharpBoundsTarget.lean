@@ -1,12 +1,12 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.LinearAlgebra.Matrix.Notation
+/- CrowdSharp Record #49319 | b49-packing-d3-density-lower = 0.74048 (7404804893/10000000000) (exact: 7404804893/10000000000)
+   Contributor: albenweeks (golfer)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/pa/b49-packing-d3-density-lower
+   SHA-256: 1733ac11eefd32984c13b857146468b82b05e93ebe8209287f1e72efcd77bfa7
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace SharpBounds
@@ -70,18 +70,18 @@ private theorem root_lattice : ∃ B : Matrix (Fin 3) (Fin 3) ℝ,
   rw [form]
   linarith only [show (1:ℝ) ≤ q by exact_mod_cast hiq]
 
-theorem target_bound : target_pred (7404804893/10000000000) := by
+theorem target_bound : target_pred (0.74048048969306104116) := by
   obtain ⟨B,hB,minimum⟩ := root_lattice
   have hn : B.det ≠ 0 := by intro h; rw [h] at hB; norm_num at hB
   let r := Real.sqrt 2 / 2
   have hr : 0 < r := by dsimp [r]; positivity
   have hr2 : r^2 = 1/2 := by dsimp [r]; rw [div_pow,Real.sq_sqrt (by norm_num)]; norm_num
   refine ⟨B,r,hr,hn,?_,?_⟩
-  · have hp : (3141592653/1000000000:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
+  · have hp : (3.14159265358979323846:ℝ) ≤ Real.pi := by linarith only [Real.pi_gt_d20]
     have hd : |B.det| = 2 := by
       exact (sq_eq_sq₀ (abs_nonneg _) (by norm_num)).mp (by rw [sq_abs,hB]; norm_num)
     rw [hd]
-    have hroot : (1414213562/1000000000:ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+    have hroot : (1.41421356237309504880168872420:ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
     have hr3 : r^3 = Real.sqrt 2/4 := by rw [pow_succ,hr2]; dsimp [r]; ring
     rw [hr3]
     have bound := mul_le_mul hp hroot (by norm_num) Real.pi_pos.le

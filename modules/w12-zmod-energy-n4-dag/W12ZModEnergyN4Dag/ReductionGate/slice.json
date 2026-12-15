@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-zmod-energy-n4-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Apply the monotone quadratic floor at the certified zero-shift lower bound, then use the off-zero autocorrelation energy bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d803b3b8a0e9fc5438adab3570f22997cdf2ec181c1d08cd0fa88bc4d12582c8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

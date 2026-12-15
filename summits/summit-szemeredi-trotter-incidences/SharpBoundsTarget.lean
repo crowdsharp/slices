@@ -1,41 +1,9 @@
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Subgraph
-import Mathlib.Combinatorics.SimpleGraph.Maps
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Analysis.Convex.Segment
 import Mathlib.Geometry.Euclidean.Basic
 import Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.LinearAlgebra.AffineSpace.Independent
-import Mathlib.LinearAlgebra.AffineSpace.Restrict
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.GCongr.Core
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.NormNum.Ineq
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.SplitIfs
 
 set_option maxHeartbeats 400000
 noncomputable section
@@ -2059,7 +2027,6 @@ theorem main_proof : ∃ C : ℝ, 0 < C ∧ ∀ (P : Finset (EuclideanSpace ℝ 
 
 end OMA.Proof_mo_297505
 
-#print axioms OMA.Proof_mo_297505.main_proof
 
 end
 
@@ -2076,7 +2043,7 @@ open scoped Classical
 noncomputable section
 namespace SharpBounds.Summits
 
-def ptLineIncidences (P : Finset (ℝ × ℝ)) (L : Finset (ℝ × ℝ × ℝ)) : ℕ :=
+noncomputable def ptLineIncidences (P : Finset (ℝ × ℝ)) (L : Finset (ℝ × ℝ × ℝ)) : ℕ :=
   (P.product L).filter (fun pl => pl.2.1 * pl.1.1 + pl.2.2.1 * pl.1.2 + pl.2.2.2 = 0) |>.card
 
 /-- Landmark Formalization Summit — Szemerédi–Trotter Point–Line Incidence Theorem (`summit-szemeredi-trotter-incidences`):
@@ -2266,7 +2233,6 @@ theorem target_theorem : target_conjecture := by
 
 end SharpBounds.Summits
 
-#print axioms SharpBounds.Summits.target_theorem
 end
 end
 

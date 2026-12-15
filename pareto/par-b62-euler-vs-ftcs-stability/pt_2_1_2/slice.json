@@ -1,0 +1,18 @@
+{
+  "slug": "par-b62-euler-vs-ftcs-stability",
+  "item_kind": "pareto",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2,1/2",
+  "value_display": "(2, 1/2)",
+  "notes": "The real Euler interval reaches 2, and the FTCS heat ratio reaches 1/2 by the exact cosine bounds. The endpoints are sharp by z=-c1 and theta=pi.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b999b9e7739043c8e68afbf5a0d20aefd9c105a9813729aa45c0a52cee81980f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "x_exact": "2",
+  "y_exact": "1/2"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-loomis-whitney-dag-all-dimensions-fiber-induction-loomis-whitney-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "191 LOC",
+  "value_display": "191 LOC (v4.36.0)",
+  "notes": "Proves the exact discrete Loomis–Whitney inequality by induction on the dimension. Each last-coordinate fiber injects into the last projection, the other projected fibers inject jointly into their full projections, and generalized Hölder combines the fiber sums. The planar case and Hölder argument reuse our records #5369 and #5371.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6bc0f8844e6df2ac83179b33864dd05b3f88467a521068c7e62b23fa06eba76b",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

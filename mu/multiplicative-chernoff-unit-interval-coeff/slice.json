@@ -1,17 +1,17 @@
 {
   "slug": "multiplicative-chernoff-unit-interval-coeff",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "9657359/25000000",
-  "value_display": "0.38629 (9657359/25000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "19314718055994530941723/50000000000000000000000",
+  "value_display": "0.38629436111989061883446",
+  "notes": "Credits albenweeks’s accepted record #30244 for the analytic monotonicity argument. A rational atanh-series enclosure replaces the original decimal estimate at δ=1.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "439756025640d4b4ec0043f6d66e7c94457b104e551a89284d49744cabb284e2",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "54e12a24efd7fc5d5dbcfca42841727c20001029f04fa7ecceca206d12d31f17",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.38629436
+  "value_float": 0.38629436111989063
 }

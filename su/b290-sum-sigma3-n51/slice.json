@@ -1,0 +1,17 @@
+{
+  "slug": "b290-sum-sigma3-n51",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1899868",
+  "value_display": "1899868",
+  "notes": "Lean verifies the exact summatory cubed-divisor value 1899868 through 51 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a322a7d89f35f1e679f541b44ad97146784a99dfdb7045cd36728bebef8e8776",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1899868.0
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-frank-wolfe-primal-gap-d2-l5-k10",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26/33",
+  "value_display": "0.78788 (26/33)",
+  "notes": "Inducts on the weighted primal gap and specializes at horizon 10 to obtain 26/33.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dd2b0027d5801633c3a72ceaa32390763e31e085a1d160c47060cb13ef842fb3",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.7878787878787878
+}

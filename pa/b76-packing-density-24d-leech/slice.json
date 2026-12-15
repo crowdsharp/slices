@@ -1,17 +1,17 @@
 {
   "slug": "b76-packing-density-24d-leech",
   "item_kind": "constant",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "19295743/10000000000",
-  "value_display": "0.00193 (19295743/10000000000)",
-  "notes": "Certified rational lower bound for the locked packing-density formula using the CrowdSharp pi and square-root brackets and exact arithmetic in Lean v4.36.0.",
+  "value_exact": "12059839433774519/6250000000000000000",
+  "value_display": "0.00192957430940392304",
+  "notes": "A tighter rational enclosure of the locked exact density formula using the certified Mathlib bounds on π and rational square-root brackets.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "146b985b0772cd746ecaa84a871c91dfc7ee7211f920d8e454ff28ed42431a7f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "aabe2b2cfeeae43a3a4e88143a0c21154e1962adab049c4d75c034fe1185587f",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.0019295743
+  "value_float": 0.0019295743094039231
 }

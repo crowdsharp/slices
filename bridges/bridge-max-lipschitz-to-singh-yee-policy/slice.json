@@ -1,0 +1,16 @@
+{
+  "slug": "bridge-max-lipschitz-to-singh-yee-policy",
+  "item_kind": "bridge",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "Prop",
+  "value_display": "Bridge Theorem (--trust=0)",
+  "notes": "Simplified reusable proof from 130 to 127 lines (6094 to 5936 bytes). Refactors CrowdSharp record #11122 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "74b2c0f17c154a79a78731abedf868d7615fc6d089e15edf4b28bc25c15cb997",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

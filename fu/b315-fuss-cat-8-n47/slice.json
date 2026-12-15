@@ -1,0 +1,17 @@
+{
+  "slug": "b315-fuss-cat-8-n47",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6297082022586763315074782654462040749469096233315970529400",
+  "value_display": "6.2971e+57",
+  "notes": "Evaluates the exact eight-ary Fuss-Catalan number at n=47 using choose(8n,n)/(7n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5bf93f936fb35059e50ebf866b7317b07873553daadbd3968c5739094297fb42",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.297082022586763e+57
+}

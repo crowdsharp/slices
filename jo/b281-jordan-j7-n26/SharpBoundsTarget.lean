@@ -1,0 +1,30 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.NormNum
+
+set_option maxHeartbeats 400000
+
+/- CrowdSharp Submission Rules:
+   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
+   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
+   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
+   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under jo/b281-jordan-j7-n26/ (exclude .lake/) -/
+
+
+namespace SharpBounds
+
+/-- Jordan Totient J_7(n) at n = 26 -/
+noncomputable def target_pred (C : ℝ) : Prop :=
+  C ≤ ((26 : ℝ) ^ 7 * ∏ p ∈ (26 : ℕ).primeFactors, (1 - (1 : ℝ) / ((p : ℝ) ^ 7)))
+
+theorem target_bound : target_pred (7969061532) := by
+  unfold target_pred
+  have h : (26 : ℕ).primeFactors = {2, 13} := by decide +kernel
+  rw [h]
+  norm_num [Finset.prod_insert, Finset.prod_singleton]
+
+end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hlp-majorization-dag-doubly-stochastic-implies-majorization-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "44 LOC",
+  "value_display": "44 LOC (v4.36.0)",
+  "notes": "Bounds each descending partial sum by centering at its cutoff value and comparing the prefix column weights pointwise. Column sums preserve the total.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "05d6248c70919ff3b8721a08c11aba467da9b5392f98513f5adb1980c45635fc",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

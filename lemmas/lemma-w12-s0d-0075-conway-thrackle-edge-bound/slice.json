@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0075-conway-thrackle-edge-bound",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2551 to 2492 bytes). Refactors CrowdSharp record #6424 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1cf06b88c42c25a7bddb160f10e95ff05335bf5f1cd3a4ddd7cade34fc68e701",
+  "proof_sha256": "5fa3dec887417082cdb3ff2b55abb6aa9549bf89ddbc1456066dff4c1c05210f",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-7-mean-1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Uses x(7-x) >= 0 pointwise, then the unit mass and prescribed mean 1, to prove the exact Bhatia-Davis cap 6.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5026f0b41b86e4d483405e43616d12960202372db5181209466df96506b50f85",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

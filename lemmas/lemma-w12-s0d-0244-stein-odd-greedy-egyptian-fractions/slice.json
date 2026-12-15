@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0244-stein-odd-greedy-egyptian-fractions",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3218 to 3150 bytes). Refactors CrowdSharp record #10312 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "90f82d8f2f20fab3548cfb57cd45d4faacaf2a63d5c85ee591371dfb3ac78887",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "8576c946fffb1a0b66c63a8b28ca5a19983761859f8dacb71b637a5e377b41c4",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

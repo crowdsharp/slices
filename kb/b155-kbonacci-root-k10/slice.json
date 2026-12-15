@@ -1,0 +1,17 @@
+{
+  "slug": "b155-kbonacci-root-k10",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "199901863271/100000000000",
+  "value_display": "1.99902 (199901863271/100000000000)",
+  "notes": "Exact rational lower certificate for the k=10 polynomial. The rational value 199901863271/100000000000 is within 10^-12 of the root by numerical bisection, and Lean checks the locked polynomial sign by exact arithmetic.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a133cefbd1c18d45dbc93c9e31bf486817cfebe7d9799d9cf0c9b6a8c6ae58fa",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.99901863271
+}

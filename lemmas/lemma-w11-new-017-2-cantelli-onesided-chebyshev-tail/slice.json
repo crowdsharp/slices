@@ -2,15 +2,15 @@
   "slug": "lemma-w11-new-017-2-cantelli-onesided-chebyshev-tail",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 55 to 49 lines (2440 to 2336 bytes). Refactors CrowdSharp record #9661 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "561ee3fe5e6af189162a08ce42864acefb491a5a652bd5f9528a97861c75fcbe",
+  "proof_sha256": "30a54f5775ef3eaafda94e4a80d496e8c9fae8b755216c7b5f84a320a01f9e07",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

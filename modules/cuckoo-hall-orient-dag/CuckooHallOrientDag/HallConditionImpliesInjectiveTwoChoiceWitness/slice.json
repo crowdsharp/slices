@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cuckoo-hall-orient-dag-hall-condition-implies-injective-two-choice-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "15 LOC",
+  "value_display": "15 LOC (v4.36.0)",
+  "notes": "Identified each candidate-slot neighborhood with the finite union of pairs and applied the Mathlib constructive Hall theorem.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ab8ee89cee5cd93d0a10fa100d35ec19552066f05e6769fca97969164603afaa",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

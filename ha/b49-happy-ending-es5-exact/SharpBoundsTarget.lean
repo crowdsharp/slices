@@ -6,9 +6,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 namespace SharpBounds

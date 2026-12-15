@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-trapezoidal-peano-n5-dag-peano-kernel-total-mass-exact-evaluation-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Expand the small locked range by Finset.sum_range_succ and evaluate each nonnegative rational weight exactly.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a1be8e565cb743598b663e03732030d5c422b76252d1192fac14d8849675806a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

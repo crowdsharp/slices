@@ -1,0 +1,17 @@
+{
+  "slug": "b290-sum-sigma3-n38",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "595130",
+  "value_display": "595130",
+  "notes": "Lean verifies the exact summatory cubed-divisor value 595130 through 38 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2a92c9e7f882409f248609402be2489ad223aca5d4dbe50f85626beea6985e81",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 595130.0
+}

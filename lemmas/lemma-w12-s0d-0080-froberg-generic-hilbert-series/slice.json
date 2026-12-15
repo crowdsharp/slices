@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0080-froberg-generic-hilbert-series",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 60 lines (3144 to 3006 bytes). Refactors CrowdSharp record #10311 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7590cfc9ac1c01de8ba40d2242e2e7677222126ed91ceab60741832b61925a37",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "0fb9dfef5eedc9aa0b8db9032f3b54360085590cef24852221f8cbd73c70cb5e",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

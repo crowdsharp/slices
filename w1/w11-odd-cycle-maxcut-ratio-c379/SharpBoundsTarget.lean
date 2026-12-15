@@ -1,20 +1,12 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 open scoped BigOperators
 
 namespace SharpBounds
 
-private theorem alternating_sign (j : ℕ) : (-1 : ℝ)^j = 1 ∨ (-1 : ℝ)^j = -1 := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rcases ih with h | h
-    · right; rw [pow_succ, h]; norm_num
-    · left; rw [pow_succ, h]; norm_num
+private theorem alternating_sign (j : ℕ) : (-1 : ℝ)^j = 1 ∨ (-1 : ℝ)^j = -1 := neg_one_pow_eq_or ℝ j
 
 /- @donor: odd-cycle-parity-maxcut-chubbychacha | A sign labeling on an odd closed cycle must have a non-cut edge. -/
 theorem odd_cycle_cut_bound (k : ℕ) (s : ℕ → ℝ) (hclose : s (2*k+1) = s 0)
@@ -39,8 +31,7 @@ theorem odd_cycle_cut_bound (k : ℕ) (s : ℕ → ℝ) (hclose : s (2*k+1) = s 
       induction j with
       | zero => simp
       | succ j ih =>
-        rw [hneg j (by omega), ih (by omega), pow_succ]
-        ring
+        rw [hneg j (by omega), ih (by omega), pow_succ, mul_neg, mul_one, neg_mul]
     have h := hp (2*k+1) le_rfl
     rw [hclose, pow_succ, pow_mul] at h
     norm_num at h
@@ -103,9 +94,6 @@ def target_pred (C : ℝ) : Prop :=
     (∀ j ∈ Finset.range 379, s j = 1 ∨ s j = -1) →
     (∑ j ∈ Finset.range 379, ((s (j + 1) - s j) ^ 2) / 4) ≤ C * (379 : ℝ)
 
-end SharpBounds
-
-namespace SharpBounds
 theorem target_bound : target_pred (378/379 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro s hc hs

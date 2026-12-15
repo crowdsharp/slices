@@ -1,0 +1,16 @@
+{
+  "slug": "mod-mahler-z-numbers-dag-open-unit-interval-complete-mahler-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "27 LOC",
+  "value_display": "27 LOC (v4.36.0)",
+  "notes": "Uses the least power that crosses one half. The previous iterate bounds the first crossing below one, so its fractional part equals the iterate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "361e5e0227874477a3482d3f0a7b9ca5a6d0a1407a6d9da946fc85844b175bc1",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

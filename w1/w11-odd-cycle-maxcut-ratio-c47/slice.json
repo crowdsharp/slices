@@ -1,17 +1,17 @@
 {
   "slug": "w11-odd-cycle-maxcut-ratio-c47",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "46/47",
   "value_display": "0.97872 (46/47)",
-  "notes": "Proved the locked predicate at 46/47 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 126 to 113 lines (5339 to 5012 bytes). Refactors CrowdSharp record #59007 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c61fabe0a52bb7bc40616b5af83f447a7d44a695dcc4209b0e82c1fa5d1d028e",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "be9bcc70148c3250c425c4da5fed140de9758786f23db8b8d99675a8107ab865",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.9787234042553191
 }

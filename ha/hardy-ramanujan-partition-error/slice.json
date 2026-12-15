@@ -1,0 +1,17 @@
+{
+  "slug": "hardy-ramanujan-partition-error",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "71/1000",
+  "value_display": "0.071 (71/1000)",
+  "notes": "Proves the uniform Hardy–Ramanujan partition error for every n ≥ 1. The proof evaluates the cyclic Farey contour, derives the exact Rademacher series for Mathlib partition counts, and combines the explicit tail estimate with the finite range through 100. Lean 4.36.0 at trust zero, Mathlib leaf imports, standard axioms only. The eta transformation is adapted from PaperLib HalfWeightEta (Apache-2.0), commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9c059adc62156906bf9edbe2d058ead366baf207f206976c4afbf248d50c45f2",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.071
+}

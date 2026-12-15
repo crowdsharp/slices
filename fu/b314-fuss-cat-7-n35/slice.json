@@ -1,0 +1,17 @@
+{
+  "slug": "b314-fuss-cat-7-n35",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14937075629402172619765430363305653536094",
+  "value_display": "1.4937e+40",
+  "notes": "Evaluates the exact seven-ary Fuss-Catalan number at n=35 using choose(7n,n)/(6n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5ad9b0e4f30fe5d71deba8eb861076d16a8546f9d89581839fd6228e06466e7a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.4937075629402172e+40
+}

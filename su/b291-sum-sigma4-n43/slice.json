@@ -1,0 +1,17 @@
+{
+  "slug": "b291-sum-sigma4-n43",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "32225700",
+  "value_display": "32225700",
+  "notes": "Lean verifies the exact summatory fourth-power divisor value 32225700 through 43 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f426489fa5764514664963908d8ed380b2f754d1c8bdf238e951272b95bacfaf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 32225700.0
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-harper-isoperimetry-dag-simplicial-compression-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6521 LOC",
+  "value_display": "6521 LOC (v4.36.0)",
+  "notes": "Ported Alexey Milovanov and Egor Lyfar BooleanIsoperimetry from LeanPool commit 96955412 (Apache-2.0, notices retained). The adapter reverses coordinates, transports simplicial order and Hamming neighborhoods, and derives the exact locked compression witness. Lean v4.36.0 trust zero; only standard axioms.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7356fadd37d40c060f46d5e6bf7deae609eb66f82e6c5051026824c2c85e04c6",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

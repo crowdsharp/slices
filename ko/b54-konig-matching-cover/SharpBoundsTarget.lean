@@ -1,9 +1,6 @@
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Combinatorics.Hall.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Sum
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Powerset
 
 set_option maxHeartbeats 400000
 

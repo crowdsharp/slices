@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13/19",
+  "value_display": "0.68421 (13/19)",
+  "notes": "The kernel verifies 13 squarefree integers in the closed interval from 1 to 19, giving the exact density 13/19.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "75042b0590298808787652c44ce44f2f82de1c03ab791d79978a8e23209e219e",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6842105263157895
+}

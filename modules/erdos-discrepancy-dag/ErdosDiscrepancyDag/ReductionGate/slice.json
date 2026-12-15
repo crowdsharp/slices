@@ -1,0 +1,16 @@
+{
+  "slug": "mod-erdos-discrepancy-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "7 LOC",
+  "value_display": "7 LOC (v4.36.0)",
+  "notes": "Solved Reduction ErdosDiscrepancyDag.ReductionGate directly against the unchanged locked Specs. Replayed the exact export in Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ba73de3960e9689964de020d02d673b32e665ce381627709d2b55437c80f531a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

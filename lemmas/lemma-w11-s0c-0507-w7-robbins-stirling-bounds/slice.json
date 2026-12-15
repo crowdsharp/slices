@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0507-w7-robbins-stirling-bounds",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 54 to 52 lines (2333 to 2265 bytes). Refactors CrowdSharp record #6217 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ef96bdbeb8a14739863fb9f27b3f4519451264e3fd3342d2737a72648d68c676",
+  "proof_sha256": "5ba21a700bb6d50b2ff5d976b6e93cfcb71dbfc30a11fdb6941064ec32f5b7a2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,13 +1,10 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.NormNum.Irrational

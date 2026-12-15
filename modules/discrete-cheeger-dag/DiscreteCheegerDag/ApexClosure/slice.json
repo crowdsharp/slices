@@ -1,0 +1,16 @@
+{
+  "slug": "mod-discrete-cheeger-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "29 LOC",
+  "value_display": "29 LOC (v4.36.0)",
+  "notes": "Replays all four kernel-accepted dependencies by source hash. Assembles the exact locked Cheeger target from the easy direction, positive-part truncation, the hard sweep-cut/coarea lemma and the reduction gate.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "37e5c3d3b1adfbe2f40df18bc21808603609d23fb5a1ee648f36e87610e9ceeb",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

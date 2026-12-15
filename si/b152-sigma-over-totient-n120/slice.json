@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n120",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "45/4",
+  "value_display": "11.25 (45/4)",
+  "notes": "Lean verifies the exact ratio: sigma(120) = 360 and phi(120) = 32, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b0a409b2959d1442ecc18cf314f0b81ec245b7aee1b3e9a057c1580395b23fcf",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 11.25
+}

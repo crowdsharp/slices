@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1196-mergelyan-polynomial-approximation",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 58 lines (3086 to 2985 bytes). Refactors CrowdSharp record #8490 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "815510f7909329853c140f3e0e88fdedcdaa7d0ba595ccea10520d8a37b86873",
+  "proof_sha256": "62eca33aabc53f6f3e53a69f6c5bc81f670d3d2e4717680f50245b02f01708ce",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

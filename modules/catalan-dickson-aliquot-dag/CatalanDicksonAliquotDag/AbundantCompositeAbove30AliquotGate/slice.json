@@ -1,0 +1,16 @@
+{
+  "slug": "mod-catalan-dickson-aliquot-dag-abundant-composite-above30-aliquot-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "13 LOC",
+  "value_display": "13 LOC (v4.36.0)",
+  "notes": "Use the supplied small-seed bound through 30, the supplied prime and fixed-point bounds, and the supplied remaining-seed theorem for all other inputs.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5935610c6048ed36cb4db7e20b2d16bfbb6cde2502c24ac4b4e4c338455dae8f",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

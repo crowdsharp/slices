@@ -2,15 +2,15 @@
   "slug": "lemma-w11-new-124-2-sliced-wasserstein-projection-mo",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 51 to 48 lines (2513 to 2495 bytes). Refactors CrowdSharp record #7077 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "52d47716fa427cd1989aaeca1045d629fddf6d6483b3588d23e860a3f83fcf05",
+  "proof_sha256": "d0e0a4cfb5016748cc95bcbf1ca2e5cebc40b6c6d9ff3a1991b11c51c59c38e0",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

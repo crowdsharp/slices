@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0002-discrete-gronwall-lyapunov-control",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 64 lines (3154 to 3099 bytes). Refactors CrowdSharp record #5742 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "01c82274df4cf47c3d338ea9675087ea19c6851ca99bfffd5ff6c68829c6eed2",
+  "proof_sha256": "fd97175233310e06405816ed19ff5e1adf741f2f329ab63dc1f13ff1a525307a",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

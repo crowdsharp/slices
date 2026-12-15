@@ -1,0 +1,16 @@
+{
+  "slug": "mod-cramer-rao-fisher-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Instantiates weighted Cauchy–Schwarz with centered statistics and normalized scores, cancels the weights in the cross term, and applies the centered covariance identity.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9499ceca76b75840073c1cc7657772c69bf2e2951af606c98f3f38f5f9cbaeb8",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-13-mean-11",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22",
+  "value_display": "22",
+  "notes": "Uses x(13-x) >= 0 pointwise, then the unit mass and prescribed mean 11, to prove the exact Bhatia-Davis cap 22.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a49d5efa69cb4664c28e7defab2bea5d0b18fb2f3b266540d174910eacf4dfce",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 22.0
+}

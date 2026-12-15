@@ -1,0 +1,16 @@
+{
+  "slug": "mod-konig-hall-bipartite-dag-regular-bipartite-hall-expansion-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "33 LOC",
+  "value_display": "33 LOC (v4.36.0)",
+  "notes": "Counts the incidences from the chosen vertex set into its neighborhood by rows and columns, then cancels the positive common degree.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "101e66d3d62a579886d0680dcdbe64c0e955bc18f8eb83f9bc14bbafc6917206",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

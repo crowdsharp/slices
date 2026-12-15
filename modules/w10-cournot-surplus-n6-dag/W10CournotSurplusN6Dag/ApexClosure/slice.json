@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w10-cournot-surplus-n6-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Replays the exact kernel-accepted Cournot dependencies #5537, #5498, #5532, and #5507 at trust zero and checks definitional equality with the locked Apex target.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "51427b30fa09ffdca50d3a1dc455afe223c6e689f77231ecf87b932122ff1747",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "b53-dobrowolski-lehmer-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/4",
+  "value_display": "0.25 (1/4)",
+  "notes": "Adapts Ali Uyar (MIT), verified-math-bounds commit a1d34278698e3aeaa4f2d05cf16912d63ab7e10c, with the included Apache-2.0 harmonic proofs credited upstream. The Lean 4.36.0 port replaces bulk prime-count decision with a checked finite prime list and proves the exact CrowdSharp lock via the monic minimal polynomial. The small-degree case and the comparison between ambient and minimal degree are proved separately.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1a60b2ca862235d429ea003054f4134aab66dc8f011fba204dba0031d82999e7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.25
+}

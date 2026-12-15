@@ -1,3 +1,4 @@
+/- Extends CrowdSharp record 32289 by using both unit contact points. -/
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.Analysis.Convex.Combination
@@ -1679,7 +1680,8 @@ private theorem johnGauge (K : Set V) (hK : IsCompact K) (hconv : Convex ℝ K)
     (hint : (0 : V) ∈ interior K) (hsym : ∀ x ∈ K, -x ∈ K) :
     ∃ (T : E ≃L[ℝ] E) (q : Seminorm ℝ E),
       Continuous q ∧ (∀ x, q x ≤ ‖x‖) ∧ (∀ x, ‖x‖ ≤ 2 * q x) ∧
-      ∀ x, (q x ≤ 1 ↔ L (T x) ∈ K) := by
+      (∀ x, (q x ≤ 1 ↔ L (T x) ∈ K)) ∧
+      ∃ u : E, ‖u‖ = 1 ∧ ∀ x, |⟪x,u⟫_ℝ| ≤ q x := by
   let S := L ⁻¹' K
   have hSc : IsCompact S := L.toHomeomorph.isCompact_preimage.mpr hK
   have hSconv : Convex ℝ S := hconv.linear_preimage L.toLinearMap
@@ -1717,7 +1719,7 @@ private theorem johnGauge (K : Set V) (hK : IsCompact K) (hconv : Convex ℝ K)
         LinearMap.det_comp], norm_mul] at h
     exact (mul_le_iff_le_one_right (norm_pos_iff.mpr hdet)).mp h
   obtain ⟨N, u, c, hu, hc, hsum, hdec⟩ := John.john_decomposition q hq hq1 hqmax
-  refine ⟨T, q, hq, hq1, fun x => ?_, fun x => ?_⟩
+  refine ⟨T, q, hq, hq1, fun x => ?_, fun x => ?_, ?_⟩
   · have hx := John.sum_weight_inner_sq c u hdec x
     have hle (i : Fin N) : ‖⟪u i, x⟫_ℝ‖ ≤ q x := by
       rw [real_inner_comm]
@@ -1735,6 +1737,15 @@ private theorem johnGauge (K : Set V) (hK : IsCompact K) (hconv : Convex ℝ K)
   · change gauge S (A x) ≤ 1 ↔ L (T x) ∈ K
     rw [gauge_le_one_iff_mem_closure hSconv hSn, hSc.isClosed.closure_eq]
     rfl
+
+  · have hN : 0 < N := by
+      by_contra hn
+      have hz : N = 0 := by omega
+      subst N
+      simp at hsum
+    let i : Fin N := ⟨0,hN⟩
+    exact ⟨u i, (hu i).1, fun x => by
+      simpa only [Real.norm_eq_abs] using John.norm_inner_le_of_contact (hu i) x⟩
 
 private def innerPolar (Q : Set E) : Set E :=
   {y | ∀ x ∈ Q, ⟪x, y⟫_ℝ ≤ 1}
@@ -1770,8 +1781,8 @@ private theorem ball_volume_real (r : ℝ) (hr : 0 ≤ r) :
 
 theorem volumeProduct_ge (K : Set V) (hK : IsCompact K) (hconv : Convex ℝ K)
     (hint : (0 : V) ∈ interior K) (hsym : ∀ x ∈ K, -x ∈ K) :
-    (761 / 500 : ℝ) ≤ (volume K).toReal * (volume (coordinatePolar K)).toReal := by
-  obtain ⟨T, q, hq, hinner, houter, hmem⟩ := johnGauge K hK hconv hint hsym
+    (1559 / 1000 : ℝ) ≤ (volume K).toReal * (volume (coordinatePolar K)).toReal := by
+  obtain ⟨T, q, hq, hinner, houter, hmem, u, hu,huQ⟩ := johnGauge K hK hconv hint hsym
   let Q : Set E := {x | q x ≤ 1}
   have hsmall : Metric.closedBall 0 1 ⊆ Q := by
     intro x hx
@@ -1829,19 +1840,71 @@ theorem volumeProduct_ge (K : Set V) (hK : IsCompact K) (hconv : Convex ℝ K)
       simpa using hz
   rw [← hKimage, volumeProduct_linear_image, hVol, hPolarVol]
   have h₁ := ENNReal.toReal_mono (hQ.measure_lt_top (μ := volume)).ne (measure_mono hsmall)
-  have h₂ := ENNReal.toReal_mono (hP.measure_lt_top (μ := volume)).ne (measure_mono hPsmall)
-  calc
-    (761 / 500 : ℝ)
-        ≤ (volume (Metric.closedBall (0 : E) 1)).toReal *
-            (volume (Metric.closedBall (0 : E) (1/2))).toReal := by
-          rw [ball_volume_real 1 (by norm_num), ball_volume_real (1/2) (by norm_num)]
-          have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3.141592) Real.pi_gt_d6.le 4
-          calc
-            (761 / 500 : ℝ) ≤ 3.141592 ^ 4 / 64 := by norm_num
-            _ ≤ Real.pi ^ 4 / 64 := div_le_div_of_nonneg_right hp (by norm_num)
-            _ = _ := by ring
-    _ ≤ (volume Q).toReal * (volume (innerPolar Q)).toReal :=
-      mul_le_mul h₁ h₂ ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+  let B₀ := Metric.closedBall (0 : E) (1/2)
+  let B₁ := Metric.ball ((2/3 : ℝ) • u) (1/6)
+  let B₂ := Metric.ball ((2/3 : ℝ) • (-u)) (1/6)
+  have hball (v : E) (hv : ∀ x ∈ Q, ⟪x,v⟫_ℝ ≤ 1) :
+      Metric.ball ((2/3 : ℝ) • v) (1/6) ⊆ innerPolar Q := by
+    intro z hz x hx
+    have hnorm : ‖x‖ ≤ 2 := by simpa [Metric.mem_closedBall] using hlarge hx
+    have hz' : ‖z - (2/3 : ℝ) • v‖ < 1/6 := by simpa [Metric.mem_ball,dist_eq_norm] using hz
+    have hb : ⟪x,z - (2/3 : ℝ) • v⟫_ℝ ≤ (2 : ℝ) * (1/6) :=
+      (real_inner_le_norm _ _).trans
+        (mul_le_mul hnorm hz'.le (norm_nonneg _) (by norm_num))
+    have hvx := hv x hx
+    rw [inner_sub_right, real_inner_smul_right] at hb
+    linarith only [hb,hvx]
+  have hp₁ : B₁ ⊆ innerPolar Q := hball u (fun x hx =>
+    ((le_abs_self _).trans ((huQ x).trans (show q x ≤ 1 from hx))))
+  have hp₂ : B₂ ⊆ innerPolar Q := hball (-u) (fun x hx => by
+    rw [inner_neg_right]
+    exact (neg_le_abs _).trans ((huQ x).trans (show q x ≤ 1 from hx)))
+  have hcenter (v : E) (hv : ‖v‖ = 1) :
+      dist (0 : E) ((2/3 : ℝ) • v) = 2/3 := by
+    rw [dist_zero_left,norm_smul,Real.norm_eq_abs,hv]
+    norm_num
+  have hd₁ : Disjoint B₀ B₁ := by
+    refine Metric.closedBall_disjoint_ball ?_
+    rw [hcenter u hu]
+    norm_num
+  have hd₂ : Disjoint B₀ B₂ := by
+    refine Metric.closedBall_disjoint_ball ?_
+    rw [hcenter (-u) (by simpa using hu)]
+    norm_num
+  have hd₃ : Disjoint B₁ B₂ := by
+    apply Metric.ball_disjoint_ball
+    rw [dist_eq_norm, smul_neg, sub_neg_eq_add, ← add_smul, norm_smul, Real.norm_eq_abs, hu]
+    norm_num
+  have hsub : B₀ ∪ (B₁ ∪ B₂) ⊆ innerPolar Q :=
+    Set.union_subset hPsmall (Set.union_subset hp₁ hp₂)
+  have h₂ := ENNReal.toReal_mono (hP.measure_lt_top (μ := volume)).ne (measure_mono hsub)
+  have hb₁ : volume B₁ ≠ ⊤ := (measure_mono hp₁).trans_lt (hP.measure_lt_top (μ := volume)) |>.ne
+  have hb₂ : volume B₂ ≠ ⊤ := (measure_mono hp₂).trans_lt (hP.measure_lt_top (μ := volume)) |>.ne
+  have hb₀ : volume B₀ ≠ ⊤ := (measure_mono hPsmall).trans_lt (hP.measure_lt_top (μ := volume)) |>.ne
+  have hvol : volume (B₀ ∪ (B₁ ∪ B₂)) = volume B₀ + (volume B₁ + volume B₂) := by
+    rw [measure_union (Set.disjoint_union_right.mpr ⟨hd₁,hd₂⟩)
+      (measurableSet_ball.union measurableSet_ball), measure_union hd₃ measurableSet_ball]
+  rw [hvol, ENNReal.toReal_add hb₀ (ENNReal.add_ne_top.mpr ⟨hb₁,hb₂⟩),
+    ENNReal.toReal_add hb₁ hb₂] at h₂
+  have hballVol (v : E) (r : ℝ) (hr : 0 ≤ r) :
+      (volume (Metric.ball v r)).toReal = r^4 * (Real.pi^2/2) := by
+    have hdim : Module.finrank ℝ E = 2 * 2 := by simp [E]
+    rw [InnerProductSpace.volume_ball_of_dim_even hdim, ENNReal.toReal_mul,
+      ENNReal.toReal_pow, ENNReal.toReal_ofReal hr, ENNReal.toReal_ofReal (by positivity)]
+    norm_num [Nat.factorial]
+  have h₃ : (1559/1000 : ℝ) ≤
+      (volume (Metric.closedBall (0 : E) 1)).toReal *
+        ((volume B₀).toReal + ((volume B₁).toReal + (volume B₂).toReal)) := by
+    dsimp only [B₀,B₁,B₂]
+    rw [ball_volume_real 1 (by norm_num),ball_volume_real (1/2) (by norm_num),
+      hballVol _ _ (by norm_num),hballVol _ _ (by norm_num)]
+    have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3.141592) Real.pi_gt_d6.le 4
+    calc
+      _ ≤ (83 / 5184 : ℝ) * 3.141592^4 := by norm_num
+      _ ≤ (83 / 5184 : ℝ) * Real.pi^4 := mul_le_mul_of_nonneg_left hp (by norm_num)
+      _ = _ := by ring
+  exact h₃.trans (mul_le_mul h₁ h₂ (add_nonneg ENNReal.toReal_nonneg
+    (add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)) ENNReal.toReal_nonneg)
 
 end
 end CrowdSharpMahler
@@ -1863,7 +1926,7 @@ def MahlerD4VolumeProductFloorBound (C : ℝ) : Prop :=
 end SharpBounds
 
 namespace SharpBounds
-theorem target_bound : MahlerD4VolumeProductFloorBound (761 / 500) := by
+theorem target_bound : MahlerD4VolumeProductFloorBound (1559 / 1000) := by
   intro K hK hconv hint hsym
   have h := CrowdSharpMahler.volumeProduct_ge K hK hconv hint hsym
   simpa only [CrowdSharpMahler.coordinatePolar, mul_comm] using h

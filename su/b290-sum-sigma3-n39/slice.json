@@ -1,0 +1,17 @@
+{
+  "slug": "b290-sum-sigma3-n39",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "656674",
+  "value_display": "656674",
+  "notes": "Lean verifies the exact summatory cubed-divisor value 656674 through 39 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "8aa086ec523f7a7afdd4a046c7878bce6d3f099253e67c3330a146727edca1b4",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 656674.0
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-agrawal-cyclotomic-dag-beyond27-agrawal-cyclotomic-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "Splits the locked odd input across the two supplied small shards and the supplied tail, with parity ruling out the missing even endpoints.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "33e3d8a9bc3c963a69ab961386da20a66b18a3957af50bb04482f113e8d709e2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

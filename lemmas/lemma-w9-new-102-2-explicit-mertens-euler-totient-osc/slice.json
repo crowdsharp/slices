@@ -2,15 +2,15 @@
   "slug": "lemma-w9-new-102-2-explicit-mertens-euler-totient-osc",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 44 lines (2039 to 2063 bytes). Refactors CrowdSharp record #7939 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "59249c92b68efd6b6d81f3bcf16a0133fea13135ecbf508821a7a4d34ec45d6c",
+  "proof_sha256": "bfe786379942664320afe6d0a1530180cad7a25a5fea59a0d6d55dfb591abf22",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

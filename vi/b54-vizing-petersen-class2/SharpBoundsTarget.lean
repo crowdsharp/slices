@@ -1,6 +1,5 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -801,7 +800,9 @@ theorem classify2 (f : Fin 10 → Fin 10)
     · exact h86
     · exact h94
 
-set_option linter.unusedVariables false in
+section ColoringConflicts
+set_option linter.unusedVariables false
+
 private theorem conflict_000 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -814,7 +815,6 @@ private theorem conflict_000 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_001 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -827,7 +827,6 @@ private theorem conflict_001 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_002 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -840,7 +839,6 @@ private theorem conflict_002 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_010 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -853,7 +851,6 @@ private theorem conflict_010 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_011 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -866,7 +863,6 @@ private theorem conflict_011 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_012 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -878,7 +874,6 @@ private theorem conflict_012 (f : Fin 3 → Fin 10 → Fin 10)
   exact hDistinct (by decide : (1:Fin 3) ≠ 2) 6
       (by rw [hm1,hm2]; rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_020 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -891,7 +886,6 @@ private theorem conflict_020 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_021 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -904,7 +898,6 @@ private theorem conflict_021 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_022 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -917,7 +910,6 @@ private theorem conflict_022 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 1 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_100 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -930,7 +922,6 @@ private theorem conflict_100 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 2 1
       (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_101 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -943,7 +934,6 @@ private theorem conflict_101 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 1 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_102 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -956,7 +946,6 @@ private theorem conflict_102 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) 1 2 0 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_110 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -969,7 +958,6 @@ private theorem conflict_110 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 2 1
       (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_111 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -982,7 +970,6 @@ private theorem conflict_111 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) 1 0 1 2
       (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_112 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -994,7 +981,6 @@ private theorem conflict_112 (f : Fin 3 → Fin 10 → Fin 10)
   exact hDistinct (by decide : (1:Fin 3) ≠ 2) 6
       (by rw [hm1,hm2]; rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_120 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1007,7 +993,6 @@ private theorem conflict_120 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 1 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_121 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1020,7 +1005,6 @@ private theorem conflict_121 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 1 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_122 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1033,7 +1017,6 @@ private theorem conflict_122 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 1 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_200 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1046,7 +1029,6 @@ private theorem conflict_200 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 2 1
       (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_201 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1059,7 +1041,6 @@ private theorem conflict_201 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) 0 1 0 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm0 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_202 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1071,7 +1052,6 @@ private theorem conflict_202 (f : Fin 3 → Fin 10 → Fin 10)
   exact hDistinct (by decide : (0:Fin 3) ≠ 2) 4
       (by rw [hm0,hm2]; rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_210 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1083,7 +1063,6 @@ private theorem conflict_210 (f : Fin 3 → Fin 10 → Fin 10)
   exact hDistinct (by decide : (0:Fin 3) ≠ 1) 5
       (by rw [hm0,hm1]; rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_211 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1095,7 +1074,6 @@ private theorem conflict_211 (f : Fin 3 → Fin 10 → Fin 10)
   exact hDistinct (by decide : (0:Fin 3) ≠ 1) 5
       (by rw [hm0,hm1]; rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_212 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1107,7 +1085,6 @@ private theorem conflict_212 (f : Fin 3 → Fin 10 → Fin 10)
   exact hDistinct (by decide : (0:Fin 3) ≠ 2) 4
       (by rw [hm0,hm2]; rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_220 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1120,7 +1097,6 @@ private theorem conflict_220 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 1 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_221 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1133,7 +1109,6 @@ private theorem conflict_221 (f : Fin 3 → Fin 10 → Fin 10)
       (by decide) (by decide) (by decide) 0 1 2
       (congrFun hm0 _ |>.trans rfl) (congrFun hm1 _ |>.trans rfl) (congrFun hm2 _ |>.trans rfl)
 
-set_option linter.unusedVariables false in
 private theorem conflict_222 (f : Fin 3 → Fin 10 → Fin 10)
     (hDistinct : ∀ {k l : Fin 3}, k ≠ l → ∀ v, f k v ≠ f l v)
     (hTriangle : ∀ {u v w : Fin 10}, u ≠ v → v ≠ w → w ≠ u →
@@ -1144,6 +1119,8 @@ private theorem conflict_222 (f : Fin 3 → Fin 10 → Fin 10)
     False := by
   exact hDistinct (by decide : (0:Fin 3) ≠ 2) 4
       (by rw [hm0,hm2]; rfl)
+end ColoringConflicts
+
 theorem noNormalizedColoring (f : Fin 3 → Fin 10 → Fin 10)
     (hInv : ∀ k, Function.Involutive (f k))
     (hLoop : ∀ k v, f k v ≠ v)

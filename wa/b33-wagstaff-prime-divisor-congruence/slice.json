@@ -1,0 +1,17 @@
+{
+  "slug": "b33-wagstaff-prime-divisor-congruence",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "2",
+  "value_display": "2",
+  "notes": "Uses multiplicative order of 2 modulo the prime divisor. The exclusions of moduli 2 and 3 make the order exactly twice the exponent.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4e6bc3d2dcd6e9bae62bad21ae1a5efd47d089c6d1a6c3b9017cc7a2dd1e6526",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.0
+}

@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Excludes every P_3 graph by the four-cycle argument: an outside neighbor of a cycle vertex induces two length-three paths through the cycle to its opposite, and any length-three path between opposite corners confined to the cycle induces the reflected path. Lean v4.36.0 trust=0, standard axioms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9c2acd1018dde05f49beb66959b9c434ac6572d158f4c98b7be6a33bfe29b591",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "83a70434092b01b2c79b3ed180ed32eaacf4e17f5a08e8f9845037e18f9397c0",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 3.0
 }

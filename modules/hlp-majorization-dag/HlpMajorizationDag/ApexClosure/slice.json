@@ -1,0 +1,16 @@
+{
+  "slug": "mod-hlp-majorization-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24 LOC",
+  "value_display": "24 LOC (v4.36.0)",
+  "notes": "Replays the four verified ancestors by source hash. The reduction gate combines the two exact Hardy–Littlewood–Pólya directions, including the verified converse adapted from ChubbyChaCha's summit record #381.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "44d9abceeb8ee33e575c3bed18190530ad497d58dda31f3f55c017481b4324e9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

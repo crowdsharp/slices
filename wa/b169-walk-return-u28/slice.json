@@ -1,0 +1,17 @@
+{
+  "slug": "b169-walk-return-u28",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "5014575/33554432",
+  "value_display": "0.14945 (5014575/33554432)",
+  "notes": "Exact reduced rational value of the central binomial return probability, evaluated through the factorial identity. Verified locally on Lean 4.36.0 at trust zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "01a71b30aed8e575bc1701261414184f9c2903f83f3a9964711ce43feb98e2ce",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.14944598078727722
+}

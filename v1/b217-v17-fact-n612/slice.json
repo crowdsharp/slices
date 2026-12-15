@@ -1,0 +1,17 @@
+{
+  "slug": "b217-v17-fact-n612",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "38",
+  "value_display": "38",
+  "notes": "Legendre’s formula reduces the exact valuation of 612! to the two nonzero quotients floor(612/17)+floor(612/289).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7d95b359b0c550189179b0e405f83e749dfe9cb1d1eb841c95359b37f465123c",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 38.0
+}

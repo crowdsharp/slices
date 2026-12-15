@@ -1,0 +1,17 @@
+{
+  "slug": "w10-spiked-covariance-rayleigh-n3-a3-b1",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Exact Rayleigh coefficient 6 = 3 + 3·1. Finite Cauchy–Schwarz gives the upper bound and the all-ones vector attains equality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f519bf3d792cd8659ad8eb2adeccfd5cdc73583b35e15ca16625448826deee1f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 6.0
+}

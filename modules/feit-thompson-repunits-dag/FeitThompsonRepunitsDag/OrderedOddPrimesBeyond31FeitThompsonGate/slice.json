@@ -1,0 +1,16 @@
+{
+  "slug": "mod-feit-thompson-repunits-dag-ordered-odd-primes-beyond31-feit-thompson-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Uses the locked base-two, larger first prime, and q≤31 hypotheses to isolate 3≤p<q with q>31.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3dd81f54e937041b23b42cf03ce29ad102ead5389c92a1ccb504979546f11123",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

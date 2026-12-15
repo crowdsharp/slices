@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w9-riccati-lqr-p-10-dag-stage-cost-dominates-telescoped-drop-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "8 LOC",
+  "value_display": "8 LOC (v4.36.0)",
+  "notes": "Sums the pointwise cost inequalities over the finite horizon using Finset.sum_le_sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cccbd301c26874bb99f10efb6b9a9f218e1fb30c7bee9dc149362739dc513807",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-19-mean-15",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "60",
+  "value_display": "60",
+  "notes": "Uses x(19-x) >= 0 pointwise, then the unit mass and prescribed mean 15, to prove the exact Bhatia-Davis cap 60.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "abcd07bfc9e7889c85ef1fd7f3b35b5ebc78e82f380fb8822517ecbc6a660682",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 60.0
+}

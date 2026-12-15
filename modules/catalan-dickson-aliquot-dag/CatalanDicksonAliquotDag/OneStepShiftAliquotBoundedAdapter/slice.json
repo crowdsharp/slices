@@ -1,0 +1,16 @@
+{
+  "slug": "mod-catalan-dickson-aliquot-dag-one-step-shift-aliquot-bounded-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "11 LOC",
+  "value_display": "11 LOC (v4.36.0)",
+  "notes": "The zeroth iterate is the seed. Every positive iterate is an iterate starting from its first successor, so the maximum of the seed and supplied tail bound bounds the whole orbit.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "19b0c883a0cfbed37269606f1d3e7b66390fd805d7231d49d95968ddc83ded02",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

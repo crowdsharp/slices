@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000

@@ -1,0 +1,9 @@
+import Furstenberg23RigidityDag.Specs
+
+namespace Furstenberg23RigidityDag.ZeroPointMassJointInvarianceWitness
+
+theorem zero_fixed_fract23_ok : Specs.ZeroPointMassJointInvarianceWitnessSpec := by
+  simp [Specs.ZeroPointMassJointInvarianceWitnessSpec, Specs.mapFractMul]
+
+#print axioms zero_fixed_fract23_ok
+end Furstenberg23RigidityDag.ZeroPointMassJointInvarianceWitness

@@ -1,0 +1,17 @@
+{
+  "slug": "w11-finite-circle-point-count-p19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20",
+  "value_display": "20",
+  "notes": "Checks the exact count 20 of unit-circle points over the finite grid modulo 19 in the Lean kernel.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "66964b41b74abfab136cfd0d2c9345e24751080e4e6c7cab2ebbecc9d341cf20",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 20.0
+}

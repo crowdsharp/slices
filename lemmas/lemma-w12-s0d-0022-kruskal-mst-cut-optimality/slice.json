@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0022-kruskal-mst-cut-optimality",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2471 to 2402 bytes). Refactors CrowdSharp record #8493 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c875afc35dbb6688e2ed86f79ed4db0792f864267a6e49da2b7736fad3c46ec9",
+  "proof_sha256": "252941eb907c83d640f8820313393c2578d5da76bf8d738c166dacf2bfafe784",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

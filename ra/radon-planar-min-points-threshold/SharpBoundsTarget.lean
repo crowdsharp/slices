@@ -1,9 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.Push
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-caccetta-haggkvist-dag-small-digraphs-up-to-four-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Apply the supplied outdegree-one result for d=1. If d>=2 and n<=4, then n<=2d and the supplied dense-digon theorem applies.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "29a71cce895c5de74b30e13fe36b06c946222f4ce3372575d88b431bba7d9de2",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

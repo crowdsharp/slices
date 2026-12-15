@@ -1,0 +1,17 @@
+{
+  "slug": "b337-multinom6-n50",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "386681868895895511026364206265109354426730859125102796486359792888350672696304888003686433740667664691198419641572300130674601670821797227260930939451460928634775702609075387185583458618123711436146830875365682407550055685734400",
+  "value_display": "3.8668e+227",
+  "notes": "Verifies the exact central six-multinomial coefficient (6*50)!/(50!)^6 by factorial recurrence.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1a52ebffecd6cb46d76934aa1eb817bc6e029d628b722f7fdd692be9c561d627",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 3.866818688958955e+227
+}

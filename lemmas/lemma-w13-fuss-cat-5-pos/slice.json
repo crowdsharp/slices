@@ -2,15 +2,15 @@
   "slug": "lemma-w13-fuss-cat-5-pos",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
-  "reference_url": "https://github.com/crowdsharp/slices/tree/main/lemmas/lemma-w13-fuss-cat-5-pos",
+  "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Uses the binomial formula for five-ary Fuss–Catalan numbers.",
+  "notes": "Simplified reusable proof from 45 to 42 lines (1767 to 1645 bytes). Refactors CrowdSharp record #1108 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e8ee2298c149a7c3a235f75eae13615af78731ffba519ecd760afa55ba8d0171",
-  "recorded_date": "2026-12-09",
-  "verified_by": "gatekeeper"
+  "proof_sha256": "451e4240e6684bd3fd91c8a18c2966b274368bb8d93b4301115702b3df6fba16",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper"
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n84",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28/3",
+  "value_display": "9.33333 (28/3)",
+  "notes": "Lean verifies the exact ratio: sigma(84) = 224 and phi(84) = 24, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3c79c3fc9502a60ce0882a7c4f2d0db09236808b303dbfd53aa0a722f121eaeb",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 9.333333333333334
+}

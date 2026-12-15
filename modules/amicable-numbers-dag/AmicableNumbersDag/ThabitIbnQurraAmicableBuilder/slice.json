@@ -1,0 +1,16 @@
+{
+  "slug": "mod-amicable-numbers-dag-thabit-ibn-qurra-amicable-builder",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "88 LOC",
+  "value_display": "88 LOC (v4.36.0)",
+  "notes": "Write t = 2^(k-1) and use coprimality of the distinct odd primes with the power of two. Multiplicativity reduces the two divisor sums to the same expression. Exact arithmetic gives m+n and strict ordering m<n.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ddd9a1c4f8167bfc6dd5d8367541dbe0fc8ae5ac61654fc657d11a02ea912a33",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-fkg-lattice-correlation-dag-slice-and-average-monotonicity-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Apply coordinatewise monotonicity to the two slices and add their inequalities.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "5e3887a4c3e011f7a8ced75b2b1b9886eff2669bc64041f27264c01fd8b7431a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

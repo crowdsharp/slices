@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-planted-fiedler-m7-dag-intra-cluster-pairwise-variance-identity-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "23 LOC",
+  "value_display": "23 LOC (v4.36.0)",
+  "notes": "Adapt the row expansion and cross-term factorization from albenweeks's kernel-accepted CrowdSharp record #9862. Nonnegativity follows by summing squared differences.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4d3d5cb01efb9358cbde6e7b72b9f864f5d26e4d56dde5114a77249fdc3bf68d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

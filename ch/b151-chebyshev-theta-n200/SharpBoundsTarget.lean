@@ -1,13 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Nat
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
 
 namespace SharpBounds
 
@@ -41,13 +34,13 @@ private theorem thetaAsLog (N : ℕ) :
   exact_mod_cast (Finset.mem_filter.mp hp').2.ne_zero
 
 private noncomputable def expansion (t : ℝ) : ℝ :=
-  ∑ i ∈ Finset.range 10, t ^ (2*i+1) / (2*(i:ℝ)+1)
+  ∑ i ∈ Finset.range 2, t ^ (2*i+1) / (2*(i:ℝ)+1)
 
 private theorem logLower (m j : ℕ) (t L : ℝ) (h0 : 0 ≤ t) (h1 : t < 1)
     (hfac : (2:ℝ)^j * ((1+t)/(1-t)) ≤ (m:ℝ))
     (hnum : L ≤ j * (0.6931471803:ℝ) + 2*expansion t) :
     L ≤ Real.log (m:ℝ) := by
-  have hL := Real.sum_range_le_log_div h0 h1 10
+  have hL := Real.sum_range_le_log_div h0 h1 2
   push_cast at hL
   have jL := mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le (Nat.cast_nonneg (α := ℝ) j)
   have ht : 0 < (1+t)/(1-t) := div_pos (by linarith) (by linarith)

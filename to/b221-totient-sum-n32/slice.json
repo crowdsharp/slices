@@ -1,0 +1,17 @@
+{
+  "slug": "b221-totient-sum-n32",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "324",
+  "value_display": "324",
+  "notes": "Kernel-evaluates a structural totient sum and applies its equivalence to the locked Mathlib sum.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a66e3fb0fdfaa9e86eda4063fa642999ae27c1645409d1b27b88a8b0d9fc8d9a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 324.0
+}

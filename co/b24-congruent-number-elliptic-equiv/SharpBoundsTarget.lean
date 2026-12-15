@@ -3,7 +3,6 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith.Frontend
-import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring.RingNF
 

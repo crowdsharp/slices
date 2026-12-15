@@ -1,7 +1,6 @@
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.Ineq
 import Mathlib.Basic.Real.Basic
 
 namespace SharpBounds

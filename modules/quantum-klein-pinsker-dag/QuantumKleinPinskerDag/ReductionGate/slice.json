@@ -1,0 +1,16 @@
+{
+  "slug": "mod-quantum-klein-pinsker-dag-reduction-gate",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26 LOC",
+  "value_display": "26 LOC (v4.36.0)",
+  "notes": "Normalizes the pinched spectrum by exchanging finite sums and applies the rowwise log concavity witness before the classical Pinsker bridge.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "ab73a9c43c25517ae5a3c6f9ba9a0fefc11cd614f6f46718149732a123bd725a",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

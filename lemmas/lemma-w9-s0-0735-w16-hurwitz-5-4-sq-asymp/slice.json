@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0735-w16-hurwitz-5-4-sq-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 44 lines (1942 to 1966 bytes). Refactors CrowdSharp record #7707 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a6ed96c08b64d549e5c238fb0b0085110c8421fb1ab12442d1d738f9ad88a6ce",
+  "proof_sha256": "6b68348f9c28bf13d0fc24ca3790ce892eb7af431cc2b9f7090d62bc4d040a5e",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

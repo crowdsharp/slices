@@ -6,7 +6,7 @@
 
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.Basic
 
 /-!
   CrowdSharp Wildcard Donor `weighted-product-and-difference-telescopes` (verified_donor, reused 6x)
@@ -24,7 +24,7 @@ theorem crowdsharp_weighted_product_telescope (N : ℕ) (A B : ℕ → ℝ) (a b
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ, ih]
-    ring
+    ring1
 
 theorem crowdsharp_weighted_second_difference_telescope (N : ℕ) (f : ℕ → ℝ) (a b : ℝ) :
     (∑ j ∈ Finset.range N, (a * (f (j + 2) - 2 * f (j + 1) + f j) +
@@ -34,7 +34,7 @@ theorem crowdsharp_weighted_second_difference_telescope (N : ℕ) (f : ℕ → �
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ, ih]
-    ring
+    ring1
 
 example :
     (∑ j ∈ Finset.range 2, ((3 : ℝ) * ((j + 2 : ℕ) - 2 * ((j + 1 : ℕ) : ℝ) + j) +
@@ -56,9 +56,8 @@ def w12_s0d_0244_spec : Prop :=
     (∑ j ∈ Finset.range N, ((40 : ℝ) * (f (j + 2) - (2 : ℝ) * f (j + 1) + f j) + (7 : ℝ) * (f (j + 1) - f j))) =
       (40 : ℝ) * ((f (N + 1) - f N) - (f 1 - f 0)) + (7 : ℝ) * (f N - f 0)
 
-theorem target_lemma : w12_s0d_0244_spec := by
-  intro N f
-  exact crowdsharp_weighted_second_difference_telescope N f 40 7
+theorem target_lemma : w12_s0d_0244_spec :=
+  fun N f => crowdsharp_weighted_second_difference_telescope N f 40 7
 
 end CrowdSharp.Lemmas
 

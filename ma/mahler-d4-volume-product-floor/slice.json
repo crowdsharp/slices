@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "761/500",
-  "value_display": "1.522 (761/500)",
-  "notes": "Unconditional four-dimensional floor 761/500 via John position. John ellipsoid decomposition adapted from https://github.com/mario-ullrich/Lean-SNumbers and affine volume-product invariance adapted from OpenAI's Apache 2.0 Mahler formalization https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/Mahler. The analytic lower bound is pi^4/64.",
+  "value_exact": "1559/1000",
+  "value_display": "1.559",
+  "notes": "Uses the John-position contact pair to add two disjoint radius-1/6 balls to the radius-1/2 polar ball. Numeric comparison certifies 1.559 ≤ (83/81)π^4/64. Extends record 32289 and retains its Ullrich and OpenAI proof credits.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9f811dd0ffe6b2240590131464ef3a869484698976bba452aeebdbdff30e8b9c",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "97b967fc1f3bc5d866d0323bda277809af7166ee2f07d185c020ad009950f834",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.522
+  "value_float": 1.559
 }

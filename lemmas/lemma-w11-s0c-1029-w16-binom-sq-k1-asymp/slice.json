@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-1029-w16-binom-sq-k1-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 50 lines (2635 to 2534 bytes). Refactors CrowdSharp record #7712 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ca8bbd2d9f7e4ccb5f699301a8aaa5f24e19579c6f9592016382b5f4cbf70aeb",
+  "proof_sha256": "f16205f03304cabb08e6fb5392ef881aceb7144ce3ee0f8a0dbc5608c3c4f943",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

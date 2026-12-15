@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0738-w13-turan-r8-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 50 lines (2634 to 2533 bytes). Refactors CrowdSharp record #7354 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "06f9505d82ea8fc61ef4854e7379541fcb46767eec62ca9e21433c5516943218",
+  "proof_sha256": "48e643dd9371d8001c826519def60890cc433a26f46fdb2ecb9fe8edaa3c11a2",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

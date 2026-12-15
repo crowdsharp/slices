@@ -1,0 +1,16 @@
+{
+  "slug": "mod-discrete-cheeger-dag-hard-cheeger-sweep-cut-coarea-witness",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "165 LOC",
+  "value_display": "165 LOC (v4.36.0)",
+  "notes": "Proved discrete coarea by integrating finite sums of interval indicators, chose a minimum legal boundary-to-size ratio, and used the finite Cauchy-Schwarz and degree sums to obtain the locked squared bound.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f452d47a5cdf97f7348a267782b5854bde96af4d3525583fc17de06fce769f7",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-zmod-energy-n12-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "19 LOC",
+  "value_display": "19 LOC (v4.36.0)",
+  "notes": "Apply the locked reduction gate to its three kernel-accepted inputs. Verified against the server's Gold sources for #7772 by albenweeks, #7775 by albenweeks, #7784 by albenweeks, #7785 by albenweeks.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4e54e3929c0a17d1e43c9417e2fb23e20d4cc1e1df95c90c6248f4fdbee37ac9",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

@@ -1,9 +1,4 @@
-import Mathlib.Tactic.NormNum
 import Mathlib.Probability.Moments.SubGaussian
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 set_option maxHeartbeats 400000
 

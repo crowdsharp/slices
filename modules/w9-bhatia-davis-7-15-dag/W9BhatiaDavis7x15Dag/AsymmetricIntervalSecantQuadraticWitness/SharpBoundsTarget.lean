@@ -1,0 +1,12 @@
+import W9BhatiaDavis7x15Dag.Specs
+import Mathlib.Tactic.Linarith
+
+namespace W9BhatiaDavis7x15Dag.AsymmetricIntervalSecantQuadraticWitness
+
+theorem asym_secant_quad_ok : Specs.AsymmetricIntervalSecantQuadraticWitnessSpec := by
+  intro t hlo hhi
+  have hlo' : 0 ≤ t + 7 := by linarith only [hlo]
+  nlinarith only [mul_nonneg hlo' (sub_nonneg.mpr hhi)]
+
+#print axioms asym_secant_quad_ok
+end W9BhatiaDavis7x15Dag.AsymmetricIntervalSecantQuadraticWitness

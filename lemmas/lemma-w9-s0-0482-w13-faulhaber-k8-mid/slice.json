@@ -2,15 +2,15 @@
   "slug": "lemma-w9-s0-0482-w13-faulhaber-k8-mid",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 47 to 39 lines (1919 to 1859 bytes). Refactors CrowdSharp record #10303 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "436f929650aadeca51fa043bfeec0ba8e76d786462366161ebf1ed9c159e2da1",
+  "proof_sha256": "8b013d4866613aeae739db6c3dab05ee60b5104d92b52d3e18a4e07f7fbc341f",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

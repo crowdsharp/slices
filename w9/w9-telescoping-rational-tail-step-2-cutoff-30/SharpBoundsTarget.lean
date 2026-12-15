@@ -1,12 +1,6 @@
-import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- @donor: shifted-reciprocal-finite-tail | Exact finite tail identity for 1/(m(m+r)) and its endpoint windows. -/
 noncomputable def reciprocal_window (r m : ℕ) : ℝ :=
@@ -32,8 +26,9 @@ private theorem shifted_reciprocal_partial_fraction (r m : ℕ) (hr : 0 < r) (hm
       (1 / (m : ℝ) - 1 / (((m+r : ℕ) : ℝ))) / (r : ℝ) := by
   have hm' : 0 < (m : ℝ) := by exact_mod_cast hm
   have hr' : 0 < (r : ℝ) := by exact_mod_cast hr
-  rw [Nat.cast_add]
-  field_simp [hm'.ne', hr'.ne', (add_pos hm' hr').ne'] <;> ring
+  rw [Nat.cast_add, div_sub_div _ _ hm'.ne' (add_pos hm' hr').ne']
+  simp only [one_mul, mul_one, add_sub_cancel_left]
+  rw [div_right_comm, div_self hr'.ne']
 
 theorem shifted_reciprocal_tail_identity (r N k : ℕ) (hr : 0 < r) :
     (∑ m ∈ Finset.Icc (N+1) (N+k), (1 : ℝ) / ((m : ℝ)*((m : ℝ)+r))) =
@@ -55,9 +50,8 @@ private theorem reciprocal_window_le (r m : ℕ) (hm : 0 < m) :
   unfold reciprocal_window
   calc
     _ ≤ ∑ j ∈ Finset.range r, (1 / (m : ℝ)) := by
-      apply Finset.sum_le_sum
-      intro j _
-      exact one_div_le_one_div_of_le hm' (by exact_mod_cast Nat.le_add_right m j)
+      exact Finset.sum_le_sum fun j _ =>
+        one_div_le_one_div_of_le hm' (by exact_mod_cast Nat.le_add_right m j)
     _ = _ := by simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
 example : (∑ m ∈ Finset.Icc (2 : ℕ) 2, (1 : ℝ) / ((m : ℝ)*((m : ℝ)+1))) =
@@ -92,8 +86,7 @@ theorem target_bound : target_pred (63/1984 : ℝ) := by
   refine ⟨by norm_num, ?_⟩
   intro M
   by_cases hM : M < 30
-  · rw [Finset.Icc_eq_empty (by omega : ¬ 31 ≤ M)]
-    norm_num
+  · norm_num [Finset.Icc_eq_empty (by omega : ¬ 31 ≤ M)]
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_gt hM)
     rw [tail_exact_finite k, sub_div, tail_exact_initial_window]
     apply sub_le_self
@@ -103,12 +96,10 @@ theorem target_bound : target_pred (63/1984 : ℝ) := by
 theorem lower_bound_for_any_valid_constant (C : ℝ) (hc : target_pred C) : (63/1984 : ℝ) ≤ C := by
   by_contra! hn
   obtain ⟨k,hk⟩ := exists_nat_gt ((1:ℝ) / ((63/1984 : ℝ) - C))
-  have hp : 0 < (((30+k+1 : ℕ) : ℝ)) := by exact_mod_cast (by omega : 0 < 30+k+1)
   have hk' : (k : ℝ) ≤ (((30+k+1 : ℕ) : ℝ)) := by exact_mod_cast (by omega : k ≤ 30+k+1)
   have hsmall : (1 : ℝ) / (((30+k+1 : ℕ) : ℝ)) < (63/1984 : ℝ) - C := by
-    apply (div_lt_iff₀ hp).2
-    have hlt := (div_lt_iff₀ (sub_pos.mpr hn)).mp (hk.trans_le hk')
-    simpa only [mul_comm] using hlt
+    simpa only [one_div, inv_inv] using
+      one_div_lt_one_div_of_lt (one_div_pos.mpr (sub_pos.mpr hn)) (hk.trans_le hk')
   have hwnd : reciprocal_window 2 (30+k+1) / (2 : ℝ) ≤ 1 / (((30+k+1 : ℕ) : ℝ)) := by
     apply (div_le_iff₀ (by norm_num : 0 < (2 : ℝ))).2
     have h := reciprocal_window_le 2 (30+k+1) (by omega)

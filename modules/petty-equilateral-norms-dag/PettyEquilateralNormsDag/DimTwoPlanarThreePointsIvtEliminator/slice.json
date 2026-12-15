@@ -1,0 +1,16 @@
+{
+  "slug": "mod-petty-equilateral-norms-dag-dim-two-planar-three-points-ivt-eliminator",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "76 LOC",
+  "value_display": "76 LOC (v4.36.0)",
+  "notes": "Implements the continuous unit-arc argument from field note #484 using the everywhere nonzero polynomial arc (1-2t,t(1-t)). Normalize by normF and apply the intermediate value theorem to the distance from the first unit endpoint, which ranges from zero to two. The origin and the two selected unit vectors form the locked triangle.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a60875499c325988bce499088a64c3dd2c9dbe543a2d1f628b4659366cc36298",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

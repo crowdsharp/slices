@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0046-paz-matrix-algebra-length",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 60 lines (3118 to 2980 bytes). Refactors CrowdSharp record #10479 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cc136609d9b78b930a03c655c415b4d6d56567dc854507fc1b05ea9733997345",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "566704c6eb742d09c275fc2f772af2a96845001b3e01c29789215d6a9700e0db",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper"
 }

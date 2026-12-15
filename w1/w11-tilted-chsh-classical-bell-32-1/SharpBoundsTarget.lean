@@ -1,5 +1,4 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -12,15 +11,11 @@ theorem crowdSharpWeightedCHSHBound (p q a0 a1 b0 b1 : ℝ)
   have htotal : |b0+b1| + |b0-b1| ≤ 2 := by
     obtain ⟨h0lo,h0hi⟩ := abs_le.mp hb0
     obtain ⟨h1lo,h1hi⟩ := abs_le.mp hb1
-    by_cases hs : 0 ≤ b0+b1 <;> by_cases hd : 0 ≤ b0-b1
-    · rw [abs_of_nonneg hs, abs_of_nonneg hd]
-      linarith only [h0hi]
-    · rw [abs_of_nonneg hs, abs_of_nonpos (le_of_not_ge hd)]
-      linarith only [h1hi]
-    · rw [abs_of_nonpos (le_of_not_ge hs), abs_of_nonneg hd]
-      linarith only [h1lo]
-    · rw [abs_of_nonpos (le_of_not_ge hs), abs_of_nonpos (le_of_not_ge hd)]
-      linarith only [h0lo]
+    rcases abs_choice (b0 + b1) with hsum | hsum <;>
+      rcases abs_choice (b0 - b1) with hdiff | hdiff
+    all_goals
+      rw [hsum, hdiff]
+      linarith only [h0lo, h0hi, h1lo, h1hi]
   have hscale (a s : ℝ) (ha : |a| ≤ 1) : a*s ≤ |s| := calc
     _ ≤ |a*s| := le_abs_self _
     _ = |a| * |s| := abs_mul _ _

@@ -1,9 +1,6 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
 
 set_option maxHeartbeats 400000
 
@@ -43,7 +40,7 @@ theorem target_lemma : w11_s0c_0966_spec := by
   change (∑ i : Fin rows, ∑ j : Fin cols, v i j)^2 ≤
     (rows:ℝ)*(cols:ℝ)*(∑ i : Fin rows, ∑ j : Fin cols, (v i j)^2)
   rw [mul_assoc]
-  refine hrow.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+  refine hrow.trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg rows))
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum (fun i _ => hr i)
 

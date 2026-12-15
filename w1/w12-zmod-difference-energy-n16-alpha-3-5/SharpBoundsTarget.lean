@@ -3,9 +3,7 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.Group.Translate
 import Mathlib.Data.Finset.CastCard
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
 open scoped BigOperators

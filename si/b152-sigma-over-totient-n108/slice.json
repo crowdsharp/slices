@@ -1,0 +1,17 @@
+{
+  "slug": "b152-sigma-over-totient-n108",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "70/9",
+  "value_display": "7.77778 (70/9)",
+  "notes": "Lean verifies the exact ratio: sigma(108) = 280 and phi(108) = 36, using multiplicativity and prime-power formulas.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "a5da99b3fea2a4dde42d44854e2256ed473ebcd6cdc40fc2f3eeac87b9736bb2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.777777777777778
+}

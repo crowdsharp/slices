@@ -1,17 +1,17 @@
 {
   "slug": "b49-packing-d8-density-lower",
   "item_kind": "constant",
-  "contributor": "albenweeks",
-  "contributor_role": "golfer",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2536695077/10000000000",
-  "value_display": "0.25367 (2536695077/10000000000)",
-  "notes": "Simplified reusable proof from 93 to 86 lines (4598 to 4360 bytes). Refactors CrowdSharp record #25985 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
+  "value_exact": "25366950790104801363/100000000000000000000",
+  "value_display": "0.25366950790104801363",
+  "notes": "Tightens the certified numerical bound in record #49338, credited to albenweeks, using the same lattice basis and minimum-norm proof.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fcb5ec240f422c46ad53256eedf12919ceee11234c30db0950a54b7405b7eb91",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "206c74ea18cf62cbf957d40891474f1240aac1ac7e0fc2f31c8cf683ed7aeef4",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.2536695077
+  "value_float": 0.25366950790104803
 }

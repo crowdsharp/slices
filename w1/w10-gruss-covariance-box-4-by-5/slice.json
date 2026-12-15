@@ -1,17 +1,17 @@
 {
   "slug": "w10-gruss-covariance-box-4-by-5",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "5",
   "value_display": "5",
-  "notes": "Proved the locked predicate at 5 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 108 to 103 lines (5175 to 4980 bytes). Refactors CrowdSharp record #55761 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f8a02080e4f246543039ef9916b90a367b16f443413b3223658cfc54520b3b5c",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "f4b2d6ebf51ab22cd51e0ae50c36a052e9be5c4a101abac4a0c17b51e13bf85b",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 5.0
 }

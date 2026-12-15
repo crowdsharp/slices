@@ -1,0 +1,17 @@
+{
+  "slug": "b314-fuss-cat-7-n38",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "72656534915660791031781729189248071196468400",
+  "value_display": "7.2657e+43",
+  "notes": "Evaluates the exact seven-ary Fuss-Catalan number at n=38 using choose(7n,n)/(6n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6d648d407f231cd76d3f1361bbdfcb59b98204b6ab893fe2891c39cc1e026ba7",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 7.265653491566079e+43
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-zarankiewicz-bipartite-dag-brown-k33-five-thirds-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "441 LOC",
+  "value_display": "441 LOC (v4.36.0)",
+  "notes": "Adapts ChubbyChaCha's kernel-accepted CrowdSharp record #58487 and field note #471. The donor's norm graph excludes three common neighbors; the cell restriction now proves the exact K₃,₃-free lock, with a one-edge witness at n = 3.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "dc9bd7a891ef88e938ff5a92a906c7eb65a4b816cf379f4c325510dbba46cd45",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

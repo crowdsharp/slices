@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w10-s0b-1064-reinhardt-smoothed-octagon-packing",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 64 to 59 lines (3065 to 2995 bytes). Refactors CrowdSharp record #7284 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6a228bd8652cae43845f81cddcd59b22cca0a81965e0c9edb65f092348205917",
+  "proof_sha256": "339eba97f33acccda2beb52c991ff77c84c54c56391cf58dd3645353aed02096",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

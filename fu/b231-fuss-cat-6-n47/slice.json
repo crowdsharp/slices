@@ -1,0 +1,17 @@
+{
+  "slug": "b231-fuss-cat-6-n47",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "4087386108432170006539606436124059041415593523930400",
+  "value_display": "4.0874e+51",
+  "notes": "Evaluates the exact 6-ary Fuss-Catalan number at n=47 via choose(6n,n)/(5n+1).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7857492067cf714b8b40a91721fa59e273674cd483ef195a176754f9ab157479",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.08738610843217e+51
+}

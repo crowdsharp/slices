@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 

@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w12-wardrop-poa-beta-9-dag-wardrop-network-cost-aggregation-adapter",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "12 LOC",
+  "value_display": "12 LOC (v4.36.0)",
+  "notes": "Sum the edgewise cross-cost bounds, distribute the scalar factors across the finite sums, and combine with the variational inequality.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "cf93507ace9436c84f30e22222e4a29b1719d453cfaebf9dc88fcb8221a1b650",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

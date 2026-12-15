@@ -1,0 +1,17 @@
+{
+  "slug": "w9-hamming-ball-packing-q2-n10-t1",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "93",
+  "value_display": "93",
+  "notes": "Counts the disjoint union in the binary Hamming space, yielding the exact volume-based packing cap floor(2^10/11) = 93.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "3f8651d9d521cf1fe3a403bcf3c74c52f9720b1cbd781e7a98e9ddf28e41d741",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 93.0
+}

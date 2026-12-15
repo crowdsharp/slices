@@ -1,0 +1,16 @@
+{
+  "slug": "mod-w11-odd-cycle-maxcut-c7-dag-odd-cycle-monochromatic-edge-existence-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "28 LOC",
+  "value_display": "28 LOC (v4.36.0)",
+  "notes": "If every edge flips its spin, induction gives the alternating sign sequence. The odd cycle then contradicts closure and the unit spin at zero.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1bab0227d92e67f42dd7c2320868ef2ed9fe0f15f9a281cad30fd61f753b4b2d",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

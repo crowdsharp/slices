@@ -1,0 +1,16 @@
+{
+  "slug": "mod-emirp-primes-dag-up-to1000-emirp-primes-shard",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "17 LOC",
+  "value_display": "17 LOC (v4.36.0)",
+  "notes": "Checks the finitely many exclusions below 13 and uses the exact reversible prime pair 1009, 9001 to cover every threshold through 1000.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "49af7a5be65b3ec913f8df2ce7438ab0f926d14998af413cc9e1425380b29712",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

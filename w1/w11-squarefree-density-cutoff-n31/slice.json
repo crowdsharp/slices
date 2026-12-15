@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n31",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20/31",
+  "value_display": "0.64516 (20/31)",
+  "notes": "The kernel verifies 20 squarefree integers in the closed interval from 1 to 31, giving the exact density 20/31.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "2c7773036e301bd38e23c9faa39a480439027a0099707ab7e0ff7ae973fcfff2",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6451612903225806
+}

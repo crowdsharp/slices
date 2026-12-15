@@ -4,13 +4,9 @@
    Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
    Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under eu/b40-euler-fourth-powers-mod16-residue-count/ (exclude .lake/) -/
 
-import Mathlib.Data.Finset.Prod
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.ModEq
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
 
 private theorem quartic_mod16 (n : ℕ) : n ^ 4 % 16 ≤ 1 := by
   rw [Nat.pow_mod]

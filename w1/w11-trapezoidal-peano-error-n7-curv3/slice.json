@@ -1,17 +1,17 @@
 {
   "slug": "w11-trapezoidal-peano-error-n7-curv3",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "84",
   "value_display": "84",
-  "notes": "Proved the locked predicate at 84 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 108 to 102 lines (4713 to 4432 bytes). Refactors CrowdSharp record #55062 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "97c1d5238e92e54a6375035ea61e609dfd54047503ab9d197912999be04f0b5a",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "94eb46cbbb688829e6017525b7e059f5f6b390aa3c9499754d97e5da5326ce0b",
+  "recorded_date": "2026-12-13",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 84.0
 }

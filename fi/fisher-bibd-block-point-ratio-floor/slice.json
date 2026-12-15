@@ -1,17 +1,17 @@
 {
   "slug": "fisher-bibd-block-point-ratio-floor",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "1",
   "value_display": "1",
-  "notes": "Proved the locked predicate at 1 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 84 to 81 lines (3606 to 3465 bytes). Refactors CrowdSharp record #30735 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0f9d3032a762e54199d0094d9597fa6bb89d5914924702c9b7162f650ac5f02e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "f0ac5404374b19d37167de98f63cce157229b90ca29cc27c40820dba119bbc51",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 1.0
 }

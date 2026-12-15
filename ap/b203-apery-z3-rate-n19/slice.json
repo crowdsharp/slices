@@ -1,0 +1,17 @@
+{
+  "slug": "b203-apery-z3-rate-n19",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "926844703731/200000000000",
+  "value_display": "4.63422 (926844703731/200000000000)",
+  "notes": "Computes the exact Apéry sum by the certified fast binomial coefficient formula. The bit rate uses a rational lower logarithm enclosure and the upper log(2) bracket.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f9339d4e8923ae677091348f3d701fbec9a86f94edd56795f7274f0ff8bb3ff9",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 4.634223518655
+}

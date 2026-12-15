@@ -2,15 +2,15 @@
   "slug": "lemma-w11-s0c-0957-w16-stirling2-k7-asymp",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 50 lines (2630 to 2529 bytes). Refactors CrowdSharp record #8072 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2cc22893550a697dc46f7e1f5c696d014180486665943d3254fa956c389f3e1b",
+  "proof_sha256": "87c6344d908ab93cebe7f76d55576a9c13a5c6770755d05fe2d36379aeec87e4",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

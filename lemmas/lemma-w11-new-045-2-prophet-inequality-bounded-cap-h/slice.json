@@ -2,15 +2,15 @@
   "slug": "lemma-w11-new-045-2-prophet-inequality-bounded-cap-h",
   "item_kind": "lemma",
   "contributor": "albenweeks",
-  "contributor_role": "solver",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "notes": "Simplified reusable proof from 53 to 38 lines (2711 to 1933 bytes). Refactors CrowdSharp record #8685 by albenweeks. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "04a65b43e798e21b26e7c57816811a20c8b9c45bb11e775992f505f9a5a32f71",
+  "proof_sha256": "79a7d7a9742ea5bb18d57ff894ae764f4e9d3f5200115f0abe0eb96f65fe19bf",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

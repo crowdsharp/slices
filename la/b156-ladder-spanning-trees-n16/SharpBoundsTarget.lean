@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
 
 namespace SharpBounds
 

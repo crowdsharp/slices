@@ -1,0 +1,17 @@
+{
+  "slug": "b216-v13-fact-n442",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "36",
+  "value_display": "36",
+  "notes": "Legendre’s formula reduces the exact valuation of 442! to the two nonzero quotients floor(442/13)+floor(442/169).",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "4cad06b63447a0dd8b572607c689a7c062db862350c0003087b3666d7e92144f",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 36.0
+}

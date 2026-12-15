@@ -1,0 +1,16 @@
+{
+  "slug": "mod-sauer-shelah-vc-dag-sauer-shelah-shift-induction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "22 LOC",
+  "value_display": "22 LOC (v4.36.0)",
+  "notes": "Uses Mathlib's kernel-checked compression proof of the Sauer–Shelah shatterer bound. Downward closure rules out any shattered set larger than d, and the binomial sum is monotone in the cutoff.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "858b190b285898f56b1f25a86605a6e831c2bb2541102dfc7eda85d16aefa83c",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

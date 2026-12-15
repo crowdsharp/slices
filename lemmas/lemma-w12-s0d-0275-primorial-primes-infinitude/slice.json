@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0275-primorial-primes-infinitude",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 66 to 65 lines (3194 to 3118 bytes). Refactors CrowdSharp record #7063 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fe84024536daf8dcf020d7ecfa6f77afe103c8a85a8f22db4a7ef443e2a72abf",
+  "proof_sha256": "e8f81b64b8366f09d967314b6341d3b8a209c44d983527b4792117d02f2c634e",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

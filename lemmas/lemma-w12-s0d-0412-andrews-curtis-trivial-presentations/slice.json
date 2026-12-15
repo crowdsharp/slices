@@ -1,16 +1,16 @@
 {
   "slug": "lemma-w12-s0d-0412-andrews-curtis-trivial-presentations",
   "item_kind": "lemma",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "Prop",
   "value_display": "Lemma Theorem (--trust=0)",
-  "notes": "Lean 4.36.0 --trust=0 verified structural checkpoint.",
+  "notes": "Simplified reusable proof from 52 to 50 lines (2507 to 2447 bytes). Refactors CrowdSharp record #9819 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9f71610f1359449bf256f89b882afc0114c2169ecb5fad7ec09bcdf03b2830f6",
+  "proof_sha256": "e84699edeae134f38bab2a49e5eadad51bb15b90877c58bb1ba58c5680c85ad5",
   "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper"
 }

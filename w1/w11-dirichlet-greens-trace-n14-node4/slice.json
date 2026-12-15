@@ -1,0 +1,17 @@
+{
+  "slug": "w11-dirichlet-greens-trace-n14-node4",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "20/7",
+  "value_display": "2.85714 (20/7)",
+  "notes": "Splits at the chosen node and applies Cauchy-Schwarz to each telescoping side, giving the exact Dirichlet trace coefficient.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "6f5436f8819c16558d191333e58b56a23f3d7c790ed999c916cd76eebe4c38b1",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.857142857142857
+}

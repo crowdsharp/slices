@@ -1,0 +1,16 @@
+{
+  "slug": "mod-lovasz-local-lemma-dag-subset-conditional-ratio-induction-witness",
+  "item_kind": "module",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "96 LOC",
+  "value_display": "96 LOC (v4.36.0)",
+  "notes": "Strongly inducts the event ratio in multiplicative form. Splits any conditioning set into neighbors and nonneighbors, uses independence on the latter and the strict smaller-set insertion bounds to recover the neighbor product.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "f4be8940b85cc04ba41c269db6b2af1d433f587e759247d259950bdfd2bad9db",
+  "recorded_date": "2026-12-13",
+  "verified_by": "crowdsharp-gatekeeper"
+}

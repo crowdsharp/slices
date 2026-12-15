@@ -1,17 +1,17 @@
 {
   "slug": "plotkin-large-distance-code-factor",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
-  "contributor_role": "solver",
+  "contributor": "albenweeks",
+  "contributor_role": "golfer",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "2",
   "value_display": "2",
-  "notes": "Proved the locked predicate at 2 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "notes": "Simplified reusable proof from 90 to 87 lines (4468 to 4351 bytes). Refactors CrowdSharp record #30248 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ba47ab2d757e73103f844fd903a49886980a8723d91da6528d196c3e3b415a2f",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "ad52515474d5705b731e67fcc17e65fbb8a14a4cf8ba70a8a93db86cd443308c",
+  "recorded_date": "2026-12-12",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.0
 }

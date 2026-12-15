@@ -1,0 +1,17 @@
+{
+  "slug": "w11-squarefree-density-cutoff-n29",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "18/29",
+  "value_display": "0.62069 (18/29)",
+  "notes": "The kernel verifies 18 squarefree integers in the closed interval from 1 to 29, giving the exact density 18/29.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "b4a581a0698d24dfb1aae20dc0c52f652363ba7a09013124b9679cf48737276a",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6206896551724138
+}

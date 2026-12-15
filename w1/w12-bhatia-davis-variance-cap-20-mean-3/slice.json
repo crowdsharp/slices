@@ -1,0 +1,17 @@
+{
+  "slug": "w12-bhatia-davis-variance-cap-20-mean-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "51",
+  "value_display": "51",
+  "notes": "Uses x(20-x) >= 0 pointwise, then the unit mass and prescribed mean 3, to prove the exact Bhatia-Davis cap 51.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "e3018f50f2072f593a4a1a97e8472defddc4f3cd32ad5d60d2dc80ce680230ab",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 51.0
+}

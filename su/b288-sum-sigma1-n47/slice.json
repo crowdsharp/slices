@@ -1,0 +1,17 @@
+{
+  "slug": "b288-sum-sigma1-n47",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1806",
+  "value_display": "1806",
+  "notes": "Lean verifies the exact summatory divisor value 1806 through 47 by structural recursion over natural divisors and an induction identifying the finite sums.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "0bc057620a0a85bd92cbe4e4a1b832fb4a05a3a17c1c41cb2070b5b45923f838",
+  "recorded_date": "2026-12-12",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1806.0
+}

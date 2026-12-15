@@ -1,9 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
@@ -52,8 +50,7 @@ theorem target_bound : target_pred (38/39) := by
           · rw [hr, h]
           · rw [hr, h, neg_neg]
           · exact (hn (hr.trans h.symm)).elim
-        rw [hflip, ih (by omega), pow_succ]
-        ring
+        rw [hflip, ih (by omega), pow_succ, mul_neg, mul_one, neg_mul]
     have hend := halt 39 le_rfl
     rw [hcycle] at hend
     rcases h0 with h | h <;> rw [h] at hend <;> norm_num at hend
