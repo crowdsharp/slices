@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4096",
-  "value_display": "4096",
-  "notes": "Kernel-checked recursive prime cut certificate and explicit distinct prime factor assignments for every qualifying interval through 4096.",
+  "value_exact": "16384",
+  "value_display": "16384",
+  "notes": "The packed structural checker certifies distinct prime-divisor assignments through 16384. Exact assignments were generated for every maximal composite run and sealed across verified prime separators.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a84dbc3b00106446fcf08409ce495bd1241eaad16e62bc079b292275045e7d41",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "f929ecf003cfc5265ab88ac22c19718292953e22f159a8560bf4d1b6160ad446",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4096.0
+  "value_float": 16384.0
 }
