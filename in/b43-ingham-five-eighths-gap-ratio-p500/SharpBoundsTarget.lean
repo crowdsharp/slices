@@ -1,9 +1,3 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under in/b43-ingham-five-eighths-gap-ratio-p500/ (exclude .lake/) -/
-
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Order.Interval.Finset.Nat
@@ -24,7 +18,7 @@ end SharpBounds
 namespace SharpBounds
 
 private def certificate (p : ℕ) : Prop :=
-  ∃ a b : ℕ, a ≤ p ∧ p < b ∧ Nat.Prime b ∧ (100 * (b - a)) ^ 8 ≤ 119 ^ 8 * a ^ 5
+  ∃ a b : ℕ, a ≤ p ∧ p < b ∧ Nat.Prime b ∧ (1000000000000000000 * (b - a)) ^ 8 ≤ 1185424001734655390 ^ 8 * a ^ 5
 private theorem table0 (p : ℕ) (hl : 2 ≤ p) (hu : p < 59) : certificate p := by
   by_cases h0 : p < 3
   · exact ⟨2, 3, by omega, by omega, by norm_num, by norm_num⟩
@@ -228,24 +222,24 @@ private theorem certify (p : ℕ) (hl : 2 ≤ p) (hu : p < 499) : certificate p 
 private theorem gap_of_certificate (p q : ℕ) (hpq : p < q)
     (hn : ∀ m : ℕ, p < m ∧ m < q → ¬ Nat.Prime m) (h : certificate p)
     (r : ℝ) (hr : 0 < r) (hpow : r ^ 8 = (p : ℝ) ^ 5) :
-    ((q - p : ℕ) : ℝ) ≤ (119 / 100 : ℝ) * r := by
+    ((q - p : ℕ) : ℝ) ≤ (1185424001734655390 / 1000000000000000000 : ℝ) * r := by
   obtain ⟨a, b, hap, hpb, hb, hgap⟩ := h
   have hqb : q ≤ b := by
     by_contra hq
     exact hn b ⟨hpb, by omega⟩ hb
   have hg : q - p ≤ b - a := by omega
-  have hp : (100 * (q - p)) ^ 8 ≤ 119 ^ 8 * p ^ 5 :=
-    (Nat.pow_le_pow_left (Nat.mul_le_mul_left 100 hg) 8).trans
+  have hp : (1000000000000000000 * (q - p)) ^ 8 ≤ 1185424001734655390 ^ 8 * p ^ 5 :=
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_left 1000000000000000000 hg) 8).trans
       (hgap.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hap 5)))
-  have hreal : (100 * ((q - p : ℕ) : ℝ)) ^ 8 ≤ (119 : ℝ)^8 * (p : ℝ)^5 := by
+  have hreal : (1000000000000000000 * ((q - p : ℕ) : ℝ)) ^ 8 ≤ (1185424001734655390 : ℝ)^8 * (p : ℝ)^5 := by
     exact_mod_cast hp
-  have hh : (100 * ((q - p : ℕ) : ℝ)) ^ 8 ≤ (119 * r)^8 := by
+  have hh : (1000000000000000000 * ((q - p : ℕ) : ℝ)) ^ 8 ≤ (1185424001734655390 * r)^8 := by
     simpa only [mul_pow, hpow] using hreal
-  have hle : 100 * ((q - p : ℕ) : ℝ) ≤ 119 * r :=
+  have hle : 1000000000000000000 * ((q - p : ℕ) : ℝ) ≤ 1185424001734655390 * r :=
     (pow_le_pow_iff_left₀ (by positivity) (by positivity) (by decide : 8 ≠ 0)).mp hh
   linarith
 
-theorem target_bound : target_pred (119 / 100) := by
+theorem target_bound : target_pred (1185424001734655390 / 1000000000000000000) := by
   intro p hp q hq hpq hprimep hprimeq hno
   have hp2 := (Finset.mem_Icc.mp hp).1
   have hq500 := (Finset.mem_Icc.mp hq).2
@@ -266,4 +260,5 @@ theorem target_bound : target_pred (119 / 100) := by
 
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
