@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:24:57Z",
-  "manifest_sha256": "60659cb7a6e74353e436712c788d31c985063149dab14b3be5a277bebd7a069e",
+  "generated_at": "2026-12-15T20:30:23Z",
+  "manifest_sha256": "faf7bd86025d21a4caee584470e902f5f29bcd65bdc3c1182357c0660c7ad8c1",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -606,84 +606,84 @@
       "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v5-fact-100": {
-      "rel_dir": "b1/b100-legendre-v5-fact-100",
-      "sha256": "3208e67a77adf9030c41e97faccb7eabcf684e077d943471abb7d7552893fe2b",
-      "value_exact": "23",
-      "value_float": 23.0,
-      "value_display": "23",
+      "rel_dir": "le/b100-legendre-v5-fact-100",
+      "sha256": "a1eb138b1a6d921184a261a213ecf732a9584b86dae1fae5f4175f491188f14e",
+      "value_exact": "24",
+      "value_float": 24.0,
+      "value_display": "24",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.85,
+      "line_count": 40,
+      "source_kb": 4.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v5-fact-125": {
-      "rel_dir": "b1/b100-legendre-v5-fact-125",
-      "sha256": "cbf5e1f85780e891aac872067b277c902774a6c101024a69bb3ce94072a893c1",
-      "value_exact": "30",
-      "value_float": 30.0,
-      "value_display": "30",
+      "rel_dir": "le/b100-legendre-v5-fact-125",
+      "sha256": "08f71027da2b66e40aae204ff7db14c72817976b2e43fbbc626ae081791abe59",
+      "value_exact": "31",
+      "value_float": 31.0,
+      "value_display": "31",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.85,
+      "line_count": 40,
+      "source_kb": 4.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v5-fact-25": {
-      "rel_dir": "b1/b100-legendre-v5-fact-25",
-      "sha256": "7252732f943f68484365946140cfdb7658de949ec32fc5227a5ebbef03df652f",
-      "value_exact": "5",
-      "value_float": 5.0,
-      "value_display": "5",
+      "rel_dir": "le/b100-legendre-v5-fact-25",
+      "sha256": "ad08ee6c7f66218d5f65cd45ad7af746fcf1d3443f3e9018f73f3f2ff0015946",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.84,
+      "line_count": 40,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v5-fact-50": {
-      "rel_dir": "b1/b100-legendre-v5-fact-50",
-      "sha256": "a079635009e5fbeab08b2aeffd351fc486e2e720bd699135c7186739f7501da9",
-      "value_exact": "11",
-      "value_float": 11.0,
-      "value_display": "11",
+      "rel_dir": "le/b100-legendre-v5-fact-50",
+      "sha256": "e1beb9af919e9135ec98f1a1c09210c89da048fe4ab6e1f33e2f673c42beea1a",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.84,
+      "line_count": 40,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v7-fact-100": {
       "rel_dir": "b1/b100-legendre-v7-fact-100",
@@ -706,24 +706,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b100-legendre-v7-fact-49": {
-      "rel_dir": "b1/b100-legendre-v7-fact-49",
-      "sha256": "7429c15e4edbfd888c4e7d648c227130cd2f4528fcf79073fa7e4e474c2c786f",
-      "value_exact": "7",
-      "value_float": 7.0,
-      "value_display": "7",
+      "rel_dir": "le/b100-legendre-v7-fact-49",
+      "sha256": "a88ac6abfa32a2a8cedcde146a20851dc5daf9cba74ac59e269abe78fcb3d6c3",
+      "value_exact": "8",
+      "value_float": 8.0,
+      "value_display": "8",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.84,
+      "line_count": 40,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-primorial-p10": {
       "rel_dir": "b1/b100-primorial-p10",
@@ -1746,64 +1746,64 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b101-carmichael-number-1105": {
-      "rel_dir": "b1/b101-carmichael-number-1105",
-      "sha256": "188756d48d2d0ac0c5041ab84ef319e7cd5bafa7299d9f9bf411906899678fae",
-      "value_exact": "1115",
-      "value_float": 1115.0,
-      "value_display": "1115",
+      "rel_dir": "ca/b101-carmichael-number-1105",
+      "sha256": "ecc4ace1c4ae6933ebf957a54e81b6bbf37c9c934e972bad3ce23559ce7726f6",
+      "value_exact": "1105",
+      "value_float": 1105.0,
+      "value_display": "1105",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 78,
-      "source_kb": 6.79,
+      "line_count": 62,
+      "source_kb": 5.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Combined the prime-field power identities through the Chinese remainder isomorphism and used the exact integer endpoint."
     },
     "b101-carmichael-number-1729": {
-      "rel_dir": "b1/b101-carmichael-number-1729",
-      "sha256": "f8245568669658e8d0aefe5442fbf4165fc8e3f42142b369da30e61a7f08bc3a",
-      "value_exact": "1739",
-      "value_float": 1739.0,
-      "value_display": "1739",
+      "rel_dir": "ca/b101-carmichael-number-1729",
+      "sha256": "89913926833478fdaa2f68ae7f8279744d2b27eef6e0e6cda27d9b898043252f",
+      "value_exact": "1729",
+      "value_float": 1729.0,
+      "value_display": "1729",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 78,
-      "source_kb": 6.79,
+      "line_count": 62,
+      "source_kb": 5.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Combined the prime-field power identities through the Chinese remainder isomorphism and used the exact integer endpoint."
     },
     "b101-carmichael-number-561": {
-      "rel_dir": "b1/b101-carmichael-number-561",
-      "sha256": "f0b6a3fdb741e2999f8fb8676ef538fc2a9e1e0991a0e578fc4653d160c92fd1",
-      "value_exact": "571",
-      "value_float": 571.0,
-      "value_display": "571",
+      "rel_dir": "ca/b101-carmichael-number-561",
+      "sha256": "b44e08c2e83db9ec8c99fa6c58f13ec7b0d2c97d81eb016dd421431afe32cf81",
+      "value_exact": "561",
+      "value_float": 561.0,
+      "value_display": "561",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 78,
-      "source_kb": 6.76,
+      "line_count": 62,
+      "source_kb": 5.93,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Combined the prime-field power identities through the Chinese remainder isomorphism and used the exact integer endpoint."
     },
     "b101-fermat-prime-f0": {
       "rel_dir": "b1/b101-fermat-prime-f0",
@@ -2026,24 +2026,24 @@
       "notes": "Certifies the order of the least primitive root by evaluating finite powers in ZMod."
     },
     "b101-least-prim-root-31": {
-      "rel_dir": "b1/b101-least-prim-root-31",
-      "sha256": "a6a4f309c320909ca093bfbc56bba925f542ae8a74579c60bb5883958f65bc8b",
-      "value_exact": "4",
-      "value_float": 4.0,
-      "value_display": "4",
+      "rel_dir": "le/b101-least-prim-root-31",
+      "sha256": "f1cee239910acb6d28ac5edea8aad4487f1c8a375a39d8402d9d33c276fa1cd2",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.62,
+      "line_count": 39,
+      "source_kb": 4.78,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the order of 3 modulo 31 by checking the prime divisors of 30."
     },
     "b101-least-prim-root-37": {
       "rel_dir": "le/b101-least-prim-root-37",
@@ -21266,24 +21266,24 @@
       "notes": "Kernel-checks the finite prime-power count using Mathlib’s decidable natural-number predicate."
     },
     "b120-primepow-count-200": {
-      "rel_dir": "b1/b120-primepow-count-200",
-      "sha256": "0b031000eca05e283951e66131e0e265890df1f042ea550fde3c01a5d7f5f5a6",
-      "value_exact": "59",
-      "value_float": 59.0,
-      "value_display": "59",
+      "rel_dir": "pr/b120-primepow-count-200",
+      "sha256": "b187587a612fa5bf73f57d9b821f76130e2e5faf575e1353dc75c6e2c892fd6d",
+      "value_exact": "60",
+      "value_float": 60.0,
+      "value_display": "60",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 122,
-      "source_kb": 11.92,
+      "line_count": 106,
+      "source_kb": 11.03,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the explicit set of 60 prime powers using primality facts and exact powers."
     },
     "b120-primepow-count-240": {
       "rel_dir": "b1/b120-primepow-count-240",
