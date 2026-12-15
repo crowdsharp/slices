@@ -1,0 +1,17 @@
+{
+  "slug": "b21-axler-pi-4th-order-upper",
+  "item_kind": "constant",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "24000001/1000000",
+  "value_display": "24.00000 (24000001/1000000)",
+  "notes": "Exact locked eventual Axler bound at 24000001/1000000. The general theorem establishes every c4>24. The locked predicate elaborates immediately after the Mathlib leaf imports. Abel summation and a fourth-order antiderivative apply the bundled Apache-2.0 StrongPNT proof (PrimeNumberTheoremAnd 127b50e33f6033e2147921167a117af96d9ba4ea) and the theta transfer adapted from Jason Davies. Lean 4.36.0 Lake build and standard-axiom audit passed. The cutoff is existential as in the lock.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "d60165abfad3e038f005ced3fb78191b3bb60df669e062b356bc33b2a448d39d",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 24.000001
+}
