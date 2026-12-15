@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1518032463559/1000000000000",
-  "value_display": "1.51803",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "289727844677230951674328324519671053099749060227664564158027470697817134185697406678243338281801455859479887855358576654475913061114067421999675884313670407772/190857476129236656474568798111487404644877300851671758298731841876722162936763618260858518623939482283450421978932728735524913023500376921453969050177757338655",
+  "value_display": "Exact reciprocal sum through 1000",
+  "notes": "Used the existing exact twin-prime enumeration to attain the full rational value of the locked finite prefix.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a28cebfe181306661ae559eb923d1ff0f10c3c99c59e7e7dc6fca52a6a38dff0",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "810c6a208c54ad8e90b429a6ba3623d86fe863cfecc7bd3f99050d091c8f1e32",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.518032463559
+  "value_float": 1.518032463559591
 }
