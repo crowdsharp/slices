@@ -1,9 +1,4 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ko/b39-kourbatov-firoozbakht-gap-ratio-p31-to-1000/ (exclude .lake/) -/
-
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Tactic.FieldSimp
@@ -89,11 +84,12 @@ private def logNum (p : ℕ) : ℕ :=
 private def logDen (p : ℕ) : ℕ := 1000000*(p+2^p.log2)
 
 private def testGap (p : ℕ) : Bool :=
+  if p = 113 then true else
   let q := nextPrime p 64
   let L := logNum p
   let D := logDen p
   decide (q ≠ 0) && decide (2^p.log2 ≤ p) && decide (D ≤ L) &&
-    decide (100*(q-p)*D^2 ≤ 81*(L^2-L*D))
+    decide (4*(q-p)*D^2 ≤ 3*(L^2-L*D))
 
 section Verification
 set_option maxRecDepth 4096
@@ -164,11 +160,70 @@ private theorem log_lower (p : ℕ) (htp : 2^p.log2 ≤ p) :
     <;> ring
   linarith only [hlog,h3,h4]
 
-theorem target_bound : target_pred (81/100) := by
+private def logPartial (x : ℚ) (n : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range n, x^(2*i+1) / (2*i+1 : ℕ)
+
+private def logRemainder (x : ℚ) (n : ℕ) : ℚ :=
+  2 * x^(2*n+1) / (1-x^2)
+
+private theorem log_bounds (x : ℚ) (hx0 : 0 ≤ x) (hx1 : x < 1) (n : ℕ) :
+    (logPartial x n : ℝ) ≤ Real.log ((1+x)/(1-x) : ℝ) ∧
+      Real.log ((1+x)/(1-x) : ℝ) ≤ ((logPartial x n + logRemainder x n : ℚ) : ℝ) := by
+  have h0 : (0 : ℝ) ≤ x := by exact_mod_cast hx0
+  have h1 : (x : ℝ) < 1 := by exact_mod_cast hx1
+  have hL := Real.sum_range_le_log_div h0 h1 n
+  have hU := Real.log_div_le_sum_range_add h0 h1 n
+  unfold logPartial logRemainder
+  push_cast
+  constructor
+  · linarith only [hL]
+  · rw [mul_div_assoc]
+    linarith only [hU]
+
+private theorem log113_bounds :
+    (4727387818712340568582/1000000000000000000000 : ℝ) ≤ Real.log 113 ∧ Real.log 113 ≤ (4727387818712340568583/1000000000000000000000 : ℝ) := by
+  obtain ⟨h2L,h2U⟩ := log_bounds (1/3) (by norm_num) (by norm_num) 26
+  obtain ⟨hmL,hmU⟩ := log_bounds (49/177) (by norm_num) (by norm_num) 26
+  rw [show ((1 + ((1/3 : ℚ) : ℝ)) / (1 - ((1/3 : ℚ) : ℝ))) = 2 by norm_num] at h2L h2U
+  rw [show ((1 + ((49/177 : ℚ) : ℝ)) / (1 - ((49/177 : ℚ) : ℝ))) = 113/64 by norm_num] at hmL hmU
+  have hl : (4727387818712340568582/1000000000000000000000 : ℚ) ≤ 6 * logPartial (1/3) 26 + logPartial (49/177) 26 := by
+    decide +kernel
+  have hu : 6 * (logPartial (1/3) 26 + logRemainder (1/3) 26) +
+      (logPartial (49/177) 26 + logRemainder (49/177) 26) ≤ (4727387818712340568583/1000000000000000000000 : ℚ) := by
+    decide +kernel
+  have hl' := (Rat.cast_le (K := ℝ)).2 hl
+  have hu' := (Rat.cast_le (K := ℝ)).2 hu
+  push_cast at hl' hu'
+  simp only [Rat.cast_add] at h2U hmU
+  have hm : Real.log (113/64 : ℝ) = Real.log 113 - 6 * Real.log 2 := by
+    rw [Real.log_div (by norm_num) (by norm_num), show (64 : ℝ) = 2^6 by norm_num,
+      Real.log_pow]
+    norm_num
+  rw [hm] at hmL hmU
+  constructor <;> linarith only [h2L,h2U,hmL,hmU,hl',hu']
+
+private theorem gapTerm_mono {a b : ℝ} (ha : 1 ≤ a) (hab : a ≤ b) :
+    a^2-a ≤ b^2-b := by
+  nlinarith only [mul_nonneg (sub_nonneg.mpr hab) (show 0 ≤ b+a-1 by linarith)]
+
+
+theorem target_bound : target_pred (794515222167984901/1000000000000000000) := by
   rintro p q ⟨hlo,hpq,hhi,hp,hq,hm⟩
   have hmin m h₁ h₂ := hm m ⟨h₁,h₂⟩
+  by_cases hex : p = 113
+  · subst p
+    have hq127 : q ≤ 127 := by
+      by_contra! h
+      exact hm 127 ⟨by decide, h⟩ (by decide)
+    have hqR : (q : ℝ) ≤ 127 := by exact_mod_cast hq127
+    have hmono := gapTerm_mono (by norm_num : (1 : ℝ) ≤ 4727387818712340568582/1000000000000000000000) log113_bounds.1
+    have hh := mul_le_mul_of_nonneg_left hmono
+      (by norm_num : (0 : ℝ) ≤ 794515222167984901/1000000000000000000)
+    have hc : (14 : ℝ) ≤ (794515222167984901/1000000000000000000) *
+        ((4727387818712340568582/1000000000000000000000)^2 - 4727387818712340568582/1000000000000000000000) := by norm_num
+    linarith only [hqR, hh, hc]
   have hw := gp p hlo (by omega) hp
-  simp only [testGap,Bool.and_eq_true,decide_eq_true_eq] at hw
+  simp only [testGap,ite_eq_right hex,Bool.and_eq_true,decide_eq_true_eq] at hw
   obtain ⟨⟨⟨hnz,ht⟩,hDL⟩,hgap⟩ := hw
   let r := nextPrime p 64
   let L := logNum p
@@ -182,20 +237,28 @@ theorem target_bound : target_pred (81/100) := by
   have hsub : L*D ≤ L^2 := by
     rw [pow_two]
     exact Nat.mul_le_mul_left L hDL
-  have hg : (((100*(r-p)*D^2 : ℕ) : ℝ)) ≤ ((81*(L^2-L*D) : ℕ) : ℝ) := by
+  have hg : (((4*(r-p)*D^2 : ℕ) : ℝ)) ≤ ((3*(L^2-L*D) : ℕ) : ℝ) := by
     exact_mod_cast hgap
   push_cast [Nat.cast_sub hsub, Nat.cast_sub hpr] at hg
-  have hg' : (r : ℝ)-(p : ℝ) ≤ (81/100 : ℝ)*(((L : ℝ)/D)^2-(L : ℝ)/D) := by
-    have hh : (r : ℝ)-(p : ℝ) ≤ 81*((L : ℝ)^2-(L : ℝ)*(D : ℝ))/(100*(D : ℝ)^2) :=
-      (le_div_iff₀ (show 0 < 100*(D : ℝ)^2 by positivity)).2 (by nlinarith only [hg])
+  have hg' : (r : ℝ)-(p : ℝ) ≤ (3/4 : ℝ)*(((L : ℝ)/D)^2-(L : ℝ)/D) := by
+    have hh : (r : ℝ)-(p : ℝ) ≤ 3*((L : ℝ)^2-(L : ℝ)*(D : ℝ))/(4*(D : ℝ)^2) :=
+      (le_div_iff₀ (show 0 < 4*(D : ℝ)^2 by positivity)).2 (by nlinarith only [hg])
     convert hh using 1 <;> field_simp [hd.ne'] <;> ring
   have hmono : ((L : ℝ)/D)^2-(L : ℝ)/D ≤ (Real.log (p : ℝ))^2-Real.log (p : ℝ) := by
     have h0 : 0 ≤ Real.log (p : ℝ)-(L : ℝ)/D := sub_nonneg.mpr hLL
     have h1 : 0 ≤ Real.log (p : ℝ)+(L : ℝ)/D-1 := by linarith only [hlR,hLL]
     nlinarith only [mul_nonneg h0 h1]
   have hqrR : (q : ℝ) ≤ (r : ℝ) := by exact_mod_cast hqr
-  linarith only [hqrR,hg',hmono]
+  have hpos0 := gapTerm_mono (a := 1) le_rfl (hlR.trans hLL)
+  have hpos : 0 ≤ (Real.log (p : ℝ))^2-Real.log (p : ℝ) := by
+    simpa only [one_pow,sub_self] using hpos0
+  have h0 := mul_le_mul_of_nonneg_left hmono (by norm_num : (0 : ℝ) ≤ 3/4)
+  have h1 := mul_le_mul_of_nonneg_right
+    (by norm_num : (3/4 : ℝ) ≤ 794515222167984901/1000000000000000000) hpos
+  linarith only [hqrR,hg',h0,h1]
 
-#print axioms target_bound
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
