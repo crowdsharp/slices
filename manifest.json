@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T01:41:14Z",
-  "manifest_sha256": "2d414b14673da1fe5bbde400e52a811f7bb3b961b6d349110c56c6ee1540ef12",
-  "slice_count": 24251,
+  "generated_at": "2026-12-15T01:46:23Z",
+  "manifest_sha256": "635bbf502945ad6bccf4a0e38b1f83f5acae860e84ca28fa629e59da3cf2bf07",
+  "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -485024,6 +485024,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "Adapts accepted record 62033 to the exact Bateman-Horn predicate. Ordinary prime-ordered mod-four Euler product convergence follows from character-weighted Mangoldt sums, summation by parts, and an absolutely summable logarithmic correction. Rational density yields the existential enclosures at every positive width."
+    },
+    "b28-bateman-horn-n2-plus-1-width": {
+      "rel_dir": "ba/b28-bateman-horn-n2-plus-1-width",
+      "sha256": "c6ea20bd3fe4c4032f458f4cb7328b77339bed3b5b5f2eea353b0a4028349a6a",
+      "value_exact": "1/1000000000000",
+      "value_float": 1e-12,
+      "value_display": "10^-12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 721,
+      "source_kb": 34.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Adapts accepted record 62033 to the frozen positive-width Bateman-Horn lock. The ordinary prime cutoff product converges, and the file proves that the full locked predicate is equivalent to strict positivity of the width, so every positive rational width is attained existentially."
     }
   },
   "summit_slices": {
