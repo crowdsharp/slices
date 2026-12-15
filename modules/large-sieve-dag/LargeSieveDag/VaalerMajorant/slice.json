@@ -1,0 +1,16 @@
+{
+  "slug": "mod-large-sieve-dag-vaaler-majorant",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "14474 LOC",
+  "value_display": "14474 LOC (v4.36.0)",
+  "notes": "Corrected trust-zero Selberg–Vaaler majorant proof with fully qualified Fourier expressions and no custom notation. Exact vaaler_majorant_ok export. The previously rejected module 9409 used superseded source.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "1fd06831695bea9d566d7e1e10625d9e9ed03a162cc66063294dcbf16f97941c",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper"
+}
