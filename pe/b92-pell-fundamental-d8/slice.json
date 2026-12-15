@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "13",
-  "value_display": "13",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Verified the witness x = 3 and y = 1 in the frozen Pell equation.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f7279821a1d8f623c1d40cb7e2d2c9ae6148ff9b7c7c945f14a57322db87939c",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "4206c38341e4e740d3d152b703b962a44d9d2524058fcdd70a91ad1451668b83",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 13.0
+  "value_float": 3.0
 }
