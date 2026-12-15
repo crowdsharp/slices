@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "122",
-  "value_display": "122",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "121",
+  "value_display": "121",
+  "notes": "Evaluated the locked certificate square at C = 11 to 121 and verified the remaining natural-number inequality. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "4141622ddad7e3fca214c87f967b673f5258fc7ebdbd2c80c4b72d82f6b4918e",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "aff014c540818682f454e78f6902ed052e55963971658badd0f9e22fc4062903",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 122.0
+  "value_float": 121.0
 }
