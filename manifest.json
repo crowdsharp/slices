@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T15:04:23Z",
-  "manifest_sha256": "bd03d5c5efdd6613864fb673bab4bbfadec274d4283fc4d5a0a16bb98db8e664",
+  "generated_at": "2026-12-15T19:23:52Z",
+  "manifest_sha256": "933eaee4531593dfae568d58cf02b674f9e4d3d35063a436bcea00218934f21c",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -35986,24 +35986,24 @@
       "notes": "Computed the exact ternary necklace divisor sum for length 8, with kernel-checked totient evaluations, giving 834. Lean 4.36.0 at trust zero."
     },
     "b135-ternary-necklace-n9": {
-      "rel_dir": "b1/b135-ternary-necklace-n9",
-      "sha256": "6ed995cb8c357ff1ab1bbe18e79e53b86524cf8a71675505fe23ecc1652115d9",
-      "value_exact": "2194",
-      "value_float": 2194.0,
-      "value_display": "2194",
+      "rel_dir": "te/b135-ternary-necklace-n9",
+      "sha256": "9c36e7b958443067de2b20287d0b5d9f1ca1380d2c1ffebe41252f09a2908e12",
+      "value_exact": "2195",
+      "value_float": 2195.0,
+      "value_display": "2195",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 52,
-      "source_kb": 5.64,
+      "line_count": 36,
+      "source_kb": 4.69,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the frozen Burnside sum over 1, 3, and 9 at its exact value."
     },
     "b136-gen-petersen-edges-n10": {
       "rel_dir": "b1/b136-gen-petersen-edges-n10",
@@ -306166,24 +306166,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b94-sts-triples-n13": {
-      "rel_dir": "b9/b94-sts-triples-n13",
-      "sha256": "aa7a2c13ae4b356b767f997195f8c26973859031e03b3c64f062178d7e3a0d0e",
-      "value_exact": "25",
-      "value_float": 25.0,
-      "value_display": "25",
+      "rel_dir": "st/b94-sts-triples-n13",
+      "sha256": "c5b7f16d60c6ab09f85b3245a5f7fc69322240f046d2b87cb34ea347ca589454",
+      "value_exact": "26",
+      "value_float": 26.0,
+      "value_display": "26",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 7.71,
+      "line_count": 30,
+      "source_kb": 4.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated Nat.choose 13 2 exactly and verified both conjuncts of the frozen block-count predicate."
     },
     "b94-sts-triples-n15": {
       "rel_dir": "b9/b94-sts-triples-n15",
