@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T02:51:36Z",
-  "manifest_sha256": "fe366430a5bf893992b1b33fc033865fa5ee342960e8d64b8871add3655540d2",
+  "generated_at": "2026-12-15T02:54:36Z",
+  "manifest_sha256": "e8278c4c99c0121756690cbf4be89015591b01f1083f9b218a9d67fa0e3717aa",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -16106,84 +16106,84 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b115-semigroup-genus-5-11": {
-      "rel_dir": "b1/b115-semigroup-genus-5-11",
-      "sha256": "8a3bb339612b05c9d68a8463954a8cc213f3831e99e2deffa7956f00404bdd2e",
-      "value_exact": "19",
-      "value_float": 19.0,
-      "value_display": "19",
+      "rel_dir": "se/b115-semigroup-genus-5-11",
+      "sha256": "b907c8adeae3552ce3d3adbdc87202499177c655e8b77e96d838f9957c1faf77",
+      "value_exact": "20",
+      "value_float": 20.0,
+      "value_display": "20",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked coprimality of generators 5 and 11 and evaluated the locked genus formula exactly as 20. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-5-6": {
-      "rel_dir": "b1/b115-semigroup-genus-5-6",
-      "sha256": "a38486403258300e268a78a518a030e52331843fdfd2cb2fc06a806008c367e3",
-      "value_exact": "9",
-      "value_float": 9.0,
-      "value_display": "9",
+      "rel_dir": "se/b115-semigroup-genus-5-6",
+      "sha256": "75803d71d303981ff9f008e62dcb3be9cb31c37202aa96f5f292144012d2e89e",
+      "value_exact": "10",
+      "value_float": 10.0,
+      "value_display": "10",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.26,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked coprimality of generators 5 and 6 and evaluated the locked genus formula exactly as 10. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-5-7": {
-      "rel_dir": "b1/b115-semigroup-genus-5-7",
-      "sha256": "2ab386c9eba172373cb1427db02278e9a553d880e47382a58cc6778f0b88e01a",
-      "value_exact": "11",
-      "value_float": 11.0,
-      "value_display": "11",
+      "rel_dir": "se/b115-semigroup-genus-5-7",
+      "sha256": "96244ccc8a5a01f5fe961ce9471259ef0dddf939ef257a06a2719fe260fe660b",
+      "value_exact": "12",
+      "value_float": 12.0,
+      "value_display": "12",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked coprimality of generators 5 and 7 and evaluated the locked genus formula exactly as 12. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-5-8": {
-      "rel_dir": "b1/b115-semigroup-genus-5-8",
-      "sha256": "84a45dbaed1892b0fc5d30764a9198ff52edfb7d1133d15983bbf5586001d2c2",
-      "value_exact": "13",
-      "value_float": 13.0,
-      "value_display": "13",
+      "rel_dir": "se/b115-semigroup-genus-5-8",
+      "sha256": "65a6f338d45ff088b071bad9d99c3b9fcf943d92836a23dec7a9bd7156137563",
+      "value_exact": "14",
+      "value_float": 14.0,
+      "value_display": "14",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked coprimality of generators 5 and 8 and evaluated the locked genus formula exactly as 14. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-5-9": {
       "rel_dir": "b1/b115-semigroup-genus-5-9",
