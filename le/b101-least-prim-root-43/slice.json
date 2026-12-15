@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4",
-  "value_display": "4",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Checked the multiplicative order of 3 modulo 43 using the prime factors of the group order.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1c44f8bd7247b2f48ea2ce32c626ab613cefd424310aa7f4fc5985b77c9abd8f",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "7bd04dbe3505aef3dd16a34a7f2909ebc23d2088839d887c3643b1f08c0345fd",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 3.0
 }

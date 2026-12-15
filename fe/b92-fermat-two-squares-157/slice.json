@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "13",
-  "value_display": "13",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Checked the ordered witness (11, 6). The frozen predicate bounds its second component.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0c27eaf3552affcafbbc9d61bdbf115c84f325363624615d6f98a4711408fc01",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "9afe53a6bdcadf01a2cc4ba35a5d4fd296c93a0d1aa7e715f40764214fd9f5fb",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 13.0
+  "value_float": 6.0
 }
