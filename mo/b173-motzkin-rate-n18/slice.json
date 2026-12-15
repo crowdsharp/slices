@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1527/2000",
-  "value_display": "0.7635 (1527/2000)",
-  "notes": "Kernel-checks the Motzkin count and compares integer powers to certify the locked logarithmic rate.",
+  "value_exact": "123/155",
+  "value_display": "0.79355 (123/155)",
+  "notes": "The exact Motzkin count 6536382 gives the rate via 3^2214 <= 6536382^155.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c345e8dbf32a22c409bd4aaa493f6056077f6864729e321fcd1c286e63ec5a7a",
-  "recorded_date": "2026-12-13",
+  "proof_sha256": "75549809f3d501bea0ee507a07bab010bc97aacaf729c8acf149a1f9779d61a3",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.7635
+  "value_float": 0.7935483870967742
 }

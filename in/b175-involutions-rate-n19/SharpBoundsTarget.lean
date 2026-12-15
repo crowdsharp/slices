@@ -1,9 +1,3 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/in/b175-involutions-rate-n19/ (exclude .lake/) -/
-
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Factorial.Basic
@@ -32,15 +26,16 @@ private theorem certified_rate {t b n p q : ℕ}
     _ ≤ Real.log (t : ℝ) := (div_le_iff₀ hq').2 (by rwa [mul_comm (Real.log (t : ℝ))])
 
 set_option maxRecDepth 4096 in
-theorem target_bound : target_pred (31 / 78) := by
+theorem target_bound : target_pred (585 / 1468) := by
   have hcount : (∑ k ∈ Finset.range (19 / 2 + 1), Nat.factorial 19 /
         (Nat.factorial (19 - 2 * k) * 2 ^ k * Nat.factorial k) : ℕ) = 4809701440 := by
     norm_num [Finset.sum_range_succ, Nat.factorial]
   unfold target_pred
   rw [hcount]
-  exact certified_rate (t := 4809701440) (b := 19) (n := 19) (p := 31) (q := 78)
+  exact certified_rate (t := 4809701440) (b := 19) (n := 19) (p := 585) (q := 1468)
     (by decide) (by decide) (by decide) (by decide +kernel)
 
-#print axioms target_bound
-
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
