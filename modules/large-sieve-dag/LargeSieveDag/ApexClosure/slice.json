@@ -1,0 +1,16 @@
+{
+  "slug": "mod-large-sieve-dag-apex-closure",
+  "item_kind": "module",
+  "contributor": "ChubbyChaCha",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "16 LOC",
+  "value_display": "16 LOC (v4.36.0)",
+  "notes": "Solved the exact Large Sieve apex by composing the verified duality, Vaaler majorant, exchange and reduction exports. Lean v4.36.0 trust=0, standard axioms only.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "9a819309cdbcaa0acbe81e3f013ba682749db768b443686ef4d643ab1a9c9a06",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper"
+}
