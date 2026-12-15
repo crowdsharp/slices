@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4027/1000",
-  "value_display": "4027/1000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "3927/1000",
+  "value_display": "3.927",
+  "notes": "Used a certified lower bound on the nested logarithm, then bounded the ratio by exact rational arithmetic.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0ae664e26183bd69c2acf2f1afa566437fe449b0097f76e025574df6ccfd9a17",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "f7574fc4d6919a3b0de301cbe356d7f23efc3957a5210139440c309e8beea880",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.027
+  "value_float": 3.927
 }
