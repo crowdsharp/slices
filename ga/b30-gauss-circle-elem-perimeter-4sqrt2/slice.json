@@ -1,17 +1,17 @@
 {
   "slug": "b30-gauss-circle-elem-perimeter-4sqrt2",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2247/500",
-  "value_display": "4.494",
-  "notes": "The unit-cell disk sandwich and Stage 1 small-radius table give the uniform perimeter coefficient 4.494.",
+  "value_exact": "44429/10000",
+  "value_display": "4.4429",
+  "notes": "Uses the proven axis-cell upper count and sharpens the inward half-diagonal bracket. The locked composition excludes radii below one.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5d6f058d42c2319c39f08be9d2791b3488c06d703317d7566c7a971950b9b4e3",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "bfd2cfeb752d9f0623b51cf6bb3d78f11532e9a14d29966b8ff15b065010db7e",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.494
+  "value_float": 4.4429
 }
