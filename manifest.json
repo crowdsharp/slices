@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:07:59Z",
-  "manifest_sha256": "049df62aff79c49bf7fdd289e348b40263a68366e8cdfcb80d84dc7169ff8368",
+  "generated_at": "2026-12-15T20:09:33Z",
+  "manifest_sha256": "2df827ad10531256f4e510c2293520c6e4b51bd846feb9549888f02269e41d34",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -30346,44 +30346,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b130-mertens-recip-100": {
-      "rel_dir": "b1/b130-mertens-recip-100",
-      "sha256": "e12aa9dd308c8ac1f65ef9ecf0364e0d1dea7f47d7998e5329ab63ce74bfa718",
-      "value_exact": "891/500",
-      "value_float": 1.782,
-      "value_display": "1.782 (891/500)",
+      "rel_dir": "me/b130-mertens-recip-100",
+      "sha256": "947526c9cadfcf94ab25eba3c305a9e8616dbdffe45814cb3fcfb470f86e6699",
+      "value_exact": "901/500",
+      "value_float": 1.802,
+      "value_display": "1.802",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 6.23,
+      "line_count": 43,
+      "source_kb": 5.31,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the 25 explicit primes below 100 and evaluated their exact rational reciprocal sum."
     },
     "b130-mertens-recip-120": {
-      "rel_dir": "b1/b130-mertens-recip-120",
-      "sha256": "d4b4d7dbb0e2f5349fb5c443a009e25ecf1861833c69e7db776ef27f2eeadcdf",
-      "value_exact": "1829/1000",
-      "value_float": 1.829,
-      "value_display": "1.829 (1829/1000)",
+      "rel_dir": "me/b130-mertens-recip-120",
+      "sha256": "5e9afebafb0f1b494f8eba74732d3d3f5593edfc1df8893dc5e35bee381401b3",
+      "value_exact": "1849/1000",
+      "value_float": 1.849,
+      "value_display": "1.849",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 6.29,
+      "line_count": 43,
+      "source_kb": 5.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the explicit finite prime subset with norm_num and used its exact rational reciprocal sum to sharpen the lower bound."
     },
     "b130-mertens-recip-140": {
       "rel_dir": "b1/b130-mertens-recip-140",
@@ -30606,44 +30606,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b130-mertens-recip-50": {
-      "rel_dir": "b1/b130-mertens-recip-50",
-      "sha256": "8d9125cc70ac375e3234be9f23a152a8b67c4e2fcdad19439f2c03b81efcd953",
-      "value_exact": "1641/1000",
-      "value_float": 1.641,
-      "value_display": "1.641 (1641/1000)",
+      "rel_dir": "me/b130-mertens-recip-50",
+      "sha256": "1735a45408eddbeb722fee1c91367398d96e43efb424c42520d40ec778231ca3",
+      "value_exact": "1661/1000",
+      "value_float": 1.661,
+      "value_display": "1.661",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 6.13,
+      "line_count": 43,
+      "source_kb": 5.24,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the explicit finite prime subset with norm_num and used its exact rational reciprocal sum to sharpen the lower bound."
     },
     "b130-mertens-recip-60": {
-      "rel_dir": "b1/b130-mertens-recip-60",
-      "sha256": "f7de8a5e450404788f81dc97b4aa7ce59c4d21a3527390e9b9fe5de5db4cea15",
-      "value_exact": "1677/1000",
-      "value_float": 1.677,
-      "value_display": "1.677 (1677/1000)",
+      "rel_dir": "me/b130-mertens-recip-60",
+      "sha256": "68417bf788907999bfed5c4f87bd8f1804b1fa1c209ce7d9b9c6223a19d3f272",
+      "value_exact": "1697/1000",
+      "value_float": 1.697,
+      "value_display": "1.697",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 6.15,
+      "line_count": 43,
+      "source_kb": 5.26,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the explicit finite prime subset with norm_num and used its exact rational reciprocal sum to sharpen the lower bound."
     },
     "b130-mertens-recip-75": {
       "rel_dir": "b1/b130-mertens-recip-75",
