@@ -1,0 +1,17 @@
+{
+  "slug": "b18-hardy-littlewood-p-plus-sq",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "1/10000000000",
+  "value_display": "0.0000000001",
+  "notes": "Ordinary prime-ordered convergence at the locked width. A finite mod-four character convolution and Chebyshev bound give bounded twisted von Mangoldt sums. Dirichlet summation, an absolutely summable prime-power removal, and an inverse-square log correction give the product limit. Rational density supplies endpoints at every positive width, as required by the existential lock. The proof reuses the finite convolution reindex by Gershon Bialer and adapts the Mathlib prime-power summability argument by Michael Stoll.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "212687cb0fba92a30400266d539887e94ca95c37e11b8ebb324b02e9bc085b82",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1e-10
+}
