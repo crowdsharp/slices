@@ -1,25 +1,8 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Data.Nat.Choose.Factorization
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/le/b100-legendre-v7-fact-49/ (exclude .lake/) -/
-
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Nat.Choose.Factorization
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds
 
@@ -28,17 +11,16 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   C ≤ ((∑ j ∈ Finset.Icc 1 8, 49 / (7 ^ j) : ℕ) : ℝ) ∧
   (7 ^ 8 ∣ Nat.factorial 49)
 
-theorem target_bound : target_pred (7) := by
-  unfold target_pred
-  have hsum : (∑ j ∈ Finset.Icc 1 8, 49 / (7 ^ j) : ℕ) = 8 := by rfl
+theorem target_bound : target_pred (8) := by
+  have hsum : (∑ j ∈ Finset.Icc 1 8, 49 / (7 ^ j) : ℕ) = 8 := rfl
   constructor
-  · norm_num [hsum]
+  · exact_mod_cast (le_of_eq hsum.symm)
   · have hp : Nat.Prime 7 := by norm_num
     have hlog : Nat.log 7 49 < 9 :=
       (Nat.log_lt_iff_lt_pow (by norm_num) (by norm_num)).mpr (by norm_num)
-    have hI : Finset.Ico 1 9 = (Finset.Icc 1 8 : Finset ℕ) := by rfl
+    have hI : Finset.Ico 1 9 = (Finset.Icc 1 8 : Finset ℕ) := rfl
     apply (hp.pow_dvd_iff_le_factorization (Nat.factorial_ne_zero 49)).mpr
-    rw [Nat.factorization_factorial hp hlog, hI, hsum] <;> norm_num
+    rw [Nat.factorization_factorial hp hlog, hI, hsum]
 
 end SharpBounds
 

@@ -1,24 +1,8 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ca/b101-carmichael-number-561/ (exclude .lake/) -/
-
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds
 
@@ -26,7 +10,7 @@ namespace SharpBounds
 noncomputable def target_pred (C : ℝ) : Prop :=
   ¬Nat.Prime 561 ∧ (∀ a : ZMod 561, a ^ 561 = a) ∧ (561 : ℝ) ≤ C
 
-theorem target_bound : target_pred (571) := by
+theorem target_bound : target_pred (561) := by
   unfold target_pred
   refine ⟨by norm_num, ?_, by norm_num⟩
   have merge {r s : ℕ} (hcop : r.Coprime s)

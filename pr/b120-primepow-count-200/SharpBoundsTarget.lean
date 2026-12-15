@@ -1,25 +1,9 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.IsPrimePow
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pr/b120-primepow-count-200/ (exclude .lake/) -/
-
+import Mathlib.Algebra.IsPrimePow
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds
 
@@ -29,7 +13,7 @@ noncomputable def target_pred (C : ℝ) : Prop :=
 
 set_option maxRecDepth 2048 in
 set_option maxHeartbeats 400000 in
-theorem target_bound : target_pred (59) := by
+theorem target_bound : target_pred (60) := by
   unfold target_pred
   let s : Finset ℕ := {2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 64, 67, 71, 73, 79, 81, 83, 89, 97, 101, 103, 107, 109, 113, 121, 125, 127, 128, 131, 137, 139, 149, 151, 157, 163, 167, 169, 173, 179, 181, 191, 193, 197, 199}
   have hs : s ⊆ Finset.filter IsPrimePow (Finset.Icc 1 200) := by

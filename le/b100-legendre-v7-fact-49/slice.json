@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "7",
-  "value_display": "7",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "8",
+  "value_display": "8",
+  "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "51d6d7996ece02e7cd01c804c331cbd0307c178d6c4829892749a9dc98d9972f",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "5fdf6241aaca5694932c87ea38ee8503ba8316483582a4d0fb673b06036981d8",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 7.0
+  "value_float": 8.0
 }

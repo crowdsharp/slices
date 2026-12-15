@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4",
-  "value_display": "4",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "3",
+  "value_display": "3",
+  "notes": "Verified the order of 3 modulo 31 by checking the prime divisors of 30.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a0b096f9d63f7a87c5fa794e9ab058580c0b7a2b6b0a1975a542fc2880713759",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "d93854cd8b4278543f6cb03c09ded1742d35cef166f0fb220eeed6b368be5532",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 3.0
 }

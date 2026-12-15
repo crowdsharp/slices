@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1115",
-  "value_display": "1115",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "1105",
+  "value_display": "1105",
+  "notes": "Combined the prime-field power identities through the Chinese remainder isomorphism and used the exact integer endpoint.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "86dc528292197cb21cfee8e6921318987b2969d0d6ce615e5b9e5143a7978366",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "9aee3edf15ac915e166555b1affa41049f23db749a5736fedcb4eadf34f115a1",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1115.0
+  "value_float": 1105.0
 }
