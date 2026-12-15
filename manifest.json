@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T19:30:48Z",
-  "manifest_sha256": "434110859b8f6a7ac20925a8f09d77a368dcdeaf2d1daa9a74c749de30a27e24",
+  "generated_at": "2026-12-15T19:34:15Z",
+  "manifest_sha256": "5df663b6dba6efe6943f60f8e7344bf68c2b52f3125c437f37536a377e2f2aab",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -3246,24 +3246,24 @@
       "notes": "Certified an explicit sum of 6 cubes and the length of its witness list."
     },
     "b102-waring-cubes-47": {
-      "rel_dir": "b1/b102-waring-cubes-47",
-      "sha256": "05ced4c044e6a5f41ad0ad67a0b83007cc136a7735aba6cbe6a02c5e2d156966",
-      "value_exact": "8",
-      "value_float": 8.0,
-      "value_display": "8",
+      "rel_dir": "wa/b102-waring-cubes-47",
+      "sha256": "714e99ee70b3c4661023bb353dcc40f256ebe8c8e35b34d396e13c5df83597e3",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.23,
+      "line_count": 29,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the witness list [3, 2, 2, 1, 1, 1, 1] for the sum of seven cubes."
     },
     "b102-waring-cubes-55": {
       "rel_dir": "b1/b102-waring-cubes-55",
@@ -15066,64 +15066,64 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b114-vdw-neglog-perm-n18": {
-      "rel_dir": "b1/b114-vdw-neglog-perm-n18",
-      "sha256": "9e4387f33ec89ec9b886351da4a34ff77933299460ba615b239449efc654cf1a",
-      "value_exact": "1589/100",
-      "value_float": 15.89,
-      "value_display": "15.89 (1589/100)",
+      "rel_dir": "vd/b114-vdw-neglog-perm-n18",
+      "sha256": "1bddd4f58b2bbd1bbe96d8a76e2d0dcec5e987775df48d02bed4a6e008cbbd6c",
+      "value_exact": "391/25",
+      "value_float": 15.64,
+      "value_display": "15.64",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 7.38,
+      "line_count": 45,
+      "source_kb": 5.83,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Used the existing dyadic log decomposition with a four-term certified log series and exact rational arithmetic."
     },
     "b114-vdw-neglog-perm-n19": {
-      "rel_dir": "b1/b114-vdw-neglog-perm-n19",
-      "sha256": "2476047bcbf80dee709e6d3d72f25c1d8285ba25113e37b40e8df0f35c93f319",
-      "value_exact": "843/50",
-      "value_float": 16.86,
-      "value_display": "16.86 (843/50)",
+      "rel_dir": "vd/b114-vdw-neglog-perm-n19",
+      "sha256": "1daa2e6be3a9705359ff3db39d40ac158f3b59b556e0a679475dcfbbeeb60627",
+      "value_exact": "1661/100",
+      "value_float": 16.61,
+      "value_display": "16.61",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 7.44,
+      "line_count": 45,
+      "source_kb": 5.88,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Used the existing dyadic log decomposition with a four-term certified log series and exact rational arithmetic."
     },
     "b114-vdw-neglog-perm-n20": {
-      "rel_dir": "b1/b114-vdw-neglog-perm-n20",
-      "sha256": "4dd85fb7846e735a1d7dd7ba4dde7a61696b16206d25ad8f081b06e9a686394f",
-      "value_exact": "1783/100",
-      "value_float": 17.83,
-      "value_display": "17.83 (1783/100)",
+      "rel_dir": "vd/b114-vdw-neglog-perm-n20",
+      "sha256": "458671c5231b0be8ffd5f259e1af2795a6ac650a9f8063d3f69810d30e4fc2c7",
+      "value_exact": "879/50",
+      "value_float": 17.58,
+      "value_display": "17.58",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 7.45,
+      "line_count": 45,
+      "source_kb": 5.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Used the existing dyadic log decomposition with a four-term certified log series and exact rational arithmetic."
     },
     "b114-vdw-neglog-perm-n21": {
       "rel_dir": "b1/b114-vdw-neglog-perm-n21",
