@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:06:47Z",
-  "manifest_sha256": "7ef422339b8f0e70a056d9d4aeaa28590ef4b220182e1858a312700f3b16a03c",
+  "generated_at": "2026-12-15T20:07:59Z",
+  "manifest_sha256": "049df62aff79c49bf7fdd289e348b40263a68366e8cdfcb80d84dc7169ff8368",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -29966,44 +29966,44 @@
       "notes": "Applied the certified Mathlib rational upper bound on log 2 to the frozen linear expression."
     },
     "b129-random-ksat-density-k8": {
-      "rel_dir": "b1/b129-random-ksat-density-k8",
-      "sha256": "e93c18d28faa9f155d75cf597149216296e55d71b9ca8bb6039d538af9204d48",
-      "value_exact": "3559/20",
-      "value_float": 177.95,
-      "value_display": "177.95 (3559/20)",
+      "rel_dir": "ra/b129-random-ksat-density-k8",
+      "sha256": "f82f7b1981a391e32bc71212c5596322edd99f4443d806ef146049f90c0762c4",
+      "value_exact": "3549/20",
+      "value_float": 177.45,
+      "value_display": "177.45",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 62,
-      "source_kb": 8.51,
+      "line_count": 30,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Applied the certified Mathlib rational upper bound on log 2 to the frozen linear expression."
     },
     "b129-random-ksat-density-k9": {
-      "rel_dir": "b1/b129-random-ksat-density-k9",
-      "sha256": "bbc296cb8b04f931d5c1137013fd31f3cc0134045515efb68dd44813c744f8f9",
-      "value_exact": "1777/5",
-      "value_float": 355.4,
-      "value_display": "355.4 (1777/5)",
+      "rel_dir": "ra/b129-random-ksat-density-k9",
+      "sha256": "9a59d9552afa1f867db5d7e202cd45a0a15cfa8de3aee5dfb2244e73aeacfa3e",
+      "value_exact": "3549/10",
+      "value_float": 354.9,
+      "value_display": "354.9",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 62,
-      "source_kb": 8.51,
+      "line_count": 30,
+      "source_kb": 4.45,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Applied the certified Mathlib rational upper bound on log 2 to the frozen linear expression."
     },
     "b130-mertens-prod-11": {
       "rel_dir": "b1/b130-mertens-prod-11",
