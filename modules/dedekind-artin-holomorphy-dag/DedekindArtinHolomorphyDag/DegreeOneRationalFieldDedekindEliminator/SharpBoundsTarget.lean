@@ -1,60 +1,53 @@
 import DedekindArtinHolomorphyDag.Specs
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.NumberTheory.LSeries.Dirichlet
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 namespace DedekindArtinHolomorphyDag.DegreeOneRationalFieldDedekindEliminator
 
-open NumberField
+open Specs NumberField
+open scoped NumberField
 
-private theorem card_ideal_norm (K : Type) [Field K] [NumberField K]
+private theorem absNorm_preserved {A B : Type*} [CommRing A] [CommRing B]
+    [IsDedekindDomain A] [IsDedekindDomain B] [Infinite A] [Infinite B]
+    (e : A ≃+* B) (I : Ideal A) :
+    Ideal.absNorm (I.map e) = Ideal.absNorm I := by
+  rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
+  exact Nat.card_congr (Ideal.quotientEquiv I (I.map e) e rfl).symm.toEquiv
+
+private theorem norm_fiber_card_one (K : Type*) [Field K] [NumberField K]
     (h : Module.finrank ℚ K = 1) (n : ℕ) :
-    Nat.card {I : Ideal (RingOfIntegers K) // Ideal.absNorm I = n} = 1 := by
-  classical
-  let e := AlgEquiv.ofBijective (Algebra.ofId ℚ K)
-    (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp h)
-  let eZ : ℤ ≃+* RingOfIntegers K :=
-    Rat.ringOfIntegersEquiv.symm.trans (RingOfIntegers.mapRingEquiv e.toRingEquiv)
-  have hcast : Function.Surjective (Int.castRingHom (RingOfIntegers K)) := by
-    intro x
-    obtain ⟨z, hz⟩ := eZ.surjective x
-    refine ⟨z, ?_⟩
-    change (z : RingOfIntegers K) = x
-    exact (map_intCast eZ z).symm.trans hz
-  let : IsPrincipalIdealRing (RingOfIntegers K) :=
-    IsPrincipalIdealRing.of_surjective _ hcast
-  have hnorm (k : ℕ) : (Ideal.span {(k : RingOfIntegers K)}).absNorm = k := by
-    rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank, h, pow_one]
-  let J : {I : Ideal (RingOfIntegers K) // Ideal.absNorm I = n} :=
-    ⟨Ideal.span {(n : RingOfIntegers K)}, hnorm n⟩
-  let : Unique {I : Ideal (RingOfIntegers K) // Ideal.absNorm I = n} := by
-    refine ⟨⟨J⟩, ?_⟩
-    intro I
-    apply Subtype.ext
-    change I.val = Ideal.span {(n : RingOfIntegers K)}
-    obtain ⟨a, ha⟩ := Submodule.IsPrincipal.principal I.val
-    obtain ⟨z, hz⟩ := hcast a
-    change (z : RingOfIntegers K) = a at hz
-    have hspan : I.val = Ideal.span {(z.natAbs : RingOfIntegers K)} := by
-      rw [ha, ← hz]
-      change Ideal.span {(z : RingOfIntegers K)} = Ideal.span {(z.natAbs : RingOfIntegers K)}
-      rcases Int.natAbs_eq z with hz' | hz'
-      · have hz'' := congrArg (fun k : ℤ => (k : RingOfIntegers K)) hz'
-        rw [Int.cast_natCast] at hz''
-        rw [hz'']
-      · have hz'' := congrArg (fun k : ℤ => (k : RingOfIntegers K)) hz'
-        rw [Int.cast_neg, Int.cast_natCast] at hz''
-        rw [hz'', Ideal.span_singleton_neg]
-    have hsize := I.property
-    rw [hspan, hnorm] at hsize
-    rw [hspan, hsize]
-  exact Nat.card_unique
+    Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n} = 1 := by
+  let E : ℚ ≃+* K := RingEquiv.ofBijective (algebraMap ℚ K)
+    (Module.Free.bijective_algebraMap_of_finrank_eq_one h)
+  let e := (RingOfIntegers.mapRingEquiv E.symm).trans Rat.ringOfIntegersEquiv
+  let eI := e.idealComapOrderIso.symm
+  have hnorm (I : Ideal (𝓞 K)) : Ideal.absNorm (eI I) = Ideal.absNorm I :=
+    absNorm_preserved e I
+  apply Nat.card_eq_one_iff_unique.mpr
+  constructor
+  · refine ⟨fun I J => Subtype.ext (eI.injective ?_)⟩
+    have hI := Int.ideal_span_absNorm_eq_self (eI I.val)
+    have hJ := Int.ideal_span_absNorm_eq_self (eI J.val)
+    rw [hnorm I.val, I.property] at hI
+    rw [hnorm J.val, J.property] at hJ
+    exact hI.symm.trans hJ
+  · let I := eI.symm (Ideal.span ({(n : ℤ)} : Set ℤ))
+    have hI := hnorm I
+    rw [eI.apply_symm_apply] at hI
+    exact ⟨⟨I, by simpa using hI.symm⟩⟩
 
-theorem deg1_rat_dedekind_quot_ok : Specs.DegreeOneRationalFieldDedekindEliminatorSpec := by
-  intro K _ _ h
+theorem deg1_rat_dedekind_quot_ok : DegreeOneRationalFieldDedekindEliminatorSpec := by
+  intro K _ _ hK
   refine ⟨fun _ => 1, differentiable_const _, ?_⟩
   intro s hs
   rw [mul_one, ← LSeries_one_eq_riemannZeta hs, NumberField.dedekindZeta]
-  apply LSeries_congr _ s
+  symm
+  apply LSeries_congr
   intro n _
-  simp [card_ideal_norm K h n]
+  rw [norm_fiber_card_one K hK n]
+  rfl
+
+#print axioms deg1_rat_dedekind_quot_ok
 
 end DedekindArtinHolomorphyDag.DegreeOneRationalFieldDedekindEliminator
