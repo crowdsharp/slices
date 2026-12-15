@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:26:19Z",
-  "manifest_sha256": "0d3dd6e2775344a70d89ca471ca752f0e09807680d29a43816ceff1eaebe419b",
+  "generated_at": "2026-12-15T22:28:49Z",
+  "manifest_sha256": "8710242fdfaa6be6dfb0b88960cf9892e0bd5142a60a1d8a31944b747f461b4f",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -170566,24 +170566,24 @@
       "notes": "For nonzero cube sums, the absolute pair sum divides the absolute cube sum. The sign and order bits give at most four representations per divisor. A verified subpower divisor bound gives the locked exponent 2 for every positive epsilon."
     },
     "b30-gauss-circle-elem-perimeter-4sqrt2": {
-      "rel_dir": "b3/b30-gauss-circle-elem-perimeter-4sqrt2",
-      "sha256": "5d6f058d42c2319c39f08be9d2791b3488c06d703317d7566c7a971950b9b4e3",
-      "value_exact": "4494/1000",
-      "value_float": 4.494,
-      "value_display": "4.494",
+      "rel_dir": "ga/b30-gauss-circle-elem-perimeter-4sqrt2",
+      "sha256": "64d36d0c1ba8bbb8f77148cb386cd69e3462f3c807b5e1f53b003753254f9140",
+      "value_exact": "44429/10000",
+      "value_float": 4.4429,
+      "value_display": "4.4429",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 330,
-      "source_kb": 14.48,
+      "line_count": 297,
+      "source_kb": 16.95,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "The unit-cell disk sandwich and Stage 1 small-radius table give the uniform perimeter coefficient 4.494."
+      "notes": "Uses the proven axis-cell upper count and sharpens the inward half-diagonal bracket. The locked composition excludes radii below one."
     },
     "b30-gauss-circle-r2-exact-r10": {
       "rel_dir": "b3/b30-gauss-circle-r2-exact-r10",
