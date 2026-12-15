@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "43",
-  "value_display": "43",
-  "notes": "Certified primality of 26388279066623 at exponent 43 using a recursive Lucas certificate.",
+  "value_exact": "143",
+  "value_display": "143",
+  "notes": "Ported the existing PrimePrefixExtension Lucas certificate. The factor tree and modular power checks certify that 3 * 2^143 - 1 is prime.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "f37d36e38be2c4d6b44e484bc54e198aebf0a543a4e24c34cde98dab2f582b1e",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "e5e76f500bc90b04e61d3575c2d1aa42f0305c7fab05f9b1a1ea5610a4e9e3fd",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 43.0
+  "value_float": 143.0
 }
