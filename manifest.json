@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T23:06:04Z",
-  "manifest_sha256": "c1b434ba5510b8ec854b2e4e0db2263a0d7fa892d83bb30622e597478bb4c438",
+  "generated_at": "2026-12-15T23:15:01Z",
+  "manifest_sha256": "d6b06b7ea6e75a68a776bd012c6fa1ac401711be75d6b5a4520c229825cc79f3",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -243306,24 +243306,24 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b39-olson-davenport-z3-cube-zero-free-6": {
-      "rel_dir": "b3/b39-olson-davenport-z3-cube-zero-free-6",
-      "sha256": "4914e6a70b2b8be4786736ac52e6f1ea93086d8006bbf40e82fdbb2c78c0cb22",
-      "value_exact": "4",
-      "value_float": 4.0,
-      "value_display": "4",
+      "rel_dir": "ol/b39-olson-davenport-z3-cube-zero-free-6",
+      "sha256": "c69a1917cde531bfbaa06eb9a3fde53cd84ba9a48cef5de73cc0bc84090b054b",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 70,
-      "source_kb": 6.76,
+      "line_count": 55,
+      "source_kb": 5.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Two copies of each coordinate unit vector give the six-term certificate, with every nonempty subset checked in Lean."
     },
     "b39-paganini-amicable-1184-1210-balance-ratio": {
       "rel_dir": "b3/b39-paganini-amicable-1184-1210-balance-ratio",
