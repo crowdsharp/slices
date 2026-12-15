@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T19:52:21Z",
-  "manifest_sha256": "087d5b52f85a09ccc94eec15701c5e8b379815b3da80a80a25d6bc77eccf9532",
+  "generated_at": "2026-12-15T19:57:42Z",
+  "manifest_sha256": "3c46212f6ffee6d70bbcf4565e31e0c672042b2c733d555a0f450ceb83acdd1e",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -20886,84 +20886,84 @@
       "notes": "Evaluated the least common multiple and used an exact dyadic decomposition and certified lower log series."
     },
     "b120-chebyshev-psi-log-11": {
-      "rel_dir": "b1/b120-chebyshev-psi-log-11",
-      "sha256": "c0b4b87877b0176bef06f206886da1258d7b0be23747b20abe0bb672db8aa62e",
-      "value_exact": "10179/1000",
-      "value_float": 10.179,
-      "value_display": "10.179 (10179/1000)",
+      "rel_dir": "ch/b120-chebyshev-psi-log-11",
+      "sha256": "9b3dbfafb3974bb40b2df9a8cf82e51e82b9c5fa09d314d72efda7767cb33f0d",
+      "value_exact": "10229/1000",
+      "value_float": 10.229,
+      "value_display": "10.229",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 63,
-      "source_kb": 6.5,
+      "line_count": 44,
+      "source_kb": 5.31,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the finite least common multiple and certified the sharper lower bound using dyadic log decomposition."
     },
     "b120-chebyshev-psi-log-12": {
-      "rel_dir": "b1/b120-chebyshev-psi-log-12",
-      "sha256": "47017896e01eebc63bf12a0eb0fb92f2601012602dc66a3aca53fa65fbf90ab1",
-      "value_exact": "10179/1000",
-      "value_float": 10.179,
-      "value_display": "10.179 (10179/1000)",
+      "rel_dir": "ch/b120-chebyshev-psi-log-12",
+      "sha256": "775098fe85749143adfdd80256546c895619b7259bc02de016b80e52241ca81a",
+      "value_exact": "10229/1000",
+      "value_float": 10.229,
+      "value_display": "10.229",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 63,
-      "source_kb": 6.5,
+      "line_count": 44,
+      "source_kb": 5.31,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the finite least common multiple and certified the sharper lower bound using dyadic log decomposition."
     },
     "b120-chebyshev-psi-log-13": {
-      "rel_dir": "b1/b120-chebyshev-psi-log-13",
-      "sha256": "e154280409dc132e675631d34da082b8b5d62bcb4cfb9ae3fad396ab2b75caa4",
-      "value_exact": "1593/125",
-      "value_float": 12.744,
-      "value_display": "12.744 (1593/125)",
+      "rel_dir": "ch/b120-chebyshev-psi-log-13",
+      "sha256": "4eb912c482e20968c06e7b180e399c4a6aa3e8a2a9e2227285ac49064b1436ae",
+      "value_exact": "6397/500",
+      "value_float": 12.794,
+      "value_display": "12.794",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 63,
-      "source_kb": 6.54,
+      "line_count": 44,
+      "source_kb": 5.33,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the finite least common multiple and certified the sharper lower bound using dyadic log decomposition."
     },
     "b120-chebyshev-psi-log-14": {
-      "rel_dir": "b1/b120-chebyshev-psi-log-14",
-      "sha256": "223e0e54417eac2ae003fd03dd0b4b6cdf5680c6e00347c2c90fd8c3e1d44f74",
-      "value_exact": "1593/125",
-      "value_float": 12.744,
-      "value_display": "12.744 (1593/125)",
+      "rel_dir": "ch/b120-chebyshev-psi-log-14",
+      "sha256": "24bd88480d8a7587c52720c2dd0de82340e3322174f3df07c7c218f7c652d282",
+      "value_exact": "6397/500",
+      "value_float": 12.794,
+      "value_display": "12.794",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 63,
-      "source_kb": 6.54,
+      "line_count": 44,
+      "source_kb": 5.33,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the finite least common multiple and certified the sharper lower bound using dyadic log decomposition."
     },
     "b120-chebyshev-psi-log-15": {
       "rel_dir": "b1/b120-chebyshev-psi-log-15",
@@ -22187,43 +22187,43 @@
     },
     "b121-amicable-10744-10856": {
       "rel_dir": "am/b121-amicable-10744-10856",
-      "sha256": "ff1212148e43adfbc934b3ad0bdccbcad51a0ad96e240b819c9c0fb304f488f8",
-      "value_exact": "10754",
-      "value_float": 10754.0,
-      "value_display": "10754",
+      "sha256": "c404616ba53aac483263cd700eb52adcab19707f9172ddf16b5655406f42b7d4",
+      "value_exact": "10744",
+      "value_float": 10744.0,
+      "value_display": "10744",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.38,
+      "line_count": 31,
+      "source_kb": 4.61,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified both divisor sums with the Mathlib divisors simproc, then used the exact smaller member as the bound."
     },
     "b121-amicable-1184-1210": {
       "rel_dir": "am/b121-amicable-1184-1210",
-      "sha256": "cfbb89038e7aba76cdf8b763e51189f72dc3723d1cb2f3d3419d903364457dd2",
-      "value_exact": "1194",
-      "value_float": 1194.0,
-      "value_display": "1194",
+      "sha256": "40d462f855f08e2ba10805592ca90b40f4c64edd65cb9523da41cb295e21b6e7",
+      "value_exact": "1184",
+      "value_float": 1184.0,
+      "value_display": "1184",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.36,
+      "line_count": 31,
+      "source_kb": 4.59,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified both divisor sums with the Mathlib divisors simproc, then used the exact smaller member as the bound."
     },
     "b121-amicable-220-284": {
       "rel_dir": "am/b121-amicable-220-284",
@@ -22247,63 +22247,63 @@
     },
     "b121-amicable-2620-2924": {
       "rel_dir": "am/b121-amicable-2620-2924",
-      "sha256": "1a8b86ef3b9db83ea34b8f18d3312e69b358f2165e164be130a41f4302d6288d",
-      "value_exact": "2630",
-      "value_float": 2630.0,
-      "value_display": "2630",
+      "sha256": "ff048874bc8bac2c46eedeb0c182b56acaeb270a272a26af039fc1c749e78bc9",
+      "value_exact": "2620",
+      "value_float": 2620.0,
+      "value_display": "2620",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.36,
+      "line_count": 31,
+      "source_kb": 4.59,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified both divisor sums with the Mathlib divisors simproc, then used the exact smaller member as the bound."
     },
     "b121-amicable-5020-5564": {
       "rel_dir": "am/b121-amicable-5020-5564",
-      "sha256": "8698531aca470a5cbc3938896c846c50dbc9e45cdac1f0b4ff75fac7c03751a9",
-      "value_exact": "5030",
-      "value_float": 5030.0,
-      "value_display": "5030",
+      "sha256": "fc451fa0820ae4ccd4d151e124f01dea61d12d10dd96b3009c863594d425957a",
+      "value_exact": "5020",
+      "value_float": 5020.0,
+      "value_display": "5020",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.36,
+      "line_count": 31,
+      "source_kb": 4.59,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified both divisor sums with the Mathlib divisors simproc, then used the exact smaller member as the bound."
     },
     "b121-amicable-6232-6368": {
       "rel_dir": "am/b121-amicable-6232-6368",
-      "sha256": "2b19a66f33269d4e5cc52852cb5c1ba8e2ea06554ecb6405af2d0fc3d4e3f6da",
-      "value_exact": "6242",
-      "value_float": 6242.0,
-      "value_display": "6242",
+      "sha256": "b65d2179b53bc2ed430ef49622e6332f8eba211fed7b8fdd058e0f14732c8b2d",
+      "value_exact": "6232",
+      "value_float": 6232.0,
+      "value_display": "6232",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.36,
+      "line_count": 31,
+      "source_kb": 4.59,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified both divisor sums with the Mathlib divisors simproc, then used the exact smaller member as the bound."
     },
     "b121-perfect-number-28": {
       "rel_dir": "b1/b121-perfect-number-28",
