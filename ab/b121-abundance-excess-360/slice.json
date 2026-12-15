@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "448",
-  "value_display": "448",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "450",
+  "value_display": "450",
+  "notes": "Expanded Nat.divisors 360 with the existing Mathlib simproc and evaluated the exact divisor sum and excess 450. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "29843a0dd69f68a12ade77d5d4dd26b0864a941cdf517c0bdfaabc8d7781a4ae",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "325e86d5dce16df2c38137c417cef25af2adb357a5b5da60a56403c0a507228c",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 448.0
+  "value_float": 450.0
 }
