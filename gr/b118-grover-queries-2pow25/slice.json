@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "113763/25",
-  "value_display": "113763/25",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "113738/25",
+  "value_display": "4549.52",
+  "notes": "Certified the odd-power square root with the CrowdSharp √2 upper bracket and used the Mathlib π upper bracket.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b671cddc2b725bdf2dbb4bb273edf248bf9b999ecd5f8e7435e7e9c374217c63",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "ced34c75dc93e969e6bc185733c1d01d2ec54867dc33b8f4807310015e7ce935",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4550.52
+  "value_float": 4549.52
 }
