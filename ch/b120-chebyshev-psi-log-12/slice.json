@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "10179/1000",
-  "value_display": "10179/1000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "10229/1000",
+  "value_display": "10.229",
+  "notes": "Evaluated the finite least common multiple and certified the sharper lower bound using dyadic log decomposition.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1ba39cbb0a92c0aeab2662e1674f39177c4de746507f2b0e892f6609728bb9d9",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "52d0ab22ef5288e6385f191469554f16e8d7e70b0768092b3196fe35e8c11050",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 10.179
+  "value_float": 10.229
 }

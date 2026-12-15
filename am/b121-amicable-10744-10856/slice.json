@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "10754",
-  "value_display": "10754",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "10744",
+  "value_display": "10744",
+  "notes": "Verified both divisor sums with the Mathlib divisors simproc, then used the exact smaller member as the bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "6edf5d57ddadc1aae271407626a0c9c3356dcb9ccf5a14f3cc6512b583aeeaed",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "e5535573651c20f155b0727218a9499a766a59a8336ecd81c3f741313f73c222",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 10754.0
+  "value_float": 10744.0
 }
