@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T23:03:14Z",
-  "manifest_sha256": "6efdd8c651f59d7332c27cbcbd062cd4331837e541cc16e25592459f92629133",
+  "generated_at": "2026-12-15T23:06:04Z",
+  "manifest_sha256": "c1b434ba5510b8ec854b2e4e0db2263a0d7fa892d83bb30622e597478bb4c438",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -101166,24 +101166,24 @@
       "notes": "The exact count 2120572665910728000 and a checked integer-power comparison certify the sharper logarithmic lower bound."
     },
     "b205-balanced-trinomial-rate-n15": {
-      "rel_dir": "b2/b205-balanced-trinomial-rate-n15",
-      "sha256": "0fa797b68673db07bf6e62be324e7cfb9f22f1bd570c58ff7ae960dc5ca57d64",
-      "value_exact": "45/49",
-      "value_float": 0.9183673469387755,
-      "value_display": "0.91837 (45/49)",
+      "rel_dir": "ba/b205-balanced-trinomial-rate-n15",
+      "sha256": "fcfd3f6cf8e934222b447f92bfd239ee49281693b1cb3d91ff53411d19c3fece",
+      "value_exact": "215/234",
+      "value_float": 0.9188034188034188,
+      "value_display": "0.91880 (215/234)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.22,
+      "line_count": 54,
+      "source_kb": 5.76,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "A verified exact count of 53494979785374631680 gives the sharper logarithmic lower bound via integer powers."
     },
     "b205-balanced-trinomial-rate-n16": {
       "rel_dir": "b2/b205-balanced-trinomial-rate-n16",
@@ -199947,23 +199947,23 @@
     },
     "b35-euler-inv-zeta2-one-line-lower": {
       "rel_dir": "eu/b35-euler-inv-zeta2-one-line-lower",
-      "sha256": "9d021857027d40085ba462bc4ae0b39c319f2868c0d15e0c48e35a0e3464e127",
-      "value_exact": "151981775463506657/250000000000000000",
+      "sha256": "62bf455dd6063ee1f45222b958e8de4e62d6207c25dadcf29456118bd87fae1a",
+      "value_exact": "1519817754635066571651/2500000000000000000000",
       "value_float": 0.6079271018540267,
-      "value_display": "0.60793",
+      "value_display": "0.6079271018540266286604",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 81,
-      "source_kb": 7.33,
+      "line_count": 82,
+      "source_kb": 7.38,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Uses the finite Euler product for ζ(2), its value π²/6, and Mathlib's twenty-place upper bound on π to obtain a rational lower bound within 10⁻¹⁸ of 6/π²."
+      "notes": "The certified 20-decimal upper enclosure of pi in Mathlib improves the exact rational lower bound for the reciprocal Euler product."
     },
     "b35-euler-zeta2-one-line-upper-1645": {
       "rel_dir": "eu/b35-euler-zeta2-one-line-upper-1645",
@@ -210906,24 +210906,24 @@
       "notes": "The exact floor over increasing odd prime triples, with the coordinatewise monotone reciprocal expression minimized at (3,5,7)."
     },
     "b36-gl3-phragmen-lindelof-convexity-half-upper": {
-      "rel_dir": "b3/b36-gl3-phragmen-lindelof-convexity-half-upper",
-      "sha256": "b8bb4ce39434c606e112ef9c5c1faa5a73ded0c15ab6b2f4d84f1e692f4eecfe",
-      "value_exact": "19/25",
-      "value_float": 0.76,
-      "value_display": "0.76 (19/25)",
+      "rel_dir": "gl/b36-gl3-phragmen-lindelof-convexity-half-upper",
+      "sha256": "da21a1290048db3f0fb50867a9904f977a355abab3a092226d62075fa5f42488",
+      "value_exact": "3/4",
+      "value_float": 0.75,
+      "value_display": "0.75",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.77,
+      "line_count": 29,
+      "source_kb": 4.41,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "The affine function 3(1-sigma)/2 reaches its maximum exactly at sigma = 1/2."
     },
     "b36-goldbach-comet-min-pairs-even-200-to-1000": {
       "rel_dir": "b3/b36-goldbach-comet-min-pairs-even-200-to-1000",
