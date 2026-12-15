@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T02:43:20Z",
-  "manifest_sha256": "b22d71ff94e61afe8e45292704e246397ff136ddbb40a519558333cbff26963f",
+  "generated_at": "2026-12-15T02:44:10Z",
+  "manifest_sha256": "adb478dd728b6aaf14e7910fa9bf6414e20f33449ea886fd50489bf9e79b3723",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -8386,24 +8386,24 @@
       "notes": "Evaluated the locked Zarankiewicz formula for K_{7,7} exactly as 81 via kernel reduction. Lean 4.36.0 at trust zero."
     },
     "b107-zarankiewicz-cr-k8-8": {
-      "rel_dir": "b1/b107-zarankiewicz-cr-k8-8",
-      "sha256": "5c46c8e465f7ff4610b4c4de992bbcbbd30faff5d60d6ba0830af0bb5e0e5f46",
-      "value_exact": "145",
-      "value_float": 145.0,
-      "value_display": "145",
+      "rel_dir": "za/b107-zarankiewicz-cr-k8-8",
+      "sha256": "7d711135ddae2ad83c3fbdbe2b2d1b9958bcdd9bc8a3522301fabb20b2e907fc",
+      "value_exact": "144",
+      "value_float": 144.0,
+      "value_display": "144",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 43,
-      "source_kb": 5.27,
+      "line_count": 32,
+      "source_kb": 4.46,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Zarankiewicz formula for K_{8,8} exactly as 144 via kernel reduction. Lean 4.36.0 at trust zero."
     },
     "b108-det-vs-cert-c10": {
       "rel_dir": "b1/b108-det-vs-cert-c10",
