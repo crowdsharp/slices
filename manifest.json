@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:59:57Z",
-  "manifest_sha256": "c28706f27aa00a5ff1ae711ea569613f66b0c3b9ccf64ad694b6d1339e2e5838",
+  "generated_at": "2026-12-15T21:05:15Z",
+  "manifest_sha256": "14b3cda98e990649305ef7cc894bdbab2411853809f9d2feb17cc4f9b0592701",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -310586,24 +310586,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b99-mm-bini-12x12-1000": {
-      "rel_dir": "b9/b99-mm-bini-12x12-1000",
-      "sha256": "0a4f569759913aa153d6f2f4b1c20ce1c852a6ed60c06d74b4ea1fcef6bc6eb7",
-      "value_exact": "283/100",
-      "value_float": 2.83,
-      "value_display": "2.83 (283/100)",
+      "rel_dir": "mm/b99-mm-bini-12x12-1000",
+      "sha256": "4cdbfaf0bf832618130a1948c1f40b27999871d3e3d8631718ac4ce845921306",
+      "value_exact": "139/50",
+      "value_float": 2.78,
+      "value_display": "2.78",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 69,
-      "source_kb": 7.02,
+      "line_count": 46,
+      "source_kb": 5.62,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the sharper logarithm ratio using dyadic decompositions and rational bounds on the numerator and denominator."
     },
     "b99-mm-fawzi-alphatensor-4x4-47": {
       "rel_dir": "b9/b99-mm-fawzi-alphatensor-4x4-47",
