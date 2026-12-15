@@ -12,13 +12,6 @@ import Mathlib.Tactic.Linarith.Frontend
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/pa/b45-paley-legendre-character-pv-ratio-p97/ (exclude .lake/) -/
-
-
 namespace SharpBounds
 
 /-- Normalized Legendre Character Pólya–Vinogradov Peak max_{3≤p≤97 Prime, N<p} |∑_{n=1}^N (n/p)| / (√p log p) ≤ C (`max_{3 <= p <= 97 prime, 1 <= N < p} |sum_{n=1}^N legendre(n, p)| / (sqrt(p) * log p) <= C  (1 -> sharp 1/(sqrt(3) log 3))`). -/
@@ -75,23 +68,25 @@ private theorem pvCheck_spec (p k : ℕ) (h : pvCheck p k = true) :
       exact of_decide_eq_true h.2
     · exact ih h.1 _ (Nat.le_of_lt_succ ht)
 
-private def pvSqrt (p : ℕ) : ℕ := Nat.sqrt (1000000*p)
+private def pvSqrt (p : ℕ) : ℕ := Nat.sqrt (1000000000000000000000000000000000000*p)
 
 private def pvLog (p : ℕ) : ℕ :=
-  if p = 3 then 10986 else if p = 7 then 17900 else 6900 * Nat.log 2 p
+  if p = 3 then 1098612288668109691 else if p = 7 then 1790000000000000000 else 690000000000000000 * Nat.log 2 p
 
-private theorem pvSqrt_le (p : ℕ) : (pvSqrt p : ℝ)/1000 ≤ Real.sqrt (p : ℝ) := by
-  have h : (pvSqrt p)^2 ≤ 1000000*p := Nat.sqrt_le' _
-  have hr : ((pvSqrt p : ℝ))^2 ≤ 1000000*(p:ℝ) := by exact_mod_cast h
+private theorem pvSqrt_le (p : ℕ) : (pvSqrt p : ℝ)/1000000000000000000 ≤ Real.sqrt (p : ℝ) := by
+  have h : (pvSqrt p)^2 ≤ 1000000000000000000000000000000000000*p := Nat.sqrt_le' _
+  have hr : ((pvSqrt p : ℝ))^2 ≤ 1000000000000000000000000000000000000*(p:ℝ) := by exact_mod_cast h
   apply Real.le_sqrt_of_sq_le
   linarith
 
-private theorem pvLog_le (p : ℕ) (hp : 3 ≤ p) : (pvLog p : ℝ)/10000 ≤ Real.log (p:ℝ) := by
+private theorem pvLog_le (p : ℕ) (hp : 3 ≤ p) : (pvLog p : ℝ)/1000000000000000000 ≤ Real.log (p:ℝ) := by
   have hp' : p ≠ 0 := by omega
   by_cases h3 : p = 3
   · subst p
     norm_num [pvLog]
-    linarith [Real.log_three_gt_d9]
+    have h₃ := Real.sum_range_le_log_div (x := 1/2) (by norm_num) (by norm_num) 34
+    norm_num [Finset.sum_range_succ] at h₃
+    linarith only [h₃]
   by_cases h7 : p = 7
   · subst p
     norm_num [pvLog]
@@ -107,10 +102,10 @@ private theorem pvLog_le (p : ℕ) (hp : 3 ≤ p) : (pvLog p : ℝ)/10000 ≤ Re
 
 set_option maxRecDepth 4096
 
-theorem target_bound : target_pred (263/500) := by
+theorem target_bound : target_pred (525526862519962/1000000000000000) := by
   intro p hp hpprime N hN
   obtain ⟨hp₁,hp₂⟩ := Finset.mem_Icc.mp hp
-  have hcheck : pvCheck p (p-1) = true ∧ pvPeak p * 10000000000 ≤ 526 * pvSqrt p * pvLog p := by
+  have hcheck : pvCheck p (p-1) = true ∧ pvPeak p * 1000000000000000000000000000000000000000000000000000 ≤ 525526862519962 * pvSqrt p * pvLog p := by
     interval_cases p <;> norm_num at hpprime
     all_goals exact ⟨rfl, by norm_num [pvPeak, pvSqrt, pvLog]⟩
   have hPrefix (k : ℕ) :
@@ -129,9 +124,9 @@ theorem target_bound : target_pred (263/500) := by
   have hlog : 0 < Real.log (p : ℝ) := Real.log_pos (by exact_mod_cast (show 1 < p by omega))
   have hs : 0 < Real.sqrt (p : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast (show 0 < p by omega))
   apply (div_le_iff₀ (mul_pos hs hlog)).2
-  have hscaled : (pvPeak p : ℝ) * 10000000000 ≤ 526 * (pvSqrt p : ℝ) * (pvLog p : ℝ) := by
+  have hscaled : (pvPeak p : ℝ) * 1000000000000000000000000000000000000000000000000000 ≤ 525526862519962 * (pvSqrt p : ℝ) * (pvLog p : ℝ) := by
     exact_mod_cast hcheck.2
-  have hrat : (pvPeak p : ℝ) ≤ (263/500:ℝ) * ((pvSqrt p : ℝ)/1000 * ((pvLog p : ℝ)/10000)) := by
+  have hrat : (pvPeak p : ℝ) ≤ (525526862519962/1000000000000000:ℝ) * ((pvSqrt p : ℝ)/1000000000000000000 * ((pvLog p : ℝ)/1000000000000000000)) := by
     nlinarith only [hscaled]
   exact (Nat.cast_le.mpr hn).trans (hrat.trans (mul_le_mul_of_nonneg_left
     (mul_le_mul (pvSqrt_le p) (pvLog_le p hp₁) (div_nonneg (Nat.cast_nonneg _) (by norm_num)) hs.le)

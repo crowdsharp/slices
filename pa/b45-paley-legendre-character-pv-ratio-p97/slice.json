@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "263/500",
-  "value_display": "0.526 (263/500)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "262763431259981/500000000000000",
+  "value_display": "0.525526862519962",
+  "notes": "Replays the exact Legendre-prefix maxima for all primes through 97 and tightens the square-root and logarithm brackets at the extremal prime p=3.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5fa0f8874bdd45832fd9788d1738e868a935957423d8e939226654d8a395b0c5",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "f53a3aa74b52d3eb93ba64c48a2b97701c14c1f658bb690ca985b67b39ef6914",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.526
+  "value_float": 0.525526862519962
 }

@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "597082352885307/1000000000000000",
-  "value_display": "0.59708",
-  "notes": "The locked harmonic-minus-log expression decreases from N=25, where exact harmonic arithmetic and a log-series bound certify the result.",
+  "value_exact": "14927058822132653/25000000000000000",
+  "value_display": "0.597082352885306120",
+  "notes": "Monotonicity reduces the locked cutoff N >= 25 to H_25 - log 25. Longer rational atanh sums give a sharper upper bracket.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c3904a39878b7528e066a3e8ee17ccba478bac13087e56becac7d61888492742",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "a3638304f597652f365e27e32feaeac68dc6716bb2c7bf954524a5bb9f7a3775",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.597082352885307
+  "value_float": 0.5970823528853061
 }

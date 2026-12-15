@@ -193,20 +193,21 @@ private theorem reciprocal_square_window {Y M : ℕ} (hY : 0 < Y) :
   · rw [Finset.Icc_eq_empty (by omega : ¬Y + 1 ≤ M), Finset.sum_empty]
     positivity
 
+set_option maxRecDepth 8192 in
 private theorem reciprocal_square_coprime_thirty (M : ℕ) :
-    ∑ d ∈ (Finset.Icc 3001 M).filter (Nat.Coprime 30), (1 : ℝ) / (d : ℝ)^2 ≤
-      8 / (900 * 99) := by
-  let D := (Finset.Icc 3001 M).filter (Nat.Coprime 30)
+    ∑ d ∈ (Finset.Icc 5401 M).filter (Nat.Coprime 30), (1 : ℝ) / (d : ℝ)^2 ≤
+      8 / (900 * 179) := by
+  let D := (Finset.Icc 5401 M).filter (Nat.Coprime 30)
   let R := (Finset.range 30).filter (Nat.Coprime 30)
   let f (d : ℕ) : ℕ × ℕ := (d / 30, d % 30)
   let w (a : ℕ × ℕ) : ℝ := (1 / (a.1 : ℝ)^2) / 900
   have hR : R.card = 8 := by decide
-  have hsub : D.image f ⊆ (Finset.Icc 100 M) ×ˢ R := by
+  have hsub : D.image f ⊆ (Finset.Icc 180 M) ×ˢ R := by
     intro a ha
     obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp ha
     obtain ⟨hd', hcop⟩ := Finset.mem_filter.mp hd
     obtain ⟨hdlo, hdhi⟩ := Finset.mem_Icc.mp hd'
-    change (d / 30, d % 30) ∈ (Finset.Icc 100 M) ×ˢ R
+    change (d / 30, d % 30) ∈ (Finset.Icc 180 M) ×ˢ R
     refine Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩,
       Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩⟩
     change Nat.Coprime 30 (d % 30)
@@ -234,18 +235,18 @@ private theorem reciprocal_square_coprime_thirty (M : ℕ) :
       nlinarith only [sq_nonneg ((d : ℝ) - 30 * ((d / 30 : ℕ) : ℝ)),
         mul_nonneg hq.le (sub_nonneg.mpr hle)]
     _ = ∑ a ∈ D.image f, w a := (Finset.sum_image hinj).symm
-    _ ≤ ∑ a ∈ (Finset.Icc 100 M) ×ˢ R, w a :=
+    _ ≤ ∑ a ∈ (Finset.Icc 180 M) ×ˢ R, w a :=
       Finset.sum_le_sum_of_subset_of_nonneg hsub (fun a _ _ => by dsimp [w]; positivity)
-    _ = (8 / 900) * ∑ k ∈ Finset.Icc 100 M, (1 : ℝ) / (k : ℝ)^2 := by
+    _ = (8 / 900) * ∑ k ∈ Finset.Icc 180 M, (1 : ℝ) / (k : ℝ)^2 := by
       rw [Finset.sum_product, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro k _
       simp only [w, Finset.sum_const, nsmul_eq_mul, hR, Nat.cast_ofNat]
       ring
     _ ≤ _ := by
-      have htail := reciprocal_square_window (M := M) (Y := 99) (by decide)
+      have htail := reciprocal_square_window (M := M) (Y := 179) (by decide)
       calc
-        _ ≤ (8 / 900 : ℝ) * (1 / (99 : ℝ)) := by
+        _ ≤ (8 / 900 : ℝ) * (1 / (179 : ℝ)) := by
           exact mul_le_mul_of_nonneg_left htail (by norm_num)
         _ = _ := by norm_num
 
@@ -254,11 +255,11 @@ def badMultipliers (P M : ℕ) : Finset ℕ :=
 
 /-- Uniform Markov bound for the exceptional rough multipliers. -/
 theorem bad_multipliers_upper (P M : ℕ) (h30 : 30 ∣ P)
-    (hcover : ∀ d : ℕ, 2 ≤ d → d ≤ 3000 → ¬ Nat.Coprime P d) :
-    ((badMultipliers P M).card : ℝ) ≤ (144 * 8 / (900 * 99) : ℝ) * (M : ℝ) := by
+    (hcover : ∀ d : ℕ, 2 ≤ d → d ≤ 5400 → ¬ Nat.Coprime P d) :
+    ((badMultipliers P M).card : ℝ) ≤ (144 * 8 / (900 * 179) : ℝ) * (M : ℝ) := by
   classical
   let B := badMultipliers P M
-  let D := (Finset.Icc 3001 M).filter (Nat.Coprime 30)
+  let D := (Finset.Icc 5401 M).filter (Nat.Coprime 30)
   have hweight : ((B.card : ℝ) / 144) ≤
       ∑ m ∈ B, ∑ d ∈ D, if d ∣ m then (1 : ℝ) / (d : ℝ) else 0 := by
     rw [show (B.card : ℝ) / 144 = ∑ _ ∈ B, (1 : ℝ) / 144 by simp [div_eq_mul_inv]]
@@ -267,13 +268,13 @@ theorem bad_multipliers_upper (P M : ℕ) (h30 : 30 ∣ P)
     obtain ⟨hn, hcop, hbad⟩ := Finset.mem_filter.mp hn
     have hfull :
         (∑ d ∈ D, if d ∣ n then (1 : ℝ) / (d : ℝ) else 0) =
-          ∑ d ∈ Finset.Icc 3001 M, if d ∣ n then (1 : ℝ) / (d : ℝ) else 0 := by
+          ∑ d ∈ Finset.Icc 5401 M, if d ∣ n then (1 : ℝ) / (d : ℝ) else 0 := by
       apply Finset.sum_subset (Finset.filter_subset _ _)
       intro d hd hdnot
       have hnd : ¬d ∣ n := fun hdvd => hdnot (Finset.mem_filter.mpr
         ⟨hd, (hcop.coprime_dvd_right hdvd).coprime_dvd_left h30⟩)
       simp only [ite_eq_right hnd]
-    rw [hfull, ← sum_large_divisors_eq (by decide : 1 ≤ 3000) hcover hn hcop]
+    rw [hfull, ← sum_large_divisors_eq (by decide : 1 ≤ 5400) hcover hn hcop]
     have hn0 : (0 : ℝ) < n := by exact_mod_cast ((Finset.mem_Icc.mp hn).1)
     apply (div_le_div_iff₀ (by norm_num : (0 : ℝ) < 144) hn0).2
     have hc : (n : ℝ) ≤ 144 * ((divisorSum n - n : ℕ) : ℝ) := by exact_mod_cast hbad
@@ -281,7 +282,7 @@ theorem bad_multipliers_upper (P M : ℕ) (h30 : 30 ∣ P)
   have hM : 0 ≤ (M : ℝ) := Nat.cast_nonneg _
   have htotal :
       (∑ m ∈ B, ∑ d ∈ D, if d ∣ m then (1 : ℝ) / (d : ℝ) else 0)
-        ≤ (M : ℝ) * (8 / (900 * 99)) := by
+        ≤ (M : ℝ) * (8 / (900 * 179)) := by
     rw [Finset.sum_comm]
     calc
       _ ≤ ∑ d ∈ D, (M : ℝ) * (1 / (d : ℝ)^2) := by
@@ -309,7 +310,7 @@ theorem bad_multipliers_upper (P M : ℕ) (h30 : 30 ∣ P)
         exact mul_le_mul_of_nonneg_left (reciprocal_square_coprime_thirty M) hM
   change (B.card : ℝ) ≤ _
   calc
-    _ ≤ ((M : ℝ) * (8 / (900 * 99))) * 144 :=
+    _ ≤ ((M : ℝ) * (8 / (900 * 179))) * 144 :=
       (div_le_iff₀ (by norm_num : (0 : ℝ) < 144)).mp (hweight.trans htotal)
     _ = _ := by ring
 
@@ -357,18 +358,18 @@ private theorem rough_period_lower (P M : ℕ) (hP : 1 < P) :
 /-- The density argument separated from the finite totient calculation for the
 chosen roughness modulus. -/
 theorem weird_density_from_rough_modulus (P : ℕ) (hP : 1 < P)
-    (h70 : 70 ∣ P) (h30 : 30 ∣ P) (hphi : (3 / 50 : ℝ) * (P : ℝ) ≤ (P.totient : ℝ))
-    (hcover : ∀ d : ℕ, 2 ≤ d → d ≤ 3000 → ¬ Nat.Coprime P d) :
+    (h70 : 70 ∣ P) (h30 : 30 ∣ P) (hphi : (6527 / 100000 : ℝ) * (P : ℝ) ≤ (P.totient : ℝ))
+    (hcover : ∀ d : ℕ, 2 ≤ d → d ≤ 5400 → ¬ Nat.Coprime P d) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-      (67 / 100000 : ℝ) ≤
+      (83 / 100000 : ℝ) ≤
         (((Finset.Icc 1 N).filter (fun n => IsWeird n)).card : ℝ) / (N : ℝ) := by
   classical
-  refine ⟨1000000 * P, ?_⟩
+  refine ⟨100000000 * P, ?_⟩
   intro N hN
   let M := N / 70
   let G := (rough P M).filter (fun m => 144 * (divisorSum m - m) < m)
   have hPP : (0 : ℝ) < P := by exact_mod_cast (show 0 < P by omega)
-  have hNP : (1000000 : ℝ) * (P : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+  have hNP : (100000000 : ℝ) * (P : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
   have hN0 : (0 : ℝ) < N := by linarith
   have hR := rough_period_lower P M hP
   have hR' : ((M / P : ℕ) : ℝ) * (P.totient : ℝ) ≤ ((rough P M).card : ℝ) := by
@@ -378,7 +379,7 @@ theorem weird_density_from_rough_modulus (P : ℕ) (hP : 1 < P)
     have heq := Nat.mod_add_div M P
     have hn : M ≤ (M / P) * P + P := by rw [Nat.mul_comm]; omega
     exact_mod_cast hn
-  have hrough : (3 / 50 : ℝ) * (M : ℝ) - P ≤ ((rough P M).card : ℝ) := by
+  have hrough : (6527 / 100000 : ℝ) * (M : ℝ) - P ≤ ((rough P M).card : ℝ) := by
     have hphim := mul_le_mul_of_nonneg_left hphi (Nat.cast_nonneg (M / P))
     have hMP' := mul_le_mul_of_nonneg_left hMP (by norm_num : (0 : ℝ) ≤ 3/50)
     linarith only [hR', hphim, hMP', hPP]
@@ -394,7 +395,7 @@ theorem weird_density_from_rough_modulus (P : ℕ) (hP : 1 < P)
   have hcast : (G.card : ℝ) + ((badMultipliers P M).card : ℝ) = ((rough P M).card : ℝ) := by
     exact_mod_cast hcard
   have hbad := bad_multipliers_upper P M h30 hcover
-  have hG : (233 / 4950 : ℝ) * (M : ℝ) - (P : ℝ) ≤ (G.card : ℝ) := by
+  have hG : (58119 / 1000000 : ℝ) * (M : ℝ) - (P : ℝ) ≤ (G.card : ℝ) := by
     linarith only [hrough, hcast, hbad]
   have hcount :
       G.card ≤ ((Finset.Icc 1 N).filter fun n => IsWeird n).card := by
@@ -433,52 +434,52 @@ end WeirdRoughMultiples
 
 namespace WeirdRoughMultiples
 
-private def smallPrimes : List ℕ := [2, 3, 5, 7, 11, 13]
+private def smallPrimes : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73]
 
 private def candidateList : List ℕ :=
-  (List.range 3001).filter
-    (fun d => Nat.ble 2 d && (smallPrimes.contains d || (d.gcd 30030 == 1)))
+  (List.range 5401).filter
+    (fun d => Nat.ble 2 d && (smallPrimes.contains d || (d.gcd 40729680599249024150621323470 == 1)))
 
 private theorem candidate_mem (d : ℕ) :
-    d ∈ candidateList ↔ d < 3001 ∧ 2 ≤ d ∧ (d ∈ smallPrimes ∨ Nat.Coprime d 30030) := by
+    d ∈ candidateList ↔ d < 5401 ∧ 2 ≤ d ∧ (d ∈ smallPrimes ∨ Nat.Coprime d 40729680599249024150621323470) := by
   simp [candidateList, Nat.Coprime]
 
 private theorem candidate_nodup : candidateList.Nodup :=
   List.Nodup.filter _ List.nodup_range
 
 private theorem prime_factors_subset_candidates :
-    (Nat.factorial 3000).primeFactors ⊆ candidateList.toFinset := by
+    (Nat.factorial 5400).primeFactors ⊆ candidateList.toFinset := by
   intro d hd
   have hp := Nat.prime_of_mem_primeFactors hd
   have hle := hp.dvd_factorial.mp (Nat.dvd_of_mem_primeFactors hd)
   rw [List.mem_toFinset, candidate_mem]
   refine ⟨by omega, hp.two_le, ?_⟩
-  by_cases h : d ∣ 30030
+  by_cases h : d ∣ 40729680599249024150621323470
   · left
-    have hm : d ∈ (30030 : ℕ).primeFactors := Nat.mem_primeFactors.mpr ⟨hp, h, by decide⟩
-    have hprod : (∏ p ∈ smallPrimes.toFinset, p) = 30030 := by decide
+    have hm : d ∈ (40729680599249024150621323470 : ℕ).primeFactors := Nat.mem_primeFactors.mpr ⟨hp, h, by decide⟩
+    have hprod : (∏ p ∈ smallPrimes.toFinset, p) = 40729680599249024150621323470 := by decide
     rw [← hprod, Nat.primeFactors_prod] at hm
     · exact List.mem_toFinset.mp hm
     · intro p hp
       have hmem := List.mem_toFinset.mp hp
       simp only [smallPrimes, List.mem_cons, List.not_mem_nil, or_false] at hmem
-      rcases hmem with h | h | h | h | h | h <;> subst p <;> decide
+      rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
   · exact Or.inr (hp.coprime_iff_not_dvd.mpr h)
 
 set_option maxRecDepth 50000 in
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 3200000 in
 private theorem candidate_product_certificate :
-    3 * candidateList.prod ≤ 50 * (candidateList.map fun d => d - 1).prod := by
+    6527 * candidateList.prod ≤ 100000 * (candidateList.map fun d => d - 1).prod := by
   decide +kernel
 
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 1200000 in
 private theorem candidate_product_lower :
-    (3 / 50 : ℚ) ≤ ∏ d ∈ candidateList.toFinset, (1 - (d : ℚ)⁻¹) := by
+    (6527 / 100000 : ℚ) ≤ ∏ d ∈ candidateList.toFinset, (1 - (d : ℚ)⁻¹) := by
   have hN :
-      3 * (∏ d ∈ candidateList.toFinset, d) ≤ 50 * (∏ d ∈ candidateList.toFinset, (d - 1)) := by
+      6527 * (∏ d ∈ candidateList.toFinset, d) ≤ 100000 * (∏ d ∈ candidateList.toFinset, (d - 1)) := by
     rw [List.prod_toFinset _ candidate_nodup, List.prod_toFinset _ candidate_nodup]
-    change 3 * (List.map id candidateList).prod ≤ 50 * (candidateList.map fun d => d - 1).prod
+    change 6527 * (List.map id candidateList).prod ≤ 100000 * (candidateList.map fun d => d - 1).prod
     rw [List.map_id]
     exact candidate_product_certificate
   have hprod :
@@ -498,19 +499,19 @@ private theorem candidate_product_lower :
     intro d hd
     exact_mod_cast (show 0 < d by have := ((candidate_mem d).mp (List.mem_toFinset.mp hd)).2.1; omega)
   apply (le_div_iff₀ hpos).2
-  have hR : (3 : ℚ) * (∏ d ∈ candidateList.toFinset, (d : ℚ)) ≤
-      50 * (∏ d ∈ candidateList.toFinset, ((d - 1 : ℕ) : ℚ)) := by
+  have hR : (6527 : ℚ) * (∏ d ∈ candidateList.toFinset, (d : ℚ)) ≤
+      100000 * (∏ d ∈ candidateList.toFinset, ((d - 1 : ℕ) : ℚ)) := by
     have hcast :
-        ((3 * (∏ d ∈ candidateList.toFinset, d) : ℕ) : ℚ) ≤
-        ((50 * (∏ d ∈ candidateList.toFinset, (d - 1)) : ℕ) : ℚ) := Nat.cast_le.mpr hN
+        ((6527 * (∏ d ∈ candidateList.toFinset, d) : ℕ) : ℚ) ≤
+        ((100000 * (∏ d ∈ candidateList.toFinset, (d - 1)) : ℕ) : ℚ) := Nat.cast_le.mpr hN
     simpa only [Nat.cast_mul, Nat.cast_prod, Nat.cast_ofNat] using hcast
   linarith only [hR]
 
 theorem factorial_totient_lower :
-    (3 / 50 : ℝ) * (Nat.factorial 3000 : ℝ) ≤ ((Nat.factorial 3000).totient : ℝ) := by
-  let P := Nat.factorial 3000
+    (6527 / 100000 : ℝ) * (Nat.factorial 5400 : ℝ) ≤ ((Nat.factorial 5400).totient : ℝ) := by
+  let P := Nat.factorial 5400
   have hcore :
-      (3 / 50 : ℚ) ≤ ∏ d ∈ P.primeFactors, (1 - (d : ℚ)⁻¹) := by
+      (6527 / 100000 : ℚ) ≤ ∏ d ∈ P.primeFactors, (1 - (d : ℚ)⁻¹) := by
     apply candidate_product_lower.trans
     apply Finset.prod_le_prod_of_subset_of_le_one₀ prime_factors_subset_candidates
     · intro d hd
@@ -521,8 +522,8 @@ theorem factorial_totient_lower :
       exact sub_le_self _ (by positivity)
   have hb := (mul_le_mul_of_nonneg_left hcore (Nat.cast_nonneg P : (0 : ℚ) ≤ P)).trans_eq
     (Nat.totient_eq_mul_prod_factors P).symm
-  have hc : (P : ℝ) * (3 / 50 : ℝ) ≤ (P.totient : ℝ) := by
-    have hcast : (((P : ℚ) * (3 / 50 : ℚ)) : ℝ) ≤ ((P.totient : ℚ) : ℝ) :=
+  have hc : (P : ℝ) * (6527 / 100000 : ℝ) ≤ (P.totient : ℝ) := by
+    have hcast : (((P : ℚ) * (6527 / 100000 : ℚ)) : ℝ) ≤ ((P.totient : ℚ) : ℝ) :=
       Rat.cast_le.mpr hb
     simpa only [Rat.cast_mul, Rat.cast_div, Rat.cast_natCast, Rat.cast_ofNat] using hcast
   simpa only [mul_comm (P : ℝ)] using hc
@@ -545,16 +546,16 @@ def B22WeirdNumberDensityLowerBound (c : ℝ) : Prop :=
     c - ε ≤ (((Finset.Icc 1 N).filter (fun n => isWeird n)).card : ℝ) / (N : ℝ)
 
 
-theorem target_bound : B22WeirdNumberDensityLowerBound (67 / 100000) := by
+theorem target_bound : B22WeirdNumberDensityLowerBound (83 / 100000) := by
   unfold B22WeirdNumberDensityLowerBound
   dsimp only
-  let P := Nat.factorial 3000
+  let P := Nat.factorial 5400
   have hP0 : 0 < P := Nat.factorial_pos _
   have hP : 1 < P :=
-    Nat.le_of_dvd hP0 (Nat.dvd_factorial (by decide : 0 < 2) (by decide : 2 ≤ 3000))
+    Nat.le_of_dvd hP0 (Nat.dvd_factorial (by decide : 0 < 2) (by decide : 2 ≤ 5400))
   have h70 : 70 ∣ P := Nat.dvd_factorial (by decide) (by decide)
   have h30 : 30 ∣ P := Nat.dvd_factorial (by decide) (by decide)
-  have hcover (d : ℕ) (hd2 : 2 ≤ d) (hd : d ≤ 3000) : ¬Nat.Coprime P d := by
+  have hcover (d : ℕ) (hd2 : 2 ≤ d) (hd : d ≤ 5400) : ¬Nat.Coprime P d := by
     intro hc
     have hdP : d ∣ P := Nat.dvd_factorial (by omega : 0 < d) hd
     rw [Nat.Coprime, Nat.gcd_eq_right hdP] at hc
@@ -564,7 +565,7 @@ theorem target_bound : B22WeirdNumberDensityLowerBound (67 / 100000) := by
       WeirdRoughMultiples.factorial_totient_lower hcover
   intro ε hε
   refine ⟨N₀, fun N hN => ?_⟩
-  have hbound := (sub_le_self (67 / 100000 : ℝ) hε.le).trans (hN₀ N hN)
+  have hbound := (sub_le_self (83 / 100000 : ℝ) hε.le).trans (hN₀ N hN)
   convert hbound using 1
   apply congrArg (fun T : Finset ℕ => (T.card : ℝ) / (N : ℝ))
   ext n
@@ -574,7 +575,7 @@ theorem target_bound : B22WeirdNumberDensityLowerBound (67 / 100000) := by
       ∀ S ⊆ x.properDivisors, (∑ d ∈ S, d) ≠ x)
     (fun _ => Classical.propDecidable _) (Finset.Icc 1 N) n).symm
 
-set_option pp.fullNames true in
-#print axioms target_bound
-
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
