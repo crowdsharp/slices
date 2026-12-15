@@ -1,16 +1,16 @@
 {
   "slug": "mod-lebesgue-diameter-cover-dag-sub084-origin-anchored-lebesgue-cover-gate",
   "item_kind": "module",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
   "value_exact": "8 LOC",
   "value_display": "8 LOC (v4.36.0)",
-  "notes": "A universal finite-configuration cover also covers the origin-anchored inputs, giving the exact revised lower-bound gate with reflections.",
+  "notes": "Solved the exact gate by restricting the universal covering hypothesis to origin-anchored configurations.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bb8b889ee9e865f358c6012dac4f1caf7c71523fffdea3062a2bfce371f7a0f7",
-  "recorded_date": "2026-12-14",
+  "proof_sha256": "47a3c90d95b48f4e25a2be747af7fc9f1f5daf989d991228e907ae4788645fbb",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper"
 }
