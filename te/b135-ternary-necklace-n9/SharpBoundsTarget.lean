@@ -1,25 +1,8 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Nat.Totient
-public import Mathlib.NumberTheory.Divisors
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Simproc.Divisors
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/te/b135-ternary-necklace-n9/ (exclude .lake/) -/
-
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Simproc.Divisors
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace SharpBounds
 
@@ -27,12 +10,13 @@ namespace SharpBounds
 noncomputable def target_pred (C : ℝ) : Prop :=
   C ≤ (((∑ d ∈ Nat.divisors 9, Nat.totient d * 3 ^ (9 / d)) / 9 : ℕ) : ℝ)
 
-theorem target_bound : target_pred (2194) := by
-  have h1 : Nat.totient 1 = 1 := by rfl
-  have h3 : Nat.totient 3 = 2 := by rfl
-  have h9 : Nat.totient 9 = 6 := by rfl
-  simp only [target_pred, Nat.divisors_ofNat] <;>
-    norm_num [h1, h3, h9, Finset.sum_insert, Finset.sum_singleton, Finset.mem_insert, Finset.mem_singleton]
+theorem target_bound : target_pred (2195) := by
+  have h1 : Nat.totient 1 = 1 := rfl
+  have h3 : Nat.totient 3 = 2 := rfl
+  have h9 : Nat.totient 9 = 6 := rfl
+  simp only [target_pred, Nat.divisors_ofNat]
+  norm_num [h1, h3, h9, Finset.sum_insert, Finset.sum_singleton, Finset.mem_insert,
+    Finset.mem_singleton]
 
 end SharpBounds
 
