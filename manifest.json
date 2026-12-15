@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T03:18:14Z",
-  "manifest_sha256": "dd37d4d39762a80df4b72626fdd4d6e1d21537cc6ca08dd0fd181634a3d7cc03",
-  "slice_count": 24253,
+  "generated_at": "2026-12-15T11:09:08Z",
+  "manifest_sha256": "dd5dfbd72335ac34e4f4ea78c012fe5b1d5cf1e5cff8c1a704e21ea947003718",
+  "slice_count": 24257,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -35966,24 +35966,24 @@
       "notes": "Computed the exact ternary necklace divisor sum for length 7, with kernel-checked totient evaluations, giving 315. Lean 4.36.0 at trust zero."
     },
     "b135-ternary-necklace-n8": {
-      "rel_dir": "b1/b135-ternary-necklace-n8",
-      "sha256": "05294e7d3cf9363ad723288d2a3e9cd6ef15ca7fc861172b47653dcbfcfc4fc4",
-      "value_exact": "833",
-      "value_float": 833.0,
-      "value_display": "833",
+      "rel_dir": "te/b135-ternary-necklace-n8",
+      "sha256": "14311b51afac87534890baf65e3cb0a75f53f965747426c70b2af469a2356cc2",
+      "value_exact": "834",
+      "value_float": 834.0,
+      "value_display": "834",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 53,
-      "source_kb": 5.68,
+      "line_count": 38,
+      "source_kb": 4.76,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the exact ternary necklace divisor sum for length 8, with kernel-checked totient evaluations, giving 834. Lean 4.36.0 at trust zero."
     },
     "b135-ternary-necklace-n9": {
       "rel_dir": "b1/b135-ternary-necklace-n9",
@@ -485064,6 +485064,86 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "The exact ternary hyperbola split and paired harmonic endpoint corrections prove the stronger O(x^(2/3)) estimate, then imply the frozen log-squared bound. The binary input reuses LeanClassics.DivisorProblem and HardyOmegaFC from rh-lab-divisor-problem, commit cf36ab8ad40666e2798c197d383d11327b2c9295."
+    },
+    "hadwiger-k4-minor-chromatic": {
+      "rel_dir": "ha/hadwiger-k4-minor-chromatic",
+      "sha256": "b29f45c77fae089df8ad20a2a2e82136e8b0bf935f8ad12d7b8940b94ef49ab2",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3 (Dirac–Hadwiger, exact)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1228,
+      "source_kb": 54.16,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Lean formalizes Dirac–Hadwiger at the exact literature coefficient 3. A nonspanning cycle gives four branch sets in the 3-connected case. At a two-vertex separator, connected bags in the opposite component realize the added separator edge by contraction. Color permutations glue the smaller pieces. The standalone Mathlib-only source also derives the sharp lower bound from the triangle."
+    },
+    "b29-brun-titchmarsh-mv-constant-2": {
+      "rel_dir": "br/b29-brun-titchmarsh-mv-constant-2",
+      "sha256": "0401aa895c70d02283a98d792b59fce4332cf1ae870059cabbc4170015ef52aa",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2 (unconditional all-range Brun–Titchmarsh, Lean verified)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4500,
+      "source_kb": 214.29,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Standalone Lean 4.36.0 proof of the locked strict bound for every real x > q and every coprime residue class. The small-ratio wheel reaches 240000q. The remaining range uses a weighted cosecant and Farey large-sieve argument with explicit modulo-six denominator estimates. Real interval estimates give the weighted circle rows. A Hermitian matrix argument proves the required coefficient 3/2 in the local-spacing inequality. SharpBounds.target_bound verifies at trust zero using only propext, Classical.choice and Quot.sound."
+    },
+    "b21-bt-small-modulus-q-x13": {
+      "rel_dir": "bt/b21-bt-small-modulus-q-x13",
+      "sha256": "46704c369348bc14645df79435567df7f3b960e770d036f71217b8204b4699f3",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2 (unconditional for q ≤ x^(1/3), Lean verified)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 4500,
+      "source_kb": 214.12,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Standalone Lean 4.36.0 proof of the locked small-modulus Brun–Titchmarsh predicate at coefficient 2. The proof includes the unconditional all-range Montgomery–Vaughan bound and transfers the prime progression finset to the locked convention. SharpBounds.target_bound verifies at trust zero using only propext, Classical.choice and Quot.sound."
+    },
+    "hardy-ramanujan-partition-error": {
+      "rel_dir": "ha/hardy-ramanujan-partition-error",
+      "sha256": "9c059adc62156906bf9edbe2d058ead366baf207f206976c4afbf248d50c45f2",
+      "value_exact": "71/1000",
+      "value_float": 0.071,
+      "value_display": "0.071 (71/1000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 5544,
+      "source_kb": 284.91,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Proves the uniform Hardy–Ramanujan partition error for every n ≥ 1. The proof evaluates the cyclic Farey contour, derives the exact Rademacher series for Mathlib partition counts, and combines the explicit tail estimate with the finite range through 100. Lean 4.36.0 at trust zero, Mathlib leaf imports, standard axioms only. The eta transformation is adapted from PaperLib HalfWeightEta (Apache-2.0), commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86."
     }
   },
   "summit_slices": {
