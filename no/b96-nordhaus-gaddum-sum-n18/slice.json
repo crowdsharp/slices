@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "20",
-  "value_display": "20",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "19",
+  "value_display": "19",
+  "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 19 by exact_mod_cast.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7d1a1c290fc8119ac628814960702f3fef02279190e301f0f8dbeb33bd042e58",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "daf5ad307747364b3543e96277435cfea644e68604ac7322761ea43ad8f435b0",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 20.0
+  "value_float": 19.0
 }
