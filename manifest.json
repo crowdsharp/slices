@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:27:05Z",
-  "manifest_sha256": "eab0f03e1dcecc95e3f08936eacfe98a82bdddaf944f0fbd600e818143edffa6",
+  "generated_at": "2026-12-15T21:32:33Z",
+  "manifest_sha256": "ed2fbab2545d7fc3105e10d30eb987e420f2e5e731c9ffaeafa97b1409007515",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -484427,23 +484427,23 @@
     },
     "b23-thin-basis-sidon-erdos-turan": {
       "rel_dir": "th/b23-thin-basis-sidon-erdos-turan",
-      "sha256": "5084f32983ae1247073dbaafb1e332daabbb054d121471bfd294a3afd480a902",
-      "value_exact": "12389/12500",
-      "value_float": 0.99112,
-      "value_display": "0.99112 (12389/12500)",
+      "sha256": "0482ca94b32408dec6e835d67945fa38e261a9a8f17fdcc6f4279982bc72e14e",
+      "value_exact": "991031/1000000",
+      "value_float": 0.991031,
+      "value_display": "0.991031",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 4416,
-      "source_kb": 230.37,
+      "line_count": 4479,
+      "source_kb": 233.05,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-14",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "All N >= 1. Integer windows of length ceil(N^(3/4)) give sqrt(N)+N^(1/4)+1/2, covering N below 10^7. Above that threshold, the direct Sidon-set form of the explicit 2*sqrt(2)/3 bound by Nakamoto Umaru gives the locked inequality. This version removes the upstream Finset namespace wrapper and verifies the exact CrowdSharp lock."
+      "notes": "Sharpens the bounded interval part of the prior record 61994 by replacing the window remainder 1/2 with 1239/2500 and using the rational fourth-root bound 56.2342. Retains the credited verified asymptotic proof for N at least 10^7."
     },
     "gallai-all-odd-graph-path-cover-slope": {
       "rel_dir": "ga/gallai-all-odd-graph-path-cover-slope",
