@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:37:53Z",
-  "manifest_sha256": "df32b9620cd298fafdf25f628830c298f328b447a47848140b1f7367c24866dc",
+  "generated_at": "2026-12-15T21:49:14Z",
+  "manifest_sha256": "616bda601c376c46e00ee84c58507c8863f021da90e4b91f05c5ec8a6139ec23",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -157446,24 +157446,24 @@
       "notes": "Kernel-certified Cohen-Hagis threshold. Reduces composite candidates with at most 13 prime factors to an ordered index-two search; all leaves certified using rational bounds and a 210-wheel."
     },
     "b28-lemoine-small-odd-le-1000": {
-      "rel_dir": "b2/b28-lemoine-small-odd-le-1000",
-      "sha256": "7c7a7c971d11d94f32cb953b7a76f3967930a0de02ba66fcb1ed3c6833565ca5",
-      "value_exact": "2001",
-      "value_float": 2001.0,
-      "value_display": "2001",
+      "rel_dir": "le/b28-lemoine-small-odd-le-1000",
+      "sha256": "5ede0b3b76101bbb9ad9bcd65b600371f8f3966a83e2c2fcd92cd216b7566f09",
+      "value_exact": "2000001",
+      "value_float": 2000001.0,
+      "value_display": "2,000,001",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 220,
-      "source_kb": 12.02,
+      "line_count": 211,
+      "source_kb": 11.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Twenty-five bounded structural certificates cover every odd input from 7 through 2001 using trial-division-certified prime witnesses."
+      "notes": "Reuses the checked bitset sieve with trial divisors through 1413. Their shifts by primes certify every odd input from 7 through 2,000,001 for this locked predicate."
     },
     "b28-markov-mod4-constraint": {
       "rel_dir": "b2/b28-markov-mod4-constraint",
