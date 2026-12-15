@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:57:57Z",
-  "manifest_sha256": "ecefce796cdc1a6fd5e5d8ba994faa9dc9973cb41fe51373287e8667defbc0ea",
+  "generated_at": "2026-12-15T23:03:14Z",
+  "manifest_sha256": "6efdd8c651f59d7332c27cbcbd062cd4331837e541cc16e25592459f92629133",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -73886,24 +73886,24 @@
       "notes": "The exact count 2390480 and a checked integer-power comparison certify the sharper logarithmic lower bound."
     },
     "b175-involutions-rate-n15": {
-      "rel_dir": "b1/b175-involutions-rate-n15",
-      "sha256": "846ee14ccf2929546bb774d2c481e9e25b0893353c113819c56da5253a86da17",
-      "value_exact": "31/78",
-      "value_float": 0.3974358974358974,
-      "value_display": "0.39744 (31/78)",
+      "rel_dir": "in/b175-involutions-rate-n15",
+      "sha256": "b97faf4a2f82d53837d03170a1313fab85092e5a0c159e9316abca76e3e35107",
+      "value_exact": "101/254",
+      "value_float": 0.39763779527559057,
+      "value_display": "0.39764 (101/254)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.21,
+      "line_count": 54,
+      "source_kb": 5.75,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "A verified exact count of 10349536 gives the sharper logarithmic lower bound via integer powers."
     },
     "b175-involutions-rate-n16": {
       "rel_dir": "b1/b175-involutions-rate-n16",
@@ -256467,23 +256467,23 @@
     },
     "b43-ingham-five-eighths-gap-ratio-p500": {
       "rel_dir": "in/b43-ingham-five-eighths-gap-ratio-p500",
-      "sha256": "773b2321a22af7068875f73f016c2231c05912f0618cc1d6d86a283b4d4dc036",
-      "value_exact": "119/100",
-      "value_float": 1.19,
-      "value_display": "1.19 (119/100)",
+      "sha256": "c9d82a399005cb70e5278711640cd55368aae7a6ef12f15571e34cfe9f32f746",
+      "value_exact": "118542400173465539/100000000000000000",
+      "value_float": 1.1854240017346553,
+      "value_display": "1.185424001734655390",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 281,
-      "source_kb": 16.99,
+      "line_count": 276,
+      "source_kb": 16.77,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Uniform rational 1.19 bound through 500, using prime upper endpoints and the eighth-power relation for real p^(5/8)."
+      "notes": "Uses exact eighth powers in the verified prime-gap certificate; the worst gap remains 7 to 11."
     },
     "b43-iwaniec-n2-plus1-p2-count-le-100": {
       "rel_dir": "b4/b43-iwaniec-n2-plus1-p2-count-le-100",
