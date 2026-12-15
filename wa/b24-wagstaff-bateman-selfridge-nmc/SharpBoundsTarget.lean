@@ -1,9 +1,3 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B24WagstaffBatemanSelfridgeNmcBound (K : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B24WagstaffBatemanSelfridgeNmcBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under wa/b24-wagstaff-bateman-selfridge-nmc/ (exclude .lake/) -/
-
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.LucasLehmer
 import Mathlib.Order.Interval.Finset.Nat
@@ -432,6 +426,776 @@ private theorem nmcAt181 : nmcChecks 181 := by
     Nat.not_prime_of_dvd_of_lt (m := 1811) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨fun h => (hm h.2).elim, fun h => (hw h.2).elim, fun h => (hm h.1).elim⟩
 
+private theorem not_form_of_small {p : ℕ} (hp : p + 3 < 2^10)
+    (h : ∀ k < 10, ¬(p = 2^k + 1 ∨ p + 1 = 2^k ∨ p = 4^k + 3 ∨ p + 3 = 4^k)) :
+    ¬ nmcForm p := by
+  rintro ⟨k, hk⟩
+  by_cases hs : k < 10
+  · exact h k hs hk
+  · have h2 := Nat.pow_le_pow_right (by norm_num : 0 < 2) (Nat.le_of_not_gt hs)
+    have h4 := Nat.pow_le_pow_right (by norm_num : 0 < 4) (Nat.le_of_not_gt hs)
+    norm_num at h2 h4 hp
+    omega
+private theorem nmcAt191 : nmcChecks 191 := by
+  have hm : ¬ Nat.Prime (2^191-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 191)
+      (lucas_lehmer_necessity 191 (by norm_num) hp)
+  have hf : ¬ nmcForm 191 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt193 : nmcChecks 193 := by
+  have hm : ¬ Nat.Prime (2^193-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 193)
+      (lucas_lehmer_necessity 193 (by norm_num) hp)
+  have hf : ¬ nmcForm 193 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt197 : nmcChecks 197 := by
+  have hm : ¬ Nat.Prime (2^197-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 197)
+      (lucas_lehmer_necessity 197 (by norm_num) hp)
+  have hf : ¬ nmcForm 197 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt199 : nmcChecks 199 := by
+  have hm : ¬ Nat.Prime (2^199-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 199)
+      (lucas_lehmer_necessity 199 (by norm_num) hp)
+  have hf : ¬ nmcForm 199 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt211 : nmcChecks 211 := by
+  have hm : ¬ Nat.Prime (2^211-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 211)
+      (lucas_lehmer_necessity 211 (by norm_num) hp)
+  have hf : ¬ nmcForm 211 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt223 : nmcChecks 223 := by
+  have hm : ¬ Nat.Prime (2^223-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 223)
+      (lucas_lehmer_necessity 223 (by norm_num) hp)
+  have hf : ¬ nmcForm 223 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt227 : nmcChecks 227 := by
+  have hm : ¬ Nat.Prime (2^227-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 227)
+      (lucas_lehmer_necessity 227 (by norm_num) hp)
+  have hf : ¬ nmcForm 227 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt229 : nmcChecks 229 := by
+  have hm : ¬ Nat.Prime (2^229-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 229)
+      (lucas_lehmer_necessity 229 (by norm_num) hp)
+  have hf : ¬ nmcForm 229 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt233 : nmcChecks 233 := by
+  have hm : ¬ Nat.Prime (2^233-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 233)
+      (lucas_lehmer_necessity 233 (by norm_num) hp)
+  have hf : ¬ nmcForm 233 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt239 : nmcChecks 239 := by
+  have hm : ¬ Nat.Prime (2^239-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 239)
+      (lucas_lehmer_necessity 239 (by norm_num) hp)
+  have hf : ¬ nmcForm 239 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt241 : nmcChecks 241 := by
+  have hm : ¬ Nat.Prime (2^241-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 241)
+      (lucas_lehmer_necessity 241 (by norm_num) hp)
+  have hf : ¬ nmcForm 241 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt251 : nmcChecks 251 := by
+  have hm : ¬ Nat.Prime (2^251-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 251)
+      (lucas_lehmer_necessity 251 (by norm_num) hp)
+  have hf : ¬ nmcForm 251 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt263 : nmcChecks 263 := by
+  have hm : ¬ Nat.Prime (2^263-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 263)
+      (lucas_lehmer_necessity 263 (by norm_num) hp)
+  have hf : ¬ nmcForm 263 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt269 : nmcChecks 269 := by
+  have hm : ¬ Nat.Prime (2^269-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 269)
+      (lucas_lehmer_necessity 269 (by norm_num) hp)
+  have hf : ¬ nmcForm 269 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt271 : nmcChecks 271 := by
+  have hm : ¬ Nat.Prime (2^271-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 271)
+      (lucas_lehmer_necessity 271 (by norm_num) hp)
+  have hf : ¬ nmcForm 271 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt277 : nmcChecks 277 := by
+  have hm : ¬ Nat.Prime (2^277-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 277)
+      (lucas_lehmer_necessity 277 (by norm_num) hp)
+  have hf : ¬ nmcForm 277 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt281 : nmcChecks 281 := by
+  have hm : ¬ Nat.Prime (2^281-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 281)
+      (lucas_lehmer_necessity 281 (by norm_num) hp)
+  have hf : ¬ nmcForm 281 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt283 : nmcChecks 283 := by
+  have hm : ¬ Nat.Prime (2^283-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 283)
+      (lucas_lehmer_necessity 283 (by norm_num) hp)
+  have hf : ¬ nmcForm 283 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt293 : nmcChecks 293 := by
+  have hm : ¬ Nat.Prime (2^293-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 293)
+      (lucas_lehmer_necessity 293 (by norm_num) hp)
+  have hf : ¬ nmcForm 293 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt307 : nmcChecks 307 := by
+  have hm : ¬ Nat.Prime (2^307-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 307)
+      (lucas_lehmer_necessity 307 (by norm_num) hp)
+  have hf : ¬ nmcForm 307 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt311 : nmcChecks 311 := by
+  have hm : ¬ Nat.Prime (2^311-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 311)
+      (lucas_lehmer_necessity 311 (by norm_num) hp)
+  have hf : ¬ nmcForm 311 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt313 : nmcChecks 313 := by
+  have hm : ¬ Nat.Prime (2^313-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 313)
+      (lucas_lehmer_necessity 313 (by norm_num) hp)
+  have hf : ¬ nmcForm 313 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt317 : nmcChecks 317 := by
+  have hm : ¬ Nat.Prime (2^317-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 317)
+      (lucas_lehmer_necessity 317 (by norm_num) hp)
+  have hf : ¬ nmcForm 317 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt331 : nmcChecks 331 := by
+  have hm : ¬ Nat.Prime (2^331-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 331)
+      (lucas_lehmer_necessity 331 (by norm_num) hp)
+  have hf : ¬ nmcForm 331 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt337 : nmcChecks 337 := by
+  have hm : ¬ Nat.Prime (2^337-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 337)
+      (lucas_lehmer_necessity 337 (by norm_num) hp)
+  have hf : ¬ nmcForm 337 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt347 : nmcChecks 347 := by
+  have hm : ¬ Nat.Prime (2^347-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 347)
+      (lucas_lehmer_necessity 347 (by norm_num) hp)
+  have hf : ¬ nmcForm 347 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt349 : nmcChecks 349 := by
+  have hm : ¬ Nat.Prime (2^349-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 349)
+      (lucas_lehmer_necessity 349 (by norm_num) hp)
+  have hf : ¬ nmcForm 349 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt353 : nmcChecks 353 := by
+  have hm : ¬ Nat.Prime (2^353-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 353)
+      (lucas_lehmer_necessity 353 (by norm_num) hp)
+  have hf : ¬ nmcForm 353 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt359 : nmcChecks 359 := by
+  have hm : ¬ Nat.Prime (2^359-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 359)
+      (lucas_lehmer_necessity 359 (by norm_num) hp)
+  have hf : ¬ nmcForm 359 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt367 : nmcChecks 367 := by
+  have hm : ¬ Nat.Prime (2^367-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 367)
+      (lucas_lehmer_necessity 367 (by norm_num) hp)
+  have hf : ¬ nmcForm 367 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt373 : nmcChecks 373 := by
+  have hm : ¬ Nat.Prime (2^373-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 373)
+      (lucas_lehmer_necessity 373 (by norm_num) hp)
+  have hf : ¬ nmcForm 373 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt379 : nmcChecks 379 := by
+  have hm : ¬ Nat.Prime (2^379-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 379)
+      (lucas_lehmer_necessity 379 (by norm_num) hp)
+  have hf : ¬ nmcForm 379 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt383 : nmcChecks 383 := by
+  have hm : ¬ Nat.Prime (2^383-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 383)
+      (lucas_lehmer_necessity 383 (by norm_num) hp)
+  have hf : ¬ nmcForm 383 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt389 : nmcChecks 389 := by
+  have hm : ¬ Nat.Prime (2^389-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 389)
+      (lucas_lehmer_necessity 389 (by norm_num) hp)
+  have hf : ¬ nmcForm 389 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt397 : nmcChecks 397 := by
+  have hm : ¬ Nat.Prime (2^397-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 397)
+      (lucas_lehmer_necessity 397 (by norm_num) hp)
+  have hf : ¬ nmcForm 397 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt401 : nmcChecks 401 := by
+  have hm : ¬ Nat.Prime (2^401-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 401)
+      (lucas_lehmer_necessity 401 (by norm_num) hp)
+  have hf : ¬ nmcForm 401 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt409 : nmcChecks 409 := by
+  have hm : ¬ Nat.Prime (2^409-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 409)
+      (lucas_lehmer_necessity 409 (by norm_num) hp)
+  have hf : ¬ nmcForm 409 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt419 : nmcChecks 419 := by
+  have hm : ¬ Nat.Prime (2^419-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 419)
+      (lucas_lehmer_necessity 419 (by norm_num) hp)
+  have hf : ¬ nmcForm 419 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt421 : nmcChecks 421 := by
+  have hm : ¬ Nat.Prime (2^421-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 421)
+      (lucas_lehmer_necessity 421 (by norm_num) hp)
+  have hf : ¬ nmcForm 421 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt431 : nmcChecks 431 := by
+  have hm : ¬ Nat.Prime (2^431-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 431)
+      (lucas_lehmer_necessity 431 (by norm_num) hp)
+  have hf : ¬ nmcForm 431 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt433 : nmcChecks 433 := by
+  have hm : ¬ Nat.Prime (2^433-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 433)
+      (lucas_lehmer_necessity 433 (by norm_num) hp)
+  have hf : ¬ nmcForm 433 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt439 : nmcChecks 439 := by
+  have hm : ¬ Nat.Prime (2^439-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 439)
+      (lucas_lehmer_necessity 439 (by norm_num) hp)
+  have hf : ¬ nmcForm 439 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt443 : nmcChecks 443 := by
+  have hm : ¬ Nat.Prime (2^443-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 443)
+      (lucas_lehmer_necessity 443 (by norm_num) hp)
+  have hf : ¬ nmcForm 443 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt449 : nmcChecks 449 := by
+  have hm : ¬ Nat.Prime (2^449-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 449)
+      (lucas_lehmer_necessity 449 (by norm_num) hp)
+  have hf : ¬ nmcForm 449 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt457 : nmcChecks 457 := by
+  have hm : ¬ Nat.Prime (2^457-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 457)
+      (lucas_lehmer_necessity 457 (by norm_num) hp)
+  have hf : ¬ nmcForm 457 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt461 : nmcChecks 461 := by
+  have hm : ¬ Nat.Prime (2^461-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 461)
+      (lucas_lehmer_necessity 461 (by norm_num) hp)
+  have hf : ¬ nmcForm 461 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt463 : nmcChecks 463 := by
+  have hm : ¬ Nat.Prime (2^463-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 463)
+      (lucas_lehmer_necessity 463 (by norm_num) hp)
+  have hf : ¬ nmcForm 463 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt467 : nmcChecks 467 := by
+  have hm : ¬ Nat.Prime (2^467-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 467)
+      (lucas_lehmer_necessity 467 (by norm_num) hp)
+  have hf : ¬ nmcForm 467 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt479 : nmcChecks 479 := by
+  have hm : ¬ Nat.Prime (2^479-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 479)
+      (lucas_lehmer_necessity 479 (by norm_num) hp)
+  have hf : ¬ nmcForm 479 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt487 : nmcChecks 487 := by
+  have hm : ¬ Nat.Prime (2^487-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 487)
+      (lucas_lehmer_necessity 487 (by norm_num) hp)
+  have hf : ¬ nmcForm 487 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt491 : nmcChecks 491 := by
+  have hm : ¬ Nat.Prime (2^491-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 491)
+      (lucas_lehmer_necessity 491 (by norm_num) hp)
+  have hf : ¬ nmcForm 491 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt499 : nmcChecks 499 := by
+  have hm : ¬ Nat.Prime (2^499-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 499)
+      (lucas_lehmer_necessity 499 (by norm_num) hp)
+  have hf : ¬ nmcForm 499 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt503 : nmcChecks 503 := by
+  have hm : ¬ Nat.Prime (2^503-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 503)
+      (lucas_lehmer_necessity 503 (by norm_num) hp)
+  have hf : ¬ nmcForm 503 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt509 : nmcChecks 509 := by
+  have hm : ¬ Nat.Prime (2^509-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 509)
+      (lucas_lehmer_necessity 509 (by norm_num) hp)
+  have hf : ¬ nmcForm 509 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt523 : nmcChecks 523 := by
+  have hm : ¬ Nat.Prime (2^523-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 523)
+      (lucas_lehmer_necessity 523 (by norm_num) hp)
+  have hf : ¬ nmcForm 523 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt541 : nmcChecks 541 := by
+  have hm : ¬ Nat.Prime (2^541-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 541)
+      (lucas_lehmer_necessity 541 (by norm_num) hp)
+  have hf : ¬ nmcForm 541 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt547 : nmcChecks 547 := by
+  have hm : ¬ Nat.Prime (2^547-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 547)
+      (lucas_lehmer_necessity 547 (by norm_num) hp)
+  have hf : ¬ nmcForm 547 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt557 : nmcChecks 557 := by
+  have hm : ¬ Nat.Prime (2^557-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 557)
+      (lucas_lehmer_necessity 557 (by norm_num) hp)
+  have hf : ¬ nmcForm 557 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt563 : nmcChecks 563 := by
+  have hm : ¬ Nat.Prime (2^563-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 563)
+      (lucas_lehmer_necessity 563 (by norm_num) hp)
+  have hf : ¬ nmcForm 563 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt569 : nmcChecks 569 := by
+  have hm : ¬ Nat.Prime (2^569-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 569)
+      (lucas_lehmer_necessity 569 (by norm_num) hp)
+  have hf : ¬ nmcForm 569 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt571 : nmcChecks 571 := by
+  have hm : ¬ Nat.Prime (2^571-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 571)
+      (lucas_lehmer_necessity 571 (by norm_num) hp)
+  have hf : ¬ nmcForm 571 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt577 : nmcChecks 577 := by
+  have hm : ¬ Nat.Prime (2^577-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 577)
+      (lucas_lehmer_necessity 577 (by norm_num) hp)
+  have hf : ¬ nmcForm 577 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt587 : nmcChecks 587 := by
+  have hm : ¬ Nat.Prime (2^587-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 587)
+      (lucas_lehmer_necessity 587 (by norm_num) hp)
+  have hf : ¬ nmcForm 587 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt593 : nmcChecks 593 := by
+  have hm : ¬ Nat.Prime (2^593-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 593)
+      (lucas_lehmer_necessity 593 (by norm_num) hp)
+  have hf : ¬ nmcForm 593 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt599 : nmcChecks 599 := by
+  have hm : ¬ Nat.Prime (2^599-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 599)
+      (lucas_lehmer_necessity 599 (by norm_num) hp)
+  have hf : ¬ nmcForm 599 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt601 : nmcChecks 601 := by
+  have hm : ¬ Nat.Prime (2^601-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 601)
+      (lucas_lehmer_necessity 601 (by norm_num) hp)
+  have hf : ¬ nmcForm 601 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt613 : nmcChecks 613 := by
+  have hm : ¬ Nat.Prime (2^613-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 613)
+      (lucas_lehmer_necessity 613 (by norm_num) hp)
+  have hf : ¬ nmcForm 613 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt617 : nmcChecks 617 := by
+  have hm : ¬ Nat.Prime (2^617-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 617)
+      (lucas_lehmer_necessity 617 (by norm_num) hp)
+  have hf : ¬ nmcForm 617 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+private theorem nmcAt619 : nmcChecks 619 := by
+  have hm : ¬ Nat.Prime (2^619-1) := by
+    intro hp
+    exact (by norm_num : ¬ LucasLehmer.LucasLehmerTest 619)
+      (lucas_lehmer_necessity 619 (by norm_num) hp)
+  have hf : ¬ nmcForm 619 := by
+    apply not_form_of_small (by norm_num)
+    intro k hk
+    interval_cases k <;> norm_num
+  exact ⟨fun h => (hf h.1).elim, fun h => (hf h.1).elim, fun h => (hm h.1).elim⟩
+
+
 namespace SharpBounds
 
 /-- Airtight Mathlib-bound spec: at least `K` distinct odd primes `p` verify the New Mersenne
@@ -446,11 +1210,15 @@ def B24WagstaffBatemanSelfridgeNmcBound (K : ℝ) : Prop :=
       ((form p ∧ ((2 ^ p + 1) / 3).Prime) → (2 ^ p - 1).Prime) ∧
       (((2 ^ p - 1).Prime ∧ ((2 ^ p + 1) / 3).Prime) → form p)
 
-theorem target_bound : B24WagstaffBatemanSelfridgeNmcBound (31 : ℝ) := by
-  refine ⟨{3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 73, 79, 83, 97, 101, 113, 127, 131, 137, 149, 157, 167, 173, 181}, by norm_num, ?_⟩
+set_option maxRecDepth 2048 in
+set_option maxHeartbeats 400000 in
+theorem target_bound : B24WagstaffBatemanSelfridgeNmcBound (100 : ℝ) := by
+  let S : Finset ℕ := {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 73, 79, 83, 97, 101, 113, 127, 131, 137, 149, 157, 167, 173, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 613, 617, 619}
+  have hc : S.card = 100 := rfl
+  refine ⟨S, by rw [hc]; norm_num, ?_⟩
   intro p hp
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  simp only [S, Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact ⟨by norm_num, by decide, nmcAt3⟩
   · exact ⟨by norm_num, by decide, nmcAt5⟩
   · exact ⟨by norm_num, by decide, nmcAt7⟩
@@ -482,6 +1250,75 @@ theorem target_bound : B24WagstaffBatemanSelfridgeNmcBound (31 : ℝ) := by
   · exact ⟨by norm_num, by decide, nmcAt167⟩
   · exact ⟨by norm_num, by decide, nmcAt173⟩
   · exact ⟨by norm_num, by decide, nmcAt181⟩
+  · exact ⟨by norm_num, by decide, nmcAt191⟩
+  · exact ⟨by norm_num, by decide, nmcAt193⟩
+  · exact ⟨by norm_num, by decide, nmcAt197⟩
+  · exact ⟨by norm_num, by decide, nmcAt199⟩
+  · exact ⟨by norm_num, by decide, nmcAt211⟩
+  · exact ⟨by norm_num, by decide, nmcAt223⟩
+  · exact ⟨by norm_num, by decide, nmcAt227⟩
+  · exact ⟨by norm_num, by decide, nmcAt229⟩
+  · exact ⟨by norm_num, by decide, nmcAt233⟩
+  · exact ⟨by norm_num, by decide, nmcAt239⟩
+  · exact ⟨by norm_num, by decide, nmcAt241⟩
+  · exact ⟨by norm_num, by decide, nmcAt251⟩
+  · exact ⟨by norm_num, by decide, nmcAt263⟩
+  · exact ⟨by norm_num, by decide, nmcAt269⟩
+  · exact ⟨by norm_num, by decide, nmcAt271⟩
+  · exact ⟨by norm_num, by decide, nmcAt277⟩
+  · exact ⟨by norm_num, by decide, nmcAt281⟩
+  · exact ⟨by norm_num, by decide, nmcAt283⟩
+  · exact ⟨by norm_num, by decide, nmcAt293⟩
+  · exact ⟨by norm_num, by decide, nmcAt307⟩
+  · exact ⟨by norm_num, by decide, nmcAt311⟩
+  · exact ⟨by norm_num, by decide, nmcAt313⟩
+  · exact ⟨by norm_num, by decide, nmcAt317⟩
+  · exact ⟨by norm_num, by decide, nmcAt331⟩
+  · exact ⟨by norm_num, by decide, nmcAt337⟩
+  · exact ⟨by norm_num, by decide, nmcAt347⟩
+  · exact ⟨by norm_num, by decide, nmcAt349⟩
+  · exact ⟨by norm_num, by decide, nmcAt353⟩
+  · exact ⟨by norm_num, by decide, nmcAt359⟩
+  · exact ⟨by norm_num, by decide, nmcAt367⟩
+  · exact ⟨by norm_num, by decide, nmcAt373⟩
+  · exact ⟨by norm_num, by decide, nmcAt379⟩
+  · exact ⟨by norm_num, by decide, nmcAt383⟩
+  · exact ⟨by norm_num, by decide, nmcAt389⟩
+  · exact ⟨by norm_num, by decide, nmcAt397⟩
+  · exact ⟨by norm_num, by decide, nmcAt401⟩
+  · exact ⟨by norm_num, by decide, nmcAt409⟩
+  · exact ⟨by norm_num, by decide, nmcAt419⟩
+  · exact ⟨by norm_num, by decide, nmcAt421⟩
+  · exact ⟨by norm_num, by decide, nmcAt431⟩
+  · exact ⟨by norm_num, by decide, nmcAt433⟩
+  · exact ⟨by norm_num, by decide, nmcAt439⟩
+  · exact ⟨by norm_num, by decide, nmcAt443⟩
+  · exact ⟨by norm_num, by decide, nmcAt449⟩
+  · exact ⟨by norm_num, by decide, nmcAt457⟩
+  · exact ⟨by norm_num, by decide, nmcAt461⟩
+  · exact ⟨by norm_num, by decide, nmcAt463⟩
+  · exact ⟨by norm_num, by decide, nmcAt467⟩
+  · exact ⟨by norm_num, by decide, nmcAt479⟩
+  · exact ⟨by norm_num, by decide, nmcAt487⟩
+  · exact ⟨by norm_num, by decide, nmcAt491⟩
+  · exact ⟨by norm_num, by decide, nmcAt499⟩
+  · exact ⟨by norm_num, by decide, nmcAt503⟩
+  · exact ⟨by norm_num, by decide, nmcAt509⟩
+  · exact ⟨by norm_num, by decide, nmcAt523⟩
+  · exact ⟨by norm_num, by decide, nmcAt541⟩
+  · exact ⟨by norm_num, by decide, nmcAt547⟩
+  · exact ⟨by norm_num, by decide, nmcAt557⟩
+  · exact ⟨by norm_num, by decide, nmcAt563⟩
+  · exact ⟨by norm_num, by decide, nmcAt569⟩
+  · exact ⟨by norm_num, by decide, nmcAt571⟩
+  · exact ⟨by norm_num, by decide, nmcAt577⟩
+  · exact ⟨by norm_num, by decide, nmcAt587⟩
+  · exact ⟨by norm_num, by decide, nmcAt593⟩
+  · exact ⟨by norm_num, by decide, nmcAt599⟩
+  · exact ⟨by norm_num, by decide, nmcAt601⟩
+  · exact ⟨by norm_num, by decide, nmcAt613⟩
+  · exact ⟨by norm_num, by decide, nmcAt617⟩
+  · exact ⟨by norm_num, by decide, nmcAt619⟩
 
 end SharpBounds
 

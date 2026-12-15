@@ -1,17 +1,17 @@
 {
   "slug": "b24-wagstaff-bateman-selfridge-nmc",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "31",
-  "value_display": "31",
-  "notes": "Lean verifies all three locked implications at 31 distinct odd primes through 181. Cases with two false premises are included as specified.",
+  "value_exact": "100",
+  "value_display": "100 checked exponents",
+  "notes": "Extended ChubbyChaCha record 47699 from 31 to 100 odd prime exponents. The additional exponents are outside all four shapes and fail the Lucas–Lehmer test, which verifies the implication-based frozen predicate.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "afbd8bfdb328eddb8d882e11ffc21cfda7cca020d6ed5e7c4d07352f3b800b39",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "b80f75ad19504953518716337cf6298630da4c43ccd120ae6b0f13249bd164dd",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 31.0
+  "value_float": 100.0
 }

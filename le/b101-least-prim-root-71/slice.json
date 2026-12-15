@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "8",
-  "value_display": "8",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "7",
+  "value_display": "7",
+  "notes": "Checked the multiplicative order of 7 modulo 71 using the prime factors of the group order.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9e3a304315dcf844dcb5e8288895f495136fa128189562a89709ecdcd263b8fb",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "56e4de1bcc398a81300a87f9bd555ba1ab57d6a47f2744dc419dba0a7056524b",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 8.0
+  "value_float": 7.0
 }

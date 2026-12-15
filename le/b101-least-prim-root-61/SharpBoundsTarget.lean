@@ -1,23 +1,8 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Simproc.Factors
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/le/b101-least-prim-root-61/ (exclude .lake/) -/
-
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Simproc.Factors
 
 namespace SharpBounds
 
@@ -26,7 +11,7 @@ noncomputable def target_pred (C : ℝ) : Prop :=
   ∃ g : ℕ, 1 ≤ g ∧ (g : ℝ) ≤ C ∧
     orderOf (g : ZMod 61) = 60
 
-theorem target_bound : target_pred (3) := by
+theorem target_bound : target_pred (2) := by
   unfold target_pred
   refine ⟨2, by norm_num, by norm_num, ?_⟩
   change orderOf (2 : ZMod 61) = 60
