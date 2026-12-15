@@ -1,16 +1,16 @@
 {
   "slug": "mod-vizing-domination-dag-two-plus-factors-vizing-gate",
   "item_kind": "module",
-  "contributor": "albenweeks",
+  "contributor": "ChubbyChaCha",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "8 LOC",
-  "value_display": "8 LOC (v4.36.0)",
-  "notes": "Partitions the revised exact specification by kG <= 1 or kH <= 1 and supplies the four explicit graph hypotheses to the complementary branch.",
+  "value_exact": "10 LOC",
+  "value_display": "10 LOC (v4.36.0)",
+  "notes": "Solved the reduction gate by splitting off a factor with domination lower bound at most one, then applying the two-plus input. Lean v4.36.0 trust=0, standard axioms only.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5e97793a56f66425232b8caba8235c4f2848a56f36042064cd4da892b3a88c53",
-  "recorded_date": "2026-12-14",
+  "proof_sha256": "0ca23066570dbb0351e87e3e802a16255fde85c5ad03cf7cbbf462f9f77ebb14",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper"
 }

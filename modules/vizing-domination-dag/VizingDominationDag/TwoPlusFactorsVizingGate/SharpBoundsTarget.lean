@@ -2,10 +2,14 @@ import VizingDominationDag.Specs
 
 namespace VizingDominationDag.TwoPlusFactorsVizingGate
 
-theorem two_plus_vizing_gate_ok : Specs.TwoPlusFactorsVizingGateSpec := by
-  intro hunit _ _ htail m n G H kG kH D hG₀ hGₛ hH₀ hHₛ hG hH hD
-  by_cases hsmall : kG ≤ 1 ∨ kH ≤ 1
-  · exact hunit m n G H kG kH D hsmall hG hH hD
-  · exact htail m n G H kG kH D (by omega) (by omega) hG₀ hGₛ hH₀ hHₛ hG hH hD
+open Specs
+
+theorem two_plus_vizing_gate_ok : TwoPlusFactorsVizingGateSpec := by
+  intro hone _ _ hlarge m n adjG adjH kG kH D hg₀ hg hv₀ hv hG hH hD
+  by_cases h : kG ≤ 1 ∨ kH ≤ 1
+  · exact hone m n adjG adjH kG kH D h hG hH hD
+  · exact hlarge m n adjG adjH kG kH D (by omega) (by omega) hg₀ hg hv₀ hv hG hH hD
+
+#print axioms two_plus_vizing_gate_ok
 
 end VizingDominationDag.TwoPlusFactorsVizingGate
