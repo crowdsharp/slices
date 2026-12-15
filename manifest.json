@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T21:32:33Z",
-  "manifest_sha256": "ed2fbab2545d7fc3105e10d30eb987e420f2e5e731c9ffaeafa97b1409007515",
+  "generated_at": "2026-12-15T21:33:59Z",
+  "manifest_sha256": "d16b486321b3018e5cfa17f6cc16625c31d86d3b325388096204913e4b465520",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -157667,23 +157667,23 @@
     },
     "b28-wagstaff-first-five-primes": {
       "rel_dir": "wa/b28-wagstaff-first-five-primes",
-      "sha256": "d050cb8f63c099e1643583aff0eb6a51eddb86183b014d275e03a74c2fab6b06",
-      "value_exact": "701",
-      "value_float": 701.0,
-      "value_display": "701",
+      "sha256": "788f0e1d131b017a195a4165a2227e53c01f798a73703e352a3fb656f432f75a",
+      "value_exact": "1709",
+      "value_float": 1709.0,
+      "value_display": "1709",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 414,
-      "source_kb": 20.98,
+      "line_count": 1111,
+      "source_kb": 44.52,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-12",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean verifies primality of (2^701+1)/3 with a recursive Lucas certificate, improving the prior certified exponent of 23."
+      "notes": "Certificates for the complete factor tree of the predecessor verify Wagstaff primality at exponent 1709 by the Lucas criterion. Candidate factorizations from FactorDB were checked by Lean rather than assumed."
     },
     "b28-wagstaff-mod-congruence": {
       "rel_dir": "wa/b28-wagstaff-mod-congruence",
