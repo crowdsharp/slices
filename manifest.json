@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:16:05Z",
-  "manifest_sha256": "e37cd0df98c5cd6b10b14c452ea8dfbed708ff58c1be9148b26d1df19e5eb106",
+  "generated_at": "2026-12-15T20:18:30Z",
+  "manifest_sha256": "3cc4b68c756018ff18bff3ef68a57bddc870fb4d3d947adfb1bccf3132fed763",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -526,24 +526,24 @@
       "notes": "Kernel-checks the finite Legendre sum and gives an explicit quotient for factorial divisibility."
     },
     "b100-legendre-v3-fact-100": {
-      "rel_dir": "b1/b100-legendre-v3-fact-100",
-      "sha256": "ebe68c08e3fbff76ef4885ddf8f4d5522214e4bb9676750f5ff1a861c20b7def",
-      "value_exact": "47",
-      "value_float": 47.0,
-      "value_display": "47",
+      "rel_dir": "le/b100-legendre-v3-fact-100",
+      "sha256": "a911406acc378d520215f2f88ee0d4ba2e2ad2aec90ed13c6a4049daf8913ae5",
+      "value_exact": "48",
+      "value_float": 48.0,
+      "value_display": "48",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.85,
+      "line_count": 40,
+      "source_kb": 4.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v3-fact-27": {
       "rel_dir": "b1/b100-legendre-v3-fact-27",
@@ -303966,24 +303966,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b92-pell-fundamental-d10": {
-      "rel_dir": "b9/b92-pell-fundamental-d10",
-      "sha256": "d50639d03b668adf2f0889f765297756274bc276d570478e516ae47f800a3592",
-      "value_exact": "29",
-      "value_float": 29.0,
-      "value_display": "29",
+      "rel_dir": "pe/b92-pell-fundamental-d10",
+      "sha256": "38095a32dd8791663c833f5063d1ec159452273f00269c0749e6ca44383dd5a6",
+      "value_exact": "19",
+      "value_float": 19.0,
+      "value_display": "19",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.2,
+      "line_count": 29,
+      "source_kb": 4.35,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the witness x = 19 and y = 6 in the frozen Pell equation."
     },
     "b92-pell-fundamental-d11": {
       "rel_dir": "b9/b92-pell-fundamental-d11",
@@ -304266,24 +304266,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b92-pell-fundamental-d8": {
-      "rel_dir": "b9/b92-pell-fundamental-d8",
-      "sha256": "2b89c7bb3ae0d21fc244c9dd8a446d797d41de04a37203c53421688f7085adc1",
-      "value_exact": "13",
-      "value_float": 13.0,
-      "value_display": "13",
+      "rel_dir": "pe/b92-pell-fundamental-d8",
+      "sha256": "9594098cdd9918a44bd45ea12baa64f5ba4238ad302551620675f1fe1277856d",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.19,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the witness x = 3 and y = 1 in the frozen Pell equation."
     },
     "b93-catalan-10": {
       "rel_dir": "b9/b93-catalan-10",
