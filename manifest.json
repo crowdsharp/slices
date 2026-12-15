@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T01:08:29Z",
-  "manifest_sha256": "401c035f59558f0a20134afbc2122f41eacfafef787fc57bb32cfccf750fafb0",
-  "slice_count": 24250,
+  "generated_at": "2026-12-15T01:41:14Z",
+  "manifest_sha256": "2d414b14673da1fe5bbde400e52a811f7bb3b961b6d349110c56c6ee1540ef12",
+  "slice_count": 24251,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -485004,6 +485004,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "Ordinary prime-ordered convergence at the locked width. A finite mod-four character convolution and Chebyshev bound give bounded twisted von Mangoldt sums. Dirichlet summation, an absolutely summable prime-power removal, and an inverse-square log correction give the product limit. Rational density supplies endpoints at every positive width, as required by the existential lock. The proof reuses the finite convolution reindex by Gershon Bialer and adapts the Mathlib prime-power summability argument by Michael Stoll."
+    },
+    "b19-bateman-horn-n2plus1-width": {
+      "rel_dir": "ba/b19-bateman-horn-n2plus1-width",
+      "sha256": "ebad42e26a62da7fd8fd3723fad5add1cfcc49d58780084fdd1f1b705f7163ad",
+      "value_exact": "1/1000000000000",
+      "value_float": 1e-12,
+      "value_display": "10^-12",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 721,
+      "source_kb": 34.59,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Adapts accepted record 62033 to the exact Bateman-Horn predicate. Ordinary prime-ordered mod-four Euler product convergence follows from character-weighted Mangoldt sums, summation by parts, and an absolutely summable logarithmic correction. Rational density yields the existential enclosures at every positive width."
     }
   },
   "summit_slices": {
