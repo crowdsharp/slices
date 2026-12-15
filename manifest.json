@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:54:47Z",
-  "manifest_sha256": "b27bc99f761c96b481540f70f5a2a212aedaeb25f68c4e89c6e1837f5ff2065e",
+  "generated_at": "2026-12-15T20:59:57Z",
+  "manifest_sha256": "c28706f27aa00a5ff1ae711ea569613f66b0c3b9ccf64ad694b6d1339e2e5838",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -113726,24 +113726,24 @@
       "notes": "Used the inner disk estimate of CrazyChao record 4573. For the upper side, assigned disjoint inward unit cells to all off-axis points and counted the axis points separately."
     },
     "b22-gauss-circle-jacobi-r2-avg": {
-      "rel_dir": "b2/b22-gauss-circle-jacobi-r2-avg",
-      "sha256": "4d62311ca8e0d495dda0bb0aed6e33bb2349c35f448913f4ed1d2eb48afea434",
-      "value_exact": "46/10",
-      "value_float": 4.6,
-      "value_display": "4.6",
+      "rel_dir": "ga/b22-gauss-circle-jacobi-r2-avg",
+      "sha256": "a84192cbb4b25e737b468a4f3e5fd707b2f1d65dda78dc2552e9c9f53fb242a9",
+      "value_exact": "4443/1000",
+      "value_float": 4.443,
+      "value_display": "4.443",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 217,
-      "source_kb": 13.49,
+      "line_count": 348,
+      "source_kb": 19.9,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Half-open lattice cells bound the discrepancy for x above 100. Kernel-checked row sums cover x from 1 through 100."
+      "notes": "Used inward unit cells for off-axis lattice points and kept the inner-ball estimate of the existing proof. The finite certificate covers squared radii through 100."
     },
     "b22-gauss-circle-mean-square-const": {
       "rel_dir": "b2/b22-gauss-circle-mean-square-const",
