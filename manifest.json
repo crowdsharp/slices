@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T22:03:13Z",
-  "manifest_sha256": "7040b05a13731f7e1cd23fafb466825867a0a221e5c83634ad85037917e2d97d",
+  "generated_at": "2026-12-15T22:05:58Z",
+  "manifest_sha256": "c910136c2b071825d8324873f9d187febe4080d1e25d1476b764bc6fc2b6c167",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -72167,23 +72167,23 @@
     },
     "b173-motzkin-rate-n18": {
       "rel_dir": "mo/b173-motzkin-rate-n18",
-      "sha256": "c345e8dbf32a22c409bd4aaa493f6056077f6864729e321fcd1c286e63ec5a7a",
-      "value_exact": "1527/2000",
-      "value_float": 0.7635,
-      "value_display": "0.7635 (1527/2000)",
+      "sha256": "75549809f3d501bea0ee507a07bab010bc97aacaf729c8acf149a1f9779d61a3",
+      "value_exact": "123/155",
+      "value_float": 0.7935483870967742,
+      "value_display": "0.79355 (123/155)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 5.96,
+      "line_count": 52,
+      "source_kb": 5.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Kernel-checks the Motzkin count and compares integer powers to certify the locked logarithmic rate."
+      "notes": "The exact Motzkin count 6536382 gives the rate via 3^2214 <= 6536382^155."
     },
     "b173-motzkin-rate-n19": {
       "rel_dir": "mo/b173-motzkin-rate-n19",
@@ -73966,24 +73966,24 @@
       "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
     },
     "b175-involutions-rate-n19": {
-      "rel_dir": "b1/b175-involutions-rate-n19",
-      "sha256": "7686a95441c29782bb1db6012bb326d7984646a53431127b7d6bc48b31fabda7",
-      "value_exact": "31/78",
-      "value_float": 0.3974358974358974,
-      "value_display": "0.39744 (31/78)",
+      "rel_dir": "in/b175-involutions-rate-n19",
+      "sha256": "36c507d966b589444e86cacc757e0f91afc59af95ab8a84ccdd639e2561e9b2c",
+      "value_exact": "585/1468",
+      "value_float": 0.39850136239782014,
+      "value_display": "0.39850 (585/1468)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.21,
+      "line_count": 53,
+      "source_kb": 5.75,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "The exact involution count 4809701440 exceeds the threshold via an integer power comparison."
     },
     "b175-involutions-rate-n20": {
       "rel_dir": "b1/b175-involutions-rate-n20",
