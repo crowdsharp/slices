@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "3219/2",
-  "value_display": "3219/2",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "3217/2",
+  "value_display": "1608.5",
+  "notes": "Evaluated the square root at an even power of two and applied the certified Mathlib upper bracket for π.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "770fae58879b72a2377f144e5ad2900b19c63f6f006c97a482fb56a809cc33e5",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "94479a296c87edcb9f39318040cdac90d52e82142365c137afb3e4c7f385bbe6",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1609.5
+  "value_float": 1608.5
 }

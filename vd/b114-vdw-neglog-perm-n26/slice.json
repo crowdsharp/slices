@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "237/10",
-  "value_display": "237/10",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "469/20",
+  "value_display": "23.45",
+  "notes": "Used the existing dyadic log decomposition with a four-term certified log series and exact rational arithmetic.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "486a00cb0897e31b941d3d9d7baebac26720248d3c39023a7a389d350ca7ff52",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "d5f4550a555b935b67381eece7a0673df1489ca4ad49812a53d0cec43bbe2410",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 23.7
+  "value_float": 23.45
 }

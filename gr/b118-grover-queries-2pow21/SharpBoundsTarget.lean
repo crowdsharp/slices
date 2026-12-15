@@ -1,24 +1,6 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.RealSqrt
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/gr/b118-grover-queries-2pow21/ (exclude .lake/) -/
-
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.RealSqrt
 
 namespace SharpBounds
 
@@ -26,17 +8,17 @@ namespace SharpBounds
 noncomputable def target_pred (C : ℝ) : Prop :=
   (Real.pi / 4) * Real.sqrt ((2 ^ 21 : ℕ) : ℝ) ≤ C
 
-theorem target_bound : target_pred (56919 / 50) := by
+theorem target_bound : target_pred (113738/100) := by
   unfold target_pred
-  have hp : Real.pi / 4 ≤ (314159265358979323847/400000000000000000000 : ℝ) := by linarith only [Real.pi_lt_d20]
-  have hs : Real.sqrt ((2 ^ 21 : ℕ) : ℝ) ≤ (455352000000000000000000/314159265358979323847 : ℝ) := by
-    rw [Real.sqrt_le_iff]
-    constructor <;> norm_num
+  let R : ℝ := (2 : ℝ) ^ 10 * (1414213563 / 1000000000)
+  have hs : Real.sqrt (((2 : ℕ) ^ 21 : ℕ) : ℝ) ≤ R :=
+    Real.sqrt_le_iff.mpr ⟨by norm_num [R], by norm_num [R]⟩
+  have hp : Real.pi / 4 ≤ (3.14159265358979323847 : ℝ) / 4 := by
+    linarith only [Real.pi_lt_d20]
   calc
-    _ ≤ (314159265358979323847/400000000000000000000 : ℝ) * Real.sqrt ((2 ^ 21 : ℕ) : ℝ) :=
-      mul_le_mul_of_nonneg_right hp (Real.sqrt_nonneg _)
-    _ ≤ (314159265358979323847/400000000000000000000 : ℝ) * (455352000000000000000000/314159265358979323847 : ℝ) := mul_le_mul_of_nonneg_left hs (by norm_num)
-    _ = _ := by norm_num
+    _ ≤ ((3.14159265358979323847 : ℝ) / 4) * R :=
+      mul_le_mul hp hs (Real.sqrt_nonneg _) (by norm_num)
+    _ ≤ _ := by norm_num [R]
 
 end SharpBounds
 
