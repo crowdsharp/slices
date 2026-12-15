@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "6",
-  "value_display": "6",
-  "notes": "Improves the literature coefficient 8 to 6. Off-diagonal solutions are encoded by reduced difference ratios and a parity-determined factor, then summed using a harmonic estimate.",
+  "value_exact": "11/2",
+  "value_display": "Hua quadratic moment bound with the reduced-ratio correction",
+  "notes": "Keeps the inverse-square correction term in the canonical pair count. Summing the first twelve correction terms gives 11/2 for X at least 13. A cubic bound and logarithm brackets handle X from 2 through 12.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "15256a377f1646baee15409e7de707d26c0cb0f6198c5eaad12ff73458e5c088",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "250031c035de1066264313edf055c5ad4612e6a368617fb224ec7260ba57a7a4",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 6.0
+  "value_float": 5.5
 }

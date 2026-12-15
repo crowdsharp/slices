@@ -13,13 +13,6 @@ import Mathlib.Tactic.IntervalCases
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B23WeylHuaLemmaK2Bound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B23WeylHuaLemmaK2Bound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/we/b23-weyl-hua-lemma-k2/ (exclude .lake/) -/
-
-
 open Classical
 
 namespace SharpBounds
@@ -343,51 +336,56 @@ private theorem hua_harmonic_bound {X : ℕ} (hX : 2 ≤ X) :
   simp only [Nat.cast_one, inv_one] at hh
   linarith
 
-private theorem hua_canonical_log_bound {X : ℕ} (hX : 2 ≤ X) :
-    (huaCanonical X).card ≤ (X : ℝ)^2 * Real.log X + (3/4 : ℝ) * X^2 := by
+private theorem hua_canonical_log_bound_13 {X : ℕ} (hX : 13 ≤ X) :
+    (huaCanonical X).card ≤ (X : ℝ)^2 * Real.log X + (7/16 : ℝ) * X^2 := by
+  have hX2 : 2 ≤ X := by omega
   have hb := huaCanonical_count X
   have hb' : ((huaCanonical X).card : ℝ) ≤
       ∑ u ∈ Icc 2 X, ((u-1 : ℕ) : ℝ) * ((X/u : ℕ) : ℝ) * ((X/u : ℕ) + 1) := by
     exact_mod_cast hb
   have hterm (u : ℕ) (hu : u ∈ Icc 2 X) :
       ((u-1 : ℕ) : ℝ) * ((X/u : ℕ) : ℝ) * ((X/u : ℕ) + 1) ≤
-        (X : ℝ)^2 / u + X - (if u=2 then (X : ℝ)^2 / 4 else 0) := by
+        (X : ℝ)^2 / u + X - (X : ℝ)^2 / (u : ℝ)^2 := by
     have hu2 := (Finset.mem_Icc.mp hu).1
     have hu0 : 0 < (u : ℝ) := by exact_mod_cast (by omega : 0 < u)
-    have hu1 : 1 ≤ (u : ℝ) := by exact_mod_cast (by omega : 1 ≤ u)
     have hdiv : ((X/u : ℕ) : ℝ) ≤ (X : ℝ) / u := by
       refine (le_div_iff₀ hu0).mpr ?_
       exact_mod_cast Nat.div_mul_le_self X u
     calc
       _ ≤ ((u:ℝ)-1) * ((X:ℝ)/u) * ((X:ℝ)/u+1) := by
+        have hu1 : (1 : ℝ) ≤ u := by exact_mod_cast (show 1 ≤ u by omega)
+        have hsub := sub_nonneg.mpr hu1
+        have hd0 : 0 ≤ (X:ℝ)/u := div_nonneg (Nat.cast_nonneg _) hu0.le
+        have hmul := mul_nonneg hsub hd0
         rw [Nat.cast_sub (by omega : 1 ≤ u), Nat.cast_one]
         gcongr
       _ = (X:ℝ)^2/u+X-(X:ℝ)^2/(u:ℝ)^2-(X:ℝ)/u := by
         field_simp
         ring
-      _ ≤ _ := by
-        by_cases h : u=2
-        · subst u
-          simp only [ite_true, Nat.cast_ofNat]
-          norm_num
-          positivity
-        · rw [ite_eq_right h, sub_zero]
-          have hm : 0 ≤ (X:ℝ)^2 / (u:ℝ)^2 := by positivity
-          have hn : 0 ≤ (X:ℝ)/u := by positivity
-          linarith only [hm,hn]
+      _ ≤ _ := sub_le_self _ (div_nonneg (Nat.cast_nonneg _) hu0.le)
+  let J : Finset ℕ := {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}
+  have hJ : J ⊆ Icc 2 X := by
+    intro j hj
+    simp only [J, Finset.mem_insert, Finset.mem_singleton] at hj
+    rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  have hs0 : (9/16 : ℝ) ≤ ∑ j ∈ J, ((j : ℝ)^2)⁻¹ := by
+    norm_num [J, Finset.sum_insert, Finset.sum_singleton, Finset.mem_insert, Finset.mem_singleton]
+  have hs1 : (9/16 : ℝ) ≤ ∑ j ∈ Icc 2 X, ((j : ℝ)^2)⁻¹ :=
+    hs0.trans (Finset.sum_le_sum_of_subset_of_nonneg hJ (fun j _ _ => by positivity))
+  have hs2 := mul_le_mul_of_nonneg_left hs1 (sq_nonneg (X : ℝ))
   have hsum := Finset.sum_le_sum hterm
-  have hXr : (2 : ℝ) ≤ X := by exact_mod_cast hX
   refine hb'.trans (hsum.trans ?_)
   rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  simp only [Finset.sum_ite_eq', Finset.left_mem_Icc.mpr hX, ite_true]
   simp only [div_eq_mul_inv, ← Finset.mul_sum, Finset.sum_const, Nat.card_Icc, nsmul_eq_mul]
   have hcard : (↑(X + 1 - 2 : ℕ) : ℝ) ≤ X := by exact_mod_cast (by omega : X+1-2 ≤ X)
-  have hh := mul_le_mul_of_nonneg_left (hua_harmonic_bound hX) (sq_nonneg (X:ℝ))
+  have hh := mul_le_mul_of_nonneg_left (hua_harmonic_bound hX2) (sq_nonneg (X:ℝ))
   have hi := mul_le_mul_of_nonneg_right hcard (Nat.cast_nonneg X : (0:ℝ) ≤ X)
-  nlinarith only [hh,hi]
+  nlinarith only [hh, hi, hs2]
 
-private theorem hua_six_bound (X : ℕ) (hX : 2 ≤ X) :
-    ((huaSolutions X).card : ℝ) ≤ 6*(X:ℝ)^2*Real.log X := by
+theorem target_bound : B23WeylHuaLemmaK2Bound (11 / 2) := by
+  intro X hX
+  change ((huaSolutions X).card : ℝ) ≤ _
   by_cases hlarge : 13 ≤ X
   · have hlog : (5/2 : ℝ) ≤ Real.log X := by
       have hXr : (13 : ℝ) ≤ X := by exact_mod_cast hlarge
@@ -397,33 +395,42 @@ private theorem hua_six_bound (X : ℕ) (hX : 2 ≤ X) :
         show (25:ℝ) = 5^2 by norm_num, Real.log_pow] at h0
       norm_num at h0
       linarith only [h0,Real.log_five_gt_d9,Real.log_two_lt_d9]
-    have h := hua_canonical_log_bound hX
+    have h := hua_canonical_log_bound_13 hlarge
     have hb : ((huaSolutions X).card : ℝ) ≤ 2*(X:ℝ)^2 + 4*((huaCanonical X).card : ℝ) := by
       exact_mod_cast hua_total_count X
     have hh := mul_le_mul_of_nonneg_left hlog (sq_nonneg (X:ℝ))
     nlinarith only [h,hb,hh]
   · have hb : ((huaSolutions X).card : ℝ) ≤ (X:ℝ)^3 := by exact_mod_cast hua_cubic_count X
-    have hXr : (2:ℝ) ≤ X := by exact_mod_cast hX
-    have hX12 : (X:ℝ) ≤ 12 := by exact_mod_cast (by omega : X≤12)
-    have hlog : (X:ℝ) ≤ 6*Real.log X := by
-      by_cases h4 : X ≤ 4
-      · have hr : (X:ℝ) ≤ 4 := by exact_mod_cast h4
-        have h := Real.log_le_log (by norm_num : (0:ℝ)<2) hXr
+    have hX12 : (X:ℝ) ≤ 12 := by exact_mod_cast (by omega : X ≤ 12)
+    have hlog : (X:ℝ) ≤ (11 / 2 : ℝ) * Real.log X := by
+      by_cases h3 : X ≤ 3
+      · have hr : (X:ℝ) ≤ 3 := by exact_mod_cast h3
+        have h2r : (2:ℝ) ≤ X := by exact_mod_cast hX
+        have h := Real.log_le_log (by norm_num : (0:ℝ)<2) h2r
         linarith only [hr,h,Real.log_two_gt_d9]
-      by_cases h9 : X ≤ 9
-      · have hr : (X:ℝ) ≤ 9 := by exact_mod_cast h9
-        have h5 : (5:ℝ) ≤ X := by exact_mod_cast (by omega : 5≤X)
-        have h := Real.log_le_log (by norm_num : (0:ℝ)<5) h5
-        linarith only [hr,h,Real.log_five_gt_d9]
-      · have h10 : (10:ℝ) ≤ X := by exact_mod_cast (by omega : 10≤X)
-        have h := Real.log_le_log (by norm_num : (0:ℝ)<10) h10
-        rw [show (10:ℝ) = 2*5 by norm_num, Real.log_mul (by norm_num) (by norm_num)] at h
-        linarith only [hX12,h,Real.log_two_gt_d9,Real.log_five_gt_d9]
+      by_cases h8 : X ≤ 8
+      · have hr : (X:ℝ) ≤ 8 := by exact_mod_cast h8
+        have h4r : (4:ℝ) ≤ X := by exact_mod_cast (by omega : 4 ≤ X)
+        have h := Real.log_le_log (by norm_num : (0:ℝ)<4) h4r
+        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at h
+        norm_num at h
+        have h9 : (X:ℝ) ≤ 7 ∨ X = 8 := by
+          by_cases p : X = 8
+          · exact Or.inr p
+          · exact Or.inl (by exact_mod_cast (show X ≤ 7 by omega))
+        rcases h9 with h7 | he
+        · linarith only [h7,h,Real.log_two_gt_d9]
+        · subst X
+          change (8:ℝ) ≤ 11/2 * Real.log 8
+          rw [show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow]
+          linarith only [Real.log_two_gt_d9]
+      · have h9r : (9:ℝ) ≤ X := by exact_mod_cast (by omega : 9 ≤ X)
+        have h := Real.log_le_log (by norm_num : (0:ℝ)<9) h9r
+        rw [show (9:ℝ) = 3 ^ 2 by norm_num, Real.log_pow] at h
+        norm_num at h
+        linarith only [hX12,h,Real.log_three_gt_d9]
     have hh := mul_le_mul_of_nonneg_left hlog (sq_nonneg (X:ℝ))
     nlinarith only [hb,hh]
-
-theorem target_bound : B23WeylHuaLemmaK2Bound (6) := by
-  exact hua_six_bound
 
 end SharpBounds
 
