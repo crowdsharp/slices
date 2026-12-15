@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "8923/100",
-  "value_display": "8923/100",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "8873/100",
+  "value_display": "88.73",
+  "notes": "Applied the certified Mathlib rational upper bound on log 2 to the frozen linear expression.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "2f1ab33e044d94692a3e3fe5d9a9127523f8adf27b9d0affe71d31434f3ddf33",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "74e5d02404e4493ea6805f8e9995dfd41a6c36e348b76b724a4967547ee6a744",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 89.23
+  "value_float": 88.73
 }
