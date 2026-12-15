@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:18:30Z",
-  "manifest_sha256": "3cc4b68c756018ff18bff3ef68a57bddc870fb4d3d947adfb1bccf3132fed763",
+  "generated_at": "2026-12-15T20:23:52Z",
+  "manifest_sha256": "11e71d1fe78baf35a72b9c82c78f19f68fa690ac60e76bc924f521fee166d3eb",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -546,64 +546,64 @@
       "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v3-fact-27": {
-      "rel_dir": "b1/b100-legendre-v3-fact-27",
-      "sha256": "ea71053f8a2d16a491f4c97ec316449baa7f921c9e8a4b0e19d3ee6de2eb5aa4",
-      "value_exact": "12",
-      "value_float": 12.0,
-      "value_display": "12",
+      "rel_dir": "le/b100-legendre-v3-fact-27",
+      "sha256": "70d58fdabdf845a6c3c29c9e2801bca0860b21a055779cafa7f84c76cd466ed3",
+      "value_exact": "13",
+      "value_float": 13.0,
+      "value_display": "13",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.84,
+      "line_count": 40,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v3-fact-50": {
-      "rel_dir": "b1/b100-legendre-v3-fact-50",
-      "sha256": "52a70e7c1dcc2070f7ed35f7f367bb77618f3a5cee2cbf03fef28dadb16803a9",
-      "value_exact": "21",
-      "value_float": 21.0,
-      "value_display": "21",
+      "rel_dir": "le/b100-legendre-v3-fact-50",
+      "sha256": "cc64a2cea97437fc44888f83b425865c01140e902a77956e12e58d350fadb21c",
+      "value_exact": "22",
+      "value_float": 22.0,
+      "value_display": "22",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.84,
+      "line_count": 40,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v3-fact-81": {
-      "rel_dir": "b1/b100-legendre-v3-fact-81",
-      "sha256": "0c087199a87e2bbcb23fd3ed17eb89866797e1f9806507759167b422652ad500",
-      "value_exact": "39",
-      "value_float": 39.0,
-      "value_display": "39",
+      "rel_dir": "le/b100-legendre-v3-fact-81",
+      "sha256": "fdd43a37bf174e98b9337b0b55b40b0b345709677d40f86b33b97a11cb990454",
+      "value_exact": "40",
+      "value_float": 40.0,
+      "value_display": "40",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.84,
+      "line_count": 40,
+      "source_kb": 4.9,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v5-fact-100": {
       "rel_dir": "b1/b100-legendre-v5-fact-100",
@@ -116646,24 +116646,24 @@
       "notes": "A directed-rounding prime product through 100001 gives a certified prefix. A modulo-six product comparison controls the remaining factors by a telescoping rational bound, and every extra prime-divisor factor is at least one. The finite checking method is adapted from the TwinJacobsthal release archive."
     },
     "b23-lemoine-small-verified-lean": {
-      "rel_dir": "b2/b23-lemoine-small-verified-lean",
-      "sha256": "5883634ea54a918c5d972a174a096bbedf3f0f440ce32f12f95c09e81582791c",
-      "value_exact": "2001",
-      "value_float": 2001.0,
-      "value_display": "2001",
+      "rel_dir": "le/b23-lemoine-small-verified-lean",
+      "sha256": "b3515a9e26b8b61075e0b177bb0df5d263bdb2b343df1028d06114acb10cae88",
+      "value_exact": "1000001",
+      "value_float": 1000001.0,
+      "value_display": "1,000,001",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 221,
-      "source_kb": 12.1,
+      "line_count": 210,
+      "source_kb": 11.96,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Twenty-five bounded structural certificates cover every odd input from 7 through 2001 using trial-division-certified prime witnesses."
+      "notes": "Ported the previously checked BitsetPrefix sieve to this exact finite lock. The odd-composite bitset and the shifts by certified primes cover every odd input from 7 through 1,000,001."
     },
     "b23-mantel-turan-additive-sumfree": {
       "rel_dir": "slices/b23-mantel-turan-additive-sumfree",
@@ -271726,44 +271726,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b59-hasse-elliptic-p11": {
-      "rel_dir": "b5/b59-hasse-elliptic-p11",
-      "sha256": "4e679705ba1c52461d651bbe97fb49f568970704cc8ef322bfb428412f86727e",
-      "value_exact": "2",
-      "value_float": 2.0,
-      "value_display": "2",
+      "rel_dir": "ha/b59-hasse-elliptic-p11",
+      "sha256": "303248aa6bfc06ed773db89300765c25e57877aa650e0ee12b884c5fa26677eb",
+      "value_exact": "6030227/10000000",
+      "value_float": 0.6030227,
+      "value_display": "0.6030227",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.78,
+      "line_count": 41,
+      "source_kb": 4.94,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Counted the points in the frozen finite field and compared the squared trace gap with the proposed rational bound."
     },
     "b59-hasse-elliptic-p13": {
-      "rel_dir": "b5/b59-hasse-elliptic-p13",
-      "sha256": "7699ddbb7451bf40561122a01bc265845640fd577ed351cfb8b4cb09512460af",
-      "value_exact": "2",
-      "value_float": 2.0,
-      "value_display": "2",
+      "rel_dir": "ha/b59-hasse-elliptic-p13",
+      "sha256": "d8da2ab63aefaf74431532e2da13791bb3c3b798b517a2753aca5f0cc2e461b7",
+      "value_exact": "2773501/2500000",
+      "value_float": 1.1094004,
+      "value_display": "1.1094004",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.78,
+      "line_count": 41,
+      "source_kb": 4.94,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Counted the points in the frozen finite field and compared the squared trace gap with the proposed rational bound."
     },
     "b59-irreducible-f2-deg4": {
       "rel_dir": "b5/b59-irreducible-f2-deg4",
@@ -303286,44 +303286,44 @@
       "notes": "A structurally recursive coprimality count, proved equal to Euler totient, yields the exact prefix sum 2480 at 90."
     },
     "b92-fermat-two-squares-101": {
-      "rel_dir": "b9/b92-fermat-two-squares-101",
-      "sha256": "4aec74665e919f9f2e9e6d58fede86cacbc32f278a0ecec331e6be8739123592",
-      "value_exact": "12",
-      "value_float": 12.0,
-      "value_display": "12",
+      "rel_dir": "fe/b92-fermat-two-squares-101",
+      "sha256": "46fcf225c5932cd163a27660cf85ff41344822eea3a097ef23cbf7196a869682",
+      "value_exact": "1",
+      "value_float": 1.0,
+      "value_display": "1",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.17,
+      "line_count": 29,
+      "source_kb": 4.37,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "The frozen predicate bounds the second leg b. The ordered witness a = 10 and b = 1 gives 10² + 1² = 101 and b ≤ 1."
     },
     "b92-fermat-two-squares-109": {
-      "rel_dir": "b9/b92-fermat-two-squares-109",
-      "sha256": "b02f89d999fec98b48dc0830e9a21e58cfc1082dca31ffb3d73101408c41d30e",
-      "value_exact": "12",
-      "value_float": 12.0,
-      "value_display": "12",
+      "rel_dir": "fe/b92-fermat-two-squares-109",
+      "sha256": "6a453e3440a195006b3b2ff51c712b69bbc4a344e19f979527d7835e4981f7ef",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.17,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the ordered witness (10, 3). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-113": {
       "rel_dir": "b9/b92-fermat-two-squares-113",
