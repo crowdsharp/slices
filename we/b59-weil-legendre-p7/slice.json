@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "0",
+  "value_display": "0",
+  "notes": "Checked all 49 affine pairs over ZMod 7 and added the point at infinity, giving exactly eight points and zero gap.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3048e745242d1831764b284e34874d2a855bc6beb980489e862d599d2c398a4c",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "6e73b7b8d416b6673ea2001478c282a9af05fe0a3bd53d29941fa08274b29bf1",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 0.0
 }

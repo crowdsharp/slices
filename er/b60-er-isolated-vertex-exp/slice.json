@@ -1,17 +1,17 @@
 {
   "slug": "b60-er-isolated-vertex-exp",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "14423/10000",
-  "value_display": "1.4423 (14423/10000)",
-  "notes": "Proved the locked predicate at 14423/10000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "value_exact": "6025458717/5000000000",
+  "value_display": "1.2050917434",
+  "notes": "Used a quadratic upper bound on log(1-y) and a uniform tail bound of 6/(5n) for n at least 4. The exact small case n=3 gives the sharper endpoint.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "dfcb438146c47a1f34cb01c840986d4ec044dacea90114ec0970bbf6c216ac5e",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "f426752fee18808f7e1d1ce624fff00391fa0b1f03712b641d2883d2edae75e4",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.4423
+  "value_float": 1.2050917434
 }
