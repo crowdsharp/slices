@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T14:53:38Z",
-  "manifest_sha256": "dd5dfbd72335ac34e4f4ea78c012fe5b1d5cf1e5cff8c1a704e21ea947003718",
-  "slice_count": 24257,
+  "generated_at": "2026-12-15T14:59:03Z",
+  "manifest_sha256": "bd03d5c5efdd6613864fb673bab4bbfadec274d4283fc4d5a0a16bb98db8e664",
+  "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -485144,6 +485144,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "Proves the uniform Hardy–Ramanujan partition error for every n ≥ 1. The proof evaluates the cyclic Farey contour, derives the exact Rademacher series for Mathlib partition counts, and combines the explicit tail estimate with the finite range through 100. Lean 4.36.0 at trust zero, Mathlib leaf imports, standard axioms only. The eta transformation is adapted from PaperLib HalfWeightEta (Apache-2.0), commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86."
+    },
+    "b21-axler-pi-4th-order-upper": {
+      "rel_dir": "ax/b21-axler-pi-4th-order-upper",
+      "sha256": "d60165abfad3e038f005ced3fb78191b3bb60df669e062b356bc33b2a448d39d",
+      "value_exact": "24000001/1000000",
+      "value_float": 24.000001,
+      "value_display": "24.00000 (24000001/1000000)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 12698,
+      "source_kb": 595.09,
+      "has_target_lean": true,
+      "contributor": "ChubbyChaCha",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Exact locked eventual Axler bound at 24000001/1000000. The general theorem establishes every c4>24. The locked predicate elaborates immediately after the Mathlib leaf imports. Abel summation and a fourth-order antiderivative apply the bundled Apache-2.0 StrongPNT proof (PrimeNumberTheoremAnd 127b50e33f6033e2147921167a117af96d9ba4ea) and the theta transfer adapted from Jason Davies. Lean 4.36.0 Lake build and standard-axiom audit passed. The cutoff is existential as in the lock."
     }
   },
   "summit_slices": {
