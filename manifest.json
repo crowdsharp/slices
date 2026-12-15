@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T01:46:23Z",
-  "manifest_sha256": "635bbf502945ad6bccf4a0e38b1f83f5acae860e84ca28fa629e59da3cf2bf07",
+  "generated_at": "2026-12-15T02:29:27Z",
+  "manifest_sha256": "b00fb117556557b7afdbeddaa80c08c8341db25dda2b20fe564d35fe5e4b35e7",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -2886,24 +2886,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b102-three-squares-22": {
-      "rel_dir": "b1/b102-three-squares-22",
-      "sha256": "628a7465abb052d318af96a0d21b41b4f1aefcb896f1b147c3955f30fb1e13eb",
-      "value_exact": "4",
-      "value_float": 4.0,
-      "value_display": "4",
+      "rel_dir": "th/b102-three-squares-22",
+      "sha256": "60b838f09062e668aa766b3310fbb03a711de2f2958133d1094f4cce00ec563c",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.15,
+      "line_count": 31,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by supplying an explicit three-square representation with maximum leg equal to the submitted bound. Lean 4.36.0 trust zero."
     },
     "b102-three-squares-27": {
       "rel_dir": "b1/b102-three-squares-27",
