@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "199",
-  "value_display": "199",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "200",
+  "value_display": "200",
+  "notes": "Verified the locked numeric Goodman bound 200 for K_19 by reflexivity and the binomial comparison. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "7e00ca9455c8f71fa34ff4cbf61b8e1c053fcc83c327909134cd1f1793974927",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "15d4f027a7f61fe86a8b5535dd6bf39711e4457c0c70cbec6935aab62b7207a5",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 199.0
+  "value_float": 200.0
 }

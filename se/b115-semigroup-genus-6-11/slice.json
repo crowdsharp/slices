@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "24",
-  "value_display": "24",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "25",
+  "value_display": "25",
+  "notes": "Checked coprimality of generators 6 and 11 and evaluated the locked genus formula exactly as 25. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "bad74bc178113014c55c1379e8c7bfd0b8180b54c7c9855614d1a03e86a478c0",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "186c437451cff647dda035b527107803ed4b79343c60f3dbd5536f538666c5fc",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 24.0
+  "value_float": 25.0
 }
