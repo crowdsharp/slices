@@ -1,25 +1,8 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.Ring
-
-@[expose] public section
-
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/me/b130-mertens-recip-60/ (exclude .lake/) -/
-
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 
 namespace SharpBounds
 
@@ -29,7 +12,7 @@ noncomputable def target_pred (C : ℝ) : Prop :=
 
 set_option maxRecDepth 2048 in
 set_option maxHeartbeats 400000 in
-theorem target_bound : target_pred (1677 / 1000) := by
+theorem target_bound : target_pred (1697/1000) := by
   unfold target_pred
   let s : Finset ℕ := {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59}
   have hs : s ⊆ Finset.filter Nat.Prime (Finset.Icc 1 60) := by

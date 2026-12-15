@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1829/1000",
-  "value_display": "1829/1000",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "1849/1000",
+  "value_display": "1.849",
+  "notes": "Checked the explicit finite prime subset with norm_num and used its exact rational reciprocal sum to sharpen the lower bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b515d782bfc1c3c5a45d0d229695c4a83a4a376b108cdf45f90b5f059925d154",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "bb253e07f66709ff015b9364e4411c5a840aa45859ecbdf92b0364b3d71b11d6",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.829
+  "value_float": 1.849
 }
