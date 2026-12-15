@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T23:48:54Z",
-  "manifest_sha256": "57f9b398c117c5666b56fe0c36983688839dd9a8ba6249387ef7690af74fe8f5",
+  "generated_at": "2026-12-15T23:52:44Z",
+  "manifest_sha256": "74b8aed9920105b8b85b625587023bff92cc7acc6a9e83c607894129b7c34916",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -182947,23 +182947,23 @@
     },
     "b33-grimm-prime-power-exclusion-span": {
       "rel_dir": "gr/b33-grimm-prime-power-exclusion-span",
-      "sha256": "24305f16c901db0e4401828cc70b2a67b169f46c2e961953fcaf281a067b1655",
-      "value_exact": "4096",
-      "value_float": 4096.0,
-      "value_display": "4096",
+      "sha256": "f929ecf003cfc5265ab88ac22c19718292953e22f159a8560bf4d1b6160ad446",
+      "value_exact": "16384",
+      "value_float": 16384.0,
+      "value_display": "16384",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1766,
-      "source_kb": 161.68,
+      "line_count": 1178,
+      "source_kb": 93.2,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Kernel-checked recursive prime cut certificate and explicit distinct prime factor assignments for every qualifying interval through 4096."
+      "notes": "The packed structural checker certifies distinct prime-divisor assignments through 16384. Exact assignments were generated for every maximal composite run and sealed across verified prime separators."
     },
     "b33-grimm-sylvester-schur-binomial-primes": {
       "rel_dir": "b3/b33-grimm-sylvester-schur-binomial-primes",
