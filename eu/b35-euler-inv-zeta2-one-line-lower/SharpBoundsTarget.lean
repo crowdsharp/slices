@@ -42,12 +42,12 @@ private theorem recipProdLimit :
   simp only [hs, Complex.ofReal_re, Function.comp_def] at hh
   exact hh
 
-theorem target_bound : target_pred (151981775463506657/250000000000000000 : ℝ) := by
+theorem target_bound : target_pred (6079271018540266286604/10000000000000000000000 : ℝ) := by
   have hπ : Real.pi^2 ≤ (3.14159265358979323847 : ℝ)^2 := by
     exact pow_le_pow_left₀ Real.pi_pos.le Real.pi_lt_d20.le 2
-  have hC : (151981775463506657/250000000000000000 : ℝ) ≤ 6 / Real.pi^2 := by
+  have hC : (6079271018540266286604/10000000000000000000000 : ℝ) ≤ 6 / Real.pi^2 := by
     apply (le_div_iff₀ (by positivity : 0 < Real.pi^2)).2
-    have h := mul_le_mul_of_nonneg_left hπ (show (0 : ℝ) ≤ 151981775463506657/250000000000000000 by norm_num)
+    have h := mul_le_mul_of_nonneg_left hπ (show (0 : ℝ) ≤ 6079271018540266286604/10000000000000000000000 by norm_num)
     linarith only [h]
   intro F hF
   refine ⟨hC.trans ?_, hC⟩
@@ -66,4 +66,5 @@ theorem target_bound : target_pred (151981775463506657/250000000000000000 : ℝ)
 
 end SharpBounds
 
+set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

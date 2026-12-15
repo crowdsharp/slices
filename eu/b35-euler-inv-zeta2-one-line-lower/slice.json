@@ -1,17 +1,17 @@
 {
   "slug": "b35-euler-inv-zeta2-one-line-lower",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "151981775463506657/250000000000000000",
-  "value_display": "0.60793",
-  "notes": "Uses the finite Euler product for ζ(2), its value π²/6, and Mathlib's twenty-place upper bound on π to obtain a rational lower bound within 10⁻¹⁸ of 6/π².",
+  "value_exact": "1519817754635066571651/2500000000000000000000",
+  "value_display": "0.6079271018540266286604",
+  "notes": "The certified 20-decimal upper enclosure of pi in Mathlib improves the exact rational lower bound for the reciprocal Euler product.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "921e42fead3ca449a6f6706a3273e7384deb1a71feb85428ded7c36ef156dbde",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "9aae13e61a0caf3b317f15cf4d25beaeae6395eee7fffaf2741c3e7b8bc8703d",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.6079271018540267
 }
