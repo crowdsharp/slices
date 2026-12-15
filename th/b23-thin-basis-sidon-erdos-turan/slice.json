@@ -6,12 +6,12 @@
   "offsite_author": "Nakamoto Umaru",
   "offsite_source": "Finite Sidon upper bound, commit d0fed5eb17a0426516170aabfd993b93ab1614cd",
   "reference_url": "https://doi.org/10.5281/zenodo.24852846",
-  "value_exact": "12389/12500",
-  "value_display": "0.99112 (12389/12500)",
-  "notes": "All N >= 1. Integer windows of length ceil(N^(3/4)) give sqrt(N)+N^(1/4)+1/2, covering N below 10^7. Above that threshold, the direct Sidon-set form of the explicit 2*sqrt(2)/3 bound by Nakamoto Umaru gives the locked inequality. This version removes the upstream Finset namespace wrapper and verifies the exact CrowdSharp lock.",
+  "value_exact": "991031/1000000",
+  "value_display": "0.991031",
+  "notes": "Sharpens the bounded interval part of the prior record 61994 by replacing the window remainder 1/2 with 1239/2500 and using the rational fourth-root bound 56.2342. Retains the credited verified asymptotic proof for N at least 10^7.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5084f32983ae1247073dbaafb1e332daabbb054d121471bfd294a3afd480a902",
-  "recorded_date": "2026-12-14",
+  "proof_sha256": "22aae67f1c8b47916c03483d3e63aecb782a8ff7f33167097b89c9dd73bad286",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.99112
+  "value_float": 0.991031
 }

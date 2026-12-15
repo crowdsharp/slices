@@ -4352,35 +4352,96 @@ end
 
 namespace SidonWindows
 
+theorem elementary_sidon_upper_bounded {A : Finset ℕ} {N : ℕ} (hN : 1 ≤ N)
+    (htmax : (N : ℝ) ^ (1 / 4 : ℝ) ≤ (562342/10000 : ℝ))
+    (hA : A ⊆ Finset.Icc 1 N) (hS : PairSumUnique A) :
+    (A.card : ℝ) ≤ Real.sqrt (N : ℝ) + (N : ℝ) ^ (1 / 4 : ℝ) + 1239 / 2500 := by
+  let t : ℝ := (N : ℝ) ^ (1 / 4 : ℝ)
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have ht : 1 ≤ t := Real.one_le_rpow hN1 (by norm_num)
+  have ht0 : 0 ≤ t := by linarith
+  have ht4 : t^4 = (N : ℝ) := by
+    rw [show t = (N : ℝ) ^ (1 / 4 : ℝ) by rfl, ← Real.rpow_natCast,
+      ← Real.rpow_mul (by positivity)]
+    norm_num
+  have ht2 : t^2 = Real.sqrt (N : ℝ) := by
+    rw [show t = (N : ℝ) ^ (1 / 4 : ℝ) by rfl, ← Real.rpow_natCast,
+      ← Real.rpow_mul (by positivity), Real.sqrt_eq_rpow]
+    norm_num
+  let U := ⌈t^3⌉₊
+  let u : ℝ := U
+  let δ := u - t^3
+  let m : ℝ := A.card
+  let b := t^2 + t + 1239 / 2500
+  have hUlo : t^3 ≤ u := Nat.le_ceil _
+  have hUhi : u < t^3 + 1 := Nat.ceil_lt_add_one (by positivity)
+  have hUp : (0 : ℝ) < u := (pow_pos (by linarith) 3).trans_le hUlo
+  have hδa : 0 ≤ δ := sub_nonneg.mpr hUlo
+  have hδb : δ ≤ 1 := by dsimp [δ]; linarith
+  have huw : u * m^2 ≤ (t^4 + u) * (m + u - 1) := by
+    rw [ht4]
+    exact window_inequality (A := A) (N := N) (U := U) (Nat.cast_pos.mp hUp) hA hS
+  have hb : 0 < u * b^2 - (t^4 + u) * (b + u - 1) := by
+    have he : u * b^2 - (t^4 + u) * (b + u - 1) =
+        t^4 * (1239/2500 - (11/1250)*t) +
+        ((1239/2500:ℝ)^2 - 1239/2500 + 1)*t^3 +
+        δ*((2478/2500)*t^2 - (11/1250)*t +
+          ((1239/2500:ℝ)^2 - 1239/2500 + 1) - δ) := by
+      dsimp [b, δ]
+      ring
+    rw [he]
+    change t ≤ (562342/10000 : ℝ) at htmax
+    have hfirst : 0 ≤ t^4 * (1239/2500 - (11/1250)*t) :=
+      mul_nonneg (pow_nonneg ht0 _) (by linarith only [htmax])
+    have hsecond : 0 < ((1239/2500:ℝ)^2 - 1239/2500 + 1)*t^3 :=
+      mul_pos (by norm_num) (pow_pos (by linarith only [ht]) _)
+    have htsq : t ≤ t^2 := by
+      nlinarith only [mul_nonneg (sub_nonneg.mpr ht) ht0]
+    have hthird : 0 ≤ δ*((2478/2500)*t^2 - (11/1250)*t +
+          ((1239/2500:ℝ)^2 - 1239/2500 + 1) - δ) :=
+      mul_nonneg hδa (by linarith only [htsq, ht, hδb])
+    exact add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos hfirst hsecond) hthird
+  rw [← ht2]
+  change m ≤ b
+  by_contra! hm
+  have hmb : t ≤ m + b - 1 := by dsimp [b] at hm ⊢; nlinarith
+  have hfactor : 0 ≤ u * (m + b - 1) - t^4 := by
+    apply sub_nonneg.mpr
+    calc
+      t^4 = t^3 * t := by ring
+      _ ≤ u * (m + b - 1) := mul_le_mul hUlo hmb ht0 hUp.le
+  have hdif := mul_nonneg (sub_nonneg.mpr hm.le) hfactor
+  nlinarith only [huw, hb, hdif]
+
 theorem all_range_sidon_upper {N : ℕ} {A : Finset ℕ} (hN : 1 ≤ N)
     (hA : A ⊆ Finset.Icc 1 N) (hS : PairSumUnique A) :
-    (A.card : ℝ) ≤ Real.sqrt (N : ℝ) + (12389 / 12500 : ℝ) * (N : ℝ) ^ (1 / 4 : ℝ) + 1 := by
+    (A.card : ℝ) ≤ Real.sqrt (N : ℝ) + (991031 / 1000000 : ℝ) * (N : ℝ) ^ (1 / 4 : ℝ) + 1 := by
   let t : ℝ := (N : ℝ) ^ (1 / 4 : ℝ)
   have ht0 : 0 ≤ t := by dsimp [t]; positivity
   by_cases hbig : 10 ^ 7 ≤ N
   · have hs : SidonUpperBound.IsSidon (A : Set ℕ) := by
       intro a ha c hc b hb d hd he
       exact hS a ha b hb c hc d hd he
-    have hconst : 2 * Real.sqrt 2 / 3 ≤ (12389 / 12500 : ℝ) := by
+    have hconst : 2 * Real.sqrt 2 / 3 ≤ (991031 / 1000000 : ℝ) := by
       linarith only [SidonUpperBound.two_sqrt_two_div_three_lt]
     have hu := SidonUpperBound.sidon_upper_bound hbig hA hs
     have hterm := mul_le_mul_of_nonneg_right hconst ht0
     norm_num only [one_div] at *
-    change _ ≤ Real.sqrt (N : ℝ) + (12389 / 12500 : ℝ) * t + 1
+    change _ ≤ Real.sqrt (N : ℝ) + (991031 / 1000000 : ℝ) * t + 1
     linarith only [hu, hterm]
   · have ht4 : t^4 = (N : ℝ) := by
       dsimp [t]
       rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
       norm_num
-    have htmax : t ≤ (225 / 4 : ℝ) := by
+    have htmax : t ≤ (562342 / 10000 : ℝ) := by
       by_contra! htoo
-      have hh := pow_lt_pow_left₀ htoo (by norm_num : (0 : ℝ) ≤ 225 / 4) (by decide : (4 : ℕ) ≠ 0)
+      have hh := pow_lt_pow_left₀ htoo (by norm_num : (0 : ℝ) ≤ 562342 / 10000) (by decide : (4 : ℕ) ≠ 0)
       rw [ht4] at hh
       have hlt : (N : ℝ) < 10^7 := by exact_mod_cast (lt_of_not_ge hbig)
       linarith only [hh, hlt]
-    have hsmall := elementary_sidon_upper hN hA hS
-    change _ ≤ Real.sqrt (N : ℝ) + (12389 / 12500 : ℝ) * t + 1
-    change _ ≤ Real.sqrt (N : ℝ) + t + 1 / 2 at hsmall
+    have hsmall := elementary_sidon_upper_bounded hN htmax hA hS
+    change _ ≤ Real.sqrt (N : ℝ) + (991031 / 1000000 : ℝ) * t + 1
+    change _ ≤ Real.sqrt (N : ℝ) + t + 1239 / 2500 at hsmall
     linarith only [hsmall, htmax]
 
 end SidonWindows
@@ -4396,9 +4457,11 @@ def B23ThinBasisSidonErdosTuranBound (C : ℝ) : Prop :=
     (∀ a ∈ A, ∀ b ∈ A, ∀ x ∈ A, ∀ y ∈ A, a + b = x + y → (a = x ∧ b = y) ∨ (a = y ∧ b = x)) →
     (A.card : ℝ) ≤ Real.sqrt (N : ℝ) + C * (N : ℝ) ^ ((1 : ℝ) / 4) + 1
 
-theorem target_bound : B23ThinBasisSidonErdosTuranBound (12389 / 12500) := by
+theorem target_bound : B23ThinBasisSidonErdosTuranBound (991031 / 1000000) := by
   intro N A hN hA hS
   exact SidonWindows.all_range_sidon_upper hN (fun a ha => Finset.mem_Icc.mpr (hA a ha)) hS
 
-#print axioms target_bound
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
