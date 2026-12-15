@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T02:29:27Z",
-  "manifest_sha256": "b00fb117556557b7afdbeddaa80c08c8341db25dda2b20fe564d35fe5e4b35e7",
+  "generated_at": "2026-12-15T02:34:49Z",
+  "manifest_sha256": "d600e1cd0858c33b1a6a517e3748e896196699549aaf7e35ea7476e8ee572328",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -2906,8 +2906,28 @@
       "notes": "Sharpened by supplying an explicit three-square representation with maximum leg equal to the submitted bound. Lean 4.36.0 trust zero."
     },
     "b102-three-squares-27": {
-      "rel_dir": "b1/b102-three-squares-27",
-      "sha256": "8c886aa064293736edd71fa732147e220d1e8245e1fb34b79e3809e08748436d",
+      "rel_dir": "th/b102-three-squares-27",
+      "sha256": "aa17232e397be019d4006623f2009eb9940833850fd4ebae5319b9b2e35ed1eb",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 31,
+      "source_kb": 4.4,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Sharpened by supplying an explicit three-square representation with maximum leg equal to the submitted bound. Lean 4.36.0 trust zero."
+    },
+    "b102-three-squares-29": {
+      "rel_dir": "th/b102-three-squares-29",
+      "sha256": "47cf6060b67ff3452235cb3351f2d2700f90dfc47fa49d72390bbc5f67094db5",
       "value_exact": "4",
       "value_float": 4.0,
       "value_display": "4",
@@ -2917,33 +2937,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.15,
+      "line_count": 31,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
-    },
-    "b102-three-squares-29": {
-      "rel_dir": "b1/b102-three-squares-29",
-      "sha256": "ad4a50d3f79d90a4a07232577cd36cc5b9f26809c801808e818abbb8179a78b8",
-      "value_exact": "5",
-      "value_float": 5.0,
-      "value_display": "5",
-      "versions": [
-        "v4.36.0"
-      ],
-      "toolchain": "v4.36.0",
-      "file_count": 5,
-      "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.15,
-      "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
-      "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by supplying an explicit three-square representation with maximum leg equal to the submitted bound. Lean 4.36.0 trust zero."
     },
     "b102-three-squares-3": {
       "rel_dir": "b1/b102-three-squares-3",
@@ -2966,64 +2966,64 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b102-three-squares-30": {
-      "rel_dir": "b1/b102-three-squares-30",
-      "sha256": "b6bc9af954b6905c84b4c061b832f52897729bf020c230bf2fe023e908140eb3",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "th/b102-three-squares-30",
+      "sha256": "4d3652ebd1d42300838cd625ec626f02355e986a273153db238be86fd29bc5e9",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.15,
+      "line_count": 31,
+      "source_kb": 4.36,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by explicit square legs (1, 2, 5), each at most 5. Lean 4.36.0 checked at trust zero."
     },
     "b102-three-squares-35": {
-      "rel_dir": "b1/b102-three-squares-35",
-      "sha256": "d36ad0c26b6c7adf103283f084599f7100536d89b5f5d43c7e9f2be8e2aacd9c",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "th/b102-three-squares-35",
+      "sha256": "16da4b8070ec4396f91cb039b5293fbf0b898b2efd9e8627ba6a8103991312ae",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.15,
+      "line_count": 31,
+      "source_kb": 4.36,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by explicit square legs (1, 3, 5), each at most 5. Lean 4.36.0 checked at trust zero."
     },
     "b102-three-squares-38": {
-      "rel_dir": "b1/b102-three-squares-38",
-      "sha256": "7c8c4b8f7c0519c11b9ee6b7cc17acaa42f687f480ec8f11e9ec6175cda2d32b",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "th/b102-three-squares-38",
+      "sha256": "491ee41a0ab57d81718a082870846ec1248ecef76e69b6534a2b1de3abb0e1fb",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.15,
+      "line_count": 31,
+      "source_kb": 4.36,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Sharpened by explicit square legs (2, 3, 5), each at most 5. Lean 4.36.0 checked at trust zero."
     },
     "b102-three-squares-42": {
       "rel_dir": "b1/b102-three-squares-42",
@@ -3966,64 +3966,64 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b103-lucas-exact-13": {
-      "rel_dir": "b1/b103-lucas-exact-13",
-      "sha256": "0b7bd817d4d1bf097e87d2d409a7eb088a025444455a5507c19cb78cf4878f9e",
-      "value_exact": "520",
-      "value_float": 520.0,
-      "value_display": "520",
+      "rel_dir": "lu/b103-lucas-exact-13",
+      "sha256": "5653a6e5a2e2346f92b113415f8174013895d67f6b9a4e2069911547abcdcb7a",
+      "value_exact": "521",
+      "value_float": 521.0,
+      "value_display": "521",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.29,
+      "line_count": 34,
+      "source_kb": 4.49,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the two locked Nat.fib terms at Lucas index 13 by kernel reduction, yielding the exact value 521. Lean 4.36.0 checked at trust zero."
     },
     "b103-lucas-exact-14": {
-      "rel_dir": "b1/b103-lucas-exact-14",
-      "sha256": "56bcf4f9ed450bd376bdf15f28840985d07bddf3bf7e830e368abf09f4457b07",
-      "value_exact": "842",
-      "value_float": 842.0,
-      "value_display": "842",
+      "rel_dir": "lu/b103-lucas-exact-14",
+      "sha256": "0daf0f2a6ec0ba0d009fd87d6915fcaf3c9cc01f973f48e00aea289f18488e77",
+      "value_exact": "843",
+      "value_float": 843.0,
+      "value_display": "843",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.29,
+      "line_count": 34,
+      "source_kb": 4.49,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the two locked Nat.fib terms at Lucas index 14 by kernel reduction, yielding the exact value 843. Lean 4.36.0 checked at trust zero."
     },
     "b103-lucas-exact-15": {
-      "rel_dir": "b1/b103-lucas-exact-15",
-      "sha256": "c88fc940ae95bfa3d1bcac0171d37a2ff152e1d4b60562b9d172c9ac4b38fc95",
-      "value_exact": "1363",
-      "value_float": 1363.0,
-      "value_display": "1363",
+      "rel_dir": "lu/b103-lucas-exact-15",
+      "sha256": "68a8a40d2317f175b9ac6f28415a3b8736b3bb03bde1d77fd1f9da8911d83db7",
+      "value_exact": "1364",
+      "value_float": 1364.0,
+      "value_display": "1364",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.29,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the two locked Nat.fib terms at Lucas index 15 by kernel reduction, yielding the exact value 1364. Lean 4.36.0 checked at trust zero."
     },
     "b103-lucas-exact-16": {
       "rel_dir": "b1/b103-lucas-exact-16",
