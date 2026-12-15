@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T19:41:52Z",
-  "manifest_sha256": "e1ac52e2fc6922ecdb00a7c7f917428f45c0dff6fa8904a233c059de9385b5e4",
+  "generated_at": "2026-12-15T19:47:11Z",
+  "manifest_sha256": "ce6c46515693a98ff8725788eeefcdf9ae2daa157d171170b953e82ff9147113",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -19166,84 +19166,84 @@
       "notes": "Evaluated the square root at an even power of two and applied the certified Mathlib upper bracket for π."
     },
     "b118-grover-queries-2pow23": {
-      "rel_dir": "b1/b118-grover-queries-2pow23",
-      "sha256": "88c2712ef051523b3af44a3ebe410a29176f0770a27d540a7027f9bbffc364c8",
-      "value_exact": "56894/25",
-      "value_float": 2275.76,
-      "value_display": "2275.76 (56894/25)",
+      "rel_dir": "gr/b118-grover-queries-2pow23",
+      "sha256": "b66bb5910dc8cdf0a7efe02528e88e855b39f68d370fe2cd107f4d41d67e8e79",
+      "value_exact": "56869/25",
+      "value_float": 2274.76,
+      "value_display": "2274.76",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 56,
-      "source_kb": 6.01,
+      "line_count": 38,
+      "source_kb": 4.87,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the odd-power square root with the CrowdSharp √2 upper bracket and used the Mathlib π upper bracket."
     },
     "b118-grover-queries-2pow24": {
-      "rel_dir": "b1/b118-grover-queries-2pow24",
-      "sha256": "a738be1282c275da73008d5ff20f77444064e6cd5b859ed91bc9f8090a1275c4",
-      "value_exact": "3218",
-      "value_float": 3218.0,
-      "value_display": "3218",
+      "rel_dir": "gr/b118-grover-queries-2pow24",
+      "sha256": "fa59b1b4aae9798e34a4eacf141ca061dbb17ba73b15930b7fd989b586be9b6f",
+      "value_exact": "3217",
+      "value_float": 3217.0,
+      "value_display": "3217",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 56,
-      "source_kb": 5.99,
+      "line_count": 30,
+      "source_kb": 4.46,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the square root at an even power of two and applied the certified Mathlib upper bracket for π."
     },
     "b118-grover-queries-2pow25": {
-      "rel_dir": "b1/b118-grover-queries-2pow25",
-      "sha256": "10f2e8a632e330ce000e8f99581ad3f64a11e0f593deb281aaf28f4c47039458",
-      "value_exact": "113763/25",
-      "value_float": 4550.52,
-      "value_display": "4550.52 (113763/25)",
+      "rel_dir": "gr/b118-grover-queries-2pow25",
+      "sha256": "6965aa35630b734bdecc6943c9b17745f546fb4bb4f3f488ff8b36c22329166d",
+      "value_exact": "113738/25",
+      "value_float": 4549.52,
+      "value_display": "4549.52",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 56,
-      "source_kb": 6.02,
+      "line_count": 38,
+      "source_kb": 4.87,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Certified the odd-power square root with the CrowdSharp √2 upper bracket and used the Mathlib π upper bracket."
     },
     "b118-grover-queries-2pow26": {
-      "rel_dir": "b1/b118-grover-queries-2pow26",
-      "sha256": "b81f78840721eb2a76d67d42a6fce1b465f377a333ced1ad4b5a1b6ceaaebd0d",
-      "value_exact": "643499/100",
-      "value_float": 6434.99,
-      "value_display": "6434.99 (643499/100)",
+      "rel_dir": "gr/b118-grover-queries-2pow26",
+      "sha256": "dd305f22651db662d7842ed5f1f5636bed4468a54d77b9459823bd56937e75e6",
+      "value_exact": "643399/100",
+      "value_float": 6433.99,
+      "value_display": "6433.99",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 56,
-      "source_kb": 6.02,
+      "line_count": 30,
+      "source_kb": 4.47,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the square root at an even power of two and applied the certified Mathlib upper bracket for π."
     },
     "b118-grover-queries-2pow27": {
       "rel_dir": "b1/b118-grover-queries-2pow27",
@@ -19866,64 +19866,64 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b119-birthday-collision-22bit": {
-      "rel_dir": "b1/b119-birthday-collision-22bit",
-      "sha256": "c9d6d983da6c5deb0eedfe9df0be9c86477c7e63d6319f21621748ed4523d066",
-      "value_exact": "12082/5",
-      "value_float": 2416.4,
-      "value_display": "2416.4 (12082/5)",
+      "rel_dir": "bi/b119-birthday-collision-22bit",
+      "sha256": "8728d6e6c979e658650ba36a9f2977fae96287d43e6d4fdde76c43889aaa4c6e",
+      "value_exact": "12057/5",
+      "value_float": 2411.4,
+      "value_display": "2411.4",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 51,
-      "source_kb": 5.49,
+      "line_count": 35,
+      "source_kb": 4.57,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Squared the rational endpoint and applied the certified Mathlib upper bound for log 2 to the frozen expression."
     },
     "b119-birthday-collision-24bit": {
-      "rel_dir": "b1/b119-birthday-collision-24bit",
-      "sha256": "af4c6d8279fdd22a471550c6493a69abd9941188fbacff9ba134c06d93d17066",
-      "value_exact": "48277/10",
-      "value_float": 4827.7,
-      "value_display": "4827.7 (48277/10)",
+      "rel_dir": "bi/b119-birthday-collision-24bit",
+      "sha256": "cdabb9dab5fd7b5cec3b7cfe68a97ce4bd5205849c55b4daeeaf26eeaecc8876",
+      "value_exact": "48227/10",
+      "value_float": 4822.7,
+      "value_display": "4822.7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 51,
-      "source_kb": 5.49,
+      "line_count": 35,
+      "source_kb": 4.57,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Squared the rational endpoint and applied the certified Mathlib upper bound for log 2 to the frozen expression."
     },
     "b119-birthday-collision-26bit": {
-      "rel_dir": "b1/b119-birthday-collision-26bit",
-      "sha256": "0e331f717d3e4684e510bf6b6a32bb2e83259bea9240e0b00ab2dcb0691cd7b6",
-      "value_exact": "48252/5",
-      "value_float": 9650.4,
-      "value_display": "9650.4 (48252/5)",
+      "rel_dir": "bi/b119-birthday-collision-26bit",
+      "sha256": "4bf0e784959b74ad064d08af5cb7a82470b7712bfb8e437e0cd249cf67e4c27b",
+      "value_exact": "48227/5",
+      "value_float": 9645.4,
+      "value_display": "9645.4",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 51,
-      "source_kb": 5.49,
+      "line_count": 35,
+      "source_kb": 4.57,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Squared the rational endpoint and applied the certified Mathlib upper bound for log 2 to the frozen expression."
     },
     "b119-birthday-collision-28bit": {
       "rel_dir": "b1/b119-birthday-collision-28bit",
