@@ -109,16 +109,16 @@ theorem moebius_square_prefix_error (N : ℕ) (hN : 0 < N) :
   apply le_trans _ (reciprocal_square_tail_bound N hN)
   simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using htail
 
-/-- Omitting the multiples of four saves one quarter of a harmonic sum. -/
+/-- Inclusion-exclusion for multiples of four and nine bounds the squarefree harmonic weight. -/
 theorem squarefree_harmonic_le (N : ℕ) :
     ∑ d ∈ Finset.Icc 1 N, |(μ d : ℝ)| / (d : ℝ) ≤
-      (harmonic N : ℝ) - (harmonic (N / 4) : ℝ) / 4 := by
+      (harmonic N : ℝ) - (harmonic (N / 4) : ℝ) / 4 - (harmonic (N / 9) : ℝ) / 9 + (harmonic (N / 36) : ℝ) / 36 := by
   have harmonic_real (n : ℕ) :
       (harmonic n : ℝ) = ∑ d ∈ Finset.Icc 1 n, (1 : ℝ) / (d : ℝ) := by
     rw [harmonic_eq_sum_Icc]
     push_cast
     simp only [one_div]
-  have hfour : (∑ d ∈ (Finset.Icc 1 N).filter (fun d => 4 ∣ d), (1 : ℝ) / (d : ℝ)) =
+  have hFour : (∑ d ∈ (Finset.Icc 1 N).filter (fun d => 4 ∣ d), (1 : ℝ) / (d : ℝ)) =
       (harmonic (N / 4) : ℝ) / 4 := by
     rw [harmonic_real, div_eq_mul_inv, Finset.sum_mul]
     symm
@@ -137,17 +137,64 @@ theorem squarefree_harmonic_le (N : ℕ) :
       have hp : 0 < (d : ℝ) := by exact_mod_cast ((Finset.mem_Icc.mp hd).1)
       push_cast
       field_simp
-  rw [harmonic_real, ← hfour, Finset.sum_filter, ← Finset.sum_sub_distrib]
+  have hNine : (∑ d ∈ (Finset.Icc 1 N).filter (fun d => 9 ∣ d), (1 : ℝ) / (d : ℝ)) =
+      (harmonic (N / 9) : ℝ) / 9 := by
+    rw [harmonic_real, div_eq_mul_inv, Finset.sum_mul]
+    symm
+    apply Finset.sum_bij (fun d _ => 9 * d)
+    · intro d hd
+      obtain ⟨hd₁, hd₂⟩ := Finset.mem_Icc.mp hd
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, dvd_mul_right 9 d⟩
+    · intro a _ b _ h
+      omega
+    · intro b hb
+      obtain ⟨hb, d, rfl⟩ := Finset.mem_filter.mp hb
+      obtain ⟨hb₁, hb₂⟩ := Finset.mem_Icc.mp hb
+      exact ⟨d, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, rfl⟩
+    · intro d hd
+      have hp : 0 < (d : ℝ) := by exact_mod_cast ((Finset.mem_Icc.mp hd).1)
+      push_cast
+      field_simp
+  have hBoth : (∑ d ∈ (Finset.Icc 1 N).filter (fun d => 36 ∣ d), (1 : ℝ) / (d : ℝ)) =
+      (harmonic (N / 36) : ℝ) / 36 := by
+    rw [harmonic_real, div_eq_mul_inv, Finset.sum_mul]
+    symm
+    apply Finset.sum_bij (fun d _ => 36 * d)
+    · intro d hd
+      obtain ⟨hd₁, hd₂⟩ := Finset.mem_Icc.mp hd
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, dvd_mul_right 36 d⟩
+    · intro a _ b _ h
+      omega
+    · intro b hb
+      obtain ⟨hb, d, rfl⟩ := Finset.mem_filter.mp hb
+      obtain ⟨hb₁, hb₂⟩ := Finset.mem_Icc.mp hb
+      exact ⟨d, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, rfl⟩
+    · intro d hd
+      have hp : 0 < (d : ℝ) := by exact_mod_cast ((Finset.mem_Icc.mp hd).1)
+      push_cast
+      field_simp
+  rw [harmonic_real N, ← hFour, ← hNine, ← hBoth]
+  simp only [Finset.sum_filter, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro d _
-  by_cases hd : 4 ∣ d
-  · have hμ : μ d = 0 := ArithmeticFunction.moebius_eq_zero_of_not_squarefree (by
-      intro hsq
-      exact (Nat.squarefree_iff_prime_squarefree.mp hsq 2 Nat.prime_two)
-        (by norm_num at hd ⊢; exact hd))
-    simp [hd, hμ]
-  · have hμ : |(μ d : ℝ)| ≤ 1 := by exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n := d))
-    simpa [hd] using div_le_div_of_nonneg_right hμ (Nat.cast_nonneg d : (0 : ℝ) ≤ d)
+  have hmu (p : ℕ) (hp : p.Prime) (hd : p^2 ∣ d) : μ d = 0 :=
+    ArithmeticFunction.moebius_eq_zero_of_not_squarefree
+      (fun hsq => (Nat.squarefree_iff_prime_squarefree.mp hsq p hp) (by simpa [pow_two] using hd))
+  by_cases h4 : 4 ∣ d
+  · have hm := hmu 2 Nat.prime_two (by norm_num; exact h4)
+    by_cases h9 : 9 ∣ d
+    · have h36 : 36 ∣ d := (show Nat.lcm 4 9 ∣ d from Nat.lcm_dvd h4 h9)
+      simp [h4, h9, h36, hm]
+    · have h36 : ¬ 36 ∣ d := fun hd => h9 ((by decide : 9 ∣ 36).trans hd)
+      simp [h4, h9, h36, hm]
+  · have h36 : ¬ 36 ∣ d := fun hd => h4 ((by decide : 4 ∣ 36).trans hd)
+    by_cases h9 : 9 ∣ d
+    · have hm := hmu 3 Nat.prime_three (by norm_num; exact h9)
+      simp [h4, h9, h36, hm]
+    · have hm : |(μ d : ℝ)| ≤ 1 := by exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n := d))
+      simpa [h4, h9, h36] using div_le_div_of_nonneg_right hm (Nat.cast_nonneg d : (0 : ℝ) ≤ d)
 
 private theorem triangular_floor_error (y : ℝ) (hy : 0 ≤ y) :
     |(Nat.floor y : ℝ) * ((Nat.floor y : ℝ) + 1) - y ^ 2| ≤ y := by
@@ -241,7 +288,7 @@ theorem half_totient_error_from_moebius (x : ℝ) (hx : 32768 ≤ x)
       ∑ d ∈ Finset.Icc 1 (Nat.floor x),
         (μ d : ℝ) * (Nat.floor (x / (d : ℝ)) : ℝ) * ((Nat.floor (x / (d : ℝ)) : ℝ) + 1)) :
     |(∑ n ∈ Finset.Icc 1 (Nat.floor x), (Nat.totient n : ℝ)) -
-        (3 / Real.pi ^ 2) * x ^ 2| ≤ (61 / 125 : ℝ) * x * Real.log x := by
+        (3 / Real.pi ^ 2) * x ^ 2| ≤ (91 / 200 : ℝ) * x * Real.log x := by
   let N := Nat.floor x
   let I := Finset.Icc 1 N
   let S : ℝ := ∑ n ∈ I, (Nat.totient n : ℝ)
@@ -250,15 +297,28 @@ theorem half_totient_error_from_moebius (x : ℝ) (hx : 32768 ≤ x)
   have hx0 : 0 < x := by linarith
   have hN : 32768 ≤ N := by exact (Nat.le_floor_iff hx0.le).mpr (by norm_num; exact hx)
   have hNp : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
-  have hW : W ≤ 1 + 3 / 4 * Real.log x + Real.log 4 / 4 := by
-    have h := squarefree_harmonic_le N
+  have hW : W ≤ (2/3 : ℝ) * Real.log x + 37/36 + (4/9) * Real.log 2 + Real.log 3 / 6 := by
+    have hs := squarefree_harmonic_le N
     have hu := harmonic_floor_le_one_add_log x (by linarith : (1 : ℝ) ≤ x)
-    have hl := log_le_harmonic_floor (x / 4) (by positivity)
-    rw [Nat.floor_div_ofNat, Real.log_div hx0.ne' (by norm_num)] at hl
-    change W ≤ (harmonic N : ℝ) - (harmonic (N / 4) : ℝ) / 4 at h
+    have hl4 := log_le_harmonic_floor (x / 4) (by positivity)
+    have hl9 := log_le_harmonic_floor (x / 9) (by positivity)
+    have hu36 := harmonic_floor_le_one_add_log (x / 36)
+      (by linarith : (1 : ℝ) ≤ x / 36)
+    rw [Nat.floor_div_ofNat, Real.log_div hx0.ne' (by norm_num)] at hl4 hl9 hu36
+    have hlog4 : Real.log 4 = 2 * Real.log 2 := by
+      rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]
+      norm_num
+    have hlog9 : Real.log 9 = 2 * Real.log 3 := by
+      rw [show (9 : ℝ) = 3 ^ (2 : ℕ) by norm_num, Real.log_pow]
+      norm_num
+    have hlog36 : Real.log 36 = Real.log 4 + Real.log 9 := by
+      rw [show (36 : ℝ) = 4 * 9 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+    change W ≤ _ at hs
     change (harmonic N : ℝ) ≤ 1 + Real.log x at hu
-    change Real.log x - Real.log 4 ≤ (harmonic (N / 4) : ℝ) at hl
-    linarith only [h, hu, hl]
+    change Real.log x - Real.log 4 ≤ (harmonic (N / 4) : ℝ) at hl4
+    change Real.log x - Real.log 9 ≤ (harmonic (N / 9) : ℝ) at hl9
+    change (harmonic (N / 36) : ℝ) ≤ 1 + (Real.log x - Real.log 36) at hu36
+    linarith only [hs, hu, hl4, hl9, hu36, hlog4, hlog9, hlog36]
   have hratio : x / (N : ℝ) ≤ 1 + 1 / 32768 := by
     have hX : x ≤ (N : ℝ) + 1 := (Nat.lt_floor_add_one x).le
     have hN' : (32768 : ℝ) ≤ N := by exact_mod_cast hN
@@ -268,11 +328,8 @@ theorem half_totient_error_from_moebius (x : ℝ) (hx : 32768 ≤ x)
     have hmon := Real.log_le_log (by norm_num : (0 : ℝ) < 32768) hx
     rw [show (32768 : ℝ) = 2 ^ (15 : ℕ) by norm_num, Real.log_pow] at hmon
     simpa using hmon
-  have hW' : W + x / (N : ℝ) ≤ (122/125 : ℝ) * Real.log x := by
-    have hlog4 : Real.log 4 = 2 * Real.log 2 := by
-      rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]
-      norm_num
-    linarith only [hW, hratio, hlog, hlog4, Real.log_two_gt_d9]
+  have hW' : W + x / (N : ℝ) ≤ (91/100 : ℝ) * Real.log x := by
+    linarith only [hW, hratio, hlog, Real.log_two_gt_d9, Real.log_two_lt_d9, Real.log_three_lt_d9]
   have heq : 2 * (S - (3 / Real.pi ^ 2) * x ^ 2) =
       (∑ d ∈ I, (μ d : ℝ) * (q d * (q d + 1) - (x / (d : ℝ)) ^ 2)) +
         x ^ 2 * ((∑ d ∈ I, moebiusWeight d) - 6 / Real.pi ^ 2) := by
@@ -311,7 +368,7 @@ theorem half_totient_error_from_moebius (x : ℝ) (hx : 32768 ≤ x)
 
 theorem half_totient_error_tail (x : ℝ) (hx : 32768 ≤ x) :
     |(∑ n ∈ Finset.Icc 1 (Nat.floor x), (Nat.totient n : ℝ)) -
-        (3 / Real.pi ^ 2) * x ^ 2| ≤ (61 / 125 : ℝ) * x * Real.log x := by
+        (3 / Real.pi ^ 2) * x ^ 2| ≤ (91 / 200 : ℝ) * x * Real.log x := by
   apply half_totient_error_from_moebius x hx
   simpa only [Nat.floor_div_natCast] using twice_summatory_totient (Nat.floor x)
 
@@ -371,12 +428,12 @@ private theorem prefixTotient_step (n : ℕ) :
   exact Finset.sum_Icc_succ_top (by omega : 1 ≤ n + 1) Nat.totient
 
 private def Row (n s : ℕ) : Prop :=
-  2 * s * 1000000000 ≤ 2 * 303963550 * n ^ 2 + n * Nat.log2 n * 676511647 ∧
-  2 * 303963552 * (n + 1) ^ 2 ≤ 2 * s * 1000000000 + n * Nat.log2 n * 676511647
+  2 * s * 1000000000 ≤ 2 * 303963550 * n ^ 2 + n * Nat.log2 n * 630763933 ∧
+  2 * 303963552 * (n + 1) ^ 2 ≤ 2 * s * 1000000000 + n * Nat.log2 n * 630763933
 
 private def rowCheck (n s : ℕ) : Bool :=
-  Nat.ble (2 * s * 1000000000) (2 * 303963550 * n ^ 2 + n * Nat.log2 n * 676511647) &&
-  Nat.ble (2 * 303963552 * (n + 1) ^ 2) (2 * s * 1000000000 + n * Nat.log2 n * 676511647)
+  Nat.ble (2 * s * 1000000000) (2 * 303963550 * n ^ 2 + n * Nat.log2 n * 630763933) &&
+  Nat.ble (2 * 303963552 * (n + 1) ^ 2) (2 * s * 1000000000 + n * Nat.log2 n * 630763933)
 
 private theorem rowCheck_correct (n s : ℕ) (h : rowCheck n s = true) : Row n s := by
   simpa only [rowCheck, Bool.and_eq_true, Nat.ble_eq, Row] using h
@@ -4530,7 +4587,7 @@ private theorem pi_coefficient_bounds :
 
 theorem half_totient_error_prefix (x : ℝ) (h3 : 3 ≤ x) (hx : x < 32768) :
     |(∑ n ∈ Finset.Icc 1 (Nat.floor x), (Nat.totient n : ℝ)) -
-        (3 / Real.pi ^ 2) * x ^ 2| ≤ (61 / 125 : ℝ) * x * Real.log x := by
+        (3 / Real.pi ^ 2) * x ^ 2| ≤ (91 / 200 : ℝ) * x * Real.log x := by
   let n := Nat.floor x
   let A := 3 / Real.pi ^ 2
   have hx0 : 0 ≤ x := by linarith
@@ -4563,10 +4620,10 @@ theorem half_totient_error_prefix (x : ℝ) (h3 : 3 ≤ x) (hx : x < 32768) :
     unfold Row at hrow
     let k := Nat.log2 n
     have hloRow : 2 * (prefixTotient n : ℝ) * 1000000000 ≤
-        2 * 303963550 * (n : ℝ) ^ 2 + (n : ℝ) * (k : ℝ) * 676511647 := by
+        2 * 303963550 * (n : ℝ) ^ 2 + (n : ℝ) * (k : ℝ) * 630763933 := by
       exact_mod_cast hrow.1
     have hhiRow : 2 * 303963552 * ((n : ℝ) + 1) ^ 2 ≤
-        2 * (prefixTotient n : ℝ) * 1000000000 + (n : ℝ) * (k : ℝ) * 676511647 := by
+        2 * (prefixTotient n : ℝ) * 1000000000 + (n : ℝ) * (k : ℝ) * 630763933 := by
       exact_mod_cast hrow.2
     have hpow : 2 ^ k ≤ n := by
       dsimp only [k]
@@ -4575,11 +4632,11 @@ theorem half_totient_error_prefix (x : ℝ) (h3 : 3 ≤ x) (hx : x < 32768) :
     have hpowR : ((2 : ℝ) ^ k) ≤ x := (by exact_mod_cast hpow : (2 : ℝ) ^ k ≤ n).trans hnx
     have hlog := Real.log_le_log (by positivity) hpowR
     rw [Real.log_pow] at hlog
-    have hlog' : (k : ℝ) * (676511647 / 1000000000 : ℝ) ≤ (122/125 : ℝ) * Real.log x := by
+    have hlog' : (k : ℝ) * (630763933 / 1000000000 : ℝ) ≤ (91/100 : ℝ) * Real.log x := by
       calc
-        _ ≤ (k : ℝ) * ((122/125 : ℝ) * Real.log 2) :=
+        _ ≤ (k : ℝ) * ((91/100 : ℝ) * Real.log 2) :=
           mul_le_mul_of_nonneg_left (by linarith only [Real.log_two_gt_d9]) (Nat.cast_nonneg k)
-        _ = (122/125 : ℝ) * ((k : ℝ) * Real.log 2) := by ring
+        _ = (91/100 : ℝ) * ((k : ℝ) * Real.log 2) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left hlog (by norm_num)
     have hbound := mul_le_mul hnx hlog' (by positivity) hx0
     apply abs_le.mpr
@@ -4599,12 +4656,13 @@ def TmeTotientSumErrorBound (C : ℝ) : Prop :=
       C * x * Real.log x
 
 
-theorem target_bound : TmeTotientSumErrorBound (61 / 125) := by
+theorem target_bound : TmeTotientSumErrorBound (91 / 200) := by
   intro x hx
   by_cases h : x < 32768
   · exact CrowdSharpTotient.half_totient_error_prefix x hx h
   · exact CrowdSharpTotient.half_totient_error_tail x (le_of_not_gt h)
 
-#print axioms target_bound
-
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

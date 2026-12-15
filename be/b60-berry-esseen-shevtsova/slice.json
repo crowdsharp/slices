@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1187/2500",
-  "value_display": "1187/2500",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "409732183703/1000000000000",
+  "value_display": "0.409732183703",
+  "notes": "Uses rational upper and lower square-root brackets and Mathlib's 20-place pi bounds to sharpen the locked Esseen lower-envelope coefficient.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0fb6e5b944598e1c380b1c5d9405b137ed19edd71f018c8d845b83f7bdbcbeff",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "acbc5302f8d6c17d22da8f21d66c6fd3f499c2c5d6b362bc29336a7c294b4ff6",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.4748
+  "value_float": 0.409732183703
 }

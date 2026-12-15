@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "61/125",
-  "value_display": "0.488 (61/125)",
-  "notes": "The unchanged predicate holds with coefficient 61/125 for every real x >= 3. The Möbius floor estimate and the harmonic saving from omitting multiples of four cover x >= 32768. A trust-zero structural totient verifier checks every earlier floor interval using rational bounds for pi and log 2.",
+  "value_exact": "91/200",
+  "value_display": "0.455",
+  "notes": "The tail uses inclusion-exclusion for the harmonic weight of multiples of 4 and 9, retaining their intersection at 36. The finite totient prefix certificate is replayed with the smaller coefficient.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "0ac16d4dc3662b918c360746124337d8f1f4a3e3598b751c0ceba5f205970b0d",
-  "recorded_date": "2026-12-14",
+  "proof_sha256": "c5dae2089a9f232f99b4580154116a72f485cc8c35ab9cdcd31dbc83c7242bb4",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.488
+  "value_float": 0.455
 }
