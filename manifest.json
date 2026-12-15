@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T03:15:25Z",
-  "manifest_sha256": "7619f4a0e289ec05b7186b1659a7970ced7dc248d5c5f759e35db99384664d1c",
-  "slice_count": 24252,
+  "generated_at": "2026-12-15T03:18:14Z",
+  "manifest_sha256": "dd37d4d39762a80df4b72626fdd4d6e1d21537cc6ca08dd0fd181634a3d7cc03",
+  "slice_count": 24253,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -33726,24 +33726,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b133-pell-p11": {
-      "rel_dir": "b1/b133-pell-p11",
-      "sha256": "5f584ab9352ed8f42564d0be4f9eef60960f8a288079fc2d32b894e6e78a7ac1",
-      "value_exact": "5740",
-      "value_float": 5740.0,
-      "value_display": "5740",
+      "rel_dir": "pe/b133-pell-p11",
+      "sha256": "e6a83c16e871fa72557144bb3482fd88e40be5ae7a1e301cf764f632584df906",
+      "value_exact": "5741",
+      "value_float": 5741.0,
+      "value_display": "5741",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 47,
-      "source_kb": 5.41,
+      "line_count": 35,
+      "source_kb": 4.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Pell binomial sum at index 11 to the exact value 5741. Lean 4.36.0 at trust zero."
     },
     "b133-pell-p12": {
       "rel_dir": "b1/b133-pell-p12",
@@ -35686,24 +35686,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b135-ternary-necklace-n10": {
-      "rel_dir": "b1/b135-ternary-necklace-n10",
-      "sha256": "d50f75469be382d76424fb5754c4f2963b8dc4e117e6f436cdcbec0871d67420",
-      "value_exact": "5933",
-      "value_float": 5933.0,
-      "value_display": "5933",
+      "rel_dir": "te/b135-ternary-necklace-n10",
+      "sha256": "cbe1b41b14e0e3c610dc0e0c2222c216d122159ff7d6ad642f23a5f093b6b19a",
+      "value_exact": "5934",
+      "value_float": 5934.0,
+      "value_display": "5934",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 53,
-      "source_kb": 5.69,
+      "line_count": 38,
+      "source_kb": 4.78,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the exact ternary necklace divisor sum for length 10, with kernel-checked totient evaluations, giving 5934. Lean 4.36.0 at trust zero."
     },
     "b135-ternary-necklace-n11": {
       "rel_dir": "b1/b135-ternary-necklace-n11",
@@ -35946,24 +35946,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b135-ternary-necklace-n7": {
-      "rel_dir": "b1/b135-ternary-necklace-n7",
-      "sha256": "a7922c7920cc9db5190e09b24c692e634cb2b817293965f912675bae558dede2",
-      "value_exact": "314",
-      "value_float": 314.0,
-      "value_display": "314",
+      "rel_dir": "te/b135-ternary-necklace-n7",
+      "sha256": "bf3d46d83cee3c797f98a7c7d30734e2b4cf218d586e5b1822c365aff31d704c",
+      "value_exact": "315",
+      "value_float": 315.0,
+      "value_display": "315",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 51,
-      "source_kb": 5.59,
+      "line_count": 36,
+      "source_kb": 4.68,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the exact ternary necklace divisor sum for length 7, with kernel-checked totient evaluations, giving 315. Lean 4.36.0 at trust zero."
     },
     "b135-ternary-necklace-n8": {
       "rel_dir": "b1/b135-ternary-necklace-n8",
@@ -485044,6 +485044,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "Adapts accepted record 62033 to the frozen positive-width Bateman-Horn lock. The ordinary prime cutoff product converges, and the file proves that the full locked predicate is equivalent to strict positivity of the width, so every positive rational width is attained existentially."
+    },
+    "b22-piltz-d3-elem-2-3": {
+      "rel_dir": "pi/b22-piltz-d3-elem-2-3",
+      "sha256": "3098682a14261fde13c2f3b0b7a30966c919b24eb0cd1da014a7180a62d19637",
+      "value_exact": "2/3",
+      "value_float": 0.6666666666666666,
+      "value_display": "0.66667 (2/3)",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1295,
+      "source_kb": 61.12,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "The exact ternary hyperbola split and paired harmonic endpoint corrections prove the stronger O(x^(2/3)) estimate, then imply the frozen log-squared bound. The binary input reuses LeanClassics.DivisorProblem and HardyOmegaFC from rh-lab-divisor-problem, commit cf36ab8ad40666e2798c197d383d11327b2c9295."
     }
   },
   "summit_slices": {
