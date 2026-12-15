@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:36:36Z",
-  "manifest_sha256": "beacdbc0315e3902991274f80e7da23bf0f8edf15e6b75fcdf55fee7ec36f0bd",
+  "generated_at": "2026-12-15T20:39:06Z",
+  "manifest_sha256": "8a6990fffa6669b6f6c4d26d273284395b72603b5d3e9743b2eba7e9d9ba3d56",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -686,24 +686,24 @@
       "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v7-fact-100": {
-      "rel_dir": "b1/b100-legendre-v7-fact-100",
-      "sha256": "87ff274385161b2c4ec9d464d6ab7bee0f23abff422a09ad116a497738e81145",
-      "value_exact": "15",
-      "value_float": 15.0,
-      "value_display": "15",
+      "rel_dir": "le/b100-legendre-v7-fact-100",
+      "sha256": "72e7c35714ee07e768f1617f79a07904cfe8bf7f19b299b4576fdc24f23e459e",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 5.85,
+      "line_count": 40,
+      "source_kb": 4.91,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Computed the finite Legendre sum and used Nat.factorization_factorial to prove the matching divisibility."
     },
     "b100-legendre-v7-fact-49": {
       "rel_dir": "le/b100-legendre-v7-fact-49",
@@ -2086,84 +2086,84 @@
       "notes": "Certifies the order of the least primitive root by evaluating finite powers in ZMod."
     },
     "b101-least-prim-root-43": {
-      "rel_dir": "b1/b101-least-prim-root-43",
-      "sha256": "400024c3f90c60292b5f43fe64d05156bc9d188c38441f01d3d3ce08e371c5d8",
-      "value_exact": "4",
-      "value_float": 4.0,
-      "value_display": "4",
+      "rel_dir": "le/b101-least-prim-root-43",
+      "sha256": "448f00fdb53bef2be600a192c33a9a1fbae1abdee9d672504f1fe8a439892d83",
+      "value_exact": "3",
+      "value_float": 3.0,
+      "value_display": "3",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.62,
+      "line_count": 39,
+      "source_kb": 4.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 3 modulo 43 using the prime factors of the group order."
     },
     "b101-least-prim-root-47": {
-      "rel_dir": "b1/b101-least-prim-root-47",
-      "sha256": "9b79cc4a43a46597a66d4970b8d5004855618ee8b4a62fb18202de64366562d0",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "le/b101-least-prim-root-47",
+      "sha256": "3297090ca6928ceae446dc7efc620d38ccd75727d6384de77f90c393b88ea5e8",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.61,
+      "line_count": 39,
+      "source_kb": 4.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 5 modulo 47 using the prime factors of the group order."
     },
     "b101-least-prim-root-53": {
-      "rel_dir": "b1/b101-least-prim-root-53",
-      "sha256": "7570791347fd66f4b770a9c2da8662755dc320e180a3176fbd1057fd67a1fdb1",
-      "value_exact": "3",
-      "value_float": 3.0,
-      "value_display": "3",
+      "rel_dir": "le/b101-least-prim-root-53",
+      "sha256": "c19e65fee8caec33fe8bd033ed74c98aedd1a41ede485ed8c891c2109ff0bf7f",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.62,
+      "line_count": 39,
+      "source_kb": 4.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 2 modulo 53 using the prime factors of the group order."
     },
     "b101-least-prim-root-59": {
-      "rel_dir": "b1/b101-least-prim-root-59",
-      "sha256": "cced01efea4375899cdbff7b291d300437458c593f3d7f21d8a54f1e3b8b6fc0",
-      "value_exact": "3",
-      "value_float": 3.0,
-      "value_display": "3",
+      "rel_dir": "le/b101-least-prim-root-59",
+      "sha256": "7f14ee58b12e4f80a3b0d4f0aa00f97b49067c8c949caa748ab492f6ab68659b",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.61,
+      "line_count": 39,
+      "source_kb": 4.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 2 modulo 59 using the prime factors of the group order."
     },
     "b101-least-prim-root-61": {
       "rel_dir": "b1/b101-least-prim-root-61",
@@ -303406,24 +303406,24 @@
       "notes": "Checked the ordered witness (10, 7). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-157": {
-      "rel_dir": "b9/b92-fermat-two-squares-157",
-      "sha256": "c305d945b4d904d07516de8ca5d249f484ffc64da5344751bc9c582e6761ac1b",
-      "value_exact": "13",
-      "value_float": 13.0,
-      "value_display": "13",
+      "rel_dir": "fe/b92-fermat-two-squares-157",
+      "sha256": "c38a26989e166a33544c0be5949c496a471492c1e1eb26d9d04988b9ecd6ff0b",
+      "value_exact": "6",
+      "value_float": 6.0,
+      "value_display": "6",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 45,
-      "source_kb": 5.17,
+      "line_count": 29,
+      "source_kb": 4.34,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the ordered witness (11, 6). The frozen predicate bounds its second component."
     },
     "b92-fermat-two-squares-17": {
       "rel_dir": "b9/b92-fermat-two-squares-17",
