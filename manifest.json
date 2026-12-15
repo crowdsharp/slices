@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T03:05:05Z",
-  "manifest_sha256": "435c651a9d1f020e094890d9c1a8328126885bd93e231dc3184650ae88f6a4cb",
+  "generated_at": "2026-12-15T03:06:15Z",
+  "manifest_sha256": "be59223f1ae9896a850d4863525fc0c351e466d023de5c1a05d4827af3f8e0db",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -18206,24 +18206,24 @@
       "notes": "Evaluated the locked Gutman energy formula for K_24 to 46 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero."
     },
     "b117-gutman-energy-k25": {
-      "rel_dir": "b1/b117-gutman-energy-k25",
-      "sha256": "d4d5ea04588a5e98e4c565657bf97f1fdf693f88a4500b854d6d766ea8ceb231",
-      "value_exact": "47",
-      "value_float": 47.0,
-      "value_display": "47",
+      "rel_dir": "gu/b117-gutman-energy-k25",
+      "sha256": "a501a9b3164125562d0e1c9081561bf22bd8fcc1f6aadd7fa8288dc24265dd30",
+      "value_exact": "48",
+      "value_float": 48.0,
+      "value_display": "48",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 9.35,
+      "line_count": 38,
+      "source_kb": 4.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Gutman energy formula for K_25 to 48 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero."
     },
     "b117-gutman-energy-k26": {
       "rel_dir": "b1/b117-gutman-energy-k26",
@@ -18246,44 +18246,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b117-gutman-energy-k27": {
-      "rel_dir": "b1/b117-gutman-energy-k27",
-      "sha256": "664bb16f0c0bc6a9c6d764a31e73ae511ac64c970eb784b69382bc5fcb94d93a",
-      "value_exact": "51",
-      "value_float": 51.0,
-      "value_display": "51",
+      "rel_dir": "gu/b117-gutman-energy-k27",
+      "sha256": "7a6cb02e4f69920c164eab52b0ffec46d16e7d936e130db57168870f7ada825d",
+      "value_exact": "52",
+      "value_float": 52.0,
+      "value_display": "52",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 9.35,
+      "line_count": 38,
+      "source_kb": 4.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Gutman energy formula for K_27 to 52 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero."
     },
     "b117-gutman-energy-k28": {
-      "rel_dir": "b1/b117-gutman-energy-k28",
-      "sha256": "5b45a0c4043a2124f462fef647624543bc2587ece02b5b7cca870149462b97b2",
-      "value_exact": "53",
-      "value_float": 53.0,
-      "value_display": "53",
+      "rel_dir": "gu/b117-gutman-energy-k28",
+      "sha256": "f1675287572fbf4bf1ef2f8991fb8d9d11afb9245d2bd96d7fe2d404962a2d91",
+      "value_exact": "54",
+      "value_float": 54.0,
+      "value_display": "54",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 9.35,
+      "line_count": 38,
+      "source_kb": 4.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Gutman energy formula for K_28 to 54 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero."
     },
     "b117-gutman-energy-k4": {
       "rel_dir": "b1/b117-gutman-energy-k4",
