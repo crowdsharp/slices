@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4096",
-  "value_display": "4096",
-  "notes": "Standalone verified Grimm assignments for every composite block with endpoints in [2,4096]. Reuses a balanced interval certificate and an explicit distinct prime factor assignment per maximal composite run.",
+  "value_exact": "8192",
+  "value_display": "8192",
+  "notes": "Checks injective prime-divisor assignments for 1,027 composite runs in small structural Boolean certificates, joined across verified primes.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a37d63cc805140feacd3dc96c5858df63193bd322267695b41b27070388b9e08",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "788cf99c1929a3ca8c259e7737923656fcc87f4ec55fb2fc9da38f419bee54a9",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4096.0
+  "value_float": 8192.0
 }
