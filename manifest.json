@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T19:26:06Z",
-  "manifest_sha256": "f2ae242713b55c309dfea56e699bdd0c77d45a29042172048f315a9df9213101",
+  "generated_at": "2026-12-15T19:29:36Z",
+  "manifest_sha256": "f15e0872665e558ba21b92a495658e6d3d055d2b7413ffd3faeb2a828784557b",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -306226,24 +306226,24 @@
       "notes": "Evaluated Nat.choose 19 2 at 171 and verified both conjuncts of the frozen block-count predicate."
     },
     "b94-sts-triples-n21": {
-      "rel_dir": "b9/b94-sts-triples-n21",
-      "sha256": "b6512133290c113d4bfe9d06ecacea29d96d3593c21d230bcd85068d72c99b67",
-      "value_exact": "69",
-      "value_float": 69.0,
-      "value_display": "69",
+      "rel_dir": "st/b94-sts-triples-n21",
+      "sha256": "ac13185f6b0e20a955cd06b7a4bd6e93ab94d8b233c28768379e540c8986dfff",
+      "value_exact": "70",
+      "value_float": 70.0,
+      "value_display": "70",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 7.71,
+      "line_count": 30,
+      "source_kb": 4.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated Nat.choose 21 2 at 210 and verified both conjuncts of the frozen block-count predicate."
     },
     "b94-sts-triples-n7": {
       "rel_dir": "b9/b94-sts-triples-n7",
@@ -307526,124 +307526,124 @@
       "notes": "Casts the locked natural-number sum bound at its exact cutoff."
     },
     "b96-nordhaus-gaddum-sum-n18": {
-      "rel_dir": "b9/b96-nordhaus-gaddum-sum-n18",
-      "sha256": "23cd777b09fd219c4d69045a3ae53541702e42f8175f1c29bc5746d01ff49121",
-      "value_exact": "20",
-      "value_float": 20.0,
-      "value_display": "20",
+      "rel_dir": "no/b96-nordhaus-gaddum-sum-n18",
+      "sha256": "bf87954c23e05beea352297e5ee59607462f1aa302df514c2859600ea9b8daab",
+      "value_exact": "19",
+      "value_float": 19.0,
+      "value_display": "19",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.69,
+      "line_count": 29,
+      "source_kb": 4.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 19 by exact_mod_cast."
     },
     "b96-nordhaus-gaddum-sum-n20": {
-      "rel_dir": "b9/b96-nordhaus-gaddum-sum-n20",
-      "sha256": "0fcc5784773866123fc3239c2982edd5fd8a52542a74e73d44d972b4e2de4fe4",
-      "value_exact": "22",
-      "value_float": 22.0,
-      "value_display": "22",
+      "rel_dir": "no/b96-nordhaus-gaddum-sum-n20",
+      "sha256": "d3abbd93fa0c1d323e06331731768b760727d9c15c3a36fb399530af71afb658",
+      "value_exact": "21",
+      "value_float": 21.0,
+      "value_display": "21",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.69,
+      "line_count": 29,
+      "source_kb": 4.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 21 by exact_mod_cast."
     },
     "b96-nordhaus-gaddum-sum-n24": {
-      "rel_dir": "b9/b96-nordhaus-gaddum-sum-n24",
-      "sha256": "77219af74a52f52494f8ced8e2720ff7a5e4521107aa96aa3584cedebc01fd8f",
-      "value_exact": "26",
-      "value_float": 26.0,
-      "value_display": "26",
+      "rel_dir": "no/b96-nordhaus-gaddum-sum-n24",
+      "sha256": "ae0928b1541c04d7d92b865e3dbffc116b5cb841d32c434b9995fa1acba8c808",
+      "value_exact": "25",
+      "value_float": 25.0,
+      "value_display": "25",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.69,
+      "line_count": 29,
+      "source_kb": 4.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 25 by exact_mod_cast."
     },
     "b96-nordhaus-gaddum-sum-n28": {
-      "rel_dir": "b9/b96-nordhaus-gaddum-sum-n28",
-      "sha256": "4ab94fa2f0d8f2db916d3813633eb0f59adde2cfab67fcf24e022aca8addfcd7",
-      "value_exact": "30",
-      "value_float": 30.0,
-      "value_display": "30",
+      "rel_dir": "no/b96-nordhaus-gaddum-sum-n28",
+      "sha256": "9a43ad7c7f961783261ab0a583f15216fde02ce6018f78101035b4855ad53f77",
+      "value_exact": "29",
+      "value_float": 29.0,
+      "value_display": "29",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.69,
+      "line_count": 29,
+      "source_kb": 4.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 29 by exact_mod_cast."
     },
     "b96-nordhaus-gaddum-sum-n32": {
-      "rel_dir": "b9/b96-nordhaus-gaddum-sum-n32",
-      "sha256": "98f8c67eac76fc79d16c62c117f9af68240050d2f8da603bb26376096ab5d5b5",
-      "value_exact": "34",
-      "value_float": 34.0,
-      "value_display": "34",
+      "rel_dir": "no/b96-nordhaus-gaddum-sum-n32",
+      "sha256": "993f09c01a899e5c5474b2a30631edbe47b56e29e887e2766c3c87f56163c838",
+      "value_exact": "33",
+      "value_float": 33.0,
+      "value_display": "33",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.69,
+      "line_count": 29,
+      "source_kb": 4.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 33 by exact_mod_cast."
     },
     "b96-nordhaus-gaddum-sum-n36": {
-      "rel_dir": "b9/b96-nordhaus-gaddum-sum-n36",
-      "sha256": "3507159cdb2ea4d3dad62e3c693ff128f55857b4c8f09ff09400e5cd335d3363",
-      "value_exact": "38",
-      "value_float": 38.0,
-      "value_display": "38",
+      "rel_dir": "no/b96-nordhaus-gaddum-sum-n36",
+      "sha256": "bc7d235b309f86a9e8fed77affa4c5dc2164966e9037f4144e6c756b66fabce5",
+      "value_exact": "37",
+      "value_float": 37.0,
+      "value_display": "37",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 7.69,
+      "line_count": 29,
+      "source_kb": 4.42,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Transported the frozen natural-number chromatic-sum assumption to the real bound 37 by exact_mod_cast."
     },
     "b96-nordhaus-gaddum-sum-n4": {
       "rel_dir": "no/b96-nordhaus-gaddum-sum-n4",
