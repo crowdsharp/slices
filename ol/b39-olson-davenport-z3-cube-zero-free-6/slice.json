@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "4",
-  "value_display": "4",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "6",
+  "value_display": "6",
+  "notes": "Two copies of each coordinate unit vector give the six-term certificate, with every nonempty subset checked in Lean.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "93edfcd87c3d841c28547b2d5e25b9d95db25a6618924e79ca0dccb3b40bdb77",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "3d019b0becb22e00251c2ae898173f024b9e3bb5cc9e5d9e1e18c788a191b872",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 6.0
 }
