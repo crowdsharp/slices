@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T02:54:36Z",
-  "manifest_sha256": "e8278c4c99c0121756690cbf4be89015591b01f1083f9b218a9d67fa0e3717aa",
+  "generated_at": "2026-12-15T02:59:39Z",
+  "manifest_sha256": "f59132f6640e511025cedca5ec55ef2284da4846920fd8a66fe53e635b94bf08",
   "slice_count": 24252,
   "summit_slice_count": 5,
   "slices": {
@@ -16186,8 +16186,48 @@
       "notes": "Checked coprimality of generators 5 and 8 and evaluated the locked genus formula exactly as 14. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-5-9": {
-      "rel_dir": "b1/b115-semigroup-genus-5-9",
-      "sha256": "b8ca5bbf30e2cef5eeb856612d29d4706b4781ed71d150fb1ca96fb21c56e452",
+      "rel_dir": "se/b115-semigroup-genus-5-9",
+      "sha256": "f4b38ca3dcb690a18a4b36d05b55eb6e724a0d2b540224d23ddc4c7ce478a7c8",
+      "value_exact": "16",
+      "value_float": 16.0,
+      "value_display": "16",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 34,
+      "source_kb": 4.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Checked coprimality of generators 5 and 9 and evaluated the locked genus formula exactly as 16. Lean 4.36.0 at trust zero."
+    },
+    "b115-semigroup-genus-6-11": {
+      "rel_dir": "se/b115-semigroup-genus-6-11",
+      "sha256": "186c437451cff647dda035b527107803ed4b79343c60f3dbd5536f538666c5fc",
+      "value_exact": "25",
+      "value_float": 25.0,
+      "value_display": "25",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 34,
+      "source_kb": 4.5,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
+      "git_commit": "",
+      "notes": "Checked coprimality of generators 6 and 11 and evaluated the locked genus formula exactly as 25. Lean 4.36.0 at trust zero."
+    },
+    "b115-semigroup-genus-6-7": {
+      "rel_dir": "se/b115-semigroup-genus-6-7",
+      "sha256": "1084fef960bb0cc2a46902938a3548514fadedc3b3471a7c666fc33a69ec74e4",
       "value_exact": "15",
       "value_float": 15.0,
       "value_display": "15",
@@ -16197,53 +16237,13 @@
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
-    },
-    "b115-semigroup-genus-6-11": {
-      "rel_dir": "b1/b115-semigroup-genus-6-11",
-      "sha256": "4a02fca57e502fe5c49eb6b9777cfe2ff1db7cca8494d16db8a8361ac98832a7",
-      "value_exact": "24",
-      "value_float": 24.0,
-      "value_display": "24",
-      "versions": [
-        "v4.36.0"
-      ],
-      "toolchain": "v4.36.0",
-      "file_count": 5,
-      "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
-      "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
-      "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
-    },
-    "b115-semigroup-genus-6-7": {
-      "rel_dir": "b1/b115-semigroup-genus-6-7",
-      "sha256": "e38eda002fe3701ece42c3fadb3df07e5f68a0aa64da8b0751eab1230185de79",
-      "value_exact": "14",
-      "value_float": 14.0,
-      "value_display": "14",
-      "versions": [
-        "v4.36.0"
-      ],
-      "toolchain": "v4.36.0",
-      "file_count": 5,
-      "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
-      "has_target_lean": true,
-      "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
-      "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked coprimality of generators 6 and 7 and evaluated the locked genus formula exactly as 15. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-7-10": {
       "rel_dir": "b1/b115-semigroup-genus-7-10",
@@ -16286,24 +16286,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b115-semigroup-genus-7-8": {
-      "rel_dir": "b1/b115-semigroup-genus-7-8",
-      "sha256": "19d6c1f134bb086b40e2f05bb9fa9baa80ff9a00893a0f3fb51d55c039d00226",
-      "value_exact": "20",
-      "value_float": 20.0,
-      "value_display": "20",
+      "rel_dir": "se/b115-semigroup-genus-7-8",
+      "sha256": "2d501aaa78f407c32f9585af22987bc155f79fdea927912915706eaa5b89ead9",
+      "value_exact": "21",
+      "value_float": 21.0,
+      "value_display": "21",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 48,
-      "source_kb": 5.27,
+      "line_count": 34,
+      "source_kb": 4.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked coprimality of generators 7 and 8 and evaluated the locked genus formula exactly as 21. Lean 4.36.0 at trust zero."
     },
     "b115-semigroup-genus-7-9": {
       "rel_dir": "b1/b115-semigroup-genus-7-9",
@@ -16586,84 +16586,84 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b116-goodman-triangles-k19": {
-      "rel_dir": "b1/b116-goodman-triangles-k19",
-      "sha256": "3ecd3e90d5cd5f642c6252a3231377032105294a12f0bb2b2cea6f52610b03bd",
-      "value_exact": "199",
-      "value_float": 199.0,
-      "value_display": "199",
+      "rel_dir": "go/b116-goodman-triangles-k19",
+      "sha256": "15d4f027a7f61fe86a8b5535dd6bf39711e4457c0c70cbec6935aab62b7207a5",
+      "value_exact": "200",
+      "value_float": 200.0,
+      "value_display": "200",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 7.68,
+      "line_count": 31,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the locked numeric Goodman bound 200 for K_19 by reflexivity and the binomial comparison. Lean 4.36.0 at trust zero."
     },
     "b116-goodman-triangles-k20": {
-      "rel_dir": "b1/b116-goodman-triangles-k20",
-      "sha256": "be91f5f58ff5759d4e679387d099e30412c60a151e7eefdb661193489a9ee3bc",
-      "value_exact": "239",
-      "value_float": 239.0,
-      "value_display": "239",
+      "rel_dir": "go/b116-goodman-triangles-k20",
+      "sha256": "918b0087975fb53c29817739246646e3824cdbdde32effddd17b3eb4d6ac9ab9",
+      "value_exact": "240",
+      "value_float": 240.0,
+      "value_display": "240",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 7.68,
+      "line_count": 31,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the locked numeric Goodman bound 240 for K_20 by reflexivity and the binomial comparison. Lean 4.36.0 at trust zero."
     },
     "b116-goodman-triangles-k21": {
-      "rel_dir": "b1/b116-goodman-triangles-k21",
-      "sha256": "94806b3146141d4f7e8b11a6e9245f04c0d1ce115d7f351b49a68ed3c1d245ec",
-      "value_exact": "279",
-      "value_float": 279.0,
-      "value_display": "279",
+      "rel_dir": "go/b116-goodman-triangles-k21",
+      "sha256": "d5267bf614bd9c28941207db52f6a6a6ed35216f2ee810be1de68feaffdc5ca3",
+      "value_exact": "280",
+      "value_float": 280.0,
+      "value_display": "280",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 7.68,
+      "line_count": 31,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the locked numeric Goodman bound 280 for K_21 by reflexivity and the binomial comparison. Lean 4.36.0 at trust zero."
     },
     "b116-goodman-triangles-k22": {
-      "rel_dir": "b1/b116-goodman-triangles-k22",
-      "sha256": "f161926c409dbf4ccf6477f64d7f768a0a8873f74c89e39c20ef49b58a63bde4",
-      "value_exact": "329",
-      "value_float": 329.0,
-      "value_display": "329",
+      "rel_dir": "go/b116-goodman-triangles-k22",
+      "sha256": "badf9909b58363d8a8af4e9da84794880e4a158e665bbe678af57014dd0664eb",
+      "value_exact": "330",
+      "value_float": 330.0,
+      "value_display": "330",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 59,
-      "source_kb": 7.68,
+      "line_count": 31,
+      "source_kb": 4.4,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Verified the locked numeric Goodman bound 330 for K_22 by reflexivity and the binomial comparison. Lean 4.36.0 at trust zero."
     },
     "b116-goodman-triangles-k6": {
       "rel_dir": "b1/b116-goodman-triangles-k6",
@@ -17946,44 +17946,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b117-gutman-energy-k12": {
-      "rel_dir": "b1/b117-gutman-energy-k12",
-      "sha256": "effec7cbb9f060a1bc2c89b1c68ed76d40e208366c1943c0b0d88a89ffd3ee88",
-      "value_exact": "21",
-      "value_float": 21.0,
-      "value_display": "21",
+      "rel_dir": "gu/b117-gutman-energy-k12",
+      "sha256": "729d9af4df1cdee9ee6fb0b57ad779c01761a6e1e2b623ddeb4015d6444aa58f",
+      "value_exact": "22",
+      "value_float": 22.0,
+      "value_display": "22",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 9.35,
+      "line_count": 38,
+      "source_kb": 4.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Gutman energy formula for K_12 to 22 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero."
     },
     "b117-gutman-energy-k13": {
-      "rel_dir": "b1/b117-gutman-energy-k13",
-      "sha256": "17c79b2f77128984cecba7bdbffc7b01dc36a19bc1668b68a2a61e54f1b0ffaf",
-      "value_exact": "23",
-      "value_float": 23.0,
-      "value_display": "23",
+      "rel_dir": "gu/b117-gutman-energy-k13",
+      "sha256": "0c4bb44b76116c76364a983a3cbd1f26ec4518c2d2ed3bae15bfeb66e6125f76",
+      "value_exact": "24",
+      "value_float": 24.0,
+      "value_display": "24",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 68,
-      "source_kb": 9.35,
+      "line_count": 38,
+      "source_kb": 4.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated the locked Gutman energy formula for K_13 to 24 and checked the McClelland square-root inequality by squaring. Lean 4.36.0 at trust zero."
     },
     "b117-gutman-energy-k14": {
       "rel_dir": "b1/b117-gutman-energy-k14",
