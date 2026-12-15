@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "145",
-  "value_display": "145",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "144",
+  "value_display": "144",
+  "notes": "Evaluated the locked Zarankiewicz formula for K_{8,8} exactly as 144 via kernel reduction. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "97dadd10b378907fa652598757d79251a0948fc81fddb9f60b672fb614f0c275",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "7d711135ddae2ad83c3fbdbe2b2d1b9958bcdd9bc8a3522301fabb20b2e907fc",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 145.0
+  "value_float": 144.0
 }
