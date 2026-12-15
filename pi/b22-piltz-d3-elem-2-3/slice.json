@@ -1,0 +1,17 @@
+{
+  "slug": "b22-piltz-d3-elem-2-3",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "https://github.com/ChironTheCentaur/rh-lab-divisor-problem/tree/cf36ab8ad40666e2798c197d383d11327b2c9295",
+  "value_exact": "2/3",
+  "value_display": "0.66667 (2/3)",
+  "notes": "The exact ternary hyperbola split and paired harmonic endpoint corrections prove the stronger O(x^(2/3)) estimate, then imply the frozen log-squared bound. The binary input reuses LeanClassics.DivisorProblem and HardyOmegaFC from rh-lab-divisor-problem, commit cf36ab8ad40666e2798c197d383d11327b2c9295.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "c7974a620a5334eb309021b61880ca64c8625a5e0c10d14a40523ad32227565f",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 0.6666666666666666
+}
