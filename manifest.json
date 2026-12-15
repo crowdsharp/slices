@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T19:23:52Z",
-  "manifest_sha256": "933eaee4531593dfae568d58cf02b674f9e4d3d35063a436bcea00218934f21c",
+  "generated_at": "2026-12-15T19:26:06Z",
+  "manifest_sha256": "f2ae242713b55c309dfea56e699bdd0c77d45a29042172048f315a9df9213101",
   "slice_count": 24258,
   "summit_slice_count": 5,
   "slices": {
@@ -274487,10 +274487,10 @@
     },
     "b62-hardy-littlewood-max-2pt": {
       "rel_dir": "ha/b62-hardy-littlewood-max-2pt",
-      "sha256": "0b40f05a0c5d61b3895c76291ebac4e029d78fd784b962c42136fd36e0833944",
-      "value_exact": "1309017/1000000",
-      "value_float": 1.309017,
-      "value_display": "1.30902 (1309017/1000000)",
+      "sha256": "6255d63f73068907dbdf953cf4870a6fa04b497d19f220750a974b80c4e0a08c",
+      "value_exact": "26180339887499/20000000000000",
+      "value_float": 1.30901699437495,
+      "value_display": "1.30901699437495",
       "versions": [
         "v4.36.0"
       ],
@@ -274498,12 +274498,12 @@
       "file_count": 5,
       "lean_file_count": 2,
       "line_count": 50,
-      "source_kb": 5.28,
+      "source_kb": 5.36,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Uses the exact two-variable quadratic form for the larger entry and the mean. The rational coefficient is just above (3+√5)/4."
+      "notes": "Sharpened ChubbyChaCha record 45912 by certifying the determinant of the same two-variable quadratic form at the tighter rational."
     },
     "b62-heat-kernel-peak-decay": {
       "rel_dir": "he/b62-heat-kernel-peak-decay",
@@ -306186,44 +306186,44 @@
       "notes": "Evaluated Nat.choose 13 2 exactly and verified both conjuncts of the frozen block-count predicate."
     },
     "b94-sts-triples-n15": {
-      "rel_dir": "b9/b94-sts-triples-n15",
-      "sha256": "a864ee072ab8e4d7f508135cdaa706e171ffdc891d27166cb9a80fe7575d2e64",
-      "value_exact": "34",
-      "value_float": 34.0,
-      "value_display": "34",
+      "rel_dir": "st/b94-sts-triples-n15",
+      "sha256": "d6966c197202d4f99e3f812911046881cdd08823eabd091e7ca6a15bfb3e3113",
+      "value_exact": "35",
+      "value_float": 35.0,
+      "value_display": "35",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 7.71,
+      "line_count": 30,
+      "source_kb": 4.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated Nat.choose 15 2 at 105 and verified both conjuncts of the frozen block-count predicate."
     },
     "b94-sts-triples-n19": {
-      "rel_dir": "b9/b94-sts-triples-n19",
-      "sha256": "16fc9e1429817b073d229c38ba0c1dbeb42f150f87fe5018465ff0d8bfee87f9",
-      "value_exact": "56",
-      "value_float": 56.0,
-      "value_display": "56",
+      "rel_dir": "st/b94-sts-triples-n19",
+      "sha256": "65930913c70ff15b8414058f1c5ed99a74e4e102cf5e712a52b2975d74c271e1",
+      "value_exact": "57",
+      "value_float": 57.0,
+      "value_display": "57",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 60,
-      "source_kb": 7.71,
+      "line_count": 30,
+      "source_kb": 4.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Evaluated Nat.choose 19 2 at 171 and verified both conjuncts of the frozen block-count predicate."
     },
     "b94-sts-triples-n21": {
       "rel_dir": "b9/b94-sts-triples-n21",
