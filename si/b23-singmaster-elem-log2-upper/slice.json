@@ -1,0 +1,17 @@
+{
+  "slug": "b23-singmaster-elem-log2-upper",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "",
+  "offsite_source": "",
+  "reference_url": "",
+  "value_exact": "26/25",
+  "value_display": "1.04",
+  "notes": "Reused the half-column injection from ChubbyChaCha record 47104. The central binomial recurrence proves (19/5)^(k-1) <= choose(2k,k) for k >= 1, yielding a sharper coefficient without changing the additive 2.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "7a2af905d40d9c50d44534bbbcfa97d6a0577f231e997b728cefcfd9abf29aea",
+  "recorded_date": "2026-12-15",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 1.04
+}
