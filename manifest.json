@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-15T20:49:34Z",
-  "manifest_sha256": "beb311bf8d8802e671aa6ac25ba168a366a65ff7abf8f72792cb94fcd7d44f45",
+  "generated_at": "2026-12-15T20:54:47Z",
+  "manifest_sha256": "b27bc99f761c96b481540f70f5a2a212aedaeb25f68c4e89c6e1837f5ff2065e",
   "slice_count": 24259,
   "summit_slice_count": 5,
   "slices": {
@@ -2166,44 +2166,44 @@
       "notes": "Checked the multiplicative order of 2 modulo 59 using the prime factors of the group order."
     },
     "b101-least-prim-root-61": {
-      "rel_dir": "b1/b101-least-prim-root-61",
-      "sha256": "8284827e5affe5abad16b9bb16784c9932a9f8524526b029a8ac0651ed0c3fb7",
-      "value_exact": "3",
-      "value_float": 3.0,
-      "value_display": "3",
+      "rel_dir": "le/b101-least-prim-root-61",
+      "sha256": "69b548068e2325d19fdc0029548f9a6af483f2a4959f06e60dbd6016948063f8",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.62,
+      "line_count": 39,
+      "source_kb": 4.81,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 2 modulo 61 using the prime factors of the group order."
     },
     "b101-least-prim-root-67": {
-      "rel_dir": "b1/b101-least-prim-root-67",
-      "sha256": "7d0a4c66d0d7b916e885407f3622b34a9f2138f11b85bd99dc88d1c8eccc4ace",
-      "value_exact": "3",
-      "value_float": 3.0,
-      "value_display": "3",
+      "rel_dir": "le/b101-least-prim-root-67",
+      "sha256": "a2753d56c29af159d94d147983ffc5608621548275f3f7b2cf09f65778b0daf2",
+      "value_exact": "2",
+      "value_float": 2.0,
+      "value_display": "2",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.62,
+      "line_count": 39,
+      "source_kb": 4.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 2 modulo 67 using the prime factors of the group order."
     },
     "b101-least-prim-root-7": {
       "rel_dir": "b1/b101-least-prim-root-7",
@@ -2226,44 +2226,44 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b101-least-prim-root-71": {
-      "rel_dir": "b1/b101-least-prim-root-71",
-      "sha256": "e7ad27cd9507a1c39e87b0ef6b576b224cd2c74041beb5ba3a7ba267f39cee2b",
-      "value_exact": "8",
-      "value_float": 8.0,
-      "value_display": "8",
+      "rel_dir": "le/b101-least-prim-root-71",
+      "sha256": "c4c63a26b03507e53cc9b14de5d29341ffbd4088ff820253772185992bd553fa",
+      "value_exact": "7",
+      "value_float": 7.0,
+      "value_display": "7",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.62,
+      "line_count": 39,
+      "source_kb": 4.8,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 7 modulo 71 using the prime factors of the group order."
     },
     "b101-least-prim-root-73": {
-      "rel_dir": "b1/b101-least-prim-root-73",
-      "sha256": "2506e407025c27fb8286035adcd81a99aea08f5e3120b22b3bb7f15ca24870e8",
-      "value_exact": "6",
-      "value_float": 6.0,
-      "value_display": "6",
+      "rel_dir": "le/b101-least-prim-root-73",
+      "sha256": "6319b5b458afb79f90299a68f555399e36d6d8fcd360b075bcb4068d1a340ce5",
+      "value_exact": "5",
+      "value_float": 5.0,
+      "value_display": "5",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.63,
+      "line_count": 39,
+      "source_kb": 4.81,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-08",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Checked the multiplicative order of 5 modulo 73 using the prime factors of the group order."
     },
     "b101-mersenne-prime-m13": {
       "rel_dir": "b1/b101-mersenne-prime-m13",
@@ -124727,23 +124727,23 @@
     },
     "b24-wagstaff-bateman-selfridge-nmc": {
       "rel_dir": "wa/b24-wagstaff-bateman-selfridge-nmc",
-      "sha256": "f5f744158f24a95573cfea0c071a16bd722ccf5780e591572c640f95b263f422",
-      "value_exact": "31",
-      "value_float": 31.0,
-      "value_display": "31",
+      "sha256": "2f19443fa3303a04b3ac042b2840e10258a044ce56bea0e82946151c80238ed2",
+      "value_exact": "100",
+      "value_float": 100.0,
+      "value_display": "100 checked exponents",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 501,
-      "source_kb": 25.54,
+      "line_count": 1338,
+      "source_kb": 58.26,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-12",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-15",
       "git_commit": "",
-      "notes": "Lean verifies all three locked implications at 31 distinct odd primes through 181. Cases with two false premises are included as specified."
+      "notes": "Extended ChubbyChaCha record 47699 from 31 to 100 odd prime exponents. The additional exponents are outside all four shapes and fail the Lucas–Lehmer test, which verifies the implication-based frozen predicate."
     },
     "b24-wagstaff-exponent-odd-prime": {
       "rel_dir": "wa/b24-wagstaff-exponent-odd-prime",
