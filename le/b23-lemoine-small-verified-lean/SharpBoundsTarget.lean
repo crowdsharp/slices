@@ -1,14 +1,178 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B23LemoineSmallVerifiedLeanBound (M : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B23LemoineSmallVerifiedLeanBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/le/b23-lemoine-small-verified-lean/ (exclude .lake/) -/
-
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Bitwise
+import Mathlib.Data.Nat.Log
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Tactic.Ring
+
+namespace LemoineConjectureDag.BitsetPrefix
+
+private def width : ℕ := 500001
+
+/-- Bits at 0, d, 2d, ..., (2^h-1)d. -/
+private def ray (d : ℕ) : ℕ → ℕ
+  | 0 => 1
+  | h+1 =>
+    let mask := ray d h
+    mask ||| (mask <<< (d*2^h))
+
+private theorem ray_complete (d h t : ℕ) (ht : t < 2^h) :
+    (ray d h).testBit (d*t) = true := by
+  induction h generalizing t with
+  | zero =>
+    have he : t = 0 := by simp at ht; omega
+    simp [ray,he]
+  | succ h ih =>
+    simp only [ray,Nat.testBit_or,Nat.testBit_shiftLeft,Bool.or_eq_true,
+      Bool.and_eq_true,decide_eq_true_eq]
+    by_cases hs : t < 2^h
+    · exact Or.inl (ih t hs)
+    · have hle : 2^h ≤ t := by omega
+      have hn : t-2^h < 2^h := by rw [pow_succ] at ht; omega
+      refine Or.inr ⟨Nat.mul_le_mul_left d hle, ?_⟩
+      rw [← Nat.mul_sub_left_distrib]
+      exact ih _ hn
+
+private def multiples (d : ℕ) : ℕ :=
+  ray d (Nat.log 2 (width/d)+1) <<< ((d*d-1)/2)
+
+private theorem multiples_complete (d t : ℕ) (hd : 0 < d) (ht : d*t ≤ width) :
+    (multiples d).testBit ((d*d-1)/2+d*t) = true := by
+  have htd : t ≤ width/d := (Nat.le_div_iff_mul_le hd).mpr (by rwa [Nat.mul_comm])
+  have hq := htd.trans_lt (Nat.lt_pow_succ_log_self (by decide : 1 < (2:ℕ)) (width/d))
+  simp only [multiples,Nat.testBit_shiftLeft,Bool.and_eq_true,decide_eq_true_eq,
+    Nat.add_sub_cancel_left]
+  exact ⟨by omega,ray_complete d _ t hq⟩
+
+private def oddTrialDivisors : List ℕ :=
+  (List.range 499).map (fun i => 2*i+3)
+
+private theorem mem_trial_divisors (d : ℕ) (hlo : 3 ≤ d) (hhi : d ≤ 999)
+    (hodd : d%2=1) : d ∈ oddTrialDivisors := by
+  refine List.mem_map.mpr ⟨(d-3)/2, List.mem_range.mpr (by omega), ?_⟩
+  omega
+
+private def composites : List ℕ → ℕ
+  | [] => 0
+  | d::ds => multiples d ||| composites ds
+
+private theorem composite_bits (ds : List ℕ) (d i : ℕ) (hm : d ∈ ds)
+    (h : (multiples d).testBit i = true) : (composites ds).testBit i = true := by
+  induction ds with
+  | nil => simp at hm
+  | cons e ds ih =>
+    simp only [composites,Nat.testBit_or,Bool.or_eq_true]
+    rcases List.mem_cons.mp hm with rfl | he
+    · exact Or.inl h
+    · exact Or.inr (ih he)
+
+private def primes : ℕ :=
+  ((2^width-1) ^^^ (composites oddTrialDivisors ||| 1)) % 2^width
+
+private theorem primes_sound (i : ℕ) (h : primes.testBit i = true) : (2*i+1).Prime := by
+  simp only [primes,Nat.testBit_mod_two_pow,Bool.and_eq_true,decide_eq_true_eq] at h
+  have hi : i < width := h.1
+  have hfalse : (composites oddTrialDivisors ||| 1).testBit i = false := by
+    have hb := h.2
+    rw [Nat.testBit_xor,Nat.testBit_two_pow_sub_one] at hb
+    simpa [hi] using hb
+  rw [Nat.testBit_or,Bool.or_eq_false_iff] at hfalse
+  have hi0 : i ≠ 0 := by
+    rintro rfl
+    simp at hfalse
+  let p := 2*i+1
+  change p.Prime
+  by_contra hn
+  let d := p.minFac
+  have pd : d.Prime := Nat.minFac_prime (by dsimp [p]; omega)
+  have dsq : d*d ≤ p := by simpa [d,pow_two] using Nat.minFac_sq_le_self (by dsimp [p]; omega) hn
+  obtain ⟨m,hm⟩ := Nat.minFac_dvd p
+  change p = d*m at hm
+  have hdle : d ≤ m :=
+    Nat.le_of_mul_le_mul_left (hm ▸ dsq) pd.pos
+  have hodd : Odd p := ⟨i,rfl⟩
+  rw [hm,Nat.odd_mul] at hodd
+  have hdres := Nat.odd_iff.mp hodd.1
+  have hmres := Nat.odd_iff.mp hodd.2
+  have hd2 := pd.two_le
+  have hdhi : d ≤ 999 := by
+    have hi' : i < 500001 := hi
+    have hp' : p ≤ 1000001 := by dsimp [p]; omega
+    by_contra! he
+    have hp1001 : 1001 ≤ d := by omega
+    have hd' := Nat.mul_le_mul hp1001 hp1001
+    omega
+  have hdmem := mem_trial_divisors d (by omega) hdhi hdres
+  let t := (m-d)/2
+  have hre : m = d+2*t := by dsimp [t]; omega
+  have hbase : 2*((d*d-1)/2)+1 = d*d := by
+    have hod := Nat.odd_iff.mp (Nat.odd_mul.mpr ⟨hodd.1,hodd.1⟩)
+    omega
+  have he : p = d*d+2*(d*t) := by rw [hm,hre]; ring
+  have hindex : i = (d*d-1)/2+d*t := by dsimp [p] at he; omega
+  have hmul : d*t ≤ width := by omega
+  have hhit := multiples_complete d t pd.pos hmul
+  rw [← hindex] at hhit
+  exact Bool.noConfusion (hfalse.1.symm.trans (composite_bits _ _ _ hdmem hhit))
+
+private def shifts (mask : ℕ) : List ℕ → ℕ
+  | [] => 0
+  | q::qs => (mask <<< q) ||| shifts mask qs
+
+private theorem shifts_sound (mask i : ℕ) (qs : List ℕ)
+    (h : (shifts mask qs).testBit i = true) :
+    ∃ q ∈ qs, q ≤ i ∧ mask.testBit (i-q) = true := by
+  induction qs with
+  | nil => simp [shifts] at h
+  | cons q qs ih =>
+    simp only [shifts,Nat.testBit_or,Nat.testBit_shiftLeft,Bool.or_eq_true,
+      Bool.and_eq_true,decide_eq_true_eq] at h
+    rcases h with ⟨he,hh⟩ | htail
+    · exact ⟨q,List.mem_cons_self,he,hh⟩
+    · obtain ⟨u,hu,hk,ht⟩ := ih htail
+      exact ⟨u,List.mem_cons_of_mem _ hu,hk,ht⟩
+
+private def shiftsByPrimes : List ℕ :=
+  [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53,
+   59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131,
+   137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223,
+   227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311,
+   313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409,
+   419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503,
+   509]
+
+set_option maxRecDepth 2048 in
+set_option maxHeartbeats 400000 in
+private theorem shifts_prime (q : ℕ) (hq : q ∈ shiftsByPrimes) : q.Prime := by
+  simp only [shiftsByPrimes, List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
+private def covered : ℕ := (shifts primes shiftsByPrimes) % 2^width
+
+private def expected : ℕ := (2^width - 1) ^^^ 7
+
+set_option exponentiation.threshold 600000 in
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 1600000 in
+private theorem checked : covered = expected := by decide +kernel
+
+theorem lemoine_through_1000001 (n : ℕ) (hn : 7 ≤ n) (hupper : n ≤ 1000001)
+    (hodd : n % 2 = 1) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p + 2 * q := by
+  let i := (n - 1) / 2
+  have hin : n = 2*i+1 := by dsimp [i]; omega
+  have hi : i < width := by dsimp [width]; omega
+  have hi3 : ¬i < 3 := by omega
+  have hb : covered.testBit i = true := by
+    rw [checked, expected, Nat.testBit_xor, Nat.testBit_two_pow_sub_one,
+      show (7 : ℕ) = 2^3-1 by decide, Nat.testBit_two_pow_sub_one]
+    simp [hi, hi3]
+  simp only [covered, Nat.testBit_mod_two_pow, Bool.and_eq_true] at hb
+  obtain ⟨q, hq, hqi, hp⟩ := shifts_sound _ _ _ hb.2
+  refine ⟨2*(i-q)+1, q, primes_sound _ hp, shifts_prime q hq, ?_⟩
+  omega
+
+end LemoineConjectureDag.BitsetPrefix
 
 namespace SharpBounds
 
@@ -18,192 +182,17 @@ def B23LemoineSmallVerifiedLeanBound (M : ℝ) : Prop :=
   ∀ n : ℕ, 7 ≤ n → Odd n → (n : ℝ) ≤ M →
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + 2 * q = n
 
-private def isPrime (n : ℕ) : Bool :=
-  decide (2 ≤ n) && (List.range' 2 (Nat.sqrt n - 1)).all (fun d => decide (n % d ≠ 0))
-
-private theorem isPrime_correct {n : ℕ} (h : isPrime n = true) : n.Prime := by
-  obtain ⟨h₂, hr⟩ := Bool.and_eq_true_iff.mp h
-  refine Nat.prime_def_le_sqrt.mpr ⟨of_decide_eq_true h₂, ?_⟩
-  intro d hd hds hdvd
-  have hmem : d ∈ List.range' 2 (Nat.sqrt n - 1) := List.mem_range'_1.mpr (by omega)
-  exact (of_decide_eq_true (List.all_eq_true.mp hr d hmem)) (Nat.dvd_iff_mod_eq_zero.mp hdvd)
-
-private def candidates : List ℕ :=
-  [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79]
-
-private def good (n lo hi q : ℕ) : Bool :=
-  (decide (lo ≤ q ∧ q ≤ hi ∧ 2*q+3 ≤ n) && isPrime q) && isPrime (n-2*q)
-
-private theorem good_correct {n lo hi q : ℕ} (h : good n lo hi q = true) :
-    lo ≤ q ∧ q ≤ hi ∧ 2*q+3 ≤ n ∧ q.Prime ∧ (n-2*q).Prime := by
-  obtain ⟨h₁, h₂⟩ := Bool.and_eq_true_iff.mp h
-  obtain ⟨h₃, h₄⟩ := Bool.and_eq_true_iff.mp h₁
-  obtain ⟨hl, hh, hn⟩ := of_decide_eq_true h₃
-  exact ⟨hl, hh, hn, isPrime_correct h₄, isPrime_correct h₂⟩
-
-private def checked (m : ℕ) : Bool := candidates.any (good (2*m+1) 2 79)
-
-set_option maxRecDepth 4096 in
-private theorem block0 : (List.range' 3 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block1 : (List.range' 43 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block2 : (List.range' 83 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block3 : (List.range' 123 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block4 : (List.range' 163 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block5 : (List.range' 203 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block6 : (List.range' 243 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block7 : (List.range' 283 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block8 : (List.range' 323 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block9 : (List.range' 363 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block10 : (List.range' 403 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block11 : (List.range' 443 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block12 : (List.range' 483 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block13 : (List.range' 523 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block14 : (List.range' 563 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block15 : (List.range' 603 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block16 : (List.range' 643 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block17 : (List.range' 683 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block18 : (List.range' 723 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block19 : (List.range' 763 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block20 : (List.range' 803 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block21 : (List.range' 843 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block22 : (List.range' 883 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block23 : (List.range' 923 40).all checked = true := by
-  decide +kernel
-
-set_option maxRecDepth 4096 in
-private theorem block24 : (List.range' 963 38).all checked = true := by
-  decide +kernel
-
-private theorem checkRange (m : ℕ) (h₁ : 3 ≤ m) (h₂ : m ≤ 1000) : checked m = true := by
-  by_cases h0 : m < 43
-  · exact List.all_eq_true.mp block0 m (List.mem_range'_1.mpr (by omega))
-  by_cases h1 : m < 83
-  · exact List.all_eq_true.mp block1 m (List.mem_range'_1.mpr (by omega))
-  by_cases h2 : m < 123
-  · exact List.all_eq_true.mp block2 m (List.mem_range'_1.mpr (by omega))
-  by_cases h3 : m < 163
-  · exact List.all_eq_true.mp block3 m (List.mem_range'_1.mpr (by omega))
-  by_cases h4 : m < 203
-  · exact List.all_eq_true.mp block4 m (List.mem_range'_1.mpr (by omega))
-  by_cases h5 : m < 243
-  · exact List.all_eq_true.mp block5 m (List.mem_range'_1.mpr (by omega))
-  by_cases h6 : m < 283
-  · exact List.all_eq_true.mp block6 m (List.mem_range'_1.mpr (by omega))
-  by_cases h7 : m < 323
-  · exact List.all_eq_true.mp block7 m (List.mem_range'_1.mpr (by omega))
-  by_cases h8 : m < 363
-  · exact List.all_eq_true.mp block8 m (List.mem_range'_1.mpr (by omega))
-  by_cases h9 : m < 403
-  · exact List.all_eq_true.mp block9 m (List.mem_range'_1.mpr (by omega))
-  by_cases h10 : m < 443
-  · exact List.all_eq_true.mp block10 m (List.mem_range'_1.mpr (by omega))
-  by_cases h11 : m < 483
-  · exact List.all_eq_true.mp block11 m (List.mem_range'_1.mpr (by omega))
-  by_cases h12 : m < 523
-  · exact List.all_eq_true.mp block12 m (List.mem_range'_1.mpr (by omega))
-  by_cases h13 : m < 563
-  · exact List.all_eq_true.mp block13 m (List.mem_range'_1.mpr (by omega))
-  by_cases h14 : m < 603
-  · exact List.all_eq_true.mp block14 m (List.mem_range'_1.mpr (by omega))
-  by_cases h15 : m < 643
-  · exact List.all_eq_true.mp block15 m (List.mem_range'_1.mpr (by omega))
-  by_cases h16 : m < 683
-  · exact List.all_eq_true.mp block16 m (List.mem_range'_1.mpr (by omega))
-  by_cases h17 : m < 723
-  · exact List.all_eq_true.mp block17 m (List.mem_range'_1.mpr (by omega))
-  by_cases h18 : m < 763
-  · exact List.all_eq_true.mp block18 m (List.mem_range'_1.mpr (by omega))
-  by_cases h19 : m < 803
-  · exact List.all_eq_true.mp block19 m (List.mem_range'_1.mpr (by omega))
-  by_cases h20 : m < 843
-  · exact List.all_eq_true.mp block20 m (List.mem_range'_1.mpr (by omega))
-  by_cases h21 : m < 883
-  · exact List.all_eq_true.mp block21 m (List.mem_range'_1.mpr (by omega))
-  by_cases h22 : m < 923
-  · exact List.all_eq_true.mp block22 m (List.mem_range'_1.mpr (by omega))
-  by_cases h23 : m < 963
-  · exact List.all_eq_true.mp block23 m (List.mem_range'_1.mpr (by omega))
-  exact List.all_eq_true.mp block24 m (List.mem_range'_1.mpr (by omega))
-
-theorem target_bound : B23LemoineSmallVerifiedLeanBound 2001 := by
-  intro n hlo ho hhi
-  obtain ⟨m, hm⟩ := ho
-  have hb : n ≤ 2001 := by exact_mod_cast hhi
-  obtain ⟨q, _, hq⟩ := List.any_eq_true.mp (checkRange (n / 2) (by omega) (by omega))
-  obtain ⟨hlo', _, hsize, hqp, hpp⟩ := good_correct hq
-  have he : 2 * (n / 2) + 1 = n := by omega
-  rw [he] at hsize hpp
-  exact ⟨n-2*q, q, hpp, hqp, by omega⟩
-
-#print axioms target_bound
+theorem target_bound : B23LemoineSmallVerifiedLeanBound (1000001 : ℝ) := by
+  intro n hn hodd hupper
+  have hnUpper : n ≤ 1000001 := by exact_mod_cast hupper
+  have hnOdd : n % 2 = 1 := by
+    obtain ⟨k, hk⟩ := hodd
+    omega
+  obtain ⟨p, q, hp, hq, he⟩ :=
+    LemoineConjectureDag.BitsetPrefix.lemoine_through_1000001 n hn hnUpper hnOdd
+  exact ⟨p, q, hp, hq, he.symm⟩
 
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound

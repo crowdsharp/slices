@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2",
-  "value_display": "2",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "6030227/10000000",
+  "value_display": "0.6030227",
+  "notes": "Counted the points in the frozen finite field and compared the squared trace gap with the proposed rational bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c177f121c3db85222f3ac9f499cea5002f4cede4685f63143986d8b35bbf2372",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "5efd0b49251e50bfa4823332f31cedc02404ba934c3233b1ba4ba9fcc9c16c62",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.0
+  "value_float": 0.6030227
 }

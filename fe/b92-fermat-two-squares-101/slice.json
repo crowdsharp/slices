@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "12",
-  "value_display": "12",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "1",
+  "value_display": "1",
+  "notes": "The frozen predicate bounds the second leg b. The ordered witness a = 10 and b = 1 gives 10² + 1² = 101 and b ≤ 1.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "28113898300d85cd669d5a012254606af6803e8ee065e04aa9aab0e1fcd5645b",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "c9f659f08f475cf665ddffd254dc69d25f5657c16bfb6a0bcf2862605440fcf9",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 12.0
+  "value_float": 1.0
 }

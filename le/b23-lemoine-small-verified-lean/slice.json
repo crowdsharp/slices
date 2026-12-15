@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2001",
-  "value_display": "2001",
-  "notes": "Twenty-five bounded structural certificates cover every odd input from 7 through 2001 using trial-division-certified prime witnesses.",
+  "value_exact": "1000001",
+  "value_display": "1,000,001",
+  "notes": "Ported the previously checked BitsetPrefix sieve to this exact finite lock. The odd-composite bitset and the shifts by certified primes cover every odd input from 7 through 1,000,001.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5883634ea54a918c5d972a174a096bbedf3f0f440ce32f12f95c09e81582791c",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "2100760cdb0cfa9cc6bbe21243d9d6009067d8f2c7b480729b69d3bf78361225",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2001.0
+  "value_float": 1000001.0
 }
