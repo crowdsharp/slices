@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "65",
-  "value_display": "65",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "66",
+  "value_display": "66",
+  "notes": "Certified the explicit set of prime powers using primality facts and exact powers.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c62ce64404e1061038a763431f3cdf4e0e3995064bb8ed95486bfe565935d3b0",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "917a6af7ce6b125efcbc3a9b236797a1261a7b7afbcb97112fa47f141081f5cd",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 65.0
+  "value_float": 66.0
 }
