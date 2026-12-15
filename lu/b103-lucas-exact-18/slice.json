@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "5777",
-  "value_display": "5777",
-  "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed.",
+  "value_exact": "5778",
+  "value_display": "5778",
+  "notes": "Sharpened by kernel reduction of both locked Nat.fib terms at Lucas index 18, yielding exact value 5778. Lean 4.36.0 at trust zero.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "5df5c96ef5b7a37261589e4e703122aed74366fddd679c9b989873257078e111",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "89eaec948321832363c53c15eb3878e2b1d7095193388651cacd07a214084961",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 5777.0
+  "value_float": 5778.0
 }
