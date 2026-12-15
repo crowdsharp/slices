@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "13/14",
-  "value_display": "13/14",
-  "notes": "Certifies the logarithmic rate by a direct comparison of integer powers.",
+  "value_exact": "171/184",
+  "value_display": "0.92935 (171/184)",
+  "notes": "Certifies the exact multinomial count 879619727485803060256500 and the integer comparison 27^(171*18) <= 879619727485803060256500^184 before taking logarithms.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "a272a82da476f699b5d22eb45b94aff1e9010e5daf8b076e4bb2c7124d18224e",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "8cadd97ed448b70d61d1a1a1c19872cc26b3d23b6b87368f521e9430ff907260",
+  "recorded_date": "2026-12-15",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.9285714285714286
+  "value_float": 0.9293478260869565
 }
