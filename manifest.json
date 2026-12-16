@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T00:01:15Z",
-  "manifest_sha256": "3ea1298af5559965c5c12f14b865f083f16a3c18b3ee070b9c665c9d51492837",
+  "generated_at": "2026-12-16T00:10:48Z",
+  "manifest_sha256": "8a87cc45704f98ac4212e9af6a8ff9cc36cef4c4e768ab8f301114992a0072bd",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -73946,24 +73946,24 @@
       "notes": "The exact count 211799312 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b175-involutions-rate-n18": {
-      "rel_dir": "b1/b175-involutions-rate-n18",
-      "sha256": "cfb748bbcfc11288d306878d10fd1a8898a7e89e4adf391a6232688745404a7f",
-      "value_exact": "31/78",
-      "value_float": 0.3974358974358974,
-      "value_display": "0.39744 (31/78)",
+      "rel_dir": "in/b175-involutions-rate-n18",
+      "sha256": "9b49a87f36d06e7b093d19ebe058980aad407f09bffe3d11d6da6df81d2575d9",
+      "value_exact": "45/113",
+      "value_float": 0.39823008849557523,
+      "value_display": "0.39823 (45/113)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 58,
-      "source_kb": 6.21,
+      "line_count": 54,
+      "source_kb": 5.74,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Certifies the logarithmic rate by a direct comparison of integer powers."
+      "notes": "The exact count 997313824 and an integer-power certificate give the stronger logarithmic rate."
     },
     "b175-involutions-rate-n19": {
       "rel_dir": "in/b175-involutions-rate-n19",
