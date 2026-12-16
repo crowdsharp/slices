@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T01:31:32Z",
-  "manifest_sha256": "2b9eb4a650912c69ade8225e2c2a17704c321cdd39ac3805076b5cdba38bd33d",
+  "generated_at": "2026-12-16T02:02:01Z",
+  "manifest_sha256": "09e3680f9fd262c215baa7a206d4aaf7cdeafc7ef83f9a69a6032b2ca5462950",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -96506,24 +96506,24 @@
       "notes": "Adapted the verified LLS coset argument and packed finite modulus certificate from albenweeks record 4593, retaining the locked predicate and upstream attribution. The least-prime coefficient is 7/4."
     },
     "b20-szemeredi-4ap-behrend-lower": {
-      "rel_dir": "b2/b20-szemeredi-4ap-behrend-lower",
-      "sha256": "f809b4093098dc8e15dc4ee95f33d858d99aa6d93108481e7cf5b00d27b35c3b",
-      "value_exact": "23548201/10000000",
-      "value_float": 2.3548201,
-      "value_display": "2.35482 (23548201/10000000)",
+      "rel_dir": "sz/b20-szemeredi-4ap-behrend-lower",
+      "sha256": "cef06691ab88796b28d5252438541a74b950401cb188635ff878e4ad86847b4c",
+      "value_exact": "22071/10000",
+      "value_float": 2.2071,
+      "value_display": "2.2071",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 126,
-      "source_kb": 9.44,
+      "line_count": 1937,
+      "source_kb": 107.69,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-09",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 23548201/10000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Adapted the checked optimal two-band construction for three-term progression-free sets to the four-term lock. Lean verifies the explicit rational coefficient and the containment of every four-term progression in a configuration with a three-term progression."
     },
     "b20-tao-collatz-almost-all": {
       "rel_dir": "b2/b20-tao-collatz-almost-all",
@@ -142367,23 +142367,23 @@
     },
     "b26-lagarias-elementary-threshold": {
       "rel_dir": "la/b26-lagarias-elementary-threshold",
-      "sha256": "b1da4c302aa846d44e06c90bb2f37c6ee1c9753143eaf6ac012c8fad0ba9f0bc",
-      "value_exact": "131072",
-      "value_float": 131072.0,
-      "value_display": "131072 (every integer from 1 through 131072)",
+      "sha256": "b294bf93dfb4d24b37279e623b3c9f7032d7badfc5a15f1cbc5eb11c78e36820",
+      "value_exact": "1048576",
+      "value_float": 1048576.0,
+      "value_display": "1,048,576",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 639,
-      "source_kb": 36.37,
+      "line_count": 907,
+      "source_kb": 45.85,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-07",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Extends the verified Stage 2 prefix through 512. Above 512, eight rational log bounds for harmonic numbers combine with kernel-checked abundancy bands. Reuses the smooth-number sieve from the CrowdSharp colossally abundant reduction donor, record 2254."
+      "notes": "Extended the direct Lagarias finite verification to 2^20 using 19,784 checked small cofactors, analytic lower bands, and structurally checked prime factorization in 32 certificate slices."
     },
     "b26-littlewood-badly-approx-c": {
       "rel_dir": "b2/b26-littlewood-badly-approx-c",
@@ -313627,23 +313627,23 @@
     },
     "crouzeix-palencia-universal-upper-constant": {
       "rel_dir": "cr/crouzeix-palencia-universal-upper-constant",
-      "sha256": "11f1635f3a66e76d8a8b36d367e23b79f07fff681639e4c8a0da07d8409e20bf",
-      "value_exact": "2414213562373095049/1000000000000000000",
+      "sha256": "dbd7cbcf321a9365039d3ace926442185a6d434aaa71459274540092a53603af",
+      "value_exact": "60355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000",
       "value_float": 2.414213562373095,
-      "value_display": "2.414213562373095049",
+      "value_display": "2.414213562373095048801688724209698078569671875376948073176680",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 43,
-      "source_kb": 5.41,
+      "line_count": 48,
+      "source_kb": 5.38,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-12",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Lean checks the strict rational upper bracket for the exact square-root constant. Built on Lean 4.36.0 under trust 0 with standard axioms."
+      "notes": "Checked adjacent 60-place rational bounds for the frozen expression 1 + sqrt(2) by exact squaring."
     },
     "cubic-perfect-matching-edge-fraction": {
       "rel_dir": "cu/cubic-perfect-matching-edge-fraction",
@@ -316627,23 +316627,23 @@
     },
     "grothendieck-real-krivine-upper-bound": {
       "rel_dir": "gr/grothendieck-real-krivine-upper-bound",
-      "sha256": "e2b628539199f7cc84160090b9e07ca59447cef1e1b721dfd43a9e464f02f046",
-      "value_exact": "1782213978191370/1000000000000000",
-      "value_float": 1.78221397819137,
-      "value_display": "1.78221",
+      "sha256": "ff4b3e97f5aa39e16168d14f594259aaa21d28e43cf6f9a02d38b292b1d27851",
+      "value_exact": "89110698909568455589/50000000000000000000",
+      "value_float": 1.782213978191369,
+      "value_display": "1.78221397819136911178",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 54,
-      "source_kb": 5.68,
+      "line_count": 81,
+      "source_kb": 6.75,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 178221397819137/100000000000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "Checked adjacent 20-place rational bounds for the frozen Krivine expression using Mathlib Pi bounds and two 36-term logarithm certificates with a rigorous tail."
     },
     "group-onetime-pad-guessing-cap": {
       "rel_dir": "gr/group-onetime-pad-guessing-cap",
