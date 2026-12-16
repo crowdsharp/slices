@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T03:56:25Z",
-  "manifest_sha256": "7b2096c2f08e9c085cd5678c6a16519cf055fff6d53bf12ae7ff02b430fe29fb",
+  "generated_at": "2026-12-16T04:04:39Z",
+  "manifest_sha256": "01346f35752cf0ad749ad008b61a503deaec92458cac439c8697d5b1006805bb",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -134266,24 +134266,24 @@
       "notes": "Simplified reusable proof from 95 to 93 lines (4151 to 4092 bytes). Refactors CrowdSharp record #47219 by ChubbyChaCha. Verified with Lean v4.36.0 at trust zero."
     },
     "b25-turan-kubilius-explicit-c": {
-      "rel_dir": "b2/b25-turan-kubilius-explicit-c",
-      "sha256": "67854ce9fcbc7f58194218c84e8a91612ccd9cbab1c096b19e6c137e01e2bd64",
-      "value_exact": "3/2",
-      "value_float": 1.5,
-      "value_display": "1.5 (3/2)",
+      "rel_dir": "tu/b25-turan-kubilius-explicit-c",
+      "sha256": "eb07c02dce244f22e519748ddc3ee3326d24371afbb183d91bd3d4c266936f1c",
+      "value_exact": "29/20",
+      "value_float": 1.45,
+      "value_display": "1.45",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 659,
-      "source_kb": 33.11,
+      "line_count": 677,
+      "source_kb": 34.03,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "All N at coefficient 3/2. Counts the first two moments, bounds prime counts with residues modulo 30 and 210, and verifies the small range by explicit reciprocal sums and factor counts."
+      "notes": "Exact 210-wheel discrepancy bounds handle intermediate sample sizes and a 2310-wheel count handles the tail. Retaining the diagonal correction and tightening the small-N moment estimates gives the all-N factor 29/20."
     },
     "b250-johnson-k3-edges-n10": {
       "rel_dir": "b2/b250-johnson-k3-edges-n10",
@@ -484607,10 +484607,10 @@
     },
     "b23-egz-high-d-naslund-3-55": {
       "rel_dir": "eg/b23-egz-high-d-naslund-3-55",
-      "sha256": "f94fbcb212db39cf8bc23301208e461f0cda988c0eb6dd57474e527f4cc47224",
-      "value_exact": "551021/200000",
-      "value_float": 2.755105,
-      "value_display": "2.755105",
+      "sha256": "1c3fc7b8286112c4669a3f27f1b19b282d03fd197d23b1a276c7a001167da2f0",
+      "value_exact": "55102092260473/20000000000000",
+      "value_float": 2.75510461302365,
+      "value_display": "2.75510461302365",
       "versions": [
         "v4.36.0"
       ],
@@ -484618,12 +484618,12 @@
       "file_count": 5,
       "lean_file_count": 2,
       "line_count": 1566,
-      "source_kb": 83.42,
+      "source_kb": 83.59,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-14",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Sharpens the literature upper bound using Cramer weight 593/1000, the Ellenberg-Gijswijt cap-set proof, and the exact sequence transfer. Uses only Mathlib tactics, trust zero, and standard axioms."
+      "notes": "Optimizes the exact rational Cramer weight to 59307033/100000000. The pure Lean slice-rank cube certificate transfers to the sharper eventual sequence threshold."
     },
     "b18-egz-slice-rank-base": {
       "rel_dir": "eg/b18-egz-slice-rank-base",
