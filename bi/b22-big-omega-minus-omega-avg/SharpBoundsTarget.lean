@@ -1,4 +1,12 @@
+/- CrowdSharp Record #31744 | b22-big-omega-minus-omega-avg = 5.0027e-04 (50027/100000000) (exact: 50027/100000000)
+   Contributor: albenweeks (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/bi/b22-big-omega-minus-omega-avg
+   SHA-256: c7715eaf325fd42dce9bdd7183d0a4d7c5514163f78451889e485d121e95bb74
+-/
+
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.FieldSimp
@@ -8,11 +16,6 @@ import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B22BigOmegaMinusOmegaAvgBound (W : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B22BigOmegaMinusOmegaAvgBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/bi/b22-big-omega-minus-omega-avg/ (exclude .lake/) -/
 
 
 namespace SharpBounds
@@ -1124,9 +1127,82 @@ private theorem excess_prefix_2000 :
   constructor
   · linarith only [excess_prefix_1975.1, excess_block_1975.1]
   · linarith only [excess_prefix_1975.2, excess_block_1975.2]
+private theorem excessTerm_zero_of_factor {p d : ℕ} (hd : d ∣ p) (h₂ : 2 ≤ d) (hlt : d < p) :
+    excessTerm p = 0 :=
+  if_neg (Nat.not_prime_of_dvd_of_lt hd h₂ hlt)
 
-theorem target_bound : B22BigOmegaMinusOmegaAvgBound (50027/100000000) := by
-  refine ⟨77309833/100000000, 77359860/100000000, ?_, ?_, ?_⟩
+private theorem excessTerm_le_block_bound (k r : ℕ) (hk : 2 ≤ k) (hr : 0 < r) :
+    excessTerm (6 * k + r) ≤ (1 / (36 * (k : ℝ) * ((k : ℝ) - 1))) := by
+  have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  have hp : (0 : ℝ) < 36 * (k : ℝ) * ((k : ℝ) - 1) :=
+    mul_pos (mul_pos (by norm_num) (by linarith)) (by linarith)
+  unfold excessTerm
+  split
+  · rw [← one_div]
+    push_cast
+    apply one_div_le_one_div_of_le hp
+    have hm := mul_le_mul (show (6 : ℝ) * k ≤ 6 * k + r by linarith)
+      (show (6 : ℝ) * (k - 1) ≤ 6 * k + r - 1 by linarith)
+      (by linarith : 0 ≤ (6 : ℝ) * (k - 1)) (by linarith : 0 ≤ (6 : ℝ) * k + r)
+    linarith only [hm]
+  · positivity
+
+private theorem excess_six_block (k : ℕ) (hk : 2 ≤ k) :
+    (∑ r ∈ Finset.range 6, excessTerm (6*k + r)) ≤
+      (1 / 18 : ℝ) * (1 / ((k : ℝ) - 1) - 1 / (k : ℝ)) := by
+  have h0 : excessTerm (6*k) = 0 :=
+    excessTerm_zero_of_factor (d := 2) ⟨3*k, by omega⟩ (by decide) (by omega)
+  have h2 : excessTerm (6*k+2) = 0 :=
+    excessTerm_zero_of_factor (d := 2) ⟨3*k+1, by omega⟩ (by decide) (by omega)
+  have h3 : excessTerm (6*k+3) = 0 :=
+    excessTerm_zero_of_factor (d := 3) ⟨2*k+1, by omega⟩ (by decide) (by omega)
+  have h4 : excessTerm (6*k+4) = 0 :=
+    excessTerm_zero_of_factor (d := 2) ⟨3*k+2, by omega⟩ (by decide) (by omega)
+  have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  have h₁ := excessTerm_le_block_bound k 1 hk (by decide)
+  have h₅ := excessTerm_le_block_bound k 5 hk (by decide)
+  norm_num only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.add_zero, h0, h2, h3, h4, add_zero]
+  have he : 1 / (36 * (k : ℝ) * ((k : ℝ) - 1)) +
+      1 / (36 * (k : ℝ) * ((k : ℝ) - 1)) =
+        (1 / 18 : ℝ) * (1 / ((k : ℝ) - 1) - 1 / (k : ℝ)) := by
+    field_simp [(show (k : ℝ) ≠ 0 by linarith), (show (k : ℝ) - 1 ≠ 0 by linarith)]
+    <;> ring
+  linarith only [h₁, h₅, he]
+
+private theorem excess_prefix_wheel (K : ℕ) (hK : 2 ≤ K) (t : ℕ) :
+    (∑ p ∈ Finset.range (6 * (K+t)), excessTerm p) ≤
+      (∑ p ∈ Finset.range (6*K), excessTerm p) +
+        (1/18 : ℝ) * (1 / ((K : ℝ) - 1) - 1 / (((K+t : ℕ) : ℝ) - 1)) := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    rw [show 6 * (K + (t + 1)) = 6 * (K+t) + 6 by omega, Finset.sum_range_add]
+    have hb := excess_six_block (K+t) (by omega)
+    push_cast at ih hb ⊢
+    have he : ((K : ℝ) + ((t : ℝ) + 1)) - 1 = (K : ℝ) + t := by ring
+    rw [he]
+    linarith only [ih, hb]
+
+private theorem excess_wheel_tail (K : ℕ) (hK : 2 ≤ K) :
+    (∑' p, excessTerm p) ≤
+      (∑ p ∈ Finset.range (6*K), excessTerm p) + 1 / (18 * ((K : ℝ) - 1)) := by
+  apply Real.tsum_le_of_sum_range_le excess_nonneg
+  intro n
+  have h₁ := Finset.sum_le_sum_of_subset_of_nonneg
+    (Finset.range_mono (show n ≤ 6*(K+n) by omega)) (fun p _ _ => excess_nonneg p)
+  have h₂ := excess_prefix_wheel K hK n
+  have hp : (2 : ℝ) ≤ ((K+n : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ K+n by omega)
+  have h₃ : 0 ≤ (1 : ℝ) / (((K+n : ℕ) : ℝ) - 1) := div_nonneg (by norm_num) (by linarith)
+  have hKr : (2 : ℝ) ≤ K := by exact_mod_cast hK
+  have he : (1/18 : ℝ) * (1 / ((K : ℝ) - 1)) = 1 / (18 * ((K : ℝ) - 1)) := by
+    field_simp [(show (K : ℝ) - 1 ≠ 0 by linarith)]
+  linarith only [h₁, h₂, h₃, he]
+
+
+
+theorem target_bound : B22BigOmegaMinusOmegaAvgBound (16735/100000000) := by
+  refine ⟨77309833/100000000, 77326568/100000000, ?_, ?_, ?_⟩
   · change _ ≤ ∑' p, excessTerm p
     push_cast
     exact (by linarith only [excess_prefix_2000.1] :
@@ -1134,8 +1210,11 @@ theorem target_bound : B22BigOmegaMinusOmegaAvgBound (50027/100000000) := by
         (excess_enclosure 2000 (by decide)).1
   · change (∑' p, excessTerm p) ≤ _
     push_cast
-    have hh := (excess_enclosure 2000 (by decide)).2
-    linarith only [hh, excess_prefix_2000.2]
+    have hh := excess_wheel_tail 333 (by decide)
+    have hm := Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.range_mono (by decide : 6 * 333 ≤ 2000)) (fun p _ _ => excess_nonneg p)
+    norm_num at hh
+    linarith only [hh, hm, excess_prefix_2000.2]
   · norm_num
 
 end SharpBounds

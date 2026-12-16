@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "50027/100000000",
-  "value_display": "5.0027e-04 (50027/100000000)",
-  "notes": "Certified 0.77309833 ≤ the prime-power excess constant ≤ 0.77359860 by checked finite sums and a telescoping tail.",
+  "value_exact": "3347/20000000",
+  "value_display": "0.00016735",
+  "notes": "Reuses record 31744 through 2000. Each six-integer block contributes at most the terms in residue classes 1 and 5. Their rational telescoping bound gives interval [0.77309833, 0.77326568].",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c7715eaf325fd42dce9bdd7183d0a4d7c5514163f78451889e485d121e95bb74",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "b37f7f190828dcaef3a2b70d08f3862abc6650299b05129f92e99c57050618c6",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.00050027
+  "value_float": 0.00016735
 }
