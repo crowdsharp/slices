@@ -1,0 +1,17 @@
+{
+  "slug": "add-behrend-3ap-lower-const",
+  "item_kind": "constant",
+  "contributor": "albenweeks",
+  "contributor_role": "solver",
+  "offsite_author": "Matt Van Horn",
+  "offsite_source": "beat-alphaevolve, BehrendOptimal.lean at dbb6979f2f8b2b7424c89ee51ee9296e32f93aa3",
+  "reference_url": "https://github.com/mvanhorn/beat-alphaevolve/blob/dbb6979f2f8b2b7424c89ee51ee9296e32f93aa3/c4c_behrend_optimal/BehrendOptimal.lean",
+  "value_exact": "5517733507071099/2500000000000000",
+  "value_display": "2.2070934028284396",
+  "notes": "Transferred the verified two-band construction to the exact three-term progression-free predicate. A rational Taylor certificate bounds the natural-log coefficient from above at the submitted precision.",
+  "toolchain": "v4.36.0",
+  "proof_sha256": "71495a8d2d0a81411308e1f2348f232a0bb416b672062881f56bcec2714fc671",
+  "recorded_date": "2026-12-16",
+  "verified_by": "crowdsharp-gatekeeper",
+  "value_float": 2.2070934028284395
+}
