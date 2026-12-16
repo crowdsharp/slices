@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T01:21:16Z",
-  "manifest_sha256": "dfdf10f1a8e9b461dc5347402de4a4d8f731c090b92a23a63e3360d89beb3bce",
+  "generated_at": "2026-12-16T01:31:32Z",
+  "manifest_sha256": "2b9eb4a650912c69ade8225e2c2a17704c321cdd39ac3805076b5cdba38bd33d",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -191386,24 +191386,24 @@
       "notes": "None"
     },
     "b34-minkowski-geometry-numbers-root-disc-liminf": {
-      "rel_dir": "b3/b34-minkowski-geometry-numbers-root-disc-liminf",
-      "sha256": "e8bdeb36e9cf60078b452d9d6949f10a6735fa7cd240f59e2b7802394cd17415",
-      "value_exact": "580335108/100000000",
-      "value_float": 5.80335108,
-      "value_display": "5.80335 (580335108/100000000)",
+      "rel_dir": "mi/b34-minkowski-geometry-numbers-root-disc-liminf",
+      "sha256": "2cc370bd64bd4d9e100339dd7e2deca08554cf6946a7a79748f9cbeb34298411",
+      "value_exact": "5803351089340846809/1000000000000000000",
+      "value_float": 5.803351089340847,
+      "value_display": "5.8033510893408468090",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 53,
-      "source_kb": 5.87,
+      "line_count": 75,
+      "source_kb": 6.76,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Bracketed the exact locked Minkowski constant by adjacent 19-place decimals using the Mathlib Pi bracket and 30 Taylor terms for exp(1). The strict upper endpoint also excludes 22.38 for the frozen predicate."
     },
     "b34-pascal-row-monotone-multiplicity-cap": {
       "rel_dir": "pa/b34-pascal-row-monotone-multiplicity-cap",
