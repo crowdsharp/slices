@@ -1,3 +1,10 @@
+/- CrowdSharp Record #4556 | mertens-tail-sharp = Cubic harmonic tail coefficient ≤ 10⁵⁵ (exact: 55)
+   Contributor: CrazyChao (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/commit/08a6b7114bf1030ec9785525cc050dea2f009694
+   SHA-256: cc0b2fd6801c0a67fde1809f8007a063c06066157bfba5319401b4b9fe775341
+-/
+
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Analysis.Analytic.IsolatedZeros
@@ -64,6 +71,39 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Topology.Order.DenselyOrdered
+
+/- @donor: dyadic-atanh-log-brackets | Bound any positive real logarithm by dyadic normalization and a finite atanh series with rational remainder. -/
+section CrowdSharpDonor
+
+theorem crowdsharp_log_dyadic_atanh {y t l u : ℝ} (k N : ℕ)
+    (ht0 : 0 ≤ t) (ht1 : t < 1)
+    (hy : y = 2 ^ k * ((1 + t) / (1 - t)))
+    (hl : l ≤ Real.log 2) (hu : Real.log 2 ≤ u) :
+    let S := ∑ i ∈ Finset.range N, t ^ (2 * i + 1) / (2 * i + 1)
+    k * l + 2 * S ≤ Real.log y ∧
+      Real.log y ≤ k * u + 2 * (S + t ^ (2 * N + 1) / (1 - t ^ 2)) := by
+  have hn : (1 + t) / (1 - t) ≠ 0 :=
+    (div_pos (by linarith) (by linarith)).ne'
+  have hlog : Real.log y = k * Real.log 2 + Real.log ((1 + t) / (1 - t)) := by
+    rw [hy, Real.log_mul (by positivity) hn, Real.log_pow]
+  have hlow := Real.sum_range_le_log_div ht0 ht1 N
+  have hupp := Real.log_div_le_sum_range_add ht0 ht1 N
+  have hkl := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg k)
+  have hku := mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg k)
+  dsimp only
+  rw [hlog]
+  exact ⟨by linarith, by linarith⟩
+
+example :
+    (2 / 3 : ℝ) ≤ Real.log (2 : ℝ) := by
+  have h := crowdsharp_log_dyadic_atanh (y := 2) (t := 1 / 3)
+    (l := 0) (u := 1) 0 1 (by norm_num) (by norm_num) (by norm_num)
+    (Real.log_nonneg (by norm_num)) (by linarith [Real.log_two_lt_d9])
+  convert h.1 using 1 <;> norm_num [Finset.sum_range_succ]
+
+end CrowdSharpDonor
+/- @end_donor -/
+
 
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.PrimeChebyshevV28
@@ -495,7 +535,7 @@ theorem primePowerFloorCredit_nonneg {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime
   intro j hj
   exact mul_nonneg (by positivity) (Real.log_nonneg (by exact_mod_cast (hP p hp).one_lt.le))
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 3200000 in
 /-- The exact floor credit is subtracted before applying Stirling. -/
 theorem prime_floor_log_sum_add_credit_le_factorial {P : Finset ℕ} {n : ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≤ n) (k : ℕ) :
@@ -620,7 +660,7 @@ Runtime guards check:
 -/
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalLean
 
@@ -1316,7 +1356,7 @@ end
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.LogarithmRemainder
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalFormal
 open JacobsthalLean
@@ -1399,7 +1439,7 @@ end
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.LogarithmSoundness
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 set_option maxRecDepth 200000
 
 namespace JacobsthalFormal
@@ -1967,7 +2007,7 @@ section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.PrimePowerUpperLogsV215
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option maxHeartbeats 0
+set_option maxHeartbeats 3200000
 namespace JacobsthalFormal
 open JacobsthalLean
 
@@ -21498,7 +21538,7 @@ end JacobsthalFormal.V8Transfer
 end
 
 
-open Classical
+open scoped Classical
 
 namespace SharpBounds
 
@@ -21537,7 +21577,33 @@ private theorem harmonic_eq_locked (x : ℝ) : supportPrimeHarmonic x =
 
 namespace SharpBounds
 
-theorem target_bound : MertensTailCubicCoeff (55/1) := by
+private theorem improved_cubic_coefficient :
+    (3 / 4 : ℝ) * CSharp ≤ (10 : ℝ) ^ (1099 / 20 : ℝ) := by
+  have h := crowdsharp_log_dyadic_atanh (y := 10) (t := 1 / 9)
+    (l := 0) (u := 693147181 / 10 ^ 9) 3 5
+    (by norm_num) (by norm_num) (by norm_num)
+    (Real.log_nonneg (by norm_num))
+    (by linarith [Real.log_two_lt_d9])
+  have hlog : Real.log 10 ≤ (2303 : ℝ) / 1000 := h.2.trans (by
+    norm_num [Finset.sum_range_succ])
+  have he : (88485 : ℝ) / 100000 ≤ Real.exp (-(1 / 20 : ℝ) * Real.log 10) := by
+    linarith [Real.add_one_le_exp (-(1 / 20 : ℝ) * Real.log 10)]
+  have hpow : (10 : ℝ) ^ (1099 / 20 : ℝ) =
+      (10 : ℝ) ^ (55 : ℕ) * Real.exp (-(1 / 20 : ℝ) * Real.log 10) := by
+    rw [show (1099 / 20 : ℝ) = (55 : ℕ) + -(1 / 20 : ℝ) by norm_num,
+      Real.rpow_add (by norm_num : (0 : ℝ) < 10), Real.rpow_natCast,
+      Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 10)]
+    congr 2
+    ring
+  rw [hpow]
+  calc
+    _ ≤ (3 / 4 : ℝ) * ((1179662 / 10 ^ 6 : ℝ) * (10 : ℝ) ^ (55 : ℕ)) := by
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      simpa [Real.rpow_natCast] using CSharp_upper_precise
+    _ ≤ (10 : ℝ) ^ (55 : ℕ) * ((88485 : ℝ) / 100000) := by norm_num
+    _ ≤ _ := mul_le_mul_of_nonneg_left he (by positivity)
+
+theorem target_bound : MertensTailCubicCoeff (1099 / 20 : ℝ) := by
   refine ⟨mertensPrimeConstant, ?_, ?_⟩
   · have h := mertensPrimeConstant_harmonic_tendsto.comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
@@ -21553,8 +21619,7 @@ theorem target_bound : MertensTailCubicCoeff (55/1) := by
     apply div_le_div_of_nonneg_right _ (by
       have hx1 := Real.one_lt_exp_iff.mpr (by norm_num : (0:ℝ)<1)
       exact (pow_pos (Real.log_pos (by linarith : 1<x)) 3).le)
-    norm_num
-    linarith only [CSharp_upper_precise]
+    exact mul_le_mul_of_nonneg_left improved_cubic_coefficient (by norm_num)
 
 #print axioms target_bound
 

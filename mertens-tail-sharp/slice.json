@@ -1,17 +1,17 @@
 {
   "slug": "mertens-tail-sharp",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "55",
-  "value_display": "Cubic harmonic tail coefficient ≤ 10⁵⁵",
-  "notes": "Sharpens the dyadic logarithm comparison in the weighted-prime bound. Partial summation transfers the improved coefficient to the cubic harmonic tail, with the convergence of the same prime harmonic constant proved in the file.",
+  "offsite_author": "CrazyChao (verified analytic constant and harmonic-cube proof)",
+  "offsite_source": "CrowdSharp record 4556",
+  "reference_url": "https://crowdsharp.org/api/records/4556",
+  "value_exact": "1099/20",
+  "value_display": "54.95",
+  "notes": "The existing analytic constant has a tighter rational envelope than 10^55. A shared dyadic atanh bracket for log 10 and exp(t) ≥ 1+t verify the fractional exponent 54.95 while preserving the canonical prime harmonic limit and the all-x logarithmic-cube bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "cc0b2fd6801c0a67fde1809f8007a063c06066157bfba5319401b4b9fe775341",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "3fab87c7f0f4e2c717881d0e17cf351c86996b95356f9357274907d4726cc651",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 55.0
+  "value_float": 54.95
 }

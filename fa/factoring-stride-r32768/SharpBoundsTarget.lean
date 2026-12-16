@@ -1,10 +1,13 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.StrideRemainderLog10Cap (L : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : StrideRemainderLog10Cap (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under fa/factoring-stride-r32768/ (exclude .lake/) -/
+/- CrowdSharp Record #45965 | factoring-stride-r32768 = -54.08 (exact: -1352/25)
+   Contributor: ChubbyChaCha (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/fa/factoring-stride-r32768
+   SHA-256: 1c10c2197d5cd07acedc2d14b7c3f5ae3b04a39a20f461a16a8c10784fb519c3
+-/
 
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Nat.Prime.Nth
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Order.Interval.Finset.Nat
@@ -14,6 +17,38 @@ import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/- @donor: dyadic-atanh-log-brackets | Bound any positive real logarithm by dyadic normalization and a finite atanh series with rational remainder. -/
+section CrowdSharpDonor
+
+theorem crowdsharp_log_dyadic_atanh {y t l u : ℝ} (k N : ℕ)
+    (ht0 : 0 ≤ t) (ht1 : t < 1)
+    (hy : y = 2 ^ k * ((1 + t) / (1 - t)))
+    (hl : l ≤ Real.log 2) (hu : Real.log 2 ≤ u) :
+    let S := ∑ i ∈ Finset.range N, t ^ (2 * i + 1) / (2 * i + 1)
+    k * l + 2 * S ≤ Real.log y ∧
+      Real.log y ≤ k * u + 2 * (S + t ^ (2 * N + 1) / (1 - t ^ 2)) := by
+  have hn : (1 + t) / (1 - t) ≠ 0 :=
+    (div_pos (by linarith) (by linarith)).ne'
+  have hlog : Real.log y = k * Real.log 2 + Real.log ((1 + t) / (1 - t)) := by
+    rw [hy, Real.log_mul (by positivity) hn, Real.log_pow]
+  have hlow := Real.sum_range_le_log_div ht0 ht1 N
+  have hupp := Real.log_div_le_sum_range_add ht0 ht1 N
+  have hkl := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg k)
+  have hku := mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg k)
+  dsimp only
+  rw [hlog]
+  exact ⟨by linarith, by linarith⟩
+
+example :
+    (2 / 3 : ℝ) ≤ Real.log (2 : ℝ) := by
+  have h := crowdsharp_log_dyadic_atanh (y := 2) (t := 1 / 3)
+    (l := 0) (u := 1) 0 1 (by norm_num) (by norm_num) (by norm_num)
+    (Real.log_nonneg (by norm_num)) (by linarith [Real.log_two_lt_d9])
+  convert h.1 using 1 <;> norm_num [Finset.sum_range_succ]
+
+end CrowdSharpDonor
+/- @end_donor -/
 
 namespace SharpBounds
 
@@ -2039,7 +2074,7 @@ private theorem prefix_182 :
   norm_num
 
 
-theorem target_bound : StrideRemainderLog10Cap (-1352/25) := by
+theorem target_bound : StrideRemainderLog10Cap (-5408172884542 / 100000000000 : ℝ) := by
   have hI : Finset.Icc 1 182 = (Finset.range 182).image Nat.succ := by
     ext n
     simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
@@ -2054,19 +2089,36 @@ theorem target_bound : StrideRemainderLog10Cap (-1352/25) := by
   rw [prefix_182]
   have hden : 0 < Real.log 10 := Real.log_pos (by norm_num)
   apply (div_le_iff₀ hden).2
-  have hcmp : (3776123343542927532141501846505689720662347244375021904478940813682115423630100470541701739340762413387022003805487635662713132573516640940704822060188496324693167782274037687933348190645514490747802243273393950807279399257711891725092366837711547852921818316800000000000000000000000000000000000000000000000000 / 4558007307372868186152822774346439529667198586559563150428847305952381976333729561106536438681193292982917763463447301820401117297261457903444792022599261949845913725186480052632144525768721273063622967772202075488565235597461977493959609950752448987203038553023898563765034571986186831248839234751446975098013418348038514569328323370337819041696883202202924674307 : ℝ) ≤ ((83:ℝ)/100) / 10^54 := by norm_num
+  have hcmp : (3776123343542927532141501846505689720662347244375021904478940813682115423630100470541701739340762413387022003805487635662713132573516640940704822060188496324693167782274037687933348190645514490747802243273393950807279399257711891725092366837711547852921818316800000000000000000000000000000000000000000000000000 / 4558007307372868186152822774346439529667198586559563150428847305952381976333729561106536438681193292982917763463447301820401117297261457903444792022599261949845913725186480052632144525768721273063622967772202075488565235597461977493959609950752448987203038553023898563765034571986186831248839234751446975098013418348038514569328323370337819041696883202202924674307 : ℝ) ≤
+      ((82845925618302687640 : ℝ) / 10 ^ 20) / 10 ^ (54 : ℕ) := by norm_num
   have hp : 0 < (3776123343542927532141501846505689720662347244375021904478940813682115423630100470541701739340762413387022003805487635662713132573516640940704822060188496324693167782274037687933348190645514490747802243273393950807279399257711891725092366837711547852921818316800000000000000000000000000000000000000000000000000 / 4558007307372868186152822774346439529667198586559563150428847305952381976333729561106536438681193292982917763463447301820401117297261457903444792022599261949845913725186480052632144525768721273063622967772202075488565235597461977493959609950752448987203038553023898563765034571986186831248839234751446975098013418348038514569328323370337819041696883202202924674307 : ℝ) := by positivity
   have hlog := Real.log_le_log hp hcmp
-  have hsplit : Real.log (((83:ℝ)/100) / 10^54) = Real.log (83/100) - 54 * Real.log 10 := by
-    rw [Real.log_div (by positivity) (by positivity), Real.log_pow]
+  have hsplit : Real.log (((82845925618302687640 : ℝ) / 10 ^ 20) / 10 ^ (54 : ℕ)) =
+      -Real.log ((10 ^ 20 : ℝ) / 82845925618302687640) - 54 * Real.log 10 := by
+    rw [Real.log_div (by positivity) (by positivity), Real.log_pow,
+      ← Real.log_inv, inv_div]
     norm_num
   rw [hsplit] at hlog
-  have hsmall : (((83:ℝ)/100)^25) ≤ (1:ℝ)/100 := by norm_num
-  have hsmallLog := Real.log_le_log (by positivity : 0 < (((83:ℝ)/100)^25)) hsmall
-  rw [Real.log_pow, show (1:ℝ)/100 = (10:ℝ)⁻¹^2 by norm_num,
-    Real.log_pow, Real.log_inv] at hsmallLog
-  norm_num at hlog hsmallLog ⊢
-  linarith only [hlog,hsmallLog]
+  have h2 := crowdsharp_log_dyadic_atanh (y := 2) (t := 1 / 3)
+    (l := 0) (u := 1) 0 20 (by norm_num) (by norm_num) (by norm_num)
+    (Real.log_nonneg (by norm_num)) (by linarith [Real.log_two_lt_d9])
+  have h2upper : Real.log 2 ≤ (693147180559945310 : ℝ) / 10 ^ 18 :=
+    h2.2.trans (by norm_num [Finset.sum_range_succ])
+  have h10 := crowdsharp_log_dyadic_atanh (y := 10) (t := 1 / 9)
+    (l := 0) (u := 693147180559945310 / 10 ^ 18) 3 11
+    (by norm_num) (by norm_num) (by norm_num) (Real.log_nonneg (by norm_num)) h2upper
+  have h10upper : Real.log 10 ≤ (2302585092994045688 : ℝ) / 10 ^ 18 :=
+    h10.2.trans (by norm_num [Finset.sum_range_succ])
+  have hw := crowdsharp_log_dyadic_atanh (y := 10 ^ 20 / 82845925618302687640)
+    (t := 17154074381697312360 / 182845925618302687640) (l := 0) (u := 1) 0 9
+    (by norm_num) (by norm_num) (by norm_num) (Real.log_nonneg (by norm_num))
+    (by linarith [Real.log_two_lt_d9])
+  have hfrac :
+      (8172884542 / 100000000000 : ℝ) * Real.log 10 ≤ Real.log ((10 ^ 20 : ℝ) / 82845925618302687640) := by
+    apply (mul_le_mul_of_nonneg_left h10upper (by norm_num : 0 ≤ (8172884542 / 100000000000 : ℝ))).trans
+    apply le_trans _ hw.1
+    norm_num [Finset.sum_range_succ]
+  linarith
 
 end SharpBounds
 

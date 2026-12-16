@@ -1,17 +1,17 @@
 {
   "slug": "factoring-stride-r32768",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "-1352/25",
-  "value_display": "-54.08",
-  "notes": "Lean v4.36.0 --trust=0. Certifies each of the 182 ordered primes by consecutive-gap certificates, evaluates the exact rational product in chunks, and bounds its base-10 logarithm.",
+  "offsite_author": "ChubbyChaCha (verified 182-prime product)",
+  "offsite_source": "CrowdSharp record 45965",
+  "reference_url": "https://crowdsharp.org/api/records/45965",
+  "value_exact": "-2704086442271/50000000000",
+  "value_display": "-54.08172884542",
+  "notes": "Replay the full 182-prime product, normalize its exact rational by 10^54, and apply the shared dyadic atanh donor to the reciprocal of the normalized product and to log 10. This sharpens the locked product estimate.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1c10c2197d5cd07acedc2d14b7c3f5ae3b04a39a20f461a16a8c10784fb519c3",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "17a215fc732d1e0c42454bbcd04a7591d945dd3db27f66251539c421bb4d93b0",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": -54.08
+  "value_float": -54.08172884542
 }
