@@ -1,11 +1,17 @@
-module
+/- CrowdSharp Record #28317 | b12-sum-sigma-error-explicit = 0.51225186094667591 (exact: 51225186094667591/100000000000000000)
+   Contributor: CrazyChao (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/su/b12-sum-sigma-error-explicit
+   SHA-256: b9a9ea67fbfbe121bba9c25d13d0d8b882087105a0e916912c9eb65b1286b57f
+-/
 
-public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.ZetaValues
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -13,7 +19,6 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-public section
 
 namespace SharpBounds
 
@@ -159,14 +164,14 @@ private theorem global_estimate (n : ℕ) (hn : 5 ≤ n) :
   · rw [mul_add] at L
     nlinarith only [hi,L,margin,mul_le_mul_of_nonneg_left harmonicHi (Nat.cast_nonneg n : (0:ℝ) ≤ n)]
 
-theorem target_bound : B12SumSigmaErrorExplicitBound (51225186094667591/100000000000000000) := by
+theorem target_bound : B12SumSigmaErrorExplicitBound (5122518609466759091 / 10^19) := by
   intro n hn
   by_cases h : 5 ≤ n
   · exact (global_estimate n h).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg n)) (Real.log_natCast_nonneg n))
   -- For n = 2 the leading digit estimates of log 2 lose precision.
   -- Sum positive terms of the atanh series at 1/3.
-  have hlog : (0.693147180559945309 : ℝ) ≤ Real.log 2 := by
-    have hz := Real.sum_range_le_log_div (show (0:ℝ) ≤ 1/3 by norm_num) (by norm_num) 19
+  have hlog : (6931471805599453094172 / 10^22 : ℝ) ≤ Real.log 2 := by
+    have hz := Real.sum_range_le_log_div (show (0:ℝ) ≤ 1/3 by norm_num) (by norm_num) 23
     rw [show (1 + 1/3:ℝ) / (1 - 1/3) = 2 by norm_num] at hz
     norm_num [sum_range_succ] at hz
     linarith only [hz]

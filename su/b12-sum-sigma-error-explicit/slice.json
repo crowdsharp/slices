@@ -1,17 +1,17 @@
 {
   "slug": "b12-sum-sigma-error-explicit",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "51225186094667591/100000000000000000",
-  "value_display": "0.51225186094667591",
-  "notes": "Sharpens the prior hyperbola and Basel tail argument with a 19-term positive series for log 2 at the limiting input n = 2.",
+  "value_exact": "5122518609466759091/10000000000000000000",
+  "value_display": "0.5122518609466759091",
+  "notes": "Reuses the n ≥ 5 hyperbola and Basel-tail proof by CrazyChao (CrowdSharp record 28317). The 23-term atanh series at 1/3 sharpens the log 2 bracket at the extremal n = 2. The upper bound differs from recorded witness 2977 by 10^-19.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b9a9ea67fbfbe121bba9c25d13d0d8b882087105a0e916912c9eb65b1286b57f",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "5e2a335fecd873d2acd6ae91259c9dab144c063cbeb0b5897b7cc6deabb46513",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 0.512251860946676
 }
