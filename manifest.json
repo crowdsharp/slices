@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T23:21:30Z",
-  "manifest_sha256": "4af0bff409d3a103dd26de6954fb3d23d0e52e8574f8782ba12b5b6e00160d64",
+  "generated_at": "2026-12-16T23:31:45Z",
+  "manifest_sha256": "27d55d39dd7a1ab8b817fdb6d3ecff7e5c0d42ec3bf1f7982b3950fc6efa72a0",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -105746,24 +105746,24 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b21-niven-const-width": {
-      "rel_dir": "b2/b21-niven-const-width",
-      "sha256": "73cbe216fdb767d2aea7ca923e5067bdba5db7a8ac984e447e0700198ebd45b8",
-      "value_exact": "616/1000000",
-      "value_float": 0.000616,
-      "value_display": "6.16e-04 (616/1000000)",
+      "rel_dir": "ni/b21-niven-const-width",
+      "sha256": "9d529fb6a1e57dde9c91394d1b16189d8b7ae15a3b1da4324e1a4d1d5453a5e2",
+      "value_exact": "3226961309/500000000000000000",
+      "value_float": 6.453922618e-09,
+      "value_display": "6.453922618e-9",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 334,
-      "source_kb": 18.52,
+      "line_count": 648,
+      "source_kb": 35.21,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Reuses CrowdSharp record 31052. Exact ζ(2) and ζ(4) formulas, a 512-term rounded ζ(3) prefix, and the 32-term outer tail give [1.705211137010814797, 1.705211143464737415]. All rounding and tail comparisons are checked by Lean."
     },
     "b21-oppermann-rh-gap-criterion": {
       "rel_dir": "slices/b21-oppermann-rh-gap-criterion",
