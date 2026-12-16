@@ -8,11 +8,6 @@ import Mathlib.Tactic.FieldSimp
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/li/b26-littlewood-badly-approx-c/ (exclude .lake/) -/
 
 
 namespace SharpBounds
@@ -139,34 +134,69 @@ private theorem denominator_distZ (a : ℝ) (N : ℕ) :
     rw [h,mul_zero]
     norm_num
 
-theorem target_bound : target_pred (62113/312500) := by
+
+
+private theorem distZ_scale (k : ℕ) (u : ℝ) :
+    distZ (k*u) ≤ (k : ℝ)*distZ u := by
+  have h := distZ_le_int (k*u) ((k : ℤ)*round u)
+  rw [show (k:ℝ)*u - (((k:ℤ)*round u : ℤ):ℝ) =
+      (k:ℝ)*(u-(round u:ℝ)) by push_cast; ring,
+    abs_mul, abs_of_nonneg (Nat.cast_nonneg _), abs_sub_round_eq_min] at h
+  exact h
+
+private theorem distZ_nine (v : ℝ) : distZ (9*v) ≤ |9*distZ v-4| := by
+  have hdist : distZ v = |v-(round v:ℝ)| := (abs_sub_round_eq_min v).symm
+  by_cases h : 0 ≤ v-(round v:ℝ)
+  · have up := distZ_le_int (9*v) (9*round v+4)
+    convert up using 1
+    rw [hdist, abs_of_nonneg h]
+    congr 1
+    push_cast
+    ring
+  · have up := distZ_le_int (9*v) (9*round v-4)
+    convert up using 1
+    rw [hdist, abs_of_nonpos (le_of_not_ge h), ← abs_neg]
+    congr 1
+    push_cast
+    ring
+
+theorem target_bound : target_pred (49622331/250000000) := by
   refine ⟨by norm_num, ?_⟩
   intro α β N
   obtain ⟨n,hn,hN,hα⟩ := denominator_distZ α N
   let u := (n:ℝ)*α
   let v := (n:ℝ)*β
-  have hu := distZ_nonneg u
-  have hv := distZ_nonneg v
-  have hnR : (0:ℝ) ≤ n := Nat.cast_nonneg _
   change (n:ℝ)*distZ u ≤ (0.4472136:ℝ) at hα
-  by_cases hβ : distZ v ≤ (4/9 : ℝ)
-  · refine ⟨n,hn,hN,?_⟩
-    change (n:ℝ)*distZ u*distZ v ≤ _
-    calc
-      _ ≤ (0.4472136:ℝ)*(4/9) := mul_le_mul hα hβ hv (by norm_num)
-      _ = _ := by norm_num
-  · have hβ2 := (distZ_double v).2
-    have hβ' : distZ (2*v) ≤ (1/9 : ℝ) := by linarith only [hβ2,lt_of_not_ge hβ]
-    have hα2 := mul_le_mul_of_nonneg_left (distZ_double u).1 (by positivity : 0 ≤ 2*(n:ℝ))
-    have hα' : (2*(n:ℝ))*distZ (2*u) ≤ 4*(0.4472136:ℝ) := by nlinarith only [hα2,hα]
-    refine ⟨2*n,by omega,by omega,?_⟩
+  have scale (k : ℕ) (hk : 1 ≤ k) (hb : (k:ℝ)^2*distZ ((k:ℝ)*v) ≤ (162/365:ℝ)) :
+      ∃ m : ℕ, 1 ≤ m ∧ N ≤ m ∧
+        (m:ℝ)*distZ ((m:ℝ)*α)*distZ ((m:ℝ)*β) ≤ 49622331/250000000 := by
+    have hkn : n ≤ k*n := by simpa using Nat.mul_le_mul_right n hk
+    refine ⟨k*n,hn.trans hkn,hN.trans hkn,?_⟩
     push_cast
-    change (2*(n:ℝ))*distZ ((2*(n:ℝ))*α)*distZ ((2*(n:ℝ))*β) ≤ _
-    rw [mul_assoc (2:ℝ) (n:ℝ) α,mul_assoc (2:ℝ) (n:ℝ) β]
-    change (2*(n:ℝ))*distZ (2*u)*distZ (2*v) ≤ _
+    rw [mul_assoc (k:ℝ) (n:ℝ) α, mul_assoc (k:ℝ) (n:ℝ) β]
+    change ((k:ℝ)*(n:ℝ))*distZ ((k:ℝ)*u)*distZ ((k:ℝ)*v) ≤ _
     calc
-      _ ≤ (4*(0.4472136:ℝ))*(1/9) := mul_le_mul hα' hβ' (distZ_nonneg _) (by norm_num)
-      _ = _ := by norm_num
+      _ ≤ ((k:ℝ)*(n:ℝ))*((k:ℝ)*distZ u)*distZ ((k:ℝ)*v) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (distZ_scale k u) (by positivity))
+          (distZ_nonneg _)
+      _ = ((n:ℝ)*distZ u) * ((k:ℝ)^2*distZ ((k:ℝ)*v)) := by ring
+      _ ≤ (0.4472136:ℝ)*(162/365) := mul_le_mul hα hb (mul_nonneg (sq_nonneg _) (distZ_nonneg _)) (by norm_num)
+      _ ≤ _ := by norm_num
+  by_cases hlow : distZ v ≤ (162/365:ℝ)
+  · exact scale 1 (by decide) (by simpa using hlow)
+  by_cases hhigh : (649/1460:ℝ) ≤ distZ v
+  · apply scale 2 (by decide)
+    have h₂ := (distZ_double v).2
+    norm_num
+    linarith only [h₂,hhigh]
+  · apply scale 9 (by decide)
+    have h9 := distZ_nine v
+    have hmid : |9*distZ v-4| ≤ (2/365:ℝ) := by
+      apply abs_le.mpr
+      constructor <;> linarith only [lt_of_not_ge hlow, lt_of_not_ge hhigh]
+    have h := h9.trans hmid
+    norm_num
+    linarith only [h]
 
 end SharpBounds
 
