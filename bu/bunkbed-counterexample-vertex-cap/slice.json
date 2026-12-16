@@ -1,17 +1,17 @@
 {
   "slug": "bunkbed-counterexample-vertex-cap",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "72",
-  "value_display": "72",
-  "notes": "Proved the locked predicate at 72 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "offsite_author": "Tomás Correia",
+  "offsite_source": "Exact Uniform Counterexamples to the Bunkbed Conjecture (H54)",
+  "reference_url": "https://doi.org/10.5281/zenodo.25114707",
+  "value_exact": "54",
+  "value_display": "54",
+  "notes": "A connected simple graph on 54 vertices and 130 edges with three fixed posts and independent fair horizontal edges. The exact same-layer minus cross-layer connection probability is negative. The Lean source includes the full fair-edge probability certificate and uses the verified vertex count for the frozen bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b69445485e4eca8bbb31e0df4027b070ad1dc122daeabe381a24241362f3065b",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "bea36291283513fccdeb538b66419c581768ed902d3735f4ec661f8e341b6bb7",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 72.0
+  "value_float": 54.0
 }
