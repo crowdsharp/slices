@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -2707,11 +2708,6 @@ theorem lb_strong_proved :
 
 end Erdos1Scratch
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.ErdosDistinctSubsetSumsBound (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : ErdosDistinctSubsetSumsBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under er/erdos-distinct-subset-sums/ (exclude .lake/) -/
 
 
 namespace SharpBounds
@@ -2724,17 +2720,17 @@ def ErdosDistinctSubsetSumsBound (C : ℝ) : Prop :=
     (∀ S ⊆ A, ∀ T ⊆ A, (∑ x ∈ S, x) = (∑ x ∈ T, x) → S = T) →
       ∃ a ∈ A, C * (2 : ℝ) ^ n / Real.sqrt (n : ℝ) ≤ (a : ℝ)
 
-theorem target_bound : ErdosDistinctSubsetSumsBound (79788/100000) := by
+theorem target_bound : ErdosDistinctSubsetSumsBound (797884560802865355877/1000000000000000000000) := by
   classical
   obtain ⟨o, ho, hbound⟩ := Erdos1Scratch.lb_strong_proved
-  have hmargin : (0.797881 : ℝ) < Real.sqrt (2 / Real.pi) := by
+  have hmargin : (0.797884560802865355878 : ℝ) < Real.sqrt (2 / Real.pi) := by
     have hp : (0 : ℝ) < Real.pi := Real.pi_pos
-    have hq : (0.797881 : ℝ)^2 < 2 / Real.pi := by
+    have hq : (0.797884560802865355878 : ℝ)^2 < 2 / Real.pi := by
       rw [lt_div_iff₀ hp]
-      nlinarith only [Real.pi_lt_d4]
+      nlinarith only [Real.pi_lt_d20]
     have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 2 / Real.pi by positivity)
     nlinarith only [hq, hs, Real.sqrt_nonneg (2 / Real.pi)]
-  have hsmall := ho.bound (show (0 : ℝ) < 0.000001 by norm_num)
+  have hsmall := ho.bound (show (0 : ℝ) < 0.000000000000000000001 by norm_num)
   obtain ⟨M, hM⟩ := Filter.eventually_atTop.1 hsmall
   refine ⟨max M 1, le_max_right .., fun n A hn hcard hinj => ?_⟩
   have hn1 : 1 ≤ n := (le_max_right M 1).trans hn
@@ -2753,8 +2749,8 @@ theorem target_bound : ErdosDistinctSubsetSumsBound (79788/100000) := by
       exact (Finset.singleton_ne_empty k) hf
     · apply Subtype.ext
       exact hinj S.val (Finset.mem_powerset.mp S.property) T.val (Finset.mem_powerset.mp T.property) h
-  have habs : |o n| ≤ 0.000001 := by simpa only [Real.norm_eq_abs, Pi.one_apply, abs_one, mul_one] using hM n ((le_max_left M 1).trans hn)
-  have hc : (79788 / 100000 : ℝ) ≤ Real.sqrt (2 / Real.pi) - o n := by
+  have habs : |o n| ≤ 0.000000000000000000001 := by simpa only [Real.norm_eq_abs, Pi.one_apply, abs_one, mul_one] using hM n ((le_max_left M 1).trans hn)
+  have hc : (797884560802865355877 / 1000000000000000000000 : ℝ) ≤ Real.sqrt (2 / Real.pi) - o n := by
     linarith only [hmargin, (le_abs_self (o n)).trans habs]
   refine ⟨a, ha, ?_⟩
   have hmain := hbound a A hA
