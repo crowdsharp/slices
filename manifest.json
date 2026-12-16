@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T00:16:14Z",
-  "manifest_sha256": "d4cfdab61b373ce78ca2c6f0a8be1504c20d817b8ce1ca45ca0a03b318421ae0",
+  "generated_at": "2026-12-16T00:21:26Z",
+  "manifest_sha256": "0e2e6e0403b6513a32a991f8f1b03940da75bc02335017e8647f289d861bd0a7",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -116326,24 +116326,24 @@
       "notes": "Certifies a 1,160-sign sequence with a structural Boolean checker and proves that it bounds every locked homogeneous progression."
     },
     "b23-erdos-discrepancy-c3-lower": {
-      "rel_dir": "b2/b23-erdos-discrepancy-c3-lower",
-      "sha256": "9bb87632fe8d4ef702e21e094da69bb7b024cce4e07cab484e71d1ecb2c17bec",
-      "value_exact": "13000",
-      "value_float": 13000.0,
-      "value_display": "13000",
+      "rel_dir": "er/b23-erdos-discrepancy-c3-lower",
+      "sha256": "9c7f40246bffc39f9083e7abddcc10e24810af5b8ab71d0002c6dd677c6a5c89",
+      "value_exact": "120809",
+      "value_float": 120809.0,
+      "value_display": "120,809",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 486,
-      "source_kb": 28.32,
+      "line_count": 3060,
+      "source_kb": 161.5,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Verifies a completely multiplicative sign sequence at length 13,000 by certifying its ordinary prefix sums and transferring them to all homogeneous progressions."
+      "notes": "A completely multiplicative sign construction has all 120809 prefix sums in [-3,3]. Prime signs from the published input sequence are retained below 65000, and signs above that cutoff are selected by exact prefix search. Lean verifies all prefixes and transfers them to homogeneous progressions."
     },
     "b23-erdos-discrepancy-dirichlet-sqrt": {
       "rel_dir": "b2/b23-erdos-discrepancy-dirichlet-sqrt",
