@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T23:38:46Z",
-  "manifest_sha256": "12958b33f1f2baffb72f0be30421abf8a5751ac27215265fb21688a4041af372",
+  "generated_at": "2026-12-16T23:48:09Z",
+  "manifest_sha256": "a773c0f3817e82c5628e47d4820de227ec95274790cedf27d248b6f3aa80c100",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -113346,24 +113346,24 @@
       "notes": "Simplified reusable proof from 96 to 89 lines (3544 to 3438 bytes). Refactors CrowdSharp record #28396 by CrazyChao. Verified with Lean v4.36.0 at trust zero."
     },
     "b22-big-omega-minus-omega-avg": {
-      "rel_dir": "b2/b22-big-omega-minus-omega-avg",
-      "sha256": "c7715eaf325fd42dce9bdd7183d0a4d7c5514163f78451889e485d121e95bb74",
-      "value_exact": "50027/100000000",
-      "value_float": 0.00050027,
-      "value_display": "5.0027e-04 (50027/100000000)",
+      "rel_dir": "bi/b22-big-omega-minus-omega-avg",
+      "sha256": "b37f7f190828dcaef3a2b70d08f3862abc6650299b05129f92e99c57050618c6",
+      "value_exact": "3347/20000000",
+      "value_float": 0.00016735,
+      "value_display": "0.00016735",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1156,
-      "source_kb": 61.87,
+      "line_count": 1235,
+      "source_kb": 65.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Certified 0.77309833 ≤ the prime-power excess constant ≤ 0.77359860 by checked finite sums and a telescoping tail."
+      "notes": "Reuses record 31744 through 2000. Each six-integer block contributes at most the terms in residue classes 1 and 5. Their rational telescoping bound gives interval [0.77309833, 0.77326568]."
     },
     "b22-carmichael-chernick-universal": {
       "rel_dir": "slices/b22-carmichael-chernick-universal",
