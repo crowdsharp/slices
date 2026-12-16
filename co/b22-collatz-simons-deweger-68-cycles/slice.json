@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "146",
-  "value_display": "146/1",
-  "notes": "For the exact locked ordinary map, the counted indices are all the odd terms of a period. Kernel-checked escape below 4096, multiplicative bounds along the orbit, and exclusion of each odd count through 146. This counts ordinary odd entries, not accelerated runs.",
+  "value_exact": "970",
+  "value_display": "970",
+  "notes": "Proved that every positive nontrivial period of the frozen ordinary Collatz map contains at least 971 odd terms. The lock counts all odd terms for this map. The proof uses finite descent below 131072 and exact exponent inequalities at denominators 665 and 306.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "e6ef1a748054607c1de86a5bb1a1f2086d22e3098d1fda2bcf23047869b52e65",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "ab6000fe1da7810c6493f18fd81b6c46285dec5359bfdfec2fb4b99521fe6efb",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 146.0
+  "value_float": 970.0
 }
