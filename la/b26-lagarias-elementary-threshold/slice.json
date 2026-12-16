@@ -1,17 +1,17 @@
 {
   "slug": "b26-lagarias-elementary-threshold",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "131072",
-  "value_display": "131072 (every integer from 1 through 131072)",
-  "notes": "Extends the verified Stage 2 prefix through 512. Above 512, eight rational log bounds for harmonic numbers combine with kernel-checked abundancy bands. Reuses the smooth-number sieve from the CrowdSharp colossally abundant reduction donor, record 2254.",
+  "offsite_author": "CrazyChao, with a logarithm certificate by Jonas Whidden",
+  "offsite_source": "CrowdSharp record 2263 and its verified prefix",
+  "reference_url": "https://crowdsharp.org/api/records/2263",
+  "value_exact": "1048576",
+  "value_display": "1,048,576",
+  "notes": "Extended the direct Lagarias finite verification to 2^20 using 19,784 checked small cofactors, analytic lower bands, and structurally checked prime factorization in 32 certificate slices.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "b1da4c302aa846d44e06c90bb2f37c6ee1c9753143eaf6ac012c8fad0ba9f0bc",
-  "recorded_date": "2026-12-07",
+  "proof_sha256": "b294bf93dfb4d24b37279e623b3c9f7032d7badfc5a15f1cbc5eb11c78e36820",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 131072.0
+  "value_float": 1048576.0
 }

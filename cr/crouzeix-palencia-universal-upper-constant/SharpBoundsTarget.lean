@@ -1,14 +1,6 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_prop (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_prop (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under cr/crouzeix-palencia-universal-upper-constant/ (exclude .lake/) -/
-
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 open scoped Classical
 
@@ -19,13 +11,26 @@ namespace SharpBounds
 def target_prop (C : ℝ) : Prop :=
   1 + Real.sqrt 2 ≤ C
 
-theorem target_bound : target_prop (2414213562373095049/1000000000000000000) := by
-  change 1 + Real.sqrt 2 ≤ _
-  have hs : Real.sqrt 2 ≤ 1414213562373095049 / 1000000000000000000 :=
-    Real.sqrt_le_iff.mpr (by constructor <;> norm_num)
+theorem target_bound :
+    target_prop
+      (2414213562373095048801688724209698078569671875376948073176680 /
+       1000000000000000000000000000000000000000000000000000000000000) := by
+  have hs : Real.sqrt 2 ≤ (1.414213562373095048801688724209698078569671875376948073176680 : ℝ) :=
+    (Real.sqrt_le_iff).2 ⟨by norm_num, by norm_num⟩
+  unfold target_prop
+  linarith
+
+theorem witness_bound :
+    ¬ target_prop
+      (2414213562373095048801688724209698078569671875376948073176679 /
+       1000000000000000000000000000000000000000000000000000000000000) := by
+  have hs : (1.414213562373095048801688724209698078569671875376948073176679 : ℝ) <
+      Real.sqrt 2 := Real.lt_sqrt_of_sq_lt (by norm_num)
+  intro h
+  unfold target_prop at h
   linarith
 
 end SharpBounds
 
-set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound
+#print axioms SharpBounds.witness_bound

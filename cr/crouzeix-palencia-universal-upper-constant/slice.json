@@ -1,17 +1,17 @@
 {
   "slug": "crouzeix-palencia-universal-upper-constant",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "2414213562373095049/1000000000000000000",
-  "value_display": "2.414213562373095049",
-  "notes": "Lean checks the strict rational upper bracket for the exact square-root constant. Built on Lean 4.36.0 under trust 0 with standard axioms.",
+  "value_exact": "60355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000",
+  "value_display": "2.414213562373095048801688724209698078569671875376948073176680",
+  "notes": "Checked adjacent 60-place rational bounds for the frozen expression 1 + sqrt(2) by exact squaring.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "817480c86e34a231c967c3a5ffc5ff1a471541af2f54b1cf0698b59906ea2051",
-  "recorded_date": "2026-12-12",
+  "proof_sha256": "dbd7cbcf321a9365039d3ace926442185a6d434aaa71459274540092a53603af",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
   "value_float": 2.414213562373095
 }

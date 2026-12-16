@@ -1,17 +1,17 @@
 {
   "slug": "b20-szemeredi-4ap-behrend-lower",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "23548201/10000000",
-  "value_display": "23548201/10000000",
-  "notes": "Proved the locked predicate at 23548201/10000000 in Lean 4.36.0. Local Lake build and standard-axiom audit passed.",
+  "offsite_author": "Matt Van Horn",
+  "offsite_source": "beat-alphaevolve, BehrendOptimal.lean at dbb6979f2f8b2b7424c89ee51ee9296e32f93aa3",
+  "reference_url": "https://github.com/mvanhorn/beat-alphaevolve/blob/dbb6979f2f8b2b7424c89ee51ee9296e32f93aa3/c4c_behrend_optimal/BehrendOptimal.lean",
+  "value_exact": "22071/10000",
+  "value_display": "2.2071",
+  "notes": "Adapted the checked optimal two-band construction for three-term progression-free sets to the four-term lock. Lean verifies the explicit rational coefficient and the containment of every four-term progression in a configuration with a three-term progression.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "beadf175d70a756747ddcbefd7c89001a79b02d8b223eea3f84de5681bcacd59",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "13c6c3a14bd177ac96ab7c1a7b6530caeaef28703ae40059098689a9da32f4da",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.3548201
+  "value_float": 2.2071
 }

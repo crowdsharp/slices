@@ -1,9 +1,19 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0
-   Required Export:  SharpBounds.target_bound (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit PR to:     https://github.com/crowdsharp/slices under slices/b26-lagarias-elementary-threshold/ (or sharded slices/la/b26-lagarias-elementary-threshold/; exclude .lake/) -/
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.NumberTheory.Harmonic.Bounds
+import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
-import Mathlib
+set_option maxRecDepth 12000
 
 namespace SharpBounds
 
@@ -99,8 +109,81 @@ private theorem harmonic_rewrite (n : ℕ) :
     ∑ k ∈ Icc 1 n, (k : ℝ)⁻¹ = (harmonic n : ℝ) := by
   simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
 
+private def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
+
+/-- Trial division with structural fuel gives a kernel-reducible smallest factor. -/
+private def trial (n : ℕ) : ℕ → ℕ → ℕ
+  | 0, _ => n
+  | f + 1, k => if n < k*k then n else if n % k = 0 then k else trial n f (k+2)
+
+private theorem trial_eq (n f k : ℕ) (h : n < (k + 2*f)^2) :
+    trial n f k = Nat.minFacAux n k := by
+  induction f generalizing k with
+  | zero =>
+    simp only [Nat.mul_zero, Nat.add_zero, pow_two] at h
+    rw [trial, Nat.minFacAux, ite_eq_left h]
+  | succ f ih =>
+    rw [trial, Nat.minFacAux]
+    simp only [Nat.dvd_iff_mod_eq_zero]
+    split_ifs
+    · rfl
+    · rfl
+    · apply ih
+      convert h using 2; ring
+
+private def firstFactor (n : ℕ) : ℕ :=
+  if n % 2 = 0 then 2 else trial n (if n ≤ 1048576 then 512 else n) 3
+
+private theorem firstFactor_eq (n : ℕ) : firstFactor n = n.minFac := by
+  rw [firstFactor, Nat.minFac_eq]
+  simp only [Nat.dvd_iff_mod_eq_zero]
+  split
+  · rfl
+  · apply trial_eq
+    split
+    · norm_num; omega
+    · nlinarith only [Nat.zero_le (n*n)]
+
+private def factors : ℕ → ℕ → List ℕ
+  | 0, _ => []
+  | f+1, n =>
+    if n < 2 then [] else
+      let p := firstFactor n
+      p :: factors f (n / p)
+
+private theorem factors_eq (f n : ℕ) (h : n < 2 ^ f) : factors f n = n.primeFactorsList := by
+  induction f generalizing n with
+  | zero => have : n = 0 := by simpa using h
+            simp [this, factors]
+  | succ f ih =>
+    rcases n with _ | _ | n
+    · simp [factors]
+    · simp [factors]
+    · rw [factors, ite_eq_right (by omega), firstFactor_eq, Nat.primeFactorsList]
+      apply congrArg (_ :: ·)
+      apply ih
+      apply (Nat.div_lt_iff_lt_mul (Nat.minFac_pos _)).2
+      rw [pow_succ] at h
+      exact h.trans_le (Nat.mul_le_mul_left _ (Nat.minFac_prime (by omega : n+2 ≠ 1)).two_le)
+
+private def fastSigma (n : ℕ) : ℕ :=
+  if n = 0 then 0 else
+    let ps := factors (if n ≤ 1048576 then 21 else n+1) n
+    ∏ p ∈ ps.toFinset, ∑ k ∈ Finset.range (ps.count p + 1), p ^ k
+
+private theorem fastSigma_eq (n : ℕ) : fastSigma n = sigma n := by
+  by_cases hz : n = 0
+  · simp [hz, fastSigma, sigma]
+  rw [fastSigma, if_neg hz]
+  have h : n < 2 ^ (if n ≤ 1048576 then 21 else n+1) := by
+    split
+    · norm_num; omega
+    · exact (Nat.lt_two_pow_self ..).trans_le (by simp [pow_succ])
+  simp only [factors_eq _ n h, Nat.primeFactorsList_count_eq,
+    sigma, Nat.sum_divisors hz, Nat.primeFactors]
+
 private def NatCheck (a b c : ℕ) (n : ℕ) : Bool :=
-  decide (a * (∑ d ∈ n.divisors, d) + b * n ≤ c)
+  decide (a * fastSigma n + b * n ≤ c)
 private def runCheck (a b c : ℕ) : ℕ → ℕ → Bool
   | 0, _ => true
   | len+1, lo => NatCheck a b c lo && runCheck a b c len (lo+1)
@@ -114,7 +197,7 @@ private theorem runCheck_sound {a b c len lo n : ℕ}
     obtain ⟨ha,hb⟩ := Bool.and_eq_true_iff.mp h
     by_cases he : n = lo
     · subst n
-      exact of_decide_eq_true ha
+      simpa only [NatCheck, decide_eq_true_eq, fastSigma_eq, sigma] using ha
     · exact ih hb (by omega) (by omega)
 
 private theorem block_lower (lo len a b c scale t u : ℕ) (q : ℚ)
@@ -209,103 +292,6 @@ private theorem extension512 {n : ℕ} (hn : 257 ≤ n) (hu : n ≤ 512) :
 open Filter Real Finset
 open scoped Topology
 
-private def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
-
-/-- Trial division with structural fuel gives a kernel-reducible smallest factor. -/
-private def trial (n : ℕ) : ℕ → ℕ → ℕ
-  | 0, _ => n
-  | f + 1, k => if n < k*k then n else if n % k = 0 then k else trial n f (k+2)
-
-private theorem trial_eq (n f k : ℕ) (h : n < (k + 2*f)^2) :
-    trial n f k = Nat.minFacAux n k := by
-  induction f generalizing k with
-  | zero =>
-    simp only [Nat.mul_zero, Nat.add_zero, pow_two] at h
-    rw [trial, Nat.minFacAux, ite_eq_left h]
-  | succ f ih =>
-    rw [trial, Nat.minFacAux]
-    simp only [Nat.dvd_iff_mod_eq_zero]
-    split_ifs
-    · rfl
-    · rfl
-    · apply ih
-      convert h using 2; ring
-
-/-- Product of the primes through 362, a trial-division bound for this certificate. -/
-private def smallPrimes : ℕ := 33145029365917644537041586451002838777754047982048976093256545773949681076083753038263261851007891975336318712022358509317861766127318306017798990
-
-private theorem small_prime_dvd : ∀ i : Fin 363, i.val.Prime → i.val ∣ smallPrimes := by
-  decide +kernel
-
-private theorem prime_of_gcd {n : ℕ} (hn : 2 ≤ n) (hu : n ≤ 131072)
-    (hc : n.gcd smallPrimes = 1) : n.Prime := by
-  by_contra h
-  have hp := Nat.minFac_prime (by omega : n ≠ 1)
-  have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) h
-  have hlt : n.minFac < 363 := by
-    by_contra! hge
-    have := Nat.pow_le_pow_left hge 2
-    omega
-  have hd := Nat.dvd_gcd (Nat.minFac_dvd n) (small_prime_dvd ⟨_,hlt⟩ hp)
-  rw [hc] at hd
-  exact hp.not_dvd_one hd
-
-private def firstFactor (n : ℕ) :=
-  if n % 2 = 0 then 2 else
-  if n ≤ 131072 ∧ n.gcd smallPrimes = 1 then n else trial n (if n ≤ 131072 then 192 else n) 3
-
-private theorem firstFactor_eq (n : ℕ) : firstFactor n = n.minFac := by
-  rw [firstFactor, Nat.minFac_eq]
-  simp only [Nat.dvd_iff_mod_eq_zero]
-  split
-  · rfl
-  · rename_i hodd
-    split
-    · rename_i h
-      have hn : n ≠ 0 := by intro e; simp [e] at hodd
-      by_cases h1 : n = 1
-      · simp [h1, Nat.minFacAux]
-      · have pr := prime_of_gcd (by omega) h.1 h.2
-        simpa only [Nat.minFac_eq, Nat.dvd_iff_mod_eq_zero, ite_eq_right hodd] using pr.minFac_eq.symm
-    · apply trial_eq
-      split <;> rename_i hb
-      · norm_num; omega
-      · nlinarith [Nat.zero_le (n*n)]
-
-private def factors : ℕ → ℕ → List ℕ
-  | 0, _ => []
-  | f+1, n =>
-    if n < 2 then [] else
-      let p := firstFactor n
-      p :: factors f (n / p)
-
-private theorem factors_eq (f n : ℕ) (h : n < 2 ^ f) : factors f n = n.primeFactorsList := by
-  induction f generalizing n with
-  | zero => have : n = 0 := by simpa using h
-            simp [this, factors]
-  | succ f ih =>
-    rcases n with _ | _ | n
-    · simp [factors]
-    · simp [factors]
-    · rw [factors, ite_eq_right (by omega), firstFactor_eq, Nat.primeFactorsList]
-      apply congrArg (_ :: ·)
-      apply ih
-      apply (Nat.div_lt_iff_lt_mul (Nat.minFac_pos _)).2
-      rw [pow_succ] at h
-      exact h.trans_le (Nat.mul_le_mul_left _ (Nat.minFac_prime (by omega : n+2 ≠ 1)).two_le)
-
-private def fastSigma (n : ℕ) : ℕ :=
-  let ps := factors (if n ≤ 131072 then 18 else n+1) n
-  ∏ p ∈ ps.toFinset, ∑ k ∈ Finset.range (ps.count p + 1), p ^ k
-
-private theorem fastSigma_eq {n : ℕ} (hn : 0 < n) : fastSigma n = sigma n := by
-  have h : n < 2 ^ (if n ≤ 131072 then 18 else n+1) := by
-    split
-    · norm_num; omega
-    · exact (Nat.lt_two_pow_self ..).trans_le (by simp [pow_succ])
-  simp only [fastSigma, factors_eq _ n h, Nat.primeFactorsList_count_eq,
-    sigma, Nat.sum_divisors hn.ne', Nat.primeFactors]
-
 private def checkRun (p : ℕ → Bool) : ℕ → ℕ → Bool
   | 0, _ => true
   | len+1, lo => p lo && checkRun p len (lo+1)
@@ -330,10 +316,12 @@ private def band (n : ℕ) :=
   if n < 10080 then 3884 else
   if n < 27720 then 4013 else
   if n < 55440 then 4186 else
-  4296
+  if n < 262144 then 4296 else
+  if n < 655360 then 4460 else
+  4600
 private def testValue (n : ℕ) : Bool := decide (1000 * fastSigma n < band n * n)
-/-- Each prime below 53 occurs to its largest power at most 131072. -/
-private def smoothCap : ℕ := 82484671524163506414492210015395932105976990216114737058154792960000000
+/-- Each prime below 53 occurs to its largest power at most 1048576. -/
+private def smoothCap : ℕ := 614606791916964222343651637489338810743638944653109088125062523447663411200000000
 
 private def screen (n : ℕ) : Bool :=
   if n ≤ 5040 ∨ smoothCap % n = 0 then testValue n else true
@@ -359,31 +347,257 @@ private theorem blockTree_sound {d b j : ℕ} (h : blockTree d b)
     · exact ih h₁ hl hmid
     · exact ih h₂ (by omega) (by omega)
 
-set_option maxHeartbeats 0 in
-private theorem finite_certificate : blockTree 9 0 := by
-  iterate 9 (all_goals apply And.intro)
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate0 : blockTree 7 0 := by
+  iterate 7 (all_goals apply And.intro)
   all_goals change testBlock _ = true
   all_goals decide +kernel
 
-private theorem screen_passes {n : ℕ} (hn : 0 < n) (hu : n ≤ 131072) : screen n = true := by
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate1 : blockTree 7 128 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate2 : blockTree 7 256 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate3 : blockTree 7 384 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate4 : blockTree 7 512 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate5 : blockTree 7 640 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate6 : blockTree 7 768 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate7 : blockTree 7 896 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate8 : blockTree 7 1024 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate9 : blockTree 7 1152 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate10 : blockTree 7 1280 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate11 : blockTree 7 1408 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate12 : blockTree 7 1536 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate13 : blockTree 7 1664 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate14 : blockTree 7 1792 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate15 : blockTree 7 1920 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate16 : blockTree 7 2048 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate17 : blockTree 7 2176 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate18 : blockTree 7 2304 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate19 : blockTree 7 2432 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate20 : blockTree 7 2560 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate21 : blockTree 7 2688 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate22 : blockTree 7 2816 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate23 : blockTree 7 2944 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate24 : blockTree 7 3072 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate25 : blockTree 7 3200 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate26 : blockTree 7 3328 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate27 : blockTree 7 3456 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate28 : blockTree 7 3584 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate29 : blockTree 7 3712 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate30 : blockTree 7 3840 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+set_option maxHeartbeats 3200000 in
+private theorem finiteCertificate31 : blockTree 7 3968 := by
+  iterate 7 (all_goals apply And.intro)
+  all_goals change testBlock _ = true
+  all_goals decide +kernel
+
+private theorem finite_certificate : ∀ i : Fin 32, blockTree 7 (i.val * 128) := by
+  intro i
+  fin_cases i
+  · exact finiteCertificate0
+  · exact finiteCertificate1
+  · exact finiteCertificate2
+  · exact finiteCertificate3
+  · exact finiteCertificate4
+  · exact finiteCertificate5
+  · exact finiteCertificate6
+  · exact finiteCertificate7
+  · exact finiteCertificate8
+  · exact finiteCertificate9
+  · exact finiteCertificate10
+  · exact finiteCertificate11
+  · exact finiteCertificate12
+  · exact finiteCertificate13
+  · exact finiteCertificate14
+  · exact finiteCertificate15
+  · exact finiteCertificate16
+  · exact finiteCertificate17
+  · exact finiteCertificate18
+  · exact finiteCertificate19
+  · exact finiteCertificate20
+  · exact finiteCertificate21
+  · exact finiteCertificate22
+  · exact finiteCertificate23
+  · exact finiteCertificate24
+  · exact finiteCertificate25
+  · exact finiteCertificate26
+  · exact finiteCertificate27
+  · exact finiteCertificate28
+  · exact finiteCertificate29
+  · exact finiteCertificate30
+  · exact finiteCertificate31
+
+private theorem screen_passes {n : ℕ}
+    (hn : 0 < n) (hu : n ≤ 1048576) : screen n = true := by
   let b := (n - 1) / 256
-  have hb : b < 512 := by dsimp [b]; omega
-  have ht := blockTree_sound (j := b) finite_certificate (Nat.zero_le b) (by simpa using hb)
+  have hb : b < 4096 := by dsimp [b]; omega
+  let i : Fin 32 := ⟨b / 128, by omega⟩
+  have hl : i.val * 128 ≤ b := by dsimp [i]; omega
+  have hu' : b < i.val * 128 + 2^7 := by dsimp [i]; norm_num; omega
+  have ht := blockTree_sound (finite_certificate i) hl hu'
   apply checkRun_sound ht <;> dsimp [b] <;> omega
 
-private theorem cap_powers : ∀ p : Fin 53, ∀ k : Fin 18,
-    p.val.Prime → p.val ^ k.val ≤ 131072 → p.val ^ k.val ∣ smoothCap := by
+private theorem cap_powers : ∀ p : Fin 53, ∀ k : Fin 21,
+    p.val.Prime → p.val ^ k.val ≤ 1048576 → p.val ^ k.val ∣ smoothCap := by
   decide +kernel
 
 /-- A number in the finite range which does not divide the cap has a prime factor at least 53. -/
-private theorem large_factor {n : ℕ} (hn : 0 < n) (hu : n ≤ 131072) (hc : ¬ n ∣ smoothCap) :
+private theorem large_factor {n : ℕ} (hn : 0 < n) (hu : n ≤ 1048576) (hc : ¬ n ∣ smoothCap) :
     ∃ p, p.Prime ∧ 53 ≤ p ∧ p ∣ n := by
   rw [Nat.dvd_iff_prime_pow_dvd_dvd] at hc
   push Not at hc
   obtain ⟨p,k,hp,hpk,hnot⟩ := hc
   have hkpos : k ≠ 0 := by rintro rfl; simp at hnot
   have hpow := (Nat.le_of_dvd hn hpk).trans hu
-  have hk : k < 18 := by
+  have hk : k < 21 := by
     by_contra! h
     have h1 := Nat.pow_le_pow_left hp.two_le k
     have h2 := Nat.pow_le_pow_right (by decide : 0 < 2) h
@@ -401,7 +615,18 @@ private theorem small_cofactor {m : ℕ} (hm : 0 < m) (hu : m ≤ 2474) :
     fin_cases i <;> decide +kernel
   let i : Fin 10 := ⟨(m-1)/248, by omega⟩
   have hit := checkRun_sound (n := m) (cert i) (by dsimp [i]; omega) (by dsimp [i]; omega)
-  simpa only [fastSigma_eq hm, decide_eq_true_eq] using hit
+  simpa only [fastSigma_eq m, decide_eq_true_eq] using hit
+
+set_option maxHeartbeats 3200000 in
+private theorem broad_cofactor {m : ℕ} (hm : 0 < m) (hu : m ≤ 19784) :
+    sigma m ≤ 4 * m := by
+  have cert : ∀ i : Fin 80, checkRun (fun k => decide (fastSigma k ≤ 4 * k))
+      248 (248 * i.val + 1) = true := by
+    intro i
+    fin_cases i <;> decide +kernel
+  let i : Fin 80 := ⟨(m-1)/248, by omega⟩
+  have hit := checkRun_sound (n := m) (cert i) (by dsimp [i]; omega) (by dsimp [i]; omega)
+  simpa only [fastSigma_eq m, decide_eq_true_eq] using hit
 
 private theorem prime_power_bound {p : ℕ} (hp : p.Prime) (hbig : 53 ≤ p) (k : ℕ) :
     52 * sigma (p^k) + 1 ≤ 53 * p^k := by
@@ -412,7 +637,8 @@ private theorem prime_power_bound {p : ℕ} (hp : p.Prime) (hbig : 53 ≤ p) (k 
     rw [Finset.sum_range_succ, pow_succ]
     nlinarith only [ih, Nat.mul_le_mul_right (p^k) hbig]
 
-private theorem rough_bound {n p : ℕ} (hn : 0 < n) (hu : n ≤ 131072)
+set_option maxHeartbeats 1200000 in
+private theorem rough_bound {n p : ℕ} (hn : 0 < n) (hu : n ≤ 1048576)
     (hlarge : 5040 < n) (hp : p.Prime) (hbig : 53 ≤ p) (hd : p ∣ n) : 1000 * sigma n < band n * n := by
   let k := n.factorization p
   let m := n / p^k
@@ -421,21 +647,26 @@ private theorem rough_bound {n p : ℕ} (hn : 0 < n) (hu : n ≤ 131072)
   have hk : k ≠ 0 := (hp.factorization_pos_of_dvd hn.ne' hd).ne'
   have hpk : p ≤ p^k := by
     simpa using Nat.pow_le_pow_right hp.pos (show 1 ≤ k by omega)
-  have hmLimit : m ≤ 2474 := by
-    have h := Nat.mul_le_mul_right m (hbig.trans hpk)
-    omega
+  have hprod := Nat.mul_le_mul_right m (hbig.trans hpk)
+  have hmLimit : m ≤ 19784 := by omega
   have hsig : sigma n = sigma (p^k) * sigma m := by
     conv_lhs => rw [← hmul]
     exact Nat.Coprime.sum_divisors_mul ((Nat.coprime_ordCompl hp hn.ne').pow_left k)
   have h₁ := prime_power_bound hp hbig k
-  have h₂ := small_cofactor hm hmLimit
-  have hmax := Nat.mul_le_mul (show 52 * sigma (p^k) ≤ 53 * p^k by omega) h₂
-  have hband : 3768 ≤ band n := by unfold band; split_ifs <;> omega
-  have hb := Nat.mul_le_mul_right n hband
   rw [hsig]
-  nlinarith only [hmax, hb, hmul, hn]
+  by_cases hsmall : n ≤ 131072
+  · have h₂ := small_cofactor hm (by omega)
+    have hmax := Nat.mul_le_mul (show 52 * sigma (p^k) ≤ 53 * p^k by omega) h₂
+    have hband : 3768 ≤ band n := by unfold band; split_ifs <;> omega
+    have hb := Nat.mul_le_mul_right n hband
+    nlinarith only [hmax, hb, hmul, hn]
+  · have h₂ := broad_cofactor hm hmLimit
+    have hmax := Nat.mul_le_mul (show 52 * sigma (p^k) ≤ 53 * p^k by omega) h₂
+    have hband : 4296 ≤ band n := by unfold band; split_ifs <;> omega
+    have hb := Nat.mul_le_mul_right n hband
+    nlinarith only [hmax, hb, hmul, hn]
 
-private theorem unscreen {n : ℕ} (hn : 0 < n) (hu : n ≤ 131072) (h : screen n = true) :
+private theorem unscreen {n : ℕ} (hn : 0 < n) (hu : n ≤ 1048576) (h : screen n = true) :
     testValue n = true := by
   unfold screen at h
   split at h
@@ -443,7 +674,7 @@ private theorem unscreen {n : ℕ} (hn : 0 < n) (hu : n ≤ 131072) (h : screen 
   · rename_i hskip
     have hc : ¬ n ∣ smoothCap := fun hd => hskip (Or.inr (Nat.mod_eq_zero_of_dvd hd))
     obtain ⟨p,hp,hbig,hd⟩ := large_factor hn hu hc
-    simpa only [testValue, fastSigma_eq hn, decide_eq_true_eq] using
+    simpa only [testValue, fastSigma_eq n, decide_eq_true_eq] using
       rough_bound hn hu (by by_contra! h; exact hskip (Or.inl h)) hp hbig hd
 private theorem gamma_lower : 568/1000 < eulerMascheroniConstant := by
   have hh : (4728/1000 : ℚ) ≤ harmonic 63 := by decide +kernel
@@ -580,6 +811,41 @@ private theorem cell55440 {n : ℕ} (hn : 55440 ≤ n) :
   have hlow : ((22982113/2000000):ℝ) ≤ harmonic n := by linarith only [hE,hlog,gamma_lower]
   have hout := outer55440.trans (log_le_log (by norm_num) hlow)
   linarith only [hout]
+private theorem log262144 : ((124766489/10000000) : ℝ) ≤ log 262144 := by
+  convert scale_log_lower (262144/262144) 18 (124766489/10000000)
+    (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
+
+private theorem outer262144 : ((25683777/10000000) : ℝ) ≤ log (130446489/10000000) := by
+  convert scale_log_lower (130446489/80000000) 3 (25683777/10000000)
+    (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
+
+private theorem cell262144 {n : ℕ} (hn : 262144 ≤ n) :
+    (4460/1000 : ℝ) ≤ (44/25) * log (harmonic n) := by
+  have hpos : (0:ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hE := eulerMascheroniConstant_lt_eulerMascheroniSeq' n
+  rw [eulerMascheroniSeq', if_neg (by omega : n ≠ 0)] at hE
+  have hlog := log262144.trans (log_le_log (by norm_num) (by exact_mod_cast hn : (262144:ℝ) ≤ n))
+  have hlow : ((130446489/10000000):ℝ) ≤ harmonic n := by linarith only [hE,hlog,gamma_lower]
+  have hout := outer262144.trans (log_le_log (by norm_num) hlow)
+  linarith only [hout]
+
+private theorem log655360 : ((133929396/10000000) : ℝ) ≤ log 655360 := by
+  convert scale_log_lower (655360/524288) 19 (133929396/10000000)
+    (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
+
+private theorem outer655360 : ((26362631/10000000) : ℝ) ≤ log (139609396/10000000) := by
+  convert scale_log_lower (139609396/80000000) 3 (26362631/10000000)
+    (by decide +kernel) (by decide +kernel) using 1 <;> norm_num
+
+private theorem cell655360 {n : ℕ} (hn : 655360 ≤ n) :
+    (4600/1000 : ℝ) ≤ (44/25) * log (harmonic n) := by
+  have hpos : (0:ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hE := eulerMascheroniConstant_lt_eulerMascheroniSeq' n
+  rw [eulerMascheroniSeq', if_neg (by omega : n ≠ 0)] at hE
+  have hlog := log655360.trans (log_le_log (by norm_num) (by exact_mod_cast hn : (655360:ℝ) ≤ n))
+  have hlow : ((139609396/10000000):ℝ) ≤ harmonic n := by linarith only [hE,hlog,gamma_lower]
+  have hout := outer655360.trans (log_le_log (by norm_num) hlow)
+  linarith only [hout]
 private theorem band_sound {n : ℕ} (hn : 513 ≤ n) :
     (band n : ℝ)/1000 ≤ (44/25) * log (harmonic n) := by
   unfold band
@@ -593,11 +859,13 @@ private theorem band_sound {n : ℕ} (hn : 513 ≤ n) :
   · exact cell10080 (by omega)
   · exact cell27720 (by omega)
   · exact cell55440 (by omega)
+  · exact cell262144 (by omega)
+  · exact cell655360 (by omega)
 
-theorem target_bound : target_pred 131072 := by
+theorem target_bound : target_pred 1048576 := by
   refine ⟨by norm_num, ?_⟩
   intro n hn hu
-  have hu' : n ≤ 131072 := by exact_mod_cast hu
+  have hu' : n ≤ 1048576 := by exact_mod_cast hu
   simp only [one_div, harmonic_rewrite]
   by_cases h1 : n ≤ 256
   · simpa using prefix256 hn h1
@@ -606,7 +874,7 @@ theorem target_bound : target_pred 131072 := by
   have hn0 : 0 < n := by omega
   have hnR : (0 : ℝ) < n := by exact_mod_cast hn0
   have hnat : 1000 * sigma n < band n * n := by
-    simpa only [testValue, fastSigma_eq hn0, decide_eq_true_eq] using
+    simpa only [testValue, fastSigma_eq n, decide_eq_true_eq] using
       unscreen hn0 hu' (screen_passes hn0 hu')
   have hrat : 1000 * (sigma n : ℝ) < (band n : ℝ) * n := by exact_mod_cast hnat
   have hband := mul_le_mul_of_nonneg_right (band_sound (by omega : 513 ≤ n)) hnR.le
