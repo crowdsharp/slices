@@ -1,17 +1,17 @@
 {
   "slug": "b21-hassani-log-primorial-upper",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "337/400",
-  "value_display": "θ(x) > 337/400 x for x ≥ 101",
-  "notes": "Certifies each integer cell up to the analytic cutoff 36288 using lower bounds for prime logarithms and the next right endpoint. For larger x the proof uses the elementary 0.9 times floor(x) donor from the CrowdSharp mertens-tail-sharp slice. The theorem is valid for all real x ≥ 101.",
+  "offsite_author": "CrazyChao (elementary tail and original cell certificates)",
+  "offsite_source": "CrowdSharp record 4563",
+  "reference_url": "https://crowdsharp.org/api/records/4563",
+  "value_exact": "168613865259/200000000000",
+  "value_display": "0.843069326295",
+  "notes": "Reuse the verified elementary tail and integer-credit cells. The lone exceptional cell n=126 is bounded through its exact primorial and the same dyadic atanh donor as the companion primorial bound.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "947a7505d29944c09171b9cad995fcf9fde11740cd2b7a6f1b7b5c79612305ea",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "9705ba618dde29b2d7b486354112a2b436a5cea1bcf6e5be8d01b78b8d640bc0",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.8425
+  "value_float": 0.843069326295
 }
