@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T04:14:45Z",
-  "manifest_sha256": "bd376366830bdc21068a96dbc06957016c74aec3b57dd604dab261211d147f67",
+  "generated_at": "2026-12-16T04:20:00Z",
+  "manifest_sha256": "8b3a8af44e7289b5d5a556b2067eb9155636a0ce3d41584b4edf9ac1440f83a6",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -182907,23 +182907,23 @@
     },
     "b33-giuga-strong-min-prime-factors-elem": {
       "rel_dir": "gi/b33-giuga-strong-min-prime-factors-elem",
-      "sha256": "ec516e25cdd7e702e4d54281e897d2c38670ec86097ed507e63a57e620970922",
-      "value_exact": "200",
-      "value_float": 200.0,
-      "value_display": "200",
+      "sha256": "b1d25c53871e29c35e3f0db452aca34de2e5030455745ea929aacf061fed0bde",
+      "value_exact": "8138",
+      "value_float": 8138.0,
+      "value_display": "8,138 distinct prime factors",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1729,
-      "source_kb": 85.83,
+      "line_count": 7561,
+      "source_kb": 938.41,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Splits on divisibility by 3, 5, 7, 11, and 13. A prime divisor excludes other factors congruent to 1 modulo it, and certified integer-rounded reciprocal caps rule out 199 factors in every case."
+      "notes": "The two divisibility conditions in the locked predicate imply the Giuga power-sum congruence for composite n. The verified normal prime set bound and cardinality refinement then give 8,138 distinct prime factors."
     },
     "b33-giuga-weak-smallest-composite-30": {
       "rel_dir": "gi/b33-giuga-weak-smallest-composite-30",
