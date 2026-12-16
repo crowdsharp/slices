@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T04:25:15Z",
-  "manifest_sha256": "550198f130b0ee06549fc8e588f28940e79d9b65945d8a8bd5e61b365d5fe609",
+  "generated_at": "2026-12-16T04:32:51Z",
+  "manifest_sha256": "c6fca7ee7c02ea00b10ca746edfe39f109c11e14b8b2cb1b59bff1d66aa1aa6c",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -314387,23 +314387,23 @@
     },
     "erdos-distinct-subset-sums": {
       "rel_dir": "er/erdos-distinct-subset-sums",
-      "sha256": "f6157c5689ed18cda317be6fa24cb4ad195bf1cdf10d6f2f87209aacdbddc61e",
-      "value_exact": "19947/25000",
-      "value_float": 0.79788,
-      "value_display": "0.79788 (79788/100000)",
+      "sha256": "1c85d7356b22c0efc34764c1be63bcb26f9f495750e8ebf09105250bf7292625",
+      "value_exact": "797884560802865355877/1000000000000000000000",
+      "value_float": 0.7978845608028654,
+      "value_display": "0.797884560802865355877",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2779,
-      "source_kb": 134.84,
+      "line_count": 2775,
+      "source_kb": 134.6,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-11",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
+      "notes": "Uses the verified asymptotic lower bound with a 20-place pi bracket and absorbs an explicit 10^-21 error before transferring to the exact finite cardinality predicate."
     },
     "erdos-gallai-clique-prefix-coeff": {
       "rel_dir": "er/erdos-gallai-clique-prefix-coeff",
