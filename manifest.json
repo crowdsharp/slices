@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T00:32:44Z",
-  "manifest_sha256": "404979e6bb507bc27216e35595f7a85af48b64a9c494b89eee6ca604270c1f38",
+  "generated_at": "2026-12-16T01:21:16Z",
+  "manifest_sha256": "dfdf10f1a8e9b461dc5347402de4a4d8f731c090b92a23a63e3360d89beb3bce",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -484907,23 +484907,23 @@
     },
     "b22-giuga-min-digits-19907": {
       "rel_dir": "gi/b22-giuga-min-digits-19907",
-      "sha256": "b92a50eee1f969c772170e2f96de5f168942783452954b0e6055039aeb56b277",
-      "value_exact": "40747",
-      "value_float": 40747.0,
-      "value_display": "40747",
+      "sha256": "f7641d95a4382a6807c6a78d21768cb6174add85c1f9b9a532fd01fdaf62371d",
+      "value_exact": "203737813/5000",
+      "value_float": 40747.5626,
+      "value_display": "40747.5626",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 7580,
-      "source_kb": 945.69,
+      "line_count": 7582,
+      "source_kb": 939.17,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-14",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Ports the Hughes theorem at 40748 digits to Lean 4.36 and the exact CrowdSharp modular power-sum and logarithmic predicate. All computations are checked by the standard kernel."
+      "notes": "The existing pure-kernel critical case has certified logarithmic slack. Retaining the exact excess in the integer calculation raises the verified logarithm lower bound to 40747.5626. The other cases satisfy the stronger integer threshold 40748."
     },
     "b23-erdos-straus-vaughan-exceptional": {
       "rel_dir": "er/b23-erdos-straus-vaughan-exceptional",
