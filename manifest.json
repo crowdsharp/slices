@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T02:12:39Z",
-  "manifest_sha256": "dc9564bb2439f6ea8b9d96ac6cb95397413b1d64651d9880f6d3a59bdc9425b2",
+  "generated_at": "2026-12-16T02:18:07Z",
+  "manifest_sha256": "4bd9470fdf8d5bc52e540e68faa2a9e46c5823a979b7ecf7d9ac87721e941879",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -113487,23 +113487,23 @@
     },
     "b22-collatz-simons-deweger-68-cycles": {
       "rel_dir": "co/b22-collatz-simons-deweger-68-cycles",
-      "sha256": "5d3184c03cd4f24d12b34733213c51520ac043a2834ab5848e589272cd636f28",
-      "value_exact": "146",
-      "value_float": 146.0,
-      "value_display": "146/1",
+      "sha256": "ab6000fe1da7810c6493f18fd81b6c46285dec5359bfdfec2fb4b99521fe6efb",
+      "value_exact": "970",
+      "value_float": 970.0,
+      "value_display": "970",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 178,
-      "source_kb": 11.19,
+      "line_count": 313,
+      "source_kb": 15.53,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "For the exact locked ordinary map, the counted indices are all the odd terms of a period. Kernel-checked escape below 4096, multiplicative bounds along the orbit, and exclusion of each odd count through 146. This counts ordinary odd entries, not accelerated runs."
+      "notes": "Proved that every positive nontrivial period of the frozen ordinary Collatz map contains at least 971 odd terms. The lock counts all odd terms for this map. The proof uses finite descent below 131072 and exact exponent inequalities at denominators 665 and 306."
     },
     "b22-collatz-steiner-no-1-cycle": {
       "rel_dir": "b2/b22-collatz-steiner-no-1-cycle",
