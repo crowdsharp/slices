@@ -1,3 +1,10 @@
+/- CrowdSharp Record #31745 | b31-omega-sum-average-upper = 1.66667 (5/3) (exact: 5/3)
+   Contributor: albenweeks (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/om/b31-omega-sum-average-upper
+   SHA-256: 3e5af174876f7d5de1b1a209bcaeedb5c968d6e2c0bf4de0247500ad02c5de4c
+-/
+
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic.NormNum.Prime
@@ -7,13 +14,37 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Data.Nat.Factors
 
-set_option maxHeartbeats 400000
+/- @donor: dyadic-log-rational-lower | Lower-bound a positive logarithm by a dyadic base and a rational remainder. -/
+section CrowdSharpDonor
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/om/b31-omega-sum-average-upper/ (exclude .lake/) -/
+theorem crowdsharp_log_ratio_lower {x y : ℝ} (hy : 0 < y) (hxy : y ≤ x) :
+    Real.log y + 2 * (x - y) / (x + y) ≤ Real.log x := by
+  have hx := hy.trans_le hxy
+  have ht : 0 ≤ x / y - 1 := sub_nonneg.mpr ((le_div_iff₀ hy).mpr (by rwa [one_mul]))
+  have h := Real.le_log_one_add_of_nonneg ht
+  rw [add_sub_cancel] at h
+  rw [Real.log_div hx.ne' hy.ne'] at h
+  have hid : (x / y - 1) / (x / y - 1 + 2) = (x - y) / (x + y) := by
+    have hn : 0 < x / y - 1 + 2 := by linarith
+    field_simp [hy.ne', (add_pos hx hy).ne', hn.ne']
+    <;> ring
+  linarith only [h, show 2 * (x / y - 1) / (x / y - 1 + 2) =
+      2 * (x - y) / (x + y) by rw [mul_div_assoc, hid, mul_div_assoc]]
+
+theorem crowdsharp_log_dyadic {x : ℝ} (k : ℕ) (h : (2 : ℝ)^k ≤ x) :
+    k * Real.log 2 + 2 * (x - 2^k) / (x + 2^k) ≤ Real.log x := by
+  simpa only [Real.log_pow] using crowdsharp_log_ratio_lower (y := (2 : ℝ)^k) (by positivity) h
+
+example : 2 * Real.log 2 + (2 : ℝ) / 9 ≤ Real.log 5 := by
+  have h := crowdsharp_log_dyadic (x := (5 : ℝ)) 2 (by norm_num)
+  norm_num at h
+  exact h
+
+end CrowdSharpDonor
+/- @end_donor -/
+
+set_option maxHeartbeats 600000
+
 
 
 namespace SharpBounds
@@ -124,14 +155,12 @@ private theorem recip_step (n : ℕ) (hn : 2 ≤ n) :
 
 private theorem recip_upper_after (N : ℕ) (hN : 64 ≤ N) :
     cumRecip N - cumLogRecip N / Real.log N ≤
-      cumRecip 64 + Real.log (Real.log N) - Real.log (Real.log 64) +
+      cumRecip 64 - cumLogRecip 64 / Real.log 64 + Real.log (Real.log N) - Real.log (Real.log 64) +
         Real.log 4 * (1 / Real.log 64 - 1 / Real.log N) := by
   induction N,hN using Nat.le_induction with
   | base =>
-    have hl : 0 ≤ Real.log (64:ℝ) := Real.log_nonneg (by norm_num)
-    have hh : 0 ≤ cumLogRecip 64 := sum_nonneg fun n _ => logRecip_nonneg n
-    norm_num only [Nat.cast_ofNat]
-    linarith only [div_nonneg hh hl]
+    norm_num only [Nat.cast_ofNat, sub_self, mul_zero, add_zero]
+    linarith
   | succ n hn ih =>
     rw [recip_step n (by omega)]
     have hn1 : (1:ℝ) < n := by exact_mod_cast (by omega : 1<n)
@@ -149,47 +178,179 @@ private theorem recip_upper_after (N : ℕ) (hN : 64 ≤ N) :
         1 - Real.log n / Real.log (n+1:ℕ) := by field_simp
     nlinarith only [ih, hh, hlog, he]
 
-private theorem recip_upper (N : ℕ) (hN : 3 ≤ N) :
-    cumRecip N ≤ Real.log (Real.log N) + (5/3 : ℝ) := by
-  have h64 : cumRecip 64 ≤ (343/200 : ℝ) := by
+private theorem cumRecip_mono {m n : ℕ} (h : m ≤ n) : cumRecip m ≤ cumRecip n := by
+  apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.succ_le_succ h))
+  exact fun n _ _ => recip_nonneg n
+
+private theorem log64_eq : Real.log (64 : ℝ) = 6 * Real.log 2 := by
+  rw [show (64 : ℝ) = 2^6 by norm_num, Real.log_pow]
+  norm_num
+
+private theorem log4_eq : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+  rw [show (4 : ℝ) = 2^2 by norm_num, Real.log_pow]
+  norm_num
+
+private theorem loglog64_lower : (1425 / 1000 : ℝ) ≤ Real.log (Real.log 64) := by
+  have h4 : (4 : ℝ) ≤ Real.log 64 := by rw [log64_eq]; linarith only [Real.log_two_gt_d9]
+  have h := crowdsharp_log_ratio_lower (y := (4 : ℝ)) (by norm_num) h4
+  rw [log4_eq, log64_eq] at h
+  have hf : (389 / 10000 : ℝ) ≤ 2 * (6 * Real.log 2 - 4) / (6 * Real.log 2 + 4) := by
+    apply (le_div_iff₀ (by linarith only [Real.log_two_gt_d9] : 0 < 6 * Real.log 2 + 4)).mpr
+    linarith only [Real.log_two_gt_d9]
+  rw [log64_eq]
+  linarith only [h, hf, Real.log_two_gt_d9]
+
+private theorem loglog_mono {m n : ℕ} (hm : 3 ≤ m) (hmn : m ≤ n) :
+    Real.log (Real.log (m : ℝ)) ≤ Real.log (Real.log (n : ℝ)) := by
+  have h₁ : (1 : ℝ) < m := by exact_mod_cast (show 1 < m by omega)
+  exact Real.log_le_log (Real.log_pos h₁)
+    (Real.log_le_log (by linarith) (by exact_mod_cast hmn))
+
+private theorem recip_upper_small (N : ℕ) (hN : 3 ≤ N) (hhi : N < 64) :
+    cumRecip N ≤ Real.log (Real.log N) + (908 / 1000 : ℝ) := by
+  by_cases h4 : N ≤ 4
+  · have hs := cumRecip_mono h4
+    have h4sum : cumRecip 4 = (5 / 6 : ℝ) := by
+      norm_num [cumRecip, recipPrime, Finset.sum_range_succ]
+    have hlog := loglog_mono (m := 3) (by decide) hN
+    norm_num only [Nat.cast_ofNat] at hlog
+    have hpos : 0 ≤ Real.log (Real.log 3) := Real.log_nonneg (by linarith only [Real.log_three_gt_d9])
+    linarith only [hs, h4sum, hlog, hpos]
+  by_cases h7 : N ≤ 7
+  · have hs := cumRecip_mono h7
+    have h7sum : cumRecip 7 ≤ (1177 / 1000 : ℝ) := by
+      norm_num [cumRecip, recipPrime, Finset.sum_range_succ]
+    have hlog := loglog_mono (m := 5) (by decide) (show 5 ≤ N by omega)
+    norm_num only [Nat.cast_ofNat] at hlog
+    have h5 : (4 / 3 : ℝ) ≤ Real.log 5 := by
+      have hh := Real.log_le_log (show (0 : ℝ) < 4 by norm_num) (show (4 : ℝ) ≤ 5 by norm_num)
+      rw [log4_eq] at hh
+      linarith only [hh, Real.log_two_gt_d9]
+    have hh := crowdsharp_log_ratio_lower (y := (1 : ℝ)) (by norm_num) (h5.trans' (by norm_num : (1 : ℝ) ≤ 4/3))
+    have hl : (2 / 7 : ℝ) ≤ 2 * (Real.log 5 - 1) / (Real.log 5 + 1) := by
+      apply (le_div_iff₀ (by linarith only [h5] : 0 < Real.log 5 + 1)).mpr
+      linarith only [h5]
+    rw [Real.log_one, zero_add] at hh
+    linarith only [hs, h7sum, hlog, hh, hl]
+  by_cases h15 : N ≤ 15
+  · have hs := cumRecip_mono h15
+    have h15sum : cumRecip 15 ≤ (1345 / 1000 : ℝ) := by
+      norm_num [cumRecip, recipPrime, Finset.sum_range_succ]
+    have hlog := loglog_mono (m := 8) (by decide) (show 8 ≤ N by omega)
+    norm_num only [Nat.cast_ofNat] at hlog
+    have h8 : (2 : ℝ) ≤ Real.log 8 := by
+      rw [show (8 : ℝ) = 2^3 by norm_num, Real.log_pow]
+      norm_num
+      linarith only [Real.log_two_gt_d9]
+    have hh := Real.log_le_log (by norm_num : (0 : ℝ) < 2) h8
+    linarith only [hs, h15sum, hlog, hh, Real.log_two_gt_d9]
+  by_cases h31 : N ≤ 31
+  · have hs := cumRecip_mono h31
+    have h31sum : cumRecip 31 ≤ (1566 / 1000 : ℝ) := by
+      norm_num [cumRecip, recipPrime, Finset.sum_range_succ]
+    have hlog := loglog_mono (m := 16) (by decide) (show 16 ≤ N by omega)
+    norm_num only [Nat.cast_ofNat] at hlog
+    have h16 : (2 : ℝ) ≤ Real.log 16 := by
+      rw [show (16 : ℝ) = 2^4 by norm_num, Real.log_pow]
+      norm_num
+      linarith only [Real.log_two_gt_d9]
+    have hh := Real.log_le_log (by norm_num : (0 : ℝ) < 2) h16
+    linarith only [hs, h31sum, hlog, hh, Real.log_two_gt_d9]
+  have hs := cumRecip_mono (show N ≤ 64 by omega)
+  have h64sum : cumRecip 64 ≤ (1714 / 1000 : ℝ) := by
     norm_num [cumRecip, recipPrime, Finset.sum_range_succ]
-  have hlog64 : Real.log (64:ℝ) = 6 * Real.log 2 := by
-    rw [show (64:ℝ) = 2^6 by norm_num, Real.log_pow]
+  have hlog := loglog_mono (m := 32) (by decide) (show 32 ≤ N by omega)
+  norm_num only [Nat.cast_ofNat] at hlog
+  have h32 : (3 : ℝ) ≤ Real.log 32 := by
+    rw [show (32 : ℝ) = 2^5 by norm_num, Real.log_pow]
     norm_num
-  have hlog4 : Real.log (4:ℝ) = 2 * Real.log 2 := by
-    rw [show (4:ℝ) = 2^2 by norm_num, Real.log_pow]
-    norm_num
-  have hloglog64 : Real.log (4:ℝ) ≤ Real.log (Real.log 64) :=
-    Real.log_le_log (by norm_num) (by rw [hlog64]; linarith [Real.log_two_gt_d9])
-  have hratio : Real.log 4 / Real.log 64 = (1/3:ℝ) := by
-    rw [hlog4,hlog64]
-    field_simp [Real.log_pos (by norm_num : (1:ℝ)<2) |>.ne']
-    <;> ring
+    linarith only [Real.log_two_gt_d9]
+  have hh := Real.log_le_log (by norm_num : (0 : ℝ) < 3) h32
+  linarith only [hs, h64sum, hlog, hh, Real.log_three_gt_d9]
+
+private theorem weighted_base64 : (715 / 1000 : ℝ) ≤ cumLogRecip 64 / Real.log 64 := by
+  apply (le_div_iff₀ (Real.log_pos (by norm_num : (1 : ℝ) < 64))).mpr
+  rw [log64_eq]
+  have hsum : cumLogRecip 64 = Real.log 2 / 2 + Real.log 3 / 3 + Real.log 5 / 5 + Real.log 7 / 7 + Real.log 11 / 11 + Real.log 13 / 13 + Real.log 17 / 17 + Real.log 19 / 19 + Real.log 23 / 23 + Real.log 29 / 29 + Real.log 31 / 31 + Real.log 37 / 37 + Real.log 41 / 41 + Real.log 43 / 43 + Real.log 47 / 47 + Real.log 53 / 53 + Real.log 59 / 59 + Real.log 61 / 61 := by
+    norm_num [cumLogRecip, logRecipPrime, Finset.sum_range_succ]
+  have hp2 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (2 : ℝ)) 1 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 2)
+  have hp3 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (3 : ℝ)) 1 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 3)
+  have hp5 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (5 : ℝ)) 2 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 5)
+  have hp7 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (7 : ℝ)) 2 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 7)
+  have hp11 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (11 : ℝ)) 3 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 11)
+  have hp13 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (13 : ℝ)) 3 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 13)
+  have hp17 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (17 : ℝ)) 4 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 17)
+  have hp19 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (19 : ℝ)) 4 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 19)
+  have hp23 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (23 : ℝ)) 4 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 23)
+  have hp29 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (29 : ℝ)) 4 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 29)
+  have hp31 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (31 : ℝ)) 4 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 31)
+  have hp37 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (37 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 37)
+  have hp41 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (41 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 41)
+  have hp43 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (43 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 43)
+  have hp47 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (47 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 47)
+  have hp53 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (53 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 53)
+  have hp59 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (59 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 59)
+  have hp61 := div_le_div_of_nonneg_right
+    (crowdsharp_log_dyadic (x := (61 : ℝ)) 5 (by norm_num))
+    (by norm_num : (0 : ℝ) ≤ 61)
+  rw [hsum]
+  norm_num at hp2 hp3 hp5 hp7 hp11 hp13 hp17 hp19 hp23 hp29 hp31 hp37 hp41 hp43 hp47 hp53 hp59 hp61
+  linarith only [Real.log_two_lt_d9, hp2, hp3, hp5, hp7, hp11, hp13, hp17, hp19, hp23, hp29, hp31, hp37, hp41, hp43, hp47, hp53, hp59, hp61]
+
+private theorem recip_upper (N : ℕ) (hN : 3 ≤ N) :
+    cumRecip N ≤ Real.log (Real.log N) + (908 / 1000 : ℝ) := by
   by_cases hlarge : 64 ≤ N
-  · have h1 : (1:ℝ)<N := by exact_mod_cast (by omega : 1<N)
+  · have h64 : cumRecip 64 ≤ (1714 / 1000 : ℝ) := by
+      norm_num [cumRecip, recipPrime, Finset.sum_range_succ]
+    have hratio : Real.log 4 / Real.log 64 = (1 / 3 : ℝ) := by
+      rw [log4_eq, log64_eq]
+      field_simp [Real.log_pos (by norm_num : (1 : ℝ) < 2) |>.ne']
+      <;> ring
+    have h1 : (1 : ℝ) < N := by exact_mod_cast (show 1 < N by omega)
     have hpos := Real.log_pos h1
-    have hh := (div_le_div_of_nonneg_right (logRecip_upper N (by omega)) hpos.le)
+    have hh := div_le_div_of_nonneg_right (logRecip_upper N (by omega)) hpos.le
     rw [add_div, div_self hpos.ne'] at hh
     have ha := recip_upper_after N hlarge
-    have hh' : Real.log 4 * (1/Real.log 64 - 1/Real.log N) =
-        1/3 - Real.log 4 / Real.log N := by
+    have hcredit : Real.log 4 * (1 / Real.log 64 - 1 / Real.log N) =
+        1 / 3 - Real.log 4 / Real.log N := by
       rw [mul_sub, mul_one_div, mul_one_div, hratio]
-    rw [hh'] at ha
-    linarith only [ha, hh, h64, hloglog64, hlog4, Real.log_two_gt_d9]
-  · have hmono : cumRecip N ≤ cumRecip 64 := by
-      apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
-      exact fun n _ _ => recip_nonneg n
-    have h3 : (3:ℝ) ≤ N := by exact_mod_cast hN
-    have hlog3 : (1:ℝ) ≤ Real.log 3 := by linarith [Real.log_three_gt_d9]
-    have hloglog3 : (1/20:ℝ) ≤ Real.log (Real.log 3) := by
-      have hh := Real.le_log_one_add_of_nonneg (sub_nonneg.mpr hlog3)
-      rw [add_sub_cancel] at hh
-      refine le_trans ?_ hh
-      apply (le_div_iff₀ (by linarith : (0:ℝ) < Real.log 3 - 1 + 2)).mpr
-      linarith only [Real.log_three_gt_d9]
-    have hh := Real.log_le_log (by linarith : 0 < Real.log 3)
-      (Real.log_le_log (by norm_num) h3)
-    linarith only [hmono, h64, hloglog3, hh]
+    rw [hcredit] at ha
+    linarith only [ha, hh, h64, weighted_base64, loglog64_lower]
+  · exact recip_upper_small N hN (lt_of_not_ge hlarge)
 
 private theorem sumOnes {α : Type*} (s : Finset α) : (∑ _ ∈ s, (1:ℕ)) = s.card := by simp
 
@@ -249,7 +410,7 @@ private theorem omega_first_moment (N : ℕ) :
 
 private theorem omega_average_bound (N : ℕ) (hN : 3 ≤ N) :
     (∑ n ∈ Finset.Icc 1 N, (n.primeFactors.card : ℝ)) ≤
-      (N : ℝ) * (Real.log (Real.log (N : ℝ)) + 5 / 3) := by
+      (N : ℝ) * (Real.log (Real.log (N : ℝ)) + 908 / 1000) := by
   let S := (Finset.Icc 1 N).filter Nat.Prime
   have hf : (∑ n ∈ Finset.Icc 1 N, (n.primeFactors.card : ℝ)) =
       ∑ p ∈ S, ((N/p : ℕ) : ℝ) := by
@@ -272,7 +433,7 @@ private theorem omega_average_bound (N : ℕ) (hN : 3 ≤ N) :
     _ = (N:ℝ) * cumRecip N := by rw [← Finset.mul_sum,he]
     _ ≤ _ := mul_le_mul_of_nonneg_left (recip_upper N hN) (Nat.cast_nonneg _)
 
-theorem target_bound : target_pred (5/3) := by
+theorem target_bound : target_pred (908 / 1000) := by
   exact ⟨by norm_num, omega_average_bound⟩
 
 end SharpBounds

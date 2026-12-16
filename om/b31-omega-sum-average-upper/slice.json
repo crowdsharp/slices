@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "5/3",
-  "value_display": "1.66667 (5/3)",
-  "notes": "Improves the first-moment bound to X(log log X + 5/3) by exact double counting and explicit discrete Abel summation.",
+  "value_exact": "227/250",
+  "value_display": "0.908",
+  "notes": "Reuses CrowdSharp record 31745 and preserves the full weighted prime-reciprocal prefix at 64. A dyadic log-ratio donor certifies the saved 0.715 prefix contribution and the small intervals. The result holds for all N ≥ 3.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "3e5af174876f7d5de1b1a209bcaeedb5c968d6e2c0bf4de0247500ad02c5de4c",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "3b9a7042864f389878e057e919f846cc44d2d61f2824cea0255640992867c3db",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.6666666666666667
+  "value_float": 0.908
 }
