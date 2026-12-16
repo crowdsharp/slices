@@ -23426,7 +23426,7 @@ theorem moderateEnvelope210_bound (i : Fin 150) :
 theorem moderateWheel210_numeric : ∀ i : Fin 150,
     0 < moderateGlobalCounts210[i.val]! ∧
     moderateGlobalCounts210[i.val]! ≤ 2 * (i.val + 50) ∧
-    (30337 / 12500 : ℚ) ≤ 2 * (i.val + 50 : ℕ) / moderateGlobalCounts210[i.val]! -
+    (48539201 / 20000000 : ℚ) ≤ 2 * (i.val + 50 : ℕ) / moderateGlobalCounts210[i.val]! -
       smallLogUpper (i.val + 50) := by
   intro i
   fin_cases i <;> norm_num [moderateGlobalCounts210, smallLogUpper,
@@ -23442,7 +23442,7 @@ namespace BrunTitchmarsh
 
 theorem moderateEnvelope210_endpoint {k : ℕ} (hk : 51 ≤ k) (h200 : k ≤ 200) :
     ∃ B : ℕ, globalPrimeEnvelope 210 7 k ≤ B ∧ 0 < B ∧ B ≤ 2 * (k - 1) ∧
-      (30337 / 12500 : ℝ) ≤ 2 * (k - 1 : ℕ) / (B : ℝ) - Real.log (k - 1 : ℕ) := by
+      (48539201 / 20000000 : ℝ) ≤ 2 * (k - 1 : ℕ) / (B : ℝ) - Real.log (k - 1 : ℕ) := by
   let i : Fin 150 := ⟨k - 51, by omega⟩
   have hi : i.val + 51 = k := by dsimp [i]; omega
   have hi' : i.val + 50 = k - 1 := by omega
@@ -23451,7 +23451,7 @@ theorem moderateEnvelope210_endpoint {k : ℕ} (hk : 51 ≤ k) (h200 : k ≤ 200
   rw [hi] at hb
   rw [hi'] at hc
   refine ⟨moderateGlobalCounts210[i.val]!, hb, hc.1, hc.2.1, ?_⟩
-  have hr : (30337 / 12500 : ℝ) ≤ 2 * (k - 1 : ℕ) /
+  have hr : (48539201 / 20000000 : ℝ) ≤ 2 * (k - 1 : ℕ) /
       (moderateGlobalCounts210[i.val]! : ℝ) - (smallLogUpper (k - 1) : ℝ) := by
     simpa only [Rat.cast_div, Rat.cast_sub, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat]
       using (Rat.cast_le (K := ℝ)).mpr hc.2.2
@@ -23460,7 +23460,7 @@ theorem moderateEnvelope210_endpoint {k : ℕ} (hk : 51 ≤ k) (h200 : k ≤ 200
 
 theorem primeCounting_24225_50_200 {x y : ℝ} (hx : 0 ≤ x)
     (hy : 50 < y) (h200 : y ≤ 200) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hk200 : ⌈y⌉₊ ≤ 200 := Nat.ceil_le.mpr h200
   have hk51 : 51 ≤ ⌈y⌉₊ := by
     have ht := Nat.le_ceil y
@@ -24199,7 +24199,7 @@ theorem moderate_log_20000_upper : Real.log (20000 : ℝ) ≤ (99035 / 10000 : �
 
 theorem primeCounting_24225_cell_200_1500 {x y : ℝ} (hx : 0 ≤ x)
     (hyl : 200 ≤ y) (hyu : y ≤ 1500) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 200) (u := 1500)
     (a := (192 / 1001 : ℝ)) (b := (13108 / 1001 : ℝ))
@@ -24210,7 +24210,7 @@ theorem primeCounting_24225_cell_200_1500 {x y : ℝ} (hx : 0 ≤ x)
 
 theorem primeCounting_24225_cell_1500_5000 {x y : ℝ} (hx : 0 ≤ x)
     (hyl : 1500 ≤ y) (hyu : y ≤ 5000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 1500) (u := 5000)
     (a := (55296 / 323323 : ℝ)) (b := (36416 / 1001 : ℝ))
@@ -24221,7 +24221,7 @@ theorem primeCounting_24225_cell_1500_5000 {x y : ℝ} (hx : 0 ≤ x)
 
 theorem primeCounting_24225_cell_5000_10000 {x y : ℝ} (hx : 0 ≤ x)
     (hyl : 5000 ≤ y) (hyu : y ≤ 10000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 5000) (u := 10000)
     (a := (110592 / 676039 : ℝ)) (b := (65825 / 1001 : ℝ))
@@ -24232,7 +24232,7 @@ theorem primeCounting_24225_cell_5000_10000 {x y : ℝ} (hx : 0 ≤ x)
 
 theorem primeCounting_24225_cell_10000_14000 {x y : ℝ} (hx : 0 ≤ x)
     (hyl : 10000 ≤ y) (hyu : y ≤ 14000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 10000) (u := 14000)
     (a := (442368 / 2800733 : ℝ)) (b := (123642 / 1001 : ℝ))
@@ -24251,7 +24251,7 @@ namespace BrunTitchmarsh
 
 theorem primeCounting_24225_far_14000_20000 {x y : ℝ} (hx : 52 ≤ x)
     (hyl : 14000 ≤ y) (hyu : y ≤ 20000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 14000) (u := 20000)
     (a := rungSlope 1514217485409) (b := rungError 1514217485409 13028434970831 0)
@@ -24270,7 +24270,7 @@ theorem fresh_log_20250_upper : Real.log (20250 : ℝ) ≤ (991591010 / 10000000
 
 theorem primeCounting_24225_far_20000_26000 {x y : ℝ} (hx : 70 ≤ x)
     (hyl : 20000 ≤ y) (hyu : y ≤ 26000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   by_cases hs : y ≤ 20250
   ·
@@ -24293,7 +24293,7 @@ theorem primeCounting_24225_far_20000_26000 {x y : ℝ} (hx : 70 ≤ x)
 
 theorem primeCounting_24225_cell_14000_20000 {x y : ℝ}
     (hyl : 14000 < y) (hyu : y ≤ 20000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   by_cases hx : 52 ≤ x
   · exact primeCounting_24225_far_14000_20000 hx hyl.le hyu
   have hN : x + y ≤ (20052 : ℕ) := by norm_num; linarith
@@ -24309,7 +24309,7 @@ theorem primeCounting_24225_cell_14000_20000 {x y : ℝ}
 
 theorem primeCounting_24225_cell_20000_26000 {x y : ℝ}
     (hyl : 20000 < y) (hyu : y ≤ 26000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   by_cases hx : 70 ≤ x
   · exact primeCounting_24225_far_20000_26000 hx hyl.le hyu
   have hN : x + y ≤ (26070 : ℕ) := by norm_num; linarith
@@ -24382,7 +24382,7 @@ namespace BrunTitchmarsh
 
 theorem primeCounting_24225_to_14000 {x y : ℝ} (hx : 0 ≤ x)
     (hy : 50 < y) (hyu : y ≤ 14000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   by_cases h200 : y ≤ 200
   · exact primeCounting_24225_50_200 hx hy h200
   by_cases h1500 : y ≤ 1500
@@ -24395,7 +24395,7 @@ theorem primeCounting_24225_to_14000 {x y : ℝ} (hx : 0 ≤ x)
 
 theorem primeCounting_24225_to_26000 {x y : ℝ} (hx : 0 ≤ x)
     (hy : 50 < y) (hyu : y ≤ 26000) :
-    intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
   by_cases h14 : y ≤ 14000
   · exact primeCounting_24225_to_14000 hx hy h14
   by_cases h20 : y ≤ 20000
@@ -24873,7 +24873,7 @@ theorem primeCounting_large_cell_26000_35000 {x y : ℝ} (hyl : 26000 ≤ y) (hy
   exact primeCounting_rung70 (by linarith)
 
 theorem primeCounting_improved_26000_27000 {x y : ℝ} (hyl : 26000 ≤ y) (hsmall : y ≤ 27000) :
-    intervalPrimeCount x y < 2*y/(Real.log y + 30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y + 48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   by_cases hx : 70 ≤ x
   ·
@@ -27036,7 +27036,7 @@ private theorem improved_log_69000000000000 : Real.log (69000000000000 : ℝ) �
   exact h
 
 private theorem improved_cell_0 {x y : ℝ} (hl : 27000 ≤ y) (hu : y ≤ 34966) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 27000) (u := 34966)
     (a := rungSlope 1582507815766) (b := rungError 1582507815766 17165015631552 19)
@@ -27047,7 +27047,7 @@ private theorem improved_cell_0 {x y : ℝ} (hl : 27000 ≤ y) (hu : y ≤ 34966
   exact primeCounting_rung70 (by linarith)
 
 private theorem improved_cell_1 {x y : ℝ} (hl : 34966 ≤ y) (hu : y ≤ 66765) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 34966) (u := 66765)
     (a := rungSlope 1635698053710) (b := rungError 1635698053710 21271396107447 23)
@@ -27058,7 +27058,7 @@ private theorem improved_cell_1 {x y : ℝ} (hl : 34966 ≤ y) (hu : y ≤ 66765
   exact primeCounting_rung85 (by linarith)
 
 private theorem improved_cell_2 {x y : ℝ} (hl : 66765 ≤ y) (hu : y ≤ 132253) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 66765) (u := 132253)
     (a := rungSlope 1704904071258) (b := rungError 1704904071258 28409808142553 30)
@@ -27069,7 +27069,7 @@ private theorem improved_cell_2 {x y : ℝ} (hl : 66765 ≤ y) (hu : y ≤ 13225
   exact primeCounting_rung120 (by linarith)
 
 private theorem improved_cell_3 {x y : ℝ} (hl : 132253 ≤ y) (hu : y ≤ 254910) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 132253) (u := 254910)
     (a := rungSlope 1781310107417) (b := rungError 1781310107417 39945953548220 40)
@@ -27080,7 +27080,7 @@ private theorem improved_cell_3 {x y : ℝ} (hl : 132253 ≤ y) (hu : y ≤ 2549
   exact primeCounting_rung175 (by linarith)
 
 private theorem improved_cell_4 {x y : ℝ} (hl : 254910 ≤ y) (hu : y ≤ 380657) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 254910) (u := 380657)
     (a := rungSlope 1829675137909) (b := rungError 1829675137909 49702405831439 47)
@@ -27091,7 +27091,7 @@ private theorem improved_cell_4 {x y : ℝ} (hl : 254910 ≤ y) (hu : y ≤ 3806
   exact primeCounting_rung220 (by linarith)
 
 private theorem improved_cell_5 {x y : ℝ} (hl : 380657 ≤ y) (hu : y ≤ 743830) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 380657) (u := 743830)
     (a := rungSlope 1907163839224) (b := rungError 1907163839224 70011655119617 62)
@@ -27102,7 +27102,7 @@ private theorem improved_cell_5 {x y : ℝ} (hl : 380657 ≤ y) (hu : y ≤ 7438
   exact primeCounting_extendedRung300 (by linarith)
 
 private theorem improved_cell_6 {x y : ℝ} (hl : 743830 ≤ y) (hu : y ≤ 1255755) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 743830) (u := 1255755)
     (a := rungSlope 1969412111987) (b := rungError 1969412111987 92396750510767 78)
@@ -27113,7 +27113,7 @@ private theorem improved_cell_6 {x y : ℝ} (hl : 743830 ≤ y) (hu : y ≤ 1255
   exact primeCounting_extendedRung400 (by linarith)
 
 private theorem improved_cell_7 {x y : ℝ} (hl : 1255755 ≤ y) (hu : y ≤ 2344451) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 1255755) (u := 2344451)
     (a := rungSlope 2042762282087) (b := rungError 2042762282087 127850139973085 101)
@@ -27124,7 +27124,7 @@ private theorem improved_cell_7 {x y : ℝ} (hl : 1255755 ≤ y) (hu : y ≤ 234
   exact primeCounting_extendedRung550 (by linarith)
 
 private theorem improved_cell_8 {x y : ℝ} (hl : 2344451 ≤ y) (hu : y ≤ 3346316) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 2344451) (u := 3346316)
     (a := rungSlope 2084121943552) (b := rungError 2084121943552 153397137302799 118)
@@ -27135,7 +27135,7 @@ private theorem improved_cell_8 {x y : ℝ} (hl : 2344451 ≤ y) (hu : y ≤ 334
   exact primeCounting_largeRung650 (by linarith)
 
 private theorem improved_cell_9 {x y : ℝ} (hl : 3346316 ≤ y) (hu : y ≤ 4450077) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 3346316) (u := 4450077)
     (a := rungSlope 2116770257566) (b := rungError 2116770257566 176990431064895 132)
@@ -27146,7 +27146,7 @@ private theorem improved_cell_9 {x y : ℝ} (hl : 3346316 ≤ y) (hu : y ≤ 445
   exact primeCounting_extendedRung750 (by linarith)
 
 private theorem improved_cell_10 {x y : ℝ} (hl : 4450077 ≤ y) (hu : y ≤ 7938592) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 4450077) (u := 7938592)
     (a := rungSlope 2182371653936) (b := rungError 2182371653936 235656997370164 168)
@@ -27157,7 +27157,7 @@ private theorem improved_cell_10 {x y : ℝ} (hl : 4450077 ≤ y) (hu : y ≤ 79
   exact primeCounting_extendedRung1000 (by linarith)
 
 private theorem improved_cell_11 {x y : ℝ} (hl : 7938592 ≤ y) (hu : y ≤ 11639423) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 7938592) (u := 11639423)
     (a := rungSlope 2225818784838) (b := rungError 2225818784838 284867710861700 196)
@@ -27168,7 +27168,7 @@ private theorem improved_cell_11 {x y : ℝ} (hl : 7938592 ≤ y) (hu : y ≤ 11
   exact primeCounting_extendedRung1200 (by linarith)
 
 private theorem improved_cell_12 {x y : ℝ} (hl : 11639423 ≤ y) (hu : y ≤ 15923401) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 11639423) (u := 15923401)
     (a := rungSlope 2260901289535) (b := rungError 2260901289535 331743970514421 222)
@@ -27179,7 +27179,7 @@ private theorem improved_cell_12 {x y : ℝ} (hl : 11639423 ≤ y) (hu : y ≤ 1
   exact primeCounting_extendedRung1400 (by linarith)
 
 private theorem improved_cell_13 {x y : ℝ} (hl : 15923401 ≤ y) (hu : y ≤ 23757625) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 15923401) (u := 23757625)
     (a := rungSlope 2305455458196) (b := rungError 2305455458196 402355372306156 266)
@@ -27190,7 +27190,7 @@ private theorem improved_cell_13 {x y : ℝ} (hl : 15923401 ≤ y) (hu : y ≤ 2
   exact primeCounting_extendedRung1700 (by linarith)
 
 private theorem improved_cell_14 {x y : ℝ} (hl : 23757625 ≤ y) (hu : y ≤ 33011965) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 23757625) (u := 33011965)
     (a := rungSlope 2342924201691) (b := rungError 2342924201691 473884390432543 303)
@@ -27201,7 +27201,7 @@ private theorem improved_cell_14 {x y : ℝ} (hl : 23757625 ≤ y) (hu : y ≤ 3
   exact primeCounting_extendedRung2000 (by linarith)
 
 private theorem improved_cell_15 {x y : ℝ} (hl : 33011965 ≤ y) (hu : y ≤ 47338012) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 33011965) (u := 47338012)
     (a := rungSlope 2383575350106) (b := rungError 2383575350106 565543237309858 357)
@@ -27212,7 +27212,7 @@ private theorem improved_cell_15 {x y : ℝ} (hl : 33011965 ≤ y) (hu : y ≤ 4
   exact primeCounting_extendedRung2400 (by linarith)
 
 private theorem improved_cell_16 {x y : ℝ} (hl : 47338012 ≤ y) (hu : y ≤ 64701615) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 47338012) (u := 64701615)
     (a := rungSlope 2419463010432) (b := rungError 2419463010432 661791223332841 407)
@@ -27223,7 +27223,7 @@ private theorem improved_cell_16 {x y : ℝ} (hl : 47338012 ≤ y) (hu : y ≤ 6
   exact primeCounting_extendedRung2800 (by linarith)
 
 private theorem improved_cell_17 {x y : ℝ} (hl : 64701615 ≤ y) (hu : y ≤ 101165410) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 64701615) (u := 101165410)
     (a := rungSlope 2470408130091) (b := rungError 2470408130091 826672023923565 489)
@@ -27234,7 +27234,7 @@ private theorem improved_cell_17 {x y : ℝ} (hl : 64701615 ≤ y) (hu : y ≤ 1
   exact primeCounting_extendedRung3500 (by linarith)
 
 private theorem improved_cell_18 {x y : ℝ} (hl : 101165410 ≤ y) (hu : y ≤ 185865252) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 101165410) (u := 185865252)
     (a := rungSlope 2539815722779) (b := rungError 2539815722779 1119428459014164 639)
@@ -27245,7 +27245,7 @@ private theorem improved_cell_18 {x y : ℝ} (hl : 101165410 ≤ y) (hu : y ≤ 
   exact primeCounting_extendedRung4750 (by linarith)
 
 private theorem improved_cell_19 {x y : ℝ} (hl : 185865252 ≤ y) (hu : y ≤ 257394401) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 185865252) (u := 257394401)
     (a := rungSlope 2577152985886) (b := rungError 2577152985886 1318105899265503 738)
@@ -27256,7 +27256,7 @@ private theorem improved_cell_19 {x y : ℝ} (hl : 185865252 ≤ y) (hu : y ≤ 
   exact primeCounting_extendedRung5600 (by linarith)
 
 private theorem improved_cell_20 {x y : ℝ} (hl : 257394401 ≤ y) (hu : y ≤ 400649391) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 257394401) (u := 400649391)
     (a := rungSlope 2627957317897) (b := rungError 2627957317897 1646400579542740 900)
@@ -27267,7 +27267,7 @@ private theorem improved_cell_20 {x y : ℝ} (hl : 257394401 ≤ y) (hu : y ≤ 
   exact primeCounting_extendedRung7000 (by linarith)
 
 private theorem improved_cell_21 {x y : ℝ} (hl : 400649391 ≤ y) (hu : y ≤ 523587357) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 400649391) (u := 523587357)
     (a := rungSlope 2658838281527) (b := rungError 2658838281527 1885157119280621 1007)
@@ -27278,7 +27278,7 @@ private theorem improved_cell_21 {x y : ℝ} (hl : 400649391 ≤ y) (hu : y ≤ 
   exact primeCounting_extendedRung8000 (by linarith)
 
 private theorem improved_cell_22 {x y : ℝ} (hl : 523587357 ≤ y) (hu : y ≤ 817396684) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 523587357) (u := 817396684)
     (a := rungSlope 2709906710174) (b := rungError 2709906710174 2357101994976715 1229)
@@ -27289,7 +27289,7 @@ private theorem improved_cell_22 {x y : ℝ} (hl : 523587357 ≤ y) (hu : y ≤ 
   exact primeCounting_extendedRung10000 (by linarith)
 
 private theorem improved_cell_23 {x y : ℝ} (hl : 817396684 ≤ y) (hu : y ≤ 1172477924) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 817396684) (u := 1172477924)
     (a := rungSlope 2751379693374) (b := rungError 2751379693374 2826518457577005 1438)
@@ -27300,7 +27300,7 @@ private theorem improved_cell_23 {x y : ℝ} (hl : 817396684 ≤ y) (hu : y ≤ 
   exact primeCounting_largeRung12000 (by linarith)
 
 private theorem improved_cell_24 {x y : ℝ} (hl : 1172477924 ≤ y) (hu : y ≤ 1831946061) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 1172477924) (u := 1831946061)
     (a := rungSlope 2802672531182) (b := rungError 2802672531182 3538268177301032 1754)
@@ -27311,7 +27311,7 @@ private theorem improved_cell_24 {x y : ℝ} (hl : 1172477924 ≤ y) (hu : y ≤
   exact primeCounting_largeRung15000 (by linarith)
 
 private theorem improved_cell_25 {x y : ℝ} (hl : 1831946061 ≤ y) (hu : y ≤ 2633221790) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 1831946061) (u := 2633221790)
     (a := rungSlope 2844194354302) (b := rungError 2844194354302 4242580225665879 2064)
@@ -27322,7 +27322,7 @@ private theorem improved_cell_25 {x y : ℝ} (hl : 1831946061 ≤ y) (hu : y ≤
   exact primeCounting_largeRung18000 (by linarith)
 
 private theorem improved_cell_26 {x y : ℝ} (hl : 2633221790 ≤ y) (hu : y ≤ 3927655031) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 2633221790) (u := 3927655031)
     (a := rungSlope 2890098122785) (b := rungError 2890098122785 5186636097213948 2464)
@@ -27333,7 +27333,7 @@ private theorem improved_cell_26 {x y : ℝ} (hl : 2633221790 ≤ y) (hu : y ≤
   exact primeCounting_largeRung22000 (by linarith)
 
 private theorem improved_cell_27 {x y : ℝ} (hl : 3927655031 ≤ y) (hu : y ≤ 6353921621) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 3927655031) (u := 6353921621)
     (a := rungSlope 2945259364257) (b := rungError 2945259364257 6602330338212901 3055)
@@ -27344,7 +27344,7 @@ private theorem improved_cell_27 {x y : ℝ} (hl : 3927655031 ≤ y) (hu : y ≤
   exact primeCounting_largeRung28000 (by linarith)
 
 private theorem improved_cell_28 {x y : ℝ} (hl : 6353921621 ≤ y) (hu : y ≤ 9912129573) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 6353921621) (u := 9912129573)
     (a := rungSlope 2996259417135) (b := rungError 2996259417135 8252905643366558 3732)
@@ -27355,7 +27355,7 @@ private theorem improved_cell_28 {x y : ℝ} (hl : 6353921621 ≤ y) (hu : y ≤
   exact primeCounting_largeRung35000 (by linarith)
 
 private theorem improved_cell_29 {x y : ℝ} (hl : 9912129573 ≤ y) (hu : y ≤ 16357201440) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 9912129573) (u := 16357201440)
     (a := rungSlope 3053672115607) (b := rungError 3053672115607 10609157122258415 4675)
@@ -27366,7 +27366,7 @@ private theorem improved_cell_29 {x y : ℝ} (hl : 9912129573 ≤ y) (hu : y ≤
   exact primeCounting_largeRung45000 (by linarith)
 
 private theorem improved_cell_30 {x y : ℝ} (hl : 16357201440 ≤ y) (hu : y ≤ 25306653201) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 16357201440) (u := 25306653201)
     (a := rungSlope 3103660817095) (b := rungError 3103660817095 13201810788919756 5683)
@@ -27377,7 +27377,7 @@ private theorem improved_cell_30 {x y : ℝ} (hl : 16357201440 ≤ y) (hu : y �
   exact primeCounting_largeRung56000 (by linarith)
 
 private theorem improved_cell_31 {x y : ℝ} (hl : 25306653201 ≤ y) (hu : y ≤ 39469635739) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 25306653201) (u := 39469635739)
     (a := rungSlope 3154585756780) (b := rungError 3154585756780 16495819728163060 6935)
@@ -27388,7 +27388,7 @@ private theorem improved_cell_31 {x y : ℝ} (hl : 25306653201 ≤ y) (hu : y �
   exact primeCounting_largeRung70000 (by linarith)
 
 private theorem improved_cell_32 {x y : ℝ} (hl : 39469635739 ≤ y) (hu : y ≤ 58144567568) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 39469635739) (u := 58144567568)
     (a := rungSlope 3198999968057) (b := rungError 3198999968057 20033838800977866 8277)
@@ -27399,7 +27399,7 @@ private theorem improved_cell_32 {x y : ℝ} (hl : 39469635739 ≤ y) (hu : y �
   exact primeCounting_largeRung85000 (by linarith)
 
 private theorem improved_cell_33 {x y : ℝ} (hl : 58144567568 ≤ y) (hu : y ≤ 80415142174) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 58144567568) (u := 80415142174)
     (a := rungSlope 3236160029197) (b := rungError 3236160029197 23570127642516725 9592)
@@ -27410,7 +27410,7 @@ private theorem improved_cell_33 {x y : ℝ} (hl : 58144567568 ≤ y) (hu : y �
   exact primeCounting_largeRung100000 (by linarith)
 
 private theorem improved_cell_34 {x y : ℝ} (hl : 80415142174 ≤ y) (hu : y ≤ 125505609358) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 80415142174) (u := 125505609358)
     (a := rungSlope 3287172191683) (b := rungError 3287172191683 29463054139238225 11734)
@@ -27421,7 +27421,7 @@ private theorem improved_cell_34 {x y : ℝ} (hl : 80415142174 ≤ y) (hu : y �
   exact primeCounting_completeRung125000 (by linarith)
 
 private theorem improved_cell_35 {x y : ℝ} (hl : 125505609358 ≤ y) (hu : y ≤ 205284289730) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 125505609358) (u := 205284289730)
     (a := rungSlope 3343578929198) (b := rungError 3343578929198 37710001820198689 14683)
@@ -27432,7 +27432,7 @@ private theorem improved_cell_35 {x y : ℝ} (hl : 125505609358 ≤ y) (hu : y �
   exact primeCounting_completeRung160000 (by linarith)
 
 private theorem improved_cell_36 {x y : ℝ} (hl : 205284289730 ≤ y) (hu : y ≤ 320383697031) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 205284289730) (u := 320383697031)
     (a := rungSlope 3394591581517) (b := rungError 3394591581517 47138810518844820 17984)
@@ -27443,7 +27443,7 @@ private theorem improved_cell_36 {x y : ℝ} (hl : 205284289730 ≤ y) (hu : y �
   exact primeCounting_completeRung200000 (by linarith)
 
 private theorem improved_cell_37 {x y : ℝ} (hl : 320383697031 ≤ y) (hu : y ≤ 499865559636) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 320383697031) (u := 499865559636)
     (a := rungSlope 3445581428172) (b := rungError 3445581428172 58920434335208796 22044)
@@ -27454,7 +27454,7 @@ private theorem improved_cell_37 {x y : ℝ} (hl : 320383697031 ≤ y) (hu : y �
   exact primeCounting_completeRung250000 (by linarith)
 
 private theorem improved_cell_38 {x y : ℝ} (hl : 499865559636 ≤ y) (hu : y ≤ 817979583263) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 499865559636) (u := 817979583263)
     (a := rungSlope 3502018334595) (b := rungError 3502018334595 75421362295146611 27608)
@@ -27465,7 +27465,7 @@ private theorem improved_cell_38 {x y : ℝ} (hl : 499865559636 ≤ y) (hu : y �
   exact primeCounting_completeRung320000 (by linarith)
 
 private theorem improved_cell_39 {x y : ℝ} (hl : 817979583263 ≤ y) (hu : y ≤ 1276401854074) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 817979583263) (u := 1276401854074)
     (a := rungSlope 3553017156681) (b := rungError 3553017156681 94275195304706976 33860)
@@ -27476,7 +27476,7 @@ private theorem improved_cell_39 {x y : ℝ} (hl : 817979583263 ≤ y) (hu : y �
   exact primeCounting_completeRung400000 (by linarith)
 
 private theorem improved_cell_40 {x y : ℝ} (hl : 1276401854074 ≤ y) (hu : y ≤ 1992069966297) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 1276401854074) (u := 1992069966297)
     (a := rungSlope 3604028085366) (b := rungError 3604028085366 117847643627816402 41538)
@@ -27487,7 +27487,7 @@ private theorem improved_cell_40 {x y : ℝ} (hl : 1276401854074 ≤ y) (hu : y 
   exact primeCounting_completeRung500000 (by linarith)
 
 private theorem improved_cell_41 {x y : ℝ} (hl : 1992069966297 ≤ y) (hu : y ≤ 3361983558211) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 1992069966297) (u := 3361983558211)
     (a := rungSlope 3664000132872) (b := rungError 3664000132872 153204196752095130 52831)
@@ -27498,7 +27498,7 @@ private theorem improved_cell_41 {x y : ℝ} (hl : 1992069966297 ≤ y) (hu : y 
   exact primeCounting_completeRung650000 (by linarith)
 
 private theorem improved_cell_42 {x y : ℝ} (hl : 3361983558211 ≤ y) (hu : y ≤ 5086761365253) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 3361983558211) (u := 5086761365253)
     (a := rungSlope 3711448057584) (b := rungError 3711448057584 188548135105974616 63951)
@@ -27509,7 +27509,7 @@ private theorem improved_cell_42 {x y : ℝ} (hl : 3361983558211 ≤ y) (hu : y 
   exact primeCounting_completeRung800000 (by linarith)
 
 private theorem improved_cell_43 {x y : ℝ} (hl : 5086761365253 ≤ y) (hu : y ≤ 7939263155278) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 5086761365253) (u := 7939263155278)
     (a := rungSlope 3762454008985) (b := rungError 3762454008985 235686327230982713 78498)
@@ -27520,7 +27520,7 @@ private theorem improved_cell_43 {x y : ℝ} (hl : 5086761365253 ≤ y) (hu : y 
   exact primeCounting_completeRung1000000 (by linarith)
 
 private theorem improved_cell_44 {x y : ℝ} (hl : 7939263155278 ≤ y) (hu : y ≤ 12390400912205) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 7939263155278) (u := 12390400912205)
     (a := rungSlope 3813454118078) (b := rungError 3813454118078 294603834569560242 96469)
@@ -27531,7 +27531,7 @@ private theorem improved_cell_44 {x y : ℝ} (hl : 7939263155278 ≤ y) (hu : y 
   exact primeCounting_completeRung1250000 (by linarith)
 
 private theorem improved_cell_45 {x y : ℝ} (hl : 12390400912205 ≤ y) (hu : y ≤ 20277033845525) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 12390400912205) (u := 20277033845525)
     (a := rungSlope 3869886486577) (b := rungError 3869886486577 377104752111177593 121127)
@@ -27542,7 +27542,7 @@ private theorem improved_cell_45 {x y : ℝ} (hl : 12390400912205 ≤ y) (hu : y
   exact primeCounting_completeRung1600000 (by linarith)
 
 private theorem improved_cell_46 {x y : ℝ} (hl : 20277033845525 ≤ y) (hu : y ≤ 31648769473621) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 20277033845525) (u := 31648769473621)
     (a := rungSlope 3920890840407) (b := rungError 3920890840407 471381005744894307 148933)
@@ -27553,7 +27553,7 @@ private theorem improved_cell_46 {x y : ℝ} (hl : 20277033845525 ≤ y) (hu : y
   exact primeCounting_completeRung2000000 (by linarith)
 
 private theorem improved_cell_47 {x y : ℝ} (hl : 31648769473621 ≤ y) (hu : y ≤ 49397166468942) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 31648769473621) (u := 49397166468942)
     (a := rungSlope 3971890462284) (b := rungError 3971890462284 589213615727985603 183072)
@@ -27564,7 +27564,7 @@ private theorem improved_cell_47 {x y : ℝ} (hl : 31648769473621 ≤ y) (hu : y
   exact primeCounting_completeRung2500000 (by linarith)
 
 private theorem improved_cell_48 {x y : ℝ} (hl : 49397166468942 ≤ y) (hu : y ≤ 69000000000000) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
   apply log_concave_envelope_cell (l := 49397166468942) (u := 69000000000000)
     (a := rungSlope 4013565998640) (b := rungError 4013565998640 707063865562436789 216816)
@@ -27575,7 +27575,7 @@ private theorem improved_cell_48 {x y : ℝ} (hl : 49397166468942 ≤ y) (hu : y
   exact primeCounting_completeRung3000000 (by linarith)
 
 theorem improved_finite {x y : ℝ} (hl : 27000 ≤ y) (hu : y ≤ 69000000000000) :
-    intervalPrimeCount x y < 2*y/(Real.log y+30337 / 12500) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+48539201 / 20000000) := by
   by_cases h0 : y ≤ 34966
   · exact improved_cell_0 (by linarith only [hl]) h0
   by_cases h1 : y ≤ 66765
@@ -27694,7 +27694,7 @@ private theorem improved_log_fourth_root {y : ℝ} (hy : 53144100000000 ≤ y) :
 
 theorem improved_origin_error_absorbed {y W C D : ℝ}
     (hy : 53144100000000 ≤ y) (hW : W ≤ Real.sqrt y/(5/2))
-    (hD : 0 < D) (hgap : D+1/25000 ≤ C) (hC : C ≤ 3) :
+    (hD : 0 < D) (hgap : D+399/10000000 ≤ C) (hC : C ≤ 3) :
     2*y/(Real.log y+C)+W < 2*y/(Real.log y+D) := by
   have hy0 : 0 ≤ y := by linarith
   have hl : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
@@ -27715,8 +27715,8 @@ theorem improved_origin_error_absorbed {y W C D : ℝ}
   have he : W*((Real.log y+D)*(Real.log y+C)) ≤ y/13690 := by
     have h := mul_le_mul hW hprod hprod0.le (by positivity : 0 ≤ Real.sqrt y/(5/2))
     nlinarith
-  have hmargin : y/12500 ≤ 2*y*(C-D) := by
-    nlinarith [mul_nonneg hy0 (show 0 ≤ C-D-1/25000 by linarith)]
+  have hmargin : (399/5000000)*y ≤ 2*y*(C-D) := by
+    nlinarith [mul_nonneg hy0 (show 0 ≤ C-D-399/10000000 by linarith)]
   have hsmall : W < (2*y*(C-D))/((Real.log y+D)*(Real.log y+C)) := by
     apply (lt_div_iff₀ hprod0).mpr
     linarith
@@ -27727,7 +27727,7 @@ theorem improved_origin_error_absorbed {y W C D : ℝ}
 
 private theorem improved_window_all_origins {K x y C D : ℝ}
     (hK : 25/4 ≤ K) (hy : 53144100000000 ≤ y) (hD : 0 < D)
-    (hgap : D+1/25000 ≤ C) (hC : C ≤ 3)
+    (hgap : D+399/10000000 ≤ C) (hC : C ≤ 3)
     (hf : ∀ t : ℝ, analyticWindowLevel K y ≤ t →
       intervalPrimeCount t y ≤ 2*y/(Real.log y+C)) :
     intervalPrimeCount x y < 2*y/(Real.log y+D) := by
@@ -27742,26 +27742,22 @@ private theorem improved_window_all_origins {K x y C D : ℝ}
     nlinarith
 
 private theorem improved_late_log_fourth_root {y : ℝ} (hy : 100000000000000000000 ≤ y) :
-    Real.log y+3 ≤ Real.sqrt (Real.sqrt y)/1900 := by
+    Real.log y+3 ≤ Real.sqrt (Real.sqrt y)/2030 := by
   have hy0 : 0 ≤ y := by linarith
   have hs : (10000000000 : ℝ) ≤ Real.sqrt y := Real.le_sqrt_of_sq_le (by norm_num; linarith)
   have hr : (100000 : ℝ) ≤ Real.sqrt (Real.sqrt y) := Real.le_sqrt_of_sq_le (by norm_num; linarith)
   have hrpos : 0 < Real.sqrt (Real.sqrt y) := by linarith
   have hlog := Real.log_le_sub_one_of_pos (show 0 < Real.sqrt (Real.sqrt y)/100000 by positivity)
-  have h131072 : Real.log (131072 : ℝ)=17*Real.log 2 := by
-    have h := Real.log_pow (2 : ℝ) 17
-    norm_num at h
-    exact h
-  have h100000 := Real.log_le_log (by norm_num : (0 : ℝ) < 100000) (by norm_num : (100000 : ℝ) ≤ 131072)
-  rw [h131072] at h100000
+  have h100000 := logNatUpper_certificate (n := 100000) (k := 16) (N := 12)
+    (R := 11513/1000) (by norm_num) (by decide +kernel)
+  norm_num at h100000
   rw [Real.log_div hrpos.ne' (by norm_num), Real.log_sqrt (Real.sqrt_nonneg y),
     Real.log_sqrt hy0] at hlog
-  have ht := log_two_upper
   linarith
 
 theorem improved_late_origin_error_absorbed {y W C D : ℝ}
     (hy : 100000000000000000000 ≤ y) (hW : W ≤ Real.sqrt y/(5/2))
-    (hD : 0 < D) (hgap : D+1/10000000 ≤ C) (hC : C ≤ 3) :
+    (hD : 0 < D) (hgap : D+1/20000000 ≤ C) (hC : C ≤ 3) :
     2*y/(Real.log y+C)+W < 2*y/(Real.log y+D) := by
   have hy0 : 0 ≤ y := by linarith
   have hl : 0 ≤ Real.log y := Real.log_nonneg (by linarith)
@@ -27769,21 +27765,21 @@ theorem improved_late_origin_error_absorbed {y W C D : ℝ}
   have hc : 0 < Real.log y+C := by linarith
   have hprod0 := mul_pos hd hc
   have hr := improved_late_log_fourth_root hy
-  have hprod : (Real.log y+D)*(Real.log y+C) ≤ Real.sqrt y/3610000 := by
+  have hprod : (Real.log y+D)*(Real.log y+C) ≤ Real.sqrt y/4120900 := by
     have hs := Real.sq_sqrt (Real.sqrt_nonneg y)
     have hr0 := Real.sqrt_nonneg (Real.sqrt y)
     have hp : (Real.log y+D)*(Real.log y+C) ≤ (Real.log y+3)^2 := by
       have h1 := mul_le_mul (show Real.log y+D ≤ Real.log y+3 by linarith)
         (show Real.log y+C ≤ Real.log y+3 by linarith) hc.le (by linarith : 0 ≤ Real.log y+3)
       nlinarith
-    have hsq : (Real.log y+3)^2 ≤ Real.sqrt y/3610000 := by nlinarith
+    have hsq : (Real.log y+3)^2 ≤ Real.sqrt y/4120900 := by nlinarith
     exact hp.trans hsq
   have hs := Real.sq_sqrt hy0
-  have he : W*((Real.log y+D)*(Real.log y+C)) ≤ y/9025000 := by
+  have he : W*((Real.log y+D)*(Real.log y+C)) ≤ y/10302250 := by
     have h := mul_le_mul hW hprod hprod0.le (by positivity : 0 ≤ Real.sqrt y/(5/2))
     nlinarith
-  have hmargin : y/5000000 ≤ 2*y*(C-D) := by
-    nlinarith [mul_nonneg hy0 (show 0 ≤ C-D-1/10000000 by linarith)]
+  have hmargin : y/10000000 ≤ 2*y*(C-D) := by
+    nlinarith [mul_nonneg hy0 (show 0 ≤ C-D-1/20000000 by linarith)]
   have hsmall : W < (2*y*(C-D))/((Real.log y+D)*(Real.log y+C)) := by
     apply (lt_div_iff₀ hprod0).mpr
     linarith
@@ -27794,7 +27790,7 @@ theorem improved_late_origin_error_absorbed {y W C D : ℝ}
 
 private theorem improved_late_window_all_origins {K x y C D : ℝ}
     (hK : 25/4 ≤ K) (hy : 100000000000000000000 ≤ y) (hD : 0 < D)
-    (hgap : D+1/10000000 ≤ C) (hC : C ≤ 3)
+    (hgap : D+1/20000000 ≤ C) (hC : C ≤ 3)
     (hf : ∀ t : ℝ, analyticWindowLevel K y ≤ t →
       intervalPrimeCount t y ≤ 2*y/(Real.log y+C)) :
     intervalPrimeCount x y < 2*y/(Real.log y+D) := by
@@ -27883,7 +27879,7 @@ private theorem improved_far_0 {W x y : ℝ} (hW : 3260000 ≤ W) (hW' : W ≤ 5
   linarith only [improved_logK_0]
 
 private theorem improved_window_0 {x y : ℝ} (hl : 69000000000000 ≤ y) (hu : y ≤ 206708506081872) :
-    intervalPrimeCount x y < 2*y/(Real.log y+(30337 / 12500 : ℝ)) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+(48539201 / 20000000 : ℝ)) := by
   have hwlo : 3260000 ≤ analyticWindowLevel (6476458001811 / 1000000000000) y := by
     unfold analyticWindowLevel
     apply Real.le_sqrt_of_sq_le
@@ -27943,7 +27939,7 @@ private theorem improved_far_1 {W x y : ℝ} (hW : 5649504 ≤ W) (hW' : W ≤ 2
   linarith only [improved_logK_1]
 
 private theorem improved_window_1 {x y : ℝ} (hl : 206708506081872 ≤ y) (hu : y ≤ 26045166144777406126) :
-    intervalPrimeCount x y < 2*y/(Real.log y+(30337 / 12500 : ℝ)) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+(48539201 / 20000000 : ℝ)) := by
   have hwlo : 5649504 ≤ analyticWindowLevel (6467742175321 / 1000000000000) y := by
     unfold analyticWindowLevel
     apply Real.le_sqrt_of_sq_le
@@ -28003,7 +27999,7 @@ private theorem improved_far_2 {W x y : ℝ} (hW : 2006722020 ≤ W) (hW' : W �
   linarith only [improved_logK_2]
 
 private theorem improved_window_2 {x y : ℝ} (hl : 26045166144777406126 ≤ y) (hu : y ≤ 25940242987143276121356160) :
-    intervalPrimeCount x y < 2*y/(Real.log y+(30337 / 12500 : ℝ)) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+(48539201 / 20000000 : ℝ)) := by
   have hwlo : 2006722020 ≤ analyticWindowLevel (6441686831277 / 1000000000000) y := by
     unfold analyticWindowLevel
     apply Real.le_sqrt_of_sq_le
@@ -28063,7 +28059,7 @@ private theorem improved_far_3 {W x y : ℝ} (hW : 2006722019999 ≤ W) (hW' : W
   linarith only [improved_logK_3]
 
 private theorem improved_window_3 {x y : ℝ} (hl : 25940242987143276121356160 ≤ y) (hu : y ≤ 25934558000696688342446402250380) :
-    intervalPrimeCount x y < 2*y/(Real.log y+(30337 / 12500 : ℝ)) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+(48539201 / 20000000 : ℝ)) := by
   have hwlo : 2006722019999 ≤ analyticWindowLevel (644027509037 / 100000000000) y := by
     unfold analyticWindowLevel
     apply Real.le_sqrt_of_sq_le
@@ -28113,7 +28109,7 @@ private theorem improved_far_4 {W x y : ℝ} (hW : 2006722019998999 ≤ W)
   linarith only [improved_logK_4]
 
 private theorem improved_window_4 {x y : ℝ} (hl : 25934558000696688342446402250380 ≤ y) :
-    intervalPrimeCount x y < 2*y/(Real.log y+(30337 / 12500 : ℝ)) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+(48539201 / 20000000 : ℝ)) := by
   have hwlo : 2006722019998999 ≤ analyticWindowLevel (322011522509 / 50000000000) y := by
     unfold analyticWindowLevel
     apply Real.le_sqrt_of_sq_le
@@ -28125,7 +28121,7 @@ private theorem improved_window_4 {x y : ℝ} (hl : 2593455800069668834244640225
   exact improved_far_4 hwlo ht (analyticWindowLevel_relation (by norm_num) (by linarith))
 
 theorem improved_analytic {x y : ℝ} (hl : 69000000000000 ≤ y) :
-    intervalPrimeCount x y < 2*y/(Real.log y+(30337 / 12500 : ℝ)) := by
+    intervalPrimeCount x y < 2*y/(Real.log y+(48539201 / 20000000 : ℝ)) := by
   by_cases h0 : y ≤ 206708506081872
   · exact improved_window_0 (by linarith only [hl]) h0
   by_cases h1 : y ≤ 26045166144777406126
@@ -28147,9 +28143,9 @@ def HasAllIntervalBTShift (C : ℚ) : Prop :=
     ((Nat.primeCounting ⌊x + y⌋₊ : ℝ) - (Nat.primeCounting ⌊x⌋₊ : ℝ)) <
       2 * y / (Real.log y + (C : ℝ))
 
-theorem target_bound : HasAllIntervalBTShift (30337 / 12500) := by
+theorem target_bound : HasAllIntervalBTShift (48539201 / 20000000) := by
   intro x y hx hy
-  have h : BrunTitchmarsh.intervalPrimeCount x y < 2 * y / (Real.log y + 30337 / 12500) := by
+  have h : BrunTitchmarsh.intervalPrimeCount x y < 2 * y / (Real.log y + 48539201 / 20000000) := by
     by_cases h₀ : y ≤ 26000
     · exact BrunTitchmarsh.primeCounting_24225_to_26000 hx hy h₀
     by_cases h₁ : y ≤ 27000
@@ -28158,14 +28154,14 @@ theorem target_bound : HasAllIntervalBTShift (30337 / 12500) := by
     · exact BrunTitchmarsh.improved_finite (by linarith) h₂
     · exact BrunTitchmarsh.improved_analytic (by linarith)
   have hm := Nat.monotone_primeCounting (Nat.floor_mono (show x ≤ x + y by linarith))
-  have hshift : ((30337 / 12500 : ℚ) : ℝ) = (30337 / 12500 : ℝ) := by norm_num
+  have hshift : ((48539201 / 20000000 : ℚ) : ℝ) = (48539201 / 20000000 : ℝ) := by norm_num
   rw [hshift]
   simpa only [BrunTitchmarsh.intervalPrimeCount, Nat.cast_sub hm] using h
 
 end SharpBounds.BTShiftY50
 
 theorem SharpBounds.target_bound :
-    SharpBounds.BTShiftY50.HasAllIntervalBTShift (30337 / 12500) :=
+    SharpBounds.BTShiftY50.HasAllIntervalBTShift (48539201 / 20000000) :=
   SharpBounds.BTShiftY50.target_bound
 
 set_option pp.fullNames true in

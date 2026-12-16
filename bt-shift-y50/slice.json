@@ -1,17 +1,17 @@
 {
   "slug": "bt-shift-y50",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "30337/12500",
-  "value_display": "2.42696",
-  "notes": "Lean v4.36.0, --trust=0, standard axioms only. Builds on record 28682 and the Brun–Titchmarsh formalization by Alben Weeks. Adds certified sieve levels 2400 and 4750, recomputes finite crossover certificates, and derives tighter analytic windows and origin-error estimates.",
+  "offsite_author": "ChubbyChaCha and Alben Weeks",
+  "offsite_source": "CrowdSharp record 30631 and the original Brun–Titchmarsh sieve slices",
+  "reference_url": "https://crowdsharp.org/api/records/30631",
+  "value_exact": "48539201/20000000",
+  "value_display": "2.42696005",
+  "notes": "Retained a strict rational portion of the spare margin in the late analytic windows and checked the finite and intermediate interval estimates at the higher shift.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "496f8f138eab78721b97b8da66f1979a73bbe63c4c1f07b1d1a7c5018849cb58",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "11a968d932048a7bbaa3f0d2d46259a1ed22b2f2a250bb6c17b28b07d51c90c4",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.42696
+  "value_float": 2.42696005
 }
