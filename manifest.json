@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T04:32:51Z",
-  "manifest_sha256": "c6fca7ee7c02ea00b10ca746edfe39f109c11e14b8b2cb1b59bff1d66aa1aa6c",
+  "generated_at": "2026-12-16T04:38:02Z",
+  "manifest_sha256": "1558a4c392738f137d19ac6533ef6e521afe88addd5d7e3cf7a636df968e9b46",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -113287,23 +113287,23 @@
     },
     "b22-amicable-density-pomerance-exp": {
       "rel_dir": "am/b22-amicable-density-pomerance-exp",
-      "sha256": "cfd49d3618f022f056695b9c9ff61fd81df55be9cf6da38e6c4ad60675c53069",
-      "value_exact": "1/100",
-      "value_float": 0.01,
-      "value_display": "0.01 (1/100)",
+      "sha256": "0b9e8e9a0cb544683bb49d915b2e0c620bfefd9aef73ac442752a958ff058628",
+      "value_exact": "0",
+      "value_float": 0.0,
+      "value_display": "0 (Gold)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 12296,
-      "source_kb": 537.57,
+      "line_count": 12286,
+      "source_kb": 536.44,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-13",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Attributed port of the MIT Lean formalization maintained by Paul Pollack (twonth/amicable-numbers-lean commit cf43f38), crediting ChatGPT Astra and preserving its MIT and vendor Apache notices. Uses the explicit amicable counting predicate and log-scale dominance in the pinned Lean 4.36 kernel."
+      "notes": "For each epsilon, apply the verified amicable count at log-power 1-epsilon/2 and absorb its fixed coefficient using the remaining epsilon/2. This supplies the exact locked endpoint theta=0."
     },
     "b22-amicable-min-odd-prime-factors": {
       "rel_dir": "am/b22-amicable-min-odd-prime-factors",
