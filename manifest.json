@@ -1,8 +1,8 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T02:53:07Z",
-  "manifest_sha256": "fd23bc9733b99954395452edcd9e345effb7a4b2668e9ed652f78b4c131a4bae",
-  "slice_count": 24260,
+  "generated_at": "2026-12-16T03:40:11Z",
+  "manifest_sha256": "3e48c417cd65748b7756b352e41287291d812bf106fd341d9e698769f026c1d5",
+  "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
     "abc-effective-baker-exp": {
@@ -485204,6 +485204,26 @@
       "recorded_date": "2026-12-15",
       "git_commit": "",
       "notes": "The stronger upstream large-gap scale gives every positive multiplier of the locked scale. This record uses 1000000 and retains the general positive-multiplier theorem."
+    },
+    "add-behrend-3ap-lower-const": {
+      "rel_dir": "ad/add-behrend-3ap-lower-const",
+      "sha256": "d7ac95555ddb969ec3e25067a43ee64ba40d2525824d51e4b1aede42ec157c38",
+      "value_exact": "5517733507071099/2500000000000000",
+      "value_float": 2.2070934028284395,
+      "value_display": "2.2070934028284396",
+      "versions": [
+        "v4.36.0"
+      ],
+      "toolchain": "v4.36.0",
+      "file_count": 5,
+      "lean_file_count": 2,
+      "line_count": 1952,
+      "source_kb": 108.54,
+      "has_target_lean": true,
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
+      "git_commit": "",
+      "notes": "Transferred the verified two-band construction to the exact three-term progression-free predicate. A rational Taylor certificate bounds the natural-log coefficient from above at the submitted precision."
     }
   },
   "summit_slices": {
