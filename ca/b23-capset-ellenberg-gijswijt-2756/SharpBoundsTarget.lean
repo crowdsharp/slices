@@ -18,11 +18,12 @@ import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 400000
 
+
+
 namespace SharpBounds
 
-/-- Airtight Mathlib-bound spec: Ellenberg-Gijswijt (2017) cap set bound in `𝔽₃^n`.
-    For every dimension `n ≥ 1` and every 3-AP-free subset `A ⊆ Fin n → ZMod 3`
-    (`x + y + z = 0 → x = y`), `|A| ≤ C^n` (Ellenberg-Gijswijt proved `C = 2.755105`). -/
+/-- Airtight Mathlib-bound spec for the Ellenberg–Gijswijt cap-set exponential upper base `r_3(𝔽_3^n) ≤ C^n`
+    for all sufficiently large `n`. -/
 def B23CapsetEllenbergGijswijt2756Bound (C : ℝ) : Prop :=
   ∀ (n : ℕ) (A : Finset (Fin n → ZMod 3)), 1 ≤ n →
     (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A, x + y + z = 0 → x = y) →
@@ -542,7 +543,7 @@ private lemma IsMulticoloredSumFree.card_le_pow [Finite G] (h : IsMulticoloredSu
 end ArithmeticTriangleRemovalInVectorSpaces
 end
 
-theorem target_bound : B23CapsetEllenbergGijswijt2756Bound (2755104613023633001/1000000000000000000) := by
+theorem target_bound : B23CapsetEllenbergGijswijt2756Bound (27551046130236330002212765466/10000000000000000000000000000) := by
   classical
   intro n A _ hfree
   let x (a : (A : Set (Fin n → ZMod 3))) : Fin n → ZMod 3 := a.1
@@ -563,7 +564,7 @@ theorem target_bound : B23CapsetEllenbergGijswijt2756Bound (2755104613023633001/
       calc
         _ = 3 * x a i := by ring
         _ = 0 := by rw [show (3 : ZMod 3) = 0 by decide, zero_mul]
-  let t : ℝ := 593070330817253582 / 1000000000000000000
+  let t : ℝ := 59307033081725358248132643352736 / 100000000000000000000000000000000
   have ht₀ : 0 < t := by norm_num [t]
   have ht₁ : t < 1 := by norm_num [t]
   have h := hx.card_le_pow (p := 3) ht₀ ht₁
@@ -573,7 +574,7 @@ theorem target_bound : B23CapsetEllenbergGijswijt2756Bound (2755104613023633001/
   have hcard : Fintype.card (A : Set (Fin n → ZMod 3)) = A.card := Fintype.card_coe A
   rw [hdim, hcard] at h
   have hb : t ^ (-((3 : ℝ) - 1) / 3) * (∑ j ∈ Finset.range 3, t ^ j) ≤
-      (2755104613023633001 / 1000000000000000000 : ℝ) := by
+      (27551046130236330002212765466 / 10000000000000000000000000000 : ℝ) := by
     have hsum : (∑ j ∈ Finset.range 3, t ^ j) = 1 + t + t ^ 2 := by
       simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, pow_one, zero_add]
     have hc : (t ^ (-((3 : ℝ) - 1) / 3)) ^ (3 : ℕ) = (t ^ (2 : ℕ))⁻¹ := by
