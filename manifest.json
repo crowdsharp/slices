@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T23:01:17Z",
-  "manifest_sha256": "67305e1cc6137781d8bfec193cfd33a916afd8aead867113097274d468635435",
+  "generated_at": "2026-12-16T23:03:12Z",
+  "manifest_sha256": "d3fc2aefd4a2380eda0a80db3195a60f3fd7b1d5fb3e98b08ecb1e40fc71bb53",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -116187,23 +116187,23 @@
     },
     "b23-capset-ellenberg-gijswijt-2756": {
       "rel_dir": "ca/b23-capset-ellenberg-gijswijt-2756",
-      "sha256": "567f8e4fb01efa6632c10c563d2f7d25390cd22f581cb2c4cf6276b6c7fc143a",
-      "value_exact": "2755104613023633001/1000000000000000000",
+      "sha256": "5d47a2bd9092cde4d9f8be529cb62537d03861fc93b228a58f4c670537f0df61",
+      "value_exact": "13775523065118165001106382733/5000000000000000000000000000",
       "value_float": 2.755104613023633,
-      "value_display": "2.755104613023633001",
+      "value_display": "2.7551046130236330002212765466",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 603,
-      "source_kb": 31.41,
+      "line_count": 604,
+      "source_kb": 31.31,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-15",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Tightens the exact Ellenberg–Gijswijt rational bound by choosing a parameter near the algebraic minimizer and checking the cubed coefficient inequality. The verified slice-rank and tensor-power argument is retained."
+      "notes": "Transfer the checked cap-set polynomial-method proof and the exact rational Cramer weight to the all-dimensional sibling statement."
     },
     "b23-egz-1d-exact-2n-minus-1": {
       "rel_dir": "b2/b23-egz-1d-exact-2n-minus-1",
