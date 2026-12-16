@@ -4,14 +4,14 @@
   "contributor": "albenweeks",
   "contributor_role": "solver",
   "offsite_author": "Samuel Schlesinger",
-  "offsite_source": "CSLib Frontier, Apache-2.0",
+  "offsite_source": "CSLib Frontier cap-set formalization",
   "reference_url": "https://github.com/cslib-community/cslib-frontier/blob/475f7e0432519773d2c0640a8f48506afcaa7f35/CslibFrontier/Foundations/Combinatorics/Additive/EllenbergGijswijtCapSetAndNaslundSawin.lean",
-  "value_exact": "551021/200000",
-  "value_display": "2.755105",
-  "notes": "Sharpens the literature upper bound using Cramer weight 593/1000, the Ellenberg-Gijswijt cap-set proof, and the exact sequence transfer. Uses only Mathlib tactics, trust zero, and standard axioms.",
+  "value_exact": "55102092260473/20000000000000",
+  "value_display": "2.75510461302365",
+  "notes": "Optimizes the exact rational Cramer weight to 59307033/100000000. The pure Lean slice-rank cube certificate transfers to the sharper eventual sequence threshold.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "c6b54ec901548866a7ce319f39177b94ce343aa6448d613f0e94313f276eb26b",
-  "recorded_date": "2026-12-14",
+  "proof_sha256": "a831efea4a60207508d90d9144149019c889ce1d045e52d00ce9911ade5fc8c2",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 2.755105
+  "value_float": 2.75510461302365
 }

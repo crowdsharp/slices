@@ -1279,22 +1279,22 @@ theorem card_threeAPFree_zmod3_cube_le {n : ℕ} {A : Finset (Fin n → ZMod 3)}
 
 
 
-/-- A cap-set cube bound using the rational weight 593/1000. -/
+/-- A cap-set cube bound using the rational weight 59307033/100000000. -/
 theorem card_threeAPFree_zmod3_sharp_cube_le {n : ℕ} {A : Finset (Fin n → ZMod 3)}
     (hA : ThreeAPFree (A : Set (Fin n → ZMod 3))) :
-    (593 ^ 2 * 1000 ^ 4 : ℕ) ^ n * A.card ^ 3 ≤ 27 * ((1944649 : ℕ) ^ 3) ^ n := by
+    (59307033 ^ 2 * 100000000 ^ 4 : ℕ) ^ n * A.card ^ 3 ≤ 27 * ((19448027463263089 : ℕ) ^ 3) ^ n := by
   have hle : A.card ≤ 3 * lowDegMonomialCount 3 n :=
     card_threeAPFree_le_lowDeg 3 (by decide) hA
   have hcube : A.card ^ 3 ≤ 27 * lowDegMonomialCount 3 n ^ 3 :=
     (Nat.pow_le_pow_left hle 3).trans_eq (by ring)
-  have hcram : (593 ^ 2 * 1000 ^ 4 : ℕ) ^ n * lowDegMonomialCount 3 n ^ 3 ≤
-      ((1944649 : ℕ) ^ 3) ^ n :=
-    homog_cramer_cube_le_of_eq (p := 3) (a := 593) (b := 1000)
+  have hcram : (59307033 ^ 2 * 100000000 ^ 4 : ℕ) ^ n * lowDegMonomialCount 3 n ^ 3 ≤
+      ((19448027463263089 : ℕ) ^ 3) ^ n :=
+    homog_cramer_cube_le_of_eq (p := 3) (a := 59307033) (b := 100000000)
       (by decide) (by decide) (by decide) (by decide)
   calc
-    _ ≤ (593 ^ 2 * 1000 ^ 4 : ℕ) ^ n * (27 * lowDegMonomialCount 3 n ^ 3) :=
+    _ ≤ (59307033 ^ 2 * 100000000 ^ 4 : ℕ) ^ n * (27 * lowDegMonomialCount 3 n ^ 3) :=
       Nat.mul_le_mul_left _ hcube
-    _ = 27 * ((593 ^ 2 * 1000 ^ 4 : ℕ) ^ n * lowDegMonomialCount 3 n ^ 3) := by ring
+    _ = 27 * ((59307033 ^ 2 * 100000000 ^ 4 : ℕ) ^ n * lowDegMonomialCount 3 n ^ 3) := by ring
     _ ≤ _ := Nat.mul_le_mul_left 27 hcram
 
 end Cslib.Combinatorics.SliceRankMethod
@@ -1513,12 +1513,12 @@ namespace SharpBounds
 theorem cap_bound_of_sharp_cube
     (hcap : ∀ {d : ℕ} {A : Finset (Fin d → ZMod 3)},
       ThreeAPFree (A : Set (Fin d → ZMod 3)) →
-      (593 ^ 2 * 1000 ^ 4 : ℕ) ^ d * A.card ^ 3 ≤ 27 * ((1944649 : ℕ) ^ 3) ^ d)
+      (59307033 ^ 2 * 100000000 ^ 4 : ℕ) ^ d * A.card ^ 3 ≤ 27 * ((19448027463263089 : ℕ) ^ 3) ^ d)
     {d : ℕ} {A : Finset (Fin d → ZMod 3)} (hA : ThreeAPFree (A : Set (Fin d → ZMod 3))) :
-    (A.card : ℝ) ≤ 3 * (275510463/100000000 : ℝ) ^ d := by
-  let a := (593 ^ 2 * 1000 ^ 4 : ℕ)
-  let b := ((1944649 : ℕ) ^ 3)
-  let r : ℝ := 275510463/100000000
+    (A.card : ℝ) ≤ 3 * (275510461302364/100000000000000 : ℝ) ^ d := by
+  let a := (59307033 ^ 2 * 100000000 ^ 4 : ℕ)
+  let b := ((19448027463263089 : ℕ) ^ 3)
+  let r : ℝ := 275510461302364/100000000000000
   have ha : 0 < (a : ℝ) := by norm_num [a]
   have hb : 0 ≤ (b : ℝ) / (a : ℝ) := by positivity
   have h : (a : ℝ) ^ d * (A.card : ℝ) ^ 3 ≤ 27 * (b : ℝ) ^ d := by
@@ -1540,8 +1540,8 @@ end SharpBounds
 namespace SharpBounds
 
 
-theorem target_bound : B23EgzHighDNaslund355Bound (551021/200000) := by
-  apply egz_eventual_of_cap_bound (r := (275510463/100000000 : ℝ))
+theorem target_bound : B23EgzHighDNaslund355Bound (275510461302365/100000000000000) := by
+  apply egz_eventual_of_cap_bound (r := (275510461302364/100000000000000 : ℝ))
   · norm_num
   · norm_num
   · intro d A hA

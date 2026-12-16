@@ -14,11 +14,6 @@ import Mathlib.Tactic.GCongr
 
 set_option maxHeartbeats 400000
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/tu/b25-turan-kubilius-explicit-c/ (exclude .lake/) -/
 
 
 open Classical
@@ -475,26 +470,14 @@ private theorem tkResidues (N d : ℕ) (hd : 0 < d) :
   simp only [A,B,card_product,card_range,card_singleton,one_mul,← Nat.totient_eq_card_coprime] at hcard
   exact ((card_le_card sub).trans (card_union_le _ _)).trans (by omega)
 
-private theorem residue30 (r : Fin 30) :
-    15*((range (r.val+1)).filter (Nat.Coprime 30)).card ≤ 4*r.val+15 := by
+set_option maxHeartbeats 2400000 in
+private theorem residue210 (r : Fin 210) :
+    210 * ((range (r.val + 1)).filter (Nat.Coprime 210)).card ≤ 48 * r.val + 318 := by
   revert r
   decide +kernel
 
-private theorem primeCount30 (N : ℕ) (hN : 120 ≤ N) :
-    10 * (tkPrimes N).card ≤ 3 * N := by
-  have h := tkResidues N 30 (by decide)
-  have hf : (30:ℕ).primeFactors.card = 3 := by
-    simp only [← Nat.toFinset_factors, Nat.primeFactorsList_ofNat]
-    decide
-  have ht : (30:ℕ).totient = 8 := by decide
-  rw [hf,ht] at h
-  have hr := residue30 ⟨N%30,Nat.mod_lt _ (by decide)⟩
-  change 15*((range (N%30+1)).filter (Nat.Coprime 30)).card ≤ 4*(N%30)+15 at hr
-  have hd := Nat.mod_add_div N 30
-  omega
-
-private theorem primeCount210 (N : ℕ) (hN : 2500 ≤ N) :
-    4 * (tkPrimes N).card ≤ N := by
+private theorem primeCount210Exact (N : ℕ) :
+    210 * (tkPrimes N).card ≤ 48 * N + 1158 := by
   have h := tkResidues N 210 (by decide)
   have hp : (210:ℕ).primeFactors = {2,3,5,7} := by
     simp only [← Nat.toFinset_factors, Nat.primeFactorsList_ofNat]
@@ -504,23 +487,71 @@ private theorem primeCount210 (N : ℕ) (hN : 2500 ≤ N) :
     rw [show (210:ℕ) = 30*7 by decide, Nat.totient_mul (by decide),
       show (30:ℕ).totient = 8 by decide, Nat.totient_prime (by decide : Nat.Prime 7)]
   rw [hf,ht] at h
-  have hr := Finset.card_le_card (filter_subset_filter (Nat.Coprime 210)
-    (range_mono (Nat.succ_le_of_lt (Nat.mod_lt N (by decide : 0 < 210)))))
-  rw [← Nat.totient_eq_card_coprime, ht] at hr
-  change ((range (N%210+1)).filter (Nat.Coprime 210)).card ≤ 48 at hr
+  have hr := residue210 ⟨N%210, Nat.mod_lt _ (by decide)⟩
+  change 210 * ((range (N%210+1)).filter (Nat.Coprime 210)).card ≤ 48*(N%210)+318 at hr
   have hd := Nat.mod_add_div N 210
   omega
 
+private theorem primeCount2310 (N : ℕ) (hN : 30000 ≤ N) :
+    40 * (tkPrimes N).card ≤ 9 * N := by
+  have h := tkResidues N 2310 (by decide)
+  have hp : (2310:ℕ).primeFactors = {2,3,5,7,11} := by
+    simp only [← Nat.toFinset_factors, Nat.primeFactorsList_ofNat]
+    decide
+  have hf : (2310:ℕ).primeFactors.card = 5 := by rw [hp]; decide
+  have ht : (2310:ℕ).totient = 480 := by
+    rw [show (2310:ℕ) = 210*11 by decide, Nat.totient_mul (by decide),
+      show (210:ℕ).totient = 48 by decide, Nat.totient_prime (by decide : Nat.Prime 11)]
+  rw [hf,ht] at h
+  have hr := Finset.card_le_card (filter_subset_filter (Nat.Coprime 2310)
+    (range_mono (Nat.succ_le_of_lt (Nat.mod_lt N (by decide : 0 < 2310)))))
+  rw [← Nat.totient_eq_card_coprime, ht] at hr
+  change ((range (N%2310+1)).filter (Nat.Coprime 2310)).card ≤ 480 at hr
+  have hd := Nat.mod_add_div N 2310
+  omega
+
+private theorem tk_diag_lower (N : ℕ) (hN : 5 ≤ N) : (361/900 : ℝ) ≤ tkDiag N := by
+  have hsub : ({2,3,5} : Finset ℕ) ⊆ tkPrimes N := by
+    intro p hp
+    rcases (by simpa only [mem_insert,mem_singleton] using hp : p = 2 ∨ p = 3 ∨ p = 5) with rfl|rfl|rfl
+    all_goals exact mem_filter.mpr ⟨mem_Icc.mpr ⟨by decide,by omega⟩,by decide⟩
+  have hd := sum_le_sum_of_subset_of_nonneg hsub
+    (fun p _ _ => sq_nonneg ((p:ℝ)⁻¹))
+  norm_num [sum_insert, sum_singleton] at hd
+  simpa only [tkDiag, inv_pow] using hd
+
 private theorem tk_large (N : ℕ) (hN : 120 ≤ N) :
-    tkVar N ≤ (3/2:ℝ) * N * tkMu N := by
+    tkVar N ≤ (29/20:ℝ) * N * tkMu N := by
   have hM : 0 ≤ tkMu N := tkMu_nonneg N
   have hN0 : (0:ℝ) ≤ N := by positivity
   have hD : 0 ≤ tkDiag N := sum_nonneg (fun _ _ => sq_nonneg _)
-  by_cases hbig : 2500 ≤ N
-  · have hc : (4:ℝ)*(tkPrimes N).card ≤ N := by exact_mod_cast primeCount210 N hbig
+  have hd := tk_diag_lower N (by omega)
+  by_cases hbig : 30000 ≤ N
+  · have hc : (40:ℝ)*(tkPrimes N).card ≤ 9*N := by exact_mod_cast primeCount2310 N hbig
     nlinarith only [tk_main_estimate N, mul_nonneg hN0 hD,
       mul_le_mul_of_nonneg_left hc hM]
-  · have hc : (10:ℝ)*(tkPrimes N).card ≤ 3*N := by exact_mod_cast primeCount30 N hN
+  have hp := primeCount210Exact N
+  have hlog_pos := Real.log_pos (by exact_mod_cast (show 1 < N by omega) : (1:ℝ) < N)
+  by_cases hmid : 3860 ≤ N
+  · have hc : (100:ℝ)*(tkPrimes N).card ≤ 23*N := by exact_mod_cast (show 100*(tkPrimes N).card ≤ 23*N by omega)
+    have hl : Real.log (N:ℝ) ≤ Real.log (32768:ℝ) :=
+      Real.log_le_log (by positivity) (by exact_mod_cast (show N ≤ 32768 by omega))
+    have hl' : Real.log (N:ℝ) ≤ 16 := by
+      rw [show (32768:ℝ) = 2^15 by norm_num, Real.log_pow] at hl
+      norm_num at hl
+      nlinarith only [hl, Real.log_two_lt_d9]
+    have hlog : Real.log (Real.log (N:ℝ)) ≤ 3 := by
+      have h := Real.log_le_log hlog_pos hl'
+      rw [show (16:ℝ) = 2^4 by norm_num, Real.log_pow] at h
+      norm_num at h
+      linarith only [h, Real.log_two_lt_d9]
+    have hu : tkMu N ≤ 5 := by
+      rw [tkMu_eq]
+      linarith only [hlog, recip_upper N (by omega : 3 ≤ N)]
+    have hd2 : tkMu N ≤ 20 * tkDiag N := by linarith only [hu,hd]
+    nlinarith only [tk_main_estimate N, mul_le_mul_of_nonneg_left hc hM,
+      mul_le_mul_of_nonneg_left hd2 hN0, mul_nonneg hN0 hM]
+  · have hc : (40:ℝ)*(tkPrimes N).card ≤ 11*N := by exact_mod_cast (show 40*(tkPrimes N).card ≤ 11*N by omega)
     have hl : Real.log (N:ℝ) ≤ Real.log (4096:ℝ) :=
       Real.log_le_log (by positivity) (by exact_mod_cast (show N ≤ 4096 by omega))
     have hl' : Real.log (N:ℝ) ≤ 9 := by
@@ -528,29 +559,16 @@ private theorem tk_large (N : ℕ) (hN : 120 ≤ N) :
       norm_num at hl
       nlinarith only [hl, Real.log_two_lt_d9]
     have hlog : Real.log (Real.log (N:ℝ)) ≤ (7/3:ℝ) := by
-      have h : Real.log (Real.log (N:ℝ)) ≤ Real.log 9 :=
-        Real.log_le_log (Real.log_pos (by exact_mod_cast (show 1 < N by omega))) hl'
+      have h := Real.log_le_log hlog_pos hl'
       rw [show (9:ℝ) = 3^2 by norm_num, Real.log_pow] at h
       norm_num at h
       nlinarith only [h, Real.log_three_lt_d9]
     have hu : tkMu N ≤ 4 := by
       rw [tkMu_eq]
       linarith only [hlog, recip_upper N (by omega : 3 ≤ N)]
-    have hsub : ({2,3,5} : Finset ℕ) ⊆ tkPrimes N := by
-      intro p hp
-      rcases (by simpa only [mem_insert,mem_singleton] using hp : p = 2 ∨ p = 3 ∨ p = 5) with rfl|rfl|rfl
-      all_goals exact mem_filter.mpr ⟨mem_Icc.mpr ⟨by decide,by omega⟩,by decide⟩
-    have hd := sum_le_sum_of_subset_of_nonneg hsub
-      (fun p _ _ => sq_nonneg ((p:ℝ)⁻¹))
-    norm_num [sum_insert, sum_singleton] at hd
-    have hd2 : tkMu N ≤ 10 * tkDiag N := by
-      have hd' : (361/900:ℝ) ≤ tkDiag N := by
-        simpa only [tkDiag, inv_pow] using hd
-      linarith only [hu,hd']
+    have hd2 : tkMu N ≤ 10 * tkDiag N := by linarith only [hu,hd]
     nlinarith only [tk_main_estimate N, mul_le_mul_of_nonneg_left hc hM,
       mul_le_mul_of_nonneg_left hd2 hN0]
-
-
 private theorem smallOmegaTwo (n : ℕ) (hn : 3 ≤ n) (hn' : n < 30) :
     1 ≤ n.primeFactors.card ∧ n.primeFactors.card ≤ 2 := by
   interval_cases n <;> simp only [← Nat.toFinset_factors, Nat.primeFactorsList_ofNat] <;> decide
@@ -563,7 +581,7 @@ private theorem smallMuFive : 1 ≤ tkMu 5 := by
   rw [tkMu_eq]
   norm_num [cumRecip, recipPrime, sum_range_succ]
 
-private theorem smallMuThirty : (3/2 : ℝ) ≤ tkMu 30 := by
+private theorem smallMuThirty : (153/100 : ℝ) ≤ tkMu 30 := by
   rw [tkMu_eq]
   norm_num [cumRecip, recipPrime, sum_range_succ]
 
@@ -572,11 +590,11 @@ private theorem smallMu119 : tkMu 119 ≤ 2 := by
   norm_num [cumRecip, recipPrime, sum_range_succ]
 
 private theorem tk_small (N : ℕ) (hN : 5 ≤ N) (hN' : N < 120) :
-    tkVar N ≤ (3/2:ℝ) * N * tkMu N := by
+    tkVar N ≤ (29/20:ℝ) * N * tkMu N := by
   let m := tkMu N
   have hlo : 1 ≤ m := smallMuFive.trans (tkMu_mono hN)
   have hhi : m ≤ 2 := (tkMu_mono (by omega : N ≤ 119)).trans smallMu119
-  have hsum : ∀ n ∈ Icc 3 N, ((n.primeFactors.card : ℝ) - m)^2 ≤ (3/2:ℝ) * m := by
+  have hsum : ∀ n ∈ Icc 3 N, ((n.primeFactors.card : ℝ) - m)^2 ≤ (29/20:ℝ) * m := by
     intro n hn
     obtain ⟨hnl,hnu⟩ := mem_Icc.mp hn
     have homega := smallOmegaThree n hnl (by omega)
@@ -592,17 +610,17 @@ private theorem tk_small (N : ℕ) (hN : 5 ≤ N) (hN' : N < 120) :
         by_contra h
         have hlow := smallOmegaTwo n hnl (by omega)
         omega
-      have hm30 : (3/2 : ℝ) ≤ m := smallMuThirty.trans (tkMu_mono hn30)
+      have hm30 : (153/100 : ℝ) ≤ m := smallMuThirty.trans (tkMu_mono hn30)
       norm_num
-      nlinarith only [hhi,hm30,mul_nonneg (show 0 ≤ m-3/2 by linarith)
-        (show 0 ≤ 9/2-m by linarith)]
+      nlinarith only [hhi,hm30,mul_nonneg (show 0 ≤ m-153/100 by linarith)
+        (show 0 ≤ 447/100-m by linarith)]
   have hpart : (Icc 1 N) = insert 1 (insert 2 (Icc 3 N)) := by
     ext n
     simp only [mem_Icc, mem_insert]
     omega
   have h0 : (1:ℕ).primeFactors.card = 0 := by simp
   have h1 : (2:ℕ).primeFactors.card = 1 := by simp [Nat.prime_two.primeFactors]
-  have hhead : m^2 + (1-m)^2 ≤ 3*m := by
+  have hhead : m^2 + (1-m)^2 ≤ (29/10:ℝ)*m := by
     have hprod := mul_nonneg (show 0 ≤ m-1 by linarith) (show 0 ≤ 2-m by linarith)
     nlinarith only [hlo,hhi,hprod]
   have htail := sum_le_sum hsum
@@ -617,7 +635,7 @@ private theorem tk_small (N : ℕ) (hN : 5 ≤ N) (hN' : N < 120) :
   nlinarith only [hhead,htail]
 
 private theorem tk_tiny (N : ℕ) (hN : 2 ≤ N) (hN' : N < 5) :
-    tkVar N ≤ (3/2:ℝ) * N * tkMu N := by
+    tkVar N ≤ (29/20:ℝ) * N * tkMu N := by
   interval_cases N
   · rw [tkVar, tkMu_eq, show Icc 1 2 = ({1,2} : Finset ℕ) by decide]
     norm_num [cumRecip, recipPrime, sum_range_succ, ← Nat.toFinset_factors,
@@ -629,12 +647,12 @@ private theorem tk_tiny (N : ℕ) (hN : 2 ≤ N) (hN' : N < 5) :
     norm_num [cumRecip, recipPrime, sum_range_succ, ← Nat.toFinset_factors,
       Nat.primeFactorsList_ofNat, sum_insert]
 
-theorem target_bound : target_pred (3/2) := by
+theorem target_bound : target_pred (29/20) := by
   refine ⟨by norm_num, fun N hN => ?_⟩
   have hm : (∑ p ∈ (Finset.Icc 1 N).filter Nat.Prime, (1:ℝ)/(p:ℝ)) = tkMu N := by
     simp only [tkMu, tkPrimes, one_div]
   simp only [hm]
-  change tkVar N ≤ (3/2:ℝ) * N * tkMu N
+  change tkVar N ≤ (29/20:ℝ) * N * tkMu N
   by_cases hlarge : 120 ≤ N
   · exact tk_large N hlarge
   · by_cases hsmall : 5 ≤ N
