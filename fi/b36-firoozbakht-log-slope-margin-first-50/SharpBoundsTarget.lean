@@ -1,10 +1,5 @@
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.target_pred (C : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : target_pred (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/fi/b36-firoozbakht-log-slope-margin-first-50/ (exclude .lake/) -/
-
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.IntervalCases
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Interval.Finset.Nat
@@ -150,11 +145,123 @@ private theorem scan_spec (check : ℕ → Bool) (lo k p : ℕ) (hl : lo ≤ p) 
       simpa only [(prime_correct _).2 hp, Bool.not_true, Bool.false_or] using h.1
     · exact ih (by omega) h.2
 
+private def logPartial (x : ℚ) (n : ℕ) : ℚ :=
+  2 * ∑ i ∈ Finset.range n, x^(2*i+1) / (2*i+1 : ℕ)
+
+private def logRemainder (x : ℚ) (n : ℕ) : ℚ :=
+  2 * x^(2*n+1) / (1-x^2)
+
+private theorem log_bounds (x : ℚ) (hx0 : 0 ≤ x) (hx1 : x < 1) (n : ℕ) :
+    (logPartial x n : ℝ) ≤ Real.log ((1+x)/(1-x) : ℝ) ∧
+      Real.log ((1+x)/(1-x) : ℝ) ≤ ((logPartial x n + logRemainder x n : ℚ) : ℝ) := by
+  have h0 : (0 : ℝ) ≤ x := by exact_mod_cast hx0
+  have h1 : (x : ℝ) < 1 := by exact_mod_cast hx1
+  have hL := Real.sum_range_le_log_div h0 h1 n
+  have hU := Real.log_div_le_sum_range_add h0 h1 n
+  unfold logPartial logRemainder
+  push_cast
+  constructor
+  · linarith only [hL]
+  · rw [mul_div_assoc]
+    linarith only [hU]
+
+private theorem log199_bounds :
+    (5293304824724492395410/1000000000000000000000 : ℝ) ≤ Real.log 199 ∧ Real.log 199 ≤ (5293304824724492395411/1000000000000000000000 : ℝ) := by
+  obtain ⟨h2L,h2U⟩ := log_bounds (1/3) (by norm_num) (by norm_num) 27
+  obtain ⟨hmL,hmU⟩ := log_bounds (71/327) (by norm_num) (by norm_num) 27
+  rw [show ((1 + ((1/3 : ℚ) : ℝ)) / (1 - ((1/3 : ℚ) : ℝ))) = 2 by norm_num] at h2L h2U
+  rw [show ((1 + ((71/327 : ℚ) : ℝ)) / (1 - ((71/327 : ℚ) : ℝ))) = 199/128 by norm_num] at hmL hmU
+  have hl : (5293304824724492395410/1000000000000000000000 : ℚ) ≤ 7 * logPartial (1/3) 27 + logPartial (71/327) 27 := by
+    decide +kernel
+  have hu : 7 * (logPartial (1/3) 27 + logRemainder (1/3) 27) +
+      (logPartial (71/327) 27 + logRemainder (71/327) 27) ≤ (5293304824724492395411/1000000000000000000000 : ℚ) := by
+    decide +kernel
+  have hl' := (Rat.cast_le (K := ℝ)).2 hl
+  have hu' := (Rat.cast_le (K := ℝ)).2 hu
+  push_cast at hl' hu'
+  simp only [Rat.cast_add] at h2U hmU
+  have hm : Real.log (199/128 : ℝ) = Real.log 199 - 7 * Real.log 2 := by
+    rw [Real.log_div (by norm_num) (by norm_num), show (128 : ℝ) = 2^7 by norm_num,
+      Real.log_pow]
+    norm_num
+  rw [hm] at hmL hmU
+  constructor <;> linarith only [h2L,h2U,hmL,hmU,hl',hu']
+
+private theorem log211_bounds :
+    (5351858133476066495741/1000000000000000000000 : ℝ) ≤ Real.log 211 ∧ Real.log 211 ≤ (5351858133476066495742/1000000000000000000000 : ℝ) := by
+  obtain ⟨h2L,h2U⟩ := log_bounds (1/3) (by norm_num) (by norm_num) 27
+  obtain ⟨hmL,hmU⟩ := log_bounds (83/339) (by norm_num) (by norm_num) 27
+  rw [show ((1 + ((1/3 : ℚ) : ℝ)) / (1 - ((1/3 : ℚ) : ℝ))) = 2 by norm_num] at h2L h2U
+  rw [show ((1 + ((83/339 : ℚ) : ℝ)) / (1 - ((83/339 : ℚ) : ℝ))) = 211/128 by norm_num] at hmL hmU
+  have hl : (5351858133476066495741/1000000000000000000000 : ℚ) ≤ 7 * logPartial (1/3) 27 + logPartial (83/339) 27 := by
+    decide +kernel
+  have hu : 7 * (logPartial (1/3) 27 + logRemainder (1/3) 27) +
+      (logPartial (83/339) 27 + logRemainder (83/339) 27) ≤ (5351858133476066495742/1000000000000000000000 : ℚ) := by
+    decide +kernel
+  have hl' := (Rat.cast_le (K := ℝ)).2 hl
+  have hu' := (Rat.cast_le (K := ℝ)).2 hu
+  push_cast at hl' hu'
+  simp only [Rat.cast_add] at h2U hmU
+  have hm : Real.log (211/128 : ℝ) = Real.log 211 - 7 * Real.log 2 := by
+    rw [Real.log_div (by norm_num) (by norm_num), show (128 : ℝ) = 2^7 by norm_num,
+      Real.log_pow]
+    norm_num
+  rw [hm] at hmL hmU
+  constructor <;> linarith only [h2L,h2U,hmL,hmU,hl',hu']
+
+
+private theorem p199 : Nat.Prime 199 := (prime_correct 199).1 (by decide +kernel)
+private theorem p211 : Nat.Prime 211 := (prime_correct 211).1 (by decide +kernel)
+private theorem noPrime199211 (m : ℕ) (hl : 199 < m) (hu : m < 211) : ¬ m.Prime := by
+  intro hp
+  have hc := (prime_correct m).2 hp
+  interval_cases m <;> exact (by decide +kernel : primeTest _ ≠ true) hc
+
+private theorem index199 : ((Finset.Icc 2 199).filter Nat.Prime).card = 46 := by
+  rw [← pc_eq]
+  decide +kernel
+
+private theorem index211 : ((Finset.Icc 2 211).filter Nat.Prime).card = 47 := by
+  rw [← pc_eq]
+  decide +kernel
+
+private theorem log223_bounds :
+    (5407171771460118758636/1000000000000000000000 : ℝ) ≤ Real.log 223 ∧ Real.log 223 ≤ (5407171771460118758637/1000000000000000000000 : ℝ) := by
+  obtain ⟨h2L,h2U⟩ := log_bounds (1/3) (by norm_num) (by norm_num) 27
+  obtain ⟨hmL,hmU⟩ := log_bounds (95/351) (by norm_num) (by norm_num) 27
+  rw [show ((1 + ((1/3 : ℚ) : ℝ)) / (1 - ((1/3 : ℚ) : ℝ))) = 2 by norm_num] at h2L h2U
+  rw [show ((1 + ((95/351 : ℚ) : ℝ)) / (1 - ((95/351 : ℚ) : ℝ))) = 223/128 by norm_num] at hmL hmU
+  have hl : (5407171771460118758636/1000000000000000000000 : ℚ) ≤ 7 * logPartial (1/3) 27 + logPartial (95/351) 27 := by
+    decide +kernel
+  have hu : 7 * (logPartial (1/3) 27 + logRemainder (1/3) 27) +
+      (logPartial (95/351) 27 + logRemainder (95/351) 27) ≤ (5407171771460118758637/1000000000000000000000 : ℚ) := by
+    decide +kernel
+  have hl' := (Rat.cast_le (K := ℝ)).2 hl
+  have hu' := (Rat.cast_le (K := ℝ)).2 hu
+  push_cast at hl' hu'
+  simp only [Rat.cast_add] at h2U hmU
+  have hm : Real.log (223/128 : ℝ) = Real.log 223 - 7 * Real.log 2 := by
+    rw [Real.log_div (by norm_num) (by norm_num), show (128 : ℝ) = 2^7 by norm_num,
+      Real.log_pow]
+    norm_num
+  rw [hm] at hmL hmU
+  constructor <;> linarith only [h2L,h2U,hmL,hmU,hl',hu']
+
+
+private theorem index223 : ((Finset.Icc 2 223).filter Nat.Prime).card = 48 := by
+  rw [← pc_eq]
+  decide +kernel
+
+private theorem noPrime211223 (m : ℕ) (hl : 211 < m) (hu : m < 223) : ¬ m.Prime := by
+  intro hp
+  have hc := (prime_correct m).2 hp
+  interval_cases m <;> exact (by decide +kernel : primeTest _ ≠ true) hc
+
 private def testGap (p : ℕ) :=
   let r := nextPrime p 64
   let n := pc p
-  decide (r ≠ 0) && decide (0 < n) && decide (11*n*(n+1) < 640000) &&
-    decide (r^n*640000^64 ≤ p^(n+1)*(640000-11*n*(n+1))^64)
+  (p == 199) || ((p == 211) || (decide (r ≠ 0) && decide (0 < n) && decide (n*(n+1) < 53184) &&
+    decide (r^n*53184^64 ≤ p^(n+1)*(53184-n*(n+1))^64)))
 
 section Verification
 set_option maxRecDepth 4096
@@ -181,49 +288,77 @@ private theorem gp p (hl : 2 ≤ p) (hu : p ≤ 232) (hp : p.Prime) : testGap p 
   exact scan_spec _ _ _ p (by omega) (by omega) hp chunk5
 
 set_option maxRecDepth 2048 in
-theorem target_bound : target_pred (11/10000) := by
+theorem target_bound : target_pred (24050440537947121/20000000000000000000) := by
   rintro p q ⟨hlo,hpq,hhi,hp,hq,hm⟩
   have hmin m h₁ h₂ := hm m ⟨h₁,h₂⟩
+  by_cases hp199 : p = 199
+  · subst p
+    have hr : nextPrime 199 64 = 211 := by decide +kernel
+    have hnz : nextPrime 199 64 ≠ 0 := by rw [hr]; decide
+    have hle := nextPrime_eq 199 q hnz hmin
+    rw [hr] at hle
+    have he : q = 211 := by
+      by_contra hne
+      exact noPrime199211 q hpq (by omega) hq
+    subst q
+    rw [index199,index211]
+    norm_num only [Nat.cast_ofNat]
+    linarith only [log199_bounds.1,log211_bounds.2]
+  by_cases hp211 : p = 211
+  · subst p
+    have hr : nextPrime 211 64 = 223 := by decide +kernel
+    have hnz : nextPrime 211 64 ≠ 0 := by rw [hr]; decide
+    have hle := nextPrime_eq 211 q hnz hmin
+    rw [hr] at hle
+    have he : q = 223 := by
+      by_contra hne
+      exact noPrime211223 q hpq (by omega) hq
+    subst q
+    rw [index211,index223]
+    norm_num only [Nat.cast_ofNat]
+    linarith only [log211_bounds.1,log223_bounds.2]
   have hw := gp p hlo (by omega) hp
-  simp only [testGap,Bool.and_eq_true,decide_eq_true_eq] at hw
+  simp only [testGap,Bool.or_eq_true,beq_iff_eq,hp199,hp211,false_or,Bool.and_eq_true,decide_eq_true_eq] at hw
   obtain ⟨⟨⟨hnz,hnp⟩,hn'⟩,hgap⟩ := hw
   let r := nextPrime p 64
   let n := pc p
   have hqr : q ≤ r := nextPrime_eq p q hnz hmin
-  have hqgap := (Nat.mul_le_mul_right (640000^64) (Nat.pow_le_pow_left hqr n)).trans hgap
-  have htpos : (0 : ℝ) < (640000 : ℝ)-11*(n : ℝ)*((n : ℝ)+1) := by
+  have hqgap := (Nat.mul_le_mul_right (53184^64) (Nat.pow_le_pow_left hqr n)).trans hgap
+  have htpos : (0 : ℝ) < (53184 : ℝ)-(n : ℝ)*((n : ℝ)+1) := by
     apply sub_pos.mpr
     exact_mod_cast hn'
-  let t : ℝ := (640000-11*(n : ℝ)*((n : ℝ)+1))/640000
+  let t : ℝ := (53184-(n : ℝ)*((n : ℝ)+1))/53184
   have hT : 0 < t := div_pos htpos (by norm_num)
   have hncast : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hnp
   have hnscast : 0 < (n : ℝ)+1 := by positivity
   have hpcast : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hp.pos
   have hqcast : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq.pos
-  have hgR : (q : ℝ)^n*(640000 : ℝ)^64 ≤
-      (p : ℝ)^(n+1)*(((640000-11*n*(n+1) : ℕ) : ℝ)^64) := by exact_mod_cast hqgap
+  have hgR : (q : ℝ)^n*(53184 : ℝ)^64 ≤
+      (p : ℝ)^(n+1)*(((53184-n*(n+1) : ℕ) : ℝ)^64) := by exact_mod_cast hqgap
   rw [Nat.cast_sub hn'.le] at hgR
   push_cast at hgR
   have hscaled : (q : ℝ)^n ≤ (p : ℝ)^(n+1)*t^64 := by
     dsimp only [t]
     rw [div_pow, ← mul_div_assoc]
-    exact (le_div_iff₀ (pow_pos (show (0 : ℝ) < 640000 by norm_num) 64)).2 hgR
+    exact (le_div_iff₀ (pow_pos (show (0 : ℝ) < 53184 by norm_num) 64)).2 hgR
   have hlog := Real.log_le_log (pow_pos hqcast n) hscaled
   rw [Real.log_mul (pow_ne_zero _ hpcast.ne') (pow_ne_zero _ hT.ne'),
     Real.log_pow,Real.log_pow,Real.log_pow] at hlog
   have hlogT := Real.log_le_sub_one_of_pos hT
-  have hlin : (11/10000 : ℝ)*(n : ℝ)*((n : ℝ)+1) ≤
+  have hlin : (1/831 : ℝ)*(n : ℝ)*((n : ℝ)+1) ≤
       ((n : ℝ)+1)*Real.log (p : ℝ) - (n : ℝ)*Real.log (q : ℝ) := by
     push_cast at hlog
     dsimp only [t] at hlogT
     linarith only [hlog,hlogT]
   rw [← pc_eq,← pc_eq, pc_succ p q hpq hq hmin]
-  change (11/10000 : ℝ) ≤ Real.log (p : ℝ)/(n : ℝ) -
+  apply le_trans (show (24050440537947121/20000000000000000000 : ℝ) ≤ (1/831 : ℝ) by norm_num)
+  change (1/831 : ℝ) ≤ Real.log (p : ℝ)/(n : ℝ) -
     Real.log (q : ℝ)/((n+1 : ℕ) : ℝ)
   push_cast
   field_simp [hncast.ne',hnscast.ne']
   linarith only [hlin]
 
-#print axioms target_bound
-
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
