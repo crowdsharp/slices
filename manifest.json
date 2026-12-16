@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T02:18:07Z",
-  "manifest_sha256": "4bd9470fdf8d5bc52e540e68faa2a9e46c5823a979b7ecf7d9ac87721e941879",
+  "generated_at": "2026-12-16T02:32:39Z",
+  "manifest_sha256": "1cf5b2fb36f5d90fe6953bc63b349eed231a78115cc8f63a7275668db280b536",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -312447,23 +312447,23 @@
     },
     "bunkbed-counterexample-vertex-cap": {
       "rel_dir": "bu/bunkbed-counterexample-vertex-cap",
-      "sha256": "c5192cbae01eaa185c87367ca054bd42b2eff9d9c56cc3c79bd900d09bf2428c",
-      "value_exact": "72",
-      "value_float": 72.0,
-      "value_display": "72",
+      "sha256": "bea36291283513fccdeb538b66419c581768ed902d3735f4ec661f8e341b6bb7",
+      "value_exact": "54",
+      "value_float": 54.0,
+      "value_display": "54",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 33,
-      "source_kb": 4.61,
+      "line_count": 1426,
+      "source_kb": 320.06,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Proved the locked predicate at 72 in Lean 4.36.0. Local Lake build and standard-axiom audit passed."
+      "notes": "A connected simple graph on 54 vertices and 130 edges with three fixed posts and independent fair horizontal edges. The exact same-layer minus cross-layer connection probability is negative. The Lean source includes the full fair-edge probability certificate and uses the verified vertex count for the frozen bound."
     },
     "bunkbed-k2-half-percolation-margin": {
       "rel_dir": "bu/bunkbed-k2-half-percolation-margin",
