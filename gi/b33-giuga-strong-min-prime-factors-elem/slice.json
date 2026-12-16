@@ -1,17 +1,17 @@
 {
   "slug": "b33-giuga-strong-min-prime-factors-elem",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "200",
-  "value_display": "200",
-  "notes": "Splits on divisibility by 3, 5, 7, 11, and 13. A prime divisor excludes other factors congruent to 1 modulo it, and certified integer-rounded reciprocal caps rule out 199 factors in every case.",
+  "offsite_author": "Tyler B. Hughes and Math Discoveries",
+  "offsite_source": "giuga-conjecture-counterexample, pure-kernel result giuga_8138_primes",
+  "reference_url": "https://mathdiscoveries.org/results/giuga",
+  "value_exact": "8138",
+  "value_display": "8,138 distinct prime factors",
+  "notes": "The two divisibility conditions in the locked predicate imply the Giuga power-sum congruence for composite n. The verified normal prime set bound and cardinality refinement then give 8,138 distinct prime factors.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "ec516e25cdd7e702e4d54281e897d2c38670ec86097ed507e63a57e620970922",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "211074c27b5e9f4ce6f98398fb4f7861a032bdc02e634e691d98ef5d140c2b24",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 200.0
+  "value_float": 8138.0
 }
