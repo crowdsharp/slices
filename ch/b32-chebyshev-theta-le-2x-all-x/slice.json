@@ -1,17 +1,17 @@
 {
   "slug": "b32-chebyshev-theta-le-2x-all-x",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "693147181/500000000",
-  "value_display": "1.38629 (693147181/500000000)",
-  "notes": "Verified rational log-four bracket and global Chebyshev theta inequality.",
+  "offsite_author": "CrazyChao (verified thirty-factorial Chebyshev tail)",
+  "offsite_source": "CrowdSharp record 4563",
+  "reference_url": "https://crowdsharp.org/api/records/4563",
+  "value_exact": "557/500",
+  "value_display": "1.114",
+  "notes": "Use the verified elementary thirty-factorial tail at 36,288. Below that point verify the upper integer credits with a symbolic bit-length bound for p^256 and monotone real-floor transfer.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "9ed1a718177cdca908d223aebf4646bb09f1825939a0b2e9cba67735f5547704",
-  "recorded_date": "2026-12-11",
+  "proof_sha256": "61d8c59454adcc3f20f87a7bc4787899bcfe4c8a1a50cc2c5bd42deb8d4cf595",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.386294362
+  "value_float": 1.114
 }
