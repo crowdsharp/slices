@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T04:20:00Z",
-  "manifest_sha256": "8b3a8af44e7289b5d5a556b2067eb9155636a0ce3d41584b4edf9ac1440f83a6",
+  "generated_at": "2026-12-16T04:25:15Z",
+  "manifest_sha256": "550198f130b0ee06549fc8e588f28940e79d9b65945d8a8bd5e61b365d5fe609",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -142386,24 +142386,24 @@
       "notes": "Verified the Lagarias harmonic-divisor inequality up to one trillion. Lean compresses prime support to initial primes, checks the finite rational comparisons by structural recursion, and verifies 30 analytic logarithm bands. The exact prefix through 512 retains the earlier certificate of Jonas Whidden."
     },
     "b26-littlewood-badly-approx-c": {
-      "rel_dir": "b2/b26-littlewood-badly-approx-c",
-      "sha256": "0ab6c51dd03ee3ee4c3191be1e4cd69ed7d7c123b430e224420097d301d6d619",
-      "value_exact": "62113/312500",
-      "value_float": 0.1987616,
-      "value_display": "0.19876 (62113/312500)",
+      "rel_dir": "li/b26-littlewood-badly-approx-c",
+      "sha256": "7b420d03e2b13e72fc3ed1aa068d79f838b8939107f6dd2b2a1e66a9fae4adab",
+      "value_exact": "49622331/250000000",
+      "value_float": 0.198489324,
+      "value_display": "0.198489324",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 186,
-      "source_kb": 11.96,
+      "line_count": 216,
+      "source_kb": 12.69,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Use Hurwitz denominators and choose n or 2n according to whether the second distance to an integer is at most 4/9. This proves the uniform constant 0.1987616."
+      "notes": "For each large Hurwitz denominator consider multiples 1, 2, and 9. Comparing the distance to the fourth integer at the ninth multiple handles the narrow worst interval and improves the uniform simultaneous constant."
     },
     "b26-mersenne-divisor-mod-2p": {
       "rel_dir": "me/b26-mersenne-divisor-mod-2p",
