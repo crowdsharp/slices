@@ -1,3 +1,12 @@
+/- CrowdSharp Record #31052 | b21-niven-const-width = 6.16e-04 (616/1000000) (exact: 77/125000)
+   Contributor: albenweeks (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/ni/b21-niven-const-width
+   SHA-256: 73cbe216fdb767d2aea7ca923e5067bdba5db7a8ac984e447e0700198ebd45b8
+-/
+
+import Mathlib.NumberTheory.ZetaValues
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -9,13 +18,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
+set_option maxRecDepth 4096
 
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B21NivenConstWidthBound (W : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B21NivenConstWidthBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 10 MB) OR PR to https://github.com/crowdsharp/slices under slices/ni/b21-niven-const-width/ (exclude .lake/) -/
 
 
 namespace SharpBounds
@@ -170,153 +175,462 @@ private theorem niven_tail (K : ℕ) :
         simp only [pow_add,tsum_mul_right,tsum_geometric_of_lt_one (r:=(1/2:ℝ)) (by norm_num) (by norm_num)]
         norm_num
 
-set_option maxRecDepth 4096 in
-private theorem num_0 : (489876813/1250000000:ℝ) ≤ nivenTerm 0 ∧ nivenTerm 0 ≤ (3922514231/10000000000:ℝ) := by
-  apply niven_bracket 0 (16444702931/10000000000:ℝ) (16454172629/10000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
+private def roundedPowers (D e : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => roundedPowers D e n + D / (n + 1) ^ e
 
-set_option maxRecDepth 4096 in
-private theorem num_1 : (420207131/2500000000:ℝ) ≤ nivenTerm 1 ∧ nivenTerm 1 ≤ (840515113/5000000000:ℝ) := by
-  apply niven_bracket 1 (12020427791/10000000000:ℝ) (12020719237/10000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
+private theorem roundedPowers_eq_sum (D e N : ℕ) :
+    roundedPowers D e N = ∑ n ∈ Finset.range N, D / (n + 1) ^ e := by
+  induction N with
+  | zero => simp [roundedPowers]
+  | succ n ih => rw [roundedPowers, ih, Finset.sum_range_succ]
 
-set_option maxRecDepth 4096 in
-private theorem num_2 : (380306149/5000000000:ℝ) ≤ nivenTerm 2 ∧ nivenTerm 2 ≤ (380309979/5000000000:ℝ) := by
-  apply niven_bracket 2 (2164645607/2000000000:ℝ) (10823237007/10000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_3 : (356126473/10000000000:ℝ) ≤ nivenTerm 3 ∧ nivenTerm 3 ≤ (89031683/2500000000:ℝ) := by
-  apply niven_bracket 3 (518463871/500000000:ℝ) (10369277697/10000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_4 : (21309259/1250000000:ℝ) ≤ nivenTerm 4 ∧ nivenTerm 4 ≤ (170474083/10000000000:ℝ) := by
-  apply niven_bracket 4 (2034686123/2000000000:ℝ) (16277489/16000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_5 : (517509/62500000:ℝ) ≤ nivenTerm 5 ∧ nivenTerm 5 ≤ (41400721/5000000000:ℝ) := by
-  apply niven_bracket 5 (10083492773/10000000000:ℝ) (5041746387/5000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_6 : (40607987/10000000000:ℝ) ≤ nivenTerm 6 ∧ nivenTerm 6 ≤ (40607989/10000000000:ℝ) := by
-  apply niven_bracket 6 (10040773561/10000000000:ℝ) (5020386781/5000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_7 : (2505459/1250000000:ℝ) ≤ nivenTerm 7 ∧ nivenTerm 7 ≤ (10021837/5000000000:ℝ) := by
-  apply niven_bracket 7 (1252510491/1250000000:ℝ) (10020083929/10000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_8 : (9935869/10000000000:ℝ) ≤ nivenTerm 8 ∧ nivenTerm 8 ≤ (9935871/10000000000:ℝ) := by
-  apply niven_bracket 8 (10009945751/10000000000:ℝ) (1251243219/1250000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_9 : (1234861/2500000000:ℝ) ≤ nivenTerm 9 ∧ nivenTerm 9 ≤ (2469723/5000000000:ℝ) := by
-  apply niven_bracket 9 (5002470943/5000000000:ℝ) (10004941887/10000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_10 : (2460259/10000000000:ℝ) ≤ nivenTerm 10 ∧ nivenTerm 10 ≤ (2460261/10000000000:ℝ) := by
-  apply niven_bracket 10 (2000492173/2000000000:ℝ) (5001230433/5000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_11 : (613491/5000000000:ℝ) ≤ nivenTerm 11 ∧ nivenTerm 11 ≤ (153373/1250000000:ℝ) := by
-  apply niven_bracket 11 (10001227133/10000000000:ℝ) (5000613567/5000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-set_option maxRecDepth 4096 in
-private theorem num_12 : (612443/10000000000:ℝ) ≤ nivenTerm 12 ∧ nivenTerm 12 ≤ (122489/2000000000:ℝ) := by
-  apply niven_bracket 12 (10000612481/10000000000:ℝ) (5000306241/5000000000:ℝ)
-  · apply inner_bound
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-    · norm_num [zterm,Finset.sum_range_succ,Real.rpow_neg,Real.rpow_natCast]
-  · norm_num
-  · norm_num
-  · norm_num
-
-private theorem niven_cert : (1704968/1000000:ℝ) ≤ 1+(∑' k,nivenTerm k) ∧
-    1+(∑' k,nivenTerm k) ≤ (1705584/1000000:ℝ) := by
-  rw [← niven_summable.sum_add_tsum_nat_add 13]
-  have ht := niven_tail 13
-  norm_num at ht
-  simp only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add]
+private theorem rounded_zterm (D k n : ℕ) (hD : 0 < D) :
+    ((D / (n + 1) ^ (k + 2) : ℕ) : ℝ) / D ≤ zterm k n ∧
+    zterm k n ≤ (((D / (n + 1) ^ (k + 2) : ℕ) : ℝ) + 1) / D := by
+  let d : ℕ := (n + 1) ^ (k + 2)
+  have hd : 0 < d := by dsimp [d]; positivity
+  have hDr : 0 < (D : ℝ) := by exact_mod_cast hD
+  have hdr : 0 < (d : ℝ) := by exact_mod_cast hd
+  have hval : zterm k n = (1 : ℝ) / d := by
+    simp [zterm, d, Nat.cast_pow, Nat.cast_add, one_div]
+  rw [hval]
+  change ((D / d : ℕ) : ℝ) / D ≤ 1 / d ∧ 1 / d ≤ (((D / d : ℕ) : ℝ) + 1) / D
   constructor
-  · linarith only [ht.1,num_0.1,num_1.1,num_2.1,num_3.1,num_4.1,num_5.1,num_6.1,num_7.1,num_8.1,num_9.1,num_10.1,num_11.1,num_12.1]
-  · linarith only [ht.2,num_0.2,num_1.2,num_2.2,num_3.2,num_4.2,num_5.2,num_6.2,num_7.2,num_8.2,num_9.2,num_10.2,num_11.2,num_12.2]
+  · apply (div_le_div_iff₀ hDr hdr).mpr
+    simpa only [one_mul] using
+      (show ((D / d : ℕ) : ℝ) * d ≤ D by exact_mod_cast Nat.div_mul_le_self D d)
+  · apply (div_le_div_iff₀ hdr hDr).mpr
+    simpa only [one_mul, Nat.cast_add, Nat.cast_one] using
+      (show (D : ℝ) ≤ ((D / d + 1 : ℕ) : ℝ) * d by
+        exact_mod_cast (Nat.div_lt_iff_lt_mul hd).mp (Nat.lt_succ_self (D / d)) |>.le)
 
-theorem target_bound : B21NivenConstWidthBound (616/1000000) := by
-  refine ⟨1704968/1000000,1705584/1000000,?_,?_,?_⟩
-  · convert niven_cert.1 using 1 <;> norm_num [nivenTerm,zeta,zterm]
-  · convert niven_cert.2 using 1 <;> norm_num [nivenTerm,zeta,zterm]
+private theorem zeta_rounded (D k N : ℕ) (hD : 0 < D) (hN : 0 < N) :
+    (roundedPowers D (k + 2) N : ℝ) / D +
+        (((N : ℝ) + 1) ^ (k + 1))⁻¹ / ((k : ℝ) + 1) ≤ zeta k ∧
+    zeta k ≤ ((roundedPowers D (k + 2) N : ℝ) + N) / D +
+        ((N : ℝ) ^ (k + 1))⁻¹ / ((k : ℝ) + 1) := by
+  have h := integral_tail k N hN
+  dsimp only at h
+  have h₁ := Finset.sum_le_sum (s := Finset.range N) fun n _ => (rounded_zterm D k n hD).1
+  have h₂ := Finset.sum_le_sum (s := Finset.range N) fun n _ => (rounded_zterm D k n hD).2
+  rw [← Finset.sum_div] at h₁ h₂
+  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+    mul_one, ← Nat.cast_sum, ← roundedPowers_eq_sum] at h₁ h₂
+  exact ⟨(add_le_add h₁ le_rfl).trans h.1, h.2.trans (add_le_add h₂ le_rfl)⟩
+
+private theorem zeta_zero : zeta 0 = Real.pi ^ 2 / 6 := by
+  have h := hasSum_zeta_two.tsum_eq
+  rw [hasSum_zeta_two.summable.tsum_eq_zero_add] at h
+  simpa [zeta, zterm, one_div, Nat.cast_add] using h
+
+private theorem zeta_two : zeta 2 = Real.pi ^ 4 / 90 := by
+  have h := hasSum_zeta_four.tsum_eq
+  rw [hasSum_zeta_four.summable.tsum_eq_zero_add] at h
+  simpa [zeta, zterm, one_div, Nat.cast_add] using h
+
+
+private theorem nivenNumerical0 :
+    (392072898145973371 / 1000000000000000000 : ℝ) ≤ nivenTerm 0 ∧ nivenTerm 0 ≤ (392072898145973372 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 0 (1644934066848226436 / 1000000000000000000 : ℝ) (1644934066848226437 / 1000000000000000000 : ℝ)
+  ·
+    rw [zeta_zero]
+    have h₁ := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3.14159265358979323846) Real.pi_gt_d20.le 2
+    have h₂ := pow_le_pow_left₀ Real.pi_pos.le Real.pi_lt_d20.le 2
+    constructor <;> linarith only [h₁, h₂]
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical1 :
+    (168092624853680591 / 1000000000000000000 : ℝ) ≤ nivenTerm 1 ∧ nivenTerm 1 ≤ (168092629994936171 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 1 (1202056899452436932 / 1000000000000000000 : ℝ) (1202056906881246874 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 1 512 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (1 + 2) 512 = 1202054999532613549 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical2 :
+    (76061597078409832 / 1000000000000000000 : ℝ) ≤ nivenTerm 2 ∧ nivenTerm 2 ≤ (76061597078409834 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 2 (1082323233711138191 / 1000000000000000000 : ℝ) (1082323233711138192 / 1000000000000000000 : ℝ)
+  ·
+    rw [zeta_two]
+    have h₁ := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3.14159265358979323846) Real.pi_gt_d20.le 4
+    have h₂ := pow_le_pow_left₀ Real.pi_pos.le Real.pi_lt_d20.le 4
+    constructor <;> linarith only [h₁, h₂]
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical3 :
+    (35612659164819989 / 1000000000000000000 : ℝ) ≤ nivenTerm 3 ∧ nivenTerm 3 ≤ (35612659998184404 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 3 (1036927754706919594 / 1000000000000000000 : ℝ) (1036927755602968987 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 3 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (3 + 2) 64 = 1036927740701807729 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical4 :
+    (17047407728915502 / 1000000000000000000 : ℝ) ≤ nivenTerm 4 ∧ nivenTerm 4 ≤ (17047407742339800 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 4 (1017343061977717504 / 1000000000000000000 : ℝ) (1017343061991611476 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 4 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (4 + 2) 64 = 1017343061805346897 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical5 :
+    (8280144161453549 / 1000000000000000000 : ℝ) ≤ nivenTerm 5 ∧ nivenTerm 5 ≤ (8280144161665501 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 5 (1008349277381818974 / 1000000000000000000 : ℝ) (1008349277382034479 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 5 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (5 + 2) 64 = 1008349277379609095 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical6 :
+    (4060798874483236 / 1000000000000000000 : ℝ) ≤ nivenTerm 6 ∧ nivenTerm 6 ≤ (4060798874486615 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 6 (1004077356197942710 / 1000000000000000000 : ℝ) (1004077356197946115 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 6 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (6 + 2) 64 = 1004077356197913569 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical7 :
+    (2004367269237788 / 1000000000000000000 : ℝ) ≤ nivenTerm 7 ∧ nivenTerm 7 ≤ (2004367269237906 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 7 (1002008392826082160 / 1000000000000000000 : ℝ) (1002008392826082277 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 7 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (7 + 2) 64 = 1002008392826081768 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical8 :
+    (993586930969186 / 1000000000000000000 : ℝ) ≤ nivenTerm 8 ∧ nivenTerm 8 ≤ (993586930969253 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 8 (1000994575127818054 / 1000000000000000000 : ℝ) (1000994575127818120 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 8 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (8 + 2) 64 = 1000994575127818049 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical9 :
+    (493944502375297 / 1000000000000000000 : ℝ) ≤ nivenTerm 9 ∧ nivenTerm 9 ≤ (493944502375363 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 9 (1000494188604119439 / 1000000000000000000 : ℝ) (1000494188604119504 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 9 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (9 + 2) 64 = 1000494188604119439 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical10 :
+    (246026009615298 / 1000000000000000000 : ℝ) ≤ nivenTerm 10 ∧ nivenTerm 10 ≤ (246026009615364 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 10 (1000246086553308029 / 1000000000000000000 : ℝ) (1000246086553308094 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 10 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (10 + 2) 64 = 1000246086553308029 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical11 :
+    (122698290860462 / 1000000000000000000 : ℝ) ≤ nivenTerm 11 ∧ nivenTerm 11 ≤ (122698290860528 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 11 (1000122713347578476 / 1000000000000000000 : ℝ) (1000122713347578541 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 11 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (11 + 2) 64 = 1000122713347578476 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical12 :
+    (61244383954393 / 1000000000000000000 : ℝ) ≤ nivenTerm 12 ∧ nivenTerm 12 ≤ (61244383954459 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 12 (1000061248135058694 / 1000000000000000000 : ℝ) (1000061248135058759 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 12 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (12 + 2) 64 = 1000061248135058694 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical13 :
+    (30587300695431 / 1000000000000000000 : ℝ) ≤ nivenTerm 13 ∧ nivenTerm 13 ≤ (30587300695497 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 13 (1000030588236307013 / 1000000000000000000 : ℝ) (1000030588236307078 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 13 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (13 + 2) 64 = 1000030588236307013 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical14 :
+    (15282025864762 / 1000000000000000000 : ℝ) ≤ nivenTerm 14 ∧ nivenTerm 14 ≤ (15282025864828 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 14 (1000015282259408646 / 1000000000000000000 : ℝ) (1000015282259408711 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 14 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (14 + 2) 64 = 1000015282259408646 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical15 :
+    (7637139311552 / 1000000000000000000 : ℝ) ≤ nivenTerm 15 ∧ nivenTerm 15 ≤ (7637139311618 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 15 (1000007637197637895 / 1000000000000000000 : ℝ) (1000007637197637960 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 15 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (15 + 2) 64 = 1000007637197637895 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical16 :
+    (3817278693324 / 1000000000000000000 : ℝ) ≤ nivenTerm 16 ∧ nivenTerm 16 ≤ (3817278693390 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 16 (1000003817293264997 / 1000000000000000000 : ℝ) (1000003817293265062 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 16 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (16 + 2) 64 = 1000003817293264997 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical17 :
+    (1908209075280 / 1000000000000000000 : ℝ) ≤ nivenTerm 17 ∧ nivenTerm 17 ≤ (1908209075346 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 17 (1000001908212716549 / 1000000000000000000 : ℝ) (1000001908212716614 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 17 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (17 + 2) 64 = 1000001908212716549 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical18 :
+    (953961123826 / 1000000000000000000 : ℝ) ≤ nivenTerm 18 ∧ nivenTerm 18 ≤ (953961123892 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 18 (1000000953962033869 / 1000000000000000000 : ℝ) (1000000953962033934 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 18 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (18 + 2) 64 = 1000000953962033869 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical19 :
+    (476932759320 / 1000000000000000000 : ℝ) ≤ nivenTerm 19 ∧ nivenTerm 19 ≤ (476932759386 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 19 (1000000476932986785 / 1000000000000000000 : ℝ) (1000000476932986850 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 19 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (19 + 2) 64 = 1000000476932986785 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical20 :
+    (238450445866 / 1000000000000000000 : ℝ) ≤ nivenTerm 20 ∧ nivenTerm 20 ≤ (238450445932 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 20 (1000000238450502725 / 1000000000000000000 : ℝ) (1000000238450502790 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 20 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (20 + 2) 64 = 1000000238450502725 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical21 :
+    (119219911748 / 1000000000000000000 : ℝ) ≤ nivenTerm 21 ∧ nivenTerm 21 ≤ (119219911814 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 21 (1000000119219925962 / 1000000000000000000 : ℝ) (1000000119219926027 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 21 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (21 + 2) 64 = 1000000119219925962 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical22 :
+    (59608185495 / 1000000000000000000 : ℝ) ≤ nivenTerm 22 ∧ nivenTerm 22 ≤ (59608185561 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 22 (1000000059608189049 / 1000000000000000000 : ℝ) (1000000059608189114 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 22 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (22 + 2) 64 = 1000000059608189049 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical23 :
+    (29803502624 / 1000000000000000000 : ℝ) ≤ nivenTerm 23 ∧ nivenTerm 23 ≤ (29803502690 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 23 (1000000029803503513 / 1000000000000000000 : ℝ) (1000000029803503578 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 23 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (23 + 2) 64 = 1000000029803503513 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical24 :
+    (14901554603 / 1000000000000000000 : ℝ) ≤ nivenTerm 24 ∧ nivenTerm 24 ≤ (14901554669 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 24 (1000000014901554826 / 1000000000000000000 : ℝ) (1000000014901554891 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 24 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (24 + 2) 64 = 1000000014901554826 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical25 :
+    (7450711732 / 1000000000000000000 : ℝ) ≤ nivenTerm 25 ∧ nivenTerm 25 ≤ (7450711798 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 25 (1000000007450711788 / 1000000000000000000 : ℝ) (1000000007450711853 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 25 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (25 + 2) 64 = 1000000007450711788 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical26 :
+    (3725334009 / 1000000000000000000 : ℝ) ≤ nivenTerm 26 ∧ nivenTerm 26 ≤ (3725334075 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 26 (1000000003725334023 / 1000000000000000000 : ℝ) (1000000003725334088 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 26 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (26 + 2) 64 = 1000000003725334023 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical27 :
+    (1862659718 / 1000000000000000000 : ℝ) ≤ nivenTerm 27 ∧ nivenTerm 27 ≤ (1862659784 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 27 (1000000001862659722 / 1000000000000000000 : ℝ) (1000000001862659787 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 27 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (27 + 2) 64 = 1000000001862659722 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical28 :
+    (931327429 / 1000000000000000000 : ℝ) ≤ nivenTerm 28 ∧ nivenTerm 28 ≤ (931327495 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 28 (1000000000931327430 / 1000000000000000000 : ℝ) (1000000000931327495 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 28 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (28 + 2) 64 = 1000000000931327430 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical29 :
+    (465662904 / 1000000000000000000 : ℝ) ≤ nivenTerm 29 ∧ nivenTerm 29 ≤ (465662970 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 29 (1000000000465662905 / 1000000000000000000 : ℝ) (1000000000465662970 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 29 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (29 + 2) 64 = 1000000000465662905 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical30 :
+    (232831181 / 1000000000000000000 : ℝ) ≤ nivenTerm 30 ∧ nivenTerm 30 ≤ (232831247 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 30 (1000000000232831182 / 1000000000000000000 : ℝ) (1000000000232831247 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 30 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (30 + 2) 64 = 1000000000232831182 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem nivenNumerical31 :
+    (116415499 / 1000000000000000000 : ℝ) ≤ nivenTerm 31 ∧ nivenTerm 31 ≤ (116415565 / 1000000000000000000 : ℝ) := by
+  apply niven_bracket 31 (1000000000116415500 / 1000000000000000000 : ℝ) (1000000000116415565 / 1000000000000000000 : ℝ)
+  ·
+    have h := zeta_rounded 1000000000000000000 31 64 (by decide) (by decide)
+    have hQ : roundedPowers 1000000000000000000 (31 + 2) 64 = 1000000000116415500 := by decide +kernel
+    rw [hQ] at h
+    refine ⟨le_trans ?_ h.1, h.2.trans ?_⟩ <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+private theorem niven_cert :
+    (1705211137010814797 / 1000000000000000000 : ℝ) ≤ 1 + (∑' k, nivenTerm k) ∧
+    1 + (∑' k, nivenTerm k) ≤ (1705211143464737415 / 1000000000000000000 : ℝ) := by
+  rw [← niven_summable.sum_add_tsum_nat_add 32]
+  have ht := niven_tail 32
+  norm_num at ht
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+  constructor
+  · linarith only [ht.1, nivenNumerical0.1, nivenNumerical1.1, nivenNumerical2.1, nivenNumerical3.1, nivenNumerical4.1, nivenNumerical5.1, nivenNumerical6.1, nivenNumerical7.1, nivenNumerical8.1, nivenNumerical9.1, nivenNumerical10.1, nivenNumerical11.1, nivenNumerical12.1, nivenNumerical13.1, nivenNumerical14.1, nivenNumerical15.1, nivenNumerical16.1, nivenNumerical17.1, nivenNumerical18.1, nivenNumerical19.1, nivenNumerical20.1, nivenNumerical21.1, nivenNumerical22.1, nivenNumerical23.1, nivenNumerical24.1, nivenNumerical25.1, nivenNumerical26.1, nivenNumerical27.1, nivenNumerical28.1, nivenNumerical29.1, nivenNumerical30.1, nivenNumerical31.1]
+  · linarith only [ht.2, nivenNumerical0.2, nivenNumerical1.2, nivenNumerical2.2, nivenNumerical3.2, nivenNumerical4.2, nivenNumerical5.2, nivenNumerical6.2, nivenNumerical7.2, nivenNumerical8.2, nivenNumerical9.2, nivenNumerical10.2, nivenNumerical11.2, nivenNumerical12.2, nivenNumerical13.2, nivenNumerical14.2, nivenNumerical15.2, nivenNumerical16.2, nivenNumerical17.2, nivenNumerical18.2, nivenNumerical19.2, nivenNumerical20.2, nivenNumerical21.2, nivenNumerical22.2, nivenNumerical23.2, nivenNumerical24.2, nivenNumerical25.2, nivenNumerical26.2, nivenNumerical27.2, nivenNumerical28.2, nivenNumerical29.2, nivenNumerical30.2, nivenNumerical31.2]
+
+theorem target_bound : B21NivenConstWidthBound (6453922618 / 1000000000000000000) := by
+  refine ⟨1705211137010814797 / 1000000000000000000, 1705211143464737415 / 1000000000000000000, ?_, ?_, ?_⟩
+  · convert niven_cert.1 using 1 <;> norm_num [nivenTerm, zeta, zterm]
+  · convert niven_cert.2 using 1 <;> norm_num [nivenTerm, zeta, zterm]
   · norm_num
 
 end SharpBounds
 
-set_option pp.fullNames true in
 #print axioms SharpBounds.target_bound

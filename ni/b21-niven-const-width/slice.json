@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "77/125000",
-  "value_display": "6.16e-04 (616/1000000)",
-  "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only.",
+  "value_exact": "3226961309/500000000000000000",
+  "value_display": "6.453922618e-9",
+  "notes": "Reuses CrowdSharp record 31052. Exact ζ(2) and ζ(4) formulas, a 512-term rounded ζ(3) prefix, and the 32-term outer tail give [1.705211137010814797, 1.705211143464737415]. All rounding and tail comparisons are checked by Lean.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "73cbe216fdb767d2aea7ca923e5067bdba5db7a8ac984e447e0700198ebd45b8",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "9d529fb6a1e57dde9c91394d1b16189d8b7ae15a3b1da4324e1a4d1d5453a5e2",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.000616
+  "value_float": 6.453922618e-09
 }
