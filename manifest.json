@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T00:10:48Z",
-  "manifest_sha256": "8a87cc45704f98ac4212e9af6a8ff9cc36cef4c4e768ab8f301114992a0072bd",
+  "generated_at": "2026-12-16T00:16:14Z",
+  "manifest_sha256": "d4cfdab61b373ce78ca2c6f0a8be1504c20d817b8ce1ca45ca0a03b318421ae0",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -210846,24 +210846,24 @@
       "notes": "Simplified reusable proof from 86 to 79 lines (4402 to 4159 bytes). Refactors CrowdSharp record #47292 by albenweeks. Verified with Lean v4.36.0 at trust zero."
     },
     "b36-firoozbakht-log-slope-margin-first-50": {
-      "rel_dir": "b3/b36-firoozbakht-log-slope-margin-first-50",
-      "sha256": "ab9c4576f92f455803d7892a32cc0e9550feec068add7f1f5f7e2476d04dda97",
-      "value_exact": "11/10000",
-      "value_float": 0.0011,
-      "value_display": "0.0011 (11/10000)",
+      "rel_dir": "fi/b36-firoozbakht-log-slope-margin-first-50",
+      "sha256": "86f29bd50cc8324ddccc153393ddab9bb6f1b88feb5db3e75654ec605b82c31a",
+      "value_exact": "24050440537947121/20000000000000000000",
+      "value_float": 0.001202522026897356,
+      "value_display": "0.001202522026897356050",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 241,
-      "source_kb": 13.48,
+      "line_count": 376,
+      "source_kb": 19.72,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Checks all 50 consecutive prime pairs. The two tightest pairs use exact rational logarithm brackets, and the other pairs pass a finite integer-power certificate."
     },
     "b36-gamma0-prime-level-index-ratio-p11-upper": {
       "rel_dir": "b3/b36-gamma0-prime-level-index-ratio-p11-upper",
@@ -222446,24 +222446,24 @@
       "notes": "Verified locally on Lean 4.36.0 at --trust=0 with standard axioms only."
     },
     "b37-zagier-markov-count-ratio-10000-upper": {
-      "rel_dir": "b3/b37-zagier-markov-count-ratio-10000-upper",
-      "sha256": "30afc88cc798eec778a744aeb55b33a0682a64f9d6944a3638d3576adb7a3d00",
-      "value_exact": "11/50",
-      "value_float": 0.22,
-      "value_display": "0.22 (11/50)",
+      "rel_dir": "za/b37-zagier-markov-count-ratio-10000-upper",
+      "sha256": "a65a26573392cdeeab9725e77567bf80925a83031a8d228e2b05c80fd1258e31",
+      "value_exact": "49400371255602708281/250000000000000000000",
+      "value_float": 0.19760148502241084,
+      "value_display": "0.197601485022410833124",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 201,
-      "source_kb": 15.49,
+      "line_count": 231,
+      "source_kb": 16.83,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-09",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
+      "notes": "Exact Markov descent counts 21 maxima, and an exact 27-term logarithm series bounds the ratio."
     },
     "b370-cn-zagreb1-n10": {
       "rel_dir": "b3/b370-cn-zagreb1-n10",
