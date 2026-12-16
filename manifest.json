@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T22:44:56Z",
-  "manifest_sha256": "64f70c3f647222218f94e3062a6cdf155402964ee9bbbe75a8b5ed104c749970",
+  "generated_at": "2026-12-16T22:54:08Z",
+  "manifest_sha256": "82dcdd0f9fff76ed918c38d3c5710647cfdd3ad52aacb90c27cd37687f89073f",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -176187,23 +176187,23 @@
     },
     "b32-chebyshev-theta-le-2x-all-x": {
       "rel_dir": "ch/b32-chebyshev-theta-le-2x-all-x",
-      "sha256": "90bba8e82cd3fa232eb008fa3e8ad2d2338c66879db9dd7889456bc7285c5307",
-      "value_exact": "693147181/500000000",
-      "value_float": 1.386294362,
-      "value_display": "1.38629 (693147181/500000000)",
+      "sha256": "61d8c59454adcc3f20f87a7bc4787899bcfe4c8a1a50cc2c5bd42deb8d4cf595",
+      "value_exact": "557/500",
+      "value_float": 1.114,
+      "value_display": "1.114",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 51,
-      "source_kb": 5.27,
+      "line_count": 3573,
+      "source_kb": 174.17,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Verified rational log-four bracket and global Chebyshev theta inequality."
+      "notes": "Use the verified elementary thirty-factorial tail at 36,288. Below that point verify the upper integer credits with a symbolic bit-length bound for p^256 and monotone real-floor transfer."
     },
     "b32-cubic-totally-real-min-disc-49": {
       "rel_dir": "b3/b32-cubic-totally-real-min-disc-49",
