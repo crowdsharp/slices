@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T02:02:01Z",
-  "manifest_sha256": "09e3680f9fd262c215baa7a206d4aaf7cdeafc7ef83f9a69a6032b2ca5462950",
+  "generated_at": "2026-12-16T02:12:39Z",
+  "manifest_sha256": "dc9564bb2439f6ea8b9d96ac6cb95397413b1d64651d9880f6d3a59bdc9425b2",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -168026,24 +168026,24 @@
       "notes": "Cancel the terms with prime factors 2 and 3. A rank bound controls the remaining residues above 500, and an exact recurrence checks the smaller interval."
     },
     "b29-minkowski-discriminant-base-e": {
-      "rel_dir": "b2/b29-minkowski-discriminant-base-e",
-      "sha256": "2728e083a09653ca7fa4b2812d9f21f4ed5b3de1712c1d383efaa70213f5c217",
-      "value_exact": "738905609/100000000",
-      "value_float": 7.38905609,
-      "value_display": "7.38906 (738905609/100000000)",
+      "rel_dir": "mi/b29-minkowski-discriminant-base-e",
+      "sha256": "7a988b6e0851440e84d828d0b05426e57ef1f6ba70b47e3a3634b786c395414e",
+      "value_exact": "738905609893065022723042746057500781/100000000000000000000000000000000000",
+      "value_float": 7.38905609893065,
+      "value_display": "7.38905609893065022723042746057500781",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 100,
-      "source_kb": 8.02,
+      "line_count": 113,
+      "source_kb": 8.52,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "None"
+      "notes": "Proved the exact exp(2) asymptotic Minkowski bound for totally real fields using an epsilon-dependent degree cutoff. The submitted rational has a 35-digit certified lower approximation."
     },
     "b29-minkowski-quadratic-min-disc": {
       "rel_dir": "b2/b29-minkowski-quadratic-min-disc",
@@ -321727,23 +321727,23 @@
     },
     "santos-msw-hirsch-excess-ratio": {
       "rel_dir": "sa/santos-msw-hirsch-excess-ratio",
-      "sha256": "9a37801232a567ef059fbb224af3e9c9b6aa74b22045f3ed18d6ba5e6196db25",
-      "value_exact": "21/20",
-      "value_float": 1.05,
-      "value_display": "1.05 (21/20)",
+      "sha256": "58d9ff5b84d4276866bef406a1c887a59cbdd4228c769ddedbf3692a92c0f9ac",
+      "value_exact": "15/14",
+      "value_float": 1.0714285714285714,
+      "value_display": "1.07143 (15/14)",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 32,
-      "source_kb": 4.56,
+      "line_count": 25433,
+      "source_kb": 46127.77,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Verifies the arithmetic inequalities in the locked predicate at the existing literature value 21/20. Lean 4.36.0 build and standard-axiom audit passed."
+      "notes": "Checked the explicit 14-dimensional bounded polytope with 28 facets and a pole-to-pole graph distance of 15. The verified geometric witness gives the exact ratio 15/14."
     },
     "santos-msw-non-hirsch-min-dimension": {
       "rel_dir": "sa/santos-msw-non-hirsch-min-dimension",
