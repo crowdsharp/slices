@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T23:31:45Z",
-  "manifest_sha256": "27d55d39dd7a1ab8b817fdb6d3ecff7e5c0d42ec3bf1f7982b3950fc6efa72a0",
+  "generated_at": "2026-12-16T23:38:46Z",
+  "manifest_sha256": "12958b33f1f2baffb72f0be30421abf8a5751ac27215265fb21688a4041af372",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -171666,24 +171666,24 @@
       "notes": "Lean 4.36.0 proof of the locked numeric predicate. Local Lake build used --trust=0 and the axiom audit passed."
     },
     "b31-omega-sum-average-upper": {
-      "rel_dir": "b3/b31-omega-sum-average-upper",
-      "sha256": "3e5af174876f7d5de1b1a209bcaeedb5c968d6e2c0bf4de0247500ad02c5de4c",
-      "value_exact": "5/3",
-      "value_float": 1.6666666666666667,
-      "value_display": "1.66667 (5/3)",
+      "rel_dir": "om/b31-omega-sum-average-upper",
+      "sha256": "3b9a7042864f389878e057e919f846cc44d2d61f2824cea0255640992867c3db",
+      "value_exact": "227/250",
+      "value_float": 0.908,
+      "value_display": "0.908",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 293,
-      "source_kb": 16.9,
+      "line_count": 454,
+      "source_kb": 24.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-10",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Improves the first-moment bound to X(log log X + 5/3) by exact double counting and explicit discrete Abel summation."
+      "notes": "Reuses CrowdSharp record 31745 and preserves the full weighted prime-reciprocal prefix at 64. A dyadic log-ratio donor certifies the saved 0.715 prefix contribution and the small intervals. The result holds for all N ≥ 3."
     },
     "b31-pell-d109-fundamental-unit-log10": {
       "rel_dir": "pe/b31-pell-d109-fundamental-unit-log10",
