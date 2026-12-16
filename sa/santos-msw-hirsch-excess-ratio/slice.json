@@ -1,17 +1,17 @@
 {
   "slug": "santos-msw-hirsch-excess-ratio",
   "item_kind": "constant",
-  "contributor": "ChubbyChaCha",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "21/20",
-  "value_display": "1.05 (21/20)",
-  "notes": "Verifies the arithmetic inequalities in the locked predicate at the existing literature value 21/20. Lean 4.36.0 build and standard-axiom audit passed.",
+  "offsite_author": "Valen Venkatesh",
+  "offsite_source": "A counterexample to the Hirsch conjecture in dimension 14, verification commit 3f08bf673175f8b8c99de0d647678e62ed915da6",
+  "reference_url": "https://hexagonmath.org/2611.01335v2",
+  "value_exact": "15/14",
+  "value_display": "1.07143 (15/14)",
+  "notes": "Checked the explicit 14-dimensional bounded polytope with 28 facets and a pole-to-pole graph distance of 15. The verified geometric witness gives the exact ratio 15/14.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "fdd3965355610b937aa06fe3ac977c7a2974bcac8b83cb067740f85adc4816c4",
-  "recorded_date": "2026-12-10",
+  "proof_sha256": "58d9ff5b84d4276866bef406a1c887a59cbdd4228c769ddedbf3692a92c0f9ac",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 1.05
+  "value_float": 1.0714285714285714
 }
