@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T00:21:26Z",
-  "manifest_sha256": "0e2e6e0403b6513a32a991f8f1b03940da75bc02335017e8647f289d861bd0a7",
+  "generated_at": "2026-12-16T00:32:44Z",
+  "manifest_sha256": "404979e6bb507bc27216e35595f7a85af48b64a9c494b89eee6ca604270c1f38",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -113447,23 +113447,23 @@
     },
     "b22-collatz-korec-exponent-07925": {
       "rel_dir": "co/b22-collatz-korec-exponent-07925",
-      "sha256": "b94db5375228b460d38743cf923ae7a1451126f4e6889c74c8fb2a31589147c7",
-      "value_exact": "792481251/1000000000",
-      "value_float": 0.792481251,
-      "value_display": "792481251/1000000000",
+      "sha256": "c36f99738079bf3e81dab0bbd134c9b46990b55118aeae9fbd5bcc30a0b1b60c",
+      "value_exact": "1/1000000",
+      "value_float": 1e-06,
+      "value_display": "0.000001",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 1503,
-      "source_kb": 62.1,
+      "line_count": 6391,
+      "source_kb": 243.35,
       "has_target_lean": true,
       "contributor": "albenweeks",
-      "recorded_date": "2026-12-07",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Natural-density-one descent with theta just above log(3)/log(4). Uses M. Sharpe's MIT parity and growth lemmas (github.com/msharpe248/collatz), tilted binomial counting and dyadic summation. This is a power bound for orbit values, not the exponent of an exceptional counting function."
+      "notes": "Idris Ali Shaik proves stretched-logarithmic descent on a natural-density-one set. The Lean 4.36.0 port transfers to ordinary Collatz iterates by the exact timing map. The resulting theorem establishes the locked density statement for every positive real exponent."
     },
     "b22-collatz-krasikov-lagarias-084": {
       "rel_dir": "b2/b22-collatz-krasikov-lagarias-084",
