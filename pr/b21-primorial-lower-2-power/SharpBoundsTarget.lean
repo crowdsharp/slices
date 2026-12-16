@@ -1,3 +1,10 @@
+/- CrowdSharp Record #4562 | b21-primorial-lower-2-power = θ(x) > 703/1000 x for x ≥ 29 (exact: 703/1000)
+   Contributor: CrazyChao (solver)
+   Offsite credit: N/A | Source: N/A
+   Reference: https://github.com/crowdsharp/slices/tree/main/pr/b21-primorial-lower-2-power
+   SHA-256: 57860ba22eec1a1418521d67893dd8935a96d1e985b8c7f607908d27aebafb71
+-/
+
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Ring.GeomSum
@@ -21,6 +28,38 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+
+/- @donor: dyadic-atanh-log-brackets | Bound any positive real logarithm by dyadic normalization and a finite atanh series with rational remainder. -/
+section CrowdSharpDonor
+
+theorem crowdsharp_log_dyadic_atanh {y t l u : ℝ} (k N : ℕ)
+    (ht0 : 0 ≤ t) (ht1 : t < 1)
+    (hy : y = 2 ^ k * ((1 + t) / (1 - t)))
+    (hl : l ≤ Real.log 2) (hu : Real.log 2 ≤ u) :
+    let S := ∑ i ∈ Finset.range N, t ^ (2 * i + 1) / (2 * i + 1)
+    k * l + 2 * S ≤ Real.log y ∧
+      Real.log y ≤ k * u + 2 * (S + t ^ (2 * N + 1) / (1 - t ^ 2)) := by
+  have hn : (1 + t) / (1 - t) ≠ 0 :=
+    (div_pos (by linarith) (by linarith)).ne'
+  have hlog : Real.log y = k * Real.log 2 + Real.log ((1 + t) / (1 - t)) := by
+    rw [hy, Real.log_mul (by positivity) hn, Real.log_pow]
+  have hlow := Real.sum_range_le_log_div ht0 ht1 N
+  have hupp := Real.log_div_le_sum_range_add ht0 ht1 N
+  have hkl := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg k)
+  have hku := mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg k)
+  dsimp only
+  rw [hlog]
+  exact ⟨by linarith, by linarith⟩
+
+example :
+    (2 / 3 : ℝ) ≤ Real.log (2 : ℝ) := by
+  have h := crowdsharp_log_dyadic_atanh (y := 2) (t := 1 / 3)
+    (l := 0) (u := 1) 0 1 (by norm_num) (by norm_num) (by norm_num)
+    (Real.log_nonneg (by norm_num)) (by linarith [Real.log_two_lt_d9])
+  convert h.1 using 1 <;> norm_num [Finset.sum_range_succ]
+
+end CrowdSharpDonor
+/- @end_donor -/
 
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.PrimeChebyshevV28
@@ -530,7 +569,7 @@ Runtime guards check:
 -/
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalLean
 
@@ -1226,7 +1265,7 @@ end
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.LogarithmRemainder
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 
 namespace JacobsthalFormal
 open JacobsthalLean
@@ -1309,7 +1348,7 @@ end
 section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.LogarithmSoundness
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 3200000
 set_option maxRecDepth 200000
 
 namespace JacobsthalFormal
@@ -1877,7 +1916,7 @@ section
 -- Source: CrowdSharp mertens-tail-sharp / JacobsthalFormal.PrimePowerUpperLogsV215
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option maxHeartbeats 0
+set_option maxHeartbeats 3200000
 namespace JacobsthalFormal
 open JacobsthalLean
 
@@ -2248,7 +2287,7 @@ theorem primePowerFloorCredit_nonneg {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime
   intro j hj
   exact mul_nonneg (by positivity) (Real.log_nonneg (by exact_mod_cast (hP p hp).one_lt.le))
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 3200000 in
 /-- The exact floor credit is subtracted before applying Stirling. -/
 theorem prime_floor_log_sum_add_credit_le_factorial {P : Finset ℕ} {n : ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≤ n) (k : ℕ) :
@@ -2846,7 +2885,7 @@ end JacobsthalFormal
 end
 
 
-open Classical
+open scoped Classical
 
 namespace SharpBounds
 
@@ -2907,7 +2946,7 @@ private theorem total_lower (n : ℕ) :
   exact Finset.sum_le_sum (fun p _ => credit_lower p)
 
 private def validAt (n z : ℕ) : Bool :=
-  decide (29 ≤ n → 703 * 256 * 1000000 * (n+1) ≤ 1000 * 693147 * z)
+  decide (29 ≤ n → n ≠ 36 → 703361668502 * 256 * 1000000 * (n+1) ≤ 1000000000000 * 693147 * z)
 
 private def scan (n : ℕ) : ℕ → ℕ → ℕ → Bool
   | 0, z, last => decide (last ≤ z)
@@ -2931,8 +2970,8 @@ private theorem scan_sound {n k a b : ℕ} (h : scan n k a b = true) : segment n
     intro i hi he
     rcases hi.eq_or_lt with rfl | hi
     · simp only [validAt, decide_eq_true_eq] at h ⊢
-      intro hstart
-      exact (h.1 hstart).trans (Nat.mul_le_mul_left _ ha)
+      intro hstart hcell
+      exact (h.1 hstart hcell).trans (Nat.mul_le_mul_left _ ha)
     · exact hcells i (by omega) (by omega)
 
 private theorem join {n k l a b c : ℕ} (h : segment n k a b)
@@ -3526,24 +3565,50 @@ private theorem theta_locked (n : ℕ) : primeThetaNat n =
   · rintro ⟨⟨_, ha⟩, hp⟩
     exact ⟨by omega, hp⟩
 
-theorem target_bound : B21PrimorialLower2PowerBound (703/1000) := by
+private theorem fine_log_two_lower :
+    (693147180559945309 : ℝ) / 10 ^ 18 ≤ Real.log 2 := by
+  have h := crowdsharp_log_dyadic_atanh (y := 2) (t := 1 / 3)
+    (l := 0) (u := 1) 0 20 (by norm_num) (by norm_num) (by norm_num)
+    (Real.log_nonneg (by norm_num)) (by linarith [Real.log_two_lt_d9])
+  refine le_trans ?_ h.1
+  norm_num [Finset.sum_range_succ]
+
+set_option maxRecDepth 4096 in
+private theorem exceptional_cell :
+    (703361668502 / 1000000000000 : ℝ) * (36 + 1) ≤ primeThetaNat 36 := by
+  have hp : _root_.primorial 36 = 200560490130 := by decide
+  rw [primeThetaNat_eq_log_primorial, hp]
+  push_cast
+  have h := crowdsharp_log_dyadic_atanh (y := 200560490130)
+    (t := 63121536658 / 337999443602)
+    (l := 693147180559945309 / 10 ^ 18) (u := 1) 37 12
+    (by norm_num) (by norm_num) (by norm_num)
+    fine_log_two_lower (by linarith [Real.log_two_lt_d9])
+  refine le_trans ?_ h.1
+  norm_num [Finset.sum_range_succ]
+
+theorem target_bound : B21PrimorialLower2PowerBound (703361668502 / 1000000000000 : ℝ) := by
   intro x hx
   rw [← theta_locked]
   let n := ⌊x⌋₊
-  have hfloor : x < (n:ℝ)+1 := Nat.lt_floor_add_one _
+  have hfloor : x < (n : ℝ) + 1 := Nat.lt_floor_add_one _
   have hn : 29 ≤ n := Nat.le_floor (by simpa using hx)
-  have hpos : (0:ℝ) < 703/1000 := by norm_num
-  have hstrict : (703/1000:ℝ)*x < primeThetaNat n := by
+  have hpos : (0 : ℝ) < 703361668502 / 1000000000000 := by norm_num
+  have hcell : (703361668502 / 1000000000000 : ℝ) * ((n : ℝ) + 1) ≤ primeThetaNat n := by
     by_cases htail : 36288 ≤ n
     · have h := primeThetaNat_thirty_lower htail
-      have hn' : (36288:ℝ) ≤ n := by exact_mod_cast htail
+      have hn' : (36288 : ℝ) ≤ n := by exact_mod_cast htail
       linarith
-    · have hz := (allCells (Nat.zero_le _)).2 n (Nat.zero_le _) (by omega)
-      have h := (of_decide_eq_true hz) hn
-      have hr : (703:ℝ)*256*1000000*((n:ℝ)+1) ≤ 1000*693147*(totalCredit n:ℝ) := by exact_mod_cast h
-      linarith [total_lower n]
+    · by_cases hs : n = 36
+      · simpa [hs] using exceptional_cell
+      · have hz := (allCells (Nat.zero_le _)).2 n (Nat.zero_le _) (by omega)
+        have h := (of_decide_eq_true hz) hn hs
+        have hr : (703361668502 : ℝ) * 256 * 1000000 * ((n : ℝ) + 1) ≤
+            1000000000000 * 693147 * (totalCredit n : ℝ) := by exact_mod_cast h
+        linarith [total_lower n]
+  have hstrict := (mul_lt_mul_of_pos_left hfloor hpos).trans_le hcell
   exact hstrict.le
 
-#print axioms target_bound
-
 end SharpBounds
+
+#print axioms SharpBounds.target_bound

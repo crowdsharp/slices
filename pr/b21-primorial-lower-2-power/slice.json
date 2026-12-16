@@ -1,17 +1,17 @@
 {
   "slug": "b21-primorial-lower-2-power",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "703/1000",
-  "value_display": "θ(x) > 703/1000 x for x ≥ 29",
-  "notes": "Certifies each integer cell up to the analytic cutoff 36288 using lower bounds for prime logarithms and the next right endpoint. For larger x the proof uses the elementary 0.9 times floor(x) donor from the CrowdSharp mertens-tail-sharp slice. The theorem is valid for all real x ≥ 29.",
+  "offsite_author": "CrazyChao (elementary tail and original cell certificates)",
+  "offsite_source": "CrowdSharp record 4562",
+  "reference_url": "https://crowdsharp.org/api/records/4562",
+  "value_exact": "351680834251/500000000000",
+  "value_display": "0.703361668502",
+  "notes": "Replay the verified elementary tail and integer-credit cells. The only unresolved floor cell is n=36; its primorial is 200560490130 and its logarithm is bounded by the dyadic atanh donor.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "57860ba22eec1a1418521d67893dd8935a96d1e985b8c7f607908d27aebafb71",
-  "recorded_date": "2026-12-09",
+  "proof_sha256": "3b3483c66ce741b42be19d235fa0e1d2b273a442a3afb7b4d3b56898cc5d835a",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.703
+  "value_float": 0.703361668502
 }
