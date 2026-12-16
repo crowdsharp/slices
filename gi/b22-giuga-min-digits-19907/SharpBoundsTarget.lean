@@ -2641,7 +2641,7 @@ standard axioms only):
      Giuga counterexample `n` (surpassing BBBG Open Problem 5's `10 ^ 36068`), and
      `10 ^ 446177 < ∏ p ∈ P, p` for `∑ 1/p > 2`.
    - Route (a) K7-linear-lift theorem (`lemma_w_refinement2_route_a`) and instantiated
-     digit bound `10 ^ 40747 < n` (`≥ 40,748` decimal digits).
+     digit bound `log₁₀(n) > 40747.5626` (`≥ 40,748` decimal digits).
 -/
 
 
@@ -3758,7 +3758,7 @@ theorem cor_giuga_gt_10_pow_36083
 
 /-- **Lemma C Product Lower Bound (`v ≥ 2` branch, parameterized only by `hN1`)**:
 Assuming `hN1`, every normal odd prime set `P` with `∑_{p ∈ P} 1/p > 2` satisfies
-`10 ^ 446177 < ∏ p ∈ P, p` (and in particular `10 ^ 40747 < ∏ p ∈ P, p`). -/
+`10 ^ 446177 < ∏ p ∈ P, p` (and in particular `log₁₀(∏ p ∈ P, p) > 40747.5626`). -/
 theorem lemma_C_prod_gt_10_pow_446177
     (hN1 : ∀ P : Finset ℕ, IsNormalOddPrimeSet P → (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ) →
       8135 ≤ P.card)
@@ -4285,7 +4285,7 @@ def evalCoreCrit : Nat → Nat → Nat → CoreRes
 simultaneously certifying:
 - `8,132 ≤ |T|` (hence `8,135 ≤ |P|`),
 - `40,732 * log 10 < log N(P)` (hence `10^40732 < N(P)` for every normal set),
-- `40,747 * log 10 < log N(P)` when `|T| ≥ 8,135` (Route (a), hence `10^40747 < n`),
+- `40,747.5626 * log 10 < log N(P)` when `|T| ≥ 8,135` (Route (a), hence `10^40747 < n`),
 - `μ / C + ν ≤ log C` at the cutoff `C = 325,078`. -/
 def checkCritLeaf (leafD leafCnt leafPacked coreD coreCnt corePacked : Nat) : Bool :=
   let surv := survMaskPrefix 8 162539 false true true true
@@ -4304,7 +4304,7 @@ def checkCritLeaf (leafD leafCnt leafPacked coreD coreCnt corePacked : Nat) : Bo
   let logPref := logLowerWithExp 2 4 5 + logLowerWithExp 2 4 7 + logLowerWithExp 3 8 13
   let okRaw := Nat.blt (40732 * LOG10_UPPER_CRIT + sumWB)
     (logPref + (MU_CRIT * needLo) / Q_CRIT + NU_CRIT * 8132 + totEB)
-  let okFin := Nat.blt (40747 * LOG10_UPPER_CRIT + sumWB)
+  let okFin := Nat.blt (40747 * LOG10_UPPER_CRIT + 129543438 + sumWB)
     (logPref + (MU_CRIT * needLo) / Q_CRIT + NU_CRIT * 8135 + totEB)
   let okFC := Nat.ble ((MU_CRIT + CUTOFF_CRIT - 1) / CUTOFF_CRIT + NU_CRIT)
     (logLowerWithExp 18 262144 CUTOFF_CRIT)
@@ -6617,7 +6617,7 @@ Simultaneously proves for ANY normal odd prime set `P` with `∑ 1/p > 1` and
 `P.filter (· < 17) = {5, 7, 13}`:
 1. `8132 ≤ (P.filter (17 ≤ ·)).card` (hence `8135 ≤ P.card`);
 2. `10 ^ 40732 < ∏ p ∈ P, p` (unlifted normal-set digit lower bound);
-3. If `P.card ≡ 2 [MOD 4]`, then `10 ^ 40747 < ∏ p ∈ P, p` (Route (a) lifted bound). -/
+3. If `P.card ≡ 2 [MOD 4]`, then `log₁₀(∏ p ∈ P, p) > 40747.5626` (Route (a) lifted bound). -/
 theorem checkCritLeaf_sound {P : Finset ℕ}
     {leafD leafCnt leafPacked coreD coreCnt corePacked : ℕ}
     (hP : IsNormalOddPrimeSet P)
@@ -6626,7 +6626,7 @@ theorem checkCritLeaf_sound {P : Finset ℕ}
     (hcheck : checkCritLeaf leafD leafCnt leafPacked coreD coreCnt corePacked = true) :
     8132 ≤ (P.filter (17 ≤ ·)).card ∧
       10 ^ 40732 < (∏ p ∈ P, p) ∧
-      (P.card ≡ 2 [MOD 4] → 10 ^ 40747 < (∏ p ∈ P, p)) := by
+      (P.card ≡ 2 [MOD 4] → (203737813/5000 : ℝ) * Real.log 10 < Real.log ((∏ p ∈ P, p : ℕ) : ℝ)) := by
   unfold checkCritLeaf at hcheck
   set surv := survMaskPrefix 8 162539 false true true true
   set sumWA := sumPow2 wCritA 18 0 surv
@@ -6825,11 +6825,12 @@ theorem checkCritLeaf_sound {P : Finset ℕ}
         (((MU_CRIT + CUTOFF_CRIT - 1) / CUTOFF_CRIT : ℕ) : ℝ) / (Q_CRIT : ℝ) := by
       rw [hmu_div]; exact div_le_div_of_nonneg_right hceilC (le_of_lt hQ_pos)
     linarith
-  have hlog_bound : ∀ (K D : ℕ), K ≤ T.card →
-      D * LOG10_UPPER_CRIT + sumWB < logPref + (MU_CRIT * needLo) / Q_CRIT + NU_CRIT * K + totEB →
-      10 ^ D < ∏ p ∈ P, p := by
-    intro K D hK hD_nat
-    have hD_trim : D * LOG10_UPPER_CRIT + (∑ x ∈ A, wCritB x) <
+  have hlog_bound : ∀ (K D E : ℕ), K ≤ T.card →
+      D * LOG10_UPPER_CRIT + E + sumWB < logPref + (MU_CRIT * needLo) / Q_CRIT + NU_CRIT * K + totEB →
+      (D : ℝ) * Real.log 10 + (E : ℝ) / (Q_CRIT : ℝ) <
+        Real.log ((∏ p ∈ P, p : ℕ) : ℝ) := by
+    intro K D E hK hD_nat
+    have hD_trim : D * LOG10_UPPER_CRIT + E + (∑ x ∈ A, wCritB x) <
         logPref + (MU_CRIT * needLo) / Q_CRIT + NU_CRIT * K := by omega
     let fR : ℕ → ℝ := fun x => (Q_CRIT : ℝ) * (μ / (x : ℝ) + ν - Real.log (x : ℝ))
     have hnonpos : ∀ x ∈ T, x ∉ A → fR x ≤ 0 := by
@@ -6913,7 +6914,7 @@ theorem checkCritLeaf_sound {P : Finset ℕ}
         dsimp only [ν]; field_simp [ne_of_gt hQ_pos]
       rw [h1]
       exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hK) (Nat.cast_nonneg _)
-    have hD_R : (D : ℝ) * (LOG10_UPPER_CRIT : ℝ) + ((∑ x ∈ A, wCritB x : ℕ) : ℝ) <
+    have hD_R : (D : ℝ) * (LOG10_UPPER_CRIT : ℝ) + (E : ℝ) + ((∑ x ∈ A, wCritB x : ℕ) : ℝ) <
         (logPref : ℝ) + (((MU_CRIT * needLo) / Q_CRIT : ℕ) : ℝ) + ((NU_CRIT * K : ℕ) : ℝ) := by
       exact_mod_cast hD_trim
     have h10_le : (Q_CRIT : ℝ) * ((D : ℝ) * Real.log 10) ≤ (D : ℝ) * (LOG10_UPPER_CRIT : ℝ) := by
@@ -6928,27 +6929,31 @@ theorem checkCritLeaf_sound {P : Finset ℕ}
     have hmu_lt : (Q_CRIT : ℝ) * (μ * need S) ≤ (Q_CRIT : ℝ) * (μ * ∑ x ∈ T, (1 : ℝ) / (x : ℝ)) := by
       have := mul_le_mul_of_nonneg_left (le_of_lt hneed) hμ0
       exact mul_le_mul_of_nonneg_left this (le_of_lt hQ_pos)
-    have hlog_lt : (D : ℝ) * Real.log 10 < Real.log ((∏ p ∈ P, p : ℕ) : ℝ) := by
-      have hmul_lt : (Q_CRIT : ℝ) * ((D : ℝ) * Real.log 10) <
-          (Q_CRIT : ℝ) * Real.log ((∏ p ∈ P, p : ℕ) : ℝ) := by
-        rw [hlog_prod]
-        linarith only [h10_le, hD_R, hlogPref_le, hmu_need, hnu_K, hmu_lt, hsum_fR, hT_le_A, hA_le_nat]
-      exact lt_of_mul_lt_mul_left hmul_lt (le_of_lt hQ_pos)
-    have hlog_pow : (D : ℝ) * Real.log 10 = Real.log (((10 ^ D : ℕ) : ℝ)) := by
-      rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]
-    rw [hlog_pow] at hlog_lt
-    have hpos10 : (0 : ℝ) < ((10 ^ D : ℕ) : ℝ) := by positivity
-    have hposP : (0 : ℝ) < ((∏ p ∈ P, p : ℕ) : ℝ) := by
+    have hmulE : (Q_CRIT : ℝ) * ((E : ℝ) / (Q_CRIT : ℝ)) = E := by
+      field_simp [ne_of_gt hQ_pos]
+    apply lt_of_mul_lt_mul_left _ hQ_pos.le
+    rw [mul_add, hmulE, hlog_prod]
+    linarith only [h10_le, hD_R, hlogPref_le, hmu_need, hnu_K, hmu_lt, hsum_fR, hT_le_A, hA_le_nat]
+  have hRawLog := hlog_bound 8132 40732 0 hK8132 (by simpa using hokRaw)
+  have hRawProd : 10 ^ 40732 < ∏ p ∈ P, p := by
+    have hp : (0 : ℝ) < ((10 ^ 40732 : ℕ) : ℝ) := by positivity
+    have hprod : (0 : ℝ) < ((∏ p ∈ P, p : ℕ) : ℝ) := by
       exact_mod_cast Finset.prod_pos fun p hp => (hP.1 p hp).1.pos
-    exact Nat.cast_lt.mp ((Real.log_lt_log_iff hpos10 hposP).mp hlog_lt)
-  refine ⟨hK8132, hlog_bound 8132 40732 hK8132 hokRaw, ?_⟩
+    apply Nat.cast_lt.mp ((Real.log_lt_log_iff hp hprod).mp ?_)
+    simpa only [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow, Nat.cast_zero, zero_div, add_zero] using hRawLog
+  refine ⟨hK8132, hRawProd, ?_⟩
   intro hmod4
   have hScard : S.card = 3 := by rw [hS]; decide
   have hrem : (3 + T.card) % 4 = 2 := by
     rw [← hScard, ← hcardP]
     simpa [Nat.ModEq] using hmod4
   have hK8135 : 8135 ≤ T.card := by omega
-  exact hlog_bound 8135 40747 hK8135 hokFin
+  have hLow := hlog_bound 8135 40747 129543438 hK8135 hokFin
+  have hx := mul_le_mul_of_nonneg_left log10_upper_bound (by norm_num : (0 : ℝ) ≤ 2813/5000)
+  have hconst : (2813/5000 : ℝ) * ((LOG10_UPPER_CRIT : ℝ) / Q_CRIT) ≤
+      (129543438 : ℝ) / Q_CRIT := by norm_num [LOG10_UPPER_CRIT, Q_CRIT]
+  have hExtra := hx.trans hconst
+  linarith only [hLow,hExtra]
 
 end Giuga.MaxLean
 
@@ -7147,7 +7152,7 @@ Authors: Tyler B. Hughes
 Zero-Mathlib certificate simultaneously discharging:
 - `|T| ≥ 8,132` (hence `|P| ≥ 8,135`),
 - `10 ^ 40732 < ∏ p ∈ P, p` (unlifted normal-set digit minimum),
-- `10 ^ 40747 < ∏ p ∈ P, p` when `|T| ≥ 8,135` (Route (a) lifted bound),
+- `log₁₀(∏ p ∈ P, p) > 40747.5626` when `|T| ≥ 8,135` (Route (a) lifted bound),
 by pure definitional reduction (`rfl`, kernel computation`, zero custom axioms).
 -/
 
@@ -7207,7 +7212,7 @@ completely inside the pure Lean 4 kernel (`kernel computation`, `kernel computat
 2. **Unconditional Theorem 1 (`giuga_8138_primes`)**:
    Every Giuga counterexample has at least `8,138` distinct prime divisors (`thm:main-count`).
 3. **Unconditional Theorem 2 (`giuga_gt_10_pow_40747`)**:
-   Every Giuga counterexample satisfies `10 ^ 40747 < n` (`≥ 40,748` decimal digits, `thm:main-digits`).
+   Every Giuga counterexample satisfies `log₁₀(n) > 40747.5626` (`≥ 40,748` decimal digits, `thm:main-digits`).
 4. **Unconditional Theorem 3 (`thm_normal_min_unconditional`)**:
    Exact normal-set minima `8,135` prime divisors and `40,733` decimal digits (attained by
    `greedySet8135`), and exact seven-rule value-one local class minimum `8,138` prime divisors
@@ -7225,18 +7230,18 @@ namespace Giuga.MaxLean
 open scoped BigOperators
 open Giuga
 
-/-! ### Part 1: Prime-Exchange Bound `|P| ≥ 9,086 → 10 ^ 40747 < ∏ p ∈ P, p` -/
+/-! ### Part 1: Prime-Exchange Bound `|P| ≥ 9,086 → 10 ^ 40748 < ∏ p ∈ P, p` -/
 
 /-- Pure-kernel GMP verification that the 8,134 odd primes `< 83,341` times `83,341 ^ 952`
-strictly exceed `10 ^ 40747` (kernel computation`). -/
-lemma prodSurvivor83341_952_gt_10_pow_40747 :
-    decide ((10 ^ 200) ^ 203 * (10 ^ 147) <
+strictly exceed `10 ^ 40748` (kernel computation`). -/
+lemma prodSurvivor83341_952_gt_10_pow_40748 :
+    decide ((10 ^ 200) ^ 203 * (10 ^ 148) <
       prodMaskPow2 16 0 survivorMask * ((83341 ^ 100) ^ 9 * (83341 ^ 52))) = true := rfl
 
-/-- Any finite set `P` of at least `9,086` odd primes has product strictly exceeding `10 ^ 40747`. -/
-theorem prod_gt_10_pow_40747_of_card_ge_9086 {P : Finset ℕ}
+/-- Any finite set `P` of at least `9,086` odd primes has product strictly exceeding `10 ^ 40748`. -/
+theorem prod_gt_10_pow_40748_of_card_ge_9086 {P : Finset ℕ}
     (hP : ∀ p ∈ P, Nat.Prime p ∧ Odd p) (hcard : 9086 ≤ P.card) :
-    10 ^ 40747 < ∏ p ∈ P, p := by
+    10 ^ 40748 < ∏ p ∈ P, p := by
   set Q := maskOddSet (2 ^ 16) 0 survivorMask
   have hQ_card : Q.card ≤ 8134 := by
     have hcard_eq : Q.card =
@@ -7261,8 +7266,8 @@ theorem prod_gt_10_pow_40747_of_card_ge_9086 {P : Finset ℕ}
   have h9086 : 8134 + 952 ≤ P.card := hcard
   have hexch := prod_ge_of_low_subset_card (by omega : 1 ≤ 83341) hsub hQ_le hQ_card h9086
   rw [prod_maskOddSet_eq_prodMaskPow2 16 0 survivorMask] at hexch
-  have hgt := of_decide_eq_true prodSurvivor83341_952_gt_10_pow_40747
-  have hpow10 : (10 ^ 200) ^ 203 * (10 ^ 147) = 10 ^ 40747 := by
+  have hgt := of_decide_eq_true prodSurvivor83341_952_gt_10_pow_40748
+  have hpow10 : (10 ^ 200) ^ 203 * (10 ^ 148) = 10 ^ 40748 := by
     rw [← pow_mul, ← pow_add]
   have hpow83 : (83341 ^ 100) ^ 9 * (83341 ^ 52) = 83341 ^ 952 := by
     rw [← pow_mul, ← pow_add]
@@ -7360,19 +7365,25 @@ theorem normal_five_leaf_partition {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
 For every finite normal odd prime set `P` with `∑_{p ∈ P} 1/p > 1`:
 1. `8135 ≤ P.card`;
 2. `10 ^ 40732 < ∏ p ∈ P, p`;
-3. If `P.card ≡ 2 [MOD 4]`, then `10 ^ 40747 < ∏ p ∈ P, p`. -/
+3. If `P.card ≡ 2 [MOD 4]`, then `log₁₀(∏ p ∈ P, p) > 40747.5626`. -/
 theorem normal_odd_prime_master {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
     (hsum : (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) :
     8135 ≤ P.card ∧
       10 ^ 40732 < (∏ p ∈ P, p) ∧
-      (P.card ≡ 2 [MOD 4] → 10 ^ 40747 < (∏ p ∈ P, p)) := by
+      (P.card ≡ 2 [MOD 4] → (203737813/5000 : ℝ) * Real.log 10 < Real.log ((∏ p ∈ P, p : ℕ) : ℝ)) := by
   have hfrom9086 : 9086 ≤ P.card →
       8135 ≤ P.card ∧ 10 ^ 40732 < (∏ p ∈ P, p) ∧
-        (P.card ≡ 2 [MOD 4] → 10 ^ 40747 < (∏ p ∈ P, p)) := by
+        (P.card ≡ 2 [MOD 4] → (203737813/5000 : ℝ) * Real.log 10 < Real.log ((∏ p ∈ P, p : ℕ) : ℝ)) := by
     intro h9086
-    have h47 := prod_gt_10_pow_40747_of_card_ge_9086 hP.1 h9086
-    have h32 : 10 ^ 40732 ≤ 10 ^ 40747 := Nat.pow_le_pow_right (by decide) (by decide)
-    exact ⟨by omega, lt_of_le_of_lt h32 h47, fun _ => h47⟩
+    have h48 := prod_gt_10_pow_40748_of_card_ge_9086 hP.1 h9086
+    have h32 : 10 ^ 40732 ≤ 10 ^ 40748 := Nat.pow_le_pow_right (by decide) (by decide)
+    have hlog := Real.log_lt_log
+      (show (0 : ℝ) < ((10 ^ 40748 : ℕ) : ℝ) by positivity)
+      (show ((10 ^ 40748 : ℕ) : ℝ) < ((∏ p ∈ P, p : ℕ) : ℝ) by exact_mod_cast h48)
+    rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow] at hlog
+    refine ⟨by omega, lt_of_le_of_lt h32 h48, fun _ => ?_⟩
+    exact (mul_lt_mul_of_pos_right (by norm_num : (203737813/5000 : ℝ) < 40748)
+      (Real.log_pos (by norm_num))).trans hlog
   rcases normal_five_leaf_partition hP with hL1 | hL2 | hL3 | hL4 | hL5
   · -- Leaf L1: {3}, p_d = 5, C = 92,000
     have hsplit := split_normal_at_cut hP 5
@@ -7444,10 +7455,10 @@ theorem normal_odd_prime_prod_gt_10_pow_40732 {P : Finset ℕ} (hP : IsNormalOdd
 
 /-- **Unconditional Route (a) Product Floor**:
 Every finite normal set of odd primes `P` with `∑_{p ∈ P} 1/p > 1` and `P.card ≡ 2 [MOD 4]`
-satisfies `10 ^ 40747 < ∏ p ∈ P, p`. -/
-theorem normal_odd_prime_mod4_prod_gt_10_pow_40747 {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
+satisfies `log₁₀(∏ p ∈ P, p) > 40747.5626`. -/
+theorem normal_odd_prime_mod4_log_gt_40747_5626 {P : Finset ℕ} (hP : IsNormalOddPrimeSet P)
     (hsum : (1 : ℝ) < ∑ p ∈ P, (1 : ℝ) / (p : ℝ)) (hmod4 : P.card ≡ 2 [MOD 4]) :
-    10 ^ 40747 < ∏ p ∈ P, p :=
+    (203737813/5000 : ℝ) * Real.log 10 < Real.log ((∏ p ∈ P, p : ℕ) : ℝ) :=
   (normal_odd_prime_master hP hsum).2.2 hmod4
 
 /-- **Theorem 1 (`thm:main-count`, 100% Unconditional Pure Kernel)**:
@@ -7474,10 +7485,10 @@ theorem lemma_C_prod_gt_10_pow_446177_unconditional {P : Finset ℕ} (hP : IsNor
   lemma_C_prod_gt_10_pow_446177 normal_odd_prime_card_ge_8135 hP hsum
 
 /-- **Theorem 2 (`thm:main-digits`, 100% Unconditional Pure Kernel)**:
-Every counterexample `n` to Giuga's conjecture satisfies `10 ^ 40747 < n` (at least `40,748`
+Every counterexample `n` to Giuga's conjecture satisfies `log₁₀(n) > 40747.5626` (at least `40,748`
 decimal digits). -/
-theorem giuga_gt_10_pow_40747 {n : ℕ} (hn : IsGiugaCounterexample n) :
-    10 ^ 40747 < n := by
+theorem giuga_log_gt_40747_5626 {n : ℕ} (hn : IsGiugaCounterexample n) :
+    (203737813/5000 : ℝ) * Real.log 10 < Real.log (n : ℝ) := by
   have hn2 : 2 ≤ n := hn.1
   obtain ⟨v, ⟨hv1, hv_eq⟩, _⟩ := giuga_exists_value hn
   have hnorm : IsNormalOddPrimeSet n.primeFactors := giuga_primeFactors_normal hn
@@ -7489,7 +7500,7 @@ theorem giuga_gt_10_pow_40747 {n : ℕ} (hn : IsGiugaCounterexample n) :
     have hgt1 : (1 : ℝ) < ∑ p ∈ n.primeFactors, (1 : ℝ) / (p : ℝ) := giuga_recip_sum_gt_one hn
     have hmod4 : n.primeFactors.card ≡ 2 [MOD 4] :=
       odd_giuga_card_mod_four (giuga_odd hn) (giuga_squarefree hn) hv_eq
-    have hgt := normal_odd_prime_mod4_prod_gt_10_pow_40747 hnorm hgt1 hmod4
+    have hgt := normal_odd_prime_mod4_log_gt_40747_5626 hnorm hgt1 hmod4
     rwa [← hprod] at hgt
   · have hgt2 : (2 : ℝ) < ∑ p ∈ n.primeFactors, (1 : ℝ) / (p : ℝ) := by
       rw [hrecip]
@@ -7499,8 +7510,12 @@ theorem giuga_gt_10_pow_40747 {n : ℕ} (hn : IsGiugaCounterexample n) :
       linarith
     have hbig := lemma_C_prod_gt_10_pow_446177_unconditional hnorm hgt2
     rw [← hprod] at hbig
-    have hpow_le : 10 ^ 40747 ≤ 10 ^ 446177 := Nat.pow_le_pow_right (by decide) (by decide)
-    exact lt_of_le_of_lt hpow_le hbig
+    have hlog := Real.log_lt_log
+      (show (0 : ℝ) < ((10 ^ 446177 : ℕ) : ℝ) by positivity)
+      (show ((10 ^ 446177 : ℕ) : ℝ) < (n : ℝ) by exact_mod_cast hbig)
+    rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow] at hlog
+    exact (mul_lt_mul_of_pos_right (by norm_num : (203737813/5000 : ℝ) < 446177)
+      (Real.log_pos (by norm_num))).trans hlog
 
 
 end Giuga.MaxLean
@@ -7534,23 +7549,10 @@ private theorem locked_giuga_of_sum {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime
   refine ⟨hn, hnp, ?_⟩
   simpa only [S, hinterval] using hmod
 
-private theorem cast_nat_rpow_lt {b k n : ℕ} (h : b^k < n) :
-    (b : ℝ)^(k : ℝ) < (n : ℝ) := by
-  rw [Real.rpow_natCast]
-  exact_mod_cast h
-
-theorem giuga_digits_power {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n)
-    (h : (∑ k ∈ Finset.Icc 1 (n-1), k^(n-1)) + 1 ≡ 0 [MOD n]) :
-    (10 : ℝ)^(40747 : ℝ) < (n : ℝ) := by
-  have hnat := Giuga.MaxLean.giuga_gt_10_pow_40747 (locked_giuga_of_sum hn hnp h)
-  exact @cast_nat_rpow_lt 10 40747 n hnat
-
 theorem giuga_digits_log {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n)
     (h : (∑ k ∈ Finset.Icc 1 (n-1), k^(n-1)) + 1 ≡ 0 [MOD n]) :
-    (40747 : ℝ) ≤ Real.log (n : ℝ) / Real.log 10 := by
-  have hp := giuga_digits_power hn hnp h
-  have hlog := Real.log_lt_log (by positivity : (0 : ℝ) < 10^(40747 : ℝ)) hp
-  rw [Real.log_rpow (by norm_num)] at hlog
+    (203737813/5000 : ℝ) ≤ Real.log (n : ℝ) / Real.log 10 := by
+  have hlog := Giuga.MaxLean.giuga_log_gt_40747_5626 (locked_giuga_of_sum hn hnp h)
   exact (le_div_iff₀ (Real.log_pos (by norm_num))).2 hlog.le
 
 theorem giuga_factor_count {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n)
@@ -7558,11 +7560,11 @@ theorem giuga_factor_count {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n)
     (8138 : ℝ) ≤ (n.primeFactors.card : ℝ) := by
   exact_mod_cast Giuga.MaxLean.giuga_8138_primes (locked_giuga_of_sum hn hnp h)
 
-theorem target_bound : B22GiugaMinDigits19907Bound 40747 := by
+theorem target_bound : B22GiugaMinDigits19907Bound (203737813/5000) := by
   intro n hn hnp h
   exact giuga_digits_log hn hnp h
 
-set_option pp.fullNames true in
-#print axioms target_bound
-
 end SharpBounds
+
+set_option pp.fullNames true in
+#print axioms SharpBounds.target_bound
