@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T22:34:20Z",
-  "manifest_sha256": "ff87ab2c5b9699689116ef7e14cc505d3349c186d9612e384a6cca17ed602da2",
+  "generated_at": "2026-12-16T22:39:38Z",
+  "manifest_sha256": "973540a60fd774edcb2d24aab672753d647c4dd032c72ed80d5a74eb1d3a1837",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -105906,24 +105906,24 @@
       "notes": "The lower endpoint sums the inverse prime cubes through 100000 in ℚ. Telescoping differences of inverse squares bound the remaining nonnegative tail by 1/N². The upper endpoint adds this rational bound."
     },
     "b21-primorial-lower-2-power": {
-      "rel_dir": "b2/b21-primorial-lower-2-power",
-      "sha256": "57860ba22eec1a1418521d67893dd8935a96d1e985b8c7f607908d27aebafb71",
-      "value_exact": "703/1000",
-      "value_float": 0.703,
-      "value_display": "θ(x) > 703/1000 x for x ≥ 29",
+      "rel_dir": "pr/b21-primorial-lower-2-power",
+      "sha256": "3b3483c66ce741b42be19d235fa0e1d2b273a442a3afb7b4d3b56898cc5d835a",
+      "value_exact": "351680834251/500000000000",
+      "value_float": 0.703361668502,
+      "value_display": "0.703361668502",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 3561,
-      "source_kb": 172.64,
+      "line_count": 3626,
+      "source_kb": 175.64,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Certifies each integer cell up to the analytic cutoff 36288 using lower bounds for prime logarithms and the next right endpoint. For larger x the proof uses the elementary 0.9 times floor(x) donor from the CrowdSharp mertens-tail-sharp slice. The theorem is valid for all real x ≥ 29."
+      "notes": "Replay the verified elementary tail and integer-credit cells. The only unresolved floor cell is n=36; its primorial is 200560490130 and its logarithm is bounded by the dyadic atanh donor."
     },
     "b21-primorial-upper-4-power": {
       "rel_dir": "b2/b21-primorial-upper-4-power",
