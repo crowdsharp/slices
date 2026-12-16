@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T02:32:39Z",
-  "manifest_sha256": "1cf5b2fb36f5d90fe6953bc63b349eed231a78115cc8f63a7275668db280b536",
+  "generated_at": "2026-12-16T02:53:07Z",
+  "manifest_sha256": "fd23bc9733b99954395452edcd9e345effb7a4b2668e9ed652f78b4c131a4bae",
   "slice_count": 24260,
   "summit_slice_count": 5,
   "slices": {
@@ -142367,23 +142367,23 @@
     },
     "b26-lagarias-elementary-threshold": {
       "rel_dir": "la/b26-lagarias-elementary-threshold",
-      "sha256": "b294bf93dfb4d24b37279e623b3c9f7032d7badfc5a15f1cbc5eb11c78e36820",
-      "value_exact": "1048576",
-      "value_float": 1048576.0,
-      "value_display": "1,048,576",
+      "sha256": "98c774a7c891e44b0fc79e58c3599bcee7baaf811958caec1b822c9879b9ea2c",
+      "value_exact": "1000000000000",
+      "value_float": 1000000000000.0,
+      "value_display": "10^12",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 907,
-      "source_kb": 45.85,
+      "line_count": 1257,
+      "source_kb": 67.66,
       "has_target_lean": true,
       "contributor": "albenweeks",
       "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Extended the direct Lagarias finite verification to 2^20 using 19,784 checked small cofactors, analytic lower bands, and structurally checked prime factorization in 32 certificate slices."
+      "notes": "Verified the Lagarias harmonic-divisor inequality up to one trillion. Lean compresses prime support to initial primes, checks the finite rational comparisons by structural recursion, and verifies 30 analytic logarithm bands. The exact prefix through 512 retains the earlier certificate of Jonas Whidden."
     },
     "b26-littlewood-badly-approx-c": {
       "rel_dir": "b2/b26-littlewood-badly-approx-c",
