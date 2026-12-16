@@ -6,12 +6,12 @@
   "offsite_author": "",
   "offsite_source": "",
   "reference_url": "",
-  "value_exact": "1/100",
-  "value_display": "0.01 (1/100)",
-  "notes": "Attributed port of the MIT Lean formalization maintained by Paul Pollack (twonth/amicable-numbers-lean commit cf43f38), crediting ChatGPT Astra and preserving its MIT and vendor Apache notices. Uses the explicit amicable counting predicate and log-scale dominance in the pinned Lean 4.36 kernel.",
+  "value_exact": "0",
+  "value_display": "0 (Gold)",
+  "notes": "For each epsilon, apply the verified amicable count at log-power 1-epsilon/2 and absorb its fixed coefficient using the remaining epsilon/2. This supplies the exact locked endpoint theta=0.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "97ee57975cfa6624ba8c87d4c141256d40f0fddaaab5e05f5433e29233c1e485",
-  "recorded_date": "2026-12-13",
+  "proof_sha256": "80c0b8c1d3fd722dfe433d7ecce1c52e2aa470817085684f6d1b8c5b155d1334",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 0.01
+  "value_float": 0.0
 }

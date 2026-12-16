@@ -48,11 +48,6 @@ import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 section
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B19PomeranceAmicableUpperBound (α : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B19PomeranceAmicableUpperBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under po/b19-pomerance-amicable-upper/ (exclude .lake/) -/
 
 
 open Classical
@@ -72,11 +67,6 @@ end SharpBounds
 end
 
 section
-/- CrowdSharp Submission Rules:
-   Pinned Toolchain: leanprover/lean4:v4.36.0 (--trust=0, 0 sorry)
-   Locked Predicate: SharpBounds.B22AmicableDensityPomeranceExpBound (θ : ℝ) : Prop (DO NOT MODIFY)
-   Required Export:  theorem target_bound : B22AmicableDensityPomeranceExpBound (<value_exact>) := ... inside `namespace SharpBounds` (standard axioms only: propext, Classical.choice, Quot.sound)
-   Submit Proof:     POST /api/submit (single-file <= 50 MB) OR PR to https://github.com/crowdsharp/slices under am/b22-amicable-density-pomerance-exp/ (exclude .lake/) -/
 
 
 open Classical
@@ -12236,38 +12226,38 @@ theorem coefficient (α : ℝ) (ha : α < 1) : SharpBounds.B19PomeranceAmicableU
   apply Real.exp_le_exp.mpr
   exact mul_le_mul_of_nonpos_left (hY x ((le_max_right _ _).trans hx')) (by norm_num)
 
-theorem epsilon_form (θ : ℝ) (hθ : 0 < θ) : SharpBounds.B22AmicableDensityPomeranceExpBound θ := by
+theorem epsilon_form (θ : ℝ) (hθ : 0 ≤ θ) : SharpBounds.B22AmicableDensityPomeranceExpBound θ := by
   intro ε hε
-  obtain ⟨c, X, hc, hX16, hX⟩ := coefficient (1 - θ) (by linarith)
-  let Y := Real.exp (max 1 ((1 / c) ^ (1 / ε)))
+  obtain ⟨c, X, hc, hX16, hX⟩ := coefficient (1 - θ - ε / 2) (by linarith)
+  let Y := Real.exp (max 1 ((1 / c) ^ (1 / (ε / 2))))
   refine ⟨max X Y, hX16.trans (le_max_left _ _), ?_⟩
   intro x hx
   have hxX := (le_max_left _ _).trans hx
   have hxpos : 0 < x := lt_of_lt_of_le (by norm_num) (hX16.trans hxX)
-  have hL : max 1 ((1 / c) ^ (1 / ε)) ≤ Real.log x := by
+  have hL : max 1 ((1 / c) ^ (1 / (ε / 2))) ≤ Real.log x := by
     have ht : Y ≤ x := (le_max_right _ _).trans hx
     exact (Real.le_log_iff_exp_le hxpos).mpr ht
   have hz : 0 < Real.log x := zero_lt_one.trans_le ((le_max_left _ _).trans hL)
   have hp := Real.rpow_le_rpow (Real.rpow_nonneg (by positivity : 0 ≤ (1 / c : ℝ)) _)
-      ((le_max_right _ _).trans hL) hε.le
+      ((le_max_right _ _).trans hL) (by linarith : 0 ≤ ε / 2)
   rw [← Real.rpow_mul (by positivity : 0 ≤ (1 / c : ℝ)),
-      show 1 / ε * ε = 1 by field_simp, Real.rpow_one] at hp
-  have hce : 1 ≤ c * (Real.log x) ^ ε := (div_le_iff₀ hc).mp hp |>.trans_eq (mul_comm _ _)
-  have hbound : (Real.log x) ^ (1 - θ - ε) ≤ c * (Real.log x) ^ (1 - θ) := by
+      show 1 / (ε / 2) * (ε / 2) = 1 by field_simp, Real.rpow_one] at hp
+  have hce : 1 ≤ c * (Real.log x) ^ (ε / 2) := (div_le_iff₀ hc).mp hp |>.trans_eq (mul_comm _ _)
+  have hbound : (Real.log x) ^ (1 - θ - ε) ≤ c * (Real.log x) ^ (1 - θ - ε / 2) := by
     calc
-      _ ≤ (c * (Real.log x) ^ ε) * (Real.log x) ^ (1 - θ - ε) := by
+      _ ≤ (c * (Real.log x) ^ (ε / 2)) * (Real.log x) ^ (1 - θ - ε) := by
         simpa only [one_mul] using mul_le_mul_of_nonneg_right hce (Real.rpow_nonneg hz.le _)
-      _ = _ := by rw [mul_assoc, ← Real.rpow_add hz, show ε + (1 - θ - ε) = 1 - θ by ring]
+      _ = _ := by rw [mul_assoc, ← Real.rpow_add hz, show ε / 2 + (1 - θ - ε) = 1 - θ - ε / 2 by ring]
   exact (hX x hxX).trans (mul_le_mul_of_nonneg_left
     (Real.exp_le_exp.mpr (by linarith only [hbound])) hxpos.le)
 
 theorem alpha_99 : SharpBounds.B19PomeranceAmicableUpperBound (99 / 100 : ℝ) :=
   coefficient _ (by norm_num)
 
-theorem theta_01 : SharpBounds.B22AmicableDensityPomeranceExpBound (1 / 100 : ℝ) :=
+theorem theta_zero : SharpBounds.B22AmicableDensityPomeranceExpBound (0 : ℝ) :=
   epsilon_form _ (by norm_num)
 
-#print axioms theta_01
+#print axioms theta_zero
 
 end Mode5AmicableBounds
 
@@ -12275,8 +12265,8 @@ end Mode5AmicableBounds
 
     namespace SharpBounds
     
-    theorem target_bound : B22AmicableDensityPomeranceExpBound (1 / 100 : ℝ) :=
-      Mode5AmicableBounds.theta_01
+    theorem target_bound : B22AmicableDensityPomeranceExpBound (0 : ℝ) :=
+      Mode5AmicableBounds.theta_zero
     
     end SharpBounds
     
