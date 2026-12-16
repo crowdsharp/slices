@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T04:38:02Z",
-  "manifest_sha256": "1558a4c392738f137d19ac6533ef6e521afe88addd5d7e3cf7a636df968e9b46",
+  "generated_at": "2026-12-16T22:34:20Z",
+  "manifest_sha256": "ff87ab2c5b9699689116ef7e14cc505d3349c186d9612e384a6cca17ed602da2",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -315207,23 +315207,23 @@
     },
     "factoring-stride-r32768": {
       "rel_dir": "fa/factoring-stride-r32768",
-      "sha256": "1c10c2197d5cd07acedc2d14b7c3f5ae3b04a39a20f461a16a8c10784fb519c3",
-      "value_exact": "-1352/25",
-      "value_float": -54.08,
-      "value_display": "-54.08",
+      "sha256": "17a215fc732d1e0c42454bbcd04a7591d945dd3db27f66251539c421bb4d93b0",
+      "value_exact": "-2704086442271/50000000000",
+      "value_float": -54.08172884542,
+      "value_display": "-54.08172884542",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 2086,
-      "source_kb": 133.0,
+      "line_count": 2138,
+      "source_kb": 135.47,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-11",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Lean v4.36.0 --trust=0. Certifies each of the 182 ordered primes by consecutive-gap certificates, evaluates the exact rational product in chunks, and bounds its base-10 logarithm."
+      "notes": "Replay the full 182-prime product, normalize its exact rational by 10^54, and apply the shared dyadic atanh donor to the reciprocal of the normalized product and to log 10. This sharpens the locked product estimate."
     },
     "faltings-hyperelliptic-min-degree": {
       "rel_dir": "fa/faltings-hyperelliptic-min-degree",
@@ -319107,23 +319107,23 @@
     },
     "mertens-tail-sharp": {
       "rel_dir": "mertens-tail-sharp",
-      "sha256": "cc0b2fd6801c0a67fde1809f8007a063c06066157bfba5319401b4b9fe775341",
-      "value_exact": "55",
-      "value_float": 55.0,
-      "value_display": "Cubic harmonic tail coefficient ≤ 10⁵⁵",
+      "sha256": "3fab87c7f0f4e2c717881d0e17cf351c86996b95356f9357274907d4726cc651",
+      "value_exact": "1099/20",
+      "value_float": 54.95,
+      "value_display": "54.95",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 149,
       "lean_file_count": 145,
-      "line_count": 43250,
-      "source_kb": 2153.92,
+      "line_count": 43315,
+      "source_kb": 2157.11,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Sharpens the dyadic logarithm comparison in the weighted-prime bound. Partial summation transfers the improved coefficient to the cubic harmonic tail, with the convergence of the same prime harmonic constant proved in the file."
+      "notes": "The existing analytic constant has a tighter rational envelope than 10^55. A shared dyadic atanh bracket for log 10 and exp(t) ≥ 1+t verify the fractional exponent 54.95 while preserving the canonical prime harmonic limit and the all-x logarithmic-cube bound."
     },
     "mirror-descent-l1-linf-fenchel-coeff": {
       "rel_dir": "mi/mirror-descent-l1-linf-fenchel-coeff",
