@@ -1,17 +1,17 @@
 {
   "slug": "b21-primorial-upper-4-power",
   "item_kind": "constant",
-  "contributor": "CrazyChao",
+  "contributor": "albenweeks",
   "contributor_role": "solver",
-  "offsite_author": "",
-  "offsite_source": "",
-  "reference_url": "",
-  "value_exact": "4",
-  "value_display": "Primorial ≤ 4ⁿ",
-  "notes": "Identifies the locked filtered interval product with Mathlib’s primorial and applies its elementary all-n bound.",
+  "offsite_author": "CrazyChao (verified Chebyshev tail)",
+  "offsite_source": "CrowdSharp record 4563",
+  "reference_url": "https://crowdsharp.org/api/records/4563",
+  "value_exact": "38081501691/12500000000",
+  "value_display": "3.046520135280",
+  "notes": "Apply the same fully checked Chebyshev upper coefficient 557/500 to log of the primorial. The shared dyadic atanh donor certifies the rational exponential base, bounding the primorial for every n.",
   "toolchain": "v4.36.0",
-  "proof_sha256": "1d78c3883080a2c855b16b371fdb57a2b7c7c248d8e40520a6a520a03c0e8368",
-  "recorded_date": "2026-12-08",
+  "proof_sha256": "34cd2e16c891e18b170eaca323c90cadc6c620509babe81e8ad0897930cdde3e",
+  "recorded_date": "2026-12-16",
   "verified_by": "crowdsharp-gatekeeper",
-  "value_float": 4.0
+  "value_float": 3.04652013528
 }
