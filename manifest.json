@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T03:40:11Z",
-  "manifest_sha256": "3e48c417cd65748b7756b352e41287291d812bf106fd341d9e698769f026c1d5",
+  "generated_at": "2026-12-16T03:56:25Z",
+  "manifest_sha256": "7b2096c2f08e9c085cd5678c6a16519cf055fff6d53bf12ae7ff02b430fe29fb",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -312387,23 +312387,23 @@
     },
     "bt-shift-y50": {
       "rel_dir": "bt-shift-y50",
-      "sha256": "496f8f138eab78721b97b8da66f1979a73bbe63c4c1f07b1d1a7c5018849cb58",
-      "value_exact": "30337/12500",
-      "value_float": 2.42696,
-      "value_display": "2.42696",
+      "sha256": "97dddebf808f186dcd846ad40877c6b16b55ab4c436d20177b985dca6f81eeea",
+      "value_exact": "48539201/20000000",
+      "value_float": 2.42696005,
+      "value_display": "2.42696005",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 317,
       "lean_file_count": 313,
-      "line_count": 59630,
-      "source_kb": 4986.26,
+      "line_count": 59626,
+      "source_kb": 4986.63,
       "has_target_lean": true,
-      "contributor": "ChubbyChaCha",
-      "recorded_date": "2026-12-10",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Lean v4.36.0, --trust=0, standard axioms only. Builds on record 28682 and the Brun–Titchmarsh formalization by Alben Weeks. Adds certified sieve levels 2400 and 4750, recomputes finite crossover certificates, and derives tighter analytic windows and origin-error estimates."
+      "notes": "Retained a strict rational portion of the spare margin in the late analytic windows and checked the finite and intermediate interval estimates at the higher shift."
     },
     "bulow-klemperer-competition-dominance-ratio": {
       "rel_dir": "bu/bulow-klemperer-competition-dominance-ratio",
