@@ -1,7 +1,7 @@
 {
   "version": "8.121.5",
-  "generated_at": "2026-12-16T22:54:08Z",
-  "manifest_sha256": "82dcdd0f9fff76ed918c38d3c5710647cfdd3ad52aacb90c27cd37687f89073f",
+  "generated_at": "2026-12-16T23:01:17Z",
+  "manifest_sha256": "67305e1cc6137781d8bfec193cfd33a916afd8aead867113097274d468635435",
   "slice_count": 24261,
   "summit_slice_count": 5,
   "slices": {
@@ -105926,24 +105926,24 @@
       "notes": "Replay the verified elementary tail and integer-credit cells. The only unresolved floor cell is n=36; its primorial is 200560490130 and its logarithm is bounded by the dyadic atanh donor."
     },
     "b21-primorial-upper-4-power": {
-      "rel_dir": "b2/b21-primorial-upper-4-power",
-      "sha256": "1d78c3883080a2c855b16b371fdb57a2b7c7c248d8e40520a6a520a03c0e8368",
-      "value_exact": "4/1",
-      "value_float": 4.0,
-      "value_display": "Primorial ≤ 4ⁿ",
+      "rel_dir": "pr/b21-primorial-upper-4-power",
+      "sha256": "34cd2e16c891e18b170eaca323c90cadc6c620509babe81e8ad0897930cdde3e",
+      "value_exact": "38081501691/12500000000",
+      "value_float": 3.04652013528,
+      "value_display": "3.046520135280",
       "versions": [
         "v4.36.0"
       ],
       "toolchain": "v4.36.0",
       "file_count": 5,
       "lean_file_count": 2,
-      "line_count": 43,
-      "source_kb": 4.92,
+      "line_count": 3623,
+      "source_kb": 176.58,
       "has_target_lean": true,
-      "contributor": "CrazyChao",
-      "recorded_date": "2026-12-08",
+      "contributor": "albenweeks",
+      "recorded_date": "2026-12-16",
       "git_commit": "",
-      "notes": "Identifies the locked filtered interval product with Mathlib’s primorial and applies its elementary all-n bound."
+      "notes": "Apply the same fully checked Chebyshev upper coefficient 557/500 to log of the primorial. The shared dyadic atanh donor certifies the rational exponential base, bounding the primorial for every n."
     },
     "b21-quadratic-class-const-width": {
       "rel_dir": "qu/b21-quadratic-class-const-width",
